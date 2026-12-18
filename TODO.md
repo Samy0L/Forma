@@ -17,7 +17,7 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 
 ## Amânate
 
-- [ ] **Testarea pe un telefon Android** cu camera reală: aceleași verificări ca pe iPhone (`DeviceScanCamera` nu e acoperită de teste; testele folosesc camera simulată).
+- [x] **Testarea pe un telefon Android** cu camera reală: fluxul Bun venit → Plan merge (testat pe 18.12.2026).
 - [ ] **Etapa 3: salvarea locală** a răspunsurilor din onboarding și a planului (acum stau doar în memorie).
 - [ ] **Etapa 3: ecranul Azi**, care înlocuiește ecranul temporar `/today`. Textul „5 exerciții” din design e greșit: regula e 45 min → 6 exerciții.
 - [ ] **Etapa 3: playerul și Înlocuire**, care folosesc mușchii principali/secundari și tempo-ul din `ExerciseCatalog`.
