@@ -2522,4 +2522,48 @@ class AppLocalizationsRo extends AppLocalizations {
   String replaceMuscles(String primary, String secondary) {
     return '$primary · $secondary';
   }
+
+  @override
+  String get summaryTitle => 'Antrenament terminat';
+
+  @override
+  String summaryEyebrow(String session, String date) {
+    return '$session · $date';
+  }
+
+  @override
+  String get summaryMinutesSuffix => ' min';
+
+  @override
+  String get summaryDuration => 'durată';
+
+  @override
+  String get summarySets => 'serii';
+
+  @override
+  String get summaryKgSuffix => ' kg';
+
+  @override
+  String get summaryVolume => 'volum total';
+
+  @override
+  String get summaryRecords => 'Recorduri noi';
+
+  @override
+  String summaryRecordBefore(String value) {
+    return 'înainte: $value';
+  }
+
+  @override
+  String recordDeltaReps(int reps) {
+    return '+$reps rep.';
+  }
+
+  @override
+  String recordDeltaSeconds(int seconds) {
+    return '+$seconds s';
+  }
+
+  @override
+  String get summaryNext => 'Următorul antrenament';
 }

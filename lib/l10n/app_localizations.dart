@@ -4264,6 +4264,78 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'{primary} · {secondary}'**
   String replaceMuscles(String primary, String secondary);
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenament terminat'**
+  String get summaryTitle;
+
+  /// No description provided for @summaryEyebrow.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session} · {date}'**
+  String summaryEyebrow(String session, String date);
+
+  /// No description provided for @summaryMinutesSuffix.
+  ///
+  /// In ro, this message translates to:
+  /// **' min'**
+  String get summaryMinutesSuffix;
+
+  /// No description provided for @summaryDuration.
+  ///
+  /// In ro, this message translates to:
+  /// **'durată'**
+  String get summaryDuration;
+
+  /// No description provided for @summarySets.
+  ///
+  /// In ro, this message translates to:
+  /// **'serii'**
+  String get summarySets;
+
+  /// No description provided for @summaryKgSuffix.
+  ///
+  /// In ro, this message translates to:
+  /// **' kg'**
+  String get summaryKgSuffix;
+
+  /// No description provided for @summaryVolume.
+  ///
+  /// In ro, this message translates to:
+  /// **'volum total'**
+  String get summaryVolume;
+
+  /// No description provided for @summaryRecords.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recorduri noi'**
+  String get summaryRecords;
+
+  /// No description provided for @summaryRecordBefore.
+  ///
+  /// In ro, this message translates to:
+  /// **'înainte: {value}'**
+  String summaryRecordBefore(String value);
+
+  /// No description provided for @recordDeltaReps.
+  ///
+  /// In ro, this message translates to:
+  /// **'+{reps} rep.'**
+  String recordDeltaReps(int reps);
+
+  /// No description provided for @recordDeltaSeconds.
+  ///
+  /// In ro, this message translates to:
+  /// **'+{seconds} s'**
+  String recordDeltaSeconds(int seconds);
+
+  /// No description provided for @summaryNext.
+  ///
+  /// In ro, this message translates to:
+  /// **'Următorul antrenament'**
+  String get summaryNext;
 }
 
 class _AppLocalizationsDelegate

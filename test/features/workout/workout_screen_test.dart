@@ -118,7 +118,9 @@ void main() {
     expect(find.bySemanticsLabel('Seria 1, făcută: 10 × 20 kg'), findsOneWidget);
   });
 
-  testWidgets('tot antrenamentul: „Încheie antrenamentul” îl termină și Azi bifează ziua', (tester) async {
+  testWidgets('tot antrenamentul: „Încheie antrenamentul” îl termină, arată rezumatul, apoi Azi bifează ziua', (
+    tester,
+  ) async {
     final c = await pumpForma(tester, savedPlan: designSavedPlan(), route: friday);
     await _tap(tester, 'Am terminat încălzirea');
     for (var guard = 0; guard < 40 && find.text('Încheie antrenamentul').evaluate().isEmpty; guard++) {
@@ -128,11 +130,17 @@ void main() {
     expect(find.text('Corp întreg A · exercițiul 6 din 6'), findsOneWidget);
     await _tap(tester, 'Încheie antrenamentul');
 
-    expect(_path(c), AppRoutes.today);
     final done = _history(c).workouts.single;
     expect(done.isOpen, isFalse);
     expect(done.warmup, WarmupStatus.done);
     expect(done.exercises.every((e) => e.isDone), isTrue);
+    expect(_path(c), AppRoutes.workoutSummaryOf(done.id));
+    expect(find.text('ANTRENAMENT TERMINAT'), findsOneWidget);
+    // 3 + 3 + 3 + 2 + 3 + 3 serii de lucru; setul de test de la împins umeri nu se numără.
+    expect(find.text('17', findRichText: true), findsOneWidget);
+
+    await _tap(tester, 'Gata');
+    expect(_path(c), AppRoutes.today);
     expect(find.bySemanticsLabel('Vineri, azi, făcut'), findsOneWidget);
   });
 

@@ -219,12 +219,12 @@ class TodaySummary {
         for (final set in log.workSets) {
           final current = perExercise[log.exercise];
           final candidate = (set.weightKg, set.amount);
-          if (current == null || _better(candidate, current)) perExercise[log.exercise] = candidate;
+          if (current == null || isBetter(candidate, current)) perExercise[log.exercise] = candidate;
         }
       }
       for (final MapEntry(key: id, value: top) in perExercise.entries) {
         final previous = best[id];
-        if (previous == null || _better(top, previous)) {
+        if (previous == null || isBetter(top, previous)) {
           best[id] = top;
           if (previous != null) {
             records.add(PersonalRecord(exercise: id, on: workout.startedAt, weightKg: top.$1, amount: top.$2));
@@ -235,8 +235,9 @@ class TodaySummary {
     return records;
   }
 
-  /// Cu greutate: doar greutatea mai mare contează. Fără greutate: mai multe repetări/secunde.
-  static bool _better((double?, int) a, (double?, int) b) {
+  /// [a] bate recordul [b]? Cu greutate: doar greutatea mai mare contează. Fără greutate:
+  /// mai multe repetări/secunde. Folosit și de rezumatul de la finalul antrenamentului.
+  static bool isBetter((double?, int) a, (double?, int) b) {
     final (aw, aa) = a;
     final (bw, ba) = b;
     if (aw != null || bw != null) return (aw ?? 0) > (bw ?? 0);

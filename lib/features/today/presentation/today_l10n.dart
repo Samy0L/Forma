@@ -1,11 +1,13 @@
 import 'package:intl/intl.dart';
 
+import '../../../core/time/clock.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/domain/onboarding_answers.dart';
 import '../../plan/domain/exercise.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/start_weight.dart';
+import '../../plan/domain/weekday.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../domain/today_summary.dart';
 
@@ -50,12 +52,22 @@ String profileLabel(AppLocalizations l, EquipmentProfileKind profile) => switch 
 String sessionLengthLabel(AppLocalizations l, SessionLength length) => l.minutesShort(length.minutes);
 
 /// „presă piept 20 kg”, „împins umeri 2 × 8 kg”, „flotări 12 rep.”, „plank 45 s”.
-String recordLabel(AppLocalizations l, PersonalRecord record) {
-  final exercise = ExerciseCatalog.byId(record.exercise);
-  final name = decapitalize(record.exercise.shortName(l));
-  final weight = record.weightKg;
-  final value = weight != null
-      ? (exercise.load == LoadKind.dumbbellPair ? l.weightKgPerHand(weight) : l.weightKg(weight))
-      : (exercise.prescription.dose is HoldDose ? l.secondsShort(record.amount) : l.repsShort(record.amount));
-  return '$name $value';
+String recordLabel(AppLocalizations l, PersonalRecord record) =>
+    '${decapitalize(record.exercise.shortName(l))} ${recordValue(l, record.exercise, record.weightKg, record.amount)}';
+
+/// Valoarea unui record: „20 kg”, „2 × 8 kg” (gantere), „12 rep.” sau „45 s” (greutatea corpului).
+String recordValue(AppLocalizations l, ExerciseId id, double? weightKg, int amount) {
+  final exercise = ExerciseCatalog.byId(id);
+  if (weightKg != null) {
+    return exercise.load == LoadKind.dumbbellPair ? l.weightKgPerHand(weightKg) : l.weightKg(weightKg);
+  }
+  return exercise.prescription.dose is HoldDose ? l.secondsShort(amount) : l.repsShort(amount);
 }
+
+/// „Azi”, „Mâine”, „Ieri” sau ziua săptămânii.
+String whenLabel(AppLocalizations l, DateTime today, DateTime day) => switch (daysBetween(today, day)) {
+  0 => l.todayWhenToday,
+  1 => l.todayWhenTomorrow,
+  -1 => l.todayWhenYesterday,
+  _ => Weekday.of(day).label(l),
+};

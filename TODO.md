@@ -29,6 +29,7 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [x] **Etapa 3: ecranul Exercițiu** cu playerul construit din `ExerciseMedia` (mușchii principali/secundari și tempo-ul vin din `ExerciseCatalog`).
 - [x] **Etapa 3: antrenamentul ghidat**: încălzirea, seriile cu steppere, pauza de 90 s, setul de test, X care lasă antrenamentul deschis; ecranul rămâne aprins (`wakelock_plus`) doar cât e deschis.
 - [x] **Etapa 3: Înlocuire**: din Ghidat („Doar azi” doar în antrenamentul curent) și din Exercițiu („Doar azi” / „Doar data viitoare” pentru următorul antrenament cu sesiunea respectivă), plus „Permanent în plan”.
+- [ ] **Design pentru ecranul de final** („Antrenament terminat”): nu există în `design/`; acum e compus din elementele existente (banda de statistici și lista de recorduri din Progres, rândul de program din Zile). De revăzut cu designerul. Volumul numără ambele mâini la gantere și ambele părți la exercițiile pe o parte; plank-ul și setul de test nu intră.
 - [ ] **Nume scurte pentru toate exercițiile** (ro și en): acum doar 4 au, iar butonul din Înlocuire spune doar „Înlocuiește” când numele întreg nu încape.
 - [ ] **Etapa 4: stocarea criptată a pozelor de start**, deschise doar cu Face ID sau amprentă (acum stau doar în memorie).
 - [ ] **Etapa 4: permisiunile de locație și notificări** (cu `permission_handler`), inclusiv reminderul lunar pentru poze.

@@ -1360,5 +1360,48 @@
         "type": "String"
       }
     }
-  }
+  },
+  "summaryTitle": "Antrenament terminat",
+  "summaryEyebrow": "{session} · {date}",
+  "@summaryEyebrow": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryMinutesSuffix": " min",
+  "summaryDuration": "durată",
+  "summarySets": "serii",
+  "summaryKgSuffix": " kg",
+  "summaryVolume": "volum total",
+  "summaryRecords": "Recorduri noi",
+  "summaryRecordBefore": "înainte: {value}",
+  "@summaryRecordBefore": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "recordDeltaReps": "+{reps} rep.",
+  "@recordDeltaReps": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "recordDeltaSeconds": "+{seconds} s",
+  "@recordDeltaSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryNext": "Următorul antrenament"
 }

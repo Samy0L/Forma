@@ -166,11 +166,12 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     }
   }
 
+  /// „Încheie antrenamentul” după ultima serie: salvează și deschide rezumatul.
   Future<void> _finish() async {
     final finished = _workout!.finish(_now());
     setState(() => _workout = finished);
     await ref.read(workoutHistoryProvider.notifier).save(finished.log);
-    if (mounted) context.go(AppRoutes.today);
+    if (mounted) context.go(AppRoutes.workoutSummaryOf(finished.log.id));
   }
 
   void _primary() {

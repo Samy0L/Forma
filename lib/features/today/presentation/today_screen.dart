@@ -12,7 +12,6 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
-import '../../plan/domain/weekday.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../workout/domain/workout_log.dart';
@@ -70,7 +69,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   /// Antrenamentul neterminat, altfel sesiunea de azi sau următoarea.
   Widget? _workoutCard(BuildContext context, AppLocalizations l10n, TodaySummary summary, SavedPlan saved) {
     String meta(DateTime day) => l10n.todayCardMeta(
-      _when(l10n, summary.today, day),
+      whenLabel(l10n, summary.today, day),
       sessionLengthLabel(l10n, saved.input.sessionLength),
       profileLabel(l10n, saved.input.profile),
     );
@@ -109,15 +108,6 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   }
 
   void _end(WorkoutLog open) => ref.read(workoutHistoryProvider.notifier).end(open.id);
-
-  /// „Azi”, „Mâine”, „Ieri” sau ziua săptămânii.
-  static String _when(AppLocalizations l10n, DateTime today, DateTime day) =>
-      switch (daysBetween(today, day)) {
-        0 => l10n.todayWhenToday,
-        1 => l10n.todayWhenTomorrow,
-        -1 => l10n.todayWhenYesterday,
-        _ => Weekday.of(day).label(l10n),
-      };
 }
 
 /// Data, „Salut!” și pastila cu seria de săptămâni.

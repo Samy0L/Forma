@@ -24,6 +24,7 @@ import '../features/today/presentation/today_screen.dart';
 import '../features/workout/domain/workout_launch.dart';
 import '../features/workout/presentation/workout_history_controller.dart';
 import '../features/workout/presentation/workout_screen.dart';
+import '../features/workout/presentation/workout_summary_screen.dart';
 import 'tab_shell.dart';
 
 /// Rutele aplicației (DESIGN.md §3).
@@ -59,6 +60,9 @@ abstract final class AppRoutes {
   /// Exercițiu: `/exercise/<id>`, cu `?day=` pentru sesiunea din care face parte.
   static const String exercise = '/exercise';
 
+  /// Rezumatul de la finalul antrenamentului: `/workout-summary/<id>`.
+  static const String workoutSummary = '/workout-summary';
+
   /// [start]: exercițiul de la care pornește (index în sesiune), din „Începe seria”.
   static String startWorkout(Weekday day, {int? start}) =>
       '$workout?day=${day.name}${start == null ? '' : '&start=$start'}';
@@ -66,9 +70,11 @@ abstract final class AppRoutes {
   static String exerciseOf(ExerciseId id, {Weekday? day}) =>
       '$exercise/${id.name}${day == null ? '' : '?day=${day.name}'}';
 
+  static String workoutSummaryOf(String workoutId) => '$workoutSummary/$workoutId';
+
   /// Ecranele care au nevoie de un plan salvat.
   static bool needsPlan(String path) =>
-      tabs.contains(path) || path == workout || path.startsWith('$exercise/');
+      tabs.contains(path) || path == workout || path.startsWith('$exercise/') || path.startsWith('$workoutSummary/');
 
   /// Temporar: galeria de componente.
   static const String gallery = '/gallery';
@@ -136,6 +142,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           exercise: _exerciseId(state)!,
           day: _dayParam(state),
         ),
+      ),
+      GoRoute(
+        path: '${AppRoutes.workoutSummary}/:id',
+        // Un antrenament necunoscut sau încă deschis n-are rezumat: Azi.
+        redirect: (context, state) {
+          final log = ref.read(workoutHistoryProvider).byId(state.pathParameters['id']!);
+          return log == null || log.isOpen ? AppRoutes.today : null;
+        },
+        builder: (context, state) => WorkoutSummaryScreen(workoutId: state.pathParameters['id']!),
       ),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],

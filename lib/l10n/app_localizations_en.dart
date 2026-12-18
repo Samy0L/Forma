@@ -2518,4 +2518,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String replaceMuscles(String primary, String secondary) {
     return '$primary · $secondary';
   }
+
+  @override
+  String get summaryTitle => 'Workout complete';
+
+  @override
+  String summaryEyebrow(String session, String date) {
+    return '$session · $date';
+  }
+
+  @override
+  String get summaryMinutesSuffix => ' min';
+
+  @override
+  String get summaryDuration => 'duration';
+
+  @override
+  String get summarySets => 'sets';
+
+  @override
+  String get summaryKgSuffix => ' kg';
+
+  @override
+  String get summaryVolume => 'total volume';
+
+  @override
+  String get summaryRecords => 'New records';
+
+  @override
+  String summaryRecordBefore(String value) {
+    return 'before: $value';
+  }
+
+  @override
+  String recordDeltaReps(int reps) {
+    return '+$reps reps';
+  }
+
+  @override
+  String recordDeltaSeconds(int seconds) {
+    return '+$seconds s';
+  }
+
+  @override
+  String get summaryNext => 'Next workout';
 }

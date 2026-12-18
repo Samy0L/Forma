@@ -694,5 +694,17 @@
   "replaceNone": "No other option for these muscles with your equipment.",
   "replaceOptionsLabel": "Options",
   "replaceOptionDetail": "{gear} · {load}",
-  "replaceMuscles": "{primary} · {secondary}"
+  "replaceMuscles": "{primary} · {secondary}",
+  "summaryTitle": "Workout complete",
+  "summaryEyebrow": "{session} · {date}",
+  "summaryMinutesSuffix": " min",
+  "summaryDuration": "duration",
+  "summarySets": "sets",
+  "summaryKgSuffix": " kg",
+  "summaryVolume": "total volume",
+  "summaryRecords": "New records",
+  "summaryRecordBefore": "before: {value}",
+  "recordDeltaReps": "+{reps} reps",
+  "recordDeltaSeconds": "+{seconds} s",
+  "summaryNext": "Next workout"
 }

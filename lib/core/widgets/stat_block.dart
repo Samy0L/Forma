@@ -40,6 +40,20 @@ class StatBlock extends StatelessWidget {
     final large = size == StatBlockSize.large;
     final valueStyle = (large ? AppTypography.numberL : AppTypography.numberM).withColor(p.text);
     final captionStyle = AppTypography.inter(size: large ? 13 : 12).withColor(large ? p.text2 : p.text3);
+    final valueText = Text.rich(
+      TextSpan(
+        text: value,
+        children: [
+          if (suffix != null)
+            TextSpan(
+              text: suffix,
+              style: suffixMuted ? TextStyle(fontSize: 20, color: p.text3) : const TextStyle(fontSize: 18),
+            ),
+        ],
+      ),
+      maxLines: 1,
+      style: valueStyle,
+    );
     return Semantics(
       container: true,
       child: Column(
@@ -50,25 +64,53 @@ class StatBlock extends StatelessWidget {
             Text(label!, style: AppTypography.inter(size: 13).withColor(p.text2)),
             const SizedBox(height: AppSpacing.s4),
           ],
-          Text.rich(
-            TextSpan(
-              text: value,
-              children: [
-                if (suffix != null)
-                  TextSpan(
-                    text: suffix,
-                    style: suffixMuted
-                        ? TextStyle(fontSize: 20, color: p.text3)
-                        : const TextStyle(fontSize: 18),
-                  ),
-              ],
-            ),
-            maxLines: 1,
-            style: valueStyle,
-          ),
+          // Pe coloanele înguste (ecrane de 320) cifra se micșorează în loc să iasă din coloană.
+          FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: valueText),
           SizedBox(height: large ? AppSpacing.s4 : 0),
           Text(caption, style: captionStyle),
         ],
+      ),
+    );
+  }
+}
+
+/// Banda de statistici din Progres: linie `ink` de 1.5 sus, `line` jos, coloane egale
+/// despărțite de linii `line` (padding 12 sus/jos; 14 la stânga, de la a doua coloană).
+///
+/// Conținutul coloanelor stă jos: dacă o cifră s-a micșorat ca să încapă, legendele rămân
+/// pe aceeași linie.
+class StatStrip extends StatelessWidget {
+  const StatStrip({super.key, required this.children});
+
+  /// De obicei [StatBlock]-uri.
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: p.text, width: 1.5),
+          bottom: BorderSide(color: p.line),
+        ),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < children.length; i++)
+              Expanded(
+                child: Container(
+                  padding: EdgeInsetsDirectional.fromSTEB(i == 0 ? 0 : AppSpacing.s14, AppSpacing.s12, 0, AppSpacing.s12),
+                  decoration: i == 0
+                      ? null
+                      : BoxDecoration(border: BorderDirectional(start: BorderSide(color: p.line))),
+                  child: Align(alignment: AlignmentDirectional.bottomStart, child: children[i]),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

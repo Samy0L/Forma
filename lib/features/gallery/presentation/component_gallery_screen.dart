@@ -1112,7 +1112,6 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
 
   // ── StatBlock ──────────────────────────────────────────────────────────────
   Widget _stats(BuildContext context, AppLocalizations l10n) {
-    final p = context.palette;
     return _Section(
       title: l10n.gallerySectionStatBlock,
       children: [
@@ -1174,38 +1173,12 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
             ],
           ),
         ),
-        Container(
-          decoration: BoxDecoration(
-            border: Border(
-              top: BorderSide(color: p.text, width: 1.5),
-              bottom: BorderSide(color: p.line),
-            ),
-          ),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.s12),
-                    child: StatBlock(value: '6', caption: l10n.progressWorkouts),
-                  ),
-                ),
-                Expanded(
-                  child: _LeftRule(
-                    child: StatBlock(
-                      value: '4',
-                      suffix: l10n.progressWeeksSuffix,
-                      caption: l10n.progressStreak,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: _LeftRule(child: StatBlock(value: '3', caption: l10n.progressNewRecords)),
-                ),
-              ],
-            ),
-          ),
+        StatStrip(
+          children: [
+            StatBlock(value: '6', caption: l10n.progressWorkouts),
+            StatBlock(value: '4', suffix: l10n.progressWeeksSuffix, caption: l10n.progressStreak),
+            StatBlock(value: '3', caption: l10n.progressNewRecords),
+          ],
         ),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1681,22 +1654,6 @@ class _SwitchRow extends StatelessWidget {
           ToggleSwitch(value: value, onChanged: onChanged, semanticLabel: title),
         ],
       ),
-    );
-  }
-}
-
-/// Coloană cu separator stânga (statisticile din Progres).
-class _LeftRule extends StatelessWidget {
-  const _LeftRule({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s14, AppSpacing.s12, 0, AppSpacing.s12),
-      decoration: BoxDecoration(border: Border(left: BorderSide(color: context.palette.line))),
-      child: child,
     );
   }
 }
