@@ -2027,11 +2027,17 @@ abstract class AppLocalizations {
   /// **'Ecranul Azi vine în etapa următoare.'**
   String get todayPlaceholderBody;
 
-  /// No description provided for @todaySeePlan.
+  /// No description provided for @tabPlaceholderBody.
   ///
   /// In ro, this message translates to:
-  /// **'Vezi planul'**
-  String get todaySeePlan;
+  /// **'Ecranul vine într-o etapă următoare.'**
+  String get tabPlaceholderBody;
+
+  /// No description provided for @debugResetData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Resetează datele (versiunea de test)'**
+  String get debugResetData;
 
   /// No description provided for @exerciseChestPressShort.
   ///

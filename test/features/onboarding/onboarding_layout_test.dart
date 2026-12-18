@@ -44,15 +44,25 @@ void main() {
     AppRoutes.equipment,
     AppRoutes.strength,
     AppRoutes.days,
-    AppRoutes.plan,
-    AppRoutes.today,
+    AppRoutes.onboardingPlan,
+    ...AppRoutes.tabs,
   ];
 
   for (final locale in AppLocales.supported) {
     for (final (sizeName, size) in [('390×844', designScreen), ('320×568', smallScreen)]) {
       testWidgets('ecranele încap fără erori · ${locale.languageCode} · $sizeName', (tester) async {
         for (final route in routes) {
-          await pumpForma(tester, route: route, size: size, locale: locale, setup: designState);
+          final container = await pumpForma(
+            tester,
+            route: route,
+            size: size,
+            locale: locale,
+            setup: designState,
+            savedPlan: designSavedPlan(),
+          );
+          // Cu planul salvat, taburile nu redirecționează la Bun venit.
+          final shown = container.read(routerProvider).routerDelegate.currentConfiguration.uri.path;
+          expect(shown, route.split('?').first);
           // Derulăm până jos, ca să se construiască și acțiunile de la bază.
           final scroll = find.byType(CustomScrollView);
           if (scroll.evaluate().isNotEmpty) {

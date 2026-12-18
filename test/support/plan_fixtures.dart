@@ -1,6 +1,7 @@
 import 'package:forma/features/onboarding/domain/equipment.dart';
 import 'package:forma/features/onboarding/domain/onboarding_answers.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
+import 'package:forma/features/plan/domain/saved_plan.dart';
 import 'package:forma/features/plan/domain/start_weight.dart';
 import 'package:forma/features/plan/domain/weekday.dart';
 import 'package:forma/features/plan/domain/weekly_plan.dart';
@@ -44,4 +45,11 @@ PlanInput designInput({
   equipment: equipment,
   strength: strength,
   injuries: injuries,
+);
+
+/// Planul din design, salvat luni, 14 decembrie 2026 (Azi.dc.html e vineri, 18 decembrie).
+SavedPlan designSavedPlan({PlanInput? input, DateTime? startedOn, int variant = 0}) => SavedPlan(
+  input: input ?? designInput(),
+  variant: variant,
+  startedOn: startedOn ?? DateTime(2026, 12, 14),
 );

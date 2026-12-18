@@ -4,18 +4,32 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../onboarding/presentation/onboarding_l10n.dart';
-import '../data/plan_repository.dart';
+import '../domain/saved_plan.dart';
 import '../domain/weekly_plan.dart';
 import 'plan_l10n.dart';
+import 'saved_plan_controller.dart';
+
+/// De unde e deschis Plan.
+enum PlanScreenMode {
+  /// Ultimul pas din onboarding: planul generat din răspunsuri, „Generează alt plan”
+  /// și „Salvează și începe”.
+  onboarding,
+
+  /// Tabul Plan: planul salvat, fără „Înapoi” și fără acțiuni de onboarding.
+  tab,
+}
 
 /// Planul generat (Plan.dc.html).
 class PlanScreen extends ConsumerStatefulWidget {
-  const PlanScreen({super.key});
+  const PlanScreen({super.key, this.mode = PlanScreenMode.onboarding});
+
+  final PlanScreenMode mode;
 
   @override
   ConsumerState<PlanScreen> createState() => _PlanScreenState();
@@ -25,9 +39,22 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   int _day = 0;
   bool _saving = false;
 
-  Future<void> _save(WeeklyPlan plan) async {
+  bool get _onboarding => widget.mode == PlanScreenMode.onboarding;
+
+  Future<void> _save() async {
     setState(() => _saving = true);
-    await ref.read(planRepositoryProvider).save(plan);
+    final answers = ref.read(onboardingProvider);
+    await ref
+        .read(savedPlanProvider.notifier)
+        .save(
+          SavedPlan(
+            input: ref.read(planInputProvider),
+            variant: answers.planVariant,
+            startedOn: dateOnly(ref.read(clockProvider)()),
+            monthlyReminder: answers.monthlyReminder,
+            photosLocalOnly: answers.photosLocalOnly,
+          ),
+        );
     if (!mounted) return;
     setState(() => _saving = false);
     context.go(AppRoutes.today);
@@ -36,27 +63,36 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final plan = ref.watch(generatedPlanProvider);
+    final saved = _onboarding ? null : ref.watch(savedPlanProvider);
+    final plan = _onboarding ? ref.watch(generatedPlanProvider) : ref.watch(savedWeeklyPlanProvider);
+    // Tabul Plan e accesibil doar cu un plan salvat (vezi redirect-ul din router).
+    if (plan == null) return const SizedBox.shrink();
+    final week = saved?.weekOn(ref.watch(clockProvider)()) ?? 1;
     final sessions = plan.sessions;
     final day = sessions.isEmpty ? 0 : _day.clamp(0, sessions.length - 1);
 
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
-      footer: PrimaryButton(
-        label: l10n.planSaveAndStart,
-        onPressed: _saving || sessions.isEmpty ? null : () => _save(plan),
-      ),
+      footer: _onboarding
+          ? PrimaryButton(
+              label: l10n.planSaveAndStart,
+              onPressed: _saving || sessions.isEmpty ? null : _save,
+            )
+          : null,
       children: [
         ScreenHeader(
           title: l10n.planTitle,
-          trailing: AppIconButton(
-            icon: AppIcons.refresh,
-            semanticLabel: l10n.actionRegeneratePlan,
-            onPressed: ref.read(onboardingProvider.notifier).regeneratePlan,
-          ),
+          showBack: _onboarding,
+          trailing: _onboarding
+              ? AppIconButton(
+                  icon: AppIcons.refresh,
+                  semanticLabel: l10n.actionRegeneratePlan,
+                  onPressed: ref.read(onboardingProvider.notifier).regeneratePlan,
+                )
+              : null,
         ),
         const SizedBox(height: AppSpacing.s14),
-        _PlanHero(plan: plan),
+        _PlanHero(plan: plan, week: week),
         if (sessions.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.s14),
           DayTabs(
@@ -86,9 +122,12 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
 }
 
 class _PlanHero extends StatelessWidget {
-  const _PlanHero({required this.plan});
+  const _PlanHero({required this.plan, required this.week});
 
   final WeeklyPlan plan;
+
+  /// „Săptămâna [week] din 8”.
+  final int week;
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +144,7 @@ class _PlanHero extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  l10n.planWeekOf(1, WeeklyPlan.totalWeeks).toUpperCase(),
+                  l10n.planWeekOf(week, WeeklyPlan.totalWeeks).toUpperCase(),
                   style: AppTypography.eyebrowSmall.withColor(AppColors.onDark3),
                 ),
               ),

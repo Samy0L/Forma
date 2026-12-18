@@ -106,7 +106,12 @@ void main() {
 
     await tapVisible(tester, find.text('Salvează și începe'));
     expect(find.textContaining('Planul tău e salvat.'), findsOneWidget);
-    expect(await container.read(planRepositoryProvider).load(), isNotNull);
+    expect(find.bySemanticsLabel('Progres'), findsOneWidget, reason: 'bara de taburi');
+    final saved = await container.read(planRepositoryProvider).load();
+    expect(saved, isNotNull);
+    expect(saved!.startedOn, DateTime(2026, 12, 18));
+    expect(saved.input.injuries, {BodyArea.knee});
+    expect(saved.input.strength[ExerciseId.dumbbellShoulderPress]?.unknown, isTrue);
   });
 
   group('Pozele de start', () {
@@ -291,7 +296,7 @@ void main() {
     }
 
     testWidgets('taburile zilelor și „Generează alt plan”', (tester) async {
-      final container = await pumpForma(tester, route: AppRoutes.plan, setup: designSetup);
+      final container = await pumpForma(tester, route: AppRoutes.onboardingPlan, setup: designSetup);
       expect(find.text('Presă piept la aparat'), findsOneWidget);
       await tester.tap(find.text('Miercuri'));
       await tester.pumpAndSettle();
@@ -303,7 +308,7 @@ void main() {
     });
 
     testWidgets('fără accidentări nu apare nota despre medic', (tester) async {
-      await pumpForma(tester, route: AppRoutes.plan, setup: designSetup);
+      await pumpForma(tester, route: AppRoutes.onboardingPlan, setup: designSetup);
       expect(find.textContaining('consultă un medic'), findsNothing);
     });
   });

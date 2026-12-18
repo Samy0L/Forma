@@ -38,7 +38,7 @@ class DaysScreen extends ConsumerWidget {
           ),
           PrimaryButton(
             label: l10n.daysBuild,
-            onPressed: count == 0 ? null : () => context.push(AppRoutes.plan),
+            onPressed: count == 0 ? null : () => context.push(AppRoutes.onboardingPlan),
           ),
         ],
       ),

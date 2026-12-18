@@ -19,14 +19,8 @@ class WelcomeScreen extends ConsumerWidget {
     return ScreenLayout(
       topPadding: AppSpacing.s12,
       footerGap: AppSpacing.s24,
-      footer: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PrimaryButton(label: l10n.welcomeStart, onPressed: () => context.push(AppRoutes.goal)),
-          const SizedBox(height: AppSpacing.s4),
-          GhostLink(label: l10n.welcomeHaveAccount, onPressed: () => context.push(AppRoutes.today)),
-        ],
-      ),
+      // „Am deja cont” e ascuns până există conturi (Etapa 5): fără el n-ar avea unde să ducă.
+      footer: PrimaryButton(label: l10n.welcomeStart, onPressed: () => context.push(AppRoutes.goal)),
       children: [
         Row(
           children: [

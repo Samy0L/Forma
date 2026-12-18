@@ -15,6 +15,10 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
   - camera se închide când aplicația trece în fundal și se redeschide la revenire;
   - gestul de întoarcere (glisare din stânga) și „Reduce Motion”.
 
+## Prioritate mare
+
+- [ ] **Verificarea ghidurilor de către un antrenor înainte de publicare**: pașii și greșelile frecvente ale celor 42 de exerciții (ro și en) au fost scrise în Etapa 3, fără verificare de specialitate.
+
 ## Amânate
 
 - [x] **Testarea pe un telefon Android** cu camera reală: fluxul Bun venit → Plan merge (testat pe 18.12.2026).
@@ -25,3 +29,10 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Etapa 4: permisiunile de locație și notificări** (cu `permission_handler`), inclusiv reminderul lunar pentru poze.
 - [ ] **Serviciul real de recunoaștere a aparatelor**, care înlocuiește `MockEquipmentRecognizer` prin `equipmentRecognizerProvider`.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
+- [ ] **Animații reale pentru toate exercițiile** (video cu fundal transparent sau Rive), prin `ExerciseAnimation`. Acum doar împinsul de umeri are manechin animat; celelalte 41 de exerciții au silueta cu mușchii evidențiați.
+- [ ] **Indicațiile vocale în Ghidat** (butonul din design e ascuns; ar cere un pachet text-to-speech, de ex. `flutter_tts`).
+- [ ] **Favoritele** („Salvează la favorite” pe ecranul Exercițiu e ascuns până există un loc unde se văd favoritele).
+- [ ] **Etapa 4: notificarea la finalul pauzei** dintre serii, când aplicația e în fundal.
+- [ ] **Etapa 5: „Am deja cont”** pe Bun venit (ascuns până există conturi și sincronizare).
+- [ ] **Profil**: ecranul nu are design; acum e temporar (în build-urile de test are „Resetează datele”).
+- [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”).

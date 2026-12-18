@@ -7,16 +7,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/app.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/core/time/clock.dart';
 import 'package:forma/features/onboarding/data/device_access.dart';
 import 'package:forma/features/onboarding/data/mock_equipment_recognizer.dart';
 import 'package:forma/features/onboarding/data/scan_camera.dart';
 import 'package:forma/features/onboarding/data/simulated_scan_camera.dart';
 import 'package:forma/features/onboarding/domain/equipment_recognizer.dart';
 import 'package:forma/features/onboarding/presentation/onboarding_services.dart';
+import 'package:forma/features/plan/data/plan_repository.dart';
+import 'package:forma/features/plan/domain/saved_plan.dart';
+import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
 
 /// Ecranul din design (iPhone 14/15) și unul mic (iPhone SE de prima generație).
 const Size designScreen = Size(390, 844);
 const Size smallScreen = Size(320, 568);
+
+/// „Vineri, 18 decembrie” din Azi.dc.html.
+final DateTime designNow = DateTime(2026, 12, 18, 9, 30);
 
 /// Permisiune de cameră controlată din test.
 class FakeCameraPermission implements CameraPermission {
@@ -93,13 +100,17 @@ class TestServices {
 /// (linia de scanare stă pe loc, deci `pumpAndSettle` se termină).
 Future<ProviderContainer> pumpForma(
   WidgetTester tester, {
-  String route = AppRoutes.welcome,
+  /// `null`: ruta aleasă de aplicație (Azi cu plan salvat, altfel Bun venit).
+  String? route,
   Size size = designScreen,
   Locale locale = AppLocales.ro,
   TestServices? services,
   bool reduceMotion = true,
   void Function(ProviderContainer container)? setup,
   double pixelRatio = 3,
+  SavedPlan? savedPlan,
+  PlanRepository? planRepository,
+  Clock? clock,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -111,11 +122,14 @@ Future<ProviderContainer> pumpForma(
   }
   final container = ProviderContainer(
     overrides: [
-      initialLocationProvider.overrideWithValue(route),
+      if (route != null) initialLocationProvider.overrideWithValue(route),
       scanCameraFactoryProvider.overrideWithValue(() => s.camera),
       cameraPermissionProvider.overrideWithValue(s.permission),
       photoPickerProvider.overrideWithValue(s.picker),
       equipmentRecognizerProvider.overrideWithValue(s.recognizer),
+      initialSavedPlanProvider.overrideWithValue(savedPlan),
+      planRepositoryProvider.overrideWithValue(planRepository ?? InMemoryPlanRepository(savedPlan)),
+      clockProvider.overrideWithValue(clock ?? () => designNow),
     ],
   );
   addTearDown(container.dispose);

@@ -1,22 +1,47 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../domain/weekly_plan.dart';
+import '../../../core/storage/json_document_store.dart';
+import '../domain/saved_plan.dart';
+import 'saved_plan_codec.dart';
 
-/// Planul salvat al utilizatorului. Backend-ul și salvarea locală vin mai târziu.
+/// Planul salvat al utilizatorului. Backend-ul vine mai târziu.
 abstract interface class PlanRepository {
-  Future<WeeklyPlan?> load();
-  Future<void> save(WeeklyPlan plan);
+  /// `null` dacă nu există un plan salvat (sau documentul era stricat).
+  Future<SavedPlan?> load();
+  Future<void> save(SavedPlan plan);
+  Future<void> clear();
 }
 
-/// Ține planul doar în memorie, cât rulează aplicația.
+/// Ține planul doar în memorie, cât rulează aplicația (teste).
 class InMemoryPlanRepository implements PlanRepository {
-  WeeklyPlan? _plan;
+  InMemoryPlanRepository([this._plan]);
+
+  SavedPlan? _plan;
 
   @override
-  Future<WeeklyPlan?> load() async => _plan;
+  Future<SavedPlan?> load() async => _plan;
 
   @override
-  Future<void> save(WeeklyPlan plan) async => _plan = plan;
+  Future<void> save(SavedPlan plan) async => _plan = plan;
+
+  @override
+  Future<void> clear() async => _plan = null;
+}
+
+/// Planul în `plan.json`, în folderul aplicației.
+class JsonPlanRepository implements PlanRepository {
+  JsonPlanRepository(this.store);
+
+  final JsonDocumentStore store;
+
+  @override
+  Future<SavedPlan?> load() => store.read(SavedPlanCodec.decode);
+
+  @override
+  Future<void> save(SavedPlan plan) => store.write(SavedPlanCodec.encode(plan));
+
+  @override
+  Future<void> clear() => store.delete();
 }
 
 final planRepositoryProvider = Provider<PlanRepository>((ref) => InMemoryPlanRepository());

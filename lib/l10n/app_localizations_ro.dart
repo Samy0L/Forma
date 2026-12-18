@@ -1165,7 +1165,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get todayPlaceholderBody => 'Ecranul Azi vine în etapa următoare.';
 
   @override
-  String get todaySeePlan => 'Vezi planul';
+  String get tabPlaceholderBody => 'Ecranul vine într-o etapă următoare.';
+
+  @override
+  String get debugResetData => 'Resetează datele (versiunea de test)';
 
   @override
   String get exerciseChestPressShort => 'Presă piept';

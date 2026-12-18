@@ -72,9 +72,19 @@ class ScreenLayout extends StatelessWidget {
 /// Antet cu „Înapoi”, titlu centrat 15/600 și o acțiune opțională la dreapta
 /// (Echipament „Echipamentul tău”, Plan „Planul tău”).
 class ScreenHeader extends StatelessWidget {
-  const ScreenHeader({super.key, required this.title, this.onBack, this.backLabel, this.trailing});
+  const ScreenHeader({
+    super.key,
+    required this.title,
+    this.showBack = true,
+    this.onBack,
+    this.backLabel,
+    this.trailing,
+  });
 
   final String title;
+
+  /// `false` în ecranele din taburi: locul butonului rămâne gol, ca titlul să stea centrat.
+  final bool showBack;
 
   /// Implicit: `Navigator.maybePop`.
   final VoidCallback? onBack;
@@ -89,7 +99,10 @@ class ScreenHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        AppBackButton(onPressed: onBack, semanticLabel: backLabel),
+        if (showBack)
+          AppBackButton(onPressed: onBack, semanticLabel: backLabel)
+        else
+          const SizedBox(width: AppSizes.control),
         Expanded(
           child: Semantics(
             header: true,

@@ -1,6 +1,8 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/widgets/widgets.dart' show AppTab;
 import '../features/gallery/presentation/component_gallery_screen.dart';
 import '../features/onboarding/domain/onboarding_answers.dart';
 import '../features/onboarding/presentation/body_photo_capture_screen.dart';
@@ -12,7 +14,10 @@ import '../features/onboarding/presentation/scan_screen.dart';
 import '../features/onboarding/presentation/strength_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/plan/presentation/plan_screen.dart';
+import '../features/plan/presentation/saved_plan_controller.dart';
 import '../features/plan/presentation/today_placeholder_screen.dart';
+import '../features/shell/presentation/tab_placeholder_screen.dart';
+import 'tab_shell.dart';
 
 /// Rutele aplicației (DESIGN.md §3).
 abstract final class AppRoutes {
@@ -26,10 +31,19 @@ abstract final class AppRoutes {
   static const String equipment = '/onboarding/equipment';
   static const String strength = '/onboarding/strength';
   static const String days = '/onboarding/days';
-  static const String plan = '/plan';
 
-  /// Temporar până la Etapa 3.
+  /// Planul generat, ultimul pas din onboarding („Salvează și începe”).
+  static const String onboardingPlan = '/onboarding/plan';
+
+  // ── Taburile (au nevoie de un plan salvat) ────────────────────────────
   static const String today = '/today';
+  static const String plan = '/plan';
+  static const String progress = '/progress';
+  static const String community = '/community';
+  static const String profile = '/profile';
+
+  /// În ordinea din [AppTab].
+  static const List<String> tabs = [today, plan, progress, community, profile];
 
   /// Temporar: galeria de componente.
   static const String gallery = '/gallery';
@@ -37,12 +51,17 @@ abstract final class AppRoutes {
   static String capture(PhotoAngle angle) => '$photosCapture?angle=${angle.name}';
 }
 
-/// Ruta de pornire. Testele o schimbă (ex. galeria).
-final initialLocationProvider = Provider<String>((ref) => AppRoutes.welcome);
+/// Ruta de pornire: Azi dacă există un plan salvat, altfel Bun venit. Testele o pot schimba.
+final initialLocationProvider = Provider<String>(
+  (ref) => ref.read(savedPlanProvider) == null ? AppRoutes.welcome : AppRoutes.today,
+);
 
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: ref.read(initialLocationProvider),
+    // Fără plan salvat, taburile n-au ce arăta: începe onboarding-ul.
+    redirect: (context, state) =>
+        ref.read(savedPlanProvider) == null && AppRoutes.tabs.contains(state.uri.path) ? AppRoutes.welcome : null,
     routes: [
       GoRoute(path: AppRoutes.welcome, builder: (context, state) => const WelcomeScreen()),
       GoRoute(path: AppRoutes.goal, builder: (context, state) => const GoalScreen()),
@@ -57,11 +76,25 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.equipment, builder: (context, state) => const EquipmentScreen()),
       GoRoute(path: AppRoutes.strength, builder: (context, state) => const StrengthScreen()),
       GoRoute(path: AppRoutes.days, builder: (context, state) => const DaysScreen()),
-      GoRoute(path: AppRoutes.plan, builder: (context, state) => const PlanScreen()),
-      GoRoute(path: AppRoutes.today, builder: (context, state) => const TodayPlaceholderScreen()),
+      GoRoute(path: AppRoutes.onboardingPlan, builder: (context, state) => const PlanScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => TabShell(shell: shell),
+        branches: [
+          for (final tab in AppTab.values)
+            StatefulShellBranch(
+              routes: [GoRoute(path: AppRoutes.tabs[tab.index], builder: (context, state) => _tabScreen(tab))],
+            ),
+        ],
+      ),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
   );
   ref.onDispose(router.dispose);
   return router;
 });
+
+Widget _tabScreen(AppTab tab) => switch (tab) {
+  AppTab.today => const TodayPlaceholderScreen(),
+  AppTab.plan => const PlanScreen(mode: PlanScreenMode.tab),
+  AppTab.progress || AppTab.community || AppTab.profile => TabPlaceholderScreen(tab: tab),
+};

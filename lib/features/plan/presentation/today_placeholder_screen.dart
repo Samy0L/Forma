@@ -1,36 +1,23 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
-import '../data/plan_repository.dart';
-import '../domain/weekly_plan.dart';
+import 'saved_plan_controller.dart';
 
-/// Planul salvat, dacă există.
-final savedPlanProvider = FutureProvider.autoDispose<WeeklyPlan?>((ref) => ref.watch(planRepositoryProvider).load());
-
-/// Temporar: ecranul Azi vine în Etapa 3.
+/// Temporar: ecranul Azi vine în pasul 3 al Etapei 3.
 class TodayPlaceholderScreen extends ConsumerWidget {
   const TodayPlaceholderScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final saved = ref.watch(savedPlanProvider).value;
+    final saved = ref.watch(savedPlanProvider);
     return ScreenLayout(
-      footer: saved == null
-          ? null
-          : PrimaryButton(label: l10n.todaySeePlan, onPressed: () => context.push(AppRoutes.plan)),
+      horizontalPadding: AppSpacing.pageTabs,
       children: [
-        Row(
-          children: [
-            if (context.canPop()) ...[const AppBackButton(), const SizedBox(width: AppSpacing.s14)],
-            BrandLogo(name: l10n.appTitle),
-          ],
-        ),
+        BrandLogo(name: l10n.appTitle),
         const SizedBox(height: AppSpacing.s24),
         ScreenTitle(
           title: l10n.tabToday,

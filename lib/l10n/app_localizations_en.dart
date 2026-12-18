@@ -1161,7 +1161,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The Today screen comes in the next stage.';
 
   @override
-  String get todaySeePlan => 'See the plan';
+  String get tabPlaceholderBody => 'This screen comes in a later stage.';
+
+  @override
+  String get debugResetData => 'Reset data (test build)';
 
   @override
   String get exerciseChestPressShort => 'Chest press';
