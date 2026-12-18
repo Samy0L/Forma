@@ -105,7 +105,8 @@ void main() {
     expect(find.text('2 × 6 kg · set de test'), findsOneWidget);
 
     await tapVisible(tester, find.text('Salvează și începe'));
-    expect(find.textContaining('Planul tău e salvat.'), findsOneWidget);
+    expect(find.text('SALUT!'), findsOneWidget, reason: 'Azi, după salvare');
+    expect(find.text('Începe antrenamentul'), findsOneWidget);
     expect(find.bySemanticsLabel('Progres'), findsOneWidget, reason: 'bara de taburi');
     final saved = await container.read(planRepositoryProvider).load();
     expect(saved, isNotNull);

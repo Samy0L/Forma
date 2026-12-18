@@ -52,57 +52,58 @@ class PersonalRecord {
   final int amount;
 }
 
+/// Mușchii lucrați într-o sesiune: cardul de pe Azi („Picioare, spate” / „Umeri, abdomen”)
+/// și harta corpului.
+class SessionMuscles {
+  SessionMuscles(Iterable<Exercise> exercises) : _exercises = List.unmodifiable(exercises);
+
+  final List<Exercise> _exercises;
+
+  /// Grupele lucrate ca mușchi principali: cele mai multe două.
+  List<MuscleGroup> get primaryGroups => _ranked({
+    for (final g in MuscleGroup.values)
+      g: _exercises.where((e) => e.primaryMuscles.any((m) => MuscleGroup.of(m) == g)).length,
+  }).take(2).toList();
+
+  /// Următoarele două grupe (principale sau secundare) care nu sunt deja în [primaryGroups].
+  List<MuscleGroup> get secondaryGroups {
+    final primary = primaryGroups.toSet();
+    return _ranked({
+      for (final g in MuscleGroup.values.where((g) => !primary.contains(g)))
+        g: _exercises
+            .where((e) => [...e.primaryMuscles, ...e.secondaryMuscles].any((m) => MuscleGroup.of(m) == g))
+            .length,
+    }).take(2).toList();
+  }
+
+  /// Pentru harta corpului.
+  Set<Muscle> get primaryMuscles => {for (final e in _exercises) ...e.primaryMuscles};
+
+  Set<Muscle> get secondaryMuscles =>
+      {for (final e in _exercises) ...e.secondaryMuscles}.difference(primaryMuscles);
+
+  /// Grupele cu măcar un exercițiu, de la cele mai multe la cele mai puține (la egalitate,
+  /// în ordinea din [MuscleGroup]).
+  static List<MuscleGroup> _ranked(Map<MuscleGroup, int> counts) =>
+      [for (final MapEntry(:key, :value) in counts.entries) if (value > 0) key]..sort((a, b) {
+        final byCount = counts[b]!.compareTo(counts[a]!);
+        return byCount != 0 ? byCount : a.index.compareTo(b.index);
+      });
+}
+
 /// Sesiunea din cardul mare: azi sau următoarea zi de antrenament.
 class NextSession {
-  const NextSession({required this.session, required this.on});
+  NextSession({required this.session, required this.on})
+    : muscles = SessionMuscles([for (final p in session.exercises) p.exercise]);
 
   final PlannedSession session;
 
   /// Ziua în care e (azi sau o zi viitoare).
   final DateTime on;
 
+  final SessionMuscles muscles;
+
   int get exerciseCount => session.exercises.length;
-
-  /// Grupele lucrate ca mușchi principali: cele mai multe două.
-  List<MuscleGroup> get primaryGroups => _primaryRanking.take(2).toList();
-
-  /// Următoarele două grupe (principale sau secundare) care nu sunt deja în [primaryGroups].
-  List<MuscleGroup> get secondaryGroups {
-    final primary = primaryGroups.toSet();
-    final counts = <MuscleGroup, int>{};
-    for (final planned in session.exercises) {
-      final groups = {
-        for (final m in [...planned.exercise.primaryMuscles, ...planned.exercise.secondaryMuscles])
-          MuscleGroup.of(m),
-      };
-      for (final g in groups.difference(primary)) {
-        counts[g] = (counts[g] ?? 0) + 1;
-      }
-    }
-    return _ranked(counts).take(2).toList();
-  }
-
-  /// Pentru harta corpului.
-  Set<Muscle> get primaryMuscles => {for (final p in session.exercises) ...p.exercise.primaryMuscles};
-
-  Set<Muscle> get secondaryMuscles =>
-      {for (final p in session.exercises) ...p.exercise.secondaryMuscles}.difference(primaryMuscles);
-
-  List<MuscleGroup> get _primaryRanking {
-    final counts = <MuscleGroup, int>{};
-    for (final planned in session.exercises) {
-      for (final g in {for (final m in planned.exercise.primaryMuscles) MuscleGroup.of(m)}) {
-        counts[g] = (counts[g] ?? 0) + 1;
-      }
-    }
-    return _ranked(counts);
-  }
-
-  static List<MuscleGroup> _ranked(Map<MuscleGroup, int> counts) =>
-      [...counts.keys]..sort((a, b) {
-        final byCount = counts[b]!.compareTo(counts[a]!);
-        return byCount != 0 ? byCount : a.index.compareTo(b.index);
-      });
 }
 
 /// Tot ce arată ecranul Azi (Azi.dc.html), calculat din plan și istoric.
@@ -135,7 +136,7 @@ class TodaySummary {
       for (final day in Weekday.values)
         WeekDayMark(
           day: day,
-          isToday: day.index == today.weekday - 1,
+          isToday: day == Weekday.of(today),
           done: doneDays.contains(_addDays(monday, day.index)),
           isTraining: plan.input.days.contains(day),
         ),
@@ -248,7 +249,7 @@ class TodaySummary {
     final byDay = {for (final s in plan.sessions) s.day: s};
     for (var offset = doneToday ? 1 : 0; offset <= 7; offset++) {
       final date = _addDays(today, offset);
-      final session = byDay[Weekday.values[date.weekday - 1]];
+      final session = byDay[Weekday.of(date)];
       if (session != null) return NextSession(session: session, on: date);
     }
     return null;

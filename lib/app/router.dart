@@ -15,8 +15,12 @@ import '../features/onboarding/presentation/strength_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/plan/presentation/plan_screen.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
-import '../features/plan/presentation/today_placeholder_screen.dart';
+import '../features/plan/domain/exercise.dart';
+import '../features/plan/domain/weekday.dart';
+import '../features/shell/presentation/coming_soon_screen.dart';
 import '../features/shell/presentation/tab_placeholder_screen.dart';
+import '../features/today/presentation/today_screen.dart';
+import '../l10n/app_localizations.dart';
 import 'tab_shell.dart';
 
 /// Rutele aplicației (DESIGN.md §3).
@@ -45,6 +49,22 @@ abstract final class AppRoutes {
   /// În ordinea din [AppTab].
   static const List<String> tabs = [today, plan, progress, community, profile];
 
+  // ── Antrenamentul (fără bara de taburi) ───────────────────────────────
+  /// Ghidat: continuă antrenamentul deschis sau, cu `?day=`, pornește sesiunea din ziua respectivă.
+  static const String workout = '/workout';
+
+  /// Exercițiu: `/exercise/<id>`, cu `?day=` pentru sesiunea din care face parte.
+  static const String exercise = '/exercise';
+
+  static String startWorkout(Weekday day) => '$workout?day=${day.name}';
+
+  static String exerciseOf(ExerciseId id, {Weekday? day}) =>
+      '$exercise/${id.name}${day == null ? '' : '?day=${day.name}'}';
+
+  /// Ecranele care au nevoie de un plan salvat.
+  static bool needsPlan(String path) =>
+      tabs.contains(path) || path == workout || path.startsWith('$exercise/');
+
   /// Temporar: galeria de componente.
   static const String gallery = '/gallery';
 
@@ -61,7 +81,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: ref.read(initialLocationProvider),
     // Fără plan salvat, taburile n-au ce arăta: începe onboarding-ul.
     redirect: (context, state) =>
-        ref.read(savedPlanProvider) == null && AppRoutes.tabs.contains(state.uri.path) ? AppRoutes.welcome : null,
+        ref.read(savedPlanProvider) == null && AppRoutes.needsPlan(state.uri.path) ? AppRoutes.welcome : null,
     routes: [
       GoRoute(path: AppRoutes.welcome, builder: (context, state) => const WelcomeScreen()),
       GoRoute(path: AppRoutes.goal, builder: (context, state) => const GoalScreen()),
@@ -86,6 +106,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
         ],
       ),
+      // Temporar, până la pașii 4 (Exercițiu) și 5 (Ghidat).
+      GoRoute(
+        path: AppRoutes.workout,
+        builder: (context, state) => ComingSoonScreen(title: AppLocalizations.of(context).workoutStart),
+      ),
+      GoRoute(
+        path: '${AppRoutes.exercise}/:id',
+        builder: (context, state) => ComingSoonScreen(title: AppLocalizations.of(context).workoutSeeExercises),
+      ),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
   );
@@ -94,7 +123,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 });
 
 Widget _tabScreen(AppTab tab) => switch (tab) {
-  AppTab.today => const TodayPlaceholderScreen(),
+  AppTab.today => const TodayScreen(),
   AppTab.plan => const PlanScreen(mode: PlanScreenMode.tab),
   AppTab.progress || AppTab.community || AppTab.profile => TabPlaceholderScreen(tab: tab),
 };

@@ -1,0 +1,19 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/time/clock.dart';
+import '../../plan/presentation/saved_plan_controller.dart';
+import '../../workout/presentation/workout_history_controller.dart';
+import '../domain/today_summary.dart';
+
+/// Ce arată Azi; `null` fără plan salvat. Se recalculează când se schimbă planul sau istoricul.
+final todaySummaryProvider = Provider<TodaySummary?>((ref) {
+  final saved = ref.watch(savedPlanProvider);
+  final plan = ref.watch(savedWeeklyPlanProvider);
+  if (saved == null || plan == null) return null;
+  return TodaySummary.compute(
+    saved: saved,
+    plan: plan,
+    history: ref.watch(workoutHistoryProvider),
+    now: ref.watch(clockProvider)(),
+  );
+});

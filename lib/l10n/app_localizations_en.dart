@@ -1157,10 +1157,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planSaveAndStart => 'Save and start';
 
   @override
-  String get todayPlaceholderBody =>
-      'The Today screen comes in the next stage.';
-
-  @override
   String get tabPlaceholderBody => 'This screen comes in a later stage.';
 
   @override
@@ -1291,9 +1287,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get captureTimerOffShort => 'Off';
-
-  @override
-  String get todayPlanSaved => 'Your plan is saved.';
 
   @override
   String get galleryTitle => 'Component gallery';
@@ -1445,4 +1438,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryLastRecord => 'latest: chest press 20 kg';
+
+  @override
+  String get todayGreeting => 'Hi!';
+
+  @override
+  String get todayWeekLabel => 'This week';
+
+  @override
+  String todayDayDone(String day) {
+    return '$day, done';
+  }
+
+  @override
+  String todayDayToday(String day) {
+    return '$day, today';
+  }
+
+  @override
+  String todayDayTodayDone(String day) {
+    return '$day, today, done';
+  }
+
+  @override
+  String get todayWhenToday => 'Today';
+
+  @override
+  String get todayWhenTomorrow => 'Tomorrow';
+
+  @override
+  String get todayWhenYesterday => 'Yesterday';
+
+  @override
+  String todayCardMeta(String when, String length, String profile) {
+    return '$when · $length · $profile';
+  }
+
+  @override
+  String todayExercisesWarmup(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises + warm-up',
+      one: '1 exercise + warm-up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayExercisesDone(int done, int total) {
+    return '$done of $total exercises done';
+  }
+
+  @override
+  String get todayContinue => 'Continue workout';
+
+  @override
+  String get todayEndWorkout => 'End workout';
+
+  @override
+  String sessionMusclesLabel(String muscles) {
+    return 'Muscles worked: $muscles';
+  }
+
+  @override
+  String todayRecordsIn(String month) {
+    return 'Records in $month';
+  }
+
+  @override
+  String todayLastRecord(String record) {
+    return 'latest: $record';
+  }
+
+  @override
+  String get todayNoRecords => 'none yet';
+
+  @override
+  String todayPhotosIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Monthly photos in $days days',
+      one: 'Monthly photos, tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayPhotosToday => 'Monthly photos, today';
+
+  @override
+  String todayPhotosDate(String date) {
+    return '$date · only you can see them';
+  }
+
+  @override
+  String get historyLossNotice =>
+      'We couldn\'t read your workout history, so it started from scratch.';
+
+  @override
+  String secondsShort(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get muscleGroupLegs => 'legs';
+
+  @override
+  String get muscleGroupBack => 'back';
+
+  @override
+  String get muscleGroupChest => 'chest';
+
+  @override
+  String get muscleGroupShoulders => 'shoulders';
+
+  @override
+  String get muscleGroupArms => 'arms';
+
+  @override
+  String get muscleGroupAbs => 'abs';
 }

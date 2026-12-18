@@ -8,6 +8,9 @@ enum Weekday {
   saturday,
   sunday;
 
+  /// Ziua săptămânii a unei date.
+  static Weekday of(DateTime date) => values[date.weekday - DateTime.monday];
+
   /// Ziua următoare; după duminică vine luni.
   Weekday get next => values[(index + 1) % values.length];
 

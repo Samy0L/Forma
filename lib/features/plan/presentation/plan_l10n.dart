@@ -1,6 +1,7 @@
 import '../../../l10n/app_localizations.dart';
 import '../../onboarding/presentation/onboarding_l10n.dart';
 import '../domain/exercise.dart';
+import '../domain/session_key.dart';
 import '../domain/split_planner.dart';
 import '../domain/weekday.dart';
 import '../domain/weekly_plan.dart';
@@ -36,6 +37,11 @@ extension SplitKindL10n on SplitKind {
 }
 
 extension ScheduledSessionL10n on ScheduledSession {
+  /// „Corp întreg A”, „Partea de sus”…
+  String label(AppLocalizations l) => SessionKey.of(this).label(l);
+}
+
+extension SessionKeyL10n on SessionKey {
   /// „Corp întreg A”, „Partea de sus”…
   String label(AppLocalizations l) => switch ((kind, variant)) {
     (SessionKind.fullBody, SessionVariant.a) => l.sessionFullBodyA,

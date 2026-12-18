@@ -1,0 +1,61 @@
+import 'package:intl/intl.dart';
+
+import '../../../l10n/app_localizations.dart';
+import '../../onboarding/domain/equipment.dart';
+import '../../onboarding/domain/onboarding_answers.dart';
+import '../../plan/domain/exercise.dart';
+import '../../plan/domain/exercise_catalog.dart';
+import '../../plan/domain/start_weight.dart';
+import '../../plan/presentation/plan_l10n.dart';
+import '../domain/today_summary.dart';
+
+extension MuscleGroupL10n on MuscleGroup {
+  /// Cu literă mică („picioare”): se folosește în liste.
+  String label(AppLocalizations l) => switch (this) {
+    MuscleGroup.legs => l.muscleGroupLegs,
+    MuscleGroup.back => l.muscleGroupBack,
+    MuscleGroup.chest => l.muscleGroupChest,
+    MuscleGroup.shoulders => l.muscleGroupShoulders,
+    MuscleGroup.arms => l.muscleGroupArms,
+    MuscleGroup.abs => l.muscleGroupAbs,
+  };
+}
+
+/// „Picioare, spate”.
+String muscleGroupsLine(AppLocalizations l, List<MuscleGroup> groups) =>
+    capitalize(groups.map((g) => g.label(l)).join(', '));
+
+/// Prima literă mare („vineri, 18 decembrie” → „Vineri, 18 decembrie”).
+String capitalize(String text) => text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
+
+/// Prima literă mică („Presă piept” → „presă piept”), pentru nume în mijlocul propoziției.
+String decapitalize(String text) => text.isEmpty ? text : text[0].toLowerCase() + text.substring(1);
+
+/// „Vineri, 18 decembrie”.
+String longDate(AppLocalizations l, DateTime date) => capitalize(DateFormat.MMMMEEEEd(l.localeName).format(date));
+
+/// „decembrie” (ro) / „December” (en).
+String monthName(AppLocalizations l, DateTime date) => DateFormat.MMMM(l.localeName).format(date);
+
+/// „1 ianuarie”.
+String dayAndMonth(AppLocalizations l, DateTime date) => DateFormat.MMMMd(l.localeName).format(date);
+
+/// „Sală” / „Acasă”.
+String profileLabel(AppLocalizations l, EquipmentProfileKind profile) => switch (profile) {
+  EquipmentProfileKind.gym => l.equipmentProfileGym,
+  EquipmentProfileKind.home => l.equipmentProfileHome,
+};
+
+/// „45 min”.
+String sessionLengthLabel(AppLocalizations l, SessionLength length) => l.minutesShort(length.minutes);
+
+/// „presă piept 20 kg”, „împins umeri 2 × 8 kg”, „flotări 12 rep.”, „plank 45 s”.
+String recordLabel(AppLocalizations l, PersonalRecord record) {
+  final exercise = ExerciseCatalog.byId(record.exercise);
+  final name = decapitalize(record.exercise.shortName(l));
+  final weight = record.weightKg;
+  final value = weight != null
+      ? (exercise.load == LoadKind.dumbbellPair ? l.weightKgPerHand(weight) : l.weightKg(weight))
+      : (exercise.prescription.dose is HoldDose ? l.secondsShort(record.amount) : l.repsShort(record.amount));
+  return '$name $value';
+}

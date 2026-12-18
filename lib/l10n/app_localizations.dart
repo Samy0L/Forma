@@ -2021,12 +2021,6 @@ abstract class AppLocalizations {
   /// **'Salvează și începe'**
   String get planSaveAndStart;
 
-  /// No description provided for @todayPlaceholderBody.
-  ///
-  /// In ro, this message translates to:
-  /// **'Ecranul Azi vine în etapa următoare.'**
-  String get todayPlaceholderBody;
-
   /// No description provided for @tabPlaceholderBody.
   ///
   /// In ro, this message translates to:
@@ -2284,12 +2278,6 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Oprit'**
   String get captureTimerOffShort;
-
-  /// No description provided for @todayPlanSaved.
-  ///
-  /// In ro, this message translates to:
-  /// **'Planul tău e salvat.'**
-  String get todayPlanSaved;
 
   /// No description provided for @galleryTitle.
   ///
@@ -2584,6 +2572,174 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'ultimul: presă piept 20 kg'**
   String get galleryLastRecord;
+
+  /// No description provided for @todayGreeting.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salut!'**
+  String get todayGreeting;
+
+  /// No description provided for @todayWeekLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Săptămâna aceasta'**
+  String get todayWeekLabel;
+
+  /// No description provided for @todayDayDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'{day}, făcut'**
+  String todayDayDone(String day);
+
+  /// No description provided for @todayDayToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'{day}, azi'**
+  String todayDayToday(String day);
+
+  /// No description provided for @todayDayTodayDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'{day}, azi, făcut'**
+  String todayDayTodayDone(String day);
+
+  /// No description provided for @todayWhenToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Azi'**
+  String get todayWhenToday;
+
+  /// No description provided for @todayWhenTomorrow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mâine'**
+  String get todayWhenTomorrow;
+
+  /// No description provided for @todayWhenYesterday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ieri'**
+  String get todayWhenYesterday;
+
+  /// No description provided for @todayCardMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'{when} · {length} · {profile}'**
+  String todayCardMeta(String when, String length, String profile);
+
+  /// No description provided for @todayExercisesWarmup.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{1 exercițiu + încălzire} few{{count} exerciții + încălzire} other{{count} de exerciții + încălzire}}'**
+  String todayExercisesWarmup(int count);
+
+  /// No description provided for @todayExercisesDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'{done} din {total} exerciții făcute'**
+  String todayExercisesDone(int done, int total);
+
+  /// No description provided for @todayContinue.
+  ///
+  /// In ro, this message translates to:
+  /// **'Continuă antrenamentul'**
+  String get todayContinue;
+
+  /// No description provided for @todayEndWorkout.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încheie antrenamentul'**
+  String get todayEndWorkout;
+
+  /// No description provided for @sessionMusclesLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mușchii lucrați: {muscles}'**
+  String sessionMusclesLabel(String muscles);
+
+  /// No description provided for @todayRecordsIn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recorduri în {month}'**
+  String todayRecordsIn(String month);
+
+  /// No description provided for @todayLastRecord.
+  ///
+  /// In ro, this message translates to:
+  /// **'ultimul: {record}'**
+  String todayLastRecord(String record);
+
+  /// No description provided for @todayNoRecords.
+  ///
+  /// In ro, this message translates to:
+  /// **'încă niciunul'**
+  String get todayNoRecords;
+
+  /// No description provided for @todayPhotosIn.
+  ///
+  /// In ro, this message translates to:
+  /// **'{days, plural, one{Pozele lunare, mâine} few{Pozele lunare, peste {days} zile} other{Pozele lunare, peste {days} de zile}}'**
+  String todayPhotosIn(int days);
+
+  /// No description provided for @todayPhotosToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele lunare, azi'**
+  String get todayPhotosToday;
+
+  /// No description provided for @todayPhotosDate.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date} · doar tu le vezi'**
+  String todayPhotosDate(String date);
+
+  /// No description provided for @historyLossNotice.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut citi istoricul antrenamentelor, așa că a pornit de la zero.'**
+  String get historyLossNotice;
+
+  /// No description provided for @secondsShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'{seconds} s'**
+  String secondsShort(int seconds);
+
+  /// No description provided for @muscleGroupLegs.
+  ///
+  /// In ro, this message translates to:
+  /// **'picioare'**
+  String get muscleGroupLegs;
+
+  /// No description provided for @muscleGroupBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'spate'**
+  String get muscleGroupBack;
+
+  /// No description provided for @muscleGroupChest.
+  ///
+  /// In ro, this message translates to:
+  /// **'piept'**
+  String get muscleGroupChest;
+
+  /// No description provided for @muscleGroupShoulders.
+  ///
+  /// In ro, this message translates to:
+  /// **'umeri'**
+  String get muscleGroupShoulders;
+
+  /// No description provided for @muscleGroupArms.
+  ///
+  /// In ro, this message translates to:
+  /// **'brațe'**
+  String get muscleGroupArms;
+
+  /// No description provided for @muscleGroupAbs.
+  ///
+  /// In ro, this message translates to:
+  /// **'abdomen'**
+  String get muscleGroupAbs;
 }
 
 class _AppLocalizationsDelegate

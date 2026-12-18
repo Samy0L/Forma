@@ -33,6 +33,7 @@ class BodyMap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
+      container: true,
       image: true,
       label: semanticLabel,
       child: CustomPaint(

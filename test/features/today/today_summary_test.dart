@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/domain/muscle.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
+import 'package:forma/features/plan/domain/exercise_catalog.dart';
 import 'package:forma/features/plan/domain/saved_plan.dart';
 import 'package:forma/features/plan/domain/weekday.dart';
 import 'package:forma/features/today/domain/today_summary.dart';
@@ -63,12 +64,13 @@ void main() {
       expect(next.on, DateTime(2026, 12, 18));
       expect(next.session.key, fullBodyA);
       expect(next.exerciseCount, 6);
-      expect(next.primaryGroups, [MuscleGroup.legs, MuscleGroup.back]);
-      expect(next.secondaryGroups, hasLength(2));
-      expect(next.secondaryGroups.first, MuscleGroup.shoulders);
-      expect(next.secondaryGroups.any(next.primaryGroups.contains), isFalse);
-      expect(next.primaryMuscles, containsAll([Muscle.chest, Muscle.quads, Muscle.abs]));
-      expect(next.secondaryMuscles.any(next.primaryMuscles.contains), isFalse);
+      final muscles = next.muscles;
+      expect(muscles.primaryGroups, [MuscleGroup.legs, MuscleGroup.back]);
+      expect(muscles.secondaryGroups, hasLength(2));
+      expect(muscles.secondaryGroups.first, MuscleGroup.shoulders);
+      expect(muscles.secondaryGroups.any(muscles.primaryGroups.contains), isFalse);
+      expect(muscles.primaryMuscles, containsAll([Muscle.chest, Muscle.quads, Muscle.abs]));
+      expect(muscles.secondaryMuscles.any(muscles.primaryMuscles.contains), isFalse);
     });
 
     test('pozele lunare: 1 ianuarie, peste 14 zile', () {
@@ -103,6 +105,13 @@ void main() {
       expect(summary.week[Weekday.friday.index].done, isFalse);
       expect(summary.next!.on, DateTime(2026, 12, 18));
     });
+  });
+
+  test('grupele: doar cele lucrate; o sesiune cu o singură grupă nu are a doua linie', () {
+    final abs = SessionMuscles([ExerciseCatalog.byId(ExerciseId.deadBug)]);
+    expect(abs.primaryGroups, [MuscleGroup.abs]);
+    expect(abs.secondaryGroups, isNot(contains(MuscleGroup.abs)));
+    expect(SessionMuscles(const []).primaryGroups, isEmpty);
   });
 
   group('seria de săptămâni', () {

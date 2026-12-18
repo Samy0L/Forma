@@ -711,7 +711,6 @@
     }
   },
   "planSaveAndStart": "Salvează și începe",
-  "todayPlaceholderBody": "Ecranul Azi vine în etapa următoare.",
   "tabPlaceholderBody": "Ecranul vine într-o etapă următoare.",
   "debugResetData": "Resetează datele (versiunea de test)",
   "dataLossNotice": "Nu am putut citi datele salvate, așa că am pornit de la zero.",
@@ -762,7 +761,6 @@
     }
   },
   "captureTimerOffShort": "Oprit",
-  "todayPlanSaved": "Planul tău e salvat.",
   "galleryTitle": "Galerie componente",
   "galleryBackgroundLabel": "Fundal",
   "galleryLightBackground": "Fundal deschis",
@@ -811,5 +809,126 @@
   "galleryChatOwnText": "Eu merg, pe la 10. Sunt în săptămâna 3 din plan.",
   "galleryActivityName": "Mara P.",
   "galleryRecordsInDecember": "Recorduri în decembrie",
-  "galleryLastRecord": "ultimul: presă piept 20 kg"
+  "galleryLastRecord": "ultimul: presă piept 20 kg",
+  "todayGreeting": "Salut!",
+  "todayWeekLabel": "Săptămâna aceasta",
+  "todayDayDone": "{day}, făcut",
+  "@todayDayDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "todayDayToday": "{day}, azi",
+  "@todayDayToday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "todayDayTodayDone": "{day}, azi, făcut",
+  "@todayDayTodayDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "todayWhenToday": "Azi",
+  "todayWhenTomorrow": "Mâine",
+  "todayWhenYesterday": "Ieri",
+  "todayCardMeta": "{when} · {length} · {profile}",
+  "@todayCardMeta": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      },
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "todayExercisesWarmup": "{count, plural, one{1 exercițiu + încălzire} few{{count} exerciții + încălzire} other{{count} de exerciții + încălzire}}",
+  "@todayExercisesWarmup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayExercisesDone": "{done} din {total} exerciții făcute",
+  "@todayExercisesDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todayContinue": "Continuă antrenamentul",
+  "todayEndWorkout": "Încheie antrenamentul",
+  "sessionMusclesLabel": "Mușchii lucrați: {muscles}",
+  "@sessionMusclesLabel": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "todayRecordsIn": "Recorduri în {month}",
+  "@todayRecordsIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "todayLastRecord": "ultimul: {record}",
+  "@todayLastRecord": {
+    "placeholders": {
+      "record": {
+        "type": "String"
+      }
+    }
+  },
+  "todayNoRecords": "încă niciunul",
+  "todayPhotosIn": "{days, plural, one{Pozele lunare, mâine} few{Pozele lunare, peste {days} zile} other{Pozele lunare, peste {days} de zile}}",
+  "@todayPhotosIn": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "todayPhotosToday": "Pozele lunare, azi",
+  "todayPhotosDate": "{date} · doar tu le vezi",
+  "@todayPhotosDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "historyLossNotice": "Nu am putut citi istoricul antrenamentelor, așa că a pornit de la zero.",
+  "secondsShort": "{seconds} s",
+  "@secondsShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "muscleGroupLegs": "picioare",
+  "muscleGroupBack": "spate",
+  "muscleGroupChest": "piept",
+  "muscleGroupShoulders": "umeri",
+  "muscleGroupArms": "brațe",
+  "muscleGroupAbs": "abdomen"
 }

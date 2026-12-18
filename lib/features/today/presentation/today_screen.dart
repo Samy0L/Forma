@@ -1,0 +1,503 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/data_loss_notice.dart';
+import '../../../app/router.dart';
+import '../../../core/theme/theme.dart';
+import '../../../core/time/clock.dart';
+import '../../../core/widgets/widgets.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../plan/domain/exercise_catalog.dart';
+import '../../plan/domain/saved_plan.dart';
+import '../../plan/domain/weekday.dart';
+import '../../plan/presentation/plan_l10n.dart';
+import '../../plan/presentation/saved_plan_controller.dart';
+import '../../workout/domain/workout_log.dart';
+import '../../workout/presentation/workout_history_controller.dart';
+import '../domain/today_summary.dart';
+import 'today_l10n.dart';
+import 'today_providers.dart';
+
+/// Azi (Azi.dc.html): salutul, seria de săptămâni, săptămâna curentă, cardul antrenamentului,
+/// recordurile și reminderul pentru poze.
+class TodayScreen extends ConsumerStatefulWidget {
+  const TodayScreen({super.key});
+
+  @override
+  ConsumerState<TodayScreen> createState() => _TodayScreenState();
+}
+
+class _TodayScreenState extends ConsumerState<TodayScreen> {
+  /// Istoricul era stricat și a pornit gol: spunem o singură dată de ce.
+  late final bool _showDataLoss = ref.read(dataLossNoticeProvider).take();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final summary = ref.watch(todaySummaryProvider);
+    final saved = ref.watch(savedPlanProvider);
+    // Fără plan, routerul duce la Bun venit.
+    if (summary == null || saved == null) return const SizedBox.shrink();
+
+    final card = _workoutCard(context, l10n, summary, saved);
+    return ScreenLayout(
+      horizontalPadding: AppSpacing.pageTabs,
+      children: [
+        _Header(summary: summary),
+        const SizedBox(height: AppSpacing.s18),
+        _WeekStrip(week: summary.week),
+        if (_showDataLoss) ...[
+          const SizedBox(height: AppSpacing.s16),
+          Semantics(
+            liveRegion: true,
+            child: InlineNote(icon: AppIcons.alert, text: l10n.historyLossNotice),
+          ),
+        ],
+        if (card != null) ...[const SizedBox(height: AppSpacing.s16), card],
+        const SizedBox(height: AppSpacing.s12),
+        _StatCards(summary: summary),
+        if (summary.photoReminder != null) ...[
+          const SizedBox(height: AppSpacing.s8),
+          _PhotosCard(summary: summary),
+        ],
+      ],
+    );
+  }
+
+  /// Antrenamentul neterminat, altfel sesiunea de azi sau următoarea.
+  Widget? _workoutCard(BuildContext context, AppLocalizations l10n, TodaySummary summary, SavedPlan saved) {
+    String meta(DateTime day) => l10n.todayCardMeta(
+      _when(l10n, summary.today, day),
+      sessionLengthLabel(l10n, saved.input.sessionLength),
+      profileLabel(l10n, saved.input.profile),
+    );
+
+    final open = summary.open;
+    if (open != null) {
+      final done = open.exercises.where((e) => e.isDone).length;
+      return _WorkoutCard(
+        eyebrow: meta(open.startedAt),
+        title: open.session.label(l10n),
+        muscles: SessionMuscles([for (final e in open.exercises) ExerciseCatalog.byId(e.exercise)]),
+        isToday: dateOnly(open.startedAt) == summary.today,
+        detail: l10n.todayExercisesDone(done, open.exercises.length),
+        action: l10n.todayContinue,
+        onAction: () => context.push(AppRoutes.workout),
+        link: l10n.todayEndWorkout,
+        onLink: () => _end(open),
+      );
+    }
+
+    final next = summary.next;
+    if (next == null) return null;
+    return _WorkoutCard(
+      eyebrow: meta(next.on),
+      title: next.session.schedule.label(l10n),
+      muscles: next.muscles,
+      isToday: next.on == summary.today,
+      detail: l10n.todayExercisesWarmup(next.exerciseCount),
+      action: l10n.workoutStart,
+      onAction: () => context.push(AppRoutes.startWorkout(next.session.day)),
+      link: l10n.workoutSeeExercises,
+      onLink: next.session.exercises.isEmpty
+          ? null
+          : () => context.push(AppRoutes.exerciseOf(next.session.exercises.first.exercise.id, day: next.session.day)),
+    );
+  }
+
+  void _end(WorkoutLog open) => ref.read(workoutHistoryProvider.notifier).end(open.id);
+
+  /// „Azi”, „Mâine”, „Ieri” sau ziua săptămânii.
+  static String _when(AppLocalizations l10n, DateTime today, DateTime day) =>
+      switch (daysBetween(today, day)) {
+        0 => l10n.todayWhenToday,
+        1 => l10n.todayWhenTomorrow,
+        -1 => l10n.todayWhenYesterday,
+        _ => Weekday.of(day).label(l10n),
+      };
+}
+
+/// Data, „Salut!” și pastila cu seria de săptămâni.
+class _Header extends StatelessWidget {
+  const _Header({required this.summary});
+
+  final TodaySummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(longDate(l10n, summary.today), style: AppTypography.inter(size: 14).withColor(p.text2)),
+              const SizedBox(height: AppSpacing.s2),
+              Semantics(
+                header: true,
+                child: Text(l10n.todayGreeting.toUpperCase(), style: AppTypography.displayHero.withColor(p.text)),
+              ),
+            ],
+          ),
+        ),
+        if (summary.streakWeeks > 0) ...[
+          const SizedBox(width: AppSpacing.s12),
+          AppPill(
+            label: l10n.streakWeeks(summary.streakWeeks),
+            icon: AppIcons.flame,
+            variant: AppPillVariant.filled,
+            size: AppPillSize.lg,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Lu … Du: zilele făcute bifate, azi cu contur.
+class _WeekStrip extends StatelessWidget {
+  const _WeekStrip({required this.week});
+
+  final List<WeekDayMark> week;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      container: true,
+      label: l10n.todayWeekLabel,
+      child: Row(
+        children: [
+          for (final (i, mark) in week.indexed) ...[
+            if (i > 0) const SizedBox(width: AppSpacing.s6),
+            Expanded(child: _DayCell(mark: mark)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _DayCell extends StatelessWidget {
+  const _DayCell({required this.mark});
+
+  final WeekDayMark mark;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final day = mark.day.label(l10n);
+    final semantics = switch ((mark.isToday, mark.done)) {
+      (true, true) => l10n.todayDayTodayDone(day),
+      (true, false) => l10n.todayDayToday(day),
+      (false, true) => l10n.todayDayDone(day),
+      (false, false) => day,
+    };
+    final dot = mark.done ? p.text : (mark.isToday ? AppColors.volt : p.track);
+    return Semantics(
+      container: true,
+      label: semantics,
+      excludeSemantics: true,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 58),
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.s6),
+        decoration: BoxDecoration(
+          color: mark.isToday ? p.surface : null,
+          borderRadius: AppRadii.circular(AppRadii.control),
+          border: Border.all(color: mark.isToday ? p.text : p.line, width: mark.isToday ? 2 : 1),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              mark.day.short(l10n),
+              maxLines: 1,
+              style: AppTypography.microStrong.withColor(mark.done || mark.isToday ? p.text : p.text3),
+            ),
+            const SizedBox(height: 5),
+            Container(
+              width: 20,
+              height: 20,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+              child: mark.done ? AppIcon(AppIcons.check, size: 11, color: p.background, strokeWidth: 4) : null,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Cardul închis: ziua, sesiunea, mușchii, harta corpului și „Începe antrenamentul”.
+class _WorkoutCard extends StatelessWidget {
+  const _WorkoutCard({
+    required this.eyebrow,
+    required this.title,
+    required this.muscles,
+    required this.isToday,
+    required this.detail,
+    required this.action,
+    required this.onAction,
+    required this.link,
+    required this.onLink,
+  });
+
+  final String eyebrow;
+  final String title;
+  final SessionMuscles muscles;
+  final bool isToday;
+
+  /// „6 exerciții + încălzire” sau „2 din 6 exerciții făcute”.
+  final String detail;
+  final String action;
+  final VoidCallback onAction;
+  final String link;
+  final VoidCallback? onLink;
+
+  /// Harta corpului: 88 ca în design; 72 pe ecranele înguste, ca titlul să aibă loc.
+  static const double _bodyWidth = 88;
+  static const double _bodyWidthNarrow = 72;
+  static const double _narrowCard = 280;
+
+  /// Lățimile din design: titlul 200, liniile de mușchi 190.
+  static const double _titleWidth = 200;
+  static const double _linesWidth = 190;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final primary = muscles.primaryGroups;
+    final secondary = muscles.secondaryGroups;
+    final all = [...primary, ...secondary].map((g) => g.label(l10n)).join(', ');
+    return AppHeroCard(
+      child: Builder(
+        builder: (context) {
+          final p = context.palette;
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              // Textul nu intră sub harta corpului (pe ecranele înguste se rupe pe mai multe rânduri).
+              final bodyWidth = constraints.maxWidth < _narrowCard ? _bodyWidthNarrow : _bodyWidth;
+              final room = constraints.maxWidth - bodyWidth - AppSpacing.s8;
+              final lineStyle = AppTypography.inter(size: 14).withColor(p.text2);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Stack(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: room,
+                            child: Text(eyebrow.toUpperCase(), style: AppTypography.eyebrowSmall.withColor(p.text3)),
+                          ),
+                          const SizedBox(height: AppSpacing.s8),
+                          SizedBox(
+                            width: math.min(_titleWidth, room),
+                            child: Semantics(
+                              header: true,
+                              child: Text(
+                                _keepLastWordTogether(title.toUpperCase()),
+                                style: AppTypography.displayToday.withColor(p.text),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.s12),
+                          SizedBox(
+                            width: math.min(_linesWidth, room),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (primary.isNotEmpty) ...[
+                                  _LegendLine(color: AppColors.muscle, text: muscleGroupsLine(l10n, primary)),
+                                  const SizedBox(height: AppSpacing.s6),
+                                ],
+                                if (secondary.isNotEmpty) ...[
+                                  _LegendLine(color: AppColors.muscleSoft, text: muscleGroupsLine(l10n, secondary)),
+                                  const SizedBox(height: AppSpacing.s6),
+                                ],
+                                const SizedBox(height: AppSpacing.s4),
+                                Text(detail, style: lineStyle),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      Positioned(
+                        top: AppSpacing.s2,
+                        right: AppSpacing.s2,
+                        child: BodyMap(
+                          width: bodyWidth,
+                          semanticLabel: isToday ? l10n.todayMusclesLabel(all) : l10n.sessionMusclesLabel(all),
+                          primary: muscles.primaryMuscles,
+                          secondary: muscles.secondaryMuscles,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.s18),
+                  PrimaryButton.centered(
+                    label: action,
+                    icon: AppIcons.play,
+                    size: PrimaryButtonSize.compact,
+                    onPressed: onAction,
+                  ),
+                  const SizedBox(height: AppSpacing.s4),
+                  GhostLink(label: link, compact: true, onPressed: onLink),
+                ],
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// „CORP ÎNTREG B” se rupe „CORP / ÎNTREG B”, nu „CORP ÎNTREG / B”: ultimul cuvânt rămâne
+/// lângă cel dinainte (spațiu care nu se rupe).
+String _keepLastWordTogether(String text) {
+  final i = text.lastIndexOf(' ');
+  return i <= 0 ? text : '${text.substring(0, i)}\u00A0${text.substring(i + 1)}';
+}
+
+/// Pătrățel colorat (mușchi principal / secundar) + „Picioare, spate”.
+class _LegendLine extends StatelessWidget {
+  const _LegendLine({required this.color, required this.text});
+
+  final Color color;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, borderRadius: AppRadii.circular(2)),
+        ),
+        const SizedBox(width: AppSpacing.s8),
+        Flexible(child: Text(text, style: AppTypography.inter(size: 14).withColor(context.palette.text2))),
+      ],
+    );
+  }
+}
+
+/// „Recorduri în decembrie” și „Antrenamente 9 / 12”. Duc la Progres.
+class _StatCards extends StatelessWidget {
+  const _StatCards({required this.summary});
+
+  final TodaySummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final last = summary.lastRecord;
+    void openProgress() => context.go(AppRoutes.progress);
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: _StatCard(
+              onTap: openProgress,
+              child: StatBlock(
+                label: l10n.todayRecordsIn(monthName(l10n, summary.today)),
+                value: '${summary.recordsThisMonth}',
+                caption: last == null ? l10n.todayNoRecords : l10n.todayLastRecord(recordLabel(l10n, last)),
+              ),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.s8),
+          Expanded(
+            child: _StatCard(
+              onTap: openProgress,
+              child: StatBlock(
+                label: l10n.statWorkouts,
+                value: '${summary.workoutsLast4Weeks}',
+                suffix: l10n.statOutOf(summary.plannedLast4Weeks),
+                suffixMuted: true,
+                caption: l10n.statLastFourWeeks,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  const _StatCard({required this.onTap, required this.child});
+
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Pressable(onTap: onTap, child: AppCard(child: child));
+}
+
+/// „Pozele lunare, peste 14 zile · 1 ianuarie · doar tu le vezi”. Duce la Progres.
+class _PhotosCard extends StatelessWidget {
+  const _PhotosCard({required this.summary});
+
+  final TodaySummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final days = summary.daysToPhotos!;
+    return Pressable(
+      onTap: () => context.go(AppRoutes.progress),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 60),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14, vertical: AppSpacing.s8),
+        decoration: BoxDecoration(
+          borderRadius: AppRadii.circular(AppRadii.card),
+          border: Border.all(color: p.line),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: p.track, borderRadius: AppRadii.circular(AppRadii.innerLarge)),
+              child: AppIcon(AppIcons.camera, size: 20, color: p.text, strokeWidth: 1.8),
+            ),
+            const SizedBox(width: AppSpacing.s12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    days == 0 ? l10n.todayPhotosToday : l10n.todayPhotosIn(days),
+                    style: AppTypography.bodyStrong.withColor(p.text),
+                  ),
+                  Text(
+                    l10n.todayPhotosDate(dayAndMonth(l10n, summary.photoReminder!)),
+                    style: AppTypography.inter(size: 13).withColor(p.text2),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSpacing.s12),
+            AppIcon(AppIcons.chevronRight, size: 18, color: p.text, strokeWidth: 2),
+          ],
+        ),
+      ),
+    );
+  }
+}

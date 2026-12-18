@@ -1162,9 +1162,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get planSaveAndStart => 'Salvează și începe';
 
   @override
-  String get todayPlaceholderBody => 'Ecranul Azi vine în etapa următoare.';
-
-  @override
   String get tabPlaceholderBody => 'Ecranul vine într-o etapă următoare.';
 
   @override
@@ -1296,9 +1293,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get captureTimerOffShort => 'Oprit';
-
-  @override
-  String get todayPlanSaved => 'Planul tău e salvat.';
 
   @override
   String get galleryTitle => 'Galerie componente';
@@ -1450,4 +1444,127 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get galleryLastRecord => 'ultimul: presă piept 20 kg';
+
+  @override
+  String get todayGreeting => 'Salut!';
+
+  @override
+  String get todayWeekLabel => 'Săptămâna aceasta';
+
+  @override
+  String todayDayDone(String day) {
+    return '$day, făcut';
+  }
+
+  @override
+  String todayDayToday(String day) {
+    return '$day, azi';
+  }
+
+  @override
+  String todayDayTodayDone(String day) {
+    return '$day, azi, făcut';
+  }
+
+  @override
+  String get todayWhenToday => 'Azi';
+
+  @override
+  String get todayWhenTomorrow => 'Mâine';
+
+  @override
+  String get todayWhenYesterday => 'Ieri';
+
+  @override
+  String todayCardMeta(String when, String length, String profile) {
+    return '$when · $length · $profile';
+  }
+
+  @override
+  String todayExercisesWarmup(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de exerciții + încălzire',
+      few: '$count exerciții + încălzire',
+      one: '1 exercițiu + încălzire',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String todayExercisesDone(int done, int total) {
+    return '$done din $total exerciții făcute';
+  }
+
+  @override
+  String get todayContinue => 'Continuă antrenamentul';
+
+  @override
+  String get todayEndWorkout => 'Încheie antrenamentul';
+
+  @override
+  String sessionMusclesLabel(String muscles) {
+    return 'Mușchii lucrați: $muscles';
+  }
+
+  @override
+  String todayRecordsIn(String month) {
+    return 'Recorduri în $month';
+  }
+
+  @override
+  String todayLastRecord(String record) {
+    return 'ultimul: $record';
+  }
+
+  @override
+  String get todayNoRecords => 'încă niciunul';
+
+  @override
+  String todayPhotosIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Pozele lunare, peste $days de zile',
+      few: 'Pozele lunare, peste $days zile',
+      one: 'Pozele lunare, mâine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayPhotosToday => 'Pozele lunare, azi';
+
+  @override
+  String todayPhotosDate(String date) {
+    return '$date · doar tu le vezi';
+  }
+
+  @override
+  String get historyLossNotice =>
+      'Nu am putut citi istoricul antrenamentelor, așa că a pornit de la zero.';
+
+  @override
+  String secondsShort(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get muscleGroupLegs => 'picioare';
+
+  @override
+  String get muscleGroupBack => 'spate';
+
+  @override
+  String get muscleGroupChest => 'piept';
+
+  @override
+  String get muscleGroupShoulders => 'umeri';
+
+  @override
+  String get muscleGroupArms => 'brațe';
+
+  @override
+  String get muscleGroupAbs => 'abdomen';
 }

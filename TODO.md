@@ -22,8 +22,10 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 ## Amânate
 
 - [x] **Testarea pe un telefon Android** cu camera reală: fluxul Bun venit → Plan merge (testat pe 18.12.2026).
-- [ ] **Etapa 3: salvarea locală** a răspunsurilor din onboarding și a planului (acum stau doar în memorie).
-- [ ] **Etapa 3: ecranul Azi**, care înlocuiește ecranul temporar `/today`. Textul „5 exerciții” din design e greșit: regula e 45 min → 6 exerciții.
+- [x] **Etapa 3: salvarea locală** a planului și a istoricului (fișiere JSON în folderul aplicației).
+- [x] **Etapa 3: ecranul Azi**, în locul ecranului temporar `/today`. Numărul de exerciții vine din plan (45 min → 6, nu „5” ca în design).
+- [ ] **Etapa 4: cardurile de pe Azi** (recorduri, antrenamente, pozele lunare) duc acum la tabul Progres temporar; pozele vor duce la Comparator.
+- [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
 - [ ] **Etapa 3: playerul și Înlocuire**, care folosesc mușchii principali/secundari și tempo-ul din `ExerciseCatalog`.
 - [ ] **Etapa 4: stocarea criptată a pozelor de start**, deschise doar cu Face ID sau amprentă (acum stau doar în memorie).
 - [ ] **Etapa 4: permisiunile de locație și notificări** (cu `permission_handler`), inclusiv reminderul lunar pentru poze.
