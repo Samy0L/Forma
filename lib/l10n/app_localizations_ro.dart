@@ -1567,4 +1567,806 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get muscleGroupAbs => 'abdomen';
+
+  @override
+  String exerciseIndex(String index, String total) {
+    return '$index / $total';
+  }
+
+  @override
+  String exerciseEyebrow(String muscle, String gear, String position) {
+    return '$muscle · $gear · $position';
+  }
+
+  @override
+  String get exercisePrimary => 'Principal';
+
+  @override
+  String get exerciseSecondary => 'Secundar';
+
+  @override
+  String exerciseRest(int seconds) {
+    return 'pauză $seconds s';
+  }
+
+  @override
+  String get exerciseMistakeLabel => 'Greșeală frecventă:';
+
+  @override
+  String get exerciseStartSet => 'Începe seria';
+
+  @override
+  String get exerciseStepsLabel => 'Pașii';
+
+  @override
+  String get playerDoseCaptionHold => 'Serii × secunde';
+
+  @override
+  String playerSilhouetteDescription(String muscles) {
+    return 'Silueta cu mușchii lucrați evidențiați: $muscles.';
+  }
+
+  @override
+  String get positionStanding => 'în picioare';
+
+  @override
+  String get positionSeated => 'așezat';
+
+  @override
+  String get positionLying => 'culcat';
+
+  @override
+  String get positionFaceDown => 'pe burtă';
+
+  @override
+  String get positionPlank => 'în sprijin';
+
+  @override
+  String get positionSide => 'pe o parte';
+
+  @override
+  String get positionAllFours => 'în patru labe';
+
+  @override
+  String get positionKneeling => 'pe un genunchi';
+
+  @override
+  String get positionBenchSupported => 'sprijinit pe bancă';
+
+  @override
+  String get positionBentOver => 'aplecat';
+
+  @override
+  String get muscleShoulders => 'umeri (deltoid)';
+
+  @override
+  String get muscleChest => 'piept';
+
+  @override
+  String get muscleBiceps => 'biceps';
+
+  @override
+  String get muscleTriceps => 'triceps';
+
+  @override
+  String get muscleForearms => 'antebrațe';
+
+  @override
+  String get muscleAbs => 'abdomen';
+
+  @override
+  String get muscleUpperBack => 'spatele de sus';
+
+  @override
+  String get muscleLowerBack => 'zona lombară';
+
+  @override
+  String get muscleGlutes => 'fesieri';
+
+  @override
+  String get muscleHips => 'șolduri';
+
+  @override
+  String get muscleQuads => 'cvadriceps';
+
+  @override
+  String get muscleHamstrings => 'ischiogambieri';
+
+  @override
+  String get muscleCalves => 'gambe';
+
+  @override
+  String get cueExhaleOnPush => 'Expiră când\nîmpingi';
+
+  @override
+  String get cueControlDown => 'Coboară\ncontrolat';
+
+  @override
+  String get cueShoulderBladesBack => 'Strânge\nomoplații';
+
+  @override
+  String get cueChestUp => 'Pieptul\nsus';
+
+  @override
+  String get cueBackStraight => 'Spatele\ndrept';
+
+  @override
+  String get cueCoreTight => 'Abdomenul\nstrâns';
+
+  @override
+  String get cueKneesOverToes => 'Genunchii spre\nvârfuri';
+
+  @override
+  String get cueHipsBack => 'Șoldurile\nspre spate';
+
+  @override
+  String get cueSqueezeGlutes => 'Strânge\nfesierii';
+
+  @override
+  String get cueElbowsStill => 'Coatele\nnemișcate';
+
+  @override
+  String get cuePullElbows => 'Trage cu\ncoatele';
+
+  @override
+  String get cueShouldersDown => 'Umerii\njos';
+
+  @override
+  String get cueBreatheSteady => 'Respiră\nconstant';
+
+  @override
+  String get cueHipsLevel => 'Șoldurile\nîn linie';
+
+  @override
+  String get cueSlowAndSmooth => 'Lent și\nfluid';
+
+  @override
+  String get cueHeelsDown => 'Călcâiele\npe sol';
+
+  @override
+  String get cuePauseAtTop => 'Pauză\nscurtă sus';
+
+  @override
+  String get cueLowerBackDown => 'Zona lombară\nlipită de sol';
+
+  @override
+  String get cueStretchNoPain => 'Întinde fără\ndurere';
+
+  @override
+  String get guideMachineChestPressStep1 =>
+      'Reglează scaunul astfel încât mânerele să fie la nivelul pieptului.';
+
+  @override
+  String get guideMachineChestPressStep2 =>
+      'Împinge mânerele înainte într-o secundă, fără să blochezi coatele.';
+
+  @override
+  String get guideMachineChestPressStep3 =>
+      'Revino controlat în 2 secunde, până simți o întindere ușoară în piept.';
+
+  @override
+  String get guideMachineChestPressMistake =>
+      'ridici umerii spre urechi. Ține-i jos, lipiți de spătar.';
+
+  @override
+  String get guideDumbbellBenchPressStep1 =>
+      'Culcă-te pe bancă, cu tălpile pe sol și ganterele deasupra pieptului.';
+
+  @override
+  String get guideDumbbellBenchPressStep2 =>
+      'Coboară controlat până când coatele ajung puțin sub nivelul băncii.';
+
+  @override
+  String get guideDumbbellBenchPressStep3 =>
+      'Împinge înapoi în sus, aducând ganterele ușor una spre alta.';
+
+  @override
+  String get guideDumbbellBenchPressMistake =>
+      'depărtezi coatele la 90° de corp. Ține-le la aproximativ 45°.';
+
+  @override
+  String get guideInclineDumbbellPressStep1 =>
+      'Reglează banca la 30–45° și sprijină bine spatele și capul.';
+
+  @override
+  String get guideInclineDumbbellPressStep2 =>
+      'Împinge ganterele în sus, deasupra umerilor, fără să le lovești.';
+
+  @override
+  String get guideInclineDumbbellPressStep3 =>
+      'Coboară controlat până la nivelul pieptului de sus.';
+
+  @override
+  String get guideInclineDumbbellPressMistake =>
+      'ridici fesele de pe bancă. Ține-le lipite și tălpile pe sol.';
+
+  @override
+  String get guideCableChestPressStep1 =>
+      'Stai cu spatele la aparat, cu un picior în față, și ține mânerele la piept.';
+
+  @override
+  String get guideCableChestPressStep2 =>
+      'Împinge înainte până aproape de brațe întinse, fără să blochezi coatele.';
+
+  @override
+  String get guideCableChestPressStep3 =>
+      'Revino controlat, cu mâinile la nivelul pieptului.';
+
+  @override
+  String get guideCableChestPressMistake =>
+      'te apleci mult în față. Stai drept, cu abdomenul strâns.';
+
+  @override
+  String get guideDumbbellFloorPressStep1 =>
+      'Culcă-te pe spate, cu genunchii îndoiți și ganterele deasupra pieptului.';
+
+  @override
+  String get guideDumbbellFloorPressStep2 =>
+      'Coboară până când brațele ating ușor solul.';
+
+  @override
+  String get guideDumbbellFloorPressStep3 =>
+      'Împinge înapoi în sus, fără să blochezi coatele.';
+
+  @override
+  String get guideDumbbellFloorPressMistake =>
+      'lași brațele să cadă pe sol. Coboară lent și atinge-l ușor.';
+
+  @override
+  String get guidePushUpStep1 =>
+      'Sprijină mâinile puțin mai larg decât umerii; genunchii pot sta pe sol.';
+
+  @override
+  String get guidePushUpStep2 =>
+      'Coboară pieptul spre sol, cu corpul în linie dreaptă.';
+
+  @override
+  String get guidePushUpStep3 => 'Împinge înapoi în sus, expirând.';
+
+  @override
+  String get guidePushUpMistake =>
+      'lași șoldurile să cadă. Strânge abdomenul și fesierii.';
+
+  @override
+  String get guideCableFlyStep1 =>
+      'Prinde mânerele cu coatele ușor îndoite și fă un pas în față.';
+
+  @override
+  String get guideCableFlyStep2 =>
+      'Adu mâinile în fața pieptului, ca și cum ai îmbrățișa un copac.';
+
+  @override
+  String get guideCableFlyStep3 =>
+      'Revino controlat, până simți o întindere ușoară în piept.';
+
+  @override
+  String get guideCableFlyMistake =>
+      'îndoi și întinzi coatele. Păstrează-le la același unghi tot timpul.';
+
+  @override
+  String get guideMachineShoulderPressStep1 =>
+      'Reglează scaunul astfel încât mânerele să fie la nivelul umerilor.';
+
+  @override
+  String get guideMachineShoulderPressStep2 =>
+      'Împinge în sus până aproape de brațe întinse.';
+
+  @override
+  String get guideMachineShoulderPressStep3 =>
+      'Coboară controlat până la nivelul urechilor.';
+
+  @override
+  String get guideMachineShoulderPressMistake =>
+      'te desprinzi de spătar și arcuiești spatele. Ține spatele lipit.';
+
+  @override
+  String get guideDumbbellShoulderPressStep1 =>
+      'Ține ganterele la nivelul urechilor, cu coatele sub încheieturi.';
+
+  @override
+  String get guideDumbbellShoulderPressStep2 =>
+      'Împinge deasupra capului într-o secundă, până aproape de vertical.';
+
+  @override
+  String get guideDumbbellShoulderPressStep3 =>
+      'Coboară controlat în 2 secunde, până la 90° la cot.';
+
+  @override
+  String get guideDumbbellShoulderPressMistake =>
+      'arcuiești spatele. Strânge abdomenul.';
+
+  @override
+  String get guideDumbbellLateralRaiseStep1 =>
+      'Stai drept, cu ganterele lângă corp și coatele ușor îndoite.';
+
+  @override
+  String get guideDumbbellLateralRaiseStep2 =>
+      'Ridică brațele lateral până la nivelul umerilor.';
+
+  @override
+  String get guideDumbbellLateralRaiseStep3 =>
+      'Coboară lent, fără să lași ganterele să cadă.';
+
+  @override
+  String get guideDumbbellLateralRaiseMistake =>
+      'balansezi corpul ca să ridici greutatea. Alege gantere mai ușoare.';
+
+  @override
+  String get guideSeatedCableRowStep1 =>
+      'Stai cu spatele drept, cu genunchii ușor îndoiți și brațele întinse în față.';
+
+  @override
+  String get guideSeatedCableRowStep2 =>
+      'Trage mânerul spre abdomen, strângând omoplații.';
+
+  @override
+  String get guideSeatedCableRowStep3 =>
+      'Revino controlat până la brațe întinse, fără să te apleci în față.';
+
+  @override
+  String get guideSeatedCableRowMistake =>
+      'te lași pe spate ca să tragi. Mișcă doar brațele și omoplații.';
+
+  @override
+  String get guideMachineRowStep1 =>
+      'Reglează pieptarul astfel încât să ajungi la mânere cu brațele întinse.';
+
+  @override
+  String get guideMachineRowStep2 =>
+      'Trage mânerele spre tine, ducând coatele pe lângă corp.';
+
+  @override
+  String get guideMachineRowStep3 =>
+      'Revino controlat, lăsând omoplații să se depărteze.';
+
+  @override
+  String get guideMachineRowMistake =>
+      'ridici umerii spre urechi. Ține-i jos în timp ce tragi.';
+
+  @override
+  String get guideOneArmDumbbellRowStep1 =>
+      'Sprijină o mână și un genunchi pe bancă, cu spatele drept.';
+
+  @override
+  String get guideOneArmDumbbellRowStep2 =>
+      'Trage gantera spre șold, cu cotul aproape de corp.';
+
+  @override
+  String get guideOneArmDumbbellRowStep3 =>
+      'Coboară controlat până la braț întins. Schimbă brațul.';
+
+  @override
+  String get guideOneArmDumbbellRowMistake =>
+      'rotești trunchiul ca să ridici gantera. Ține umerii paraleli cu solul.';
+
+  @override
+  String get guideBarbellRowStep1 =>
+      'Apleacă-te din șolduri, cu spatele drept și genunchii ușor îndoiți.';
+
+  @override
+  String get guideBarbellRowStep2 =>
+      'Trage bara spre partea de jos a abdomenului.';
+
+  @override
+  String get guideBarbellRowStep3 => 'Coboară controlat până la brațe întinse.';
+
+  @override
+  String get guideBarbellRowMistake =>
+      'rotunjești spatele. Ține pieptul sus și alege o greutate mai mică.';
+
+  @override
+  String get guideProneYRaiseStep1 =>
+      'Culcă-te pe burtă, cu brațele întinse în față, în formă de Y.';
+
+  @override
+  String get guideProneYRaiseStep2 =>
+      'Ridică brațele de pe sol, strângând omoplații.';
+
+  @override
+  String get guideProneYRaiseStep3 => 'Coboară lent înapoi.';
+
+  @override
+  String get guideProneYRaiseMistake =>
+      'ridici capul și arcuiești gâtul. Privește în jos, spre sol.';
+
+  @override
+  String get guideCableFacePullStep1 =>
+      'Prinde funia, cu scripetele reglat la nivelul feței.';
+
+  @override
+  String get guideCableFacePullStep2 =>
+      'Trage funia spre față, depărtând mâinile și ținând coatele sus.';
+
+  @override
+  String get guideCableFacePullStep3 =>
+      'Revino controlat până la brațe întinse.';
+
+  @override
+  String get guideCableFacePullMistake =>
+      'te lași pe spate ca să tragi. Stai drept și mișcă doar brațele.';
+
+  @override
+  String get guideMachineLatPulldownStep1 =>
+      'Fixează genunchii sub pernă și prinde bara puțin mai larg decât umerii.';
+
+  @override
+  String get guideMachineLatPulldownStep2 =>
+      'Trage bara spre partea de sus a pieptului, ducând coatele în jos.';
+
+  @override
+  String get guideMachineLatPulldownStep3 =>
+      'Revino controlat până la brațe întinse.';
+
+  @override
+  String get guideMachineLatPulldownMistake =>
+      'tragi bara la ceafă. Trage-o mereu prin fața capului.';
+
+  @override
+  String get guideCableLatPulldownStep1 =>
+      'Așază-te sub scripetele de sus și prinde bara puțin mai larg decât umerii.';
+
+  @override
+  String get guideCableLatPulldownStep2 =>
+      'Trage bara spre partea de sus a pieptului, cu pieptul sus.';
+
+  @override
+  String get guideCableLatPulldownStep3 =>
+      'Revino controlat, lăsând brațele să se întindă.';
+
+  @override
+  String get guideCableLatPulldownMistake =>
+      'te lași mult pe spate. Înclină-te doar puțin.';
+
+  @override
+  String get guideLegPressStep1 =>
+      'Pune tălpile pe platformă la lățimea umerilor, cu spatele lipit de spătar.';
+
+  @override
+  String get guideLegPressStep2 =>
+      'Împinge platforma până aproape de picioare întinse, fără să blochezi genunchii.';
+
+  @override
+  String get guideLegPressStep3 =>
+      'Coboară controlat cât poți fără să ridici fesele de pe scaun.';
+
+  @override
+  String get guideLegPressMistake =>
+      'lași genunchii să cadă spre interior. Ține-i în direcția vârfurilor.';
+
+  @override
+  String get guideGobletSquatStep1 =>
+      'Ține o ganteră vertical la piept, cu tălpile puțin mai larg decât umerii.';
+
+  @override
+  String get guideGobletSquatStep2 =>
+      'Coboară ca și cum te-ai așeza, cu pieptul sus.';
+
+  @override
+  String get guideGobletSquatStep3 => 'Ridică-te împingând prin toată talpa.';
+
+  @override
+  String get guideGobletSquatMistake =>
+      'ridici călcâiele de pe sol. Ține greutatea pe toată talpa.';
+
+  @override
+  String get guideChairSquatStep1 =>
+      'Stai în fața unui scaun stabil, cu tălpile la lățimea umerilor.';
+
+  @override
+  String get guideChairSquatStep2 =>
+      'Coboară controlat până atingi ușor scaunul cu fesele.';
+
+  @override
+  String get guideChairSquatStep3 => 'Ridică-te fără să te împingi cu mâinile.';
+
+  @override
+  String get guideChairSquatMistake =>
+      'te lași să cazi pe scaun. Coboară lent, până doar atingi scaunul.';
+
+  @override
+  String get guideDumbbellLungeStep1 =>
+      'Ține câte o ganteră în fiecare mână și fă un pas mare în față.';
+
+  @override
+  String get guideDumbbellLungeStep2 =>
+      'Coboară până când ambii genunchi sunt îndoiți la aproximativ 90°.';
+
+  @override
+  String get guideDumbbellLungeStep3 =>
+      'Împinge prin piciorul din față și revino. Schimbă piciorul.';
+
+  @override
+  String get guideDumbbellLungeMistake =>
+      'genunchiul din față trece mult peste vârf. Fă un pas mai lung.';
+
+  @override
+  String get guideBodyweightLungeStep1 =>
+      'Stai drept, cu mâinile pe șolduri, și fă un pas mare în față.';
+
+  @override
+  String get guideBodyweightLungeStep2 =>
+      'Coboară până când genunchiul din spate se apropie de sol.';
+
+  @override
+  String get guideBodyweightLungeStep3 =>
+      'Împinge prin piciorul din față și revino. Schimbă piciorul.';
+
+  @override
+  String get guideBodyweightLungeMistake =>
+      'te apleci în față. Ține trunchiul drept.';
+
+  @override
+  String get guideLegExtensionStep1 =>
+      'Reglează aparatul astfel încât perna să stea pe glezne.';
+
+  @override
+  String get guideLegExtensionStep2 =>
+      'Întinde picioarele într-o secundă, până aproape de drept.';
+
+  @override
+  String get guideLegExtensionStep3 => 'Coboară controlat în 2 secunde.';
+
+  @override
+  String get guideLegExtensionMistake =>
+      'ridici greutatea cu elan. Mișcă-te lent, cu o pauză scurtă sus.';
+
+  @override
+  String get guideLegCurlStep1 =>
+      'Reglează aparatul astfel încât perna să stea puțin deasupra călcâielor.';
+
+  @override
+  String get guideLegCurlStep2 => 'Îndoaie genunchii, trăgând perna spre fese.';
+
+  @override
+  String get guideLegCurlStep3 =>
+      'Revino controlat până aproape de picioare întinse.';
+
+  @override
+  String get guideLegCurlMistake =>
+      'ridici șoldurile de pe aparat. Ține-le lipite de pernă.';
+
+  @override
+  String get guideDumbbellRomanianDeadliftStep1 =>
+      'Ține ganterele în fața coapselor, cu genunchii ușor îndoiți.';
+
+  @override
+  String get guideDumbbellRomanianDeadliftStep2 =>
+      'Împinge șoldurile spre spate și coboară ganterele pe lângă picioare, cu spatele drept.';
+
+  @override
+  String get guideDumbbellRomanianDeadliftStep3 =>
+      'Ridică-te strângând fesierii, până ești drept.';
+
+  @override
+  String get guideDumbbellRomanianDeadliftMistake =>
+      'rotunjești spatele ca să cobori mai jos. Coboară doar cât îți rămâne spatele drept.';
+
+  @override
+  String get guideBarbellRomanianDeadliftStep1 =>
+      'Ține bara în fața coapselor, cu mâinile la lățimea umerilor.';
+
+  @override
+  String get guideBarbellRomanianDeadliftStep2 =>
+      'Împinge șoldurile spre spate și coboară bara pe lângă picioare, cu spatele drept.';
+
+  @override
+  String get guideBarbellRomanianDeadliftStep3 =>
+      'Ridică-te strângând fesierii, până ești drept.';
+
+  @override
+  String get guideBarbellRomanianDeadliftMistake =>
+      'îndepărtezi bara de picioare. Ține-o aproape de corp tot timpul.';
+
+  @override
+  String get guideGluteBridgeStep1 =>
+      'Culcă-te pe spate, cu genunchii îndoiți și tălpile pe sol.';
+
+  @override
+  String get guideGluteBridgeStep2 =>
+      'Ridică șoldurile strângând fesierii, până corpul e în linie de la umeri la genunchi.';
+
+  @override
+  String get guideGluteBridgeStep3 => 'Coboară lent înapoi.';
+
+  @override
+  String get guideGluteBridgeMistake =>
+      'arcuiești zona lombară sus. Oprește-te când corpul e în linie.';
+
+  @override
+  String get guideCalfRaiseStep1 =>
+      'Stai drept, cu tălpile la lățimea șoldurilor; te poți sprijini de un perete.';
+
+  @override
+  String get guideCalfRaiseStep2 => 'Ridică-te pe vârfuri cât de sus poți.';
+
+  @override
+  String get guideCalfRaiseStep3 => 'Coboară lent călcâiele înapoi.';
+
+  @override
+  String get guideCalfRaiseMistake =>
+      'sari în loc să te ridici. Mișcă-te lent, cu o pauză scurtă sus.';
+
+  @override
+  String get guideCableTricepsPushdownStep1 =>
+      'Prinde mânerul cu coatele lângă corp.';
+
+  @override
+  String get guideCableTricepsPushdownStep2 =>
+      'Împinge în jos până la brațe întinse.';
+
+  @override
+  String get guideCableTricepsPushdownStep3 =>
+      'Revino controlat, fără să miști coatele.';
+
+  @override
+  String get guideCableTricepsPushdownMistake =>
+      'îți duci coatele în față. Ține-le lipite de corp.';
+
+  @override
+  String get guideDumbbellKickbackStep1 =>
+      'Sprijină o mână pe bancă și ține brațul cu gantera lipit de corp, cu cotul îndoit.';
+
+  @override
+  String get guideDumbbellKickbackStep2 =>
+      'Întinde brațul spre spate, până e drept.';
+
+  @override
+  String get guideDumbbellKickbackStep3 =>
+      'Revino lent, mișcând doar antebrațul. Schimbă brațul.';
+
+  @override
+  String get guideDumbbellKickbackMistake =>
+      'balansezi brațul. Ține partea de sus a brațului nemișcată.';
+
+  @override
+  String get guideDumbbellCurlStep1 =>
+      'Stai drept, cu ganterele lângă corp și palmele spre înainte.';
+
+  @override
+  String get guideDumbbellCurlStep2 =>
+      'Îndoaie coatele și ridică ganterele spre umeri.';
+
+  @override
+  String get guideDumbbellCurlStep3 => 'Coboară lent până la brațe întinse.';
+
+  @override
+  String get guideDumbbellCurlMistake =>
+      'balansezi corpul ca să ridici. Ține coatele lângă corp.';
+
+  @override
+  String get guideCableCurlStep1 =>
+      'Prinde bara de la scripetele de jos, cu palmele în sus.';
+
+  @override
+  String get guideCableCurlStep2 => 'Îndoaie coatele și adu bara spre piept.';
+
+  @override
+  String get guideCableCurlStep3 => 'Coboară lent, fără să miști coatele.';
+
+  @override
+  String get guideCableCurlMistake =>
+      'îți duci coatele în față. Ține-le lângă corp.';
+
+  @override
+  String get guideBarbellCurlStep1 =>
+      'Prinde bara EZ pe porțiunile înclinate, cu palmele în sus.';
+
+  @override
+  String get guideBarbellCurlStep2 =>
+      'Îndoaie coatele și ridică bara spre piept.';
+
+  @override
+  String get guideBarbellCurlStep3 => 'Coboară lent până la brațe întinse.';
+
+  @override
+  String get guideBarbellCurlMistake =>
+      'te lași pe spate ca să ridici. Stai drept și alege o greutate mai mică.';
+
+  @override
+  String get guidePlankStep1 =>
+      'Sprijină antebrațele pe sol, cu coatele sub umeri.';
+
+  @override
+  String get guidePlankStep2 =>
+      'Întinde picioarele și ține corpul în linie dreaptă de la cap la călcâie.';
+
+  @override
+  String get guidePlankStep3 =>
+      'Respiră constant; oprește-te când nu mai poți păstra poziția.';
+
+  @override
+  String get guidePlankMistake =>
+      'lași șoldurile să cadă. Strânge abdomenul și fesierii.';
+
+  @override
+  String get guideDeadBugStep1 =>
+      'Culcă-te pe spate, cu brațele în sus și genunchii îndoiți la 90°.';
+
+  @override
+  String get guideDeadBugStep2 =>
+      'Întinde încet un braț și piciorul opus spre sol.';
+
+  @override
+  String get guideDeadBugStep3 => 'Revino și schimbă partea.';
+
+  @override
+  String get guideDeadBugMistake =>
+      'ridici zona lombară de pe sol. Ține-o lipită tot timpul.';
+
+  @override
+  String get guideSidePlankStep1 =>
+      'Culcă-te pe o parte, sprijinit pe antebraț, cu cotul sub umăr.';
+
+  @override
+  String get guideSidePlankStep2 =>
+      'Ridică șoldurile până corpul e în linie dreaptă.';
+
+  @override
+  String get guideSidePlankStep3 => 'Menține poziția, apoi schimbă partea.';
+
+  @override
+  String get guideSidePlankMistake =>
+      'lași șoldul să coboare. Împinge-l ușor în sus.';
+
+  @override
+  String get guideCatCowStep1 =>
+      'Stai în patru labe, cu mâinile sub umeri și genunchii sub șolduri.';
+
+  @override
+  String get guideCatCowStep2 => 'Rotunjește spatele spre tavan, expirând.';
+
+  @override
+  String get guideCatCowStep3 =>
+      'Coboară abdomenul și ridică privirea, inspirând.';
+
+  @override
+  String get guideCatCowMistake =>
+      'te grăbești. Mișcă-te lent, în ritmul respirației.';
+
+  @override
+  String get guideHipFlexorStretchStep1 =>
+      'Așază-te pe un genunchi, cu celălalt picior în față.';
+
+  @override
+  String get guideHipFlexorStretchStep2 =>
+      'Împinge ușor șoldurile înainte, până simți o întindere în fața coapsei din spate.';
+
+  @override
+  String get guideHipFlexorStretchStep3 =>
+      'Menține poziția și respiră, apoi schimbă piciorul.';
+
+  @override
+  String get guideHipFlexorStretchMistake =>
+      'arcuiești zona lombară. Strânge fesierul piciorului din spate.';
+
+  @override
+  String get guideThoracicRotationStep1 =>
+      'Stai în patru labe și pune o mână la ceafă.';
+
+  @override
+  String get guideThoracicRotationStep2 =>
+      'Rotește cotul spre tavan, urmărindu-l cu privirea.';
+
+  @override
+  String get guideThoracicRotationStep3 => 'Revino lent, apoi schimbă partea.';
+
+  @override
+  String get guideThoracicRotationMistake =>
+      'miști șoldurile odată cu umerii. Ține șoldurile nemișcate.';
+
+  @override
+  String get guideHamstringStretchStep1 =>
+      'Stai pe sol, cu un picior întins și celălalt îndoit.';
+
+  @override
+  String get guideHamstringStretchStep2 =>
+      'Apleacă-te din șolduri spre piciorul întins, cu spatele drept.';
+
+  @override
+  String get guideHamstringStretchStep3 =>
+      'Menține poziția fără să forțezi, apoi schimbă piciorul.';
+
+  @override
+  String get guideHamstringStretchMistake =>
+      'rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept.';
 }

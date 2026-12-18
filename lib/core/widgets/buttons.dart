@@ -13,7 +13,10 @@ enum PrimaryButtonSize {
   compact(54, 16),
 
   /// 58, text 17 — „Am terminat seria” (Ghidat).
-  large(58, 17);
+  large(58, 17),
+
+  /// 54, text 15 — „Începe seria” (Exercițiu), lângă „Înlocuiește”.
+  paired(54, 15);
 
   const PrimaryButtonSize(this.height, this.fontSize);
 

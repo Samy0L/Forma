@@ -1,0 +1,101 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/app/locale_provider.dart';
+import 'package:forma/app/router.dart';
+import 'package:forma/core/widgets/widgets.dart';
+
+import '../../support/app_harness.dart';
+import '../../support/plan_fixtures.dart';
+
+/// Ruta curentă, inclusiv cele deschise cu `push`.
+String _path(ProviderContainer c) => c.read(routerProvider).state.uri.toString();
+
+Finder _rich(String text) => find.text(text, findRichText: true);
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  const shoulderPress = '/exercise/dumbbellShoulderPress?day=friday';
+
+  testWidgets('împins umeri din sesiunea de vineri: textele din Exercitiu.dc.html', (tester) async {
+    await pumpForma(tester, savedPlan: designSavedPlan(), route: shoulderPress);
+
+    expect(find.text('05 / 06'), findsOneWidget);
+    expect(find.text('UMERI · GANTERE · ÎN PICIOARE'), findsOneWidget);
+    expect(find.text('ÎMPINS UMERI CU GANTERE'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'^Manechin în buclă')), findsOneWidget);
+    expect(_rich('Principal\nUmeri (deltoid)'), findsOneWidget);
+    expect(_rich('Secundar\nTriceps, spatele de sus'), findsOneWidget);
+    expect(find.text('CUM SE FACE'), findsOneWidget);
+    expect(_rich('2 × 6 kg · pauză 90 s'), findsOneWidget);
+    expect(find.text('Ține ganterele la nivelul urechilor, cu coatele sub încheieturi.'), findsOneWidget);
+    expect(find.text('Coboară controlat în 2 secunde, până la 90° la cot.'), findsOneWidget);
+    expect(_rich('Greșeală frecventă: arcuiești spatele. Strânge abdomenul.'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Începe seria'), 200, scrollable: find.byType(Scrollable).last);
+    expect(find.text('Înlocuiește'), findsOneWidget);
+  });
+
+  testWidgets('„Începe seria” pornește antrenamentul de la exercițiul arătat', (tester) async {
+    final c = await pumpForma(tester, savedPlan: designSavedPlan(), route: shoulderPress);
+    await tapVisible(tester, find.text('Începe seria'));
+    expect(_path(c), '/workout?day=friday&start=4');
+  });
+
+  testWidgets('glisarea trece la exercițiul următor; plank-ul e o menținere, fără tempo', (tester) async {
+    await pumpForma(tester, savedPlan: designSavedPlan(), route: shoulderPress);
+    await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
+    await tester.pumpAndSettle();
+
+    expect(find.text('06 / 06'), findsOneWidget);
+    expect(find.text('PLANK'), findsWidgets);
+    expect(find.bySemanticsLabel(RegExp(r'^Silueta cu mușchii lucrați evidențiați: abdomen')), findsOneWidget);
+    final player = tester.widget<ExercisePlayer>(find.byType(ExercisePlayer));
+    expect(player.showTempo, isFalse);
+    expect(player.doseCaption, 'Serii × secunde');
+    expect(player.dose, '3 × 30 s');
+    expect(_rich('greutatea corpului · pauză 90 s'), findsOneWidget);
+    expect(_rich('Greșeală frecventă: lași șoldurile să cadă. Strânge abdomenul și fesierii.'), findsOneWidget);
+  });
+
+  testWidgets('fără zi: doar exercițiul, fără număr și fără acțiuni', (tester) async {
+    await pumpForma(tester, savedPlan: designSavedPlan(), route: '/exercise/gobletSquat');
+    // Titlul paginii și eticheta din player.
+    expect(find.text('GENUFLEXIUNI GOBLET'), findsNWidgets(2));
+    expect(find.textContaining(' / '), findsNothing);
+    expect(find.text('Începe seria'), findsNothing);
+    expect(find.text('Înlocuiește'), findsNothing);
+  });
+
+  testWidgets('un exercițiu necunoscut duce la Azi', (tester) async {
+    final c = await pumpForma(tester, savedPlan: designSavedPlan(), route: '/exercise/nuExista');
+    expect(_path(c), AppRoutes.today);
+  });
+
+  testWidgets('în engleză', (tester) async {
+    await pumpForma(tester, savedPlan: designSavedPlan(), route: shoulderPress, locale: AppLocales.en);
+    expect(find.text('SHOULDERS · DUMBBELLS · STANDING'), findsOneWidget);
+    expect(_rich('Main\nShoulders (deltoids)'), findsOneWidget);
+    expect(_rich('2 × 6 kg · rest 90 s'), findsOneWidget);
+    expect(_rich('Common mistake: you arch your back. Brace your core.'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Start the set'), 200, scrollable: find.byType(Scrollable).last);
+  });
+
+  testWidgets('„Înapoi” revine pe Azi', (tester) async {
+    final c = await pumpForma(tester, savedPlan: designSavedPlan());
+    await tapVisible(tester, find.text('Vezi exercițiile'));
+    expect(find.text('01 / 06'), findsOneWidget);
+    await tester.tap(find.byType(AppBackButton));
+    await tester.pumpAndSettle();
+    expect(_path(c), AppRoutes.today);
+  });
+
+  testWidgets('în tabul Plan, un rând de exercițiu deschide ecranul lui', (tester) async {
+    final c = await pumpForma(tester, savedPlan: designSavedPlan(), route: AppRoutes.plan);
+    // „Presă picioare” e și numele aparatului, pe al doilea rând.
+    await tapVisible(tester, find.text('Presă picioare').first);
+    expect(_path(c), '/exercise/legPress?day=monday');
+    expect(find.text('03 / 06'), findsOneWidget);
+  });
+}

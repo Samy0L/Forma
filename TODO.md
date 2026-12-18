@@ -17,7 +17,7 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 
 ## Prioritate mare
 
-- [ ] **Verificarea ghidurilor de către un antrenor înainte de publicare**: pașii și greșelile frecvente ale celor 42 de exerciții (ro și en) au fost scrise în Etapa 3, fără verificare de specialitate.
+- [ ] **Verificarea ghidurilor de către un antrenor înainte de publicare**: pașii și greșelile frecvente ale celor 41 de exerciții (ro și en) au fost scrise în Etapa 3, fără verificare de specialitate. Textele sunt în `lib/l10n/app_*.arb` (cheile `guide…`); indicațiile scurte din player sunt cheile `cue…`.
 
 ## Amânate
 
@@ -26,12 +26,13 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [x] **Etapa 3: ecranul Azi**, în locul ecranului temporar `/today`. Numărul de exerciții vine din plan (45 min → 6, nu „5” ca în design).
 - [ ] **Etapa 4: cardurile de pe Azi** (recorduri, antrenamente, pozele lunare) duc acum la tabul Progres temporar; pozele vor duce la Comparator.
 - [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
-- [ ] **Etapa 3: playerul și Înlocuire**, care folosesc mușchii principali/secundari și tempo-ul din `ExerciseCatalog`.
+- [x] **Etapa 3: ecranul Exercițiu** cu playerul construit din `ExerciseMedia` (mușchii principali/secundari și tempo-ul vin din `ExerciseCatalog`).
+- [ ] **Etapa 3: Înlocuire** („Înlocuiește” de pe Exercițiu e inactiv până la pasul 6).
 - [ ] **Etapa 4: stocarea criptată a pozelor de start**, deschise doar cu Face ID sau amprentă (acum stau doar în memorie).
 - [ ] **Etapa 4: permisiunile de locație și notificări** (cu `permission_handler`), inclusiv reminderul lunar pentru poze.
 - [ ] **Serviciul real de recunoaștere a aparatelor**, care înlocuiește `MockEquipmentRecognizer` prin `equipmentRecognizerProvider`.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
-- [ ] **Animații reale pentru toate exercițiile** (video cu fundal transparent sau Rive), prin `ExerciseAnimation`. Acum doar împinsul de umeri are manechin animat; celelalte 41 de exerciții au silueta cu mușchii evidențiați.
+- [ ] **Animații reale pentru toate exercițiile** (video cu fundal transparent sau Rive), prin `ExerciseAnimation`. Acum doar împinsul de umeri are manechin animat; celelalte 40 de exerciții au silueta cu mușchii evidențiați (`MuscleSilhouette`). Un clip nou se leagă în `animationFor` din `exercise_player_view.dart` și în `AnimationSource` din `ExerciseMediaCatalog`.
 - [ ] **Indicațiile vocale în Ghidat** (butonul din design e ascuns; ar cere un pachet text-to-speech, de ex. `flutter_tts`).
 - [ ] **Favoritele** („Salvează la favorite” pe ecranul Exercițiu e ascuns până există un loc unde se văd favoritele).
 - [ ] **Etapa 4: notificarea la finalul pauzei** dintre serii, când aplicația e în fundal.

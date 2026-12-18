@@ -1559,4 +1559,809 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get muscleGroupAbs => 'abs';
+
+  @override
+  String exerciseIndex(String index, String total) {
+    return '$index / $total';
+  }
+
+  @override
+  String exerciseEyebrow(String muscle, String gear, String position) {
+    return '$muscle · $gear · $position';
+  }
+
+  @override
+  String get exercisePrimary => 'Main';
+
+  @override
+  String get exerciseSecondary => 'Secondary';
+
+  @override
+  String exerciseRest(int seconds) {
+    return 'rest $seconds s';
+  }
+
+  @override
+  String get exerciseMistakeLabel => 'Common mistake:';
+
+  @override
+  String get exerciseStartSet => 'Start the set';
+
+  @override
+  String get exerciseStepsLabel => 'Steps';
+
+  @override
+  String get playerDoseCaptionHold => 'Sets × seconds';
+
+  @override
+  String playerSilhouetteDescription(String muscles) {
+    return 'Silhouette with the worked muscles highlighted: $muscles.';
+  }
+
+  @override
+  String get positionStanding => 'standing';
+
+  @override
+  String get positionSeated => 'seated';
+
+  @override
+  String get positionLying => 'lying down';
+
+  @override
+  String get positionFaceDown => 'face down';
+
+  @override
+  String get positionPlank => 'in a plank';
+
+  @override
+  String get positionSide => 'on your side';
+
+  @override
+  String get positionAllFours => 'on all fours';
+
+  @override
+  String get positionKneeling => 'kneeling';
+
+  @override
+  String get positionBenchSupported => 'supported on a bench';
+
+  @override
+  String get positionBentOver => 'bent over';
+
+  @override
+  String get muscleShoulders => 'shoulders (deltoids)';
+
+  @override
+  String get muscleChest => 'chest';
+
+  @override
+  String get muscleBiceps => 'biceps';
+
+  @override
+  String get muscleTriceps => 'triceps';
+
+  @override
+  String get muscleForearms => 'forearms';
+
+  @override
+  String get muscleAbs => 'abs';
+
+  @override
+  String get muscleUpperBack => 'upper back';
+
+  @override
+  String get muscleLowerBack => 'lower back';
+
+  @override
+  String get muscleGlutes => 'glutes';
+
+  @override
+  String get muscleHips => 'hips';
+
+  @override
+  String get muscleQuads => 'quads';
+
+  @override
+  String get muscleHamstrings => 'hamstrings';
+
+  @override
+  String get muscleCalves => 'calves';
+
+  @override
+  String get cueExhaleOnPush => 'Breathe out\nas you push';
+
+  @override
+  String get cueControlDown => 'Lower with\ncontrol';
+
+  @override
+  String get cueShoulderBladesBack => 'Squeeze your\nshoulder blades';
+
+  @override
+  String get cueChestUp => 'Chest\nup';
+
+  @override
+  String get cueBackStraight => 'Back\nstraight';
+
+  @override
+  String get cueCoreTight => 'Brace your\ncore';
+
+  @override
+  String get cueKneesOverToes => 'Knees in line\nwith toes';
+
+  @override
+  String get cueHipsBack => 'Hips\nback';
+
+  @override
+  String get cueSqueezeGlutes => 'Squeeze your\nglutes';
+
+  @override
+  String get cueElbowsStill => 'Elbows\nstill';
+
+  @override
+  String get cuePullElbows => 'Pull with\nyour elbows';
+
+  @override
+  String get cueShouldersDown => 'Shoulders\ndown';
+
+  @override
+  String get cueBreatheSteady => 'Keep\nbreathing';
+
+  @override
+  String get cueHipsLevel => 'Hips\nin line';
+
+  @override
+  String get cueSlowAndSmooth => 'Slow and\nsmooth';
+
+  @override
+  String get cueHeelsDown => 'Heels\ndown';
+
+  @override
+  String get cuePauseAtTop => 'Short pause\nat the top';
+
+  @override
+  String get cueLowerBackDown => 'Lower back\non the floor';
+
+  @override
+  String get cueStretchNoPain => 'Stretch\nwithout pain';
+
+  @override
+  String get guideMachineChestPressStep1 =>
+      'Adjust the seat so the handles line up with your chest.';
+
+  @override
+  String get guideMachineChestPressStep2 =>
+      'Press the handles forward in one second without locking your elbows.';
+
+  @override
+  String get guideMachineChestPressStep3 =>
+      'Return with control over 2 seconds until you feel a light stretch in your chest.';
+
+  @override
+  String get guideMachineChestPressMistake =>
+      'you shrug your shoulders up. Keep them down, against the backrest.';
+
+  @override
+  String get guideDumbbellBenchPressStep1 =>
+      'Lie on the bench with your feet flat and the dumbbells above your chest.';
+
+  @override
+  String get guideDumbbellBenchPressStep2 =>
+      'Lower with control until your elbows are slightly below the bench.';
+
+  @override
+  String get guideDumbbellBenchPressStep3 =>
+      'Press back up, bringing the dumbbells slightly toward each other.';
+
+  @override
+  String get guideDumbbellBenchPressMistake =>
+      'you flare your elbows out to 90°. Keep them at about 45°.';
+
+  @override
+  String get guideInclineDumbbellPressStep1 =>
+      'Set the bench to 30–45° and keep your back and head supported.';
+
+  @override
+  String get guideInclineDumbbellPressStep2 =>
+      'Press the dumbbells up over your shoulders without knocking them together.';
+
+  @override
+  String get guideInclineDumbbellPressStep3 =>
+      'Lower with control to your upper chest.';
+
+  @override
+  String get guideInclineDumbbellPressMistake =>
+      'you lift your hips off the bench. Keep them down and your feet planted.';
+
+  @override
+  String get guideCableChestPressStep1 =>
+      'Stand with your back to the machine, one foot forward, handles at your chest.';
+
+  @override
+  String get guideCableChestPressStep2 =>
+      'Press forward until your arms are almost straight, without locking your elbows.';
+
+  @override
+  String get guideCableChestPressStep3 =>
+      'Return with control, hands at chest level.';
+
+  @override
+  String get guideCableChestPressMistake =>
+      'you lean far forward. Stand tall with your core braced.';
+
+  @override
+  String get guideDumbbellFloorPressStep1 =>
+      'Lie on your back with your knees bent and the dumbbells above your chest.';
+
+  @override
+  String get guideDumbbellFloorPressStep2 =>
+      'Lower until your upper arms lightly touch the floor.';
+
+  @override
+  String get guideDumbbellFloorPressStep3 =>
+      'Press back up without locking your elbows.';
+
+  @override
+  String get guideDumbbellFloorPressMistake =>
+      'you let your arms drop onto the floor. Lower slowly and touch it lightly.';
+
+  @override
+  String get guidePushUpStep1 =>
+      'Place your hands slightly wider than your shoulders; your knees can stay on the floor.';
+
+  @override
+  String get guidePushUpStep2 =>
+      'Lower your chest toward the floor with your body in a straight line.';
+
+  @override
+  String get guidePushUpStep3 => 'Push back up as you breathe out.';
+
+  @override
+  String get guidePushUpMistake =>
+      'you let your hips sag. Brace your core and glutes.';
+
+  @override
+  String get guideCableFlyStep1 =>
+      'Hold the handles with slightly bent elbows and step forward.';
+
+  @override
+  String get guideCableFlyStep2 =>
+      'Bring your hands together in front of your chest, as if hugging a tree.';
+
+  @override
+  String get guideCableFlyStep3 =>
+      'Return with control until you feel a light stretch in your chest.';
+
+  @override
+  String get guideCableFlyMistake =>
+      'you bend and straighten your elbows. Keep the same angle throughout.';
+
+  @override
+  String get guideMachineShoulderPressStep1 =>
+      'Adjust the seat so the handles are at shoulder height.';
+
+  @override
+  String get guideMachineShoulderPressStep2 =>
+      'Press up until your arms are almost straight.';
+
+  @override
+  String get guideMachineShoulderPressStep3 =>
+      'Lower with control to ear level.';
+
+  @override
+  String get guideMachineShoulderPressMistake =>
+      'you come off the backrest and arch your back. Keep your back against it.';
+
+  @override
+  String get guideDumbbellShoulderPressStep1 =>
+      'Hold the dumbbells at ear level, elbows under your wrists.';
+
+  @override
+  String get guideDumbbellShoulderPressStep2 =>
+      'Press overhead in one second until your arms are almost vertical.';
+
+  @override
+  String get guideDumbbellShoulderPressStep3 =>
+      'Lower with control over 2 seconds, down to 90° at the elbow.';
+
+  @override
+  String get guideDumbbellShoulderPressMistake =>
+      'you arch your back. Brace your core.';
+
+  @override
+  String get guideDumbbellLateralRaiseStep1 =>
+      'Stand tall with the dumbbells at your sides and your elbows slightly bent.';
+
+  @override
+  String get guideDumbbellLateralRaiseStep2 =>
+      'Raise your arms out to the sides up to shoulder height.';
+
+  @override
+  String get guideDumbbellLateralRaiseStep3 =>
+      'Lower slowly without letting the dumbbells drop.';
+
+  @override
+  String get guideDumbbellLateralRaiseMistake =>
+      'you swing your body to lift the weight. Choose lighter dumbbells.';
+
+  @override
+  String get guideSeatedCableRowStep1 =>
+      'Sit tall with your knees slightly bent and your arms extended in front.';
+
+  @override
+  String get guideSeatedCableRowStep2 =>
+      'Pull the handle to your stomach, squeezing your shoulder blades together.';
+
+  @override
+  String get guideSeatedCableRowStep3 =>
+      'Return with control to straight arms without leaning forward.';
+
+  @override
+  String get guideSeatedCableRowMistake =>
+      'you lean back to pull. Move only your arms and shoulder blades.';
+
+  @override
+  String get guideMachineRowStep1 =>
+      'Adjust the chest pad so you can reach the handles with straight arms.';
+
+  @override
+  String get guideMachineRowStep2 =>
+      'Pull the handles toward you, driving your elbows past your sides.';
+
+  @override
+  String get guideMachineRowStep3 =>
+      'Return with control, letting your shoulder blades spread apart.';
+
+  @override
+  String get guideMachineRowMistake =>
+      'you shrug your shoulders up. Keep them down as you pull.';
+
+  @override
+  String get guideOneArmDumbbellRowStep1 =>
+      'Support one hand and one knee on the bench, with a flat back.';
+
+  @override
+  String get guideOneArmDumbbellRowStep2 =>
+      'Pull the dumbbell toward your hip, elbow close to your body.';
+
+  @override
+  String get guideOneArmDumbbellRowStep3 =>
+      'Lower with control to a straight arm. Switch arms.';
+
+  @override
+  String get guideOneArmDumbbellRowMistake =>
+      'you twist your torso to lift the dumbbell. Keep your shoulders parallel to the floor.';
+
+  @override
+  String get guideBarbellRowStep1 =>
+      'Hinge at the hips with a flat back and slightly bent knees.';
+
+  @override
+  String get guideBarbellRowStep2 => 'Pull the bar to your lower stomach.';
+
+  @override
+  String get guideBarbellRowStep3 => 'Lower with control to straight arms.';
+
+  @override
+  String get guideBarbellRowMistake =>
+      'you round your back. Keep your chest up and use less weight.';
+
+  @override
+  String get guideProneYRaiseStep1 =>
+      'Lie face down with your arms extended overhead in a Y shape.';
+
+  @override
+  String get guideProneYRaiseStep2 =>
+      'Lift your arms off the floor, squeezing your shoulder blades.';
+
+  @override
+  String get guideProneYRaiseStep3 => 'Lower slowly back down.';
+
+  @override
+  String get guideProneYRaiseMistake =>
+      'you lift your head and crane your neck. Look down at the floor.';
+
+  @override
+  String get guideCableFacePullStep1 =>
+      'Hold the rope with the pulley set at face height.';
+
+  @override
+  String get guideCableFacePullStep2 =>
+      'Pull the rope toward your face, spreading your hands and keeping your elbows high.';
+
+  @override
+  String get guideCableFacePullStep3 => 'Return with control to straight arms.';
+
+  @override
+  String get guideCableFacePullMistake =>
+      'you lean back to pull. Stand tall and move only your arms.';
+
+  @override
+  String get guideMachineLatPulldownStep1 =>
+      'Lock your knees under the pad and grip the bar slightly wider than your shoulders.';
+
+  @override
+  String get guideMachineLatPulldownStep2 =>
+      'Pull the bar to your upper chest, driving your elbows down.';
+
+  @override
+  String get guideMachineLatPulldownStep3 =>
+      'Return with control to straight arms.';
+
+  @override
+  String get guideMachineLatPulldownMistake =>
+      'you pull the bar behind your neck. Always pull it in front of your head.';
+
+  @override
+  String get guideCableLatPulldownStep1 =>
+      'Sit under the high pulley and grip the bar slightly wider than your shoulders.';
+
+  @override
+  String get guideCableLatPulldownStep2 =>
+      'Pull the bar to your upper chest, keeping your chest up.';
+
+  @override
+  String get guideCableLatPulldownStep3 =>
+      'Return with control, letting your arms straighten.';
+
+  @override
+  String get guideCableLatPulldownMistake =>
+      'you lean far back. Lean back only slightly.';
+
+  @override
+  String get guideLegPressStep1 =>
+      'Place your feet shoulder-width apart on the platform, back against the pad.';
+
+  @override
+  String get guideLegPressStep2 =>
+      'Push the platform until your legs are almost straight, without locking your knees.';
+
+  @override
+  String get guideLegPressStep3 =>
+      'Lower with control as far as you can without lifting your hips off the seat.';
+
+  @override
+  String get guideLegPressMistake =>
+      'you let your knees cave in. Keep them in line with your toes.';
+
+  @override
+  String get guideGobletSquatStep1 =>
+      'Hold a dumbbell upright at your chest, feet slightly wider than your shoulders.';
+
+  @override
+  String get guideGobletSquatStep2 =>
+      'Lower as if sitting down, keeping your chest up.';
+
+  @override
+  String get guideGobletSquatStep3 =>
+      'Stand back up, pushing through your whole foot.';
+
+  @override
+  String get guideGobletSquatMistake =>
+      'you lift your heels off the floor. Keep your weight across your whole foot.';
+
+  @override
+  String get guideChairSquatStep1 =>
+      'Stand in front of a sturdy chair, feet shoulder-width apart.';
+
+  @override
+  String get guideChairSquatStep2 =>
+      'Lower with control until you lightly touch the chair.';
+
+  @override
+  String get guideChairSquatStep3 =>
+      'Stand up without pushing off with your hands.';
+
+  @override
+  String get guideChairSquatMistake =>
+      'you drop onto the chair. Lower slowly until you just touch it.';
+
+  @override
+  String get guideDumbbellLungeStep1 =>
+      'Hold a dumbbell in each hand and take a long step forward.';
+
+  @override
+  String get guideDumbbellLungeStep2 =>
+      'Lower until both knees are bent to about 90°.';
+
+  @override
+  String get guideDumbbellLungeStep3 =>
+      'Push through your front foot to come back. Switch legs.';
+
+  @override
+  String get guideDumbbellLungeMistake =>
+      'your front knee travels far past your toes. Take a longer step.';
+
+  @override
+  String get guideBodyweightLungeStep1 =>
+      'Stand tall, hands on your hips, and take a long step forward.';
+
+  @override
+  String get guideBodyweightLungeStep2 =>
+      'Lower until your back knee comes close to the floor.';
+
+  @override
+  String get guideBodyweightLungeStep3 =>
+      'Push through your front foot to come back. Switch legs.';
+
+  @override
+  String get guideBodyweightLungeMistake =>
+      'you lean forward. Keep your torso upright.';
+
+  @override
+  String get guideLegExtensionStep1 =>
+      'Adjust the machine so the pad rests on your ankles.';
+
+  @override
+  String get guideLegExtensionStep2 =>
+      'Straighten your legs in one second until they are almost straight.';
+
+  @override
+  String get guideLegExtensionStep3 => 'Lower with control over 2 seconds.';
+
+  @override
+  String get guideLegExtensionMistake =>
+      'you swing the weight up. Move slowly, with a short pause at the top.';
+
+  @override
+  String get guideLegCurlStep1 =>
+      'Adjust the machine so the pad sits just above your heels.';
+
+  @override
+  String get guideLegCurlStep2 =>
+      'Bend your knees, pulling the pad toward your glutes.';
+
+  @override
+  String get guideLegCurlStep3 =>
+      'Return with control until your legs are almost straight.';
+
+  @override
+  String get guideLegCurlMistake =>
+      'you lift your hips off the machine. Keep them pressed into the pad.';
+
+  @override
+  String get guideDumbbellRomanianDeadliftStep1 =>
+      'Hold the dumbbells in front of your thighs, knees slightly bent.';
+
+  @override
+  String get guideDumbbellRomanianDeadliftStep2 =>
+      'Push your hips back and lower the dumbbells along your legs with a flat back.';
+
+  @override
+  String get guideDumbbellRomanianDeadliftStep3 =>
+      'Stand up by squeezing your glutes until you are upright.';
+
+  @override
+  String get guideDumbbellRomanianDeadliftMistake =>
+      'you round your back to go lower. Only go as low as your back stays flat.';
+
+  @override
+  String get guideBarbellRomanianDeadliftStep1 =>
+      'Hold the bar in front of your thighs, hands shoulder-width apart.';
+
+  @override
+  String get guideBarbellRomanianDeadliftStep2 =>
+      'Push your hips back and slide the bar down your legs with a flat back.';
+
+  @override
+  String get guideBarbellRomanianDeadliftStep3 =>
+      'Stand up by squeezing your glutes until you are upright.';
+
+  @override
+  String get guideBarbellRomanianDeadliftMistake =>
+      'you let the bar drift away from your legs. Keep it close the whole time.';
+
+  @override
+  String get guideGluteBridgeStep1 =>
+      'Lie on your back with your knees bent and your feet flat on the floor.';
+
+  @override
+  String get guideGluteBridgeStep2 =>
+      'Lift your hips by squeezing your glutes until your body forms a line from shoulders to knees.';
+
+  @override
+  String get guideGluteBridgeStep3 => 'Lower slowly back down.';
+
+  @override
+  String get guideGluteBridgeMistake =>
+      'you arch your lower back at the top. Stop when your body is in a straight line.';
+
+  @override
+  String get guideCalfRaiseStep1 =>
+      'Stand tall with your feet hip-width apart; you can hold a wall for balance.';
+
+  @override
+  String get guideCalfRaiseStep2 => 'Rise onto your toes as high as you can.';
+
+  @override
+  String get guideCalfRaiseStep3 => 'Lower your heels slowly back down.';
+
+  @override
+  String get guideCalfRaiseMistake =>
+      'you bounce instead of lifting. Move slowly, with a short pause at the top.';
+
+  @override
+  String get guideCableTricepsPushdownStep1 =>
+      'Hold the handle with your elbows at your sides.';
+
+  @override
+  String get guideCableTricepsPushdownStep2 =>
+      'Push down until your arms are straight.';
+
+  @override
+  String get guideCableTricepsPushdownStep3 =>
+      'Return with control without moving your elbows.';
+
+  @override
+  String get guideCableTricepsPushdownMistake =>
+      'you let your elbows drift forward. Keep them pinned to your sides.';
+
+  @override
+  String get guideDumbbellKickbackStep1 =>
+      'Support one hand on the bench and hold the working arm close to your body, elbow bent.';
+
+  @override
+  String get guideDumbbellKickbackStep2 =>
+      'Extend your arm back until it is straight.';
+
+  @override
+  String get guideDumbbellKickbackStep3 =>
+      'Return slowly, moving only your forearm. Switch arms.';
+
+  @override
+  String get guideDumbbellKickbackMistake =>
+      'you swing your arm. Keep your upper arm still.';
+
+  @override
+  String get guideDumbbellCurlStep1 =>
+      'Stand tall with the dumbbells at your sides, palms facing forward.';
+
+  @override
+  String get guideDumbbellCurlStep2 =>
+      'Bend your elbows and curl the dumbbells toward your shoulders.';
+
+  @override
+  String get guideDumbbellCurlStep3 => 'Lower slowly to straight arms.';
+
+  @override
+  String get guideDumbbellCurlMistake =>
+      'you swing your body to lift. Keep your elbows at your sides.';
+
+  @override
+  String get guideCableCurlStep1 => 'Grip the bar on the low pulley, palms up.';
+
+  @override
+  String get guideCableCurlStep2 =>
+      'Bend your elbows and bring the bar toward your chest.';
+
+  @override
+  String get guideCableCurlStep3 => 'Lower slowly without moving your elbows.';
+
+  @override
+  String get guideCableCurlMistake =>
+      'you let your elbows move forward. Keep them at your sides.';
+
+  @override
+  String get guideBarbellCurlStep1 =>
+      'Grip the EZ bar on the angled sections, palms up.';
+
+  @override
+  String get guideBarbellCurlStep2 =>
+      'Bend your elbows and curl the bar toward your chest.';
+
+  @override
+  String get guideBarbellCurlStep3 => 'Lower slowly to straight arms.';
+
+  @override
+  String get guideBarbellCurlMistake =>
+      'you lean back to lift. Stand tall and use less weight.';
+
+  @override
+  String get guidePlankStep1 =>
+      'Rest on your forearms with your elbows under your shoulders.';
+
+  @override
+  String get guidePlankStep2 =>
+      'Extend your legs and hold your body in a straight line from head to heels.';
+
+  @override
+  String get guidePlankStep3 =>
+      'Breathe steadily; stop when you can no longer hold the position.';
+
+  @override
+  String get guidePlankMistake =>
+      'you let your hips sag. Brace your core and glutes.';
+
+  @override
+  String get guideDeadBugStep1 =>
+      'Lie on your back with your arms up and your knees bent at 90°.';
+
+  @override
+  String get guideDeadBugStep2 =>
+      'Slowly extend one arm and the opposite leg toward the floor.';
+
+  @override
+  String get guideDeadBugStep3 => 'Come back and switch sides.';
+
+  @override
+  String get guideDeadBugMistake =>
+      'your lower back lifts off the floor. Keep it pressed down throughout.';
+
+  @override
+  String get guideSidePlankStep1 =>
+      'Lie on your side, propped on your forearm, elbow under your shoulder.';
+
+  @override
+  String get guideSidePlankStep2 =>
+      'Lift your hips until your body is in a straight line.';
+
+  @override
+  String get guideSidePlankStep3 => 'Hold the position, then switch sides.';
+
+  @override
+  String get guideSidePlankMistake =>
+      'you let your hip drop. Push it gently upward.';
+
+  @override
+  String get guideCatCowStep1 =>
+      'Get on all fours with your hands under your shoulders and your knees under your hips.';
+
+  @override
+  String get guideCatCowStep2 =>
+      'Round your back toward the ceiling as you breathe out.';
+
+  @override
+  String get guideCatCowStep3 =>
+      'Let your belly drop and look up as you breathe in.';
+
+  @override
+  String get guideCatCowMistake =>
+      'you rush. Move slowly, in time with your breath.';
+
+  @override
+  String get guideHipFlexorStretchStep1 =>
+      'Kneel on one knee with the other foot in front.';
+
+  @override
+  String get guideHipFlexorStretchStep2 =>
+      'Gently push your hips forward until you feel a stretch at the front of your back thigh.';
+
+  @override
+  String get guideHipFlexorStretchStep3 =>
+      'Hold and breathe, then switch legs.';
+
+  @override
+  String get guideHipFlexorStretchMistake =>
+      'you arch your lower back. Squeeze the glute of your back leg.';
+
+  @override
+  String get guideThoracicRotationStep1 =>
+      'Get on all fours and place one hand behind your head.';
+
+  @override
+  String get guideThoracicRotationStep2 =>
+      'Rotate your elbow toward the ceiling, following it with your eyes.';
+
+  @override
+  String get guideThoracicRotationStep3 =>
+      'Come back slowly, then switch sides.';
+
+  @override
+  String get guideThoracicRotationMistake =>
+      'you move your hips with your shoulders. Keep your hips still.';
+
+  @override
+  String get guideHamstringStretchStep1 =>
+      'Sit on the floor with one leg straight and the other bent.';
+
+  @override
+  String get guideHamstringStretchStep2 =>
+      'Hinge at the hips toward your straight leg, keeping your back flat.';
+
+  @override
+  String get guideHamstringStretchStep3 =>
+      'Hold without forcing it, then switch legs.';
+
+  @override
+  String get guideHamstringStretchMistake =>
+      'you round your back to reach your toes. Lean only as far as your back stays flat.';
 }

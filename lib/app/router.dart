@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/widgets/widgets.dart' show AppTab;
+import '../features/exercise/presentation/exercise_screen.dart';
 import '../features/gallery/presentation/component_gallery_screen.dart';
 import '../features/onboarding/domain/onboarding_answers.dart';
 import '../features/onboarding/presentation/body_photo_capture_screen.dart';
@@ -56,7 +57,9 @@ abstract final class AppRoutes {
   /// Exercițiu: `/exercise/<id>`, cu `?day=` pentru sesiunea din care face parte.
   static const String exercise = '/exercise';
 
-  static String startWorkout(Weekday day) => '$workout?day=${day.name}';
+  /// [start]: exercițiul de la care pornește (index în sesiune), din „Începe seria”.
+  static String startWorkout(Weekday day, {int? start}) =>
+      '$workout?day=${day.name}${start == null ? '' : '&start=$start'}';
 
   static String exerciseOf(ExerciseId id, {Weekday? day}) =>
       '$exercise/${id.name}${day == null ? '' : '?day=${day.name}'}';
@@ -106,14 +109,19 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
         ],
       ),
-      // Temporar, până la pașii 4 (Exercițiu) și 5 (Ghidat).
+      // Temporar, până la pasul 5 (Ghidat).
       GoRoute(
         path: AppRoutes.workout,
         builder: (context, state) => ComingSoonScreen(title: AppLocalizations.of(context).workoutStart),
       ),
       GoRoute(
         path: '${AppRoutes.exercise}/:id',
-        builder: (context, state) => ComingSoonScreen(title: AppLocalizations.of(context).workoutSeeExercises),
+        // Un exercițiu necunoscut (link vechi) duce la Azi.
+        redirect: (context, state) => _exerciseId(state) == null ? AppRoutes.today : null,
+        builder: (context, state) => ExerciseScreen(
+          exercise: _exerciseId(state)!,
+          day: Weekday.values.asNameMap()[state.uri.queryParameters['day']],
+        ),
       ),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
@@ -121,6 +129,8 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+ExerciseId? _exerciseId(GoRouterState state) => ExerciseId.values.asNameMap()[state.pathParameters['id']];
 
 Widget _tabScreen(AppTab tab) => switch (tab) {
   AppTab.today => const TodayScreen(),

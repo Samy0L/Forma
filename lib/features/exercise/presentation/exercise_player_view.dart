@@ -1,0 +1,86 @@
+import 'package:flutter/widgets.dart';
+
+import '../../../core/widgets/widgets.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../plan/domain/exercise.dart';
+import '../../plan/presentation/plan_l10n.dart';
+import '../domain/exercise_media.dart';
+import '../domain/exercise_media_catalog.dart';
+import 'exercise_l10n.dart';
+
+/// Playerul pentru un exercițiu, construit din [ExerciseMedia]: animația, indicațiile și
+/// tempo-ul vin din date, nu sunt scrise în ecran.
+class ExercisePlayerView extends StatelessWidget {
+  const ExercisePlayerView({super.key, required this.exercise, required this.prescription, required this.index});
+
+  final Exercise exercise;
+  final Prescription prescription;
+
+  /// Poziția în sesiune, de la 1 („05”).
+  final int index;
+
+  /// Locul indicațiilor fără poziție: stânga sus, sub etichete.
+  static const Offset _defaultCueOrigin = Offset(16, 62);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final media = ExerciseMediaCatalog.of(exercise.id);
+    final tempo = PlayerTempo(up: exercise.tempo.up, down: exercise.tempo.down);
+    final hold = prescription.dose is HoldDose;
+    return ExercisePlayer(
+      animation: animationFor(media.animation, exercise),
+      index: index.toString().padLeft(2, '0'),
+      title: exercise.id.shortName(l10n),
+      dose: doseLabel(l10n, prescription),
+      semanticLabel: switch (media.animation) {
+        MannequinSource(kind: MannequinKind.shoulderPress) => l10n.playerShoulderPressDescription,
+        SilhouetteSource() => l10n.playerSilhouetteDescription(
+          [...exercise.primaryMuscles, ...exercise.secondaryMuscles].map((m) => m.label(l10n)).join(', '),
+        ),
+      },
+      tempo: tempo,
+      cues: [
+        for (final cue in media.cues)
+          PlayerCue(
+            text: cue.text.label(l10n),
+            window: windowOf(cue.timing, tempo),
+            textOrigin: _offset(cue.textOrigin) ?? _defaultCueOrigin,
+            leaderStart: _offset(cue.leaderStart),
+            anchor: _offset(cue.anchor),
+          ),
+      ],
+      angleMarkers: [
+        for (final a in media.angles)
+          PlayerAngleMarker(
+            label: l10n.playerAngle(a.degrees),
+            window: windowOf(a.timing, tempo),
+            center: _offset(a.center)!,
+            radius: a.radius,
+            startAngle: a.startAngle,
+            sweepAngle: a.sweepAngle,
+            labelOrigin: _offset(a.labelOrigin)!,
+          ),
+      ],
+      // Menținerile (plank, întinderi) n-au faze sus / jos.
+      showTempo: !hold,
+      doseCaption: hold ? l10n.playerDoseCaptionHold : null,
+    );
+  }
+
+  static Offset? _offset(StagePoint? p) => p == null ? null : Offset(p.x, p.y);
+}
+
+/// Figura animată pentru [source]. Un clip real (video, Rive) se adaugă aici, cu o nouă
+/// [ExerciseAnimation]; restul playerului nu se schimbă.
+ExerciseAnimation animationFor(AnimationSource source, Exercise exercise) => switch (source) {
+  MannequinSource(kind: MannequinKind.shoulderPress) => const ShoulderPressMannequin(),
+  SilhouetteSource() => MuscleSilhouette(primary: exercise.primaryMuscles, secondary: exercise.secondaryMuscles),
+};
+
+/// Intervalul din buclă în care e vizibilă o indicație.
+PlayerWindow windowOf(CueTiming timing, PlayerTempo tempo) => switch (timing) {
+  PhaseTiming(phase: LoopPhase.up) => PlayerWindow(Duration.zero, tempo.up),
+  PhaseTiming(phase: LoopPhase.down) => PlayerWindow(tempo.up, tempo.total),
+  WindowTiming(:final start, :final end) => PlayerWindow(start, end),
+};

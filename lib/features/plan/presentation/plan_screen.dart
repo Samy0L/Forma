@@ -10,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../onboarding/presentation/onboarding_l10n.dart';
+import '../domain/exercise.dart';
 import '../domain/saved_plan.dart';
 import '../domain/weekly_plan.dart';
 import 'plan_l10n.dart';
@@ -104,7 +105,13 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.s12),
-          _SessionList(session: sessions[day]),
+          _SessionList(
+            session: sessions[day],
+            // În onboarding planul nu e încă salvat, deci exercițiile nu au ecran propriu.
+            onOpen: _onboarding
+                ? null
+                : (exercise) => context.push(AppRoutes.exerciseOf(exercise, day: sessions[day].day)),
+          ),
         ],
         if (plan.avoidedAreas.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.s12),
@@ -200,9 +207,12 @@ class _PlanHero extends StatelessWidget {
 }
 
 class _SessionList extends StatelessWidget {
-  const _SessionList({required this.session});
+  const _SessionList({required this.session, required this.onOpen});
 
   final PlannedSession session;
+
+  /// Deschide ecranul Exercițiu; `null` = rânduri fără acțiune.
+  final void Function(ExerciseId exercise)? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -229,6 +239,7 @@ class _SessionList extends StatelessWidget {
               value: doseLabel(l10n, exercises[i].prescription),
               caption: plannedLoadCaption(l10n, exercises[i]),
             ),
+            onTap: onOpen == null ? null : () => onOpen!(exercises[i].exercise.id),
           ),
         ListSummaryRow(
           icon: AppIcons.cooldown,

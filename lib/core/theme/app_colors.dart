@@ -147,6 +147,9 @@ abstract final class AppOpacity {
   /// Conturul articulației umărului.
   static const double jointStroke = 0.5;
 
+  /// Mușchii secundari (pătrățelul „Secundar” din Exercițiu și silueta din player).
+  static const double secondaryMuscle = 0.7;
+
   /// Lumina de scenă din player (0.16) și reflexia de pe podea (0.22).
   static const double stageLight = 0.16;
   static const double floorLight = 0.22;

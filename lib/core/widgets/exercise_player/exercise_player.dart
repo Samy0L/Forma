@@ -10,6 +10,7 @@ import '../pressable.dart';
 import 'exercise_animation.dart';
 
 export 'exercise_animation.dart';
+export 'muscle_silhouette.dart';
 export 'shoulder_press_mannequin.dart';
 
 /// Playerul de exercițiu (DESIGN.md §4, ModelExercitiu.dc.html): animație în buclă, peste care
@@ -31,6 +32,8 @@ class ExercisePlayer extends StatefulWidget {
     this.tempo = const PlayerTempo(up: Duration(seconds: 1), down: Duration(seconds: 2)),
     this.cues = const [],
     this.angleMarkers = const [],
+    this.showTempo = true,
+    this.doseCaption,
   });
 
   final ExerciseAnimation animation;
@@ -49,6 +52,12 @@ class ExercisePlayer extends StatefulWidget {
   final PlayerTempo tempo;
   final List<PlayerCue> cues;
   final List<PlayerAngleMarker> angleMarkers;
+
+  /// Inelul SUS/JOS și săgețile fazelor. `false` la menținerile statice (plank, întinderi).
+  final bool showTempo;
+
+  /// Sub „3 × 10”. Implicit „SERII × REPETĂRI”.
+  final String? doseCaption;
 
   @override
   State<ExercisePlayer> createState() => _ExercisePlayerState();
@@ -114,7 +123,7 @@ class _ExercisePlayerState extends State<ExercisePlayer> with SingleTickerProvid
       down: l10n.playerPhaseDown.toUpperCase(),
       upSeconds: l10n.playerSeconds(widget.tempo.up.inMilliseconds / 1000),
       downSeconds: l10n.playerSeconds(widget.tempo.down.inMilliseconds / 1000),
-      doseCaption: l10n.playerDoseCaption.toUpperCase(),
+      doseCaption: (widget.doseCaption ?? l10n.playerDoseCaption).toUpperCase(),
     );
 
     final stage = FittedBox(
@@ -142,6 +151,7 @@ class _ExercisePlayerState extends State<ExercisePlayer> with SingleTickerProvid
                               markers: widget.angleMarkers,
                               labels: labels,
                               dose: widget.dose,
+                              showTempo: widget.showTempo,
                             ),
                           ),
                         ),
@@ -373,6 +383,7 @@ class _OverlayPainter extends CustomPainter {
     required this.markers,
     required this.labels,
     required this.dose,
+    required this.showTempo,
   }) : super(repaint: loop.progress);
 
   final ExerciseLoop loop;
@@ -380,6 +391,7 @@ class _OverlayPainter extends CustomPainter {
   final List<PlayerAngleMarker> markers;
   final _OverlayLabels labels;
   final String dose;
+  final bool showTempo;
 
   static const Offset _tempoCenter = Offset(44, 262);
   static const double _tempoRadius = 20;
@@ -396,14 +408,17 @@ class _OverlayPainter extends CustomPainter {
     // Cue-uri.
     for (final cue in cues) {
       if (!cue.window.contains(now)) continue;
-      canvas.drawLine(
-        cue.leaderStart,
-        cue.anchor,
-        Paint()
-          ..color = AppColors.onDark
-          ..strokeWidth = 1.2,
-      );
-      canvas.drawCircle(cue.anchor, 2.5, Paint()..color = AppColors.onDark);
+      final (start, anchor) = (cue.leaderStart, cue.anchor);
+      if (start != null && anchor != null) {
+        canvas.drawLine(
+          start,
+          anchor,
+          Paint()
+            ..color = AppColors.onDark
+            ..strokeWidth = 1.2,
+        );
+        canvas.drawCircle(anchor, 2.5, Paint()..color = AppColors.onDark);
+      }
       final lines = cue.text.toUpperCase().split('\n');
       for (var i = 0; i < lines.length; i++) {
         _text(
@@ -431,6 +446,29 @@ class _OverlayPainter extends CustomPainter {
       _text(canvas, m.label, AppTypography.playerMark.withColor(AppColors.volt), m.labelOrigin);
     }
 
+    if (showTempo) _paintTempo(canvas, t, upPhase);
+
+    // Dozaj.
+    _text(
+      canvas,
+      dose,
+      AppTypography.playerDose.withColor(AppColors.onDark),
+      const Offset(336, 348),
+      align: TextAlign.end,
+    );
+    _text(
+      canvas,
+      labels.doseCaption,
+      AppTypography.playerDoseCaption.withColor(AppColors.onDark3),
+      const Offset(336, 364),
+      align: TextAlign.end,
+    );
+
+    canvas.restore();
+  }
+
+  /// Inelul de tempo (SUS / JOS) și săgețile fazelor.
+  void _paintTempo(Canvas canvas, double t, bool upPhase) {
     // Inel de tempo: se umple pe durata buclei, pornind de sus.
     final ring = Paint()
       ..style = PaintingStyle.stroke
@@ -465,24 +503,6 @@ class _OverlayPainter extends CustomPainter {
     // Săgețile fazelor: cea curentă opacă, cealaltă 22%.
     _arrow(canvas, up: true, opacity: upPhase ? 1 : AppOpacity.inactiveArrow);
     _arrow(canvas, up: false, opacity: upPhase ? AppOpacity.inactiveArrow : 1);
-
-    // Dozaj.
-    _text(
-      canvas,
-      dose,
-      AppTypography.playerDose.withColor(AppColors.onDark),
-      const Offset(336, 348),
-      align: TextAlign.end,
-    );
-    _text(
-      canvas,
-      labels.doseCaption,
-      AppTypography.playerDoseCaption.withColor(AppColors.onDark3),
-      const Offset(336, 364),
-      align: TextAlign.end,
-    );
-
-    canvas.restore();
   }
 
   void _arrow(Canvas canvas, {required bool up, required double opacity}) {
@@ -552,5 +572,6 @@ class _OverlayPainter extends CustomPainter {
       old.cues != cues ||
       old.markers != markers ||
       old.labels != labels ||
-      old.dose != dose;
+      old.dose != dose ||
+      old.showTempo != showTempo;
 }

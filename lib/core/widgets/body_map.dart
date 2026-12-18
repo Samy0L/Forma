@@ -127,6 +127,34 @@ const List<_Region> _regions = [
   _Region(Muscle.quads, Muscle.hamstrings, [_RRect(42, 124, 16, 54, 8), _RRect(62, 124, 16, 54, 8)]),
 ];
 
+/// Spațiul siluetei (viewBox-ul din Azi.dc.html).
+const Size kBodyCanvasSize = Size(120, 240);
+
+/// Desenează zonele siluetei în spațiul [kBodyCanvasSize]; [paintFor] alege vopseaua fiecărei
+/// zone după mușchiul ei în [view] (`null` = cap, gât).
+void paintBodyRegions(Canvas canvas, BodyView view, Paint Function(Muscle? muscle) paintFor) {
+  for (final region in _regions) {
+    final paint = paintFor(view == BodyView.front ? region.front : region.back);
+    for (final shape in region.shapes) {
+      canvas.drawPath(shape.toPath(), paint);
+    }
+  }
+}
+
+/// Vederea în care se văd mai bine [primary]: din spate dacă mai mulți mușchi principali
+/// sunt pe spate (spate, fesieri, ischiogambieri, triceps, gambe).
+BodyView bodyViewFor(Set<Muscle> primary) {
+  var front = 0;
+  var back = 0;
+  for (final region in _regions) {
+    if (region.front != region.back) {
+      if (primary.contains(region.front)) front++;
+      if (primary.contains(region.back)) back++;
+    }
+  }
+  return back > front ? BodyView.back : BodyView.front;
+}
+
 class _BodyMapPainter extends CustomPainter {
   _BodyMapPainter({
     required this.view,
@@ -143,19 +171,18 @@ class _BodyMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(size.width / 120, size.height / 240);
+    canvas.scale(size.width / kBodyCanvasSize.width, size.height / kBodyCanvasSize.height);
     final paint = Paint()..isAntiAlias = true;
-    for (final region in _regions) {
-      final muscle = view == BodyView.front ? region.front : region.back;
-      paint.color = primary.contains(muscle)
-          ? AppColors.muscle
-          : secondary.contains(muscle)
-          ? AppColors.muscleSoft
-          : base;
-      for (final shape in region.shapes) {
-        canvas.drawPath(shape.toPath(), paint);
-      }
-    }
+    paintBodyRegions(
+      canvas,
+      view,
+      (muscle) => paint
+        ..color = primary.contains(muscle)
+            ? AppColors.muscle
+            : secondary.contains(muscle)
+            ? AppColors.muscleSoft
+            : base,
+    );
     canvas.restore();
   }
 

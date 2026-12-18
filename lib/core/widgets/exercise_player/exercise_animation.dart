@@ -37,15 +37,16 @@ class PlayerWindow {
       start <= end ? (t >= start && t < end) : (t >= start || t < end);
 }
 
-/// O indicație cu text și linie de legătură (ex. „COATELE SUB ÎNCHEIETURI”).
+/// O indicație cu text și, opțional, linie de legătură (ex. „COATELE SUB ÎNCHEIETURI”).
+/// Fără [leaderStart] și [anchor] e doar text (silueta nu are puncte pe corp).
 @immutable
 class PlayerCue {
   const PlayerCue({
     required this.text,
     required this.window,
     required this.textOrigin,
-    required this.leaderStart,
-    required this.anchor,
+    this.leaderStart,
+    this.anchor,
   });
 
   /// Textul din ARB; `\n` separă rândurile. Se afișează cu MAJUSCULE.
@@ -56,10 +57,10 @@ class PlayerCue {
   final Offset textOrigin;
 
   /// Începutul liniei de legătură.
-  final Offset leaderStart;
+  final Offset? leaderStart;
 
   /// Punctul de pe corp (bulină de 2.5).
-  final Offset anchor;
+  final Offset? anchor;
 }
 
 /// Un arc de unghi cu etichetă (ex. „90°” la cot).
@@ -100,7 +101,8 @@ class ExerciseLoop {
 
 /// Stratul 1 al playerului: figura animată.
 ///
-/// Implementarea de acum e un manechin desenat (`ShoulderPressMannequin`); mai târziu pot veni
+/// Implementările de acum: un manechin desenat (`ShoulderPressMannequin`) și silueta cu mușchii
+/// evidențiați (`MuscleSilhouette`) pentru celelalte exerciții; mai târziu pot veni
 /// clipuri 3D (video cu fundal transparent, Rive, Lottie) sincronizate cu aceeași [ExerciseLoop],
 /// fără să se schimbe restul playerului.
 abstract class ExerciseAnimation {

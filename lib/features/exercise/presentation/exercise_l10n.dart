@@ -1,0 +1,245 @@
+// Legăturile dintre datele exercițiilor și textele din ARB. Ghidurile (pașii și greșeala
+// frecventă) sunt scrise prudent, fără sfaturi medicale; înainte de publicare le verifică un
+// antrenor (TODO.md, prioritate mare).
+import '../../../core/domain/muscle.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../plan/domain/exercise.dart';
+import '../domain/exercise_media.dart';
+
+/// „Cum se face”: trei pași și greșeala frecventă (fără eticheta „Greșeală frecventă:”).
+class ExerciseGuide {
+  const ExerciseGuide({required this.steps, required this.mistake});
+
+  final List<String> steps;
+  final String mistake;
+}
+
+extension ExerciseGuideL10n on ExerciseId {
+  ExerciseGuide guide(AppLocalizations l) => switch (this) {
+    ExerciseId.machineChestPress => ExerciseGuide(
+      steps: [l.guideMachineChestPressStep1, l.guideMachineChestPressStep2, l.guideMachineChestPressStep3],
+      mistake: l.guideMachineChestPressMistake,
+    ),
+    ExerciseId.dumbbellBenchPress => ExerciseGuide(
+      steps: [l.guideDumbbellBenchPressStep1, l.guideDumbbellBenchPressStep2, l.guideDumbbellBenchPressStep3],
+      mistake: l.guideDumbbellBenchPressMistake,
+    ),
+    ExerciseId.inclineDumbbellPress => ExerciseGuide(
+      steps: [l.guideInclineDumbbellPressStep1, l.guideInclineDumbbellPressStep2, l.guideInclineDumbbellPressStep3],
+      mistake: l.guideInclineDumbbellPressMistake,
+    ),
+    ExerciseId.cableChestPress => ExerciseGuide(
+      steps: [l.guideCableChestPressStep1, l.guideCableChestPressStep2, l.guideCableChestPressStep3],
+      mistake: l.guideCableChestPressMistake,
+    ),
+    ExerciseId.dumbbellFloorPress => ExerciseGuide(
+      steps: [l.guideDumbbellFloorPressStep1, l.guideDumbbellFloorPressStep2, l.guideDumbbellFloorPressStep3],
+      mistake: l.guideDumbbellFloorPressMistake,
+    ),
+    ExerciseId.pushUp => ExerciseGuide(
+      steps: [l.guidePushUpStep1, l.guidePushUpStep2, l.guidePushUpStep3],
+      mistake: l.guidePushUpMistake,
+    ),
+    ExerciseId.cableFly => ExerciseGuide(
+      steps: [l.guideCableFlyStep1, l.guideCableFlyStep2, l.guideCableFlyStep3],
+      mistake: l.guideCableFlyMistake,
+    ),
+    ExerciseId.machineShoulderPress => ExerciseGuide(
+      steps: [l.guideMachineShoulderPressStep1, l.guideMachineShoulderPressStep2, l.guideMachineShoulderPressStep3],
+      mistake: l.guideMachineShoulderPressMistake,
+    ),
+    ExerciseId.dumbbellShoulderPress => ExerciseGuide(
+      steps: [l.guideDumbbellShoulderPressStep1, l.guideDumbbellShoulderPressStep2, l.guideDumbbellShoulderPressStep3],
+      mistake: l.guideDumbbellShoulderPressMistake,
+    ),
+    ExerciseId.dumbbellLateralRaise => ExerciseGuide(
+      steps: [l.guideDumbbellLateralRaiseStep1, l.guideDumbbellLateralRaiseStep2, l.guideDumbbellLateralRaiseStep3],
+      mistake: l.guideDumbbellLateralRaiseMistake,
+    ),
+    ExerciseId.seatedCableRow => ExerciseGuide(
+      steps: [l.guideSeatedCableRowStep1, l.guideSeatedCableRowStep2, l.guideSeatedCableRowStep3],
+      mistake: l.guideSeatedCableRowMistake,
+    ),
+    ExerciseId.machineRow => ExerciseGuide(
+      steps: [l.guideMachineRowStep1, l.guideMachineRowStep2, l.guideMachineRowStep3],
+      mistake: l.guideMachineRowMistake,
+    ),
+    ExerciseId.oneArmDumbbellRow => ExerciseGuide(
+      steps: [l.guideOneArmDumbbellRowStep1, l.guideOneArmDumbbellRowStep2, l.guideOneArmDumbbellRowStep3],
+      mistake: l.guideOneArmDumbbellRowMistake,
+    ),
+    ExerciseId.barbellRow => ExerciseGuide(
+      steps: [l.guideBarbellRowStep1, l.guideBarbellRowStep2, l.guideBarbellRowStep3],
+      mistake: l.guideBarbellRowMistake,
+    ),
+    ExerciseId.proneYRaise => ExerciseGuide(
+      steps: [l.guideProneYRaiseStep1, l.guideProneYRaiseStep2, l.guideProneYRaiseStep3],
+      mistake: l.guideProneYRaiseMistake,
+    ),
+    ExerciseId.cableFacePull => ExerciseGuide(
+      steps: [l.guideCableFacePullStep1, l.guideCableFacePullStep2, l.guideCableFacePullStep3],
+      mistake: l.guideCableFacePullMistake,
+    ),
+    ExerciseId.machineLatPulldown => ExerciseGuide(
+      steps: [l.guideMachineLatPulldownStep1, l.guideMachineLatPulldownStep2, l.guideMachineLatPulldownStep3],
+      mistake: l.guideMachineLatPulldownMistake,
+    ),
+    ExerciseId.cableLatPulldown => ExerciseGuide(
+      steps: [l.guideCableLatPulldownStep1, l.guideCableLatPulldownStep2, l.guideCableLatPulldownStep3],
+      mistake: l.guideCableLatPulldownMistake,
+    ),
+    ExerciseId.legPress => ExerciseGuide(
+      steps: [l.guideLegPressStep1, l.guideLegPressStep2, l.guideLegPressStep3],
+      mistake: l.guideLegPressMistake,
+    ),
+    ExerciseId.gobletSquat => ExerciseGuide(
+      steps: [l.guideGobletSquatStep1, l.guideGobletSquatStep2, l.guideGobletSquatStep3],
+      mistake: l.guideGobletSquatMistake,
+    ),
+    ExerciseId.chairSquat => ExerciseGuide(
+      steps: [l.guideChairSquatStep1, l.guideChairSquatStep2, l.guideChairSquatStep3],
+      mistake: l.guideChairSquatMistake,
+    ),
+    ExerciseId.dumbbellLunge => ExerciseGuide(
+      steps: [l.guideDumbbellLungeStep1, l.guideDumbbellLungeStep2, l.guideDumbbellLungeStep3],
+      mistake: l.guideDumbbellLungeMistake,
+    ),
+    ExerciseId.bodyweightLunge => ExerciseGuide(
+      steps: [l.guideBodyweightLungeStep1, l.guideBodyweightLungeStep2, l.guideBodyweightLungeStep3],
+      mistake: l.guideBodyweightLungeMistake,
+    ),
+    ExerciseId.legExtension => ExerciseGuide(
+      steps: [l.guideLegExtensionStep1, l.guideLegExtensionStep2, l.guideLegExtensionStep3],
+      mistake: l.guideLegExtensionMistake,
+    ),
+    ExerciseId.legCurl => ExerciseGuide(
+      steps: [l.guideLegCurlStep1, l.guideLegCurlStep2, l.guideLegCurlStep3],
+      mistake: l.guideLegCurlMistake,
+    ),
+    ExerciseId.dumbbellRomanianDeadlift => ExerciseGuide(
+      steps: [l.guideDumbbellRomanianDeadliftStep1, l.guideDumbbellRomanianDeadliftStep2, l.guideDumbbellRomanianDeadliftStep3],
+      mistake: l.guideDumbbellRomanianDeadliftMistake,
+    ),
+    ExerciseId.barbellRomanianDeadlift => ExerciseGuide(
+      steps: [l.guideBarbellRomanianDeadliftStep1, l.guideBarbellRomanianDeadliftStep2, l.guideBarbellRomanianDeadliftStep3],
+      mistake: l.guideBarbellRomanianDeadliftMistake,
+    ),
+    ExerciseId.gluteBridge => ExerciseGuide(
+      steps: [l.guideGluteBridgeStep1, l.guideGluteBridgeStep2, l.guideGluteBridgeStep3],
+      mistake: l.guideGluteBridgeMistake,
+    ),
+    ExerciseId.calfRaise => ExerciseGuide(
+      steps: [l.guideCalfRaiseStep1, l.guideCalfRaiseStep2, l.guideCalfRaiseStep3],
+      mistake: l.guideCalfRaiseMistake,
+    ),
+    ExerciseId.cableTricepsPushdown => ExerciseGuide(
+      steps: [l.guideCableTricepsPushdownStep1, l.guideCableTricepsPushdownStep2, l.guideCableTricepsPushdownStep3],
+      mistake: l.guideCableTricepsPushdownMistake,
+    ),
+    ExerciseId.dumbbellKickback => ExerciseGuide(
+      steps: [l.guideDumbbellKickbackStep1, l.guideDumbbellKickbackStep2, l.guideDumbbellKickbackStep3],
+      mistake: l.guideDumbbellKickbackMistake,
+    ),
+    ExerciseId.dumbbellCurl => ExerciseGuide(
+      steps: [l.guideDumbbellCurlStep1, l.guideDumbbellCurlStep2, l.guideDumbbellCurlStep3],
+      mistake: l.guideDumbbellCurlMistake,
+    ),
+    ExerciseId.cableCurl => ExerciseGuide(
+      steps: [l.guideCableCurlStep1, l.guideCableCurlStep2, l.guideCableCurlStep3],
+      mistake: l.guideCableCurlMistake,
+    ),
+    ExerciseId.barbellCurl => ExerciseGuide(
+      steps: [l.guideBarbellCurlStep1, l.guideBarbellCurlStep2, l.guideBarbellCurlStep3],
+      mistake: l.guideBarbellCurlMistake,
+    ),
+    ExerciseId.plank => ExerciseGuide(
+      steps: [l.guidePlankStep1, l.guidePlankStep2, l.guidePlankStep3],
+      mistake: l.guidePlankMistake,
+    ),
+    ExerciseId.deadBug => ExerciseGuide(
+      steps: [l.guideDeadBugStep1, l.guideDeadBugStep2, l.guideDeadBugStep3],
+      mistake: l.guideDeadBugMistake,
+    ),
+    ExerciseId.sidePlank => ExerciseGuide(
+      steps: [l.guideSidePlankStep1, l.guideSidePlankStep2, l.guideSidePlankStep3],
+      mistake: l.guideSidePlankMistake,
+    ),
+    ExerciseId.catCow => ExerciseGuide(
+      steps: [l.guideCatCowStep1, l.guideCatCowStep2, l.guideCatCowStep3],
+      mistake: l.guideCatCowMistake,
+    ),
+    ExerciseId.hipFlexorStretch => ExerciseGuide(
+      steps: [l.guideHipFlexorStretchStep1, l.guideHipFlexorStretchStep2, l.guideHipFlexorStretchStep3],
+      mistake: l.guideHipFlexorStretchMistake,
+    ),
+    ExerciseId.thoracicRotation => ExerciseGuide(
+      steps: [l.guideThoracicRotationStep1, l.guideThoracicRotationStep2, l.guideThoracicRotationStep3],
+      mistake: l.guideThoracicRotationMistake,
+    ),
+    ExerciseId.hamstringStretch => ExerciseGuide(
+      steps: [l.guideHamstringStretchStep1, l.guideHamstringStretchStep2, l.guideHamstringStretchStep3],
+      mistake: l.guideHamstringStretchMistake,
+    ),
+  };
+}
+
+extension CueTextL10n on CueText {
+  /// `\n` separă rândurile; playerul le scrie cu MAJUSCULE.
+  String label(AppLocalizations l) => switch (this) {
+    CueText.elbowsUnderWrists => l.cueElbowsUnderWrists,
+    CueText.armsNearlyVertical => l.cueArmsNearlyVertical,
+    CueText.exhaleOnPush => l.cueExhaleOnPush,
+    CueText.controlDown => l.cueControlDown,
+    CueText.shoulderBladesBack => l.cueShoulderBladesBack,
+    CueText.chestUp => l.cueChestUp,
+    CueText.backStraight => l.cueBackStraight,
+    CueText.coreTight => l.cueCoreTight,
+    CueText.kneesOverToes => l.cueKneesOverToes,
+    CueText.hipsBack => l.cueHipsBack,
+    CueText.squeezeGlutes => l.cueSqueezeGlutes,
+    CueText.elbowsStill => l.cueElbowsStill,
+    CueText.pullElbows => l.cuePullElbows,
+    CueText.shouldersDown => l.cueShouldersDown,
+    CueText.breatheSteady => l.cueBreatheSteady,
+    CueText.hipsLevel => l.cueHipsLevel,
+    CueText.slowAndSmooth => l.cueSlowAndSmooth,
+    CueText.heelsDown => l.cueHeelsDown,
+    CueText.pauseAtTop => l.cuePauseAtTop,
+    CueText.lowerBackDown => l.cueLowerBackDown,
+    CueText.stretchNoPain => l.cueStretchNoPain,
+  };
+}
+
+extension ExercisePositionL10n on ExercisePosition {
+  String label(AppLocalizations l) => switch (this) {
+    ExercisePosition.standing => l.positionStanding,
+    ExercisePosition.seated => l.positionSeated,
+    ExercisePosition.lying => l.positionLying,
+    ExercisePosition.faceDown => l.positionFaceDown,
+    ExercisePosition.plank => l.positionPlank,
+    ExercisePosition.side => l.positionSide,
+    ExercisePosition.allFours => l.positionAllFours,
+    ExercisePosition.kneeling => l.positionKneeling,
+    ExercisePosition.benchSupported => l.positionBenchSupported,
+    ExercisePosition.bentOver => l.positionBentOver,
+  };
+}
+
+extension MuscleL10n on Muscle {
+  /// Cu literă mică („umeri (deltoid)”): se folosește în liste.
+  String label(AppLocalizations l) => switch (this) {
+    Muscle.shoulders => l.muscleShoulders,
+    Muscle.chest => l.muscleChest,
+    Muscle.biceps => l.muscleBiceps,
+    Muscle.triceps => l.muscleTriceps,
+    Muscle.forearms => l.muscleForearms,
+    Muscle.abs => l.muscleAbs,
+    Muscle.upperBack => l.muscleUpperBack,
+    Muscle.lowerBack => l.muscleLowerBack,
+    Muscle.glutes => l.muscleGlutes,
+    Muscle.hips => l.muscleHips,
+    Muscle.quads => l.muscleQuads,
+    Muscle.hamstrings => l.muscleHamstrings,
+    Muscle.calves => l.muscleCalves,
+  };
+}
