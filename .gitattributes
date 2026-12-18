@@ -1,0 +1,19 @@
+# Fișierele text au LF și în depozit, și pe disc, pe orice sistem
+# (are prioritate față de core.autocrlf din configurarea locală).
+* text=auto eol=lf
+
+# Scripturile Windows au nevoie de CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binare: fără conversii și fără diff text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.jar binary
+*.apk binary
