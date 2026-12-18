@@ -24,6 +24,9 @@ enum AppIconButtonVariant {
 
   /// Peste cameră: rgba(14,15,17,0.7) cu contur #2E3035 (Scanare).
   glass,
+
+  /// Tava de jos a camerei: #1E1F23 cu contur #33353B (Scanare „Alege din galerie”).
+  tile,
 }
 
 enum AppIconButtonShape { rounded, circle }
@@ -70,6 +73,7 @@ class AppIconButton extends StatelessWidget {
       AppIconButtonVariant.ghostOutlined => (AppColors.transparent, p.line, p.text),
       AppIconButtonVariant.ghost => (AppColors.transparent, null, p.text),
       AppIconButtonVariant.glass => (AppColors.darkGlass, AppColors.darkLineMid, AppColors.onDark),
+      AppIconButtonVariant.tile => (AppColors.scanTile, AppColors.darkLineStrong, AppColors.onDark),
     };
     final radius = shape == AppIconButtonShape.circle
         ? AppRadii.pill
@@ -79,7 +83,10 @@ class AppIconButton extends StatelessWidget {
       AppIconButtonVariant.outlined ||
       AppIconButtonVariant.ghostOutlined ||
       AppIconButtonVariant.ghost => true,
-      AppIconButtonVariant.filled || AppIconButtonVariant.soft || AppIconButtonVariant.glass => false,
+      AppIconButtonVariant.filled ||
+      AppIconButtonVariant.soft ||
+      AppIconButtonVariant.glass ||
+      AppIconButtonVariant.tile => false,
     };
 
     return Pressable.builder(

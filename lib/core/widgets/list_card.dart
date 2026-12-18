@@ -58,6 +58,7 @@ class ListRow extends StatelessWidget {
     this.height = 56,
     this.tone = ListRowTone.normal,
     this.subtitleSize = 13,
+    this.subtitleMaxLines = 1,
     this.onTap,
   });
 
@@ -70,6 +71,9 @@ class ListRow extends StatelessWidget {
 
   /// 13 (Echipament) sau 12 (Plan, Recorduri).
   final double subtitleSize;
+
+  /// 2 pe rândul evidențiat din Echipament („Nu sunt sigur: bară dreaptă sau EZ?”).
+  final int subtitleMaxLines;
   final VoidCallback? onTap;
 
   @override
@@ -112,7 +116,7 @@ class ListRow extends StatelessWidget {
                   const SizedBox(height: 1),
                   Text(
                     subtitle!,
-                    maxLines: 1,
+                    maxLines: subtitleMaxLines,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.inter(size: subtitleSize)
                         .withColor(tone == ListRowTone.highlight ? p.text2 : p.text3),
@@ -247,6 +251,54 @@ class ListRowValue extends StatelessWidget {
           Text(caption!, style: AppTypography.micro.withColor(p.text2)),
         ],
       ],
+    );
+  }
+}
+
+/// Rând de program (Zile): 46 înălțime, ziua pe 84 px (14 `ink2`), sesiunea 15/600
+/// și durata în dreapta (13 `ink3`).
+class ScheduleRow extends StatelessWidget {
+  const ScheduleRow({super.key, required this.label, required this.title, this.trailing});
+
+  final String label;
+  final String title;
+  final String? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Container(
+      constraints: const BoxConstraints(minHeight: 46),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14, vertical: AppSpacing.s6),
+      alignment: Alignment.centerLeft,
+      child: Row(
+        children: [
+          SizedBox(width: 84, child: Text(label, style: AppTypography.inter(size: 14).withColor(p.text2))),
+          const SizedBox(width: AppSpacing.s12),
+          Expanded(child: Text(title, style: AppTypography.bodyStrong.withColor(p.text))),
+          if (trailing != null) ...[
+            const SizedBox(width: AppSpacing.s12),
+            Text(trailing!, style: AppTypography.inter(size: 13).withColor(p.text3)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Rând cu un mesaj scurt în locul listei goale (Zile: „Alege cel puțin o zi.”): 52, 14 `ink2`.
+class ListMessageRow extends StatelessWidget {
+  const ListMessageRow(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minHeight: 52),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14, vertical: AppSpacing.s8),
+      alignment: Alignment.centerLeft,
+      child: Text(text, style: AppTypography.inter(size: 14).withColor(context.palette.text2)),
     );
   }
 }

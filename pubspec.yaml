@@ -15,10 +15,19 @@ dependencies:
   # Material separat de framework (Flutter ≥ 3.47). Folosit doar pentru MaterialApp.router
   # și localizările Material; componentele noastre nu folosesc widget-uri Material.
   material_ui: ^1.1.0
+  # Vine deja cu material_ui; declarat direct doar pentru tranziția iOS între ecrane
+  # (cu gestul de întoarcere), fiindcă importul din flutter/cupertino.dart e depreciat.
+  cupertino_ui: ^1.1.8
   flutter_riverpod: ^3.4.3
   go_router: ^17.5.0
   # Versiunea e fixată de flutter_localizations.
   intl: any
+  # Scanarea aparatelor și pozele corpului (cameră frontală/spate, lanternă).
+  camera: ^0.12.2
+  # „Alege din galerie” în Scanare: o poză existentă intră în același EquipmentRecognizer.
+  image_picker: ^1.2.4
+  # Starea permisiunii de cameră și deschiderea Setărilor după refuz; mai târziu locație și notificări.
+  permission_handler: ^13.1.1
 
 dev_dependencies:
   flutter_test:

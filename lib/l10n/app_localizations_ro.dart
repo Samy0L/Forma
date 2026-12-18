@@ -593,6 +593,707 @@ class AppLocalizationsRo extends AppLocalizations {
   String get communityGroupsLabel => 'Grupuri';
 
   @override
+  String get actionDone => 'Gata';
+
+  @override
+  String listTwo(String first, String second) {
+    return '$first și $second';
+  }
+
+  @override
+  String get welcomeHeroLabel => 'Recunoaștere aparat';
+
+  @override
+  String get welcomeHeroDetail => '· 2–24 kg';
+
+  @override
+  String get welcomeStep1 => 'Fotografiezi aparatele pe care le ai';
+
+  @override
+  String get welcomeStep2 => 'Alegi zilele în care te antrenezi';
+
+  @override
+  String get welcomeStep3 => 'Primești planul, pas cu pas';
+
+  @override
+  String get goalLead =>
+      'Alege obiectivul principal. Planul se adaptează după el și îl poți schimba oricând.';
+
+  @override
+  String get injuriesAdd => 'Accidentări sau dureri? Adaugă (opțional)';
+
+  @override
+  String injuriesSummary(String areas) {
+    return 'Dureri: $areas · Modifică';
+  }
+
+  @override
+  String get injuriesSheetTitle => 'Accidentări sau dureri';
+
+  @override
+  String get injuriesSheetSubtitle =>
+      'Planul ocolește exercițiile care solicită zonele marcate.';
+
+  @override
+  String get injuriesGroupLabel => 'Zone cu dureri';
+
+  @override
+  String get bodyAreaShoulder => 'Umăr';
+
+  @override
+  String get bodyAreaElbow => 'Cot';
+
+  @override
+  String get bodyAreaWrist => 'Încheietură';
+
+  @override
+  String get bodyAreaLowerBack => 'Spate jos';
+
+  @override
+  String get bodyAreaHip => 'Șold';
+
+  @override
+  String get bodyAreaKnee => 'Genunchi';
+
+  @override
+  String get bodyAreaAnkle => 'Gleznă';
+
+  @override
+  String get photosTitle => 'Pozele de start';
+
+  @override
+  String get photosLead =>
+      'Peste o lună le compari cu pozele noi. Progresul se vede mai bine decât pe cântar.';
+
+  @override
+  String get photoAngleFront => 'Față';
+
+  @override
+  String get photoAngleSide => 'Profil';
+
+  @override
+  String get photoAngleBack => 'Spate';
+
+  @override
+  String photoAdd(String angle) {
+    return 'Adaugă poza din $angle';
+  }
+
+  @override
+  String photoRetake(String angle) {
+    return 'Refă poza din $angle';
+  }
+
+  @override
+  String get photosPrivateTitle => 'Le vezi doar tu';
+
+  @override
+  String get photosPrivateEncrypted => 'Criptate pe telefon și în cloud';
+
+  @override
+  String get photosPrivateBiometric => 'Deschise doar cu Face ID sau amprentă';
+
+  @override
+  String get photosPrivateNowhere =>
+      'Nu apar nicăieri altundeva, nici în comunitate';
+
+  @override
+  String captureTitle(String angle, int current, int total) {
+    return '$angle · $current/$total';
+  }
+
+  @override
+  String get captureHintFront =>
+      'Cu fața spre cameră, brațele ușor depărtate de corp.';
+
+  @override
+  String get captureHintSide =>
+      'Cu profilul spre cameră, brațele pe lângă corp.';
+
+  @override
+  String get captureHintBack =>
+      'Cu spatele spre cameră, brațele ușor depărtate de corp.';
+
+  @override
+  String captureHintTimer(int seconds) {
+    return 'Sprijină telefonul și intră în cadru: ai $seconds secunde.';
+  }
+
+  @override
+  String captureTimerOn(int seconds) {
+    return 'Temporizator $seconds s';
+  }
+
+  @override
+  String get captureTimerOff => 'Fără temporizator';
+
+  @override
+  String get captureTimerToggle => 'Schimbă temporizatorul';
+
+  @override
+  String get captureSwitchCamera => 'Schimbă camera';
+
+  @override
+  String get captureShutter => 'Fă poza';
+
+  @override
+  String get captureCancelTimer => 'Oprește numărătoarea';
+
+  @override
+  String get captureRetake => 'Refă';
+
+  @override
+  String get captureUse => 'Folosește poza';
+
+  @override
+  String get captureNotSaved => 'Poza nu se salvează în galeria telefonului.';
+
+  @override
+  String get cameraPermissionTitle => 'Pornește camera';
+
+  @override
+  String get cameraPermissionScanBody =>
+      'Forma folosește camera doar ca să recunoască aparatele. Pozele nu ajung în galeria telefonului.';
+
+  @override
+  String get cameraPermissionPhotosBody =>
+      'Pozele de start rămân doar în aplicație, nu în galeria telefonului.';
+
+  @override
+  String get cameraPermissionAllow => 'Permite accesul la cameră';
+
+  @override
+  String get cameraBlockedTitle => 'Camera e blocată';
+
+  @override
+  String get cameraBlockedBody =>
+      'Ai refuzat accesul la cameră. Îl poți porni din Setări.';
+
+  @override
+  String get cameraOpenSettings => 'Deschide Setările';
+
+  @override
+  String get cameraUnavailableTitle => 'Camera nu e disponibilă';
+
+  @override
+  String get cameraUnavailableBody => 'Nu am putut porni camera.';
+
+  @override
+  String get scanHint =>
+      'Încadrează un aparat întreg.\nPoți fotografia oricâte, pe rând.';
+
+  @override
+  String scanProfile(String profile) {
+    return 'Profil: $profile';
+  }
+
+  @override
+  String get scanProfileSubtitle =>
+      'Aparatele fotografiate se salvează în profilul ales.';
+
+  @override
+  String scanConfidence(int percent) {
+    return '· sigur $percent%';
+  }
+
+  @override
+  String scanSuggestion(String name) {
+    return '$name?';
+  }
+
+  @override
+  String scanSavedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de aparate',
+      few: '$count aparate',
+      one: '1 aparat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scanSavedSuffix(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'salvate',
+      one: 'salvat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scanDone(int count) {
+    return 'Gata ($count)';
+  }
+
+  @override
+  String get scanGallery => 'Alege din galerie';
+
+  @override
+  String get scanShutter => 'Fotografiază';
+
+  @override
+  String get scanFlashOn => 'Pornește blițul';
+
+  @override
+  String get scanFlashOff => 'Oprește blițul';
+
+  @override
+  String get scanNothingFound =>
+      'N-am recunoscut niciun aparat nou. Încearcă din alt unghi sau adaugă-l manual.';
+
+  @override
+  String get scanAnalyzing => 'Recunosc aparatul…';
+
+  @override
+  String get scanAddManually => 'Adaugă aparatele manual';
+
+  @override
+  String get equipmentTitle => 'Echipamentul tău';
+
+  @override
+  String get equipmentBackToCamera => 'Înapoi la cameră';
+
+  @override
+  String equipmentFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Am găsit $count de aparate',
+      few: 'Am găsit $count aparate',
+      one: 'Am găsit un aparat',
+      zero: 'Niciun aparat încă',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get equipmentLead =>
+      'Verifică lista. Atinge un aparat ca să-l corectezi.';
+
+  @override
+  String get equipmentEmptyLead =>
+      'Fotografiază aparatele sau adaugă-le manual. Poți continua și fără ele: planul folosește greutatea corpului.';
+
+  @override
+  String equipmentContinue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Continuă cu $count de aparate',
+      few: 'Continuă cu $count aparate',
+      one: 'Continuă cu un aparat',
+      zero: 'Continuă fără aparate',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String equipmentUnsure(String first, String second) {
+    return 'Nu sunt sigur: $first sau $second?';
+  }
+
+  @override
+  String get equipmentConfirmTitle => 'Ce aparat e?';
+
+  @override
+  String get equipmentConfirmSubtitle =>
+      'Alege varianta corectă. Planul folosește doar aparatele confirmate.';
+
+  @override
+  String get equipmentRemove => 'Nu am acest aparat';
+
+  @override
+  String get equipmentRemoveDetail => 'Îl scot din listă';
+
+  @override
+  String get equipmentAddSubtitle => 'Atinge un aparat pe care îl ai.';
+
+  @override
+  String get equipmentAllAdded =>
+      'Ai adăugat toate aparatele pe care le cunosc.';
+
+  @override
+  String get equipmentChestPressLong => 'Presă piept la aparat';
+
+  @override
+  String get equipmentShoulderPress => 'Presă umeri';
+
+  @override
+  String get equipmentShoulderPressDetail => 'Șezând, cu greutăți pe ghidaj';
+
+  @override
+  String get equipmentLatPulldown => 'Aparat tras la piept';
+
+  @override
+  String get equipmentLatPulldownDetail => 'Bară lată, de sus';
+
+  @override
+  String get equipmentSeatedRow => 'Aparat ramat';
+
+  @override
+  String get equipmentSeatedRowDetail => 'Șezând, cu sprijin la piept';
+
+  @override
+  String get equipmentCableDetail => 'Reglabil sus–jos, 2 mânere';
+
+  @override
+  String get equipmentLegPress => 'Presă picioare';
+
+  @override
+  String get equipmentLegPressDetail => 'Înclinată la 45°';
+
+  @override
+  String get equipmentLegExtension => 'Aparat extensii picioare';
+
+  @override
+  String get equipmentLegExtensionDetail => 'Pentru coapsa din față';
+
+  @override
+  String get equipmentLegCurl => 'Aparat flexii picioare';
+
+  @override
+  String get equipmentLegCurlDetail => 'Pentru coapsa din spate';
+
+  @override
+  String get equipmentBenchDetail => 'Plată, înclinată, declinată';
+
+  @override
+  String get equipmentFlatBench => 'Bancă plată';
+
+  @override
+  String get equipmentFlatBenchDetail => 'Fixă';
+
+  @override
+  String get equipmentAdjustableDumbbellsDetail => 'Cu discuri sau selector';
+
+  @override
+  String get equipmentStraightBar => 'Bară dreaptă';
+
+  @override
+  String get equipmentEzBar => 'Bară EZ';
+
+  @override
+  String get equipmentBike => 'Bicicletă';
+
+  @override
+  String get equipmentBikeDetail => 'Pentru încălzire';
+
+  @override
+  String get strengthTitle => 'Ce ridici acum?';
+
+  @override
+  String get strengthLead =>
+      'Greutatea cu care lucrezi deja și câte repetări faci cu ea. Așa nu stagnezi.';
+
+  @override
+  String strengthStart(int sets, int reps, String load) {
+    return 'Pornești cu $sets × $reps la $load';
+  }
+
+  @override
+  String strengthMax(double kg) {
+    final intl.NumberFormat kgNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kgString = kgNumberFormat.format(kg);
+
+    return '· maxim ~$kgString kg';
+  }
+
+  @override
+  String get strengthTestSet => 'Set de test';
+
+  @override
+  String get strengthTestSetRest => 'la primul antrenament';
+
+  @override
+  String get strengthNote =>
+      'Pornim la ~75% din maximul estimat, ca să faci 10 repetări curate. Când devin ușoare, creștem greutatea.';
+
+  @override
+  String get strengthGearChestPress => 'Aparat presă piept';
+
+  @override
+  String get strengthGearLegPress => 'Aparat la 45°';
+
+  @override
+  String get daysTitle => 'Când te antrenezi?';
+
+  @override
+  String get daysLead =>
+      'La început recomandăm 3 zile, cu o zi de pauză între ele.';
+
+  @override
+  String daysPerWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'zile pe săptămână',
+      one: 'zi pe săptămână',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get daysNone => 'Alege cel puțin o zi.';
+
+  @override
+  String get daysTipTooMany =>
+      'Ca începător, 5+ zile cresc riscul de oboseală. Poți începe cu 3 și adaugi mai târziu.';
+
+  @override
+  String get daysTipConsecutive =>
+      'Ai zile la rând. Planul le alternează pe grupe musculare, ca să te poți reface.';
+
+  @override
+  String daysPlanLength(int weeks) {
+    return 'Plan pe $weeks săptămâni, cu progresie automată';
+  }
+
+  @override
+  String get daysBuild => 'Construiește planul';
+
+  @override
+  String get splitFullBody => 'Corp întreg';
+
+  @override
+  String get splitUpperLower => 'Sus / Jos';
+
+  @override
+  String get splitPushPullLegs => 'Împins / Tras / Picioare';
+
+  @override
+  String get sessionFullBody => 'Corp întreg';
+
+  @override
+  String get sessionFullBodyA => 'Corp întreg A';
+
+  @override
+  String get sessionFullBodyB => 'Corp întreg B';
+
+  @override
+  String get sessionUpper => 'Partea de sus';
+
+  @override
+  String get sessionLegs => 'Picioare';
+
+  @override
+  String get sessionPush => 'Împins';
+
+  @override
+  String get sessionPull => 'Tras';
+
+  @override
+  String get sessionMobility => 'Mobilitate';
+
+  @override
+  String get planTitle => 'Planul tău';
+
+  @override
+  String planHeroTitle(String split, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de zile',
+      few: '$count zile',
+      one: '1 zi',
+    );
+    return '$split · $_temp0';
+  }
+
+  @override
+  String get planGoalLose => 'Slăbire';
+
+  @override
+  String get planGoalTone => 'Tonifiere';
+
+  @override
+  String get planGoalHealth => 'Sănătate';
+
+  @override
+  String get planMachinesFromHome => 'aparate de acasă';
+
+  @override
+  String get levelIntermediate => 'Intermediar';
+
+  @override
+  String get planDaysLabel => 'Zilele planului';
+
+  @override
+  String planSetsHold(int sets, int seconds) {
+    return '$sets × $seconds s';
+  }
+
+  @override
+  String get planBodyweight => 'greutatea corpului';
+
+  @override
+  String get planPerLeg => 'pe picior';
+
+  @override
+  String get planPerArm => 'pe braț';
+
+  @override
+  String get planPerSide => 'pe parte';
+
+  @override
+  String get planTestSet => 'set de test';
+
+  @override
+  String get planWarmupMobilityDetail => '· mobilitate articulară';
+
+  @override
+  String get planProgressionTitle => 'Cum progresezi.';
+
+  @override
+  String get planProgressionBody =>
+      'Când faci toate repetările două antrenamente la rând, cresc greutatea cu 2,5 kg. Tu doar urmezi planul.';
+
+  @override
+  String planInjuryNote(String areas) {
+    return 'Am evitat exercițiile pentru $areas. Dacă durerea persistă, consultă un medic.';
+  }
+
+  @override
+  String get planSaveAndStart => 'Salvează și începe';
+
+  @override
+  String get todayPlaceholderBody => 'Ecranul Azi vine în etapa următoare.';
+
+  @override
+  String get todaySeePlan => 'Vezi planul';
+
+  @override
+  String get exerciseChestPressShort => 'Presă piept';
+
+  @override
+  String get exerciseSeatedCableRowShort => 'Ramat la scripete';
+
+  @override
+  String get exerciseInclineDumbbellPress => 'Împins înclinat cu gantere';
+
+  @override
+  String get exerciseCableChestPress => 'Împins la scripete, din picioare';
+
+  @override
+  String get exerciseDumbbellFloorPress => 'Împins cu gantere de pe podea';
+
+  @override
+  String get exercisePushUp => 'Flotări';
+
+  @override
+  String get exerciseMachineShoulderPress => 'Împins umeri la aparat';
+
+  @override
+  String get exerciseDumbbellLateralRaise => 'Ridicări laterale cu gantere';
+
+  @override
+  String get exerciseSeatedCableRow => 'Ramat la scripete, șezând';
+
+  @override
+  String get exerciseMachineRow => 'Ramat la aparat';
+
+  @override
+  String get exerciseOneArmDumbbellRow => 'Ramat cu gantera, un braț';
+
+  @override
+  String get exerciseBarbellRow => 'Ramat cu bara';
+
+  @override
+  String get exerciseProneYRaise => 'Ridicări în Y, pe burtă';
+
+  @override
+  String get exerciseCableFacePull => 'Tras la față la scripete';
+
+  @override
+  String get exerciseMachineLatPulldown => 'Tras la piept la aparat';
+
+  @override
+  String get exerciseCableLatPulldown => 'Tras la piept la scripete';
+
+  @override
+  String get exerciseGobletSquat => 'Genuflexiuni goblet';
+
+  @override
+  String get exerciseChairSquat => 'Genuflexiuni la scaun';
+
+  @override
+  String get exerciseDumbbellLunge => 'Fandări cu gantere';
+
+  @override
+  String get exerciseBodyweightLunge => 'Fandări fără greutăți';
+
+  @override
+  String get exerciseLegExtension => 'Extensii picioare la aparat';
+
+  @override
+  String get exerciseLegCurl => 'Flexii picioare la aparat';
+
+  @override
+  String get exerciseDumbbellRomanianDeadlift =>
+      'Îndreptări românești cu gantere';
+
+  @override
+  String get exerciseBarbellRomanianDeadlift => 'Îndreptări românești cu bara';
+
+  @override
+  String get exerciseGluteBridge => 'Ridicări de bazin';
+
+  @override
+  String get exerciseCalfRaise => 'Ridicări pe vârfuri';
+
+  @override
+  String get exerciseCableTricepsPushdown => 'Extensii triceps la scripete';
+
+  @override
+  String get exerciseDumbbellKickback => 'Extensii triceps cu gantera';
+
+  @override
+  String get exerciseDumbbellCurl => 'Flexii biceps cu gantere';
+
+  @override
+  String get exerciseCableCurl => 'Flexii biceps la scripete';
+
+  @override
+  String get exerciseBarbellCurl => 'Flexii biceps cu bara';
+
+  @override
+  String get exercisePlank => 'Plank';
+
+  @override
+  String get exerciseDeadBug => 'Dead bug';
+
+  @override
+  String get exerciseSidePlank => 'Plank lateral';
+
+  @override
+  String get exerciseCatCow => 'Pisică–cămilă';
+
+  @override
+  String get exerciseHipFlexorStretch => 'Întindere flexori șold';
+
+  @override
+  String get exerciseThoracicRotation => 'Rotații toracice';
+
+  @override
+  String get exerciseHamstringStretch => 'Întindere coapsă spate';
+
+  @override
+  String captureTimerShort(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get captureTimerOffShort => 'Oprit';
+
+  @override
+  String get todayPlanSaved => 'Planul tău e salvat.';
+
+  @override
   String get galleryTitle => 'Galerie componente';
 
   @override

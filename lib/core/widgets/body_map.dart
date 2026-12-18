@@ -1,24 +1,10 @@
 import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/widgets.dart';
 
+import '../domain/muscle.dart';
 import '../theme/theme.dart';
 
-/// Grupele musculare afișate pe [BodyMap].
-enum Muscle {
-  shoulders,
-  chest,
-  biceps,
-  triceps,
-  forearms,
-  abs,
-  upperBack,
-  lowerBack,
-  glutes,
-  hips,
-  quads,
-  hamstrings,
-  calves,
-}
+export '../domain/muscle.dart';
 
 enum BodyView { front, back }
 

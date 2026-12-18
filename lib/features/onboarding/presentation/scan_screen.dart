@@ -1,0 +1,390 @@
+import 'dart:math' as math;
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/router.dart';
+import '../../../core/theme/theme.dart';
+import '../../../core/widgets/widgets.dart';
+import '../../../l10n/app_localizations.dart';
+import '../data/scan_camera.dart';
+import '../domain/equipment.dart';
+import '../domain/equipment_recognizer.dart';
+import 'camera_session.dart';
+import 'onboarding_controller.dart';
+import 'onboarding_l10n.dart';
+import 'onboarding_services.dart';
+
+/// Scanare aparate (Scanare.dc.html): camera din spate, recunoașterea prin
+/// [EquipmentRecognizer] și aparatele salvate în profilul ales.
+class ScanScreen extends ConsumerStatefulWidget {
+  const ScanScreen({super.key});
+
+  @override
+  ConsumerState<ScanScreen> createState() => _ScanScreenState();
+}
+
+enum _Status { idle, analyzing, nothingFound }
+
+class _ScanScreenState extends ConsumerState<ScanScreen> {
+  late final CameraSession _session = CameraSession(
+    camera: ref.read(scanCameraFactoryProvider)(),
+    permission: ref.read(cameraPermissionProvider),
+    initialFacing: CameraFacing.back,
+  );
+
+  _Status _status = _Status.idle;
+  Detection? _detected;
+  List<Detection> _hints = const [];
+
+  // Cadrul din design: 262×356, cu eticheta aparatului deasupra (28 + 8).
+  static const Size _frame = Size(262, 356);
+  static const double _tagSpace = 36;
+
+  @override
+  void initState() {
+    super.initState();
+    _session.start();
+  }
+
+  @override
+  void dispose() {
+    _session.dispose();
+    super.dispose();
+  }
+
+  Future<void> _recognize(Future<CapturedPhoto?> Function() source) async {
+    if (_status == _Status.analyzing) return;
+    setState(() {
+      _status = _Status.analyzing;
+      _hints = const [];
+    });
+    var status = _Status.idle;
+    try {
+      final photo = await source();
+      if (photo == null || !mounted) return;
+      final profile = ref.read(onboardingProvider).activeProfile;
+      final result = await ref.read(equipmentRecognizerProvider).recognize(photo, profile: profile);
+      if (!mounted) return;
+      final primary = result.primary;
+      if (primary != null) ref.read(onboardingProvider.notifier).addDetection(primary);
+      _detected = primary;
+      _hints = result.hints;
+      if (primary == null) status = _Status.nothingFound;
+    } on Exception {
+      status = _Status.nothingFound;
+    } finally {
+      if (mounted) setState(() => _status = status);
+    }
+  }
+
+  void _capture() {
+    HapticFeedback.lightImpact();
+    _recognize(_session.capture);
+  }
+
+  void _pickFromGallery() => _recognize(ref.read(photoPickerProvider).pickFromGallery);
+
+  void _chooseProfile() {
+    showAppBottomSheet<void>(context: context, builder: (context) => const _ProfileSheet());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final state = ref.watch(onboardingProvider);
+    final items = state.items;
+    final padding = MediaQuery.paddingOf(context);
+    final trayBottom = math.max(padding.bottom, AppSpacing.s16) + 9;
+    final trayHeight = AppSpacing.s16 + 48 + AppSpacing.s16 + 76 + trayBottom + 1;
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: AppPaletteScope.dark(
+        child: ColoredBox(
+          color: AppColors.darkBg,
+          child: ListenableBuilder(
+            listenable: _session,
+            builder: (context, _) {
+              final cameraOn = _session.phase == CameraPhase.ready || _session.phase == CameraPhase.starting;
+              return LayoutBuilder(
+                builder: (context, constraints) {
+                  final size = constraints.biggest;
+                  final trayTop = size.height - trayHeight;
+                  return Stack(
+                    children: [
+                      // Camera umple tot ecranul; tava de jos stă peste ea (ca în design).
+                      Positioned.fill(
+                        child: CameraView(
+                          session: _session,
+                          permissionBody: l10n.cameraPermissionScanBody,
+                          fallbackLabel: l10n.scanAddManually,
+                          onFallback: () => context.push(AppRoutes.equipment),
+                        ),
+                      ),
+                      if (cameraOn) ...[
+                        for (final hint in _hints) _hintBox(l10n, hint, size, trayTop),
+                        Positioned.fill(
+                          bottom: trayHeight,
+                          child: Column(
+                            children: [
+                              SizedBox(height: padding.top + AppSpacing.s8 + AppSizes.control + AppSpacing.s16),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.pageOnboarding),
+                                child: Semantics(
+                                  liveRegion: true,
+                                  child: Text(
+                                    switch (_status) {
+                                      _Status.idle => l10n.scanHint,
+                                      _Status.analyzing => l10n.scanAnalyzing,
+                                      _Status.nothingFound => l10n.scanNothingFound,
+                                    },
+                                    textAlign: TextAlign.center,
+                                    style: AppTypography.inter(size: 15, lineHeight: 21).withColor(AppColors.scanHint),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.s2),
+                              Expanded(child: _frameArea(l10n)),
+                            ],
+                          ),
+                        ),
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          height: trayHeight,
+                          child: _tray(l10n, items, trayBottom),
+                        ),
+                      ],
+                      Positioned(
+                        left: AppSpacing.s16,
+                        right: AppSpacing.s16,
+                        top: padding.top + AppSpacing.s8,
+                        child: _topBar(l10n, state, cameraOn),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _topBar(AppLocalizations l10n, OnboardingState state, bool cameraOn) {
+    final profile = state.activeProfile.label(l10n);
+    return Row(
+      children: [
+        AppIconButton(
+          icon: AppIcons.close,
+          semanticLabel: l10n.actionClose,
+          variant: AppIconButtonVariant.glass,
+          shape: AppIconButtonShape.circle,
+          onPressed: () => context.pop(),
+        ),
+        const Spacer(),
+        if (cameraOn) ...[
+          GlassPill(
+            label: l10n.scanProfile(profile),
+            semanticLabel: '${l10n.equipmentProfileLabel}: $profile',
+            dropdown: true,
+            onPressed: _chooseProfile,
+          ),
+          const Spacer(),
+          AppIconButton(
+            icon: AppIcons.flash,
+            semanticLabel: _session.torch ? l10n.scanFlashOff : l10n.scanFlashOn,
+            variant: _session.torch ? AppIconButtonVariant.filled : AppIconButtonVariant.glass,
+            shape: AppIconButtonShape.circle,
+            onPressed: _session.hasTorch ? _session.toggleTorch : null,
+          ),
+        ],
+      ],
+    );
+  }
+
+  /// Cadrul cu eticheta aparatului recunoscut. Pe ecrane joase cadrul se micșorează proporțional.
+  Widget _frameArea(AppLocalizations l10n) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final available = constraints.maxHeight - _tagSpace - AppSpacing.s8;
+        final scale = (available / _frame.height).clamp(0.0, 1.0);
+        final frame = _frame * scale;
+        final detected = _detected;
+        return Align(
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            width: math.max(frame.width, 0),
+            height: math.max(frame.height + _tagSpace, 0),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: _tagSpace,
+                  height: frame.height,
+                  child: const ScanFrame(),
+                ),
+                if (detected != null && _status != _Status.analyzing)
+                  Positioned(
+                    left: 0,
+                    top: 0,
+                    child: Semantics(
+                      liveRegion: true,
+                      child: AppTag(
+                        label: detected.type.scanLabel(l10n),
+                        detail: l10n.scanConfidence((detected.confidence * 100).round()),
+                        size: AppTagSize.detection,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  /// Sugestie nesigură („Gantere?”) la poziția ei din poză; atinsă, aparatul intră în listă.
+  Widget _hintBox(AppLocalizations l10n, Detection hint, Size screen, double trayTop) {
+    final box = Size(hint.box.width * screen.width, hint.box.height * screen.height);
+    final top = math.min(hint.box.top * screen.height, trayTop - box.height - 24);
+    final label = l10n.scanSuggestion(hint.type.name(l10n));
+    return Positioned(
+      left: hint.box.left * screen.width,
+      top: top,
+      child: Pressable(
+        onTap: () {
+          ref.read(onboardingProvider.notifier).addEquipment(hint.type);
+          setState(() => _hints = [..._hints]..remove(hint));
+        },
+        semanticLabel: label,
+        excludeChildSemantics: true,
+        child: DetectionHintBox(label: label, size: box),
+      ),
+    );
+  }
+
+  Widget _tray(AppLocalizations l10n, List<EquipmentItem> items, double bottomPadding) {
+    final count = items.length;
+    final recent = items.length > 3 ? items.sublist(items.length - 3) : items;
+    return Container(
+      padding: EdgeInsets.fromLTRB(AppSpacing.s20, AppSpacing.s16, AppSpacing.s20, bottomPadding),
+      decoration: const BoxDecoration(
+        color: AppColors.darkBg,
+        border: Border(top: BorderSide(color: AppColors.scanTrayLine)),
+      ),
+      child: Column(
+        children: [
+          SizedBox(
+            height: 48,
+            child: Row(
+              children: [
+                for (final item in recent) ...[
+                  EquipmentThumb(item.type.icon),
+                  const SizedBox(width: AppSpacing.s8),
+                ],
+                if (count > 0) ...[
+                  const SizedBox(width: AppSpacing.s6),
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: l10n.scanSavedCount(count),
+                            style: const TextStyle(color: AppColors.onDark).merge(AppTypography.inter(size: 14, weight: 700)),
+                          ),
+                          TextSpan(text: ' ${l10n.scanSavedSuffix(count)}'),
+                        ],
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.inter(size: 14).withColor(AppColors.onDark3),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s16),
+          SizedBox(
+            height: 76,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                AppIconButton(
+                  icon: AppIcons.image,
+                  semanticLabel: l10n.scanGallery,
+                  variant: AppIconButtonVariant.tile,
+                  size: 48,
+                  iconSize: 20,
+                  iconStrokeWidth: 1.8,
+                  onPressed: _status == _Status.analyzing ? null : _pickFromGallery,
+                ),
+                ShutterButton(
+                  semanticLabel: l10n.scanShutter,
+                  busy: _status == _Status.analyzing,
+                  onPressed: _session.isReady && _status != _Status.analyzing ? _capture : null,
+                ),
+                CameraActionButton(
+                  label: l10n.scanDone(count),
+                  onPressed: () => context.push(AppRoutes.equipment),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Alegerea profilului de echipament („Profil: Sală ▾”).
+class _ProfileSheet extends ConsumerWidget {
+  const _ProfileSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final state = ref.watch(onboardingProvider);
+    return AppBottomSheet(
+      title: l10n.equipmentProfileLabel,
+      subtitle: l10n.scanProfileSubtitle,
+      child: Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.s16),
+        child: Semantics(
+          label: l10n.equipmentProfileLabel,
+          container: true,
+          explicitChildNodes: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final profile in EquipmentProfileKind.values) ...[
+                if (profile.index > 0) const SizedBox(height: AppSpacing.s8),
+                ChoiceCard.radio(
+                  title: profile.label(l10n),
+                  subtitle: () {
+                    final n = state.equipment[profile]?.length ?? 0;
+                    return '${l10n.scanSavedCount(n)} ${l10n.scanSavedSuffix(n)}';
+                  }(),
+                  selected: state.activeProfile == profile,
+                  onTap: () {
+                    ref.read(onboardingProvider.notifier).setActiveProfile(profile);
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

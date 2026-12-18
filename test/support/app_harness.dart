@@ -1,0 +1,143 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/app/app.dart';
+import 'package:forma/app/locale_provider.dart';
+import 'package:forma/app/router.dart';
+import 'package:forma/features/onboarding/data/device_access.dart';
+import 'package:forma/features/onboarding/data/mock_equipment_recognizer.dart';
+import 'package:forma/features/onboarding/data/scan_camera.dart';
+import 'package:forma/features/onboarding/data/simulated_scan_camera.dart';
+import 'package:forma/features/onboarding/domain/equipment_recognizer.dart';
+import 'package:forma/features/onboarding/presentation/onboarding_services.dart';
+
+/// Ecranul din design (iPhone 14/15) și unul mic (iPhone SE de prima generație).
+const Size designScreen = Size(390, 844);
+const Size smallScreen = Size(320, 568);
+
+/// Permisiune de cameră controlată din test.
+class FakeCameraPermission implements CameraPermission {
+  FakeCameraPermission({this.status = CameraAccess.granted, this.afterRequest = CameraAccess.granted});
+
+  CameraAccess status;
+  final CameraAccess afterRequest;
+  int requests = 0;
+  int settingsOpened = 0;
+
+  @override
+  Future<CameraAccess> check() async => status;
+
+  @override
+  Future<CameraAccess> request() async {
+    requests++;
+    return status = afterRequest;
+  }
+
+  @override
+  Future<bool> openSettings() async {
+    settingsOpened++;
+    return true;
+  }
+}
+
+/// Cameră care nu pornește (telefon fără cameră sau cameră ocupată).
+class UnavailableCamera extends SimulatedScanCamera {
+  @override
+  Future<void> open(CameraFacing facing) async => throw const CameraUnavailableException('test');
+}
+
+/// Galerie care întoarce o poză (sau `null` = utilizatorul a renunțat).
+class FakePhotoPicker implements PhotoPicker {
+  FakePhotoPicker({this.cancel = false});
+
+  final bool cancel;
+  int picks = 0;
+
+  @override
+  Future<CapturedPhoto?> pickFromGallery() async {
+    picks++;
+    return cancel ? null : CapturedPhoto(SimulatedScanCamera.photoBytes);
+  }
+}
+
+/// Încarcă Archivo și Inter Tight, ca măsurătorile textului să fie cele reale
+/// (fontul implicit din teste are toate literele pătrate și mult mai late).
+Future<void> loadAppFonts() async {
+  for (final (family, file) in [
+    ('Archivo', 'assets/fonts/Archivo-Variable.ttf'),
+    ('InterTight', 'assets/fonts/InterTight-Variable.ttf'),
+  ]) {
+    final bytes = File(file).readAsBytesSync();
+    final loader = FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes)));
+    await loader.load();
+  }
+}
+
+/// Serviciile false folosite de un test, ca să le poată verifica după.
+class TestServices {
+  TestServices({SimulatedScanCamera? camera, FakeCameraPermission? permission, FakePhotoPicker? picker})
+    : camera = camera ?? SimulatedScanCamera(),
+      permission = permission ?? FakeCameraPermission(),
+      picker = picker ?? FakePhotoPicker();
+
+  final SimulatedScanCamera camera;
+  final FakeCameraPermission permission;
+  final FakePhotoPicker picker;
+  final MockEquipmentRecognizer recognizer = MockEquipmentRecognizer(latency: Duration.zero);
+}
+
+/// Pornește aplicația pe [route], pe un ecran de [size], cu animațiile reduse
+/// (linia de scanare stă pe loc, deci `pumpAndSettle` se termină).
+Future<ProviderContainer> pumpForma(
+  WidgetTester tester, {
+  String route = AppRoutes.welcome,
+  Size size = designScreen,
+  Locale locale = AppLocales.ro,
+  TestServices? services,
+  bool reduceMotion = true,
+  void Function(ProviderContainer container)? setup,
+  double pixelRatio = 3,
+}) async {
+  final s = services ?? TestServices();
+  tester.view.physicalSize = size * pixelRatio;
+  tester.view.devicePixelRatio = pixelRatio;
+  addTearDown(tester.view.reset);
+  if (reduceMotion) {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  }
+  final container = ProviderContainer(
+    overrides: [
+      initialLocationProvider.overrideWithValue(route),
+      scanCameraFactoryProvider.overrideWithValue(() => s.camera),
+      cameraPermissionProvider.overrideWithValue(s.permission),
+      photoPickerProvider.overrideWithValue(s.picker),
+      equipmentRecognizerProvider.overrideWithValue(s.recognizer),
+    ],
+  );
+  addTearDown(container.dispose);
+  container.read(localeProvider.notifier).set(locale);
+  setup?.call(container);
+  await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const FormaApp()));
+  await tester.pumpAndSettle();
+  return container;
+}
+
+/// Aduce [finder] în ecran (derulând), îl atinge și așteaptă să se termine tot.
+Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) {
+    // Ce e sub ecran nu e construit încă (slivere leneșe): derulăm până apare.
+    await tester.scrollUntilVisible(
+      finder,
+      200,
+      scrollable: find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable)).first,
+    );
+  }
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}

@@ -1,4 +1,18 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Scanarea aparatelor și pozele de start. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Pluginul camerei le declară pentru video și galerie. Forma nu înregistrează sunet
+         și nu salvează poze în afara aplicației (pozele temporare stau în cache). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <!-- Dedusă automat din cea de mai sus; „Alege din galerie” folosește selectorul sistemului. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <!-- Aparatele se pot adăuga și manual, deci aplicația merge și fără cameră. -->
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false"
+        tools:replace="android:required" />
     <application
         android:label="forma"
         android:name="${applicationName}"

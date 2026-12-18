@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Forma folosește camera ca să recunoască aparatele din sală și pentru pozele de start. Pozele nu ajung în galeria telefonului.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Forma poate recunoaște un aparat dintr-o poză pe care o alegi din galerie.</string>
 </dict>
 </plist>

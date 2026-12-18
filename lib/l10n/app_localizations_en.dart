@@ -593,6 +593,702 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityGroupsLabel => 'Groups';
 
   @override
+  String get actionDone => 'Done';
+
+  @override
+  String listTwo(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String get welcomeHeroLabel => 'Machine recognition';
+
+  @override
+  String get welcomeHeroDetail => '· 2–24 kg';
+
+  @override
+  String get welcomeStep1 => 'Snap the machines you have';
+
+  @override
+  String get welcomeStep2 => 'Pick the days you train';
+
+  @override
+  String get welcomeStep3 => 'Get your plan, step by step';
+
+  @override
+  String get goalLead =>
+      'Pick your main goal. The plan adapts to it, and you can change it anytime.';
+
+  @override
+  String get injuriesAdd => 'Injuries or pain? Add (optional)';
+
+  @override
+  String injuriesSummary(String areas) {
+    return 'Pain: $areas · Edit';
+  }
+
+  @override
+  String get injuriesSheetTitle => 'Injuries or pain';
+
+  @override
+  String get injuriesSheetSubtitle =>
+      'The plan avoids exercises that load the marked areas.';
+
+  @override
+  String get injuriesGroupLabel => 'Painful areas';
+
+  @override
+  String get bodyAreaShoulder => 'Shoulder';
+
+  @override
+  String get bodyAreaElbow => 'Elbow';
+
+  @override
+  String get bodyAreaWrist => 'Wrist';
+
+  @override
+  String get bodyAreaLowerBack => 'Lower back';
+
+  @override
+  String get bodyAreaHip => 'Hip';
+
+  @override
+  String get bodyAreaKnee => 'Knee';
+
+  @override
+  String get bodyAreaAnkle => 'Ankle';
+
+  @override
+  String get photosTitle => 'Starting photos';
+
+  @override
+  String get photosLead =>
+      'In a month you compare them with new ones. Progress shows better than on the scale.';
+
+  @override
+  String get photoAngleFront => 'Front';
+
+  @override
+  String get photoAngleSide => 'Side';
+
+  @override
+  String get photoAngleBack => 'Back';
+
+  @override
+  String photoAdd(String angle) {
+    return 'Add the $angle photo';
+  }
+
+  @override
+  String photoRetake(String angle) {
+    return 'Retake the $angle photo';
+  }
+
+  @override
+  String get photosPrivateTitle => 'Only you can see them';
+
+  @override
+  String get photosPrivateEncrypted =>
+      'Encrypted on your phone and in the cloud';
+
+  @override
+  String get photosPrivateBiometric =>
+      'Opened only with Face ID or fingerprint';
+
+  @override
+  String get photosPrivateNowhere =>
+      'They never show up anywhere else, not even in the community';
+
+  @override
+  String captureTitle(String angle, int current, int total) {
+    return '$angle · $current/$total';
+  }
+
+  @override
+  String get captureHintFront =>
+      'Face the camera, arms slightly away from your body.';
+
+  @override
+  String get captureHintSide => 'Side on to the camera, arms by your sides.';
+
+  @override
+  String get captureHintBack =>
+      'Back to the camera, arms slightly away from your body.';
+
+  @override
+  String captureHintTimer(int seconds) {
+    return 'Prop up the phone and step into the frame: you have $seconds seconds.';
+  }
+
+  @override
+  String captureTimerOn(int seconds) {
+    return 'Timer $seconds s';
+  }
+
+  @override
+  String get captureTimerOff => 'No timer';
+
+  @override
+  String get captureTimerToggle => 'Change the timer';
+
+  @override
+  String get captureSwitchCamera => 'Switch camera';
+
+  @override
+  String get captureShutter => 'Take the photo';
+
+  @override
+  String get captureCancelTimer => 'Stop the countdown';
+
+  @override
+  String get captureRetake => 'Retake';
+
+  @override
+  String get captureUse => 'Use this photo';
+
+  @override
+  String get captureNotSaved =>
+      'The photo isn\'t saved to your phone\'s gallery.';
+
+  @override
+  String get cameraPermissionTitle => 'Turn on the camera';
+
+  @override
+  String get cameraPermissionScanBody =>
+      'Forma uses the camera only to recognize machines. Photos don\'t go to your phone\'s gallery.';
+
+  @override
+  String get cameraPermissionPhotosBody =>
+      'Your starting photos stay in the app only, not in your phone\'s gallery.';
+
+  @override
+  String get cameraPermissionAllow => 'Allow camera access';
+
+  @override
+  String get cameraBlockedTitle => 'The camera is blocked';
+
+  @override
+  String get cameraBlockedBody =>
+      'You declined camera access. You can turn it on in Settings.';
+
+  @override
+  String get cameraOpenSettings => 'Open Settings';
+
+  @override
+  String get cameraUnavailableTitle => 'The camera is unavailable';
+
+  @override
+  String get cameraUnavailableBody => 'We couldn\'t start the camera.';
+
+  @override
+  String get scanHint =>
+      'Frame a whole machine.\nYou can snap as many as you like, one by one.';
+
+  @override
+  String scanProfile(String profile) {
+    return 'Profile: $profile';
+  }
+
+  @override
+  String get scanProfileSubtitle =>
+      'The machines you snap are saved to the chosen profile.';
+
+  @override
+  String scanConfidence(int percent) {
+    return '· $percent% sure';
+  }
+
+  @override
+  String scanSuggestion(String name) {
+    return '$name?';
+  }
+
+  @override
+  String scanSavedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count machines',
+      one: '1 machine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scanSavedSuffix(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scanDone(int count) {
+    return 'Done ($count)';
+  }
+
+  @override
+  String get scanGallery => 'Choose from gallery';
+
+  @override
+  String get scanShutter => 'Take photo';
+
+  @override
+  String get scanFlashOn => 'Turn on the flash';
+
+  @override
+  String get scanFlashOff => 'Turn off the flash';
+
+  @override
+  String get scanNothingFound =>
+      'No new machine recognized. Try another angle or add it manually.';
+
+  @override
+  String get scanAnalyzing => 'Recognizing the machine…';
+
+  @override
+  String get scanAddManually => 'Add machines manually';
+
+  @override
+  String get equipmentTitle => 'Your equipment';
+
+  @override
+  String get equipmentBackToCamera => 'Back to the camera';
+
+  @override
+  String equipmentFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Found $count machines',
+      one: 'Found 1 machine',
+      zero: 'No machines yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get equipmentLead => 'Check the list. Tap a machine to correct it.';
+
+  @override
+  String get equipmentEmptyLead =>
+      'Snap your machines or add them manually. You can also continue without them: the plan uses your bodyweight.';
+
+  @override
+  String equipmentContinue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Continue with $count machines',
+      one: 'Continue with 1 machine',
+      zero: 'Continue without machines',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String equipmentUnsure(String first, String second) {
+    return 'Not sure: $first or $second?';
+  }
+
+  @override
+  String get equipmentConfirmTitle => 'Which machine is it?';
+
+  @override
+  String get equipmentConfirmSubtitle =>
+      'Pick the right one. The plan only uses confirmed machines.';
+
+  @override
+  String get equipmentRemove => 'I don\'t have this machine';
+
+  @override
+  String get equipmentRemoveDetail => 'I\'ll remove it from the list';
+
+  @override
+  String get equipmentAddSubtitle => 'Tap a machine you have.';
+
+  @override
+  String get equipmentAllAdded => 'You\'ve added every machine I know.';
+
+  @override
+  String get equipmentChestPressLong => 'Chest press machine';
+
+  @override
+  String get equipmentShoulderPress => 'Shoulder press machine';
+
+  @override
+  String get equipmentShoulderPressDetail => 'Seated, selectorized';
+
+  @override
+  String get equipmentLatPulldown => 'Lat pulldown machine';
+
+  @override
+  String get equipmentLatPulldownDetail => 'Wide bar, from above';
+
+  @override
+  String get equipmentSeatedRow => 'Seated row machine';
+
+  @override
+  String get equipmentSeatedRowDetail => 'Seated, chest supported';
+
+  @override
+  String get equipmentCableDetail => 'Adjustable high–low, 2 handles';
+
+  @override
+  String get equipmentLegPress => 'Leg press';
+
+  @override
+  String get equipmentLegPressDetail => '45° incline';
+
+  @override
+  String get equipmentLegExtension => 'Leg extension machine';
+
+  @override
+  String get equipmentLegExtensionDetail => 'For the front of the thigh';
+
+  @override
+  String get equipmentLegCurl => 'Leg curl machine';
+
+  @override
+  String get equipmentLegCurlDetail => 'For the back of the thigh';
+
+  @override
+  String get equipmentBenchDetail => 'Flat, incline, decline';
+
+  @override
+  String get equipmentFlatBench => 'Flat bench';
+
+  @override
+  String get equipmentFlatBenchDetail => 'Fixed';
+
+  @override
+  String get equipmentAdjustableDumbbellsDetail => 'Plate or dial adjustable';
+
+  @override
+  String get equipmentStraightBar => 'Straight bar';
+
+  @override
+  String get equipmentEzBar => 'EZ bar';
+
+  @override
+  String get equipmentBike => 'Exercise bike';
+
+  @override
+  String get equipmentBikeDetail => 'For the warm-up';
+
+  @override
+  String get strengthTitle => 'What do you lift now?';
+
+  @override
+  String get strengthLead =>
+      'The weight you already use and how many reps you do with it. That way you won\'t stall.';
+
+  @override
+  String strengthStart(int sets, int reps, String load) {
+    return 'You start with $sets × $reps at $load';
+  }
+
+  @override
+  String strengthMax(double kg) {
+    final intl.NumberFormat kgNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kgString = kgNumberFormat.format(kg);
+
+    return '· max ~$kgString kg';
+  }
+
+  @override
+  String get strengthTestSet => 'Test set';
+
+  @override
+  String get strengthTestSetRest => 'in your first workout';
+
+  @override
+  String get strengthNote =>
+      'We start at ~75% of your estimated max, so you can do 10 clean reps. When they get easy, we add weight.';
+
+  @override
+  String get strengthGearChestPress => 'Chest press machine';
+
+  @override
+  String get strengthGearLegPress => '45° machine';
+
+  @override
+  String get daysTitle => 'When do you train?';
+
+  @override
+  String get daysLead =>
+      'To start, we recommend 3 days with a rest day in between.';
+
+  @override
+  String daysPerWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days a week',
+      one: 'day a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get daysNone => 'Pick at least one day.';
+
+  @override
+  String get daysTipTooMany =>
+      'As a beginner, 5+ days raise the risk of fatigue. You can start with 3 and add more later.';
+
+  @override
+  String get daysTipConsecutive =>
+      'You have back-to-back days. The plan alternates muscle groups so you can recover.';
+
+  @override
+  String daysPlanLength(int weeks) {
+    return '$weeks-week plan with automatic progression';
+  }
+
+  @override
+  String get daysBuild => 'Build the plan';
+
+  @override
+  String get splitFullBody => 'Full body';
+
+  @override
+  String get splitUpperLower => 'Upper / Lower';
+
+  @override
+  String get splitPushPullLegs => 'Push / Pull / Legs';
+
+  @override
+  String get sessionFullBody => 'Full body';
+
+  @override
+  String get sessionFullBodyA => 'Full body A';
+
+  @override
+  String get sessionFullBodyB => 'Full body B';
+
+  @override
+  String get sessionUpper => 'Upper body';
+
+  @override
+  String get sessionLegs => 'Legs';
+
+  @override
+  String get sessionPush => 'Push';
+
+  @override
+  String get sessionPull => 'Pull';
+
+  @override
+  String get sessionMobility => 'Mobility';
+
+  @override
+  String get planTitle => 'Your plan';
+
+  @override
+  String planHeroTitle(String split, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$split · $_temp0';
+  }
+
+  @override
+  String get planGoalLose => 'Fat loss';
+
+  @override
+  String get planGoalTone => 'Toning';
+
+  @override
+  String get planGoalHealth => 'Health';
+
+  @override
+  String get planMachinesFromHome => 'machines at home';
+
+  @override
+  String get levelIntermediate => 'Intermediate';
+
+  @override
+  String get planDaysLabel => 'Plan days';
+
+  @override
+  String planSetsHold(int sets, int seconds) {
+    return '$sets × $seconds s';
+  }
+
+  @override
+  String get planBodyweight => 'bodyweight';
+
+  @override
+  String get planPerLeg => 'per leg';
+
+  @override
+  String get planPerArm => 'per arm';
+
+  @override
+  String get planPerSide => 'per side';
+
+  @override
+  String get planTestSet => 'test set';
+
+  @override
+  String get planWarmupMobilityDetail => '· joint mobility';
+
+  @override
+  String get planProgressionTitle => 'How you progress.';
+
+  @override
+  String get planProgressionBody =>
+      'When you complete every rep two workouts in a row, I add 2.5 kg. You just follow the plan.';
+
+  @override
+  String planInjuryNote(String areas) {
+    return 'We left out exercises for your $areas. If the pain persists, see a doctor.';
+  }
+
+  @override
+  String get planSaveAndStart => 'Save and start';
+
+  @override
+  String get todayPlaceholderBody =>
+      'The Today screen comes in the next stage.';
+
+  @override
+  String get todaySeePlan => 'See the plan';
+
+  @override
+  String get exerciseChestPressShort => 'Chest press';
+
+  @override
+  String get exerciseSeatedCableRowShort => 'Cable row';
+
+  @override
+  String get exerciseInclineDumbbellPress => 'Incline dumbbell press';
+
+  @override
+  String get exerciseCableChestPress => 'Standing cable chest press';
+
+  @override
+  String get exerciseDumbbellFloorPress => 'Dumbbell floor press';
+
+  @override
+  String get exercisePushUp => 'Push-ups';
+
+  @override
+  String get exerciseMachineShoulderPress => 'Machine shoulder press';
+
+  @override
+  String get exerciseDumbbellLateralRaise => 'Dumbbell lateral raise';
+
+  @override
+  String get exerciseSeatedCableRow => 'Seated cable row';
+
+  @override
+  String get exerciseMachineRow => 'Machine row';
+
+  @override
+  String get exerciseOneArmDumbbellRow => 'One-arm dumbbell row';
+
+  @override
+  String get exerciseBarbellRow => 'Barbell row';
+
+  @override
+  String get exerciseProneYRaise => 'Prone Y raise';
+
+  @override
+  String get exerciseCableFacePull => 'Cable face pull';
+
+  @override
+  String get exerciseMachineLatPulldown => 'Machine lat pulldown';
+
+  @override
+  String get exerciseCableLatPulldown => 'Cable lat pulldown';
+
+  @override
+  String get exerciseGobletSquat => 'Goblet squat';
+
+  @override
+  String get exerciseChairSquat => 'Squat to a chair';
+
+  @override
+  String get exerciseDumbbellLunge => 'Dumbbell lunges';
+
+  @override
+  String get exerciseBodyweightLunge => 'Bodyweight lunges';
+
+  @override
+  String get exerciseLegExtension => 'Leg extension';
+
+  @override
+  String get exerciseLegCurl => 'Leg curl';
+
+  @override
+  String get exerciseDumbbellRomanianDeadlift => 'Dumbbell Romanian deadlift';
+
+  @override
+  String get exerciseBarbellRomanianDeadlift => 'Barbell Romanian deadlift';
+
+  @override
+  String get exerciseGluteBridge => 'Glute bridge';
+
+  @override
+  String get exerciseCalfRaise => 'Calf raises';
+
+  @override
+  String get exerciseCableTricepsPushdown => 'Cable triceps pushdown';
+
+  @override
+  String get exerciseDumbbellKickback => 'Dumbbell kickback';
+
+  @override
+  String get exerciseDumbbellCurl => 'Dumbbell curl';
+
+  @override
+  String get exerciseCableCurl => 'Cable curl';
+
+  @override
+  String get exerciseBarbellCurl => 'Barbell curl';
+
+  @override
+  String get exercisePlank => 'Plank';
+
+  @override
+  String get exerciseDeadBug => 'Dead bug';
+
+  @override
+  String get exerciseSidePlank => 'Side plank';
+
+  @override
+  String get exerciseCatCow => 'Cat–cow';
+
+  @override
+  String get exerciseHipFlexorStretch => 'Hip flexor stretch';
+
+  @override
+  String get exerciseThoracicRotation => 'Thoracic rotations';
+
+  @override
+  String get exerciseHamstringStretch => 'Hamstring stretch';
+
+  @override
+  String captureTimerShort(int seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get captureTimerOffShort => 'Off';
+
+  @override
+  String get todayPlanSaved => 'Your plan is saved.';
+
+  @override
   String get galleryTitle => 'Component gallery';
 
   @override

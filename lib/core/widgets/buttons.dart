@@ -243,3 +243,36 @@ class GhostLink extends StatelessWidget {
     );
   }
 }
+
+/// Acțiune text cu iconiță în stânga (Chestionar „+ Accidentări sau dureri? Adaugă”):
+/// iconiță 16 la 8 px, text 14/600. Vizual are 22 de înălțime, zona de atingere 44.
+/// Apăsat: opacitate 85%.
+class InlineAction extends StatelessWidget {
+  const InlineAction({super.key, required this.label, required this.onPressed, this.icon = AppIcons.plus});
+
+  final String label;
+  final VoidCallback? onPressed;
+  final AppIconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Pressable(
+        onTap: onPressed,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 22),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AppIcon(icon, size: 16, color: p.text, strokeWidth: 2),
+              const SizedBox(width: AppSpacing.s8),
+              Flexible(child: Text(label, style: AppTypography.label.withColor(p.text))),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -374,6 +374,393 @@
     }
   },
   "communityGroupsLabel": "Grupuri",
+  "actionDone": "Gata",
+  "listTwo": "{first} și {second}",
+  "@listTwo": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeHeroLabel": "Recunoaștere aparat",
+  "welcomeHeroDetail": "· 2–24 kg",
+  "welcomeStep1": "Fotografiezi aparatele pe care le ai",
+  "welcomeStep2": "Alegi zilele în care te antrenezi",
+  "welcomeStep3": "Primești planul, pas cu pas",
+  "goalLead": "Alege obiectivul principal. Planul se adaptează după el și îl poți schimba oricând.",
+  "injuriesAdd": "Accidentări sau dureri? Adaugă (opțional)",
+  "injuriesSummary": "Dureri: {areas} · Modifică",
+  "@injuriesSummary": {
+    "placeholders": {
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "injuriesSheetTitle": "Accidentări sau dureri",
+  "injuriesSheetSubtitle": "Planul ocolește exercițiile care solicită zonele marcate.",
+  "injuriesGroupLabel": "Zone cu dureri",
+  "bodyAreaShoulder": "Umăr",
+  "bodyAreaElbow": "Cot",
+  "bodyAreaWrist": "Încheietură",
+  "bodyAreaLowerBack": "Spate jos",
+  "bodyAreaHip": "Șold",
+  "bodyAreaKnee": "Genunchi",
+  "bodyAreaAnkle": "Gleznă",
+  "photosTitle": "Pozele de start",
+  "photosLead": "Peste o lună le compari cu pozele noi. Progresul se vede mai bine decât pe cântar.",
+  "photoAngleFront": "Față",
+  "photoAngleSide": "Profil",
+  "photoAngleBack": "Spate",
+  "photoAdd": "Adaugă poza din {angle}",
+  "@photoAdd": {
+    "placeholders": {
+      "angle": {
+        "type": "String"
+      }
+    }
+  },
+  "photoRetake": "Refă poza din {angle}",
+  "@photoRetake": {
+    "placeholders": {
+      "angle": {
+        "type": "String"
+      }
+    }
+  },
+  "photosPrivateTitle": "Le vezi doar tu",
+  "photosPrivateEncrypted": "Criptate pe telefon și în cloud",
+  "photosPrivateBiometric": "Deschise doar cu Face ID sau amprentă",
+  "photosPrivateNowhere": "Nu apar nicăieri altundeva, nici în comunitate",
+  "captureTitle": "{angle} · {current}/{total}",
+  "@captureTitle": {
+    "placeholders": {
+      "angle": {
+        "type": "String"
+      },
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "captureHintFront": "Cu fața spre cameră, brațele ușor depărtate de corp.",
+  "captureHintSide": "Cu profilul spre cameră, brațele pe lângă corp.",
+  "captureHintBack": "Cu spatele spre cameră, brațele ușor depărtate de corp.",
+  "captureHintTimer": "Sprijină telefonul și intră în cadru: ai {seconds} secunde.",
+  "@captureHintTimer": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "captureTimerOn": "Temporizator {seconds} s",
+  "@captureTimerOn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "captureTimerOff": "Fără temporizator",
+  "captureTimerToggle": "Schimbă temporizatorul",
+  "captureSwitchCamera": "Schimbă camera",
+  "captureShutter": "Fă poza",
+  "captureCancelTimer": "Oprește numărătoarea",
+  "captureRetake": "Refă",
+  "captureUse": "Folosește poza",
+  "captureNotSaved": "Poza nu se salvează în galeria telefonului.",
+  "cameraPermissionTitle": "Pornește camera",
+  "cameraPermissionScanBody": "Forma folosește camera doar ca să recunoască aparatele. Pozele nu ajung în galeria telefonului.",
+  "cameraPermissionPhotosBody": "Pozele de start rămân doar în aplicație, nu în galeria telefonului.",
+  "cameraPermissionAllow": "Permite accesul la cameră",
+  "cameraBlockedTitle": "Camera e blocată",
+  "cameraBlockedBody": "Ai refuzat accesul la cameră. Îl poți porni din Setări.",
+  "cameraOpenSettings": "Deschide Setările",
+  "cameraUnavailableTitle": "Camera nu e disponibilă",
+  "cameraUnavailableBody": "Nu am putut porni camera.",
+  "scanHint": "Încadrează un aparat întreg.\nPoți fotografia oricâte, pe rând.",
+  "scanProfile": "Profil: {profile}",
+  "@scanProfile": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "scanProfileSubtitle": "Aparatele fotografiate se salvează în profilul ales.",
+  "scanConfidence": "· sigur {percent}%",
+  "@scanConfidence": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "scanSuggestion": "{name}?",
+  "@scanSuggestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scanSavedCount": "{count, plural, one{1 aparat} few{{count} aparate} other{{count} de aparate}}",
+  "@scanSavedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scanSavedSuffix": "{count, plural, one{salvat} other{salvate}}",
+  "@scanSavedSuffix": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scanDone": "Gata ({count})",
+  "@scanDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scanGallery": "Alege din galerie",
+  "scanShutter": "Fotografiază",
+  "scanFlashOn": "Pornește blițul",
+  "scanFlashOff": "Oprește blițul",
+  "scanNothingFound": "N-am recunoscut niciun aparat nou. Încearcă din alt unghi sau adaugă-l manual.",
+  "scanAnalyzing": "Recunosc aparatul…",
+  "scanAddManually": "Adaugă aparatele manual",
+  "equipmentTitle": "Echipamentul tău",
+  "equipmentBackToCamera": "Înapoi la cameră",
+  "equipmentFound": "{count, plural, =0{Niciun aparat încă} one{Am găsit un aparat} few{Am găsit {count} aparate} other{Am găsit {count} de aparate}}",
+  "@equipmentFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "equipmentLead": "Verifică lista. Atinge un aparat ca să-l corectezi.",
+  "equipmentEmptyLead": "Fotografiază aparatele sau adaugă-le manual. Poți continua și fără ele: planul folosește greutatea corpului.",
+  "equipmentContinue": "{count, plural, =0{Continuă fără aparate} one{Continuă cu un aparat} few{Continuă cu {count} aparate} other{Continuă cu {count} de aparate}}",
+  "@equipmentContinue": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "equipmentUnsure": "Nu sunt sigur: {first} sau {second}?",
+  "@equipmentUnsure": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "equipmentConfirmTitle": "Ce aparat e?",
+  "equipmentConfirmSubtitle": "Alege varianta corectă. Planul folosește doar aparatele confirmate.",
+  "equipmentRemove": "Nu am acest aparat",
+  "equipmentRemoveDetail": "Îl scot din listă",
+  "equipmentAddSubtitle": "Atinge un aparat pe care îl ai.",
+  "equipmentAllAdded": "Ai adăugat toate aparatele pe care le cunosc.",
+  "equipmentChestPressLong": "Presă piept la aparat",
+  "equipmentShoulderPress": "Presă umeri",
+  "equipmentShoulderPressDetail": "Șezând, cu greutăți pe ghidaj",
+  "equipmentLatPulldown": "Aparat tras la piept",
+  "equipmentLatPulldownDetail": "Bară lată, de sus",
+  "equipmentSeatedRow": "Aparat ramat",
+  "equipmentSeatedRowDetail": "Șezând, cu sprijin la piept",
+  "equipmentCableDetail": "Reglabil sus–jos, 2 mânere",
+  "equipmentLegPress": "Presă picioare",
+  "equipmentLegPressDetail": "Înclinată la 45°",
+  "equipmentLegExtension": "Aparat extensii picioare",
+  "equipmentLegExtensionDetail": "Pentru coapsa din față",
+  "equipmentLegCurl": "Aparat flexii picioare",
+  "equipmentLegCurlDetail": "Pentru coapsa din spate",
+  "equipmentBenchDetail": "Plată, înclinată, declinată",
+  "equipmentFlatBench": "Bancă plată",
+  "equipmentFlatBenchDetail": "Fixă",
+  "equipmentAdjustableDumbbellsDetail": "Cu discuri sau selector",
+  "equipmentStraightBar": "Bară dreaptă",
+  "equipmentEzBar": "Bară EZ",
+  "equipmentBike": "Bicicletă",
+  "equipmentBikeDetail": "Pentru încălzire",
+  "strengthTitle": "Ce ridici acum?",
+  "strengthLead": "Greutatea cu care lucrezi deja și câte repetări faci cu ea. Așa nu stagnezi.",
+  "strengthStart": "Pornești cu {sets} × {reps} la {load}",
+  "@strengthStart": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      },
+      "load": {
+        "type": "String"
+      }
+    }
+  },
+  "strengthMax": "· maxim ~{kg} kg",
+  "@strengthMax": {
+    "placeholders": {
+      "kg": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "strengthTestSet": "Set de test",
+  "strengthTestSetRest": "la primul antrenament",
+  "strengthNote": "Pornim la ~75% din maximul estimat, ca să faci 10 repetări curate. Când devin ușoare, creștem greutatea.",
+  "strengthGearChestPress": "Aparat presă piept",
+  "strengthGearLegPress": "Aparat la 45°",
+  "daysTitle": "Când te antrenezi?",
+  "daysLead": "La început recomandăm 3 zile, cu o zi de pauză între ele.",
+  "daysPerWeek": "{count, plural, one{zi pe săptămână} other{zile pe săptămână}}",
+  "@daysPerWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysNone": "Alege cel puțin o zi.",
+  "daysTipTooMany": "Ca începător, 5+ zile cresc riscul de oboseală. Poți începe cu 3 și adaugi mai târziu.",
+  "daysTipConsecutive": "Ai zile la rând. Planul le alternează pe grupe musculare, ca să te poți reface.",
+  "daysPlanLength": "Plan pe {weeks} săptămâni, cu progresie automată",
+  "@daysPlanLength": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "daysBuild": "Construiește planul",
+  "splitFullBody": "Corp întreg",
+  "splitUpperLower": "Sus / Jos",
+  "splitPushPullLegs": "Împins / Tras / Picioare",
+  "sessionFullBody": "Corp întreg",
+  "sessionFullBodyA": "Corp întreg A",
+  "sessionFullBodyB": "Corp întreg B",
+  "sessionUpper": "Partea de sus",
+  "sessionLegs": "Picioare",
+  "sessionPush": "Împins",
+  "sessionPull": "Tras",
+  "sessionMobility": "Mobilitate",
+  "planTitle": "Planul tău",
+  "planHeroTitle": "{split} · {count, plural, one{1 zi} few{{count} zile} other{{count} de zile}}",
+  "@planHeroTitle": {
+    "placeholders": {
+      "split": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planGoalLose": "Slăbire",
+  "planGoalTone": "Tonifiere",
+  "planGoalHealth": "Sănătate",
+  "planMachinesFromHome": "aparate de acasă",
+  "levelIntermediate": "Intermediar",
+  "planDaysLabel": "Zilele planului",
+  "planSetsHold": "{sets} × {seconds} s",
+  "@planSetsHold": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "planBodyweight": "greutatea corpului",
+  "planPerLeg": "pe picior",
+  "planPerArm": "pe braț",
+  "planPerSide": "pe parte",
+  "planTestSet": "set de test",
+  "planWarmupMobilityDetail": "· mobilitate articulară",
+  "planProgressionTitle": "Cum progresezi.",
+  "planProgressionBody": "Când faci toate repetările două antrenamente la rând, cresc greutatea cu 2,5 kg. Tu doar urmezi planul.",
+  "planInjuryNote": "Am evitat exercițiile pentru {areas}. Dacă durerea persistă, consultă un medic.",
+  "@planInjuryNote": {
+    "placeholders": {
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "planSaveAndStart": "Salvează și începe",
+  "todayPlaceholderBody": "Ecranul Azi vine în etapa următoare.",
+  "todaySeePlan": "Vezi planul",
+  "exerciseChestPressShort": "Presă piept",
+  "exerciseSeatedCableRowShort": "Ramat la scripete",
+  "exerciseInclineDumbbellPress": "Împins înclinat cu gantere",
+  "exerciseCableChestPress": "Împins la scripete, din picioare",
+  "exerciseDumbbellFloorPress": "Împins cu gantere de pe podea",
+  "exercisePushUp": "Flotări",
+  "exerciseMachineShoulderPress": "Împins umeri la aparat",
+  "exerciseDumbbellLateralRaise": "Ridicări laterale cu gantere",
+  "exerciseSeatedCableRow": "Ramat la scripete, șezând",
+  "exerciseMachineRow": "Ramat la aparat",
+  "exerciseOneArmDumbbellRow": "Ramat cu gantera, un braț",
+  "exerciseBarbellRow": "Ramat cu bara",
+  "exerciseProneYRaise": "Ridicări în Y, pe burtă",
+  "exerciseCableFacePull": "Tras la față la scripete",
+  "exerciseMachineLatPulldown": "Tras la piept la aparat",
+  "exerciseCableLatPulldown": "Tras la piept la scripete",
+  "exerciseGobletSquat": "Genuflexiuni goblet",
+  "exerciseChairSquat": "Genuflexiuni la scaun",
+  "exerciseDumbbellLunge": "Fandări cu gantere",
+  "exerciseBodyweightLunge": "Fandări fără greutăți",
+  "exerciseLegExtension": "Extensii picioare la aparat",
+  "exerciseLegCurl": "Flexii picioare la aparat",
+  "exerciseDumbbellRomanianDeadlift": "Îndreptări românești cu gantere",
+  "exerciseBarbellRomanianDeadlift": "Îndreptări românești cu bara",
+  "exerciseGluteBridge": "Ridicări de bazin",
+  "exerciseCalfRaise": "Ridicări pe vârfuri",
+  "exerciseCableTricepsPushdown": "Extensii triceps la scripete",
+  "exerciseDumbbellKickback": "Extensii triceps cu gantera",
+  "exerciseDumbbellCurl": "Flexii biceps cu gantere",
+  "exerciseCableCurl": "Flexii biceps la scripete",
+  "exerciseBarbellCurl": "Flexii biceps cu bara",
+  "exercisePlank": "Plank",
+  "exerciseDeadBug": "Dead bug",
+  "exerciseSidePlank": "Plank lateral",
+  "exerciseCatCow": "Pisică–cămilă",
+  "exerciseHipFlexorStretch": "Întindere flexori șold",
+  "exerciseThoracicRotation": "Rotații toracice",
+  "exerciseHamstringStretch": "Întindere coapsă spate",
+  "captureTimerShort": "{seconds} s",
+  "@captureTimerShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "captureTimerOffShort": "Oprit",
+  "todayPlanSaved": "Planul tău e salvat.",
   "galleryTitle": "Galerie componente",
   "galleryBackgroundLabel": "Fundal",
   "galleryLightBackground": "Fundal deschis",

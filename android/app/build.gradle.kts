@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "ro.numeletau.forma"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android cere compilarea cu SDK 37 (Flutter implicit: 36).
+    // targetSdk și minSdk rămân cele implicite din Flutter.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

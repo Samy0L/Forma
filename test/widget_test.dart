@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/app.dart';
 import 'package:forma/app/locale_provider.dart';
+import 'package:forma/app/router.dart';
 import 'package:forma/core/theme/theme.dart';
 import 'package:forma/core/widgets/widgets.dart';
 
@@ -73,16 +74,29 @@ void _checkTouchTargets(WidgetTester tester, Finder list, Set<RenderMinTouchTarg
   }
 }
 
+/// Aplicația pornită direct pe galeria de componente.
+Widget _galleryApp() => ProviderScope(
+  overrides: [initialLocationProvider.overrideWithValue(AppRoutes.gallery)],
+  child: const FormaApp(),
+);
+
 void main() {
-  testWidgets('aplicația pornește în română, pe galeria de componente', (tester) async {
+  testWidgets('aplicația pornește în română, pe ecranul de bun venit', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: FormaApp()));
+    await tester.pump();
+    expect(find.text('ȘTII EXACT CE SĂ FACI ÎN SALĂ.'), findsOneWidget);
+    expect(find.text('RO · EN'), findsOneWidget);
+  });
+
+  testWidgets('galeria de componente se deschide în română', (tester) async {
+    await tester.pumpWidget(_galleryApp());
     await tester.pump();
     expect(find.text('GALERIE COMPONENTE'), findsOneWidget);
     expect(find.text('Fundal deschis'), findsOneWidget);
   });
 
   testWidgets('comutatorul RO · EN schimbă limba', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: FormaApp()));
+    await tester.pumpWidget(_galleryApp());
     await tester.pump();
     await tester.tap(find.bySemanticsLabel('Schimbă limba'));
     await tester.pump();
@@ -92,7 +106,7 @@ void main() {
   });
 
   testWidgets('galeria trece pe fundal închis', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: FormaApp()));
+    await tester.pumpWidget(_galleryApp());
     await tester.pump();
     await tester.tap(find.text('Fundal închis'));
     await tester.pump();
@@ -103,7 +117,7 @@ void main() {
     tester.view.physicalSize = const Size(390, 844) * 3;
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(const ProviderScope(child: FormaApp()));
+    await tester.pumpWidget(_galleryApp());
     await tester.pump();
     for (var i = 0; i < 40; i++) {
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
@@ -120,7 +134,7 @@ void main() {
       tester.view.physicalSize = const Size(390, 844) * 3;
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
-      await tester.pumpWidget(const ProviderScope(child: FormaApp()));
+      await tester.pumpWidget(_galleryApp());
       await tester.pump();
 
       final list = find.byType(Scrollable).first;

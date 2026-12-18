@@ -1,0 +1,170 @@
+import '../../../core/widgets/icons/app_icons.dart';
+import '../../../l10n/app_localizations.dart';
+import '../domain/equipment.dart';
+import '../domain/onboarding_answers.dart';
+
+/// Textele pentru enum-urile din onboarding.
+extension GoalL10n on Goal {
+  String title(AppLocalizations l) => switch (this) {
+    Goal.loseFat => l.goalLoseTitle,
+    Goal.strength => l.goalStrengthTitle,
+    Goal.tone => l.goalToneTitle,
+    Goal.health => l.goalHealthTitle,
+  };
+
+  String subtitle(AppLocalizations l) => switch (this) {
+    Goal.loseFat => l.goalLoseSubtitle,
+    Goal.strength => l.goalStrengthSubtitle,
+    Goal.tone => l.goalToneSubtitle,
+    Goal.health => l.goalHealthSubtitle,
+  };
+
+  /// Eticheta volt din cardul planului („FORȚĂ”).
+  String badge(AppLocalizations l) => switch (this) {
+    Goal.loseFat => l.planGoalLose,
+    Goal.strength => l.planGoalStrength,
+    Goal.tone => l.planGoalTone,
+    Goal.health => l.planGoalHealth,
+  };
+}
+
+extension ExperienceLevelL10n on ExperienceLevel {
+  String label(AppLocalizations l) => switch (this) {
+    ExperienceLevel.none => l.levelNone,
+    ExperienceLevel.some => l.levelSome,
+    ExperienceLevel.regular => l.levelRegular,
+  };
+
+  /// Nivelul din cardul planului.
+  String planLabel(AppLocalizations l) => isBeginner ? l.levelBeginner : l.levelIntermediate;
+}
+
+extension BodyAreaL10n on BodyArea {
+  String label(AppLocalizations l) => switch (this) {
+    BodyArea.shoulder => l.bodyAreaShoulder,
+    BodyArea.elbow => l.bodyAreaElbow,
+    BodyArea.wrist => l.bodyAreaWrist,
+    BodyArea.lowerBack => l.bodyAreaLowerBack,
+    BodyArea.hip => l.bodyAreaHip,
+    BodyArea.knee => l.bodyAreaKnee,
+    BodyArea.ankle => l.bodyAreaAnkle,
+  };
+}
+
+/// „umăr, genunchi și spate jos”: zonele în ordinea enum-ului, cu litere mici.
+String bodyAreaList(AppLocalizations l, Set<BodyArea> areas) =>
+    joinList(l, [for (final a in BodyArea.values) if (areas.contains(a)) a.label(l).toLowerCase()]);
+
+/// „a, b și c”.
+String joinList(AppLocalizations l, List<String> items) {
+  if (items.isEmpty) return '';
+  if (items.length == 1) return items.first;
+  return l.listTwo(items.sublist(0, items.length - 1).join(', '), items.last);
+}
+
+extension PhotoAngleL10n on PhotoAngle {
+  String label(AppLocalizations l) => switch (this) {
+    PhotoAngle.front => l.photoAngleFront,
+    PhotoAngle.side => l.photoAngleSide,
+    PhotoAngle.back => l.photoAngleBack,
+  };
+
+  String hint(AppLocalizations l) => switch (this) {
+    PhotoAngle.front => l.captureHintFront,
+    PhotoAngle.side => l.captureHintSide,
+    PhotoAngle.back => l.captureHintBack,
+  };
+}
+
+extension EquipmentProfileKindL10n on EquipmentProfileKind {
+  String label(AppLocalizations l) => switch (this) {
+    EquipmentProfileKind.gym => l.equipmentProfileGym,
+    EquipmentProfileKind.home => l.equipmentProfileHome,
+  };
+}
+
+extension EquipmentTypeL10n on EquipmentType {
+  String name(AppLocalizations l) => switch (this) {
+    EquipmentType.chestPressMachine => l.equipmentChestPress,
+    EquipmentType.shoulderPressMachine => l.equipmentShoulderPress,
+    EquipmentType.latPulldownMachine => l.equipmentLatPulldown,
+    EquipmentType.seatedRowMachine => l.equipmentSeatedRow,
+    EquipmentType.cableStation => l.equipmentCable,
+    EquipmentType.legPressMachine => l.equipmentLegPress,
+    EquipmentType.legExtensionMachine => l.equipmentLegExtension,
+    EquipmentType.legCurlMachine => l.equipmentLegCurl,
+    EquipmentType.adjustableBench => l.equipmentBench,
+    EquipmentType.flatBench => l.equipmentFlatBench,
+    EquipmentType.dumbbells => l.equipmentDumbbells,
+    EquipmentType.adjustableDumbbells => l.equipmentAdjustableDumbbells,
+    EquipmentType.barbell || EquipmentType.ezBar => l.equipmentBarbell,
+    EquipmentType.exerciseBike => l.equipmentBike,
+  };
+
+  String detail(AppLocalizations l) => switch (this) {
+    EquipmentType.chestPressMachine => l.equipmentChestPressDetail,
+    EquipmentType.shoulderPressMachine => l.equipmentShoulderPressDetail,
+    EquipmentType.latPulldownMachine => l.equipmentLatPulldownDetail,
+    EquipmentType.seatedRowMachine => l.equipmentSeatedRowDetail,
+    EquipmentType.cableStation => l.equipmentCableDetail,
+    EquipmentType.legPressMachine => l.equipmentLegPressDetail,
+    EquipmentType.legExtensionMachine => l.equipmentLegExtensionDetail,
+    EquipmentType.legCurlMachine => l.equipmentLegCurlDetail,
+    EquipmentType.adjustableBench => l.equipmentBenchDetail,
+    EquipmentType.flatBench => l.equipmentFlatBenchDetail,
+    EquipmentType.dumbbells => l.equipmentDumbbellsDetail,
+    EquipmentType.adjustableDumbbells => l.equipmentAdjustableDumbbellsDetail,
+    EquipmentType.barbell => l.equipmentStraightBar,
+    EquipmentType.ezBar => l.equipmentEzBar,
+    EquipmentType.exerciseBike => l.equipmentBikeDetail,
+  };
+
+  /// Numele variantei, când utilizatorul alege între ele („Bară dreaptă” / „Bară EZ”).
+  String variantName(AppLocalizations l) => switch (this) {
+    EquipmentType.barbell => l.equipmentStraightBar,
+    EquipmentType.ezBar => l.equipmentEzBar,
+    _ => name(l),
+  };
+
+  /// Detaliul din listele de alegere: la bare, „Bară cu discuri” (titlul e deja varianta).
+  String variantDetail(AppLocalizations l) => switch (this) {
+    EquipmentType.barbell || EquipmentType.ezBar => l.equipmentBarbell,
+    _ => detail(l),
+  };
+
+  /// Aparatele cu care poate fi confundat (aceeași familie), inclusiv el însuși.
+  List<EquipmentType> get similar => [
+    for (final t in EquipmentType.values)
+      if (t.icon == icon) t,
+  ];
+
+  /// Eticheta peste cameră („Presă piept la aparat · sigur 94%”).
+  String scanLabel(AppLocalizations l) =>
+      this == EquipmentType.chestPressMachine ? l.equipmentChestPressLong : name(l);
+
+  AppIconData get icon => switch (this) {
+    EquipmentType.chestPressMachine || EquipmentType.shoulderPressMachine => AppIcons.chestPress,
+    EquipmentType.latPulldownMachine ||
+    EquipmentType.seatedRowMachine ||
+    EquipmentType.cableStation => AppIcons.cableMachine,
+    EquipmentType.legPressMachine ||
+    EquipmentType.legExtensionMachine ||
+    EquipmentType.legCurlMachine => AppIcons.legPress,
+    EquipmentType.adjustableBench || EquipmentType.flatBench => AppIcons.bench,
+    EquipmentType.dumbbells || EquipmentType.adjustableDumbbells => AppIcons.dumbbell,
+    EquipmentType.barbell || EquipmentType.ezBar => AppIcons.barbell,
+    EquipmentType.exerciseBike => AppIcons.bike,
+  };
+}
+
+/// Detaliul unui aparat nesigur („Nu sunt sigur: bară dreaptă sau EZ?”).
+String unsureDetail(AppLocalizations l, List<EquipmentType> alternatives) {
+  final set = alternatives.toSet();
+  if (set.length == 2 && set.containsAll({EquipmentType.barbell, EquipmentType.ezBar})) {
+    return l.equipmentBarbellUnsure;
+  }
+  return l.equipmentUnsure(
+    alternatives[0].variantName(l).toLowerCase(),
+    alternatives[1].variantName(l).toLowerCase(),
+  );
+}

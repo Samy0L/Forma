@@ -18,7 +18,10 @@ enum AppTagSize {
   lg(24, 8, AppRadii.tag, 12, 700),
 
   /// 26 · rază 6 · 12/700 — „Gantere reglabile · 2–24 kg” (Bun venit).
-  xl(26, 10, AppRadii.tag, 12, 700);
+  xl(26, 10, AppRadii.tag, 12, 700),
+
+  /// 28 · rază 7 · 13/700 — aparatul detectat peste cameră (Scanare).
+  detection(28, 10, AppRadii.tagLarge, 13, 700);
 
   const AppTagSize(this.height, this.padding, this.radius, this.fontSize, this.weight);
 

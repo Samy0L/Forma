@@ -1,0 +1,203 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/router.dart';
+import '../../../core/theme/theme.dart';
+import '../../../core/widgets/widgets.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../onboarding/domain/equipment.dart';
+import '../../onboarding/presentation/onboarding_controller.dart';
+import '../../onboarding/presentation/onboarding_l10n.dart';
+import '../data/plan_repository.dart';
+import '../domain/weekly_plan.dart';
+import 'plan_l10n.dart';
+
+/// Planul generat (Plan.dc.html).
+class PlanScreen extends ConsumerStatefulWidget {
+  const PlanScreen({super.key});
+
+  @override
+  ConsumerState<PlanScreen> createState() => _PlanScreenState();
+}
+
+class _PlanScreenState extends ConsumerState<PlanScreen> {
+  int _day = 0;
+  bool _saving = false;
+
+  Future<void> _save(WeeklyPlan plan) async {
+    setState(() => _saving = true);
+    await ref.read(planRepositoryProvider).save(plan);
+    if (!mounted) return;
+    setState(() => _saving = false);
+    context.go(AppRoutes.today);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final plan = ref.watch(generatedPlanProvider);
+    final sessions = plan.sessions;
+    final day = sessions.isEmpty ? 0 : _day.clamp(0, sessions.length - 1);
+
+    return ScreenLayout(
+      horizontalPadding: AppSpacing.pageTabs,
+      footer: PrimaryButton(
+        label: l10n.planSaveAndStart,
+        onPressed: _saving || sessions.isEmpty ? null : () => _save(plan),
+      ),
+      children: [
+        ScreenHeader(
+          title: l10n.planTitle,
+          trailing: AppIconButton(
+            icon: AppIcons.refresh,
+            semanticLabel: l10n.actionRegeneratePlan,
+            onPressed: ref.read(onboardingProvider.notifier).regeneratePlan,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.s14),
+        _PlanHero(plan: plan),
+        if (sessions.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.s14),
+          DayTabs(
+            semanticLabel: l10n.planDaysLabel,
+            selectedIndex: day,
+            onSelected: (i) => setState(() => _day = i),
+            tabs: [
+              for (final s in sessions) DayTab(title: s.day.label(l10n), subtitle: s.schedule.label(l10n)),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.s12),
+          _SessionList(session: sessions[day]),
+        ],
+        if (plan.avoidedAreas.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.s12),
+          InlineNote(
+            icon: AppIcons.alert,
+            style: InlineNoteStyle.body,
+            text: l10n.planInjuryNote(bodyAreaList(l10n, plan.avoidedAreas)),
+          ),
+        ],
+        const SizedBox(height: AppSpacing.s12),
+        Callout(icon: AppIcons.trendingUp, strong: l10n.planProgressionTitle, text: l10n.planProgressionBody),
+      ],
+    );
+  }
+}
+
+class _PlanHero extends StatelessWidget {
+  const _PlanHero({required this.plan});
+
+  final WeeklyPlan plan;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final input = plan.input;
+    final split = plan.split;
+    return AppHeroCard(
+      radius: AppRadii.hero,
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s18, AppSpacing.s18, AppSpacing.s18, AppSpacing.s16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.planWeekOf(1, WeeklyPlan.totalWeeks).toUpperCase(),
+                  style: AppTypography.eyebrowSmall.withColor(AppColors.onDark3),
+                ),
+              ),
+              AppTag(label: input.goal.badge(l10n).toUpperCase(), size: AppTagSize.md),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.s8),
+          if (split != null)
+            Semantics(
+              header: true,
+              child: Text(
+                l10n.planHeroTitle(split.label(l10n), plan.sessions.length).toUpperCase(),
+                style: AppTypography.displayHero.withColor(AppColors.onDark),
+              ),
+            ),
+          const SizedBox(height: AppSpacing.s14),
+          Container(
+            padding: const EdgeInsets.only(top: AppSpacing.s12),
+            decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.darkLineMid))),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: StatBlock(
+                    value: l10n.minutesShort(input.sessionLength.minutes),
+                    caption: l10n.planPerWorkout,
+                    size: StatBlockSize.small,
+                  ),
+                ),
+                Expanded(
+                  child: StatBlock(
+                    value: '${plan.equipmentCount}',
+                    caption: input.profile == EquipmentProfileKind.gym
+                        ? l10n.planMachinesFromGym
+                        : l10n.planMachinesFromHome,
+                    size: StatBlockSize.small,
+                  ),
+                ),
+                Expanded(
+                  child: StatBlock(
+                    value: input.level.planLabel(l10n),
+                    caption: l10n.planLevel,
+                    size: StatBlockSize.small,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SessionList extends StatelessWidget {
+  const _SessionList({required this.session});
+
+  final PlannedSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final exercises = session.exercises;
+    return ListCard(
+      children: [
+        ListSummaryRow(
+          icon: AppIcons.flame,
+          title: l10n.planWarmup(PlannedSession.warmupMinutes),
+          detail: switch (session.warmup) {
+            WarmupKind.bikeAndMobility => l10n.planWarmupDetail,
+            WarmupKind.mobilityOnly => l10n.planWarmupMobilityDetail,
+          },
+          trailingLabel: l10n.planAuto,
+        ),
+        for (var i = 0; i < exercises.length; i++)
+          ListRow(
+            leading: ListRowIndex((i + 1).toString().padLeft(2, '0')),
+            title: exercises[i].exercise.name(l10n),
+            subtitle: exercises[i].exercise.gearLabel(l10n),
+            subtitleSize: 12,
+            trailing: ListRowValue(
+              value: doseLabel(l10n, exercises[i].prescription),
+              caption: plannedLoadCaption(l10n, exercises[i]),
+            ),
+          ),
+        ListSummaryRow(
+          icon: AppIcons.cooldown,
+          title: l10n.planCooldown(PlannedSession.cooldownMinutes),
+          detail: l10n.planCooldownDetail,
+          trailingLabel: l10n.planAuto,
+        ),
+      ],
+    );
+  }
+}

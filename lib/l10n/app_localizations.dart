@@ -1115,6 +1115,1170 @@ abstract class AppLocalizations {
   /// **'Grupuri'**
   String get communityGroupsLabel;
 
+  /// No description provided for @actionDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Gata'**
+  String get actionDone;
+
+  /// No description provided for @listTwo.
+  ///
+  /// In ro, this message translates to:
+  /// **'{first} și {second}'**
+  String listTwo(String first, String second);
+
+  /// No description provided for @welcomeHeroLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoaștere aparat'**
+  String get welcomeHeroLabel;
+
+  /// No description provided for @welcomeHeroDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'· 2–24 kg'**
+  String get welcomeHeroDetail;
+
+  /// No description provided for @welcomeStep1.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fotografiezi aparatele pe care le ai'**
+  String get welcomeStep1;
+
+  /// No description provided for @welcomeStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alegi zilele în care te antrenezi'**
+  String get welcomeStep2;
+
+  /// No description provided for @welcomeStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Primești planul, pas cu pas'**
+  String get welcomeStep3;
+
+  /// No description provided for @goalLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege obiectivul principal. Planul se adaptează după el și îl poți schimba oricând.'**
+  String get goalLead;
+
+  /// No description provided for @injuriesAdd.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accidentări sau dureri? Adaugă (opțional)'**
+  String get injuriesAdd;
+
+  /// No description provided for @injuriesSummary.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dureri: {areas} · Modifică'**
+  String injuriesSummary(String areas);
+
+  /// No description provided for @injuriesSheetTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accidentări sau dureri'**
+  String get injuriesSheetTitle;
+
+  /// No description provided for @injuriesSheetSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul ocolește exercițiile care solicită zonele marcate.'**
+  String get injuriesSheetSubtitle;
+
+  /// No description provided for @injuriesGroupLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zone cu dureri'**
+  String get injuriesGroupLabel;
+
+  /// No description provided for @bodyAreaShoulder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Umăr'**
+  String get bodyAreaShoulder;
+
+  /// No description provided for @bodyAreaElbow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cot'**
+  String get bodyAreaElbow;
+
+  /// No description provided for @bodyAreaWrist.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încheietură'**
+  String get bodyAreaWrist;
+
+  /// No description provided for @bodyAreaLowerBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Spate jos'**
+  String get bodyAreaLowerBack;
+
+  /// No description provided for @bodyAreaHip.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șold'**
+  String get bodyAreaHip;
+
+  /// No description provided for @bodyAreaKnee.
+  ///
+  /// In ro, this message translates to:
+  /// **'Genunchi'**
+  String get bodyAreaKnee;
+
+  /// No description provided for @bodyAreaAnkle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Gleznă'**
+  String get bodyAreaAnkle;
+
+  /// No description provided for @photosTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de start'**
+  String get photosTitle;
+
+  /// No description provided for @photosLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Peste o lună le compari cu pozele noi. Progresul se vede mai bine decât pe cântar.'**
+  String get photosLead;
+
+  /// No description provided for @photoAngleFront.
+  ///
+  /// In ro, this message translates to:
+  /// **'Față'**
+  String get photoAngleFront;
+
+  /// No description provided for @photoAngleSide.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profil'**
+  String get photoAngleSide;
+
+  /// No description provided for @photoAngleBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Spate'**
+  String get photoAngleBack;
+
+  /// No description provided for @photoAdd.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adaugă poza din {angle}'**
+  String photoAdd(String angle);
+
+  /// No description provided for @photoRetake.
+  ///
+  /// In ro, this message translates to:
+  /// **'Refă poza din {angle}'**
+  String photoRetake(String angle);
+
+  /// No description provided for @photosPrivateTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Le vezi doar tu'**
+  String get photosPrivateTitle;
+
+  /// No description provided for @photosPrivateEncrypted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Criptate pe telefon și în cloud'**
+  String get photosPrivateEncrypted;
+
+  /// No description provided for @photosPrivateBiometric.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschise doar cu Face ID sau amprentă'**
+  String get photosPrivateBiometric;
+
+  /// No description provided for @photosPrivateNowhere.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu apar nicăieri altundeva, nici în comunitate'**
+  String get photosPrivateNowhere;
+
+  /// No description provided for @captureTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'{angle} · {current}/{total}'**
+  String captureTitle(String angle, int current, int total);
+
+  /// No description provided for @captureHintFront.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cu fața spre cameră, brațele ușor depărtate de corp.'**
+  String get captureHintFront;
+
+  /// No description provided for @captureHintSide.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cu profilul spre cameră, brațele pe lângă corp.'**
+  String get captureHintSide;
+
+  /// No description provided for @captureHintBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cu spatele spre cameră, brațele ușor depărtate de corp.'**
+  String get captureHintBack;
+
+  /// No description provided for @captureHintTimer.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sprijină telefonul și intră în cadru: ai {seconds} secunde.'**
+  String captureHintTimer(int seconds);
+
+  /// No description provided for @captureTimerOn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Temporizator {seconds} s'**
+  String captureTimerOn(int seconds);
+
+  /// No description provided for @captureTimerOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără temporizator'**
+  String get captureTimerOff;
+
+  /// No description provided for @captureTimerToggle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă temporizatorul'**
+  String get captureTimerToggle;
+
+  /// No description provided for @captureSwitchCamera.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă camera'**
+  String get captureSwitchCamera;
+
+  /// No description provided for @captureShutter.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fă poza'**
+  String get captureShutter;
+
+  /// No description provided for @captureCancelTimer.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprește numărătoarea'**
+  String get captureCancelTimer;
+
+  /// No description provided for @captureRetake.
+  ///
+  /// In ro, this message translates to:
+  /// **'Refă'**
+  String get captureRetake;
+
+  /// No description provided for @captureUse.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosește poza'**
+  String get captureUse;
+
+  /// No description provided for @captureNotSaved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poza nu se salvează în galeria telefonului.'**
+  String get captureNotSaved;
+
+  /// No description provided for @cameraPermissionTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pornește camera'**
+  String get cameraPermissionTitle;
+
+  /// No description provided for @cameraPermissionScanBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma folosește camera doar ca să recunoască aparatele. Pozele nu ajung în galeria telefonului.'**
+  String get cameraPermissionScanBody;
+
+  /// No description provided for @cameraPermissionPhotosBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de start rămân doar în aplicație, nu în galeria telefonului.'**
+  String get cameraPermissionPhotosBody;
+
+  /// No description provided for @cameraPermissionAllow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Permite accesul la cameră'**
+  String get cameraPermissionAllow;
+
+  /// No description provided for @cameraBlockedTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Camera e blocată'**
+  String get cameraBlockedTitle;
+
+  /// No description provided for @cameraBlockedBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai refuzat accesul la cameră. Îl poți porni din Setări.'**
+  String get cameraBlockedBody;
+
+  /// No description provided for @cameraOpenSettings.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide Setările'**
+  String get cameraOpenSettings;
+
+  /// No description provided for @cameraUnavailableTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Camera nu e disponibilă'**
+  String get cameraUnavailableTitle;
+
+  /// No description provided for @cameraUnavailableBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut porni camera.'**
+  String get cameraUnavailableBody;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încadrează un aparat întreg.\nPoți fotografia oricâte, pe rând.'**
+  String get scanHint;
+
+  /// No description provided for @scanProfile.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profil: {profile}'**
+  String scanProfile(String profile);
+
+  /// No description provided for @scanProfileSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aparatele fotografiate se salvează în profilul ales.'**
+  String get scanProfileSubtitle;
+
+  /// No description provided for @scanConfidence.
+  ///
+  /// In ro, this message translates to:
+  /// **'· sigur {percent}%'**
+  String scanConfidence(int percent);
+
+  /// No description provided for @scanSuggestion.
+  ///
+  /// In ro, this message translates to:
+  /// **'{name}?'**
+  String scanSuggestion(String name);
+
+  /// No description provided for @scanSavedCount.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{1 aparat} few{{count} aparate} other{{count} de aparate}}'**
+  String scanSavedCount(int count);
+
+  /// No description provided for @scanSavedSuffix.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{salvat} other{salvate}}'**
+  String scanSavedSuffix(int count);
+
+  /// No description provided for @scanDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Gata ({count})'**
+  String scanDone(int count);
+
+  /// No description provided for @scanGallery.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege din galerie'**
+  String get scanGallery;
+
+  /// No description provided for @scanShutter.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fotografiază'**
+  String get scanShutter;
+
+  /// No description provided for @scanFlashOn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pornește blițul'**
+  String get scanFlashOn;
+
+  /// No description provided for @scanFlashOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprește blițul'**
+  String get scanFlashOff;
+
+  /// No description provided for @scanNothingFound.
+  ///
+  /// In ro, this message translates to:
+  /// **'N-am recunoscut niciun aparat nou. Încearcă din alt unghi sau adaugă-l manual.'**
+  String get scanNothingFound;
+
+  /// No description provided for @scanAnalyzing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunosc aparatul…'**
+  String get scanAnalyzing;
+
+  /// No description provided for @scanAddManually.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adaugă aparatele manual'**
+  String get scanAddManually;
+
+  /// No description provided for @equipmentTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Echipamentul tău'**
+  String get equipmentTitle;
+
+  /// No description provided for @equipmentBackToCamera.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înapoi la cameră'**
+  String get equipmentBackToCamera;
+
+  /// No description provided for @equipmentFound.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, =0{Niciun aparat încă} one{Am găsit un aparat} few{Am găsit {count} aparate} other{Am găsit {count} de aparate}}'**
+  String equipmentFound(int count);
+
+  /// No description provided for @equipmentLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Verifică lista. Atinge un aparat ca să-l corectezi.'**
+  String get equipmentLead;
+
+  /// No description provided for @equipmentEmptyLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fotografiază aparatele sau adaugă-le manual. Poți continua și fără ele: planul folosește greutatea corpului.'**
+  String get equipmentEmptyLead;
+
+  /// No description provided for @equipmentContinue.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, =0{Continuă fără aparate} one{Continuă cu un aparat} few{Continuă cu {count} aparate} other{Continuă cu {count} de aparate}}'**
+  String equipmentContinue(int count);
+
+  /// No description provided for @equipmentUnsure.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu sunt sigur: {first} sau {second}?'**
+  String equipmentUnsure(String first, String second);
+
+  /// No description provided for @equipmentConfirmTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce aparat e?'**
+  String get equipmentConfirmTitle;
+
+  /// No description provided for @equipmentConfirmSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege varianta corectă. Planul folosește doar aparatele confirmate.'**
+  String get equipmentConfirmSubtitle;
+
+  /// No description provided for @equipmentRemove.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am acest aparat'**
+  String get equipmentRemove;
+
+  /// No description provided for @equipmentRemoveDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îl scot din listă'**
+  String get equipmentRemoveDetail;
+
+  /// No description provided for @equipmentAddSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Atinge un aparat pe care îl ai.'**
+  String get equipmentAddSubtitle;
+
+  /// No description provided for @equipmentAllAdded.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai adăugat toate aparatele pe care le cunosc.'**
+  String get equipmentAllAdded;
+
+  /// No description provided for @equipmentChestPressLong.
+  ///
+  /// In ro, this message translates to:
+  /// **'Presă piept la aparat'**
+  String get equipmentChestPressLong;
+
+  /// No description provided for @equipmentShoulderPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Presă umeri'**
+  String get equipmentShoulderPress;
+
+  /// No description provided for @equipmentShoulderPressDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șezând, cu greutăți pe ghidaj'**
+  String get equipmentShoulderPressDetail;
+
+  /// No description provided for @equipmentLatPulldown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aparat tras la piept'**
+  String get equipmentLatPulldown;
+
+  /// No description provided for @equipmentLatPulldownDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bară lată, de sus'**
+  String get equipmentLatPulldownDetail;
+
+  /// No description provided for @equipmentSeatedRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aparat ramat'**
+  String get equipmentSeatedRow;
+
+  /// No description provided for @equipmentSeatedRowDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șezând, cu sprijin la piept'**
+  String get equipmentSeatedRowDetail;
+
+  /// No description provided for @equipmentCableDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Reglabil sus–jos, 2 mânere'**
+  String get equipmentCableDetail;
+
+  /// No description provided for @equipmentLegPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Presă picioare'**
+  String get equipmentLegPress;
+
+  /// No description provided for @equipmentLegPressDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înclinată la 45°'**
+  String get equipmentLegPressDetail;
+
+  /// No description provided for @equipmentLegExtension.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aparat extensii picioare'**
+  String get equipmentLegExtension;
+
+  /// No description provided for @equipmentLegExtensionDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru coapsa din față'**
+  String get equipmentLegExtensionDetail;
+
+  /// No description provided for @equipmentLegCurl.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aparat flexii picioare'**
+  String get equipmentLegCurl;
+
+  /// No description provided for @equipmentLegCurlDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru coapsa din spate'**
+  String get equipmentLegCurlDetail;
+
+  /// No description provided for @equipmentBenchDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Plată, înclinată, declinată'**
+  String get equipmentBenchDetail;
+
+  /// No description provided for @equipmentFlatBench.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bancă plată'**
+  String get equipmentFlatBench;
+
+  /// No description provided for @equipmentFlatBenchDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fixă'**
+  String get equipmentFlatBenchDetail;
+
+  /// No description provided for @equipmentAdjustableDumbbellsDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cu discuri sau selector'**
+  String get equipmentAdjustableDumbbellsDetail;
+
+  /// No description provided for @equipmentStraightBar.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bară dreaptă'**
+  String get equipmentStraightBar;
+
+  /// No description provided for @equipmentEzBar.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bară EZ'**
+  String get equipmentEzBar;
+
+  /// No description provided for @equipmentBike.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bicicletă'**
+  String get equipmentBike;
+
+  /// No description provided for @equipmentBikeDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru încălzire'**
+  String get equipmentBikeDetail;
+
+  /// No description provided for @strengthTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce ridici acum?'**
+  String get strengthTitle;
+
+  /// No description provided for @strengthLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Greutatea cu care lucrezi deja și câte repetări faci cu ea. Așa nu stagnezi.'**
+  String get strengthLead;
+
+  /// No description provided for @strengthStart.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pornești cu {sets} × {reps} la {load}'**
+  String strengthStart(int sets, int reps, String load);
+
+  /// No description provided for @strengthMax.
+  ///
+  /// In ro, this message translates to:
+  /// **'· maxim ~{kg} kg'**
+  String strengthMax(double kg);
+
+  /// No description provided for @strengthTestSet.
+  ///
+  /// In ro, this message translates to:
+  /// **'Set de test'**
+  String get strengthTestSet;
+
+  /// No description provided for @strengthTestSetRest.
+  ///
+  /// In ro, this message translates to:
+  /// **'la primul antrenament'**
+  String get strengthTestSetRest;
+
+  /// No description provided for @strengthNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pornim la ~75% din maximul estimat, ca să faci 10 repetări curate. Când devin ușoare, creștem greutatea.'**
+  String get strengthNote;
+
+  /// No description provided for @strengthGearChestPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aparat presă piept'**
+  String get strengthGearChestPress;
+
+  /// No description provided for @strengthGearLegPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aparat la 45°'**
+  String get strengthGearLegPress;
+
+  /// No description provided for @daysTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Când te antrenezi?'**
+  String get daysTitle;
+
+  /// No description provided for @daysLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'La început recomandăm 3 zile, cu o zi de pauză între ele.'**
+  String get daysLead;
+
+  /// No description provided for @daysPerWeek.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{zi pe săptămână} other{zile pe săptămână}}'**
+  String daysPerWeek(int count);
+
+  /// No description provided for @daysNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege cel puțin o zi.'**
+  String get daysNone;
+
+  /// No description provided for @daysTipTooMany.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ca începător, 5+ zile cresc riscul de oboseală. Poți începe cu 3 și adaugi mai târziu.'**
+  String get daysTipTooMany;
+
+  /// No description provided for @daysTipConsecutive.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai zile la rând. Planul le alternează pe grupe musculare, ca să te poți reface.'**
+  String get daysTipConsecutive;
+
+  /// No description provided for @daysPlanLength.
+  ///
+  /// In ro, this message translates to:
+  /// **'Plan pe {weeks} săptămâni, cu progresie automată'**
+  String daysPlanLength(int weeks);
+
+  /// No description provided for @daysBuild.
+  ///
+  /// In ro, this message translates to:
+  /// **'Construiește planul'**
+  String get daysBuild;
+
+  /// No description provided for @splitFullBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Corp întreg'**
+  String get splitFullBody;
+
+  /// No description provided for @splitUpperLower.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sus / Jos'**
+  String get splitUpperLower;
+
+  /// No description provided for @splitPushPullLegs.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins / Tras / Picioare'**
+  String get splitPushPullLegs;
+
+  /// No description provided for @sessionFullBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Corp întreg'**
+  String get sessionFullBody;
+
+  /// No description provided for @sessionFullBodyA.
+  ///
+  /// In ro, this message translates to:
+  /// **'Corp întreg A'**
+  String get sessionFullBodyA;
+
+  /// No description provided for @sessionFullBodyB.
+  ///
+  /// In ro, this message translates to:
+  /// **'Corp întreg B'**
+  String get sessionFullBodyB;
+
+  /// No description provided for @sessionUpper.
+  ///
+  /// In ro, this message translates to:
+  /// **'Partea de sus'**
+  String get sessionUpper;
+
+  /// No description provided for @sessionLegs.
+  ///
+  /// In ro, this message translates to:
+  /// **'Picioare'**
+  String get sessionLegs;
+
+  /// No description provided for @sessionPush.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins'**
+  String get sessionPush;
+
+  /// No description provided for @sessionPull.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tras'**
+  String get sessionPull;
+
+  /// No description provided for @sessionMobility.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mobilitate'**
+  String get sessionMobility;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul tău'**
+  String get planTitle;
+
+  /// No description provided for @planHeroTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'{split} · {count, plural, one{1 zi} few{{count} zile} other{{count} de zile}}'**
+  String planHeroTitle(String split, int count);
+
+  /// No description provided for @planGoalLose.
+  ///
+  /// In ro, this message translates to:
+  /// **'Slăbire'**
+  String get planGoalLose;
+
+  /// No description provided for @planGoalTone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tonifiere'**
+  String get planGoalTone;
+
+  /// No description provided for @planGoalHealth.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sănătate'**
+  String get planGoalHealth;
+
+  /// No description provided for @planMachinesFromHome.
+  ///
+  /// In ro, this message translates to:
+  /// **'aparate de acasă'**
+  String get planMachinesFromHome;
+
+  /// No description provided for @levelIntermediate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intermediar'**
+  String get levelIntermediate;
+
+  /// No description provided for @planDaysLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zilele planului'**
+  String get planDaysLabel;
+
+  /// No description provided for @planSetsHold.
+  ///
+  /// In ro, this message translates to:
+  /// **'{sets} × {seconds} s'**
+  String planSetsHold(int sets, int seconds);
+
+  /// No description provided for @planBodyweight.
+  ///
+  /// In ro, this message translates to:
+  /// **'greutatea corpului'**
+  String get planBodyweight;
+
+  /// No description provided for @planPerLeg.
+  ///
+  /// In ro, this message translates to:
+  /// **'pe picior'**
+  String get planPerLeg;
+
+  /// No description provided for @planPerArm.
+  ///
+  /// In ro, this message translates to:
+  /// **'pe braț'**
+  String get planPerArm;
+
+  /// No description provided for @planPerSide.
+  ///
+  /// In ro, this message translates to:
+  /// **'pe parte'**
+  String get planPerSide;
+
+  /// No description provided for @planTestSet.
+  ///
+  /// In ro, this message translates to:
+  /// **'set de test'**
+  String get planTestSet;
+
+  /// No description provided for @planWarmupMobilityDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'· mobilitate articulară'**
+  String get planWarmupMobilityDetail;
+
+  /// No description provided for @planProgressionTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cum progresezi.'**
+  String get planProgressionTitle;
+
+  /// No description provided for @planProgressionBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Când faci toate repetările două antrenamente la rând, cresc greutatea cu 2,5 kg. Tu doar urmezi planul.'**
+  String get planProgressionBody;
+
+  /// No description provided for @planInjuryNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am evitat exercițiile pentru {areas}. Dacă durerea persistă, consultă un medic.'**
+  String planInjuryNote(String areas);
+
+  /// No description provided for @planSaveAndStart.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează și începe'**
+  String get planSaveAndStart;
+
+  /// No description provided for @todayPlaceholderBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ecranul Azi vine în etapa următoare.'**
+  String get todayPlaceholderBody;
+
+  /// No description provided for @todaySeePlan.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vezi planul'**
+  String get todaySeePlan;
+
+  /// No description provided for @exerciseChestPressShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Presă piept'**
+  String get exerciseChestPressShort;
+
+  /// No description provided for @exerciseSeatedCableRowShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ramat la scripete'**
+  String get exerciseSeatedCableRowShort;
+
+  /// No description provided for @exerciseInclineDumbbellPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins înclinat cu gantere'**
+  String get exerciseInclineDumbbellPress;
+
+  /// No description provided for @exerciseCableChestPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins la scripete, din picioare'**
+  String get exerciseCableChestPress;
+
+  /// No description provided for @exerciseDumbbellFloorPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins cu gantere de pe podea'**
+  String get exerciseDumbbellFloorPress;
+
+  /// No description provided for @exercisePushUp.
+  ///
+  /// In ro, this message translates to:
+  /// **'Flotări'**
+  String get exercisePushUp;
+
+  /// No description provided for @exerciseMachineShoulderPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins umeri la aparat'**
+  String get exerciseMachineShoulderPress;
+
+  /// No description provided for @exerciseDumbbellLateralRaise.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări laterale cu gantere'**
+  String get exerciseDumbbellLateralRaise;
+
+  /// No description provided for @exerciseSeatedCableRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ramat la scripete, șezând'**
+  String get exerciseSeatedCableRow;
+
+  /// No description provided for @exerciseMachineRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ramat la aparat'**
+  String get exerciseMachineRow;
+
+  /// No description provided for @exerciseOneArmDumbbellRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ramat cu gantera, un braț'**
+  String get exerciseOneArmDumbbellRow;
+
+  /// No description provided for @exerciseBarbellRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ramat cu bara'**
+  String get exerciseBarbellRow;
+
+  /// No description provided for @exerciseProneYRaise.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări în Y, pe burtă'**
+  String get exerciseProneYRaise;
+
+  /// No description provided for @exerciseCableFacePull.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tras la față la scripete'**
+  String get exerciseCableFacePull;
+
+  /// No description provided for @exerciseMachineLatPulldown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tras la piept la aparat'**
+  String get exerciseMachineLatPulldown;
+
+  /// No description provided for @exerciseCableLatPulldown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tras la piept la scripete'**
+  String get exerciseCableLatPulldown;
+
+  /// No description provided for @exerciseGobletSquat.
+  ///
+  /// In ro, this message translates to:
+  /// **'Genuflexiuni goblet'**
+  String get exerciseGobletSquat;
+
+  /// No description provided for @exerciseChairSquat.
+  ///
+  /// In ro, this message translates to:
+  /// **'Genuflexiuni la scaun'**
+  String get exerciseChairSquat;
+
+  /// No description provided for @exerciseDumbbellLunge.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fandări cu gantere'**
+  String get exerciseDumbbellLunge;
+
+  /// No description provided for @exerciseBodyweightLunge.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fandări fără greutăți'**
+  String get exerciseBodyweightLunge;
+
+  /// No description provided for @exerciseLegExtension.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii picioare la aparat'**
+  String get exerciseLegExtension;
+
+  /// No description provided for @exerciseLegCurl.
+  ///
+  /// In ro, this message translates to:
+  /// **'Flexii picioare la aparat'**
+  String get exerciseLegCurl;
+
+  /// No description provided for @exerciseDumbbellRomanianDeadlift.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îndreptări românești cu gantere'**
+  String get exerciseDumbbellRomanianDeadlift;
+
+  /// No description provided for @exerciseBarbellRomanianDeadlift.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îndreptări românești cu bara'**
+  String get exerciseBarbellRomanianDeadlift;
+
+  /// No description provided for @exerciseGluteBridge.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări de bazin'**
+  String get exerciseGluteBridge;
+
+  /// No description provided for @exerciseCalfRaise.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări pe vârfuri'**
+  String get exerciseCalfRaise;
+
+  /// No description provided for @exerciseCableTricepsPushdown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii triceps la scripete'**
+  String get exerciseCableTricepsPushdown;
+
+  /// No description provided for @exerciseDumbbellKickback.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii triceps cu gantera'**
+  String get exerciseDumbbellKickback;
+
+  /// No description provided for @exerciseDumbbellCurl.
+  ///
+  /// In ro, this message translates to:
+  /// **'Flexii biceps cu gantere'**
+  String get exerciseDumbbellCurl;
+
+  /// No description provided for @exerciseCableCurl.
+  ///
+  /// In ro, this message translates to:
+  /// **'Flexii biceps la scripete'**
+  String get exerciseCableCurl;
+
+  /// No description provided for @exerciseBarbellCurl.
+  ///
+  /// In ro, this message translates to:
+  /// **'Flexii biceps cu bara'**
+  String get exerciseBarbellCurl;
+
+  /// No description provided for @exercisePlank.
+  ///
+  /// In ro, this message translates to:
+  /// **'Plank'**
+  String get exercisePlank;
+
+  /// No description provided for @exerciseDeadBug.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dead bug'**
+  String get exerciseDeadBug;
+
+  /// No description provided for @exerciseSidePlank.
+  ///
+  /// In ro, this message translates to:
+  /// **'Plank lateral'**
+  String get exerciseSidePlank;
+
+  /// No description provided for @exerciseCatCow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pisică–cămilă'**
+  String get exerciseCatCow;
+
+  /// No description provided for @exerciseHipFlexorStretch.
+  ///
+  /// In ro, this message translates to:
+  /// **'Întindere flexori șold'**
+  String get exerciseHipFlexorStretch;
+
+  /// No description provided for @exerciseThoracicRotation.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rotații toracice'**
+  String get exerciseThoracicRotation;
+
+  /// No description provided for @exerciseHamstringStretch.
+  ///
+  /// In ro, this message translates to:
+  /// **'Întindere coapsă spate'**
+  String get exerciseHamstringStretch;
+
+  /// No description provided for @captureTimerShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'{seconds} s'**
+  String captureTimerShort(int seconds);
+
+  /// No description provided for @captureTimerOffShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprit'**
+  String get captureTimerOffShort;
+
+  /// No description provided for @todayPlanSaved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul tău e salvat.'**
+  String get todayPlanSaved;
+
   /// No description provided for @galleryTitle.
   ///
   /// In ro, this message translates to:

@@ -97,6 +97,31 @@ abstract final class AppColors {
   /// Lumina de scenă și reflexia de pe podea (#D6E2FF).
   static const Color stageLight = Color(0xFFD6E2FF);
 
+  // ── Scanare aparate (Scanare.dc.html) ──────────────────────────────────────
+  /// Fundalul scenei de sub cameră (și până pornește camera).
+  static const Color scanScene = Color(0xFF17181B);
+
+  /// Podeaua din ilustrație, miniaturile și butonul de galerie din tava de jos.
+  static const Color scanTile = Color(0xFF1E1F23);
+
+  /// Conturul de sus al tăvii de jos.
+  static const Color scanTrayLine = Color(0xFF23252A);
+
+  /// Indicația „Încadrează un aparat întreg.”
+  static const Color scanHint = Color(0xFFE1E2E5);
+
+  /// Liniile aparatului din ilustrația scenei.
+  static const Color scanIllustration = Color(0xFF7C7F87);
+
+  /// Linia orizontală din cardul de pe Bun venit.
+  static const Color welcomeHeroLine = Color(0xFF3A3C42);
+
+  /// Ganterele din cardul de pe Bun venit.
+  static const Color welcomeHeroFigure = Color(0xFFE8E5DE);
+
+  /// Conturul punctat al sloturilor de poze și bulina radio neselectată.
+  static const Color dashedSlot = radioRing;
+
   // ── Siluete placeholder pentru poze (PozeCorp, Comparator) ─────────────────
   static const Color silhouetteStroke = Color(0xFF9A968D);
   static const Color photoBeforeBg = Color(0xFFD9D5CC);

@@ -161,6 +161,20 @@ abstract final class AppIcons {
     IconCircle(12, 13, 3.5),
   ], strokeWidth: 1.8);
   static const flash = AppIconData([IconPath('M13 3L5 14h6l-1 7 8-11h-6z')]);
+
+  /// Comută camera frontală / din spate (captura pozelor de start; nu e în design, stil Lucide).
+  static const switchCamera = AppIconData([
+    IconPath('M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5'),
+    IconPath('M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5'),
+    IconCircle(12, 12, 3),
+    IconPath('M18 22l-3-3 3-3M6 2l3 3-3 3'),
+  ], strokeWidth: 1.8);
+
+  /// Temporizator (captura pozelor de start; nu e în design, stil Lucide).
+  static const timer = AppIconData([
+    IconPath('M10 2h4M12 14l3-3'),
+    IconCircle(12, 14, 8),
+  ], strokeWidth: 1.9);
   static const image = AppIconData([
     IconRect(3, 5, 18, 14, 2),
     IconPath('M3 16l5-5 4 4 3-3 6 6'),
@@ -219,5 +233,12 @@ abstract final class AppIcons {
     IconPath('M2 16h28'),
     IconRect(6, 9, 4, 14, 1),
     IconRect(22, 9, 4, 14, 1),
+  ], viewBox: 32, strokeWidth: 1.8);
+
+  /// Bicicletă de încălzire (nu e în design; același stil ca aparatele).
+  static const bike = AppIconData([
+    IconPath('M6 28h20M10 28l3-10h8l1-8M12 10h6'),
+    IconCircle(16, 18, 4),
+    IconPath('M22 10h4'),
   ], viewBox: 32, strokeWidth: 1.8);
 }
