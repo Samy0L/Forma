@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Progres</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:1000px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+  <div style="flex:1;min-height:0;padding:56px 20px 0;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between">
+      <h1 style="margin:0;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:38px;line-height:1;text-transform:uppercase">Progres</h1>
+      <span style="font-size:14px;color:#4A4D54">Decembrie 2026</span>
+    </div>
+
+    <div style="margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid #141518;border-bottom:1px solid #DFDBD2">
+      <div style="padding:12px 0">
+        <div style="font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:34px;line-height:1">6</div>
+        <div style="margin-top:4px;font-size:13px;color:#4A4D54">antrenamente</div>
+      </div>
+      <div style="padding:12px 0 12px 14px;border-left:1px solid #DFDBD2">
+        <div style="font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:34px;line-height:1">4<span style="font-size:18px"> săpt.</span></div>
+        <div style="margin-top:4px;font-size:13px;color:#4A4D54">serie la rând</div>
+      </div>
+      <div style="padding:12px 0 12px 14px;border-left:1px solid #DFDBD2">
+        <div style="font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:34px;line-height:1">3</div>
+        <div style="margin-top:4px;font-size:13px;color:#4A4D54">recorduri noi</div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;border-radius:18px;background:#FFFFFF;border:1px solid #DFDBD2;padding:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:15px;font-weight:600">Calendar</span>
+        <div style="display:flex;gap:4px">
+          <button aria-label="Luna anterioară" style="width:36px;height:36px;border-radius:10px;border:1px solid #DFDBD2;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+          <button aria-label="Luna următoare" style="width:36px;height:36px;border-radius:10px;border:1px solid #DFDBD2;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;font-size:12px;font-weight:600;color:#5F6269;text-align:center">
+        <span>Lu</span><span>Ma</span><span>Mi</span><span>Jo</span><span>Vi</span><span>Sâ</span><span>Du</span>
+      </div>
+      <div style="margin-top:6px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+        <sc-for list="{{cal}}" as="c" hint-placeholder-count="35">
+          <div style="height:38px;border-radius:9px;background:{{c.bg}};border:{{c.border}};color:{{c.color}};box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-stretch:85%;font-size:15px;font-weight:{{c.fw}}">{{c.label}}</div>
+        </sc-for>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:16px;font-size:12px;color:#4A4D54">
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#141518;display:block"></span>Făcut</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;border:1.5px dashed #8A8D94;box-sizing:border-box;display:block"></span>Planificat</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:#D6F84A;border:1.5px solid #141518;box-sizing:border-box;display:block"></span>Azi</span>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between">
+      <span style="font-size:15px;font-weight:600">Recorduri personale</span>
+      <button style="height:32px;padding:0;border:0;background:transparent;font-size:14px;font-weight:600;color:#141518;text-decoration:underline;text-underline-offset:3px">Toate</button>
+    </div>
+    <ul style="margin:8px 0 0;padding:0;list-style:none;border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;overflow:hidden">
+      <sc-for list="{{records}}" as="r" hint-placeholder-count="3">
+        <li style="height:56px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #ECE9E2">
+          <span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:600">{{r.name}}</span><span style="font-size:12px;color:#5F6269">{{r.when}}</span></span>
+          <span style="font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:20px">{{r.value}}</span>
+          <span style="height:24px;padding:0 8px;border-radius:6px;background:#D6F84A;font-size:12px;font-weight:700;display:flex;align-items:center">{{r.delta}}</span>
+        </li>
+      </sc-for>
+    </ul>
+
+    <a href="Comparator.dc.html" style="margin-top:12px;border-radius:16px;background:#141518;color:#F3F1EC;height:64px;display:flex;align-items:center;gap:12px;padding:0 16px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M12 4v16"></path></svg>
+      <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">Compară pozele</span><span style="font-size:13px;color:#A3A6AD">Octombrie → decembrie · privat</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3F1EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+  </div>
+  <dc-import name="TabBar" active="progres" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const done = [2, 4, 7, 11, 14, 16];
+    const planned = [21, 23, 25, 28, 30];
+    const today = 18;
+    const cal = [];
+    cal.push({ label: '', bg: 'transparent', border: '0', color: '#141518', fw: '500' });
+    for (let d = 1; d <= 31; d++) {
+      const isDone = done.indexOf(d) >= 0, isPlan = planned.indexOf(d) >= 0, isToday = d === today;
+      cal.push({
+        label: String(d),
+        bg: isDone ? '#141518' : (isToday ? '#D6F84A' : 'transparent'),
+        border: isToday ? '1.5px solid #141518' : (isPlan ? '1.5px dashed #8A8D94' : '0'),
+        color: isDone ? '#F3F1EC' : (d > today && !isPlan ? '#5F6269' : '#141518'),
+        fw: isDone || isToday ? '800' : '500'
+      });
+    }
+    while (cal.length % 7 !== 0) cal.push({ label: '', bg: 'transparent', border: '0', color: '#141518', fw: '500' });
+    return {
+      cal,
+      records: [
+        { name: 'Presă piept la aparat', when: 'Luni, 14 dec.', value: '20 kg', delta: '+5 kg' },
+        { name: 'Presă picioare', when: 'Miercuri, 16 dec.', value: '70 kg', delta: '+15 kg' },
+        { name: 'Ramat la scripete', when: 'Luni, 7 dec.', value: '30 kg', delta: '+7,5 kg' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

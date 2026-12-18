@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Scanare aparate</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes scan{from{transform:translateY(-140px)}to{transform:translateY(140px)}}
+.scanline{animation:scan 2.6s ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.scanline{animation:none}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#0E0F11;color:#F3F1EC;font-family:'Inter Tight',system-ui,sans-serif;position:relative;overflow:hidden">
+
+  <svg width="390" height="844" viewBox="0 0 390 844" fill="none" aria-hidden="true" style="position:absolute;inset:0">
+    <rect width="390" height="844" fill="#17181B"></rect>
+    <path d="M0 560 L390 520 L390 844 L0 844 Z" fill="#1E1F23"></path>
+    <path d="M0 560 L390 520" stroke="#2A2C31"></path>
+    <g stroke="#7C7F87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="96" y="210" width="16" height="330" rx="3"></rect>
+      <rect x="120" y="250" width="58" height="190" rx="4"></rect>
+      <path d="M120 272 H178 M120 294 H178 M120 316 H178 M120 338 H178 M120 360 H178 M120 382 H178 M120 404 H178"></path>
+      <path d="M149 250 V222 H104"></path>
+      <rect x="250" y="250" width="22" height="140" rx="8"></rect>
+      <rect x="196" y="410" width="104" height="18" rx="7"></rect>
+      <path d="M248 428 V528 M214 528 H286"></path>
+      <path d="M112 300 H178 M178 300 L232 330 H262"></path>
+      <path d="M232 330 L226 352 M232 330 L238 308"></path>
+      <circle cx="226" cy="356" r="6"></circle>
+      <path d="M70 544 H320"></path>
+    </g>
+    <g stroke="#4A4D54" stroke-width="2" stroke-linecap="round">
+      <rect x="24" y="572" width="10" height="26" rx="2"></rect>
+      <path d="M34 585 H64"></path>
+      <rect x="64" y="572" width="10" height="26" rx="2"></rect>
+    </g>
+  </svg>
+
+  <div style="position:absolute;left:64px;top:196px;width:262px;height:356px">
+    <svg width="262" height="356" viewBox="0 0 262 356" fill="none" aria-hidden="true" style="position:absolute;inset:0">
+      <g stroke="#D6F84A" stroke-width="3" stroke-linecap="round">
+        <path d="M2 30 V2 H30"></path><path d="M232 2 H260 V30"></path>
+        <path d="M2 326 V354 H30"></path><path d="M232 354 H260 V326"></path>
+      </g>
+    </svg>
+    <div class="scanline" style="position:absolute;left:8px;right:8px;top:177px;height:2px;background:#D6F84A;opacity:0.7"></div>
+    <div style="position:absolute;left:0;top:-36px;height:28px;padding:0 10px;border-radius:7px;background:#D6F84A;color:#141518;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700">
+      Presă piept la aparat <span style="font-weight:500">· sigur 94%</span>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:16px;top:558px;width:72px;height:54px;border:1.5px dashed #A3A6AD;border-radius:6px"></div>
+  <div style="position:absolute;left:16px;top:616px;font-size:12px;font-weight:600;color:#C9CBD0">Gantere?</div>
+
+  <div style="position:absolute;left:0;right:0;top:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between">
+    <a href="PozeCorp.dc.html" aria-label="Închide" style="width:44px;height:44px;border-radius:50%;background:rgba(14,15,17,0.7);border:1px solid #2E3035;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3F1EC" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <button style="height:36px;padding:0 14px;border-radius:999px;background:rgba(14,15,17,0.7);border:1px solid #2E3035;color:#F3F1EC;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px">
+      Profil: Sală
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F3F1EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <button aria-label="Bliț" style="width:44px;height:44px;border-radius:50%;background:rgba(14,15,17,0.7);border:1px solid #2E3035;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F3F1EC" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"></path></svg></button>
+  </div>
+  <div style="position:absolute;left:24px;right:24px;top:116px;text-align:center;font-size:15px;line-height:21px;color:#E1E2E5">Încadrează un aparat întreg.<br>Poți fotografia oricâte, pe rând.</div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:#0E0F11;border-top:1px solid #23252A;padding:16px 20px 34px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="width:48px;height:48px;border-radius:10px;background:#1E1F23;border:1px solid #33353B;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#D6F84A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 23 H28"></path><rect x="7" y="15" width="18" height="4" rx="1.5"></rect><path d="M10 19v4M22 19v4"></path></svg></div>
+      <div style="width:48px;height:48px;border-radius:10px;background:#1E1F23;border:1px solid #33353B;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#D6F84A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="7" r="3"></circle><path d="M16 10v13M10 27h12M16 23l-5 4M16 23l5 4"></path></svg></div>
+      <div style="width:48px;height:48px;border-radius:10px;background:#1E1F23;border:1px solid #33353B;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#D6F84A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="4" height="8" rx="1"></rect><rect x="7" y="10" width="3" height="12" rx="1"></rect><path d="M10 16h12"></path><rect x="22" y="10" width="3" height="12" rx="1"></rect><rect x="25" y="12" width="4" height="8" rx="1"></rect></svg></div>
+      <span style="margin-left:6px;font-size:14px;color:#A3A6AD"><span style="color:#F3F1EC;font-weight:700">3 aparate</span> salvate</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <button aria-label="Alege din galerie" style="width:48px;height:48px;border-radius:12px;background:#1E1F23;border:1px solid #33353B;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F3F1EC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 16l5-5 4 4 3-3 6 6"></path></svg></button>
+      <button aria-label="Fotografiază" style="width:76px;height:76px;border-radius:50%;border:4px solid #F3F1EC;background:transparent;padding:0;display:flex;align-items:center;justify-content:center"><span style="width:60px;height:60px;border-radius:50%;background:#F3F1EC;display:block"></span></button>
+      <a href="Echipament.dc.html" style="height:48px;padding:0 16px;border-radius:12px;background:#D6F84A;color:#141518;display:flex;align-items:center;font-size:15px;font-weight:700">Gata (3)</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

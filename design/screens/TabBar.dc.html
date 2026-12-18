@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Bară de navigare</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<nav aria-label="Navigare principală" style="width:390px;height:84px;box-sizing:border-box;background:#F3F1EC;border-top:1px solid #DFDBD2;font-family:'Inter Tight',system-ui,sans-serif;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 8px 24px">
+  <a href="Azi.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:{{c1}}">
+    <span style="width:52px;height:30px;border-radius:999px;background:{{p1}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path><path d="M10 20v-6h4v6"></path></svg></span>
+    <span style="font-size:11px;font-weight:{{w1}}">Azi</span>
+  </a>
+  <a href="Plan.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:{{c2}}">
+    <span style="width:52px;height:30px;border-radius:999px;background:{{p2}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></span>
+    <span style="font-size:11px;font-weight:{{w2}}">Plan</span>
+  </a>
+  <a href="Progres.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:{{c3}}">
+    <span style="width:52px;height:30px;border-radius:999px;background:{{p3}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l6-6 4 4 6-8"></path><path d="M15 8h5v5"></path></svg></span>
+    <span style="font-size:11px;font-weight:{{w3}}">Progres</span>
+  </a>
+  <a href="Comunitate.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:{{c4}}">
+    <span style="width:52px;height:30px;border-radius:999px;background:{{p4}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12h5"></path></svg></span>
+    <span style="font-size:11px;font-weight:{{w4}}">Comunitate</span>
+  </a>
+  <button style="border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:{{c5}}">
+    <span style="width:52px;height:30px;border-radius:999px;background:{{p5}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+    <span style="font-size:11px;font-weight:{{w5}}">Profil</span>
+  </button>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["azi","plan","progres","comunitate","profil"],"default":"azi"},"$preview":{"width":390,"height":84}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? 'azi';
+    const keys = ['azi', 'plan', 'progres', 'comunitate', 'profil'];
+    const out = {};
+    keys.forEach((k, i) => {
+      const on = k === a;
+      out['c' + (i + 1)] = on ? '#141518' : '#5F6269';
+      out['p' + (i + 1)] = on ? '#D6F84A' : 'transparent';
+      out['w' + (i + 1)] = on ? '700' : '500';
+    });
+    return out;
+  }
+}
+</script>
+</body>
+</html>

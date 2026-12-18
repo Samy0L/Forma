@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Azi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+  <div style="flex:1;min-height:0;padding:56px 20px 0;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between">
+      <div>
+        <div style="font-size:14px;color:#4A4D54">Vineri, 18 decembrie</div>
+        <div style="margin-top:2px;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:34px;line-height:1;text-transform:uppercase">Salut, Andrei</div>
+      </div>
+      <div style="height:34px;padding:0 12px;border-radius:999px;background:#141518;color:#F3F1EC;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg>
+        4 săpt. la rând
+      </div>
+    </div>
+
+    <div aria-label="Săptămâna aceasta" style="margin-top:18px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">
+      <sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+        <div style="height:58px;border-radius:12px;background:{{d.bg}};border:{{d.border}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-sizing:border-box">
+          <span style="font-size:12px;font-weight:600;color:{{d.labelColor}}">{{d.label}}</span>
+          <span style="width:20px;height:20px;border-radius:50%;background:{{d.markBg}};display:flex;align-items:center;justify-content:center">
+            <sc-if value="{{d.done}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#F3F1EC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-label="Făcut" role="img"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:16px;border-radius:22px;background:#141518;color:#F3F1EC;padding:20px;position:relative;overflow:hidden">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#A3A6AD">Azi · 45 min · Sală</div>
+      <div style="margin-top:8px;font-family:Archivo,sans-serif;font-stretch:66%;font-weight:850;font-size:44px;line-height:0.92;text-transform:uppercase;width:200px">Corp întreg B</div>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#C9CBD0;width:190px">
+        <span style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:2px;background:#FF5B3A;display:block"></span>Picioare, spate</span>
+        <span style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:2px;background:#FFA08C;display:block"></span>Umeri, abdomen</span>
+        <span style="margin-top:4px">5 exerciții + încălzire</span>
+      </div>
+      <svg width="88" height="176" viewBox="0 0 120 240" aria-label="Mușchii lucrați azi: picioare, umeri, abdomen" role="img" style="position:absolute;right:22px;top:22px">
+        <g fill="#33353B">
+          <circle cx="60" cy="18" r="12"></circle>
+          <rect x="54" y="30" width="12" height="8" rx="3"></rect>
+          <path d="M46 44 Q60 42 59 46 L59 64 Q50 68 42 62 Q38 52 46 44Z"></path>
+          <path d="M74 44 Q60 42 61 46 L61 64 Q70 68 78 62 Q82 52 74 44Z"></path>
+          <rect x="24" y="58" width="12" height="32" rx="6"></rect>
+          <rect x="84" y="58" width="12" height="32" rx="6"></rect>
+          <rect x="22" y="93" width="11" height="32" rx="5"></rect>
+          <rect x="87" y="93" width="11" height="32" rx="5"></rect>
+          <path d="M45 108 L75 108 L77 122 L43 122Z"></path>
+          <rect x="44" y="182" width="12" height="44" rx="6"></rect>
+          <rect x="64" y="182" width="12" height="44" rx="6"></rect>
+        </g>
+        <g fill="#FFA08C">
+          <ellipse cx="36" cy="48" rx="10" ry="9"></ellipse>
+          <ellipse cx="84" cy="48" rx="10" ry="9"></ellipse>
+          <rect x="49" y="68" width="22" height="38" rx="6"></rect>
+        </g>
+        <g fill="#FF5B3A">
+          <rect x="42" y="124" width="16" height="54" rx="8"></rect>
+          <rect x="62" y="124" width="16" height="54" rx="8"></rect>
+        </g>
+      </svg>
+      <a href="Ghidat.dc.html" style="margin-top:18px;height:54px;border-radius:14px;background:#D6F84A;color:#141518;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:700">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#141518" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+        Începe antrenamentul
+      </a>
+      <a href="Exercitiu.dc.html" style="margin-top:4px;height:40px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#F3F1EC">Vezi exercițiile</a>
+    </div>
+
+    <div style="margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+      <a href="Progres.dc.html" style="border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:14px">
+        <div style="font-size:13px;color:#4A4D54">Recorduri în decembrie</div>
+        <div style="margin-top:4px;font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:34px;line-height:1">3</div>
+        <div style="margin-top:4px;font-size:12px;color:#4A4D54">ultimul: presă piept 20 kg</div>
+      </a>
+      <a href="Progres.dc.html" style="border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:14px">
+        <div style="font-size:13px;color:#4A4D54">Antrenamente</div>
+        <div style="margin-top:4px;font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:34px;line-height:1">9<span style="font-size:20px;color:#5F6269"> / 12</span></div>
+        <div style="margin-top:4px;font-size:12px;color:#4A4D54">în ultimele 4 săptămâni</div>
+      </a>
+    </div>
+
+    <a href="Comparator.dc.html" style="margin-top:8px;height:60px;border-radius:16px;border:1px solid #DFDBD2;display:flex;align-items:center;gap:12px;padding:0 14px">
+      <span style="width:36px;height:36px;border-radius:10px;background:#E6E2DA;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+      <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">Pozele lunare, peste 14 zile</span><span style="font-size:13px;color:#4A4D54">1 ianuarie · doar tu le vezi</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+  </div>
+  <dc-import name="TabBar" active="azi" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const labels = ['Lu', 'Ma', 'Mi', 'Jo', 'Vi', 'Sâ', 'Du'];
+    const status = ['done', 'rest', 'done', 'rest', 'today', 'rest', 'rest'];
+    const week = labels.map((l, i) => {
+      const s = status[i];
+      return {
+        label: l,
+        done: s === 'done',
+        bg: s === 'today' ? '#FFFFFF' : 'transparent',
+        border: s === 'today' ? '2px solid #141518' : '1px solid #DFDBD2',
+        labelColor: s === 'rest' ? '#5F6269' : '#141518',
+        markBg: s === 'done' ? '#141518' : (s === 'today' ? '#D6F84A' : '#E6E2DA')
+      };
+    });
+    return { week };
+  }
+}
+</script>
+</body>
+</html>

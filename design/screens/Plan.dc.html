@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Planul generat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:1000px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;padding:56px 20px 30px;overflow:hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <a href="Zile.dc.html" aria-label="Înapoi" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span style="font-size:15px;font-weight:600">Planul tău</span>
+    <button aria-label="Generează alt plan" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg></button>
+  </div>
+
+  <div style="margin-top:14px;border-radius:20px;background:#141518;color:#F3F1EC;padding:18px 18px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#A3A6AD">
+      <span>Săptămâna 1 din 8</span>
+      <span style="height:22px;padding:0 8px;border-radius:6px;background:#D6F84A;color:#141518;display:flex;align-items:center;letter-spacing:0.02em">Forță</span>
+    </div>
+    <div style="margin-top:8px;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:34px;line-height:1;text-transform:uppercase">Corp întreg · 3 zile</div>
+    <div style="margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2E3035;padding-top:12px">
+      <div><div style="font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:20px">45 min</div><div style="font-size:12px;color:#A3A6AD">pe antrenament</div></div>
+      <div><div style="font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:20px">6</div><div style="font-size:12px;color:#A3A6AD">aparate din sala ta</div></div>
+      <div><div style="font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:20px">Începător</div><div style="font-size:12px;color:#A3A6AD">nivel</div></div>
+    </div>
+  </div>
+
+  <div role="tablist" aria-label="Zile" style="margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+    <button role="tab" aria-selected="true" style="height:48px;border-radius:12px;border:2px solid #141518;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#141518"><span style="font-size:14px;font-weight:700">Luni</span><span style="font-size:12px;color:#4A4D54">Corp întreg A</span></button>
+    <button role="tab" aria-selected="false" style="height:48px;border-radius:12px;border:1px solid #DCD8CF;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#141518"><span style="font-size:14px;font-weight:700">Miercuri</span><span style="font-size:12px;color:#4A4D54">Corp întreg B</span></button>
+    <button role="tab" aria-selected="false" style="height:48px;border-radius:12px;border:1px solid #DCD8CF;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#141518"><span style="font-size:14px;font-weight:700">Vineri</span><span style="font-size:12px;color:#4A4D54">Corp întreg A</span></button>
+  </div>
+
+  <div style="margin-top:12px;border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;overflow:hidden">
+    <div style="height:50px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#F8F7F3;border-bottom:1px solid #ECE9E2">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg>
+      <span style="flex:1;font-size:14px"><b style="font-weight:600">Încălzire · 6 min</b> <span style="color:#4A4D54">· bicicletă + mobilitate</span></span>
+      <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#4A4D54">AUTO</span>
+    </div>
+    <sc-for list="{{exercises}}" as="e" hint-placeholder-count="6">
+      <a href="Exercitiu.dc.html" style="height:56px;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #ECE9E2">
+        <span style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;color:#5F6269;width:18px">{{e.n}}</span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+          <span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{e.name}}</span>
+          <span style="font-size:12px;color:#5F6269">{{e.gear}}</span>
+        </span>
+        <span style="text-align:right;display:flex;flex-direction:column;gap:1px">
+          <span style="font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:16px">{{e.sets}}</span>
+          <span style="font-size:12px;color:#4A4D54">{{e.load}}</span>
+        </span>
+      </a>
+    </sc-for>
+    <div style="height:50px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#F8F7F3">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18c4 0 6-3 8-6s4-6 8-6"></path><path d="M4 12h4M16 12h4"></path></svg>
+      <span style="flex:1;font-size:14px"><b style="font-weight:600">Revenire · 4 min</b> <span style="color:#4A4D54">· întinderi ușoare</span></span>
+      <span style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#4A4D54">AUTO</span>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;border-radius:16px;background:#D6F84A;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 18l6-6 4 4 6-8"></path><path d="M15 8h5v5"></path></svg>
+    <span style="font-size:14px;line-height:20px;color:#141518"><b style="font-weight:700">Cum progresezi.</b> Când faci toate repetările două antrenamente la rând, cresc greutatea cu 2,5 kg. Tu doar urmezi planul.</span>
+  </div>
+
+  <a href="Azi.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;background:#141518;color:#F3F1EC;border-radius:14px;font-weight:600;font-size:16px">
+    Salvează și începe
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      exercises: [
+        { n: '01', name: 'Presă piept la aparat', gear: 'Presă piept', sets: '3 × 10', load: '20 kg' },
+        { n: '02', name: 'Ramat la scripete, șezând', gear: 'Scripete cu cablu', sets: '3 × 12', load: '25 kg' },
+        { n: '03', name: 'Presă picioare', gear: 'Presă picioare', sets: '3 × 10', load: '60 kg' },
+        { n: '04', name: 'Fandări cu gantere', gear: 'Gantere', sets: '2 × 8', load: '2 × 6 kg · pe picior' },
+        { n: '05', name: 'Împins umeri cu gantere', gear: 'Gantere', sets: '3 × 10', load: '2 × 6 kg' },
+        { n: '06', name: 'Plank', gear: 'Fără aparat', sets: '3 × 30 s', load: 'greutatea corpului' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

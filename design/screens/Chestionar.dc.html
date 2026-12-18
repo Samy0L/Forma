@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Chestionar · obiectiv</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;padding:56px 24px 34px;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="Main.dc.html" aria-label="Înapoi" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <div style="flex:1;display:flex;gap:4px">
+      <span style="flex:1;height:4px;border-radius:2px;background:#141518;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#141518;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#D8D4CB;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#D8D4CB;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#D8D4CB;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#D8D4CB;display:block"></span>
+    </div>
+    <span style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;color:#5F6269">2/6</span>
+  </div>
+
+  <h1 style="margin:24px 0 0;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:38px;line-height:1;text-transform:uppercase">Ce vrei să obții?</h1>
+  <p style="margin:6px 0 0;font-size:15px;line-height:22px;color:#4A4D54">Alege obiectivul principal. Planul se adaptează după el și îl poți schimba oricând.</p>
+
+  <div role="radiogroup" aria-label="Obiectiv" style="margin-top:18px;display:flex;flex-direction:column;gap:8px">
+    <sc-for list="{{goals}}" as="g" hint-placeholder-count="4">
+      <button role="radio" aria-checked="{{g.checked}}" onClick="{{g.pick}}" style="height:58px;border-radius:14px;border:{{g.border}};background:{{g.bg}};display:flex;align-items:center;gap:14px;padding:0 16px;text-align:left;color:#141518">
+        <span style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;color:#5F6269;width:18px">{{g.num}}</span>
+        <span style="flex:1;display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:16px;font-weight:600">{{g.title}}</span>
+          <span style="font-size:13px;color:#5F6269">{{g.desc}}</span>
+        </span>
+        <span style="width:24px;height:24px;border-radius:50%;border:{{g.dotBorder}};background:{{g.dotBg}};box-sizing:border-box;display:flex;align-items:center;justify-content:center">
+          <sc-if value="{{g.selected}}" hint-placeholder-val="{{false}}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+          </sc-if>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:18px;font-size:13px;font-weight:600;color:#5F6269;text-transform:uppercase;letter-spacing:0.06em">Cât de des te-ai antrenat până acum</div>
+  <div role="radiogroup" aria-label="Nivel" style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;height:44px;border-radius:12px;background:#E6E2DA;padding:3px;box-sizing:border-box">
+    <sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+      <button role="radio" aria-checked="{{l.checked}}" onClick="{{l.pick}}" style="border:0;border-radius:9px;background:{{l.bg}};font-size:14px;font-weight:600;color:#141518;box-shadow:{{l.shadow}}">{{l.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:14px;font-size:13px;font-weight:600;color:#5F6269;text-transform:uppercase;letter-spacing:0.06em">Timp pe antrenament</div>
+  <div role="radiogroup" aria-label="Timp" style="margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+    <sc-for list="{{times}}" as="t" hint-placeholder-count="3">
+      <button role="radio" aria-checked="{{t.checked}}" onClick="{{t.pick}}" style="height:44px;border-radius:12px;border:{{t.border}};background:{{t.bg}};color:{{t.color}};font-family:Archivo,sans-serif;font-stretch:80%;font-size:17px;font-weight:700">{{t.label}}</button>
+    </sc-for>
+  </div>
+
+  <button style="margin-top:12px;height:22px;padding:0;border:0;background:transparent;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#141518">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+    Accidentări sau dureri? Adaugă (opțional)
+  </button>
+
+  <a href="PozeCorp.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;background:#141518;color:#F3F1EC;border-radius:14px;font-weight:600;font-size:16px">
+    Continuă
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { goal: 'forta', level: 'putin', time: 45 };
+  }
+  renderVals() {
+    const s = this.state;
+    const goalsSrc = [
+      { id: 'slabire', title: 'Slăbesc', desc: 'Ard grăsime, păstrez mușchii' },
+      { id: 'forta', title: 'Prind forță', desc: 'Ridic mai mult, lună de lună' },
+      { id: 'tonifiere', title: 'Mă tonifiez', desc: 'Corp definit, fără volum mare' },
+      { id: 'sanatate', title: 'Mă mișc pentru sănătate', desc: 'Energie și postură mai bună' }
+    ];
+    const goals = goalsSrc.map((g, i) => {
+      const on = s.goal === g.id;
+      return Object.assign({}, g, {
+        num: '0' + (i + 1),
+        selected: on,
+        checked: on ? 'true' : 'false',
+        border: on ? '2px solid #141518' : '1px solid #DCD8CF',
+        bg: on ? '#FFFFFF' : 'rgba(255,255,255,0.55)',
+        dotBorder: on ? '0' : '1.5px solid #B9B5AC',
+        dotBg: on ? '#D6F84A' : 'transparent',
+        pick: () => this.setState({ goal: g.id })
+      });
+    });
+    const levels = [
+      { id: 'deloc', label: 'Deloc' }, { id: 'putin', label: 'Puțin' }, { id: 'regulat', label: 'Regulat' }
+    ].map((l) => {
+      const on = s.level === l.id;
+      return Object.assign({}, l, {
+        checked: on ? 'true' : 'false',
+        bg: on ? '#FFFFFF' : 'transparent',
+        shadow: on ? '0 1px 2px rgba(20,21,24,0.12)' : 'none',
+        pick: () => this.setState({ level: l.id })
+      });
+    });
+    const times = [30, 45, 60].map((m) => {
+      const on = s.time === m;
+      return {
+        label: m + ' min',
+        checked: on ? 'true' : 'false',
+        border: on ? '2px solid #141518' : '1px solid #DCD8CF',
+        bg: on ? '#141518' : '#FFFFFF',
+        color: on ? '#F3F1EC' : '#141518',
+        pick: () => this.setState({ time: m })
+      };
+    });
+    return { goals, levels, times };
+  }
+}
+</script>
+</body>
+</html>

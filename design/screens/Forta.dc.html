@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Ce ridici acum</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:1000px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;padding:56px 20px 34px;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="Echipament.dc.html" aria-label="Înapoi" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <div style="flex:1;display:flex;gap:4px">
+      <span style="flex:1;height:4px;border-radius:2px;background:#141518;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#141518;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#141518;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#141518;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#141518;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#D8D4CB;display:block"></span>
+    </div>
+    <span style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;color:#5F6269">5/6</span>
+  </div>
+
+  <h1 style="margin:22px 0 0;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:38px;line-height:1;text-transform:uppercase">Ce ridici acum?</h1>
+  <p style="margin:6px 0 0;font-size:15px;line-height:22px;color:#4A4D54">Greutatea cu care lucrezi deja și câte repetări faci cu ea. Așa nu stagnezi.</p>
+
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+    <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+      <div style="border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:12px 14px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <span style="display:flex;flex-direction:column;gap:1px;min-width:0">
+            <span style="font-size:15px;font-weight:600">{{it.name}}</span>
+            <span style="font-size:12px;color:#5F6269">{{it.gear}}</span>
+          </span>
+          <button aria-pressed="{{it.unknownPressed}}" onClick="{{it.toggleUnknown}}" style="height:32px;padding:0 10px;border-radius:999px;border:{{it.unkBorder}};background:{{it.unkBg}};color:{{it.unkColor}};font-size:12px;font-weight:600;flex:none">Nu știu încă</button>
+        </div>
+        <sc-if value="{{it.known}}" hint-placeholder-val="{{true}}">
+          <div style="margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <div style="height:44px;border-radius:12px;background:#F3F1EC;display:flex;align-items:center;justify-content:space-between;padding:0 4px">
+              <button aria-label="{{it.wDownLabel}}" onClick="{{it.wDown}}" style="width:36px;height:36px;border-radius:9px;border:0;background:#FFFFFF;font-size:18px;color:#141518">−</button>
+              <span style="font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums">{{it.weightTxt}}</span>
+              <button aria-label="{{it.wUpLabel}}" onClick="{{it.wUp}}" style="width:36px;height:36px;border-radius:9px;border:0;background:#FFFFFF;font-size:18px;color:#141518">+</button>
+            </div>
+            <div style="height:44px;border-radius:12px;background:#F3F1EC;display:flex;align-items:center;justify-content:space-between;padding:0 4px">
+              <button aria-label="{{it.rDownLabel}}" onClick="{{it.rDown}}" style="width:36px;height:36px;border-radius:9px;border:0;background:#FFFFFF;font-size:18px;color:#141518">−</button>
+              <span style="font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums">{{it.repsTxt}}</span>
+              <button aria-label="{{it.rUpLabel}}" onClick="{{it.rUp}}" style="width:36px;height:36px;border-radius:9px;border:0;background:#FFFFFF;font-size:18px;color:#141518">+</button>
+            </div>
+          </div>
+        </sc-if>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px">
+          <span style="width:8px;height:8px;border-radius:2px;background:{{it.markColor}};flex:none;display:block"></span>
+          <span><b style="font-weight:700">{{it.resultStrong}}</b> {{it.resultRest}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:12px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:18px;color:#4A4D54">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A4D54" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+    Pornim la ~75% din maximul estimat, ca să faci 10 repetări curate. Când devin ușoare, creștem greutatea.
+  </div>
+
+  <a href="Zile.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;background:#141518;color:#F3F1EC;border-radius:14px;font-weight:600;font-size:16px">
+    Continuă
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      rows: [
+        { id: 'piept', name: 'Presă piept', gear: 'Aparat presă piept', w: 17.5, r: 15, step: 2.5, unknown: false, perHand: false },
+        { id: 'picioare', name: 'Presă picioare', gear: 'Aparat la 45°', w: 55, r: 14, step: 5, unknown: false, perHand: false },
+        { id: 'ramat', name: 'Ramat la scripete', gear: 'Scripete cu cablu', w: 22.5, r: 14, step: 2.5, unknown: false, perHand: false },
+        { id: 'umeri', name: 'Împins umeri', gear: 'Gantere', w: 6, r: 10, step: 2, unknown: true, perHand: true }
+      ]
+    };
+  }
+  update(i, patch) {
+    const rows = this.state.rows.map((r, k) => k === i ? Object.assign({}, r, patch) : r);
+    this.setState({ rows });
+  }
+  renderVals() {
+    const fmt = (n) => String(Math.round(n * 10) / 10).replace('.', ',');
+    const items = this.state.rows.map((r, i) => {
+      const oneRm = r.w * (1 + r.r / 30);
+      let start = Math.round((oneRm * 0.75) / r.step) * r.step;
+      if (start < r.w) start = r.w;
+      const kg = (v) => (r.perHand ? '2 × ' : '') + fmt(v) + ' kg';
+      return {
+        name: r.name, gear: r.gear,
+        known: !r.unknown,
+        unknownPressed: r.unknown ? 'true' : 'false',
+        unkBorder: r.unknown ? '1.5px solid #141518' : '1px solid #CFCBC2',
+        unkBg: r.unknown ? '#141518' : 'transparent',
+        unkColor: r.unknown ? '#F3F1EC' : '#141518',
+        weightTxt: kg(r.w),
+        repsTxt: r.r + ' rep.',
+        markColor: r.unknown ? '#B9B5AC' : '#D6F84A',
+        resultStrong: r.unknown ? 'Set de test' : 'Pornești cu 3 × 10 la ' + kg(start),
+        resultRest: r.unknown ? 'la primul antrenament' : '· maxim ~' + fmt(Math.round(oneRm * 2) / 2) + ' kg',
+        wDownLabel: 'Scade greutatea la ' + r.name, wUpLabel: 'Crește greutatea la ' + r.name,
+        rDownLabel: 'Mai puține repetări la ' + r.name, rUpLabel: 'Mai multe repetări la ' + r.name,
+        wDown: () => this.update(i, { w: Math.max(0, r.w - r.step) }),
+        wUp: () => this.update(i, { w: r.w + r.step }),
+        rDown: () => this.update(i, { r: Math.max(1, r.r - 1) }),
+        rUp: () => this.update(i, { r: Math.min(30, r.r + 1) }),
+        toggleUnknown: () => this.update(i, { unknown: !r.unknown })
+      };
+    });
+    return { items };
+  }
+}
+</script>
+</body>
+</html>
