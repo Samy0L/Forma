@@ -93,6 +93,36 @@ void main() {
     });
   });
 
+  group('alegerea din Exercițiu', () {
+    test('„Doar azi” e o înlocuire de o dată în sesiunea respectivă', () {
+      final r = PlanReplacements.none.choose(
+        session: fullBodyA,
+        shown: ExerciseId.machineChestPress,
+        replacement: ExerciseId.dumbbellBenchPress,
+        scope: ReplacementScope.once,
+      );
+      expect(r.nextTime[fullBodyA], {ExerciseId.machineChestPress: ExerciseId.dumbbellBenchPress});
+      expect(r.permanent, isEmpty);
+    });
+
+    test('„Permanent” peste o înlocuire de o dată: înlocuiește exercițiul generat și o anulează', () {
+      final once = PlanReplacements.none.withNextTime(
+        fullBodyA,
+        ExerciseId.machineChestPress,
+        ExerciseId.dumbbellBenchPress,
+      );
+      final r = once.choose(
+        session: fullBodyA,
+        shown: ExerciseId.dumbbellBenchPress,
+        replacement: ExerciseId.cableChestPress,
+        scope: ReplacementScope.permanent,
+      );
+      expect(r.permanent, {ExerciseId.machineChestPress: ExerciseId.cableChestPress});
+      expect(r.nextTime, isEmpty);
+      expect(_ids(r.apply(plan).sessions[0])[0], ExerciseId.cableChestPress);
+    });
+  });
+
   group('salvare (schema 2)', () {
     final saved = designSavedPlan().withReplacements(
       PlanReplacements.none

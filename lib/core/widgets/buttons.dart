@@ -43,7 +43,8 @@ class PrimaryButton extends StatelessWidget {
     this.iconStrokeWidth,
     this.size = PrimaryButtonSize.regular,
     this.haptic = false,
-  }) : centered = false;
+  }) : centered = false,
+       compactLabel = null;
 
   const PrimaryButton.centered({
     super.key,
@@ -53,6 +54,7 @@ class PrimaryButton extends StatelessWidget {
     this.iconStrokeWidth,
     this.size = PrimaryButtonSize.regular,
     this.haptic = false,
+    this.compactLabel,
   }) : centered = true;
 
   final String label;
@@ -67,21 +69,34 @@ class PrimaryButton extends StatelessWidget {
   /// Vibrație ușoară la atingere.
   final bool haptic;
 
+  /// Textul folosit când [label] nu încape pe un rând (ex. „Înlocuiește” în loc de
+  /// „Înlocuiește cu împins la scripete, din picioare”). Implicit: [label] cu „…”.
+  final String? compactLabel;
+
   @override
   Widget build(BuildContext context) {
     final dark = context.palette.isDark;
     final bg = dark ? AppColors.volt : AppColors.ink;
     final fg = dark ? AppColors.ink : AppColors.bg;
     final iconColor = dark ? AppColors.ink : AppColors.volt;
-    final text = Text(
-      label,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: AppTypography.inter(
-        size: size.fontSize,
-        weight: dark ? 700 : 600,
-      ).withColor(fg),
-    );
+    final style = AppTypography.inter(size: size.fontSize, weight: dark ? 700 : 600).withColor(fg);
+    Text textOf(String value) => Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: style);
+    final compact = compactLabel;
+    final Widget text = compact == null
+        ? textOf(label)
+        : LayoutBuilder(
+            builder: (context, constraints) {
+              final painter = TextPainter(
+                text: TextSpan(text: label, style: style),
+                maxLines: 1,
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+              )..layout(maxWidth: constraints.maxWidth);
+              final fits = !painter.didExceedMaxLines;
+              painter.dispose();
+              return Semantics(label: label, excludeSemantics: true, child: textOf(fits ? label : compact));
+            },
+          );
     final iconWidget = icon == null
         ? null
         : AppIcon(

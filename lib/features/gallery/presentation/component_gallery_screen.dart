@@ -8,6 +8,7 @@ import '../../../app/locale_provider.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../today/presentation/today_l10n.dart' show decapitalize;
 
 /// Ecran TEMPORAR: toate componentele din `core/widgets`, în toate stările
 /// (normal / selectat / dezactivat), pe fundal deschis sau închis.
@@ -1430,7 +1431,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
             title: l10n.replaceTitle,
             subtitle: l10n.replaceSubtitle(l10n.equipmentProfileGym),
             footer: PrimaryButton.centered(
-              label: l10n.replaceWith(l10n.exerciseDumbbellBenchPressShort),
+              label: l10n.replaceWith(decapitalize(l10n.exerciseDumbbellBenchPressShort)),
               onPressed: () => Navigator.of(context).pop(),
             ),
             child: _sheetBody(
@@ -1468,7 +1469,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                   subtitle: l10n.replaceSubtitle(l10n.equipmentProfileGym),
                   onClose: () {},
                   footer: PrimaryButton.centered(
-                    label: l10n.replaceWith(l10n.exerciseDumbbellBenchPressShort),
+                    label: l10n.replaceWith(decapitalize(l10n.exerciseDumbbellBenchPressShort)),
                     onPressed: () {},
                   ),
                   child: _sheetBody(

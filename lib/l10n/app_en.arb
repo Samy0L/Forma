@@ -112,7 +112,7 @@
   "exerciseShoulderPressShort": "Shoulder press",
   "exerciseLegPress": "Leg press",
   "exerciseDumbbellBenchPress": "Dumbbell bench press",
-  "exerciseDumbbellBenchPressShort": "dumbbell press",
+  "exerciseDumbbellBenchPressShort": "Dumbbell press",
   "exerciseCableFly": "Cable flyes",
   "workoutStart": "Start workout",
   "workoutSeeExercises": "See the exercises",
@@ -689,5 +689,10 @@
   "warmupMarch": "1 minute of marching on the spot, at an easy pace.",
   "warmupShoulders": "Shoulder and arm circles, 10 in each direction.",
   "warmupSquats": "10 easy squats, no weight.",
-  "warmupHips": "10 hip circles, slow and controlled."
+  "warmupHips": "10 hip circles, slow and controlled.",
+  "replaceScopeNextTime": "Next time only",
+  "replaceNone": "No other option for these muscles with your equipment.",
+  "replaceOptionsLabel": "Options",
+  "replaceOptionDetail": "{gear} · {load}",
+  "replaceMuscles": "{primary} · {secondary}"
 }

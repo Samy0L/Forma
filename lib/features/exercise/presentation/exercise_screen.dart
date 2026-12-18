@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../plan/domain/exercise.dart';
@@ -17,6 +18,9 @@ import '../../plan/presentation/saved_plan_controller.dart';
 import '../../today/domain/today_summary.dart' show MuscleGroup;
 import '../../today/presentation/today_l10n.dart';
 import '../../workout/domain/guided_workout.dart';
+import '../../workout/domain/replacement_finder.dart';
+import '../../workout/presentation/replacement_sheet.dart';
+import '../../workout/presentation/workout_history_controller.dart';
 import '../domain/exercise_media_catalog.dart';
 import 'exercise_l10n.dart';
 import 'exercise_player_view.dart';
@@ -39,6 +43,10 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
   PageController? _pages;
   int _index = 0;
 
+  /// Exercițiul cerut era în sesiunea din [ExerciseScreen.day] (decis la prima construire;
+  /// după o înlocuire, sesiunea rămâne aceeași, cu alt exercițiu pe același loc).
+  bool _inSession = false;
+
   @override
   void dispose() {
     _pages?.dispose();
@@ -58,6 +66,7 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
     final items =
         session?.exercises ?? [PlanGenerator.planExercise(ExerciseCatalog.byId(widget.exercise), saved.input)];
     final pages = _pages ??= () {
+      _inSession = session != null;
       _index = session == null ? 0 : items.indexWhere((e) => e.exercise.id == widget.exercise);
       return PageController(initialPage: _index);
     }();
@@ -96,11 +105,13 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
                   itemCount: items.length,
                   onPageChanged: (i) => setState(() => _index = i),
                   itemBuilder: (context, i) => _ExercisePage(
+                    key: ValueKey(items[i].exercise.id),
                     planned: items[i],
                     index: i,
                     onStart: widget.day == null || session == null
                         ? null
                         : () => context.push(AppRoutes.startWorkout(widget.day!, start: i)),
+                    onReplace: session == null ? null : () => _replace(session, items[i]),
                   ),
                 ),
               ),
@@ -111,23 +122,66 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
     );
   }
 
-  /// Sesiunea din [ExerciseScreen.day], dacă exercițiul face parte din ea.
+  /// Sesiunea din [ExerciseScreen.day], dacă exercițiul cerut face parte din ea.
   PlannedSession? _sessionFor(WeeklyPlan plan) {
     for (final s in plan.sessions) {
-      if (s.day == widget.day && s.exercises.any((e) => e.exercise.id == widget.exercise)) return s;
+      if (s.day != widget.day) continue;
+      if (_pages != null) return _inSession ? s : null;
+      if (s.exercises.any((e) => e.exercise.id == widget.exercise)) return s;
     }
     return null;
+  }
+
+  /// „Înlocuiește”: în plan, pentru următorul antrenament cu sesiunea asta („Doar azi” dacă e
+  /// azi și n-a fost făcută încă, altfel „Doar data viitoare”) sau permanent.
+  Future<void> _replace(PlannedSession session, PlannedExercise planned) async {
+    final saved = ref.read(savedPlanProvider);
+    if (saved == null) return;
+    final l10n = AppLocalizations.of(context);
+    final now = ref.read(clockProvider)();
+    final doneToday = ref
+        .read(workoutHistoryProvider)
+        .workouts
+        .any((w) => w.counts && w.session == session.key && dateOnly(w.startedAt) == dateOnly(now));
+    final today = session.day == Weekday.of(now) && !doneToday;
+    final choice = await showReplacementSheet(
+      context,
+      current: planned.exercise.id,
+      inSession: {for (final e in session.exercises) e.exercise.id},
+      input: saved.input,
+      onceLabel: today ? l10n.replaceScopeToday : l10n.replaceScopeNextTime,
+      initialReason: planned.exercise.gear == null ? ReplacementReason.dislike : ReplacementReason.busy,
+    );
+    if (choice == null || !mounted) return;
+    final latest = ref.read(savedPlanProvider) ?? saved;
+    await ref
+        .read(savedPlanProvider.notifier)
+        .setReplacements(
+          latest.replacements.choose(
+            session: session.key,
+            shown: planned.exercise.id,
+            replacement: choice.exercise,
+            scope: choice.scope,
+          ),
+        );
   }
 }
 
 class _ExercisePage extends StatelessWidget {
-  const _ExercisePage({required this.planned, required this.index, required this.onStart});
+  const _ExercisePage({
+    super.key,
+    required this.planned,
+    required this.index,
+    required this.onStart,
+    required this.onReplace,
+  });
 
   final PlannedExercise planned;
   final int index;
 
   /// „Începe seria”; `null` când exercițiul nu e dintr-o sesiune (fără acțiuni).
   final VoidCallback? onStart;
+  final VoidCallback? onReplace;
 
   @override
   Widget build(BuildContext context) {
@@ -227,9 +281,8 @@ class _ExercisePage extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      // Înlocuire vine în pasul 6 al Etapei 3.
                       Expanded(
-                        child: SecondaryButton(label: l10n.replaceAction, icon: AppIcons.swap, onPressed: null),
+                        child: SecondaryButton(label: l10n.replaceAction, icon: AppIcons.swap, onPressed: onReplace),
                       ),
                       const SizedBox(width: AppSpacing.s8),
                       Expanded(

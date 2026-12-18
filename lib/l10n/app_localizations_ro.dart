@@ -385,7 +385,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get exerciseDumbbellBenchPress => 'Împins cu gantere pe bancă';
 
   @override
-  String get exerciseDumbbellBenchPressShort => 'împins cu gantere';
+  String get exerciseDumbbellBenchPressShort => 'Împins cu gantere';
 
   @override
   String get exerciseCableFly => 'Fluturări la scripete';
@@ -2502,4 +2502,24 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get warmupHips => '10 rotiri ale șoldurilor, lent și controlat.';
+
+  @override
+  String get replaceScopeNextTime => 'Doar data viitoare';
+
+  @override
+  String get replaceNone =>
+      'Nu am găsit altă variantă pentru acești mușchi cu echipamentul tău.';
+
+  @override
+  String get replaceOptionsLabel => 'Variante';
+
+  @override
+  String replaceOptionDetail(String gear, String load) {
+    return '$gear · $load';
+  }
+
+  @override
+  String replaceMuscles(String primary, String secondary) {
+    return '$primary · $secondary';
+  }
 }

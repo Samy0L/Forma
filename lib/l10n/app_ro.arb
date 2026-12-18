@@ -224,7 +224,7 @@
   "exerciseShoulderPressShort": "Împins umeri",
   "exerciseLegPress": "Presă picioare",
   "exerciseDumbbellBenchPress": "Împins cu gantere pe bancă",
-  "exerciseDumbbellBenchPressShort": "împins cu gantere",
+  "exerciseDumbbellBenchPressShort": "Împins cu gantere",
   "exerciseCableFly": "Fluturări la scripete",
   "workoutStart": "Începe antrenamentul",
   "workoutSeeExercises": "Vezi exercițiile",
@@ -1335,5 +1335,30 @@
   "warmupMarch": "1 minut de mers pe loc, într-un ritm ușor.",
   "warmupShoulders": "Rotiri de umeri și brațe, câte 10 în fiecare sens.",
   "warmupSquats": "10 genuflexiuni ușoare, fără greutate.",
-  "warmupHips": "10 rotiri ale șoldurilor, lent și controlat."
+  "warmupHips": "10 rotiri ale șoldurilor, lent și controlat.",
+  "replaceScopeNextTime": "Doar data viitoare",
+  "replaceNone": "Nu am găsit altă variantă pentru acești mușchi cu echipamentul tău.",
+  "replaceOptionsLabel": "Variante",
+  "replaceOptionDetail": "{gear} · {load}",
+  "@replaceOptionDetail": {
+    "placeholders": {
+      "gear": {
+        "type": "String"
+      },
+      "load": {
+        "type": "String"
+      }
+    }
+  },
+  "replaceMuscles": "{primary} · {secondary}",
+  "@replaceMuscles": {
+    "placeholders": {
+      "primary": {
+        "type": "String"
+      },
+      "secondary": {
+        "type": "String"
+      }
+    }
+  }
 }

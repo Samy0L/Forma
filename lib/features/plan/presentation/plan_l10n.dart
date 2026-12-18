@@ -132,6 +132,7 @@ extension ExerciseIdL10n on ExerciseId {
     ExerciseId.machineChestPress => l.exerciseChestPressShort,
     ExerciseId.seatedCableRow => l.exerciseSeatedCableRowShort,
     ExerciseId.dumbbellShoulderPress => l.exerciseShoulderPressShort,
+    ExerciseId.dumbbellBenchPress => l.exerciseDumbbellBenchPressShort,
     _ => name(l),
   };
 }

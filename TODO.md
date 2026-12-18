@@ -28,7 +28,8 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
 - [x] **Etapa 3: ecranul Exercițiu** cu playerul construit din `ExerciseMedia` (mușchii principali/secundari și tempo-ul vin din `ExerciseCatalog`).
 - [x] **Etapa 3: antrenamentul ghidat**: încălzirea, seriile cu steppere, pauza de 90 s, setul de test, X care lasă antrenamentul deschis; ecranul rămâne aprins (`wakelock_plus`) doar cât e deschis.
-- [ ] **Etapa 3: Înlocuire** („Înlocuiește” de pe Exercițiu și „Aparat ocupat?” din Ghidat sunt inactive până la pasul 6).
+- [x] **Etapa 3: Înlocuire**: din Ghidat („Doar azi” doar în antrenamentul curent) și din Exercițiu („Doar azi” / „Doar data viitoare” pentru următorul antrenament cu sesiunea respectivă), plus „Permanent în plan”.
+- [ ] **Nume scurte pentru toate exercițiile** (ro și en): acum doar 4 au, iar butonul din Înlocuire spune doar „Înlocuiește” când numele întreg nu încape.
 - [ ] **Etapa 4: stocarea criptată a pozelor de start**, deschise doar cu Face ID sau amprentă (acum stau doar în memorie).
 - [ ] **Etapa 4: permisiunile de locație și notificări** (cu `permission_handler`), inclusiv reminderul lunar pentru poze.
 - [ ] **Serviciul real de recunoaștere a aparatelor**, care înlocuiește `MockEquipmentRecognizer` prin `equipmentRecognizerProvider`.

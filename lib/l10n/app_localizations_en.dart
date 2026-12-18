@@ -385,7 +385,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseDumbbellBenchPress => 'Dumbbell bench press';
 
   @override
-  String get exerciseDumbbellBenchPressShort => 'dumbbell press';
+  String get exerciseDumbbellBenchPressShort => 'Dumbbell press';
 
   @override
   String get exerciseCableFly => 'Cable flyes';
@@ -2498,4 +2498,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get warmupHips => '10 hip circles, slow and controlled.';
+
+  @override
+  String get replaceScopeNextTime => 'Next time only';
+
+  @override
+  String get replaceNone =>
+      'No other option for these muscles with your equipment.';
+
+  @override
+  String get replaceOptionsLabel => 'Options';
+
+  @override
+  String replaceOptionDetail(String gear, String load) {
+    return '$gear · $load';
+  }
+
+  @override
+  String replaceMuscles(String primary, String secondary) {
+    return '$primary · $secondary';
+  }
 }

@@ -15,6 +15,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../plan/domain/exercise.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/plan_generator.dart';
+import '../../plan/domain/plan_replacements.dart';
 import '../../plan/domain/start_weight.dart';
 import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
@@ -22,10 +23,12 @@ import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../domain/guided_workout.dart';
 import '../domain/progression.dart';
+import '../domain/replacement_finder.dart';
 import '../domain/workout_hint.dart';
 import '../domain/workout_launch.dart';
 import '../domain/workout_log.dart';
 import 'workout_history_controller.dart';
+import 'replacement_sheet.dart';
 import 'workout_l10n.dart';
 
 /// Antrenamentul ghidat (Ghidat.dc.html), pe temă închisă: încălzirea, apoi seriile fiecărui
@@ -179,6 +182,39 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
       _apply((w) => w.nextExercise(_now()), save: true);
     } else {
       _finish();
+    }
+  }
+
+  /// „Aparat ocupat?”: înlocuiește exercițiul curent. „Doar azi” îl schimbă doar în antrenamentul
+  /// ăsta; „Permanent în plan” și în plan, pentru antrenamentele următoare.
+  Future<void> _replace() async {
+    final w = _workout;
+    final saved = ref.read(savedPlanProvider);
+    if (w == null || saved == null) return;
+    final l10n = AppLocalizations.of(context);
+    final choice = await showReplacementSheet(
+      context,
+      current: w.exerciseLog.exercise,
+      inSession: {for (final e in w.log.exercises) e.exercise},
+      input: saved.input,
+      onceLabel: l10n.replaceScopeToday,
+      initialReason: w.exercise.gear == null ? ReplacementReason.dislike : ReplacementReason.busy,
+    );
+    final current = _workout;
+    if (choice == null || current == null || !mounted) return;
+    // Exercițiul din plan din spatele celui de acum (poate fi deja o înlocuire de azi).
+    final original = current.exerciseLog.replacedFrom ?? current.exerciseLog.exercise;
+    final target = Progression.target(
+      planned: PlanGenerator.planExercise(ExerciseCatalog.byId(choice.exercise), saved.input),
+      history: ref.read(workoutHistoryProvider).logsFor(choice.exercise, except: current.log.id),
+    );
+    _targets[choice.exercise] = target;
+    _apply((w) => w.replaceCurrent(choice.exercise, target), save: true);
+    if (choice.scope == ReplacementScope.permanent) {
+      final latest = ref.read(savedPlanProvider) ?? saved;
+      await ref
+          .read(savedPlanProvider.notifier)
+          .setReplacements(latest.replacements.withPermanent(original, choice.exercise));
     }
   }
 
@@ -359,11 +395,10 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                       icon: AppIcons.play,
                       onTap: () => context.push(AppRoutes.exerciseOf(exercise.id)),
                     ),
-                    // Înlocuirea vine în pasul 6 al Etapei 3.
                     _PillButton(
                       label: exercise.gear == null ? l10n.replaceAction : l10n.workoutMachineBusy,
                       icon: AppIcons.swap,
-                      onTap: null,
+                      onTap: _replace,
                     ),
                   ],
                 ),

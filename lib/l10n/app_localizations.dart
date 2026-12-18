@@ -770,7 +770,7 @@ abstract class AppLocalizations {
   /// No description provided for @exerciseDumbbellBenchPressShort.
   ///
   /// In ro, this message translates to:
-  /// **'împins cu gantere'**
+  /// **'Împins cu gantere'**
   String get exerciseDumbbellBenchPressShort;
 
   /// No description provided for @exerciseCableFly.
@@ -4234,6 +4234,36 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'10 rotiri ale șoldurilor, lent și controlat.'**
   String get warmupHips;
+
+  /// No description provided for @replaceScopeNextTime.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar data viitoare'**
+  String get replaceScopeNextTime;
+
+  /// No description provided for @replaceNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am găsit altă variantă pentru acești mușchi cu echipamentul tău.'**
+  String get replaceNone;
+
+  /// No description provided for @replaceOptionsLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Variante'**
+  String get replaceOptionsLabel;
+
+  /// No description provided for @replaceOptionDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'{gear} · {load}'**
+  String replaceOptionDetail(String gear, String load);
+
+  /// No description provided for @replaceMuscles.
+  ///
+  /// In ro, this message translates to:
+  /// **'{primary} · {secondary}'**
+  String replaceMuscles(String primary, String secondary);
 }
 
 class _AppLocalizationsDelegate

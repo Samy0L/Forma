@@ -4,6 +4,15 @@ import 'plan_generator.dart';
 import 'session_key.dart';
 import 'weekly_plan.dart';
 
+/// Pentru cât timp e o înlocuire aleasă în afara antrenamentului.
+enum ReplacementScope {
+  /// „Doar azi” / „Doar data viitoare”: la următorul antrenament cu sesiunea respectivă.
+  once,
+
+  /// „Permanent în plan”.
+  permanent,
+}
+
 /// Înlocuirile alese în Înlocuire (Inlocuire.dc.html), aplicate peste planul generat.
 ///
 /// Cheile sunt exercițiile din planul generat; valorile, cele care le iau locul.
@@ -56,6 +65,27 @@ class PlanReplacements {
       all[session] = current;
     }
     return PlanReplacements(permanent: permanent, nextTime: all);
+  }
+
+  /// Alegerea din Înlocuire, deschisă din Exercițiu pentru [shown] din [session].
+  /// „Permanent” înlocuiește exercițiul din planul generat și anulează o înlocuire de o dată
+  /// a lui în aceeași sesiune.
+  PlanReplacements choose({
+    required SessionKey session,
+    required ExerciseId shown,
+    required ExerciseId replacement,
+    required ReplacementScope scope,
+  }) {
+    if (scope == ReplacementScope.once) return withNextTime(session, shown, replacement);
+    final original = originalOf(shown, session);
+    final once = {...?nextTime[session]}..remove(original);
+    final all = {...nextTime};
+    if (once.isEmpty) {
+      all.remove(session);
+    } else {
+      all[session] = once;
+    }
+    return PlanReplacements(permanent: permanent, nextTime: all).withPermanent(original, replacement);
   }
 
   /// Antrenamentul cu [session] a pornit: înlocuirile de o dată nu mai sunt valabile.
