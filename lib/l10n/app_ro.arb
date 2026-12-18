@@ -1183,5 +1183,157 @@
   "guideHamstringStretchStep1": "Stai pe sol, cu un picior întins și celălalt îndoit.",
   "guideHamstringStretchStep2": "Apleacă-te din șolduri spre piciorul întins, cu spatele drept.",
   "guideHamstringStretchStep3": "Menține poziția fără să forțezi, apoi schimbă piciorul.",
-  "guideHamstringStretchMistake": "rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept."
+  "guideHamstringStretchMistake": "rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept.",
+  "workoutClose": "Închide antrenamentul",
+  "workoutProgress": "{session} · exercițiul {index} din {total}",
+  "@workoutProgress": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutWarmupProgress": "{session} · încălzire",
+  "@workoutWarmupProgress": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutElapsedLabel": "Durata antrenamentului: {time}",
+  "@workoutElapsedLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutSetOf": "Seria {set} din {total}",
+  "@workoutSetOf": {
+    "placeholders": {
+      "set": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutTestSet": "Set de test",
+  "workoutExerciseDone": "Exercițiu terminat",
+  "workoutWeightPerHand": "Greutate pe mână",
+  "workoutSecondsLabel": "Secunde",
+  "secondsDecrease": "Mai puține secunde",
+  "secondsIncrease": "Mai multe secunde",
+  "workoutSetRow": "Seria {set}",
+  "@workoutSetRow": {
+    "placeholders": {
+      "set": {
+        "type": "int"
+      }
+    }
+  },
+  "workoutSetRepsWeight": "{reps} × {kg} kg",
+  "@workoutSetRepsWeight": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "kg": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "workoutSetStateDone": "{set}, făcută: {value}",
+  "@workoutSetStateDone": {
+    "placeholders": {
+      "set": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutSetStateCurrent": "{set}, acum: {value}",
+  "@workoutSetStateCurrent": {
+    "placeholders": {
+      "set": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutSetStateNext": "{set}, urmează: {value}",
+  "@workoutSetStateNext": {
+    "placeholders": {
+      "set": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutHintIncrease": "Data trecută: {last}. Azi urcăm la {target}.",
+  "@workoutHintIncrease": {
+    "placeholders": {
+      "last": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutHintKeep": "Data trecută: {last}. Azi rămânem la {target}.",
+  "@workoutHintKeep": {
+    "placeholders": {
+      "last": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutHintFirst": "Prima dată: învață mișcarea, fără grabă.",
+  "workoutHintTest": "Fă câte repetări poți cu formă corectă și oprește-te cu 1–2 repetări înainte să nu mai poți.",
+  "workoutHintFromTest": "Din setul de test: azi lucrezi cu {target}.",
+  "@workoutHintFromTest": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutRest": "Pauză",
+  "workoutRestLabel": "Pauză, mai sunt {time}",
+  "@workoutRestLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutNextExercise": "Următorul exercițiu",
+  "workoutWarmupTitle": "Încălzire",
+  "workoutWarmupTimeLeft": "Timp rămas",
+  "workoutWarmupDone": "Am terminat încălzirea",
+  "workoutWarmupSkip": "Sari peste",
+  "warmupCardio": "3 minute pe bicicletă sau mers alert, într-un ritm ușor.",
+  "warmupMarch": "1 minut de mers pe loc, într-un ritm ușor.",
+  "warmupShoulders": "Rotiri de umeri și brațe, câte 10 în fiecare sens.",
+  "warmupSquats": "10 genuflexiuni ușoare, fără greutate.",
+  "warmupHips": "10 rotiri ale șoldurilor, lent și controlat."
 }

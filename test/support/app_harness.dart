@@ -9,6 +9,7 @@ import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/debug_tools.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/core/device/keep_screen_on.dart';
 import 'package:forma/core/time/clock.dart';
 import 'package:forma/features/onboarding/data/device_access.dart';
 import 'package:forma/features/onboarding/data/mock_equipment_recognizer.dart';
@@ -89,6 +90,17 @@ Future<void> loadAppFonts() async {
 }
 
 /// Serviciile false folosite de un test, ca să le poată verifica după.
+/// Ține minte dacă ecranul trebuie să rămână aprins (în loc de `wakelock_plus`).
+class FakeKeepScreenOn implements KeepScreenOn {
+  bool enabled = false;
+
+  @override
+  Future<void> enable() async => enabled = true;
+
+  @override
+  Future<void> disable() async => enabled = false;
+}
+
 class TestServices {
   TestServices({SimulatedScanCamera? camera, FakeCameraPermission? permission, FakePhotoPicker? picker})
     : camera = camera ?? SimulatedScanCamera(),
@@ -98,6 +110,7 @@ class TestServices {
   final SimulatedScanCamera camera;
   final FakeCameraPermission permission;
   final FakePhotoPicker picker;
+  final FakeKeepScreenOn screen = FakeKeepScreenOn();
   final MockEquipmentRecognizer recognizer = MockEquipmentRecognizer(latency: Duration.zero);
 }
 
@@ -136,6 +149,7 @@ Future<ProviderContainer> pumpForma(
       cameraPermissionProvider.overrideWithValue(s.permission),
       photoPickerProvider.overrideWithValue(s.picker),
       equipmentRecognizerProvider.overrideWithValue(s.recognizer),
+      keepScreenOnProvider.overrideWithValue(s.screen),
       initialSavedPlanProvider.overrideWithValue(savedPlan),
       planRepositoryProvider.overrideWithValue(planRepository ?? InMemoryPlanRepository(savedPlan)),
       initialWorkoutHistoryProvider.overrideWithValue(history ?? WorkoutHistory.empty),

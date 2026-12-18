@@ -17,7 +17,7 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 
 ## Prioritate mare
 
-- [ ] **Verificarea ghidurilor de către un antrenor înainte de publicare**: pașii și greșelile frecvente ale celor 41 de exerciții (ro și en) au fost scrise în Etapa 3, fără verificare de specialitate. Textele sunt în `lib/l10n/app_*.arb` (cheile `guide…`); indicațiile scurte din player sunt cheile `cue…`.
+- [ ] **Verificarea ghidurilor de către un antrenor înainte de publicare**: pașii și greșelile frecvente ale celor 41 de exerciții (ro și en) au fost scrise în Etapa 3, fără verificare de specialitate. Textele sunt în `lib/l10n/app_*.arb` (cheile `guide…`); indicațiile scurte din player sunt cheile `cue…`, iar pașii încălzirii din Ghidat cheile `warmup…`.
 
 ## Amânate
 
@@ -27,7 +27,8 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Etapa 4: cardurile de pe Azi** (recorduri, antrenamente, pozele lunare) duc acum la tabul Progres temporar; pozele vor duce la Comparator.
 - [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
 - [x] **Etapa 3: ecranul Exercițiu** cu playerul construit din `ExerciseMedia` (mușchii principali/secundari și tempo-ul vin din `ExerciseCatalog`).
-- [ ] **Etapa 3: Înlocuire** („Înlocuiește” de pe Exercițiu e inactiv până la pasul 6).
+- [x] **Etapa 3: antrenamentul ghidat**: încălzirea, seriile cu steppere, pauza de 90 s, setul de test, X care lasă antrenamentul deschis; ecranul rămâne aprins (`wakelock_plus`) doar cât e deschis.
+- [ ] **Etapa 3: Înlocuire** („Înlocuiește” de pe Exercițiu și „Aparat ocupat?” din Ghidat sunt inactive până la pasul 6).
 - [ ] **Etapa 4: stocarea criptată a pozelor de start**, deschise doar cu Face ID sau amprentă (acum stau doar în memorie).
 - [ ] **Etapa 4: permisiunile de locație și notificări** (cu `permission_handler`), inclusiv reminderul lunar pentru poze.
 - [ ] **Serviciul real de recunoaștere a aparatelor**, care înlocuiește `MockEquipmentRecognizer` prin `equipmentRecognizerProvider`.

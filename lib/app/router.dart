@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/time/clock.dart';
 import '../core/widgets/widgets.dart' show AppTab;
 import '../features/exercise/presentation/exercise_screen.dart';
 import '../features/gallery/presentation/component_gallery_screen.dart';
@@ -18,10 +19,11 @@ import '../features/plan/presentation/plan_screen.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
 import '../features/plan/domain/exercise.dart';
 import '../features/plan/domain/weekday.dart';
-import '../features/shell/presentation/coming_soon_screen.dart';
 import '../features/shell/presentation/tab_placeholder_screen.dart';
 import '../features/today/presentation/today_screen.dart';
-import '../l10n/app_localizations.dart';
+import '../features/workout/domain/workout_launch.dart';
+import '../features/workout/presentation/workout_history_controller.dart';
+import '../features/workout/presentation/workout_screen.dart';
 import 'tab_shell.dart';
 
 /// Rutele aplicației (DESIGN.md §3).
@@ -109,10 +111,22 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
         ],
       ),
-      // Temporar, până la pasul 5 (Ghidat).
       GoRoute(
         path: AppRoutes.workout,
-        builder: (context, state) => ComingSoonScreen(title: AppLocalizations.of(context).workoutStart),
+        // Fără sesiune în ziua cerută sau fără antrenament deschis: Azi.
+        redirect: (context, state) {
+          final plan = ref.read(savedWeeklyPlanProvider);
+          if (plan == null) return null;
+          final launch = WorkoutLaunch.resolve(
+            plan: plan,
+            history: ref.read(workoutHistoryProvider),
+            now: ref.read(clockProvider)(),
+            day: _dayParam(state),
+          );
+          return launch is NoWorkout ? AppRoutes.today : null;
+        },
+        builder: (context, state) =>
+            WorkoutScreen(day: _dayParam(state), start: int.tryParse(state.uri.queryParameters['start'] ?? '')),
       ),
       GoRoute(
         path: '${AppRoutes.exercise}/:id',
@@ -120,7 +134,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         redirect: (context, state) => _exerciseId(state) == null ? AppRoutes.today : null,
         builder: (context, state) => ExerciseScreen(
           exercise: _exerciseId(state)!,
-          day: Weekday.values.asNameMap()[state.uri.queryParameters['day']],
+          day: _dayParam(state),
         ),
       ),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
@@ -129,6 +143,8 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+Weekday? _dayParam(GoRouterState state) => Weekday.values.asNameMap()[state.uri.queryParameters['day']];
 
 ExerciseId? _exerciseId(GoRouterState state) => ExerciseId.values.asNameMap()[state.pathParameters['id']];
 

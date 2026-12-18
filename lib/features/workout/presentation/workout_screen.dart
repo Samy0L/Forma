@@ -1,0 +1,639 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
+import '../../../app/router.dart';
+import '../../../core/device/keep_screen_on.dart';
+import '../../../core/theme/theme.dart';
+import '../../../core/time/clock.dart';
+import '../../../core/widgets/widgets.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../plan/domain/exercise.dart';
+import '../../plan/domain/exercise_catalog.dart';
+import '../../plan/domain/plan_generator.dart';
+import '../../plan/domain/start_weight.dart';
+import '../../plan/domain/weekday.dart';
+import '../../plan/domain/weekly_plan.dart';
+import '../../plan/presentation/plan_l10n.dart';
+import '../../plan/presentation/saved_plan_controller.dart';
+import '../domain/guided_workout.dart';
+import '../domain/progression.dart';
+import '../domain/workout_hint.dart';
+import '../domain/workout_launch.dart';
+import '../domain/workout_log.dart';
+import 'workout_history_controller.dart';
+import 'workout_l10n.dart';
+
+/// Antrenamentul ghidat (Ghidat.dc.html), pe temă închisă: încălzirea, apoi seriile fiecărui
+/// exercițiu cu steppere, pauza de 90 s și sfatul de progresie.
+///
+/// Fiecare serie se salvează imediat în istoric. X (sau gestul de întoarcere) păstrează seriile
+/// și lasă antrenamentul deschis: Azi arată „Continuă antrenamentul”. Ecranul rămâne aprins
+/// cât timp e deschis.
+class WorkoutScreen extends ConsumerStatefulWidget {
+  const WorkoutScreen({super.key, this.day, this.start});
+
+  /// Sesiunea din ziua respectivă; `null` = antrenamentul rămas deschis.
+  final Weekday? day;
+
+  /// Exercițiul de la care pornește („Începe seria” din Exercițiu).
+  final int? start;
+
+  @override
+  ConsumerState<WorkoutScreen> createState() => _WorkoutScreenState();
+}
+
+class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
+  GuidedWorkout? _workout;
+
+  /// Sesiunea nou pornită, de scris în istoric după primul cadru.
+  PlannedSession? _started;
+  WarmupKind _warmup = WarmupKind.bikeAndMobility;
+  final Map<ExerciseId, ExerciseTarget> _targets = {};
+
+  late final KeepScreenOn _screen;
+  late final AppLifecycleListener _lifecycle;
+  Timer? _ticker;
+
+  DateTime _now() => ref.read(clockProvider)();
+
+  @override
+  void initState() {
+    super.initState();
+    _screen = ref.read(keepScreenOnProvider);
+    final plan = ref.read(savedWeeklyPlanProvider);
+    final history = ref.read(workoutHistoryProvider);
+    final now = _now();
+    if (plan != null) {
+      final launch = WorkoutLaunch.resolve(
+        plan: plan,
+        history: history,
+        now: now,
+        day: widget.day,
+        start: widget.start,
+      );
+      switch (launch) {
+        case ResumeWorkout(:final log, :final goTo):
+          final resumed = GuidedWorkout.resume(log, now: now);
+          _workout = goTo == null ? resumed : resumed.goTo(goTo);
+          _warmup = _warmupFor(plan, log.session) ?? _warmup;
+        case StartWorkout(:final session, :final startAt):
+          _workout = GuidedWorkout.start(
+            id: 'w${now.microsecondsSinceEpoch}-${history.workouts.length}',
+            session: session,
+            history: history,
+            now: now,
+            startAt: startAt,
+          );
+          _started = session;
+          _warmup = session.warmup;
+        case NoWorkout():
+          break;
+      }
+    }
+    // Istoricul și planul se schimbă după primul cadru (nu în timpul construirii).
+    WidgetsBinding.instance.addPostFrameCallback((_) => _afterOpen());
+    _lifecycle = AppLifecycleListener(onHide: _saveProgress);
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    _lifecycle.dispose();
+    _screen.disable();
+    super.dispose();
+  }
+
+  static WarmupKind? _warmupFor(WeeklyPlan plan, Object key) {
+    for (final s in plan.sessions) {
+      if (s.key == key) return s.warmup;
+    }
+    return null;
+  }
+
+  Future<void> _afterOpen() async {
+    if (!mounted) return;
+    final workout = _workout;
+    if (workout == null) {
+      context.go(AppRoutes.today);
+      return;
+    }
+    _screen.enable();
+    final started = _started;
+    if (started == null) return;
+    await ref.read(workoutHistoryProvider.notifier).begin(workout.log);
+    // „Doar data viitoare” (din tabul Plan) se consumă când pornește sesiunea.
+    final saved = ref.read(savedPlanProvider);
+    if (saved != null && saved.replacements.nextTime.containsKey(started.key)) {
+      await ref.read(savedPlanProvider.notifier).setReplacements(saved.replacements.consumeNextTime(started.key));
+    }
+  }
+
+  // ── Acțiuni ─────────────────────────────────────────────────────────
+
+  /// Aplică [action] pe starea de acum (nu pe cea din ultimul cadru: două atingeri rapide
+  /// înainte de reconstruire nu se pierd una pe alta).
+  void _apply(GuidedWorkout Function(GuidedWorkout w) action, {bool save = false}) {
+    final current = _workout;
+    if (current == null) return;
+    setState(() => _workout = action(current));
+    if (save) _saveProgress();
+  }
+
+  /// Salvează ce s-a făcut, cu timpul activ de până acum; antrenamentul rămâne deschis.
+  void _saveProgress() {
+    final workout = _workout;
+    if (workout == null || workout.phase == WorkoutPhase.finished) return;
+    ref.read(workoutHistoryProvider.notifier).save(workout.leave(_now()));
+  }
+
+  void _close() {
+    _saveProgress();
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(AppRoutes.today);
+    }
+  }
+
+  Future<void> _finish() async {
+    final finished = _workout!.finish(_now());
+    setState(() => _workout = finished);
+    await ref.read(workoutHistoryProvider.notifier).save(finished.log);
+    if (mounted) context.go(AppRoutes.today);
+  }
+
+  void _primary() {
+    final w = _workout;
+    if (w == null || w.phase != WorkoutPhase.exercise) return;
+    if (!w.isExerciseDone) {
+      _apply((w) => w.completeSet(_now()), save: true);
+    } else if (w.hasPendingAfterCurrent) {
+      _apply((w) => w.nextExercise(_now()), save: true);
+    } else {
+      _finish();
+    }
+  }
+
+  ExerciseTarget _targetFor(GuidedWorkout w) {
+    final id = w.exerciseLog.exercise;
+    return _targets[id] ??= Progression.target(
+      planned: PlanGenerator.planExercise(ExerciseCatalog.byId(id), ref.read(savedPlanProvider)!.input),
+      history: ref.read(workoutHistoryProvider).logsFor(id, except: w.log.id),
+    );
+  }
+
+  // ── Construire ──────────────────────────────────────────────────────
+
+  @override
+  Widget build(BuildContext context) {
+    final w = _workout;
+    return AppPaletteScope.dark(
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: PopScope(
+          // Gestul de întoarcere face ce face X: seriile rămân salvate.
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) _saveProgress();
+          },
+          child: ColoredBox(
+            color: AppPalette.dark.background,
+            child: SafeArea(
+              minimum: const EdgeInsets.only(bottom: AppSpacing.s16),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.pageTabs, AppSpacing.s8, AppSpacing.pageTabs, 0),
+                // `Builder`: textele de aici citesc paleta închisă de mai sus.
+                child: Builder(
+                  builder: (context) => w == null || w.phase == WorkoutPhase.finished
+                      ? const SizedBox.expand()
+                      : w.phase == WorkoutPhase.warmup
+                      ? _buildWarmup(context, w)
+                      : _buildExercise(context, w),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _header(BuildContext context, GuidedWorkout w, {required String progress, required int filled}) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final elapsed = clockText(w.elapsed(_now()));
+    return Row(
+      children: [
+        AppIconButton(icon: AppIcons.close, semanticLabel: l10n.workoutClose, onPressed: _close),
+        const SizedBox(width: AppSpacing.s12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(progress, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTypography.inter(size: 13).withColor(p.text3)),
+              const SizedBox(height: AppSpacing.s6),
+              ProgressSegments(count: w.log.exercises.length, filled: filled),
+            ],
+          ),
+        ),
+        const SizedBox(width: AppSpacing.s12),
+        // Butonul „Indicații vocale” e ascuns până există vocea (TODO.md).
+        Semantics(
+          label: l10n.workoutElapsedLabel(elapsed),
+          excludeSemantics: true,
+          child: Text(elapsed, style: AppTypography.numberClock.withColor(p.text)),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildWarmup(BuildContext context, GuidedWorkout w) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final left = _countdown(w.warmupRemaining(_now()));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _header(context, w, progress: l10n.workoutWarmupProgress(w.log.session.label(l10n)), filled: 0),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: AppSpacing.s22),
+                Semantics(
+                  header: true,
+                  child: Text(l10n.workoutWarmupTitle.toUpperCase(), style: AppTypography.displayWorkout.withColor(p.text)),
+                ),
+                const SizedBox(height: AppSpacing.s20),
+                AppCard(
+                  radius: AppRadii.cardLarge,
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s14),
+                  child: Semantics(
+                    container: true,
+                    label: '${l10n.workoutWarmupTimeLeft}: $left',
+                    excludeSemantics: true,
+                    child: Column(
+                      children: [
+                        Text(l10n.workoutWarmupTimeLeft, style: AppTypography.inter(size: 13).withColor(p.text3)),
+                        const SizedBox(height: AppSpacing.s8),
+                        Text(left, style: AppTypography.numberXL.withColor(p.text)),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.s14),
+                StepList(steps: warmupSteps(l10n, _warmup)),
+                const SizedBox(height: AppSpacing.s16),
+              ],
+            ),
+          ),
+        ),
+        SecondaryButton(
+          label: l10n.workoutWarmupSkip,
+          variant: SecondaryButtonVariant.subtle,
+          onPressed: () => _apply((w) => w.skipWarmup(), save: true),
+        ),
+        const SizedBox(height: AppSpacing.s10),
+        PrimaryButton.centered(
+          label: l10n.workoutWarmupDone,
+          icon: AppIcons.check,
+          iconStrokeWidth: 2.6,
+          size: PrimaryButtonSize.large,
+          onPressed: () => _apply((w) => w.finishWarmup(), save: true),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildExercise(BuildContext context, GuidedWorkout w) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final exercise = w.exercise;
+    final log = w.exerciseLog;
+    final done = w.isExerciseDone;
+    final hold = w.isHold;
+    final number = NumberFormat.decimalPattern(l10n.localeName);
+    final rest = w.restRemaining(_now());
+    final hint = WorkoutHint.of(log: log, target: _targetFor(w), stepKg: exercise.load.stepKg);
+    final weight = w.isWeighted ? w.weightKg : null;
+    final title = done
+        ? l10n.workoutExerciseDone
+        : w.isTestSetNext
+        ? l10n.workoutTestSet
+        : l10n.workoutSetOf(w.setNumber, log.targetSets);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _header(
+          context,
+          w,
+          progress: l10n.workoutProgress(w.log.session.label(l10n), w.current + 1, w.log.exercises.length),
+          filled: w.current + 1,
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: AppSpacing.s22),
+                Semantics(
+                  header: true,
+                  child: Text(exercise.id.name(l10n).toUpperCase(), style: AppTypography.displayWorkout.withColor(p.text)),
+                ),
+                // Pastilele au zona de atingere de 44: cei 6 px în plus de sus și de jos intră în margini.
+                const SizedBox(height: AppSpacing.s2),
+                Wrap(
+                  spacing: AppSpacing.s8,
+                  children: [
+                    _PillButton(
+                      label: l10n.workoutHowTo,
+                      icon: AppIcons.play,
+                      onTap: () => context.push(AppRoutes.exerciseOf(exercise.id)),
+                    ),
+                    // Înlocuirea vine în pasul 6 al Etapei 3.
+                    _PillButton(
+                      label: exercise.gear == null ? l10n.replaceAction : l10n.workoutMachineBusy,
+                      icon: AppIcons.swap,
+                      onTap: null,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.s14),
+                Text(title.toUpperCase(), style: AppTypography.eyebrowWide.withColor(p.text3)),
+                const SizedBox(height: AppSpacing.s10),
+                IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (weight != null) ...[
+                        Expanded(
+                          child: AppStepper.card(
+                            label: exercise.load == LoadKind.dumbbellPair
+                                ? l10n.workoutWeightPerHand
+                                : l10n.weightLabel,
+                            valueText: number.format(weight),
+                            unit: l10n.unitKg,
+                            decrementLabel: l10n.weightDecreaseFor(exercise.id.name(l10n)),
+                            incrementLabel: l10n.weightIncreaseFor(exercise.id.name(l10n)),
+                            onDecrement: done || weight <= 0 ? null : () => _apply((w) => w.adjustWeight(-1)),
+                            onIncrement: done ? null : () => _apply((w) => w.adjustWeight(1)),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.s8),
+                      ],
+                      Expanded(
+                        child: AppStepper.card(
+                          label: hold ? l10n.workoutSecondsLabel : l10n.repsLabel,
+                          valueText: '${w.amount}',
+                          decrementLabel: hold ? l10n.secondsDecrease : l10n.repsDecreaseFor(exercise.id.name(l10n)),
+                          incrementLabel: hold ? l10n.secondsIncrease : l10n.repsIncreaseFor(exercise.id.name(l10n)),
+                          onDecrement: done || w.amount <= (hold ? GuidedWorkout.minSeconds : GuidedWorkout.minReps)
+                              ? null
+                              : () => _apply((w) => w.adjustAmount(-1)),
+                          onIncrement: done || w.amount >= (hold ? GuidedWorkout.maxSeconds : GuidedWorkout.maxReps)
+                              ? null
+                              : () => _apply((w) => w.adjustAmount(1)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.s10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const AppIcon(AppIcons.trendingUp, size: 18, color: AppColors.volt, strokeWidth: 2),
+                    const SizedBox(width: AppSpacing.s10),
+                    Expanded(
+                      child: Text(hintText(l10n, hint, hold: hold), style: AppTypography.smallTight.withColor(p.text2)),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.s14),
+                _SetList(rows: _setRows(l10n, w, weight)),
+                const SizedBox(height: AppSpacing.s16),
+              ],
+            ),
+          ),
+        ),
+        if (rest != null) ...[
+          _RestCard(remaining: _countdown(rest), onSkip: () => _apply((w) => w.skipRest())),
+          const SizedBox(height: AppSpacing.s10),
+        ],
+        PrimaryButton.centered(
+          label: !done
+              ? l10n.workoutSetDone
+              : w.hasPendingAfterCurrent
+              ? l10n.workoutNextExercise
+              : l10n.todayEndWorkout,
+          icon: AppIcons.check,
+          iconStrokeWidth: 2.6,
+          size: PrimaryButtonSize.large,
+          haptic: !done,
+          onPressed: _primary,
+        ),
+      ],
+    );
+  }
+
+  /// Seriile exercițiului: făcute (cu ce s-a făcut), cea curentă (valorile din steppere) și
+  /// cele care urmează (ținta). Setul de test, dacă există, e primul.
+  List<_SetRowData> _setRows(AppLocalizations l10n, GuidedWorkout w, double? weight) {
+    final log = w.exerciseLog;
+    final hold = w.isHold;
+    String value(int amount, double? kg) => setValue(l10n, amount: amount, weightKg: kg, hold: hold);
+    SetLog? test;
+    for (final s in log.sets) {
+      if (s.kind == SetKind.test) test = s;
+    }
+    final work = log.workSets.toList();
+    return [
+      if (log.testSet)
+        test == null
+            ? _SetRowData(l10n.workoutTestSet, value(w.amount, weight), _SetState.current)
+            : _SetRowData(l10n.workoutTestSet, value(test.amount, test.weightKg), _SetState.done),
+      for (var n = 1; n <= log.targetSets; n++)
+        if (n <= work.length)
+          _SetRowData(l10n.workoutSetRow(n), value(work[n - 1].amount, work[n - 1].weightKg), _SetState.done)
+        else if (n == work.length + 1 && !log.testPending)
+          _SetRowData(l10n.workoutSetRow(n), value(w.amount, weight), _SetState.current)
+        else
+          _SetRowData(l10n.workoutSetRow(n), value(log.targetAmount, weight), _SetState.next),
+    ];
+  }
+
+  /// Numărătoarea inversă arată secunda începută („01:30” imediat după pornire).
+  static String _countdown(Duration left) =>
+      clockText(Duration(seconds: (left.inMilliseconds / Duration.millisecondsPerSecond).ceil()));
+}
+
+/// Pastilă apăsabilă („Cum se face”, „Aparat ocupat?”), cu zona de atingere de 44.
+class _PillButton extends StatelessWidget {
+  const _PillButton({required this.label, required this.icon, required this.onTap});
+
+  final String label;
+  final AppIconData icon;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      child: MinTouchTarget(child: AppPill(label: label, icon: icon)),
+    );
+  }
+}
+
+enum _SetState { done, current, next }
+
+class _SetRowData {
+  const _SetRowData(this.label, this.value, this.state);
+
+  final String label;
+  final String value;
+  final _SetState state;
+}
+
+/// Lista seriilor: rânduri de 46, contur `line`, rază 16; rândul curent pe `surface`.
+class _SetList extends StatelessWidget {
+  const _SetList({required this.rows});
+
+  final List<_SetRowData> rows;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.circular(AppRadii.card),
+        border: Border.all(color: p.line),
+      ),
+      child: Column(
+        children: [
+          for (final (i, row) in rows.indexed) _SetRow(row: row, divider: i < rows.length - 1),
+        ],
+      ),
+    );
+  }
+}
+
+class _SetRow extends StatelessWidget {
+  const _SetRow({required this.row, required this.divider});
+
+  final _SetRowData row;
+  final bool divider;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final active = row.state != _SetState.next;
+    final color = active ? p.text : p.text3;
+    final current = row.state == _SetState.current;
+    return Semantics(
+      container: true,
+      label: switch (row.state) {
+        _SetState.done => l10n.workoutSetStateDone(row.label, row.value),
+        _SetState.current => l10n.workoutSetStateCurrent(row.label, row.value),
+        _SetState.next => l10n.workoutSetStateNext(row.label, row.value),
+      },
+      excludeSemantics: true,
+      child: Container(
+        height: 46,
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14),
+        decoration: BoxDecoration(
+          color: current ? p.surface : null,
+          border: divider ? Border(bottom: BorderSide(color: p.line)) : null,
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 22,
+              height: 22,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: row.state == _SetState.done ? AppColors.volt : null,
+                border: switch (row.state) {
+                  _SetState.done => null,
+                  _SetState.current => Border.all(color: AppColors.volt, width: 2),
+                  _SetState.next => Border.all(color: p.radioRing, width: 1.5),
+                },
+              ),
+              child: row.state == _SetState.done
+                  ? const AppIcon(AppIcons.check, size: 11, color: AppColors.ink, strokeWidth: 4)
+                  : null,
+            ),
+            const SizedBox(width: AppSpacing.s12),
+            Expanded(
+              child: Text(
+                row.label,
+                style: AppTypography.inter(size: 15, weight: current ? 700 : 500).withColor(color),
+              ),
+            ),
+            Text(row.value, style: AppTypography.numberClock.withColor(color)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// „Pauză 01:30 · Sari peste” deasupra butonului principal.
+class _RestCard extends StatelessWidget {
+  const _RestCard({required this.remaining, required this.onSkip});
+
+  final String remaining;
+  final VoidCallback onSkip;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    return Container(
+      height: 60,
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s16, 0, AppSpacing.s8, 0),
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: AppRadii.circular(AppRadii.card),
+        border: Border.all(color: p.line),
+      ),
+      child: Row(
+        children: [
+          // Fără `liveRegion`: cititorul de ecran ar anunța fiecare secundă.
+          Semantics(
+            container: true,
+            label: l10n.workoutRestLabel(remaining),
+            excludeSemantics: true,
+            child: Row(
+              children: [
+                Text(l10n.workoutRest, style: AppTypography.inter(size: 14).withColor(p.text3)),
+                const SizedBox(width: AppSpacing.s12),
+                Text(remaining, style: AppTypography.numberTimer.withColor(p.text)),
+              ],
+            ),
+          ),
+          const Spacer(),
+          SecondaryButton(
+            label: l10n.workoutSkipRest,
+            variant: SecondaryButtonVariant.subtle,
+            height: AppSizes.control,
+            onPressed: onSkip,
+          ),
+        ],
+      ),
+    );
+  }
+}

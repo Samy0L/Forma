@@ -2369,4 +2369,137 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get guideHamstringStretchMistake =>
       'rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept.';
+
+  @override
+  String get workoutClose => 'Închide antrenamentul';
+
+  @override
+  String workoutProgress(String session, int index, int total) {
+    return '$session · exercițiul $index din $total';
+  }
+
+  @override
+  String workoutWarmupProgress(String session) {
+    return '$session · încălzire';
+  }
+
+  @override
+  String workoutElapsedLabel(String time) {
+    return 'Durata antrenamentului: $time';
+  }
+
+  @override
+  String workoutSetOf(int set, int total) {
+    return 'Seria $set din $total';
+  }
+
+  @override
+  String get workoutTestSet => 'Set de test';
+
+  @override
+  String get workoutExerciseDone => 'Exercițiu terminat';
+
+  @override
+  String get workoutWeightPerHand => 'Greutate pe mână';
+
+  @override
+  String get workoutSecondsLabel => 'Secunde';
+
+  @override
+  String get secondsDecrease => 'Mai puține secunde';
+
+  @override
+  String get secondsIncrease => 'Mai multe secunde';
+
+  @override
+  String workoutSetRow(int set) {
+    return 'Seria $set';
+  }
+
+  @override
+  String workoutSetRepsWeight(int reps, double kg) {
+    final intl.NumberFormat kgNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kgString = kgNumberFormat.format(kg);
+
+    return '$reps × $kgString kg';
+  }
+
+  @override
+  String workoutSetStateDone(String set, String value) {
+    return '$set, făcută: $value';
+  }
+
+  @override
+  String workoutSetStateCurrent(String set, String value) {
+    return '$set, acum: $value';
+  }
+
+  @override
+  String workoutSetStateNext(String set, String value) {
+    return '$set, urmează: $value';
+  }
+
+  @override
+  String workoutHintIncrease(String last, String target) {
+    return 'Data trecută: $last. Azi urcăm la $target.';
+  }
+
+  @override
+  String workoutHintKeep(String last, String target) {
+    return 'Data trecută: $last. Azi rămânem la $target.';
+  }
+
+  @override
+  String get workoutHintFirst => 'Prima dată: învață mișcarea, fără grabă.';
+
+  @override
+  String get workoutHintTest =>
+      'Fă câte repetări poți cu formă corectă și oprește-te cu 1–2 repetări înainte să nu mai poți.';
+
+  @override
+  String workoutHintFromTest(String target) {
+    return 'Din setul de test: azi lucrezi cu $target.';
+  }
+
+  @override
+  String get workoutRest => 'Pauză';
+
+  @override
+  String workoutRestLabel(String time) {
+    return 'Pauză, mai sunt $time';
+  }
+
+  @override
+  String get workoutNextExercise => 'Următorul exercițiu';
+
+  @override
+  String get workoutWarmupTitle => 'Încălzire';
+
+  @override
+  String get workoutWarmupTimeLeft => 'Timp rămas';
+
+  @override
+  String get workoutWarmupDone => 'Am terminat încălzirea';
+
+  @override
+  String get workoutWarmupSkip => 'Sari peste';
+
+  @override
+  String get warmupCardio =>
+      '3 minute pe bicicletă sau mers alert, într-un ritm ușor.';
+
+  @override
+  String get warmupMarch => '1 minut de mers pe loc, într-un ritm ușor.';
+
+  @override
+  String get warmupShoulders =>
+      'Rotiri de umeri și brațe, câte 10 în fiecare sens.';
+
+  @override
+  String get warmupSquats => '10 genuflexiuni ușoare, fără greutate.';
+
+  @override
+  String get warmupHips => '10 rotiri ale șoldurilor, lent și controlat.';
 }

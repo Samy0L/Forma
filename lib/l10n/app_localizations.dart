@@ -4036,6 +4036,204 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept.'**
   String get guideHamstringStretchMistake;
+
+  /// No description provided for @workoutClose.
+  ///
+  /// In ro, this message translates to:
+  /// **'Închide antrenamentul'**
+  String get workoutClose;
+
+  /// No description provided for @workoutProgress.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session} · exercițiul {index} din {total}'**
+  String workoutProgress(String session, int index, int total);
+
+  /// No description provided for @workoutWarmupProgress.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session} · încălzire'**
+  String workoutWarmupProgress(String session);
+
+  /// No description provided for @workoutElapsedLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Durata antrenamentului: {time}'**
+  String workoutElapsedLabel(String time);
+
+  /// No description provided for @workoutSetOf.
+  ///
+  /// In ro, this message translates to:
+  /// **'Seria {set} din {total}'**
+  String workoutSetOf(int set, int total);
+
+  /// No description provided for @workoutTestSet.
+  ///
+  /// In ro, this message translates to:
+  /// **'Set de test'**
+  String get workoutTestSet;
+
+  /// No description provided for @workoutExerciseDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Exercițiu terminat'**
+  String get workoutExerciseDone;
+
+  /// No description provided for @workoutWeightPerHand.
+  ///
+  /// In ro, this message translates to:
+  /// **'Greutate pe mână'**
+  String get workoutWeightPerHand;
+
+  /// No description provided for @workoutSecondsLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Secunde'**
+  String get workoutSecondsLabel;
+
+  /// No description provided for @secondsDecrease.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai puține secunde'**
+  String get secondsDecrease;
+
+  /// No description provided for @secondsIncrease.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai multe secunde'**
+  String get secondsIncrease;
+
+  /// No description provided for @workoutSetRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Seria {set}'**
+  String workoutSetRow(int set);
+
+  /// No description provided for @workoutSetRepsWeight.
+  ///
+  /// In ro, this message translates to:
+  /// **'{reps} × {kg} kg'**
+  String workoutSetRepsWeight(int reps, double kg);
+
+  /// No description provided for @workoutSetStateDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'{set}, făcută: {value}'**
+  String workoutSetStateDone(String set, String value);
+
+  /// No description provided for @workoutSetStateCurrent.
+  ///
+  /// In ro, this message translates to:
+  /// **'{set}, acum: {value}'**
+  String workoutSetStateCurrent(String set, String value);
+
+  /// No description provided for @workoutSetStateNext.
+  ///
+  /// In ro, this message translates to:
+  /// **'{set}, urmează: {value}'**
+  String workoutSetStateNext(String set, String value);
+
+  /// No description provided for @workoutHintIncrease.
+  ///
+  /// In ro, this message translates to:
+  /// **'Data trecută: {last}. Azi urcăm la {target}.'**
+  String workoutHintIncrease(String last, String target);
+
+  /// No description provided for @workoutHintKeep.
+  ///
+  /// In ro, this message translates to:
+  /// **'Data trecută: {last}. Azi rămânem la {target}.'**
+  String workoutHintKeep(String last, String target);
+
+  /// No description provided for @workoutHintFirst.
+  ///
+  /// In ro, this message translates to:
+  /// **'Prima dată: învață mișcarea, fără grabă.'**
+  String get workoutHintFirst;
+
+  /// No description provided for @workoutHintTest.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fă câte repetări poți cu formă corectă și oprește-te cu 1–2 repetări înainte să nu mai poți.'**
+  String get workoutHintTest;
+
+  /// No description provided for @workoutHintFromTest.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din setul de test: azi lucrezi cu {target}.'**
+  String workoutHintFromTest(String target);
+
+  /// No description provided for @workoutRest.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pauză'**
+  String get workoutRest;
+
+  /// No description provided for @workoutRestLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pauză, mai sunt {time}'**
+  String workoutRestLabel(String time);
+
+  /// No description provided for @workoutNextExercise.
+  ///
+  /// In ro, this message translates to:
+  /// **'Următorul exercițiu'**
+  String get workoutNextExercise;
+
+  /// No description provided for @workoutWarmupTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încălzire'**
+  String get workoutWarmupTitle;
+
+  /// No description provided for @workoutWarmupTimeLeft.
+  ///
+  /// In ro, this message translates to:
+  /// **'Timp rămas'**
+  String get workoutWarmupTimeLeft;
+
+  /// No description provided for @workoutWarmupDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am terminat încălzirea'**
+  String get workoutWarmupDone;
+
+  /// No description provided for @workoutWarmupSkip.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sari peste'**
+  String get workoutWarmupSkip;
+
+  /// No description provided for @warmupCardio.
+  ///
+  /// In ro, this message translates to:
+  /// **'3 minute pe bicicletă sau mers alert, într-un ritm ușor.'**
+  String get warmupCardio;
+
+  /// No description provided for @warmupMarch.
+  ///
+  /// In ro, this message translates to:
+  /// **'1 minut de mers pe loc, într-un ritm ușor.'**
+  String get warmupMarch;
+
+  /// No description provided for @warmupShoulders.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rotiri de umeri și brațe, câte 10 în fiecare sens.'**
+  String get warmupShoulders;
+
+  /// No description provided for @warmupSquats.
+  ///
+  /// In ro, this message translates to:
+  /// **'10 genuflexiuni ușoare, fără greutate.'**
+  String get warmupSquats;
+
+  /// No description provided for @warmupHips.
+  ///
+  /// In ro, this message translates to:
+  /// **'10 rotiri ale șoldurilor, lent și controlat.'**
+  String get warmupHips;
 }
 
 class _AppLocalizationsDelegate

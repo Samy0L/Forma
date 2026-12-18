@@ -2364,4 +2364,138 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideHamstringStretchMistake =>
       'you round your back to reach your toes. Lean only as far as your back stays flat.';
+
+  @override
+  String get workoutClose => 'Close the workout';
+
+  @override
+  String workoutProgress(String session, int index, int total) {
+    return '$session · exercise $index of $total';
+  }
+
+  @override
+  String workoutWarmupProgress(String session) {
+    return '$session · warm-up';
+  }
+
+  @override
+  String workoutElapsedLabel(String time) {
+    return 'Workout time: $time';
+  }
+
+  @override
+  String workoutSetOf(int set, int total) {
+    return 'Set $set of $total';
+  }
+
+  @override
+  String get workoutTestSet => 'Test set';
+
+  @override
+  String get workoutExerciseDone => 'Exercise done';
+
+  @override
+  String get workoutWeightPerHand => 'Weight per hand';
+
+  @override
+  String get workoutSecondsLabel => 'Seconds';
+
+  @override
+  String get secondsDecrease => 'Fewer seconds';
+
+  @override
+  String get secondsIncrease => 'More seconds';
+
+  @override
+  String workoutSetRow(int set) {
+    return 'Set $set';
+  }
+
+  @override
+  String workoutSetRepsWeight(int reps, double kg) {
+    final intl.NumberFormat kgNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String kgString = kgNumberFormat.format(kg);
+
+    return '$reps × $kgString kg';
+  }
+
+  @override
+  String workoutSetStateDone(String set, String value) {
+    return '$set, done: $value';
+  }
+
+  @override
+  String workoutSetStateCurrent(String set, String value) {
+    return '$set, now: $value';
+  }
+
+  @override
+  String workoutSetStateNext(String set, String value) {
+    return '$set, next: $value';
+  }
+
+  @override
+  String workoutHintIncrease(String last, String target) {
+    return 'Last time: $last. Today we go up to $target.';
+  }
+
+  @override
+  String workoutHintKeep(String last, String target) {
+    return 'Last time: $last. Today we stay at $target.';
+  }
+
+  @override
+  String get workoutHintFirst => 'First time: learn the movement, no rush.';
+
+  @override
+  String get workoutHintTest =>
+      'Do as many reps as you can with good form and stop 1–2 reps before you can\'t do another.';
+
+  @override
+  String workoutHintFromTest(String target) {
+    return 'From your test set: today you work with $target.';
+  }
+
+  @override
+  String get workoutRest => 'Rest';
+
+  @override
+  String workoutRestLabel(String time) {
+    return 'Rest, $time left';
+  }
+
+  @override
+  String get workoutNextExercise => 'Next exercise';
+
+  @override
+  String get workoutWarmupTitle => 'Warm-up';
+
+  @override
+  String get workoutWarmupTimeLeft => 'Time left';
+
+  @override
+  String get workoutWarmupDone => 'I\'m warmed up';
+
+  @override
+  String get workoutWarmupSkip => 'Skip';
+
+  @override
+  String get warmupCardio =>
+      '3 minutes on the bike or brisk walking, at an easy pace.';
+
+  @override
+  String get warmupMarch =>
+      '1 minute of marching on the spot, at an easy pace.';
+
+  @override
+  String get warmupShoulders =>
+      'Shoulder and arm circles, 10 in each direction.';
+
+  @override
+  String get warmupSquats => '10 easy squats, no weight.';
+
+  @override
+  String get warmupHips => '10 hip circles, slow and controlled.';
 }
