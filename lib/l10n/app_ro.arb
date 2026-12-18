@@ -1,0 +1,426 @@
+{
+  "@@locale": "ro",
+  "appTitle": "Forma",
+  "actionBack": "Înapoi",
+  "actionClose": "Închide",
+  "actionContinue": "Continuă",
+  "actionConfirm": "Confirmă",
+  "statusConfirmed": "Confirmat",
+  "languageToggle": "RO · EN",
+  "languageToggleLabel": "Schimbă limba",
+  "actionRegeneratePlan": "Generează alt plan",
+  "actionFavorite": "Salvează la favorite",
+  "actionSend": "Trimite",
+  "actionAttach": "Atașează",
+  "actionPreviousMonth": "Luna anterioară",
+  "actionNextMonth": "Luna următoare",
+  "actionReminderSettings": "Setări reminder",
+  "actionFlash": "Bliț",
+  "actionVoiceCues": "Indicații vocale pornite",
+  "onboardingStepCount": "{current}/{total}",
+  "@onboardingStepCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingStepLabel": "Pasul {current} din {total}",
+  "@onboardingStepLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeTitle": "Știi exact ce să faci în sală.",
+  "welcomeLead": "Fotografiezi aparatele pe care le ai. Forma îți face planul. Fără să ghicești.",
+  "welcomeStart": "Începe · durează 2 minute",
+  "welcomeHaveAccount": "Am deja cont",
+  "goalTitle": "Ce vrei să obții?",
+  "goalGroupLabel": "Obiectiv",
+  "goalLoseTitle": "Slăbesc",
+  "goalLoseSubtitle": "Ard grăsime, păstrez mușchii",
+  "goalStrengthTitle": "Prind forță",
+  "goalStrengthSubtitle": "Ridic mai mult, lună de lună",
+  "goalToneTitle": "Mă tonifiez",
+  "goalToneSubtitle": "Corp definit, fără volum mare",
+  "goalHealthTitle": "Mă mișc pentru sănătate",
+  "goalHealthSubtitle": "Energie și postură mai bună",
+  "levelQuestion": "Cât de des te-ai antrenat până acum",
+  "levelNone": "Deloc",
+  "levelSome": "Puțin",
+  "levelRegular": "Regulat",
+  "levelBeginner": "Începător",
+  "sessionLengthLabel": "Timp pe antrenament",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "unknownYet": "Nu știu încă",
+  "photosOptional": "Opțional",
+  "photosTake": "Fă pozele",
+  "photosTakeNow": "Fă pozele acum",
+  "photosSkip": "Sari peste, poate mai târziu",
+  "photosLocalOnlyTitle": "Păstrează doar pe acest telefon",
+  "photosLocalOnlySubtitle": "Fără copie în cloud",
+  "photosReminderTitle": "Reminder lunar",
+  "photosReminderSubtitle": "Pe 1 ale lunii, la 09:00",
+  "photosPrivate": "Privat",
+  "photosCompareLabel": "Comparator înainte și după",
+  "equipmentProfileLabel": "Profil echipament",
+  "equipmentProfileGym": "Sală",
+  "equipmentProfileHome": "Acasă",
+  "equipmentProfileNew": "+ Profil nou",
+  "equipmentAddPhoto": "Încă o poză",
+  "equipmentAddManual": "Adaugă manual",
+  "equipmentChestPress": "Presă piept",
+  "equipmentChestPressDetail": "Aparat cu greutăți pe ghidaj",
+  "equipmentDumbbells": "Gantere",
+  "equipmentDumbbellsDetail": "Set fix, 2–24 kg",
+  "equipmentAdjustableDumbbells": "Gantere reglabile",
+  "equipmentBarbell": "Bară cu discuri",
+  "equipmentBarbellUnsure": "Nu sunt sigur: bară dreaptă sau EZ?",
+  "equipmentNone": "Fără aparat",
+  "equipmentBench": "Bancă reglabilă",
+  "equipmentCable": "Scripete cu cablu",
+  "weightLabel": "Greutate",
+  "repsLabel": "Repetări",
+  "unitKg": "kg",
+  "weightKg": "{kg} kg",
+  "@weightKg": {
+    "placeholders": {
+      "kg": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "weightKgPerHand": "2 × {kg} kg",
+  "@weightKgPerHand": {
+    "placeholders": {
+      "kg": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "repsShort": "{reps} rep.",
+  "@repsShort": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "weightDecrease": "Scade greutatea",
+  "weightIncrease": "Crește greutatea",
+  "repsDecrease": "Mai puține repetări",
+  "repsIncrease": "Mai multe repetări",
+  "weightDecreaseFor": "Scade greutatea la {exercise}",
+  "@weightDecreaseFor": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "weightIncreaseFor": "Crește greutatea la {exercise}",
+  "@weightIncreaseFor": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "repsDecreaseFor": "Mai puține repetări la {exercise}",
+  "@repsDecreaseFor": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "repsIncreaseFor": "Mai multe repetări la {exercise}",
+  "@repsIncreaseFor": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "daysGroupLabel": "Zile de antrenament",
+  "dayShortMon": "Lu",
+  "dayShortTue": "Ma",
+  "dayShortWed": "Mi",
+  "dayShortThu": "Jo",
+  "dayShortFri": "Vi",
+  "dayShortSat": "Sâ",
+  "dayShortSun": "Du",
+  "dayMon": "Luni",
+  "dayTue": "Marți",
+  "dayWed": "Miercuri",
+  "dayThu": "Joi",
+  "dayFri": "Vineri",
+  "daySat": "Sâmbătă",
+  "daySun": "Duminică",
+  "planSetsReps": "{sets} × {reps}",
+  "@planSetsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "planWarmup": "Încălzire · {minutes} min",
+  "@planWarmup": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "planWarmupDetail": "· bicicletă + mobilitate",
+  "planCooldown": "Revenire · {minutes} min",
+  "@planCooldown": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "planCooldownDetail": "· întinderi ușoare",
+  "planAuto": "AUTO",
+  "planWeekOf": "Săptămâna {week} din {total}",
+  "@planWeekOf": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planGoalStrength": "Forță",
+  "planPerWorkout": "pe antrenament",
+  "planMachinesFromGym": "aparate din sala ta",
+  "planLevel": "nivel",
+  "exerciseChestPress": "Presă piept la aparat",
+  "exerciseShoulderPress": "Împins umeri cu gantere",
+  "exerciseShoulderPressShort": "Împins umeri",
+  "exerciseLegPress": "Presă picioare",
+  "exerciseDumbbellBenchPress": "Împins cu gantere pe bancă",
+  "exerciseDumbbellBenchPressShort": "împins cu gantere",
+  "exerciseCableFly": "Fluturări la scripete",
+  "workoutStart": "Începe antrenamentul",
+  "workoutSeeExercises": "Vezi exercițiile",
+  "workoutSetDone": "Am terminat seria",
+  "workoutSkipRest": "Sari peste",
+  "workoutHowTo": "Cum se face",
+  "workoutMachineBusy": "Aparat ocupat?",
+  "replaceAction": "Înlocuiește",
+  "replaceTitle": "Înlocuiește exercițiul",
+  "replaceSubtitle": "Aceiași mușchi, doar cu echipamentul din profilul {profile}.",
+  "@replaceSubtitle": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "replaceReasonLabel": "De ce?",
+  "replaceReasonBusy": "Aparat ocupat",
+  "replaceReasonDislike": "Nu-mi place",
+  "replaceReasonDiscomfort": "Simt disconfort",
+  "replaceClosest": "Cea mai apropiată",
+  "replaceScopeLabel": "Pentru cât timp",
+  "replaceScopeToday": "Doar azi",
+  "replaceScopePermanent": "Permanent în plan",
+  "replaceWith": "Înlocuiește cu {exercise}",
+  "@replaceWith": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "musclesChestFrontDeltTriceps": "Piept · umăr anterior, triceps",
+  "musclesChestFrontDelt": "Piept · umăr anterior",
+  "streakWeeks": "{count} săpt. la rând",
+  "@streakWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayMusclesLabel": "Mușchii lucrați azi: {muscles}",
+  "@todayMusclesLabel": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
+  "statWorkouts": "Antrenamente",
+  "statLastFourWeeks": "în ultimele 4 săptămâni",
+  "statOutOf": " / {total}",
+  "@statOutOf": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressWorkouts": "antrenamente",
+  "progressStreak": "serie la rând",
+  "progressWeeksSuffix": " săpt.",
+  "progressNewRecords": "recorduri noi",
+  "recordDelta": "+{kg} kg",
+  "@recordDelta": {
+    "placeholders": {
+      "kg": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "bodyFront": "Față",
+  "bodyBack": "Spate",
+  "tabBarLabel": "Navigare principală",
+  "tabToday": "Azi",
+  "tabPlan": "Plan",
+  "tabProgress": "Progres",
+  "tabCommunity": "Comunitate",
+  "tabProfile": "Profil",
+  "playerLoop": "În buclă",
+  "playerTempo": "Tempo",
+  "playerPhaseUp": "Sus",
+  "playerPhaseDown": "Jos",
+  "playerSeconds": "{seconds} s",
+  "@playerSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "playerDoseCaption": "Serii × repetări",
+  "playerPause": "Oprește animația",
+  "playerPlay": "Pornește animația",
+  "playerAngle": "{degrees}°",
+  "@playerAngle": {
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "playerShoulderPressDescription": "Manechin în buclă: împinge ganterele deasupra capului în 1 secundă și le coboară în 2 secunde. Umerii sunt evidențiați.",
+  "cueElbowsUnderWrists": "Coatele sub\nîncheieturi",
+  "cueArmsNearlyVertical": "Brațe aproape\nverticale",
+  "communityMentor": "Mentor",
+  "communityCheer": "Bravo · {count}",
+  "@communityCheer": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communitySentSeen": "{time} · Văzut",
+  "@communitySentSeen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "communityFinished": "{name} a terminat {workout}",
+  "@communityFinished": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "workout": {
+        "type": "String"
+      }
+    }
+  },
+  "communityActivityDetail": "{exercises} exerciții · {records} recorduri noi",
+  "@communityActivityDetail": {
+    "placeholders": {
+      "exercises": {
+        "type": "int"
+      },
+      "records": {
+        "type": "int"
+      }
+    }
+  },
+  "communityGroupsLabel": "Grupuri",
+  "galleryTitle": "Galerie componente",
+  "galleryBackgroundLabel": "Fundal",
+  "galleryLightBackground": "Fundal deschis",
+  "galleryDarkBackground": "Fundal închis",
+  "galleryStateNormal": "Normal",
+  "galleryStateSelected": "Selectat",
+  "galleryStateDisabled": "Dezactivat",
+  "galleryStatePressed": "Apăsat",
+  "galleryHapticNote": "Cu vibrație ușoară la atingere",
+  "galleryDerivedNote": "Pe fundal închis, unele variante nu există în design și sunt derivate din tokenuri.",
+  "galleryOpenSheet": "Deschide bottom sheet",
+  "gallerySectionTypography": "Tipografie",
+  "gallerySectionPrimaryButton": "PrimaryButton",
+  "gallerySectionSecondaryButton": "SecondaryButton · GhostLink",
+  "gallerySectionIconButton": "BackButton · AppIconButton",
+  "gallerySectionOnboardingProgress": "OnboardingProgress",
+  "gallerySectionSegmentedControl": "SegmentedControl",
+  "gallerySectionChoiceCard": "ChoiceCard",
+  "gallerySectionChip": "Chip · Pill · Tag",
+  "gallerySectionDayToggle": "DayToggle",
+  "gallerySectionStepper": "Stepper",
+  "gallerySectionToggleSwitch": "ToggleSwitch",
+  "gallerySectionListCard": "ListCard · ListRow",
+  "gallerySectionStatBlock": "StatBlock",
+  "gallerySectionBodyMap": "BodyMap",
+  "gallerySectionExercisePlayer": "ExercisePlayer",
+  "gallerySectionTabBar": "AppTabBar",
+  "gallerySectionBottomSheet": "BottomSheet",
+  "gallerySectionChat": "ChatBubble · ActivityCard",
+  "gallerySectionBeforeAfter": "BeforeAfterSlider",
+  "galleryPlanHeroTitle": "Corp întreg · 3 zile",
+  "galleryTodayWorkout": "Corp întreg B",
+  "galleryWorkoutA": "Corp întreg A",
+  "galleryMusclesToday": "picioare, umeri, abdomen",
+  "galleryDetectedDetail": "· 2–24 kg",
+  "galleryRecordDate": "Miercuri, 16 dec.",
+  "galleryBeforeDate": "1 octombrie",
+  "galleryAfterDate": "1 decembrie",
+  "galleryGroupLocal": "Mărăști",
+  "galleryGroupBeginners": "Începători Cluj",
+  "galleryGroupHome": "Antrenament acasă",
+  "galleryChatMentorName": "Ioana M.",
+  "galleryChatMentorText": "La presa de picioare nu bloca genunchii la final. Mai bine o greutate mai mică și mișcarea completă.",
+  "galleryChatMemberName": "Radu T.",
+  "galleryChatMemberText": "Merge cineva sâmbătă dimineață la sala de pe Fabricii? Caut partener de antrenament.",
+  "galleryChatOwnText": "Eu merg, pe la 10. Sunt în săptămâna 3 din plan.",
+  "galleryActivityName": "Mara P.",
+  "galleryRecordsInDecember": "Recorduri în decembrie",
+  "galleryLastRecord": "ultimul: presă piept 20 kg"
+}

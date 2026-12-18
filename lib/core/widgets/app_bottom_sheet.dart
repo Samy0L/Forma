@@ -1,0 +1,128 @@
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show showModalBottomSheet;
+
+import '../../l10n/app_localizations.dart';
+import '../theme/theme.dart';
+import 'icon_button.dart';
+import 'icons/app_icon.dart';
+
+/// Bottom sheet (Înlocuire): rază 28 sus, fundal `bg`, mâner 40×5 `chipLine`,
+/// titlu Archivo 32 + subtitlu, buton „Închide” rotund `track`.
+class AppBottomSheet extends StatelessWidget {
+  const AppBottomSheet({
+    super.key,
+    required this.title,
+    required this.child,
+    this.subtitle,
+    this.onClose,
+    this.footer,
+  });
+
+  final String title;
+  final String? subtitle;
+
+  /// Implicit: `Navigator.maybePop`.
+  final VoidCallback? onClose;
+  final Widget child;
+
+  /// Acțiunea de jos (ex. PrimaryButton), lipită de marginea de jos.
+  final Widget? footer;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    // Foaia e mereu deschisă, chiar dacă stă peste un ecran închis.
+    return AppPaletteScope.light(
+      child: Builder(
+        builder: (context) {
+          final p = context.palette;
+          return Semantics(
+            scopesRoute: true,
+            namesRoute: true,
+            explicitChildNodes: true,
+            label: title,
+            child: Container(
+              decoration: BoxDecoration(
+                color: p.background,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadii.sheet)),
+              ),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.s20, AppSpacing.s10, AppSpacing.s20, 0),
+              child: SafeArea(
+                top: false,
+                minimum: const EdgeInsets.only(bottom: AppSpacing.s20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 40,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: p.chipLine,
+                          borderRadius: AppRadii.circular(3),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.s14),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Semantics(
+                                header: true,
+                                child: Text(
+                                  title.toUpperCase(),
+                                  style: AppTypography.displaySheet.withColor(p.text),
+                                ),
+                              ),
+                              if (subtitle != null) ...[
+                                const SizedBox(height: AppSpacing.s6),
+                                Text(subtitle!, style: AppTypography.small.withColor(p.text2)),
+                              ],
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.s12),
+                        AppIconButton(
+                          icon: AppIcons.close,
+                          semanticLabel: l10n.actionClose,
+                          variant: AppIconButtonVariant.soft,
+                          shape: AppIconButtonShape.circle,
+                          iconSize: 16,
+                          iconStrokeWidth: 2.2,
+                          onPressed: onClose ?? () => Navigator.of(context).maybePop(),
+                        ),
+                      ],
+                    ),
+                    child,
+                    if (footer != null) ...[const SizedBox(height: AppSpacing.s16), footer!],
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Deschide un [AppBottomSheet] fără stilurile Material (fără umbră, fără mâner Material).
+/// Respectă „Reduce Motion”.
+Future<T?> showAppBottomSheet<T>({required BuildContext context, required WidgetBuilder builder}) {
+  final reduceMotion = MediaQuery.disableAnimationsOf(context);
+  return showModalBottomSheet<T>(
+    context: context,
+    builder: builder,
+    isScrollControlled: true,
+    backgroundColor: AppColors.transparent,
+    elevation: 0,
+    showDragHandle: false,
+    barrierColor: AppColors.darkGlass,
+    sheetAnimationStyle: reduceMotion ? AnimationStyle.noAnimation : null,
+  );
+}
