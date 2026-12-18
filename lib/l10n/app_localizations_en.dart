@@ -1167,6 +1167,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get debugResetData => 'Reset data (test build)';
 
   @override
+  String get dataLossNotice =>
+      'We couldn\'t read your saved data, so we started from scratch.';
+
+  @override
   String get exerciseChestPressShort => 'Chest press';
 
   @override

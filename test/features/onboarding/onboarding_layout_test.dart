@@ -59,6 +59,8 @@ void main() {
             locale: locale,
             setup: designState,
             savedPlan: designSavedPlan(),
+            // Bun venit cu mesajul despre datele pierdute (varianta cea mai înaltă).
+            dataLoss: route == AppRoutes.welcome,
           );
           // Cu planul salvat, taburile nu redirecționează la Bun venit.
           final shown = container.read(routerProvider).routerDelegate.currentConfiguration.uri.path;

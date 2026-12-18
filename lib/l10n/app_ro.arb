@@ -714,6 +714,7 @@
   "todayPlaceholderBody": "Ecranul Azi vine în etapa următoare.",
   "tabPlaceholderBody": "Ecranul vine într-o etapă următoare.",
   "debugResetData": "Resetează datele (versiunea de test)",
+  "dataLossNotice": "Nu am putut citi datele salvate, așa că am pornit de la zero.",
   "exerciseChestPressShort": "Presă piept",
   "exerciseSeatedCableRowShort": "Ramat la scripete",
   "exerciseInclineDumbbellPress": "Împins înclinat cu gantere",

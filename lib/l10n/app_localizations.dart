@@ -2039,6 +2039,12 @@ abstract class AppLocalizations {
   /// **'Resetează datele (versiunea de test)'**
   String get debugResetData;
 
+  /// No description provided for @dataLossNotice.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut citi datele salvate, așa că am pornit de la zero.'**
+  String get dataLossNotice;
+
   /// No description provided for @exerciseChestPressShort.
   ///
   /// In ro, this message translates to:

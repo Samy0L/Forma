@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/debug_tools.dart';
 import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -29,7 +30,7 @@ class TabPlaceholderScreen extends ConsumerWidget {
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
       // Doar în build-urile de test: refacerea onboarding-ului fără ștergerea datelor din Setări.
-      footer: tab == AppTab.profile && kDebugMode
+      footer: kDebugMode && tab == AppTab.profile && ref.watch(debugToolsEnabledProvider)
           ? SecondaryButton(
               label: l10n.debugResetData,
               variant: SecondaryButtonVariant.subtle,

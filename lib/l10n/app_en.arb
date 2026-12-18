@@ -324,6 +324,7 @@
   "todayPlaceholderBody": "The Today screen comes in the next stage.",
   "tabPlaceholderBody": "This screen comes in a later stage.",
   "debugResetData": "Reset data (test build)",
+  "dataLossNotice": "We couldn't read your saved data, so we started from scratch.",
   "exerciseChestPressShort": "Chest press",
   "exerciseSeatedCableRowShort": "Cable row",
   "exerciseInclineDumbbellPress": "Incline dumbbell press",

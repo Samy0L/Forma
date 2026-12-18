@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/app.dart';
+import 'package:forma/app/data_loss_notice.dart';
+import 'package:forma/app/debug_tools.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/time/clock.dart';
@@ -111,6 +113,8 @@ Future<ProviderContainer> pumpForma(
   SavedPlan? savedPlan,
   PlanRepository? planRepository,
   Clock? clock,
+  bool dataLoss = false,
+  bool debugTools = true,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -130,6 +134,8 @@ Future<ProviderContainer> pumpForma(
       initialSavedPlanProvider.overrideWithValue(savedPlan),
       planRepositoryProvider.overrideWithValue(planRepository ?? InMemoryPlanRepository(savedPlan)),
       clockProvider.overrideWithValue(clock ?? () => designNow),
+      initialDataLossProvider.overrideWithValue(dataLoss),
+      debugToolsEnabledProvider.overrideWithValue(debugTools),
     ],
   );
   addTearDown(container.dispose);

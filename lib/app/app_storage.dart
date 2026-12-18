@@ -8,12 +8,16 @@ import '../core/storage/json_document_store.dart';
 import '../features/plan/data/plan_repository.dart';
 import '../features/plan/data/saved_plan_codec.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
+import 'data_loss_notice.dart';
 
 /// Datele salvate local, câte un document JSON în `<Application Support>/data/`.
 class AppStorage {
   AppStorage(this.directory);
 
   final Directory directory;
+
+  /// Documentele care n-au putut fi citite de la pornire (copiile lor sunt păstrate).
+  final List<StoreReadIssue> issues = [];
 
   static Future<AppStorage> open() async {
     final base = await getApplicationSupportDirectory();
@@ -31,7 +35,10 @@ class AppStorage {
         onIssue: _report,
       );
 
-  static void _report(StoreReadIssue issue) => debugPrint('Forma: $issue');
+  void _report(StoreReadIssue issue) {
+    issues.add(issue);
+    debugPrint('Forma: $issue');
+  }
 
   /// Citește datele salvate și întoarce ce trebuie înlocuit în `ProviderScope`.
   Future<List<Override>> load() async {
@@ -40,6 +47,8 @@ class AppStorage {
     return [
       planRepositoryProvider.overrideWithValue(planRepository),
       initialSavedPlanProvider.overrideWithValue(savedPlan),
+      // Planul era stricat: aplicația pornește la Bun venit, cu mesajul despre datele pierdute.
+      initialDataLossProvider.overrideWithValue(issues.any((i) => i.document == plan.name)),
     ];
   }
 }

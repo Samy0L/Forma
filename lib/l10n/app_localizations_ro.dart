@@ -1171,6 +1171,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get debugResetData => 'Resetează datele (versiunea de test)';
 
   @override
+  String get dataLossNotice =>
+      'Nu am putut citi datele salvate, așa că am pornit de la zero.';
+
+  @override
   String get exerciseChestPressShort => 'Presă piept';
 
   @override

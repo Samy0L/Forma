@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/data_loss_notice.dart';
 import '../../../app/locale_provider.dart';
 import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
@@ -9,18 +10,39 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// Bun venit (Main.dc.html).
-class WelcomeScreen extends ConsumerWidget {
+class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WelcomeScreen> createState() => _WelcomeScreenState();
+}
+
+class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
+  /// Datele salvate erau stricate și aplicația a pornit de la zero: mesajul apare o singură dată.
+  late final bool _showDataLoss = ref.read(dataLossNoticeProvider).take();
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
+    final start = PrimaryButton(label: l10n.welcomeStart, onPressed: () => context.push(AppRoutes.goal));
     return ScreenLayout(
       topPadding: AppSpacing.s12,
       footerGap: AppSpacing.s24,
       // „Am deja cont” e ascuns până există conturi (Etapa 5): fără el n-ar avea unde să ducă.
-      footer: PrimaryButton(label: l10n.welcomeStart, onPressed: () => context.push(AppRoutes.goal)),
+      footer: _showDataLoss
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  liveRegion: true,
+                  child: InlineNote(icon: AppIcons.alert, text: l10n.dataLossNotice),
+                ),
+                const SizedBox(height: AppSpacing.s14),
+                start,
+              ],
+            )
+          : start,
       children: [
         Row(
           children: [

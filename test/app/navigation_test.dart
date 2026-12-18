@@ -83,4 +83,43 @@ void main() {
     expect(container.read(savedPlanProvider), isNull);
     expect(await repository.load(), isNull);
   });
+
+  testWidgets('„Resetează datele” lipsește când uneltele de test sunt oprite (ca în build-ul publicat)', (
+    tester,
+  ) async {
+    await pumpForma(tester, savedPlan: designSavedPlan(), debugTools: false);
+    await tester.tap(tab('Profil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ecranul vine într-o etapă următoare.'), findsOneWidget);
+    expect(find.text('Resetează datele (versiunea de test)'), findsNothing);
+  });
+
+  group('date stricate', () {
+    const notice = 'Nu am putut citi datele salvate, așa că am pornit de la zero.';
+
+    testWidgets('mesajul apare pe Bun venit o singură dată', (tester) async {
+      final container = await pumpForma(tester, dataLoss: true);
+      expect(find.text(notice), findsOneWidget);
+      expect(find.text('Începe · durează 2 minute'), findsOneWidget);
+
+      // Rămâne cât timp e deschis același ecran (ex. după întoarcerea din Chestionar)…
+      await tester.tap(find.text('Începe · durează 2 minute'));
+      await tester.pumpAndSettle();
+      container.read(routerProvider).pop();
+      await tester.pumpAndSettle();
+      expect(find.text(notice), findsOneWidget);
+
+      // …dar un Bun venit nou nu-l mai arată.
+      container.read(routerProvider).go(AppRoutes.goal);
+      await tester.pumpAndSettle();
+      container.read(routerProvider).go(AppRoutes.welcome);
+      await tester.pumpAndSettle();
+      expect(find.text(notice), findsNothing);
+    });
+
+    testWidgets('fără date pierdute, mesajul nu apare', (tester) async {
+      await pumpForma(tester);
+      expect(find.text(notice), findsNothing);
+    });
+  });
 }
