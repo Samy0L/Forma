@@ -6,9 +6,13 @@ import 'package:forma/app/app_storage.dart';
 import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
+import 'package:forma/features/plan/domain/exercise.dart';
+import 'package:forma/features/plan/domain/plan_replacements.dart';
 import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
+import 'package:forma/features/workout/presentation/workout_history_controller.dart';
 
 import '../support/plan_fixtures.dart';
+import '../support/workout_fixtures.dart';
 
 void main() {
   late Directory dir;
@@ -55,5 +59,43 @@ void main() {
     // La pornirea următoare copia nu mai e citită: fără mesaj.
     final next = await start();
     expect(next.read(initialDataLossProvider), isFalse);
+  });
+
+  test('istoricul și înlocuirile se păstrează între porniri', () async {
+    final first = await start();
+    await first.read(savedPlanProvider.notifier).save(designSavedPlan());
+    await first
+        .read(savedPlanProvider.notifier)
+        .setReplacements(PlanReplacements.none.withPermanent(ExerciseId.legPress, ExerciseId.gobletSquat));
+    final workout = workoutOn(DateTime(2026, 12, 14), [exerciseLog(ExerciseId.machineChestPress, weightKg: 20)]);
+    await first.read(workoutHistoryProvider.notifier).save(workout);
+
+    final c = await start();
+    expect(c.read(savedPlanProvider)!.replacements.permanent, {ExerciseId.legPress: ExerciseId.gobletSquat});
+    expect(c.read(workoutHistoryProvider).workouts.single.id, workout.id);
+    expect(c.read(initialDataLossProvider), isFalse);
+  });
+
+  test('un istoric stricat: planul rămâne, istoricul pornește gol, mesajul apare', () async {
+    final first = await start();
+    await first.read(planRepositoryProvider).save(designSavedPlan());
+    await File('${dir.path}${Platform.pathSeparator}history.json').writeAsString('[]');
+
+    final c = await start();
+    expect(c.read(savedPlanProvider), isNotNull);
+    expect(c.read(workoutHistoryProvider).workouts, isEmpty);
+    expect(c.read(initialDataLossProvider), isTrue);
+    expect(dir.listSync().map((f) => f.uri.pathSegments.last), contains(startsWith('history.corrupt-')));
+  });
+
+  test('un plan din schema 1 e migrat la pornire', () async {
+    await File('${dir.path}${Platform.pathSeparator}plan.json').writeAsString(
+      '{"schemaVersion": 1, "data": {"input": {"goal": "strength", "level": "some", "sessionLength": "min45", '
+      '"days": ["monday"], "profile": "gym", "equipment": [], "strength": {}, "injuries": []}, '
+      '"variant": 0, "startedOn": "2026-12-14", "monthlyReminder": true, "photosLocalOnly": false}}',
+    );
+    final c = await start();
+    expect(c.read(savedPlanProvider)!.replacements.isEmpty, isTrue);
+    expect(c.read(initialDataLossProvider), isFalse);
   });
 }

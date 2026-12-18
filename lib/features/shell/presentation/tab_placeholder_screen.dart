@@ -10,6 +10,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../workout/presentation/workout_history_controller.dart';
 
 /// Temporar: Progres și Comunitate vin în Etapa 4; Profil nu are încă design.
 class TabPlaceholderScreen extends ConsumerWidget {
@@ -46,9 +47,10 @@ class TabPlaceholderScreen extends ConsumerWidget {
   }
 }
 
-/// Șterge planul salvat și răspunsurile din onboarding, apoi revine la Bun venit.
+/// Șterge planul salvat, istoricul și răspunsurile din onboarding, apoi revine la Bun venit.
 Future<void> resetAppData(BuildContext context, WidgetRef ref) async {
   await ref.read(savedPlanProvider.notifier).clear();
+  await ref.read(workoutHistoryProvider.notifier).clear();
   ref.invalidate(onboardingProvider);
   if (context.mounted) context.go(AppRoutes.welcome);
 }

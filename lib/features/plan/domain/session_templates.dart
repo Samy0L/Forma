@@ -170,6 +170,29 @@ abstract final class SessionTemplates {
     [ExerciseId.plank],
   ];
 
+  /// Tiparele de mișcare: două exerciții din același loc lucrează la fel (folosit la înlocuiri).
+  static const List<Slot> patterns = [
+    horizontalPush,
+    inclinePush,
+    horizontalPull,
+    verticalPull,
+    verticalPush,
+    squat,
+    gobletFirstSquat,
+    lunge,
+    hinge,
+    hamstrings,
+    quads,
+    calves,
+    chestIsolation,
+    rearShoulders,
+    sideShoulders,
+    triceps,
+    biceps,
+    core,
+    coreDeadBugFirst,
+  ];
+
   /// Exercițiile principale din ecranul Forță, în ordinea din design:
   /// presă piept, presă picioare, ramat, împins umeri.
   static const List<Slot> keyLifts = [horizontalPush, squat, horizontalPull, verticalPush];

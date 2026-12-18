@@ -38,13 +38,25 @@ extension JsonRead on JsonMap {
   /// O dată calendaristică `aaaa-ll-zz`, la miezul nopții, ora locală.
   DateTime date(String key) => parseDate(string(key));
 
-  /// Un moment exact, ISO 8601.
+  /// Un moment exact, ISO 8601 (scris cu [formatInstant]), în ora locală.
   DateTime instant(String key) {
     final parsed = DateTime.tryParse(string(key));
     if (parsed == null) throw StoreFormatException('„$key” nu e o dată');
-    return parsed;
+    return parsed.toLocal();
   }
+
+  /// Ca [instant], dar câmpul poate lipsi.
+  DateTime? instantOrNull(String key) => containsKey(key) ? instant(key) : null;
+
+  /// Ca [number], dar câmpul poate lipsi.
+  double? numberOrNull(String key) => containsKey(key) ? number(key) : null;
+
+  /// Ca [enumValue], dar câmpul poate lipsi.
+  T? enumOrNull<T extends Enum>(String key, List<T> values) => containsKey(key) ? enumValue(key, values) : null;
 }
+
+/// Un element dintr-o listă JSON care trebuie să fie obiect.
+JsonMap asObject(Object? value) => value is JsonMap ? value : throw const StoreFormatException('se aștepta un obiect');
 
 T parseEnum<T extends Enum>(List<T> values, Object? name) {
   if (name is! String) throw StoreFormatException('„$name” nu e un nume');
@@ -72,6 +84,9 @@ DateTime parseDate(String text) {
   }
   return date;
 }
+
+/// Momentul în UTC, ISO 8601 (`2026-12-18T07:30:00.000Z`).
+String formatInstant(DateTime moment) => moment.toUtc().toIso8601String();
 
 String formatDate(DateTime date) {
   String two(int v) => v.toString().padLeft(2, '0');

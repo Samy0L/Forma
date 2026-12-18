@@ -183,6 +183,17 @@ class Exercise {
 
   bool stressesAny(Set<BodyArea> areas) => stresses.any(areas.contains);
 
+  /// Întinderile și mobilitatea: nu progresează și nu se amestecă cu exercițiile de forță
+  /// la înlocuiri.
+  bool get isMobility => _mobility.contains(id);
+
+  static const Set<ExerciseId> _mobility = {
+    ExerciseId.catCow,
+    ExerciseId.hipFlexorStretch,
+    ExerciseId.thoracicRotation,
+    ExerciseId.hamstringStretch,
+  };
+
   @override
   String toString() => 'Exercise(${id.name})';
 }

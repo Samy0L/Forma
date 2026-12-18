@@ -39,7 +39,7 @@ abstract final class PlanGenerator {
               variant: variant,
               avoided: avoided,
             ))
-              _plan(exercise, input),
+              planExercise(exercise, input),
           ],
         ),
     ];
@@ -104,7 +104,8 @@ abstract final class PlanGenerator {
     return picked;
   }
 
-  static PlannedExercise _plan(Exercise exercise, PlanInput input) {
+  /// Doza și greutatea de start ale unui exercițiu pentru [input] (folosit și la înlocuiri).
+  static PlannedExercise planExercise(Exercise exercise, PlanInput input) {
     final prescription = exercise.prescription.forGoal(input.goal);
     final step = exercise.load.stepKg;
     if (step == null) {

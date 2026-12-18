@@ -19,6 +19,9 @@ import 'package:forma/features/onboarding/presentation/onboarding_services.dart'
 import 'package:forma/features/plan/data/plan_repository.dart';
 import 'package:forma/features/plan/domain/saved_plan.dart';
 import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
+import 'package:forma/features/workout/data/workout_history_repository.dart';
+import 'package:forma/features/workout/domain/workout_log.dart';
+import 'package:forma/features/workout/presentation/workout_history_controller.dart';
 
 /// Ecranul din design (iPhone 14/15) și unul mic (iPhone SE de prima generație).
 const Size designScreen = Size(390, 844);
@@ -112,6 +115,8 @@ Future<ProviderContainer> pumpForma(
   double pixelRatio = 3,
   SavedPlan? savedPlan,
   PlanRepository? planRepository,
+  WorkoutHistory? history,
+  WorkoutHistoryRepository? historyRepository,
   Clock? clock,
   bool dataLoss = false,
   bool debugTools = true,
@@ -133,6 +138,10 @@ Future<ProviderContainer> pumpForma(
       equipmentRecognizerProvider.overrideWithValue(s.recognizer),
       initialSavedPlanProvider.overrideWithValue(savedPlan),
       planRepositoryProvider.overrideWithValue(planRepository ?? InMemoryPlanRepository(savedPlan)),
+      initialWorkoutHistoryProvider.overrideWithValue(history ?? WorkoutHistory.empty),
+      workoutHistoryRepositoryProvider.overrideWithValue(
+        historyRepository ?? InMemoryWorkoutHistoryRepository(history),
+      ),
       clockProvider.overrideWithValue(clock ?? () => designNow),
       initialDataLossProvider.overrideWithValue(dataLoss),
       debugToolsEnabledProvider.overrideWithValue(debugTools),

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/plan_repository.dart';
+import '../domain/plan_replacements.dart';
 import '../domain/saved_plan.dart';
 import '../domain/weekly_plan.dart';
 
@@ -24,6 +25,13 @@ class SavedPlanController extends Notifier<SavedPlan?> {
         FlutterErrorDetails(exception: error, stack: stack, library: 'forma', context: ErrorDescription('salvarea planului')),
       );
     }
+  }
+
+  /// Înlocuirile din Înlocuire („Permanent în plan”, „Doar azi”) sau consumarea celor de o dată.
+  Future<void> setReplacements(PlanReplacements replacements) async {
+    final current = state;
+    if (current == null) return;
+    await save(current.withReplacements(replacements));
   }
 
   Future<void> clear() async {

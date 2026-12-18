@@ -1,6 +1,7 @@
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/domain/onboarding_answers.dart';
 import 'exercise.dart';
+import 'session_key.dart';
 import 'split_planner.dart';
 import 'start_weight.dart';
 import 'weekday.dart';
@@ -111,6 +112,10 @@ class PlannedSession {
   Weekday get day => schedule.day;
   SessionKind get kind => schedule.kind;
   SessionVariant? get variant => schedule.variant;
+  SessionKey get key => SessionKey.of(schedule);
+
+  PlannedSession withExercises(List<PlannedExercise> exercises) =>
+      PlannedSession(schedule: schedule, warmup: warmup, exercises: exercises);
 }
 
 /// Planul săptămânal generat (Plan.dc.html).
@@ -141,4 +146,7 @@ class WeeklyPlan {
 
   /// „6 aparate din sala ta”.
   int get equipmentCount => input.equipment.length;
+
+  WeeklyPlan withSessions(List<PlannedSession> sessions) =>
+      WeeklyPlan(input: input, split: split, sessions: sessions, avoidedAreas: avoidedAreas, variant: variant);
 }

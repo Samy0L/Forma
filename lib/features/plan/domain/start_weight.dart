@@ -70,6 +70,14 @@ abstract final class StartWeight {
     return estimate < weightKg ? weightKg : estimate;
   }
 
+  /// Greutatea de lucru după setul de test („Nu știu încă”): ~75% din maximul estimat din
+  /// repetările făcute, rotunjită la pas. Spre deosebire de [start], poate coborî sub greutatea
+  /// setului (dacă au ieșit puține repetări), dar nu sub un pas.
+  static double fromTestSet({required double weightKg, required int reps, required double stepKg}) {
+    final estimate = (oneRepMax(weightKg, reps) * workingFraction / stepKg).round() * stepKg;
+    return estimate < stepKg ? stepKg : estimate;
+  }
+
   /// Pasul stepper-ului de greutate: nu coboară sub 0.
   static double decrement(double weightKg, double stepKg) {
     final next = weightKg - stepKg;

@@ -3,16 +3,28 @@ import '../../../core/storage/json_read.dart';
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/domain/onboarding_answers.dart';
 import '../domain/exercise.dart';
+import '../domain/plan_replacements.dart';
 import '../domain/saved_plan.dart';
 import '../domain/start_weight.dart';
 import '../domain/weekday.dart';
 import '../domain/weekly_plan.dart';
+import 'session_key_codec.dart';
 
 /// [SavedPlan] ↔ JSON. Enum-urile se scriu după nume; o valoare necunoscută face documentul
 /// nevalid (îl păstrează `JsonDocumentStore` și aplicația pornește curat).
 abstract final class SavedPlanCodec {
   /// Versiunea schemei documentului `plan.json`.
-  static const int schemaVersion = 1;
+  ///
+  /// 1: răspunsurile, varianta, data de start, opțiunile pentru poze.
+  /// 2: + înlocuirile (`replacements`).
+  static const int schemaVersion = 2;
+
+  static final Map<int, JsonMigration> migrations = {
+    1: (data) => {
+      ...data,
+      'replacements': {'permanent': <String, Object?>{}, 'nextTime': <Object?>[]},
+    },
+  };
 
   static JsonMap encode(SavedPlan plan) => {
     'input': _encodeInput(plan.input),
@@ -20,6 +32,7 @@ abstract final class SavedPlanCodec {
     'startedOn': formatDate(plan.startedOn),
     'monthlyReminder': plan.monthlyReminder,
     'photosLocalOnly': plan.photosLocalOnly,
+    'replacements': _encodeReplacements(plan.replacements),
   };
 
   static SavedPlan decode(JsonMap json) => SavedPlan(
@@ -28,6 +41,33 @@ abstract final class SavedPlanCodec {
     startedOn: json.date('startedOn'),
     monthlyReminder: json.boolean('monthlyReminder'),
     photosLocalOnly: json.boolean('photosLocalOnly'),
+    replacements: _decodeReplacements(json.object('replacements')),
+  );
+
+  static JsonMap _encodeSwaps(Map<ExerciseId, ExerciseId> swaps) {
+    final sorted = [...swaps.entries]..sort((a, b) => a.key.index.compareTo(b.key.index));
+    return {for (final MapEntry(:key, :value) in sorted) key.name: value.name};
+  }
+
+  static Map<ExerciseId, ExerciseId> _decodeSwaps(JsonMap json) => {
+    for (final MapEntry(:key, :value) in json.entries)
+      parseEnum(ExerciseId.values, key): parseEnum(ExerciseId.values, value),
+  };
+
+  static JsonMap _encodeReplacements(PlanReplacements r) => {
+    'permanent': _encodeSwaps(r.permanent),
+    'nextTime': [
+      for (final MapEntry(:key, :value) in r.nextTime.entries)
+        {'session': SessionKeyCodec.encode(key), 'swaps': _encodeSwaps(value)},
+    ],
+  };
+
+  static PlanReplacements _decodeReplacements(JsonMap json) => PlanReplacements(
+    permanent: _decodeSwaps(json.object('permanent')),
+    nextTime: {
+      for (final entry in json.list('nextTime'))
+        SessionKeyCodec.decode(asObject(entry).object('session')): _decodeSwaps(asObject(entry).object('swaps')),
+    },
   );
 
   static JsonMap _encodeInput(PlanInput input) {
