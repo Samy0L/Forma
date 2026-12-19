@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Backup automat (Android 11 și mai vechi). Planul și istoricul (files/data/) se salvează;
+     pozele private și cheia lor nu: pozele rămân doar pe acest telefon (DESIGN.md §6), iar cheia
+     din Keystore nu poate fi mutată pe alt telefon, deci o copie a ei ar strica citirea. -->
+<full-backup-content>
+    <exclude domain="file" path="photos/" />
+    <!-- flutter_secure_storage (cheia pozelor) și notificările programate (se refac la pornire). -->
+    <exclude domain="sharedpref" path="." />
+</full-backup-content>

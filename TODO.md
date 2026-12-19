@@ -4,8 +4,8 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 
 ## De făcut pe Mac
 
-- [ ] **Textele permisiunilor iOS în engleză și română.** Acum `ios/Runner/Info.plist` are doar textele în română pentru `NSCameraUsageDescription` și `NSPhotoLibraryUsageDescription`. De adăugat din Xcode:
-  - `InfoPlist.strings` localizat pentru `en` și `ro` (Runner → Info.plist strings → Localize), cu ambele chei;
+- [ ] **Textele permisiunilor iOS în engleză și română.** Acum `ios/Runner/Info.plist` are doar textele în română pentru `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSFaceIDUsageDescription` și `NSLocationWhenInUseUsageDescription` (ultimele două din Etapa 4). De adăugat din Xcode:
+  - `InfoPlist.strings` localizat pentru `en` și `ro` (Runner → Info.plist strings → Localize), cu toate cele patru chei;
   - `ro` în lista de localizări a proiectului (Project → Info → Localizations).
 - [ ] **Testarea fluxului pe iPhone**, cu camera reală:
   - dialogul de permisiune apare abia după ecranul cu explicația; după refuz, „Deschide Setările” duce în Setări, iar la revenire camera pornește singură;

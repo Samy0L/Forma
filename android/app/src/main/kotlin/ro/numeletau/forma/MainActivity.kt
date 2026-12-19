@@ -1,5 +1,6 @@
 package ro.numeletau.forma
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// local_auth (Face ID / amprentă pentru pozele private) cere un FragmentActivity.
+class MainActivity : FlutterFragmentActivity()

@@ -32,6 +32,20 @@ dependencies:
   path_provider: ^2.1.5
   # Ecranul rămâne aprins doar cât e deschis antrenamentul ghidat (cronometre, pauze).
   wakelock_plus: ^1.8.2
+  # Pozele private (DESIGN.md §6): cheia de criptare în Keychain / Keystore, doar pe acest telefon.
+  flutter_secure_storage: ^11.2.0
+  # Pozele private: deschise cu Face ID / amprentă (sau PIN-ul telefonului).
+  local_auth: ^3.0.4
+  # Criptarea pozelor cu AES-256-GCM (Dart nu are AES inclus); cryptography_flutter trece
+  # aceleași apeluri pe implementarea nativă a telefonului.
+  cryptography: ^2.9.0
+  cryptography_flutter: ^2.3.4
+  # Reminderul lunar pentru poze și finalul pauzei dintre serii, ca notificări locale.
+  flutter_local_notifications: ^23.2.0
+  # Vine deja cu flutter_local_notifications; declarat direct pentru TZDateTime la programare.
+  timezone: ^0.11.2
+  # Comunitate: poziția aproximativă, transformată pe loc în zonă (geohash); doar precizie redusă.
+  geolocator: ^14.0.1
 
 dev_dependencies:
   flutter_test:
