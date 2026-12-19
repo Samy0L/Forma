@@ -24,7 +24,8 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [x] **Testarea pe un telefon Android** cu camera reală: fluxul Bun venit → Plan merge (testat pe 18.12.2026).
 - [x] **Etapa 3: salvarea locală** a planului și a istoricului (fișiere JSON în folderul aplicației).
 - [x] **Etapa 3: ecranul Azi**, în locul ecranului temporar `/today`. Numărul de exerciții vine din plan (45 min → 6, nu „5” ca în design).
-- [ ] **Etapa 4: cardurile de pe Azi** (recorduri, antrenamente, pozele lunare) duc acum la tabul Progres temporar; pozele vor duce la Comparator.
+- [ ] **Etapa 4: cardul pozelor lunare de pe Azi** duce încă la Progres; va duce la Comparator (pasul 5). Recordurile și antrenamentele duc la Progres, pe luna curentă.
+- [ ] **Etapa 4, pasul 11 (text mărit): bara de taburi** depășește cu 1 px la text 1,3×: eticheta de 11 moștenește înălțimea de rând 22/15 a corpului de text. Tot de aici vine o abatere mică față de design: textele Inter Tight fără `line-height` în design au înălțimea „normală” a fontului (1,21), dar în aplicație moștenesc 22/15 (ex. banda de statistici e cu ~3 px mai înaltă). În calendarul din Progres e deja corectat (`AppTypography.interNormalHeight`).
 - [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
 - [x] **Etapa 3: ecranul Exercițiu** cu playerul construit din `ExerciseMedia` (mușchii principali/secundari și tempo-ul vin din `ExerciseCatalog`).
 - [x] **Etapa 3: antrenamentul ghidat**: încălzirea, seriile cu steppere, pauza de 90 s, setul de test, X care lasă antrenamentul deschis; ecranul rămâne aprins (`wakelock_plus`) doar cât e deschis.

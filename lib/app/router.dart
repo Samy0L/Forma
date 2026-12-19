@@ -15,10 +15,13 @@ import '../features/onboarding/presentation/photos_screen.dart';
 import '../features/onboarding/presentation/scan_screen.dart';
 import '../features/onboarding/presentation/strength_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
+import '../features/photos/presentation/comparator_screen.dart';
 import '../features/plan/presentation/plan_screen.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
 import '../features/plan/domain/exercise.dart';
 import '../features/plan/domain/weekday.dart';
+import '../features/progress/presentation/progress_screen.dart';
+import '../features/progress/presentation/records_screen.dart';
 import '../features/shell/presentation/tab_placeholder_screen.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../features/workout/domain/workout_launch.dart';
@@ -53,6 +56,13 @@ abstract final class AppRoutes {
   /// În ordinea din [AppTab].
   static const List<String> tabs = [today, plan, progress, community, profile];
 
+  // ── Din Progres (fără bara de taburi) ─────────────────────────────────
+  /// „Toate” recordurile personale.
+  static const String progressRecords = '/progress/records';
+
+  /// Comparatorul de poze.
+  static const String comparator = '/progress/photos';
+
   // ── Antrenamentul (fără bara de taburi) ───────────────────────────────
   /// Ghidat: continuă antrenamentul deschis sau, cu `?day=`, pornește sesiunea din ziua respectivă.
   static const String workout = '/workout';
@@ -60,7 +70,8 @@ abstract final class AppRoutes {
   /// Exercițiu: `/exercise/<id>`, cu `?day=` pentru sesiunea din care face parte.
   static const String exercise = '/exercise';
 
-  /// Rezumatul de la finalul antrenamentului: `/workout-summary/<id>`.
+  /// Rezumatul de la finalul antrenamentului: `/workout-summary/<id>`; cu `?from=progress`,
+  /// deschis din calendarul Progres (revine acolo).
   static const String workoutSummary = '/workout-summary';
 
   /// [start]: exercițiul de la care pornește (index în sesiune), din „Începe seria”.
@@ -70,11 +81,17 @@ abstract final class AppRoutes {
   static String exerciseOf(ExerciseId id, {Weekday? day}) =>
       '$exercise/${id.name}${day == null ? '' : '?day=${day.name}'}';
 
-  static String workoutSummaryOf(String workoutId) => '$workoutSummary/$workoutId';
+  static String workoutSummaryOf(String workoutId, {bool fromProgress = false}) =>
+      '$workoutSummary/$workoutId${fromProgress ? '?from=progress' : ''}';
 
   /// Ecranele care au nevoie de un plan salvat.
   static bool needsPlan(String path) =>
-      tabs.contains(path) || path == workout || path.startsWith('$exercise/') || path.startsWith('$workoutSummary/');
+      tabs.contains(path) ||
+      path == progressRecords ||
+      path == comparator ||
+      path == workout ||
+      path.startsWith('$exercise/') ||
+      path.startsWith('$workoutSummary/');
 
   /// Temporar: galeria de componente.
   static const String gallery = '/gallery';
@@ -150,8 +167,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           final log = ref.read(workoutHistoryProvider).byId(state.pathParameters['id']!);
           return log == null || log.isOpen ? AppRoutes.today : null;
         },
-        builder: (context, state) => WorkoutSummaryScreen(workoutId: state.pathParameters['id']!),
+        builder: (context, state) => WorkoutSummaryScreen(
+          workoutId: state.pathParameters['id']!,
+          fromProgress: state.uri.queryParameters['from'] == 'progress',
+        ),
       ),
+      GoRoute(path: AppRoutes.progressRecords, builder: (context, state) => const RecordsScreen()),
+      GoRoute(path: AppRoutes.comparator, builder: (context, state) => const ComparatorScreen()),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
   );
@@ -166,5 +188,6 @@ ExerciseId? _exerciseId(GoRouterState state) => ExerciseId.values.asNameMap()[st
 Widget _tabScreen(AppTab tab) => switch (tab) {
   AppTab.today => const TodayScreen(),
   AppTab.plan => const PlanScreen(mode: PlanScreenMode.tab),
-  AppTab.progress || AppTab.community || AppTab.profile => TabPlaceholderScreen(tab: tab),
+  AppTab.progress => const ProgressScreen(),
+  AppTab.community || AppTab.profile => TabPlaceholderScreen(tab: tab),
 };

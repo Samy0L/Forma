@@ -65,7 +65,7 @@ void main() {
     await tester.tap(tab('Progres'));
     await tester.pumpAndSettle();
     expect(currentPath(container), AppRoutes.progress);
-    expect(find.text('Ecranul vine într-o etapă următoare.'), findsOneWidget);
+    expect(find.text('PROGRES'), findsOneWidget);
 
     await tester.tap(tab('Plan'));
     await tester.pumpAndSettle();

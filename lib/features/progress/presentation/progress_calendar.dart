@@ -1,0 +1,307 @@
+import 'package:flutter/widgets.dart';
+
+import '../../../core/theme/theme.dart';
+import '../../../core/widgets/widgets.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../plan/domain/weekday.dart';
+import '../../plan/presentation/plan_l10n.dart';
+import '../domain/progress_summary.dart';
+import 'progress_l10n.dart';
+
+/// Calendarul lunar din Progres (Progres.dc.html): „Calendar” cu săgețile, zilele Lu…Du,
+/// grila lunii și legenda. Atingerea unei zile făcute deschide antrenamentul ei.
+///
+/// În design, cardul are padding 14, celulele 38 × lățimea coloanei și 4 px între ele.
+/// Zona de atingere a unei zile cuprinde și jumătate din spațiile din jur (benzi de 42 de rânduri
+/// și coloane egale, cu 2 px peste marginea grilei), așa că padding-ul din jurul grilei e cu 2 mai mic.
+class ProgressCalendar extends StatelessWidget {
+  const ProgressCalendar({
+    super.key,
+    required this.summary,
+    required this.onMonthChanged,
+    required this.onOpenWorkout,
+  });
+
+  final ProgressSummary summary;
+  final ValueChanged<DateTime> onMonthChanged;
+
+  /// Id-ul antrenamentului din ziua atinsă.
+  final ValueChanged<String> onOpenWorkout;
+
+  static const double _padding = AppSpacing.s14;
+  static const double _cellHeight = 38;
+  static const double _gap = AppSpacing.s4;
+
+  /// Săgețile au 36 în design, dar zona lor de atingere are 44: ies cu 4 px în padding.
+  static const double _arrowInset = (AppSizes.minTouchTarget - 36) / 2;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final cells = summary.cells;
+    return Container(
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: AppRadii.circular(AppRadii.cardLarge),
+        border: Border.all(color: p.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              _padding,
+              _padding - _arrowInset,
+              _padding - _arrowInset,
+              0,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(l10n.progressCalendar, style: AppTypography.bodyStrong.withColor(p.text)),
+                  ),
+                ),
+                _MonthArrows(
+                  onPrevious: summary.hasPrevious ? () => onMonthChanged(summary.previousMonth) : null,
+                  onNext: summary.hasNext ? () => onMonthChanged(summary.nextMonth) : null,
+                ),
+              ],
+            ),
+          ),
+          // 10 sub antet în design; 4 din ei sunt deja sub săgeți, în zona lor de atingere.
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              _padding - _gap / 2,
+              10 - _arrowInset,
+              _padding - _gap / 2,
+              0,
+            ),
+            child: ExcludeSemantics(
+              child: _Columns(
+                children: [
+                  for (final day in Weekday.values)
+                    Text(
+                      day.short(l10n),
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      style: AppTypography.microStrong
+                          .copyWith(height: AppTypography.interNormalHeight)
+                          .withColor(p.text3),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              _padding - _gap / 2,
+              AppSpacing.s6 - _gap / 2,
+              _padding - _gap / 2,
+              0,
+            ),
+            child: Column(
+              children: [
+                for (var row = 0; row < cells.length; row += DateTime.daysPerWeek)
+                  SizedBox(
+                    height: _cellHeight + _gap,
+                    child: _Columns(
+                      fill: true,
+                      children: [
+                        for (final day in cells.sublist(row, row + DateTime.daysPerWeek))
+                          day == null
+                              ? const SizedBox.shrink()
+                              : _DayCell(
+                                  day: day,
+                                  onTap: day.done ? () => onOpenWorkout(day.workoutId!) : null,
+                                ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(_padding, 10 - _gap / 2, _padding, _padding),
+            child: _Legend(),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Șapte coloane egale (Lu … Du). Cu [fill], copiii iau toată înălțimea rândului.
+class _Columns extends StatelessWidget {
+  const _Columns({required this.children, this.fill = false});
+
+  final List<Widget> children;
+  final bool fill;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: fill ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
+      children: [for (final child in children) Expanded(child: child)],
+    );
+  }
+}
+
+/// Luna anterioară / următoare: 36 × 36 la 4 px una de alta, cu zone de atingere de 44
+/// (se suprapun pe cei 4 px dintre ele). Dincolo de limitele navigării, săgeata e estompată.
+class _MonthArrows extends StatelessWidget {
+  const _MonthArrows({required this.onPrevious, required this.onNext});
+
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
+
+  static const double _size = 36;
+  static const double _target = AppSizes.minTouchTarget;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    Widget arrow(AppIconData icon, String label, VoidCallback? onPressed) => AppIconButton(
+      icon: icon,
+      semanticLabel: label,
+      variant: AppIconButtonVariant.ghostOutlined,
+      size: _size,
+      iconSize: 16,
+      onPressed: onPressed,
+    );
+    return SizedBox(
+      width: _size * 2 + AppSpacing.s4 + (_target - _size),
+      height: _target,
+      child: Stack(
+        children: [
+          PositionedDirectional(
+            start: 0,
+            top: 0,
+            child: arrow(AppIcons.chevronLeft, l10n.actionPreviousMonth, onPrevious),
+          ),
+          PositionedDirectional(
+            start: _size + AppSpacing.s4,
+            top: 0,
+            child: arrow(AppIcons.chevronRight, l10n.actionNextMonth, onNext),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// O zi: făcută (`ink`), azi (`volt` cu contur `ink`), planificată (contur punctat) sau
+/// simplă (zilele de după azi în `ink3`).
+class _DayCell extends StatelessWidget {
+  const _DayCell({required this.day, required this.onTap});
+
+  final CalendarDay day;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final done = day.done;
+    final today = day.isToday;
+    final color = done ? p.background : (day.isFuture && !day.planned ? p.text3 : p.text);
+    final number = Center(
+      child: Text(
+        '${day.date.day}',
+        maxLines: 1,
+        style: AppTypography.numberCalendar.withWeight(done || today ? 800 : 500).withColor(color),
+      ),
+    );
+    final radius = AppRadii.inner;
+    final Widget cell = day.planned && !done
+        ? DashedBox(color: AppColors.plannedDash, radius: radius, child: number)
+        : Container(
+            decoration: BoxDecoration(
+              color: done ? p.text : (today ? AppColors.volt : null),
+              borderRadius: AppRadii.circular(radius),
+              border: today ? Border.all(color: p.text, width: 1.5) : null,
+            ),
+            child: number,
+          );
+    final label = calendarDayLabel(l10n, day);
+    final padded = Padding(padding: const EdgeInsets.all(ProgressCalendar._gap / 2), child: cell);
+    if (onTap == null) {
+      return Semantics(container: true, label: label, excludeSemantics: true, child: padded);
+    }
+    return Pressable(onTap: onTap, semanticLabel: label, excludeChildSemantics: true, child: padded);
+  }
+}
+
+/// „Făcut · Planificat · Azi”: pătrățele de 10 cu rază 3, text 12 `ink2`, la 16 px.
+class _Legend extends StatelessWidget {
+  const _Legend();
+
+  static const double _swatch = 10;
+  static const double _radius = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    return ExcludeSemantics(
+      child: Wrap(
+        spacing: AppSpacing.s16,
+        runSpacing: AppSpacing.s6,
+        children: [
+          _LegendItem(
+            label: l10n.progressLegendDone,
+            swatch: Container(
+              width: _swatch,
+              height: _swatch,
+              decoration: BoxDecoration(color: p.text, borderRadius: AppRadii.circular(_radius)),
+            ),
+          ),
+          _LegendItem(
+            label: l10n.progressLegendPlanned,
+            swatch: const DashedBox(
+              color: AppColors.plannedDash,
+              radius: _radius,
+              child: SizedBox.square(dimension: _swatch),
+            ),
+          ),
+          _LegendItem(
+            label: l10n.progressLegendToday,
+            swatch: Container(
+              width: _swatch,
+              height: _swatch,
+              decoration: BoxDecoration(
+                color: AppColors.volt,
+                borderRadius: AppRadii.circular(_radius),
+                border: Border.all(color: p.text, width: 1.5),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LegendItem extends StatelessWidget {
+  const _LegendItem({required this.label, required this.swatch});
+
+  final String label;
+  final Widget swatch;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        swatch,
+        const SizedBox(width: AppSpacing.s6),
+        Text(
+          label,
+          style: AppTypography.micro.copyWith(height: AppTypography.interNormalHeight).withColor(context.palette.text2),
+        ),
+      ],
+    );
+  }
+}

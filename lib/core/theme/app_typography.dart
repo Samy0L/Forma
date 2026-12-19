@@ -37,6 +37,11 @@ abstract final class AppTypography {
     );
   }
 
+  /// `line-height: normal` din CSS pentru Inter Tight (ascender + descender din font = 1,21).
+  /// Textele din design fără `line-height` îl au; fără el, în aplicație ar moșteni 22/15 din
+  /// stilul implicit (corpul de text).
+  static const double interNormalHeight = 1.21;
+
   /// Inter Tight. [lineHeight] e în px, ca în CSS (ex. 16/22 → size 16, lineHeight 22).
   static TextStyle inter({
     required double size,

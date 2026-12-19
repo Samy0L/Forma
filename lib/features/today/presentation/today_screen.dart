@@ -14,6 +14,7 @@ import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../progress/presentation/progress_providers.dart';
 import '../../workout/domain/workout_log.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 import '../domain/today_summary.dart';
@@ -57,10 +58,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         ],
         if (card != null) ...[const SizedBox(height: AppSpacing.s16), card],
         const SizedBox(height: AppSpacing.s12),
-        _StatCards(summary: summary),
+        _StatCards(summary: summary, onTap: _openProgress),
         if (summary.photoReminder != null) ...[
           const SizedBox(height: AppSpacing.s8),
-          _PhotosCard(summary: summary),
+          _PhotosCard(summary: summary, onTap: _openProgress),
         ],
       ],
     );
@@ -108,6 +109,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   }
 
   void _end(WorkoutLog open) => ref.read(workoutHistoryProvider.notifier).end(open.id);
+
+  /// Progres pe luna curentă, chiar dacă acolo era deschisă altă lună („Recorduri în decembrie”).
+  void _openProgress() {
+    ref.read(progressMonthProvider.notifier).showCurrent();
+    context.go(AppRoutes.progress);
+  }
 }
 
 /// Data, „Salut!” și pastila cu seria de săptămâni.
@@ -383,24 +390,24 @@ class _LegendLine extends StatelessWidget {
   }
 }
 
-/// „Recorduri în decembrie” și „Antrenamente 9 / 12”. Duc la Progres.
+/// „Recorduri în decembrie” și „Antrenamente 9 / 12”. Duc la Progres ([onTap]).
 class _StatCards extends StatelessWidget {
-  const _StatCards({required this.summary});
+  const _StatCards({required this.summary, required this.onTap});
 
   final TodaySummary summary;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final last = summary.lastRecord;
-    void openProgress() => context.go(AppRoutes.progress);
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
             child: _StatCard(
-              onTap: openProgress,
+              onTap: onTap,
               child: StatBlock(
                 label: l10n.todayRecordsIn(monthName(l10n, summary.today)),
                 value: '${summary.recordsThisMonth}',
@@ -411,7 +418,7 @@ class _StatCards extends StatelessWidget {
           const SizedBox(width: AppSpacing.s8),
           Expanded(
             child: _StatCard(
-              onTap: openProgress,
+              onTap: onTap,
               child: StatBlock(
                 label: l10n.statWorkouts,
                 value: '${summary.workoutsLast4Weeks}',
@@ -437,11 +444,12 @@ class _StatCard extends StatelessWidget {
   Widget build(BuildContext context) => Pressable(onTap: onTap, child: AppCard(child: child));
 }
 
-/// „Pozele lunare, peste 14 zile · 1 ianuarie · doar tu le vezi”. Duce la Progres.
+/// „Pozele lunare, peste 14 zile · 1 ianuarie · doar tu le vezi”. Duce la Progres ([onTap]).
 class _PhotosCard extends StatelessWidget {
-  const _PhotosCard({required this.summary});
+  const _PhotosCard({required this.summary, required this.onTap});
 
   final TodaySummary summary;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -449,7 +457,7 @@ class _PhotosCard extends StatelessWidget {
     final p = context.palette;
     final days = summary.daysToPhotos!;
     return Pressable(
-      onTap: () => context.go(AppRoutes.progress),
+      onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 60),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14, vertical: AppSpacing.s8),

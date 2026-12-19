@@ -8,24 +8,25 @@ import '../../../core/theme/theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../plan/domain/exercise.dart';
-import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../today/presentation/today_l10n.dart';
-import '../domain/personal_records.dart';
 import '../domain/workout_summary.dart';
+import 'record_row.dart';
 import 'workout_history_controller.dart';
 
 /// Rezumatul de la finalul antrenamentului ghidat, compus din elementele ecranelor din design:
 /// titlul mare, banda de statistici din Progres (durată, serii, volum), recordurile noi ca lista
 /// de recorduri din Progres și antrenamentul următor ca rândurile de program din Zile.
 ///
-/// „Gata” și gestul de întoarcere duc la Azi (nu înapoi în antrenamentul terminat).
+/// La finalul antrenamentului, „Gata” și gestul de întoarcere duc la Azi (nu înapoi în
+/// antrenamentul terminat). Deschis din calendarul Progres ([fromProgress]), revine acolo și
+/// nu mai arată antrenamentul următor.
 class WorkoutSummaryScreen extends ConsumerWidget {
-  const WorkoutSummaryScreen({super.key, required this.workoutId});
+  const WorkoutSummaryScreen({super.key, required this.workoutId, this.fromProgress = false});
 
   final String workoutId;
+  final bool fromProgress;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,11 +41,11 @@ class WorkoutSummaryScreen extends ConsumerWidget {
     final today = dateOnly(ref.read(clockProvider)());
     final summary = WorkoutSummary.of(log: log, history: history, plan: plan, today: today);
     final p = context.palette;
-    final next = summary.next;
-    void done() => context.go(AppRoutes.today);
+    final next = fromProgress ? null : summary.next;
+    void done() => fromProgress ? context.pop() : context.go(AppRoutes.today);
 
     return PopScope(
-      canPop: false,
+      canPop: fromProgress,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) done();
       },
@@ -78,7 +79,16 @@ class WorkoutSummaryScreen extends ConsumerWidget {
             const SizedBox(height: AppSpacing.s16),
             _SectionTitle(l10n.summaryRecords),
             const SizedBox(height: AppSpacing.s8),
-            ListCard(children: [for (final r in summary.records) _RecordRow(record: r)]),
+            ListCard(
+              children: [
+                for (final r in summary.records)
+                  RecordRow(
+                    record: r,
+                    title: r.exercise.shortName(l10n),
+                    subtitle: l10n.summaryRecordBefore(recordValue(l10n, r.exercise, r.previousWeightKg, r.previousAmount)),
+                  ),
+              ],
+            ),
           ],
           if (next != null) ...[
             const SizedBox(height: AppSpacing.s16),
@@ -112,43 +122,5 @@ class _SectionTitle extends StatelessWidget {
       header: true,
       child: Text(text, style: AppTypography.bodyStrong.withColor(context.palette.text)),
     );
-  }
-}
-
-/// Rândul de record din Progres: numele, recordul de dinainte, valoarea nouă și „+2,5 kg”.
-class _RecordRow extends StatelessWidget {
-  const _RecordRow({required this.record});
-
-  final PersonalRecord record;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final r = record;
-    final before = recordValue(l10n, r.exercise, r.previousWeightKg, r.previousAmount);
-    return ListRow(
-      title: r.exercise.shortName(l10n),
-      subtitle: l10n.summaryRecordBefore(before),
-      subtitleSize: 12,
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            recordValue(l10n, r.exercise, r.weightKg, r.amount),
-            style: AppTypography.numberM.withColor(context.palette.text),
-          ),
-          const SizedBox(width: AppSpacing.s12),
-          AppTag(label: _delta(l10n)),
-        ],
-      ),
-    );
-  }
-
-  /// „+2,5 kg”; la greutatea corpului „+2 rep.” sau „+5 s”.
-  String _delta(AppLocalizations l10n) {
-    final kg = record.weightDeltaKg;
-    if (kg != null) return l10n.recordDelta(kg);
-    final hold = ExerciseCatalog.byId(record.exercise).prescription.dose is HoldDose;
-    return hold ? l10n.recordDeltaSeconds(record.amountDelta) : l10n.recordDeltaReps(record.amountDelta);
   }
 }

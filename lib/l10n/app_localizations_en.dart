@@ -476,7 +476,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get progressWorkouts => 'workouts';
+  String progressWorkouts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'workouts',
+      one: 'workout',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get progressStreak => 'streak';
@@ -485,7 +493,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressWeeksSuffix => ' wk';
 
   @override
-  String get progressNewRecords => 'new records';
+  String progressNewRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'new records',
+      one: 'new record',
+    );
+    return '$_temp0';
+  }
 
   @override
   String recordDelta(double kg) {
@@ -2562,4 +2578,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get summaryNext => 'Next workout';
+
+  @override
+  String get progressCalendar => 'Calendar';
+
+  @override
+  String get progressLegendDone => 'Done';
+
+  @override
+  String get progressLegendPlanned => 'Planned';
+
+  @override
+  String get progressLegendToday => 'Today';
+
+  @override
+  String progressDayDone(String date) {
+    return '$date, workout done';
+  }
+
+  @override
+  String progressDayToday(String date) {
+    return '$date, today';
+  }
+
+  @override
+  String progressDayTodayDone(String date) {
+    return '$date, today, workout done';
+  }
+
+  @override
+  String progressDayPlanned(String date) {
+    return '$date, planned';
+  }
+
+  @override
+  String get progressRecordsTitle => 'Personal records';
+
+  @override
+  String get progressRecordsAll => 'See all';
+
+  @override
+  String get progressNoRecords =>
+      'No records yet. Your first one shows up when you beat a previous best.';
+
+  @override
+  String get progressComparePhotos => 'Compare photos';
+
+  @override
+  String progressPhotosRange(String from, String to) {
+    return '$from → $to · private';
+  }
+
+  @override
+  String progressPhotosOneMonth(String month) {
+    return '$month · private';
+  }
+
+  @override
+  String get progressPhotosNone => 'No photos yet · private';
+
+  @override
+  String get comparatorTitle => 'Before / after';
 }

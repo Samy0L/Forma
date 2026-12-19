@@ -932,8 +932,8 @@ abstract class AppLocalizations {
   /// No description provided for @progressWorkouts.
   ///
   /// In ro, this message translates to:
-  /// **'antrenamente'**
-  String get progressWorkouts;
+  /// **'{count, plural, one{antrenament} other{antrenamente}}'**
+  String progressWorkouts(int count);
 
   /// No description provided for @progressStreak.
   ///
@@ -950,8 +950,8 @@ abstract class AppLocalizations {
   /// No description provided for @progressNewRecords.
   ///
   /// In ro, this message translates to:
-  /// **'recorduri noi'**
-  String get progressNewRecords;
+  /// **'{count, plural, one{record nou} other{recorduri noi}}'**
+  String progressNewRecords(int count);
 
   /// No description provided for @recordDelta.
   ///
@@ -4336,6 +4336,102 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Următorul antrenament'**
   String get summaryNext;
+
+  /// No description provided for @progressCalendar.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calendar'**
+  String get progressCalendar;
+
+  /// No description provided for @progressLegendDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Făcut'**
+  String get progressLegendDone;
+
+  /// No description provided for @progressLegendPlanned.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planificat'**
+  String get progressLegendPlanned;
+
+  /// No description provided for @progressLegendToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Azi'**
+  String get progressLegendToday;
+
+  /// No description provided for @progressDayDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date}, antrenament făcut'**
+  String progressDayDone(String date);
+
+  /// No description provided for @progressDayToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date}, azi'**
+  String progressDayToday(String date);
+
+  /// No description provided for @progressDayTodayDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date}, azi, antrenament făcut'**
+  String progressDayTodayDone(String date);
+
+  /// No description provided for @progressDayPlanned.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date}, planificat'**
+  String progressDayPlanned(String date);
+
+  /// No description provided for @progressRecordsTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recorduri personale'**
+  String get progressRecordsTitle;
+
+  /// No description provided for @progressRecordsAll.
+  ///
+  /// In ro, this message translates to:
+  /// **'Toate'**
+  String get progressRecordsAll;
+
+  /// No description provided for @progressNoRecords.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încă niciun record. Primul apare când faci mai mult decât data trecută.'**
+  String get progressNoRecords;
+
+  /// No description provided for @progressComparePhotos.
+  ///
+  /// In ro, this message translates to:
+  /// **'Compară pozele'**
+  String get progressComparePhotos;
+
+  /// No description provided for @progressPhotosRange.
+  ///
+  /// In ro, this message translates to:
+  /// **'{from} → {to} · privat'**
+  String progressPhotosRange(String from, String to);
+
+  /// No description provided for @progressPhotosOneMonth.
+  ///
+  /// In ro, this message translates to:
+  /// **'{month} · privat'**
+  String progressPhotosOneMonth(String month);
+
+  /// No description provided for @progressPhotosNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încă nicio poză · privat'**
+  String get progressPhotosNone;
+
+  /// No description provided for @comparatorTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înainte / după'**
+  String get comparatorTitle;
 }
 
 class _AppLocalizationsDelegate

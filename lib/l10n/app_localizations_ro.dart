@@ -476,7 +476,15 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get progressWorkouts => 'antrenamente';
+  String progressWorkouts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'antrenamente',
+      one: 'antrenament',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get progressStreak => 'serie la rând';
@@ -485,7 +493,15 @@ class AppLocalizationsRo extends AppLocalizations {
   String get progressWeeksSuffix => ' săpt.';
 
   @override
-  String get progressNewRecords => 'recorduri noi';
+  String progressNewRecords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'recorduri noi',
+      one: 'record nou',
+    );
+    return '$_temp0';
+  }
 
   @override
   String recordDelta(double kg) {
@@ -2566,4 +2582,65 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get summaryNext => 'Următorul antrenament';
+
+  @override
+  String get progressCalendar => 'Calendar';
+
+  @override
+  String get progressLegendDone => 'Făcut';
+
+  @override
+  String get progressLegendPlanned => 'Planificat';
+
+  @override
+  String get progressLegendToday => 'Azi';
+
+  @override
+  String progressDayDone(String date) {
+    return '$date, antrenament făcut';
+  }
+
+  @override
+  String progressDayToday(String date) {
+    return '$date, azi';
+  }
+
+  @override
+  String progressDayTodayDone(String date) {
+    return '$date, azi, antrenament făcut';
+  }
+
+  @override
+  String progressDayPlanned(String date) {
+    return '$date, planificat';
+  }
+
+  @override
+  String get progressRecordsTitle => 'Recorduri personale';
+
+  @override
+  String get progressRecordsAll => 'Toate';
+
+  @override
+  String get progressNoRecords =>
+      'Încă niciun record. Primul apare când faci mai mult decât data trecută.';
+
+  @override
+  String get progressComparePhotos => 'Compară pozele';
+
+  @override
+  String progressPhotosRange(String from, String to) {
+    return '$from → $to · privat';
+  }
+
+  @override
+  String progressPhotosOneMonth(String month) {
+    return '$month · privat';
+  }
+
+  @override
+  String get progressPhotosNone => 'Încă nicio poză · privat';
+
+  @override
+  String get comparatorTitle => 'Înainte / după';
 }

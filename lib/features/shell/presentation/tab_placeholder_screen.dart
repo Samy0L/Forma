@@ -12,7 +12,7 @@ import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 
-/// Temporar: Progres și Comunitate vin în Etapa 4; Profil nu are încă design.
+/// Temporar: Comunitate vine în Etapa 4; Profil nu are încă design.
 class TabPlaceholderScreen extends ConsumerWidget {
   const TabPlaceholderScreen({super.key, required this.tab});
 

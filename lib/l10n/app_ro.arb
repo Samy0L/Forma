@@ -286,10 +286,24 @@
       }
     }
   },
-  "progressWorkouts": "antrenamente",
+  "progressWorkouts": "{count, plural, one{antrenament} other{antrenamente}}",
+  "@progressWorkouts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "progressStreak": "serie la rând",
   "progressWeeksSuffix": " săpt.",
-  "progressNewRecords": "recorduri noi",
+  "progressNewRecords": "{count, plural, one{record nou} other{recorduri noi}}",
+  "@progressNewRecords": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "recordDelta": "+{kg} kg",
   "@recordDelta": {
     "placeholders": {
@@ -1403,5 +1417,66 @@
       }
     }
   },
-  "summaryNext": "Următorul antrenament"
+  "summaryNext": "Următorul antrenament",
+  "progressCalendar": "Calendar",
+  "progressLegendDone": "Făcut",
+  "progressLegendPlanned": "Planificat",
+  "progressLegendToday": "Azi",
+  "progressDayDone": "{date}, antrenament făcut",
+  "@progressDayDone": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "progressDayToday": "{date}, azi",
+  "@progressDayToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "progressDayTodayDone": "{date}, azi, antrenament făcut",
+  "@progressDayTodayDone": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "progressDayPlanned": "{date}, planificat",
+  "@progressDayPlanned": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "progressRecordsTitle": "Recorduri personale",
+  "progressRecordsAll": "Toate",
+  "progressNoRecords": "Încă niciun record. Primul apare când faci mai mult decât data trecută.",
+  "progressComparePhotos": "Compară pozele",
+  "progressPhotosRange": "{from} → {to} · privat",
+  "@progressPhotosRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "progressPhotosOneMonth": "{month} · privat",
+  "@progressPhotosOneMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "progressPhotosNone": "Încă nicio poză · privat",
+  "comparatorTitle": "Înainte / după"
 }

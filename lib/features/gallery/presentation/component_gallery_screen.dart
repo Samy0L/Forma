@@ -1175,9 +1175,9 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
         ),
         StatStrip(
           children: [
-            StatBlock(value: '6', caption: l10n.progressWorkouts),
+            StatBlock(value: '6', caption: l10n.progressWorkouts(6)),
             StatBlock(value: '4', suffix: l10n.progressWeeksSuffix, caption: l10n.progressStreak),
-            StatBlock(value: '3', caption: l10n.progressNewRecords),
+            StatBlock(value: '3', caption: l10n.progressNewRecords(3)),
           ],
         ),
         Row(
