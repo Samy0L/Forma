@@ -12,15 +12,15 @@ import 'progress_l10n.dart';
 /// grila lunii și legenda. Atingerea unei zile făcute deschide antrenamentul ei.
 ///
 /// În design, cardul are padding 14, celulele 38 × lățimea coloanei și 4 px între ele.
-/// Zona de atingere a unei zile cuprinde și jumătate din spațiile din jur (benzi de 42 de rânduri
-/// și coloane egale, cu 2 px peste marginea grilei), așa că padding-ul din jurul grilei e cu 2 mai mic.
+/// Fiecare zi trebuie să aibă o zonă de atingere de 44 × 44 fără suprapuneri, așa că rândurile
+/// sunt la 44 px (6 între celule, nu 4 ca în design). Zona cuprinde celula și jumătate din spațiile
+/// din jur (benzi de 44 pe rânduri și coloane egale de ~46), care ies puțin peste marginea grilei:
+/// padding-ul din jurul grilei e mai mic cu jumătatea de spațiu, ca celulele să stea pe loc.
+///
+/// Pe ecranele înguste, coloanele ar avea sub 44: grila se lățește spre marginile cardului
+/// (padding mai mic), iar sub [minWidth] cardul trebuie să fie mai lat (vezi [marginFor]).
 class ProgressCalendar extends StatelessWidget {
-  const ProgressCalendar({
-    super.key,
-    required this.summary,
-    required this.onMonthChanged,
-    required this.onOpenWorkout,
-  });
+  const ProgressCalendar({super.key, required this.summary, required this.onMonthChanged, required this.onOpenWorkout});
 
   final ProgressSummary summary;
   final ValueChanged<DateTime> onMonthChanged;
@@ -30,7 +30,24 @@ class ProgressCalendar extends StatelessWidget {
 
   static const double _padding = AppSpacing.s14;
   static const double _cellHeight = 38;
-  static const double _gap = AppSpacing.s4;
+
+  /// Între coloane, ca în design (benzile de ~46 depășesc oricum 44).
+  static const double _columnGap = AppSpacing.s4;
+
+  /// Între rânduri: rândul are 44, zona minimă de atingere (în design 4, deci rânduri de 42).
+  static const double _rowGap = AppSizes.minTouchTarget - _cellHeight;
+
+  /// Lățimea minimă a cardului: 7 coloane de 44 și conturul.
+  static const double minWidth = DateTime.daysPerWeek * AppSizes.minTouchTarget + 2;
+
+  /// Marginea cardului pe un ecran lat de [screenWidth]: 20, ca restul ecranului, sau mai puțin
+  /// pe ecranele foarte înguste (sub ~350), ca toate coloanele să aibă 44.
+  static double marginFor(double screenWidth) =>
+      ((screenWidth - minWidth) / 2).clamp(0, AppSpacing.pageTabs).toDouble();
+
+  /// Padding-ul orizontal al grilei într-un card lat de [width]: ca în design (14, minus jumătatea
+  /// de spațiu dintre coloane), sau mai puțin, ca benzile coloanelor să aibă cel puțin 44.
+  static double _gridPadding(double width) => ((width - minWidth) / 2).clamp(0, _padding - _columnGap / 2).toDouble();
 
   /// Săgețile au 36 în design, dar zona lor de atingere are 44: ies cu 4 px în padding.
   static const double _arrowInset = (AppSizes.minTouchTarget - 36) / 2;
@@ -40,6 +57,12 @@ class ProgressCalendar extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final cells = summary.cells;
+    return LayoutBuilder(
+      builder: (context, constraints) => _card(context, l10n, p, cells, _gridPadding(constraints.maxWidth)),
+    );
+  }
+
+  Widget _card(BuildContext context, AppLocalizations l10n, AppPalette p, List<CalendarDay?> cells, double grid) {
     return Container(
       decoration: BoxDecoration(
         color: p.surface,
@@ -50,12 +73,7 @@ class ProgressCalendar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              _padding,
-              _padding - _arrowInset,
-              _padding - _arrowInset,
-              0,
-            ),
+            padding: const EdgeInsetsDirectional.fromSTEB(_padding, _padding - _arrowInset, _padding - _arrowInset, 0),
             child: Row(
               children: [
                 Expanded(
@@ -73,12 +91,7 @@ class ProgressCalendar extends StatelessWidget {
           ),
           // 10 sub antet în design; 4 din ei sunt deja sub săgeți, în zona lor de atingere.
           Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              _padding - _gap / 2,
-              10 - _arrowInset,
-              _padding - _gap / 2,
-              0,
-            ),
+            padding: EdgeInsetsDirectional.fromSTEB(grid, 10 - _arrowInset, grid, 0),
             child: ExcludeSemantics(
               child: _Columns(
                 children: [
@@ -96,27 +109,19 @@ class ProgressCalendar extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              _padding - _gap / 2,
-              AppSpacing.s6 - _gap / 2,
-              _padding - _gap / 2,
-              0,
-            ),
+            padding: EdgeInsetsDirectional.fromSTEB(grid, AppSpacing.s6 - _rowGap / 2, grid, 0),
             child: Column(
               children: [
                 for (var row = 0; row < cells.length; row += DateTime.daysPerWeek)
                   SizedBox(
-                    height: _cellHeight + _gap,
+                    height: _cellHeight + _rowGap,
                     child: _Columns(
                       fill: true,
                       children: [
                         for (final day in cells.sublist(row, row + DateTime.daysPerWeek))
                           day == null
                               ? const SizedBox.shrink()
-                              : _DayCell(
-                                  day: day,
-                                  onTap: day.done ? () => onOpenWorkout(day.workoutId!) : null,
-                                ),
+                              : _DayCell(day: day, onTap: day.done ? () => onOpenWorkout(day.workoutId!) : null),
                       ],
                     ),
                   ),
@@ -124,7 +129,7 @@ class ProgressCalendar extends StatelessWidget {
             ),
           ),
           const Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(_padding, 10 - _gap / 2, _padding, _padding),
+            padding: EdgeInsetsDirectional.fromSTEB(_padding, 10 - _rowGap / 2, _padding, _padding),
             child: _Legend(),
           ),
         ],
@@ -149,8 +154,8 @@ class _Columns extends StatelessWidget {
   }
 }
 
-/// Luna anterioară / următoare: 36 × 36 la 4 px una de alta, cu zone de atingere de 44
-/// (se suprapun pe cei 4 px dintre ele). Dincolo de limitele navigării, săgeata e estompată.
+/// Luna anterioară / următoare: 36 × 36, cu zone de atingere de 44 una lângă alta, deci la 8 px
+/// (în design 4, dar atunci zonele s-ar suprapune). Dincolo de limitele navigării, săgeata e estompată.
 class _MonthArrows extends StatelessWidget {
   const _MonthArrows({required this.onPrevious, required this.onNext});
 
@@ -172,7 +177,7 @@ class _MonthArrows extends StatelessWidget {
       onPressed: onPressed,
     );
     return SizedBox(
-      width: _size * 2 + AppSpacing.s4 + (_target - _size),
+      width: _target * 2,
       height: _target,
       child: Stack(
         children: [
@@ -182,7 +187,7 @@ class _MonthArrows extends StatelessWidget {
             child: arrow(AppIcons.chevronLeft, l10n.actionPreviousMonth, onPrevious),
           ),
           PositionedDirectional(
-            start: _size + AppSpacing.s4,
+            start: _target,
             top: 0,
             child: arrow(AppIcons.chevronRight, l10n.actionNextMonth, onNext),
           ),
@@ -226,7 +231,13 @@ class _DayCell extends StatelessWidget {
             child: number,
           );
     final label = calendarDayLabel(l10n, day);
-    final padded = Padding(padding: const EdgeInsets.all(ProgressCalendar._gap / 2), child: cell);
+    final padded = Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: ProgressCalendar._columnGap / 2,
+        vertical: ProgressCalendar._rowGap / 2,
+      ),
+      child: cell,
+    );
     if (onTap == null) {
       return Semantics(container: true, label: label, excludeSemantics: true, child: padded);
     }

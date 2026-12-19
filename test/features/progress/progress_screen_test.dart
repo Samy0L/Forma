@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +10,7 @@ import 'package:forma/features/workout/domain/workout_log.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/plan_fixtures.dart';
+import '../../support/touch_targets.dart';
 import '../../support/workout_fixtures.dart';
 import 'progress_summary_test.dart' show progressHistory;
 
@@ -47,6 +49,24 @@ Future<void> _tap(WidgetTester tester, Finder finder) => tapVisible(tester, find
 Future<void> _arrow(WidgetTester tester, String label) async {
   await tester.tap(find.bySemanticsLabel(label));
   await tester.pumpAndSettle();
+}
+
+/// Derulează pagina de sus până jos și verifică toate zonele de atingere (vezi [checkTouchTargets]).
+/// Întoarce câte zone a verificat.
+Future<int> _checkAllTargets(WidgetTester tester) async {
+  final list = find.byType(Scrollable).first;
+  final position = tester.state<ScrollableState>(list).position;
+  position.jumpTo(0);
+  await tester.pumpAndSettle();
+  final seen = <RenderMinTouchTarget>{};
+  for (var step = 0; step < 20; step++) {
+    checkTouchTargets(tester, list, seen);
+    final before = position.pixels;
+    await tester.drag(list, const Offset(0, -300), kind: PointerDeviceKind.touch);
+    await tester.pumpAndSettle();
+    if (position.pixels == before) break;
+  }
+  return seen.length;
 }
 
 void main() {
@@ -223,6 +243,40 @@ void main() {
   });
 
   group('layout', () {
+    testWidgets('zilele calendarului au rânduri de 44: zona de atingere a unei zile e de cel puțin 44×44', (
+      tester,
+    ) async {
+      await _pump(tester);
+      for (final day in ['Miercuri, 2', 'Luni, 14', 'Miercuri, 16']) {
+        final zone = tester.getSize(find.bySemanticsLabel('$day decembrie, antrenament făcut'));
+        expect(zone.width, greaterThanOrEqualTo(44), reason: day);
+        expect(zone.height, greaterThanOrEqualTo(44), reason: day);
+      }
+      // Rândurile sunt la 44 px unul de altul (în design 42).
+      final row1 = tester.getCenter(find.bySemanticsLabel('Miercuri, 2 decembrie, antrenament făcut'));
+      final row2 = tester.getCenter(find.bySemanticsLabel('Miercuri, 9 decembrie'));
+      expect(row2.dy - row1.dy, 44);
+    });
+
+    // 360 e lățimea obișnuită pe Android; la 320 calendarul intră în marginea paginii.
+    for (final size in [designScreen, const Size(360, 740), smallScreen]) {
+      final tag = '${size.width.toInt()}×${size.height.toInt()}';
+      testWidgets('orice element apăsabil are o zonă de minim 44×44, fără suprapuneri · $tag', (tester) async {
+        await _pump(tester, size: size);
+        // 6 zile făcute, 2 săgeți, „Toate”, „Compară pozele” și cele 5 taburi.
+        expect(await _checkAllTargets(tester), greaterThanOrEqualTo(15));
+
+        // Noiembrie are 6 rânduri.
+        await _checkAllTargets(tester);
+        final list = find.byType(Scrollable).first;
+        tester.state<ScrollableState>(list).position.jumpTo(0);
+        await tester.pumpAndSettle();
+        await _arrow(tester, 'Luna anterioară');
+        expect(find.text('Noiembrie 2026'), findsOneWidget);
+        expect(await _checkAllTargets(tester), greaterThanOrEqualTo(10));
+      });
+    }
+
     for (final size in [designScreen, smallScreen]) {
       for (final locale in [AppLocales.ro, AppLocales.en]) {
         final tag = '${locale.languageCode} · ${size.width.toInt()}×${size.height.toInt()}';

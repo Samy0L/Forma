@@ -30,21 +30,30 @@ class ProgressScreen extends ConsumerWidget {
     if (summary == null) return const SizedBox.shrink();
 
     final records = summary.records;
+    // Pe ecranele foarte înguste, calendarul intră în marginea paginii (coloane de 44);
+    // restul ecranului păstrează marginea de 20.
+    final margin = ProgressCalendar.marginFor(MediaQuery.sizeOf(context).width);
+    Widget page(Widget child) => Padding(
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.pageTabs - margin),
+      child: child,
+    );
     return ScreenLayout(
-      horizontalPadding: AppSpacing.pageTabs,
+      horizontalPadding: margin,
       children: [
-        _Header(month: monthTitle(l10n, summary.month)),
+        page(_Header(month: monthTitle(l10n, summary.month))),
         const SizedBox(height: AppSpacing.s16),
-        StatStrip(
-          children: [
-            StatBlock(value: '${summary.workouts}', caption: l10n.progressWorkouts(summary.workouts)),
-            StatBlock(
-              value: '${summary.streakWeeks}',
-              suffix: l10n.progressWeeksSuffix,
-              caption: l10n.progressStreak,
-            ),
-            StatBlock(value: '${summary.newRecords}', caption: l10n.progressNewRecords(summary.newRecords)),
-          ],
+        page(
+          StatStrip(
+            children: [
+              StatBlock(value: '${summary.workouts}', caption: l10n.progressWorkouts(summary.workouts)),
+              StatBlock(
+                value: '${summary.streakWeeks}',
+                suffix: l10n.progressWeeksSuffix,
+                caption: l10n.progressStreak,
+              ),
+              StatBlock(value: '${summary.newRecords}', caption: l10n.progressNewRecords(summary.newRecords)),
+            ],
+          ),
         ),
         const SizedBox(height: AppSpacing.s14),
         ProgressCalendar(
@@ -54,17 +63,21 @@ class ProgressScreen extends ConsumerWidget {
         ),
         // 16 în design până la rândul de 32; rândul are aici 44 (zona de atingere a „Toate”).
         const SizedBox(height: AppSpacing.s16 - _RecordsHeader.extra),
-        _RecordsHeader(onAll: records.isEmpty ? null : () => context.push(AppRoutes.progressRecords)),
+        page(_RecordsHeader(onAll: records.isEmpty ? null : () => context.push(AppRoutes.progressRecords))),
         const SizedBox(height: AppSpacing.s8 - _RecordsHeader.extra),
-        ListCard(
-          children: records.isEmpty
-              ? [ListMessageRow(l10n.progressNoRecords)]
-              : [for (final r in records.take(visibleRecords)) progressRecordRow(l10n, r)],
+        page(
+          ListCard(
+            children: records.isEmpty
+                ? [ListMessageRow(l10n.progressNoRecords)]
+                : [for (final r in records.take(visibleRecords)) progressRecordRow(l10n, r)],
+          ),
         ),
         const SizedBox(height: AppSpacing.s12),
-        _ComparePhotosCard(
-          subtitle: comparePhotosSubtitle(l10n, ref.watch(photoMonthsProvider)),
-          onTap: () => context.push(AppRoutes.comparator),
+        page(
+          _ComparePhotosCard(
+            subtitle: comparePhotosSubtitle(l10n, ref.watch(photoMonthsProvider)),
+            onTap: () => context.push(AppRoutes.comparator),
+          ),
         ),
       ],
     );
@@ -96,10 +109,7 @@ class _Header extends StatelessWidget {
         ),
         const SizedBox(width: AppSpacing.s12),
         // Se schimbă cu săgețile din calendar: cititorul de ecran anunță luna nouă.
-        Semantics(
-          liveRegion: true,
-          child: Text(month, style: AppTypography.inter(size: 14).withColor(p.text2)),
-        ),
+        Semantics(liveRegion: true, child: Text(month, style: AppTypography.inter(size: 14).withColor(p.text2))),
       ],
     );
   }
@@ -159,7 +169,9 @@ class _UnderlinedLink extends StatelessWidget {
           widthFactor: 1,
           heightFactor: 1,
           child: DecoratedBox(
-            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.text))),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: p.text)),
+            ),
             child: Text(label, style: AppTypography.label.withColor(p.text)),
           ),
         ),
