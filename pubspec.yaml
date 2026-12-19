@@ -46,6 +46,9 @@ dependencies:
   timezone: ^0.11.2
   # Comunitate: poziția aproximativă, transformată pe loc în zonă (geohash); doar precizie redusă.
   geolocator: ^14.0.1
+  # Pozele private: micșorate (latura lungă ≤ 1600 px, JPEG ~85%) și fără EXIF (poate conține
+  # locația GPS) înainte de criptare. Rulează într-un isolate.
+  image: ^4.13.1
 
 dev_dependencies:
   flutter_test:

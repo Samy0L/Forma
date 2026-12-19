@@ -447,7 +447,7 @@
     }
   },
   "photosPrivateTitle": "Le vezi doar tu",
-  "photosPrivateEncrypted": "Criptate pe telefon și în cloud",
+  "photosPrivateEncrypted": "Criptate pe telefon",
   "photosPrivateBiometric": "Deschise doar cu Face ID sau amprentă",
   "photosPrivateNowhere": "Nu apar nicăieri altundeva, nici în comunitate",
   "captureTitle": "{angle} · {current}/{total}",
@@ -725,6 +725,11 @@
     }
   },
   "planSaveAndStart": "Salvează și începe",
+  "planSavingSecurely": "Se salvează în siguranță…",
+  "@planSavingSecurely": {
+    "description": "Butonul „Salvează și începe” cât timp pozele de start se micșorează și se criptează."
+  },
+  "photosSaveFailedNotice": "Pozele de start nu au putut fi salvate pe telefon.",
   "tabPlaceholderBody": "Ecranul vine într-o etapă următoare.",
   "debugResetData": "Resetează datele (versiunea de test)",
   "dataLossNotice": "Nu am putut citi datele salvate, așa că am pornit de la zero.",

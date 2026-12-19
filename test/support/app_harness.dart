@@ -17,6 +17,9 @@ import 'package:forma/features/onboarding/data/scan_camera.dart';
 import 'package:forma/features/onboarding/data/simulated_scan_camera.dart';
 import 'package:forma/features/onboarding/domain/equipment_recognizer.dart';
 import 'package:forma/features/onboarding/presentation/onboarding_services.dart';
+import 'package:forma/features/photos/data/photo_processing.dart';
+import 'package:forma/features/photos/data/photo_repository.dart';
+import 'package:forma/features/photos/presentation/photo_providers.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
 import 'package:forma/features/plan/domain/saved_plan.dart';
 import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
@@ -130,6 +133,7 @@ Future<ProviderContainer> pumpForma(
   PlanRepository? planRepository,
   WorkoutHistory? history,
   WorkoutHistoryRepository? historyRepository,
+  PhotoRepository? photoRepository,
   Clock? clock,
   bool dataLoss = false,
   bool debugTools = true,
@@ -156,6 +160,9 @@ Future<ProviderContainer> pumpForma(
       workoutHistoryRepositoryProvider.overrideWithValue(
         historyRepository ?? InMemoryWorkoutHistoryRepository(history),
       ),
+      photoRepositoryProvider.overrideWithValue(photoRepository ?? InMemoryPhotoRepository()),
+      // Un isolate nu se termină în timpul fals al testelor de widget.
+      photoPreparerProvider.overrideWithValue((bytes) async => preparePhotoSync(bytes)),
       clockProvider.overrideWithValue(clock ?? () => designNow),
       initialDataLossProvider.overrideWithValue(dataLoss),
       debugToolsEnabledProvider.overrideWithValue(debugTools),

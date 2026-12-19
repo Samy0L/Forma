@@ -10,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../onboarding/presentation/onboarding_l10n.dart';
+import '../../photos/presentation/photo_providers.dart';
 import '../domain/exercise.dart';
 import '../domain/saved_plan.dart';
 import '../domain/weekly_plan.dart';
@@ -40,24 +41,37 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
   int _day = 0;
   bool _saving = false;
 
+  /// Pozele de start se pregătesc și se criptează (poate dura o secundă-două).
+  bool _savingPhotos = false;
+
   bool get _onboarding => widget.mode == PlanScreenMode.onboarding;
 
   Future<void> _save() async {
-    setState(() => _saving = true);
     final answers = ref.read(onboardingProvider);
+    setState(() {
+      _saving = true;
+      _savingPhotos = answers.photos.isNotEmpty;
+    });
+    final now = ref.read(clockProvider)();
+    if (answers.photos.isNotEmpty) {
+      // Micșorate, fără EXIF și criptate pe disc; din memorie dispar.
+      final saved = await ref.read(photoLibraryProvider.notifier).importAll(answers.photos, now);
+      if (!saved) ref.read(photoSaveNoticeProvider).raise();
+      ref.read(onboardingProvider.notifier).clearPhotos();
+    }
     await ref
         .read(savedPlanProvider.notifier)
         .save(
           SavedPlan(
             input: ref.read(planInputProvider),
             variant: answers.planVariant,
-            startedOn: dateOnly(ref.read(clockProvider)()),
+            startedOn: dateOnly(now),
             monthlyReminder: answers.monthlyReminder,
             photosLocalOnly: answers.photosLocalOnly,
           ),
         );
     if (!mounted) return;
-    setState(() => _saving = false);
+    setState(() => _saving = _savingPhotos = false);
     context.go(AppRoutes.today);
   }
 
@@ -76,7 +90,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       horizontalPadding: AppSpacing.pageTabs,
       footer: _onboarding
           ? PrimaryButton(
-              label: l10n.planSaveAndStart,
+              label: _savingPhotos ? l10n.planSavingSecurely : l10n.planSaveAndStart,
               onPressed: _saving || sessions.isEmpty ? null : _save,
             )
           : null,

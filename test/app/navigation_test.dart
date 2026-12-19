@@ -1,8 +1,13 @@
+import 'dart:typed_data';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/widgets/widgets.dart';
+import 'package:forma/features/onboarding/domain/onboarding_answers.dart';
+import 'package:forma/features/photos/data/photo_repository.dart';
+import 'package:forma/features/photos/presentation/photo_providers.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
 import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
 
@@ -72,9 +77,18 @@ void main() {
     expect(find.text('Împins înclinat cu gantere'), findsOneWidget, reason: 'ziua aleasă a rămas Miercuri');
   });
 
-  testWidgets('„Resetează datele” din Profil șterge planul și revine la Bun venit', (tester) async {
+  testWidgets('„Resetează datele” din Profil șterge planul, pozele și revine la Bun venit', (tester) async {
     final repository = InMemoryPlanRepository(designSavedPlan());
-    final container = await pumpForma(tester, savedPlan: designSavedPlan(), planRepository: repository);
+    final photos = InMemoryPhotoRepository();
+    await photos.save(angle: PhotoAngle.front, takenAt: designNow, image: Uint8List(4));
+    final container = await pumpForma(
+      tester,
+      savedPlan: designSavedPlan(),
+      planRepository: repository,
+      photoRepository: photos,
+    );
+    await container.read(photoLibraryProvider.future);
+    expect(container.read(photoMonthsProvider), [DateTime(2026, 12)]);
     await tester.tap(tab('Profil'));
     await tester.pumpAndSettle();
     await tapVisible(tester, find.text('Resetează datele (versiunea de test)'));
@@ -82,6 +96,8 @@ void main() {
     expect(currentPath(container), AppRoutes.welcome);
     expect(container.read(savedPlanProvider), isNull);
     expect(await repository.load(), isNull);
+    expect(await photos.list(), isEmpty);
+    expect(container.read(photoMonthsProvider), isEmpty);
   });
 
   testWidgets('„Resetează datele” lipsește când uneltele de test sunt oprite (ca în build-ul publicat)', (

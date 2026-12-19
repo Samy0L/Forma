@@ -14,6 +14,7 @@ import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../photos/presentation/photo_providers.dart';
 import '../../progress/presentation/progress_providers.dart';
 import '../../workout/domain/workout_log.dart';
 import '../../workout/presentation/workout_history_controller.dart';
@@ -33,6 +34,9 @@ class TodayScreen extends ConsumerStatefulWidget {
 class _TodayScreenState extends ConsumerState<TodayScreen> {
   /// Istoricul era stricat și a pornit gol: spunem o singură dată de ce.
   late final bool _showDataLoss = ref.read(dataLossNoticeProvider).take();
+
+  /// Pozele de start n-au putut fi salvate la „Salvează și începe”.
+  late final bool _showPhotoSaveFailed = ref.read(photoSaveNoticeProvider).take();
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +58,13 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           Semantics(
             liveRegion: true,
             child: InlineNote(icon: AppIcons.alert, text: l10n.historyLossNotice),
+          ),
+        ],
+        if (_showPhotoSaveFailed) ...[
+          const SizedBox(height: AppSpacing.s16),
+          Semantics(
+            liveRegion: true,
+            child: InlineNote(icon: AppIcons.alert, text: l10n.photosSaveFailedNotice),
           ),
         ],
         if (card != null) ...[const SizedBox(height: AppSpacing.s16), card],

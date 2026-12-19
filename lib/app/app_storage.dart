@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:path_provider/path_provider.dart';
 
 import '../core/storage/json_document_store.dart';
+import '../features/photos/data/photo_key_store.dart';
+import '../features/photos/data/photo_repository.dart';
+import '../features/photos/presentation/photo_providers.dart';
 import '../features/plan/data/plan_repository.dart';
 import '../features/plan/data/saved_plan_codec.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
@@ -14,18 +17,24 @@ import '../features/workout/domain/workout_log.dart';
 import '../features/workout/presentation/workout_history_controller.dart';
 import 'data_loss_notice.dart';
 
-/// Datele salvate local, câte un document JSON în `<Application Support>/data/`.
+/// Datele salvate local: câte un document JSON în `<Application Support>/data/` și pozele
+/// criptate în `<Application Support>/photos/` (excluse din backup-ul Android, vezi
+/// `android/app/src/main/res/xml/`).
 class AppStorage {
-  AppStorage(this.directory);
+  AppStorage(this.directory, {required this.photosDirectory, PhotoKeyStore? photoKeys})
+    : _photoKeys = photoKeys ?? SecurePhotoKeyStore();
 
   final Directory directory;
+  final Directory photosDirectory;
+  final PhotoKeyStore _photoKeys;
 
   /// Documentele care n-au putut fi citite de la pornire (copiile lor sunt păstrate).
   final List<StoreReadIssue> issues = [];
 
   static Future<AppStorage> open() async {
     final base = await getApplicationSupportDirectory();
-    return AppStorage(Directory('${base.path}${Platform.pathSeparator}data'));
+    String folder(String name) => '${base.path}${Platform.pathSeparator}$name';
+    return AppStorage(Directory(folder('data')), photosDirectory: Directory(folder('photos')));
   }
 
   late final JsonDocumentStore plan = _store('plan', SavedPlanCodec.schemaVersion, SavedPlanCodec.migrations);
@@ -45,6 +54,13 @@ class AppStorage {
     debugPrint('Forma: $issue');
   }
 
+  /// Pozele se citesc abia când e nevoie de ele (cheia din Keychain / Keystore nu întârzie pornirea).
+  late final PhotoRepository photos = EncryptedPhotoRepository(
+    directory: photosDirectory,
+    keys: _photoKeys,
+    onIssue: (file, error) => debugPrint('Forma: poza $file nu poate fi citită: $error'),
+  );
+
   /// Citește datele salvate și întoarce ce trebuie înlocuit în `ProviderScope`.
   Future<List<Override>> load() async {
     final planRepository = JsonPlanRepository(plan);
@@ -56,6 +72,7 @@ class AppStorage {
       initialSavedPlanProvider.overrideWithValue(savedPlan),
       workoutHistoryRepositoryProvider.overrideWithValue(historyRepository),
       initialWorkoutHistoryProvider.overrideWithValue(savedHistory ?? WorkoutHistory.empty),
+      photoRepositoryProvider.overrideWithValue(photos),
       // Un document era stricat: mesajul despre datele pierdute apare o dată (pe Bun venit
       // dacă s-a pierdut planul, altfel pe Azi).
       initialDataLossProvider.overrideWithValue(issues.isNotEmpty),

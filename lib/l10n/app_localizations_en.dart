@@ -704,8 +704,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photosPrivateTitle => 'Only you can see them';
 
   @override
-  String get photosPrivateEncrypted =>
-      'Encrypted on your phone and in the cloud';
+  String get photosPrivateEncrypted => 'Encrypted on your phone';
 
   @override
   String get photosPrivateBiometric =>
@@ -1171,6 +1170,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planSaveAndStart => 'Save and start';
+
+  @override
+  String get planSavingSecurely => 'Saving securely…';
+
+  @override
+  String get photosSaveFailedNotice =>
+      'Your starting photos couldn\'t be saved on your phone.';
 
   @override
   String get tabPlaceholderBody => 'This screen comes in a later stage.';

@@ -1286,7 +1286,7 @@ abstract class AppLocalizations {
   /// No description provided for @photosPrivateEncrypted.
   ///
   /// In ro, this message translates to:
-  /// **'Criptate pe telefon și în cloud'**
+  /// **'Criptate pe telefon'**
   String get photosPrivateEncrypted;
 
   /// No description provided for @photosPrivateBiometric.
@@ -2020,6 +2020,18 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Salvează și începe'**
   String get planSaveAndStart;
+
+  /// Butonul „Salvează și începe” cât timp pozele de start se micșorează și se criptează.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se salvează în siguranță…'**
+  String get planSavingSecurely;
+
+  /// No description provided for @photosSaveFailedNotice.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de start nu au putut fi salvate pe telefon.'**
+  String get photosSaveFailedNotice;
 
   /// No description provided for @tabPlaceholderBody.
   ///

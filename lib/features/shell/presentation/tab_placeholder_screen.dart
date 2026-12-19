@@ -9,6 +9,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
+import '../../photos/presentation/photo_providers.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 
@@ -47,10 +48,12 @@ class TabPlaceholderScreen extends ConsumerWidget {
   }
 }
 
-/// Șterge planul salvat, istoricul și răspunsurile din onboarding, apoi revine la Bun venit.
+/// Șterge planul salvat, istoricul, pozele (și cheia lor) și răspunsurile din onboarding,
+/// apoi revine la Bun venit.
 Future<void> resetAppData(BuildContext context, WidgetRef ref) async {
   await ref.read(savedPlanProvider.notifier).clear();
   await ref.read(workoutHistoryProvider.notifier).clear();
+  await ref.read(photoLibraryProvider.notifier).deleteAll();
   ref.invalidate(onboardingProvider);
   if (context.mounted) context.go(AppRoutes.welcome);
 }

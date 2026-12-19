@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/app_storage.dart';
 import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/features/photos/data/photo_key_store.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/plan/domain/plan_replacements.dart';
@@ -21,7 +22,12 @@ void main() {
   tearDown(() => dir.delete(recursive: true));
 
   Future<ProviderContainer> start() async {
-    final container = ProviderContainer(overrides: await AppStorage(dir).load());
+    final storage = AppStorage(
+      dir,
+      photosDirectory: Directory('${dir.path}/photos'),
+      photoKeys: InMemoryPhotoKeyStore(),
+    );
+    final container = ProviderContainer(overrides: await storage.load());
     addTearDown(container.dispose);
     return container;
   }

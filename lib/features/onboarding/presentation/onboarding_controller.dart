@@ -106,6 +106,9 @@ class OnboardingController extends Notifier<OnboardingState> {
   void setPhoto(PhotoAngle angle, CapturedPhoto photo) =>
       state = state.copyWith(photos: {...state.photos, angle: photo});
 
+  /// După salvarea criptată (Plan → „Salvează și începe”) pozele nu mai stau în memorie.
+  void clearPhotos() => state = state.copyWith(photos: const {});
+
   void setPhotosLocalOnly(bool value) => state = state.copyWith(photosLocalOnly: value);
 
   void setMonthlyReminder(bool value) => state = state.copyWith(monthlyReminder: value);

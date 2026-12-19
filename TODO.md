@@ -14,6 +14,9 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
   - Scanare: blițul (doar camera din spate), „Alege din galerie”, profilul Sală / Acasă;
   - camera se închide când aplicația trece în fundal și se redeschide la revenire;
   - gestul de întoarcere (glisare din stânga) și „Reduce Motion”.
+- [ ] **Pozele private pe iPhone** (Etapa 4):
+  - cheia rămâne în Keychain după repornirea telefonului și după o actualizare a aplicației; pozele se deschid;
+  - folderul `Application Support/photos/` exclus din backup-ul iCloud (`isExcludedFromBackup`, cod nativ mic). Copiile din backup oricum nu pot fi deschise (cheia e `first_unlock_this_device`, nu trece pe alt telefon), dar ocupă loc și ar reveni ca fișiere ilizibile după o restaurare.
 
 ## Prioritate mare
 
@@ -32,7 +35,9 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [x] **Etapa 3: Înlocuire**: din Ghidat („Doar azi” doar în antrenamentul curent) și din Exercițiu („Doar azi” / „Doar data viitoare” pentru următorul antrenament cu sesiunea respectivă), plus „Permanent în plan”.
 - [ ] **Design pentru ecranul de final** („Antrenament terminat”): nu există în `design/`; acum e compus din elementele existente (banda de statistici și lista de recorduri din Progres, rândul de program din Zile). De revăzut cu designerul. Volumul numără ambele mâini la gantere și ambele părți la exercițiile pe o parte; plank-ul și setul de test nu intră.
 - [ ] **Nume scurte pentru toate exercițiile** (ro și en): acum doar 4 au, iar butonul din Înlocuire spune doar „Înlocuiește” când numele întreg nu încape.
-- [ ] **Etapa 4: stocarea criptată a pozelor de start**, deschise doar cu Face ID sau amprentă (acum stau doar în memorie).
+- [x] **Etapa 4: stocarea criptată a pozelor** (pasul 4): AES-256-GCM, cheia în Keychain / Keystore, micșorate și fără EXIF; pozele de start se salvează la „Salvează și începe”.
+- [ ] **Etapa 4, pasul 5: deblocarea pozelor** cu Face ID sau amprentă și Comparatorul (acum pozele se salvează criptat, dar nu se văd încă nicăieri).
+- [ ] **Etapa 5: sincronizarea pozelor în cloud** (criptate, cu cheia rămasă pe telefon; nu pentru cine a ales „doar pe acest telefon”). Abia atunci textul de pe Poze poate spune din nou „Criptate pe telefon și în cloud”; acum spune „Criptate pe telefon”.
 - [ ] **Etapa 4: permisiunile de locație și notificări** (cu `permission_handler`), inclusiv reminderul lunar pentru poze.
 - [ ] **Serviciul real de recunoaștere a aparatelor**, care înlocuiește `MockEquipmentRecognizer` prin `equipmentRecognizerProvider`.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).

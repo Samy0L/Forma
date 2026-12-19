@@ -704,7 +704,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get photosPrivateTitle => 'Le vezi doar tu';
 
   @override
-  String get photosPrivateEncrypted => 'Criptate pe telefon și în cloud';
+  String get photosPrivateEncrypted => 'Criptate pe telefon';
 
   @override
   String get photosPrivateBiometric => 'Deschise doar cu Face ID sau amprentă';
@@ -1176,6 +1176,13 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get planSaveAndStart => 'Salvează și începe';
+
+  @override
+  String get planSavingSecurely => 'Se salvează în siguranță…';
+
+  @override
+  String get photosSaveFailedNotice =>
+      'Pozele de start nu au putut fi salvate pe telefon.';
 
   @override
   String get tabPlaceholderBody => 'Ecranul vine într-o etapă următoare.';

@@ -10,6 +10,7 @@ import 'package:forma/features/onboarding/domain/equipment.dart';
 import 'package:forma/features/onboarding/domain/equipment_recognizer.dart';
 import 'package:forma/features/onboarding/domain/onboarding_answers.dart';
 import 'package:forma/features/onboarding/presentation/onboarding_controller.dart';
+import 'package:forma/features/photos/presentation/photo_providers.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 
@@ -113,6 +114,8 @@ void main() {
     expect(saved!.startedOn, DateTime(2026, 12, 18));
     expect(saved.input.injuries, {BodyArea.knee});
     expect(saved.input.strength[ExerciseId.dumbbellShoulderPress]?.unknown, isTrue);
+    expect((await container.read(photoLibraryProvider.future)).map((p) => p.angle), PhotoAngle.values);
+    expect(container.read(onboardingProvider).photos, isEmpty, reason: 'pozele sunt criptate pe disc, nu în memorie');
   });
 
   group('Pozele de start', () {
