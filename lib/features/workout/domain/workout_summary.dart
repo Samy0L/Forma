@@ -3,34 +3,8 @@ import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/start_weight.dart';
 import '../../plan/domain/weekly_plan.dart';
 import '../../today/domain/today_summary.dart';
+import 'personal_records.dart';
 import 'workout_log.dart';
-
-/// Un record bătut în antrenamentul de azi, cu recordul de dinainte (pentru „+2,5 kg”).
-class NewRecord {
-  const NewRecord({
-    required this.exercise,
-    this.weightKg,
-    required this.amount,
-    this.previousWeightKg,
-    required this.previousAmount,
-  });
-
-  final ExerciseId exercise;
-
-  /// Pe mână la gantere; `null` la greutatea corpului (atunci recordul e [amount]).
-  final double? weightKg;
-
-  /// Repetări sau secunde.
-  final int amount;
-
-  final double? previousWeightKg;
-  final int previousAmount;
-
-  /// Cu cât e mai bun: kg dacă recordul are greutate, altfel repetări/secunde (vezi [amountDelta]).
-  double? get weightDeltaKg => weightKg == null ? null : weightKg! - (previousWeightKg ?? 0);
-
-  int get amountDelta => amount - previousAmount;
-}
 
 /// Rezumatul de la finalul antrenamentului: durata, seriile, volumul, recordurile noi
 /// și antrenamentul următor din plan.
@@ -74,7 +48,7 @@ class WorkoutSummary {
   final double volumeKg;
 
   /// În ordinea exercițiilor din antrenament.
-  final List<NewRecord> records;
+  final List<PersonalRecord> records;
 
   /// `null` dacă planul n-are nicio sesiune.
   final NextSession? next;
@@ -99,43 +73,11 @@ class WorkoutSummary {
     return total;
   }
 
-  /// Exercițiile din [log] la care cea mai bună serie de lucru bate tot ce s-a făcut înainte.
-  /// Ca pe Azi: prima dată la un exercițiu nu e record, iar cu greutate contează doar greutatea.
-  static List<NewRecord> recordsOf(WorkoutLog log, WorkoutHistory history) {
-    final records = <NewRecord>[];
-    final seen = <ExerciseId>{};
-    for (final e in log.allLogs) {
-      if (!seen.add(e.exercise)) continue;
-      final today = _best(log.allLogs.where((x) => x.exercise == e.exercise));
-      final before = _best([
-        for (final w in history.workouts)
-          if (w.id != log.id && w.startedAt.isBefore(log.startedAt))
-            for (final x in w.allLogs)
-              if (x.exercise == e.exercise) x,
-      ]);
-      if (today == null || before == null || !TodaySummary.isBetter(today, before)) continue;
-      records.add(
-        NewRecord(
-          exercise: e.exercise,
-          weightKg: today.$1,
-          amount: today.$2,
-          previousWeightKg: before.$1,
-          previousAmount: before.$2,
-        ),
-      );
-    }
-    return records;
-  }
-
-  /// Cea mai bună serie de lucru (greutate, repetări/secunde); `null` fără serii de lucru.
-  static (double?, int)? _best(Iterable<ExerciseLog> logs) {
-    (double?, int)? best;
-    for (final e in logs) {
-      for (final s in e.workSets) {
-        final candidate = (s.weightKg, s.amount);
-        if (best == null || TodaySummary.isBetter(candidate, best)) best = candidate;
-      }
-    }
-    return best;
-  }
+  /// Recordurile bătute în [log]: aceleași ca pe Azi și în Progres (prima dată la un exercițiu
+  /// nu e record, iar cu greutate contează doar greutatea). Antrenamentele de după nu contează.
+  /// [history] trebuie să conțină [log].
+  static List<PersonalRecord> recordsOf(WorkoutLog log, WorkoutHistory history) => [
+    for (final r in PersonalRecords.of(history))
+      if (r.workoutId == log.id) r,
+  ];
 }

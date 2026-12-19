@@ -4,6 +4,8 @@ import '../../plan/domain/exercise.dart';
 import '../../plan/domain/saved_plan.dart';
 import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
+import '../../workout/domain/personal_records.dart';
+import '../../workout/domain/week_streak.dart';
 import '../../workout/domain/workout_log.dart';
 
 /// Grupele din cardul de azi („Picioare, spate”).
@@ -37,19 +39,6 @@ class WeekDayMark {
 
   /// Zi de antrenament în plan.
   final bool isTraining;
-}
-
-/// Un record: mai greu ca oricând la un exercițiu (la greutatea corpului: mai multe repetări
-/// sau secunde). Prima dată la un exercițiu nu e record.
-class PersonalRecord {
-  const PersonalRecord({required this.exercise, required this.on, this.weightKg, required this.amount});
-
-  final ExerciseId exercise;
-  final DateTime on;
-
-  /// `null` la greutatea corpului; atunci recordul e [amount].
-  final double? weightKg;
-  final int amount;
 }
 
 /// Mușchii lucrați într-o sesiune: cardul de pe Azi („Picioare, spate” / „Umeri, abdomen”)
@@ -128,8 +117,8 @@ class TodaySummary {
     required DateTime now,
   }) {
     final today = dateOnly(now);
-    final done = [for (final w in history.workouts) if (w.counts) w];
-    final doneDays = {for (final w in done) dateOnly(w.startedAt)};
+    final done = history.counted.toList();
+    final doneDays = history.doneDays;
 
     final monday = today.subtract(Duration(days: today.weekday - DateTime.monday));
     final week = [
@@ -142,7 +131,7 @@ class TodaySummary {
         ),
     ];
 
-    final records = recordsIn(history);
+    final records = PersonalRecords.of(history);
     final thisMonth = [
       for (final r in records)
         if (r.on.year == today.year && r.on.month == today.month) r,
@@ -154,7 +143,7 @@ class TodaySummary {
     return TodaySummary(
       today: today,
       week: week,
-      streakWeeks: streak(doneDays, today),
+      streakWeeks: WeekStreak.of(doneDays, today),
       recordsThisMonth: thisMonth.length,
       lastRecord: thisMonth.isEmpty ? null : thisMonth.last,
       workoutsLast4Weeks: recent,
@@ -194,56 +183,6 @@ class TodaySummary {
 
   int? get daysToPhotos => photoReminder == null ? null : daysBetween(today, photoReminder!);
 
-  /// Săptămâni consecutive (luni–duminică) cu măcar un antrenament. Săptămâna curentă nu rupe
-  /// seria cât timp nu s-a terminat.
-  static int streak(Set<DateTime> doneDays, DateTime today) {
-    final weeks = {for (final d in doneDays) _weekIndex(d)};
-    var week = _weekIndex(today);
-    if (!weeks.contains(week)) week--;
-    var count = 0;
-    while (weeks.contains(week)) {
-      count++;
-      week--;
-    }
-    return count;
-  }
-
-  /// Recordurile, în ordine cronologică (data antrenamentului). Doar seriile de lucru, câte unul
-  /// pe exercițiu și antrenament.
-  static List<PersonalRecord> recordsIn(WorkoutHistory history) {
-    final best = <ExerciseId, (double?, int)>{};
-    final records = <PersonalRecord>[];
-    for (final workout in history.workouts) {
-      final perExercise = <ExerciseId, (double?, int)>{};
-      for (final log in workout.allLogs) {
-        for (final set in log.workSets) {
-          final current = perExercise[log.exercise];
-          final candidate = (set.weightKg, set.amount);
-          if (current == null || isBetter(candidate, current)) perExercise[log.exercise] = candidate;
-        }
-      }
-      for (final MapEntry(key: id, value: top) in perExercise.entries) {
-        final previous = best[id];
-        if (previous == null || isBetter(top, previous)) {
-          best[id] = top;
-          if (previous != null) {
-            records.add(PersonalRecord(exercise: id, on: workout.startedAt, weightKg: top.$1, amount: top.$2));
-          }
-        }
-      }
-    }
-    return records;
-  }
-
-  /// [a] bate recordul [b]? Cu greutate: doar greutatea mai mare contează. Fără greutate:
-  /// mai multe repetări/secunde. Folosit și de rezumatul de la finalul antrenamentului.
-  static bool isBetter((double?, int) a, (double?, int) b) {
-    final (aw, aa) = a;
-    final (bw, ba) = b;
-    if (aw != null || bw != null) return (aw ?? 0) > (bw ?? 0);
-    return aa > ba;
-  }
-
   /// Sesiunea de azi dacă azi e zi de antrenament și nu e făcută; altfel următoarea.
   static NextSession? nextSession(WeeklyPlan plan, {required DateTime today, required bool doneToday}) {
     if (plan.sessions.isEmpty) return null;
@@ -261,10 +200,4 @@ class TodaySummary {
       today.day == 1 ? today : DateTime(today.year, today.month + 1);
 
   static DateTime _addDays(DateTime date, int days) => DateTime(date.year, date.month, date.day + days);
-
-  /// Numărul săptămânii (luni–duminică) de la o dată fixă; nu depinde de ora de vară.
-  static int _weekIndex(DateTime date) {
-    final days = daysBetween(DateTime(2001), date); // 1 ian. 2001 a fost luni.
-    return (days / 7).floor();
-  }
 }

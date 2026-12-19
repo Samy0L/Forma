@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/plan/domain/weekday.dart';
-import 'package:forma/features/today/domain/today_summary.dart';
+import 'package:forma/features/workout/domain/personal_records.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
 import 'package:forma/features/workout/domain/workout_summary.dart';
 
@@ -64,7 +64,7 @@ void main() {
 
     test('aceleași recorduri ca pe Azi', () {
       final history = designHistory().upsert(fridayWorkout());
-      final onAzi = TodaySummary.recordsIn(history).where((r) => r.on == fridayWorkout().startedAt);
+      final onAzi = PersonalRecords.of(history).where((r) => r.on == fridayWorkout().startedAt);
       expect(summary.records.map((r) => r.exercise), onAzi.map((r) => r.exercise));
     });
 

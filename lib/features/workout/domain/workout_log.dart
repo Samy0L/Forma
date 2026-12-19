@@ -1,3 +1,4 @@
+import '../../../core/time/clock.dart';
 import '../../plan/domain/exercise.dart';
 import '../../plan/domain/session_key.dart';
 import '../../plan/domain/start_weight.dart';
@@ -181,6 +182,12 @@ class WorkoutHistory {
     }
     return null;
   }
+
+  /// Antrenamentele care contează la serie și la statistici (vezi [WorkoutLog.counts]).
+  Iterable<WorkoutLog> get counted => workouts.where((w) => w.counts);
+
+  /// Zilele cu măcar un antrenament care contează (ziua în care a început).
+  Set<DateTime> get doneDays => {for (final w in counted) dateOnly(w.startedAt)};
 
   WorkoutLog? byId(String id) {
     for (final w in workouts) {

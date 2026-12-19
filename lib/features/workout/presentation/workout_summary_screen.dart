@@ -13,6 +13,7 @@ import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../today/presentation/today_l10n.dart';
+import '../domain/personal_records.dart';
 import '../domain/workout_summary.dart';
 import 'workout_history_controller.dart';
 
@@ -118,7 +119,7 @@ class _SectionTitle extends StatelessWidget {
 class _RecordRow extends StatelessWidget {
   const _RecordRow({required this.record});
 
-  final NewRecord record;
+  final PersonalRecord record;
 
   @override
   Widget build(BuildContext context) {

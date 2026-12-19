@@ -9,6 +9,7 @@ import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/start_weight.dart';
 import '../../plan/domain/weekday.dart';
 import '../../plan/presentation/plan_l10n.dart';
+import '../../workout/domain/personal_records.dart';
 import '../domain/today_summary.dart';
 
 extension MuscleGroupL10n on MuscleGroup {

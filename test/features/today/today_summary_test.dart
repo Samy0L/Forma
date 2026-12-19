@@ -114,49 +114,6 @@ void main() {
     expect(SessionMuscles(const []).primaryGroups, isEmpty);
   });
 
-  group('seria de săptămâni', () {
-    final today = DateTime(2026, 12, 18);
-    Set<DateTime> days(List<DateTime> list) => list.toSet();
-
-    test('săptămâna curentă fără antrenament nu rupe seria', () {
-      expect(TodaySummary.streak(days([DateTime(2026, 12, 9), DateTime(2026, 12, 2)]), today), 2);
-    });
-
-    test('o săptămână lipsă rupe seria', () {
-      expect(TodaySummary.streak(days([DateTime(2026, 12, 9), DateTime(2026, 11, 25)]), today), 1);
-      expect(TodaySummary.streak(days([DateTime(2026, 12, 2)]), today), 0);
-      expect(TodaySummary.streak(const {}, today), 0);
-    });
-
-    test('duminica e în aceeași săptămână cu lunea dinainte; ora de vară nu contează', () {
-      expect(TodaySummary.streak(days([DateTime(2026, 12, 20)]), DateTime(2026, 12, 14)), 1);
-      expect(TodaySummary.streak(days([DateTime(2027, 3, 22), DateTime(2027, 3, 28)]), DateTime(2027, 3, 29)), 1);
-      expect(TodaySummary.streak(days([DateTime(2027, 3, 23), DateTime(2027, 3, 30)]), DateTime(2027, 4, 4)), 2);
-    });
-  });
-
-  group('recorduri', () {
-    test('prima dată nu e record; la greutatea corpului contează repetările/secundele', () {
-      final records = TodaySummary.recordsIn(designHistory());
-      expect(records.map((r) => (r.exercise, r.on.day)), [
-        (ExerciseId.machineChestPress, 30),
-        (ExerciseId.legPress, 9),
-        (ExerciseId.plank, 11),
-        (ExerciseId.machineChestPress, 14),
-      ]);
-      expect((records[2].weightKg, records[2].amount), (null, 35));
-    });
-
-    test('aceeași greutate ca recordul nu e record nou; antrenamentele deschise contează', () {
-      final history = WorkoutHistory([
-        workoutOn(DateTime(2026, 12, 1), [exerciseLog(ExerciseId.legPress, weightKg: 60)]),
-        workoutOn(DateTime(2026, 12, 3), [exerciseLog(ExerciseId.legPress, weightKg: 60, amounts: [12, 12, 12])]),
-        workoutOn(DateTime(2026, 12, 5), [exerciseLog(ExerciseId.legPress, weightKg: 65)], open: true),
-      ]);
-      expect(TodaySummary.recordsIn(history).map((r) => r.on.day), [5]);
-    });
-  });
-
   test('pozele: azi dacă e 1 ale lunii; reminder oprit → nimic', () {
     expect(TodaySummary.nextPhotoDay(DateTime(2027, 2)), DateTime(2027, 2));
     expect(TodaySummary.nextPhotoDay(DateTime(2027, 2, 2)), DateTime(2027, 3));
