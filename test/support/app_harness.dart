@@ -300,6 +300,9 @@ Future<ProviderContainer> pumpForma(
   Locale locale = AppLocales.ro,
   TestServices? services,
   bool reduceMotion = true,
+
+  /// Mărimea textului din setările telefonului (1,3 = „text mare”).
+  double textScale = 1,
   void Function(ProviderContainer container)? setup,
   double pixelRatio = 3,
   SavedPlan? savedPlan,
@@ -317,6 +320,10 @@ Future<ProviderContainer> pumpForma(
   tester.view.physicalSize = size * pixelRatio;
   tester.view.devicePixelRatio = pixelRatio;
   addTearDown(tester.view.reset);
+  if (textScale != 1) {
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  }
   if (reduceMotion) {
     tester.platformDispatcher.accessibilityFeaturesTestValue = FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);

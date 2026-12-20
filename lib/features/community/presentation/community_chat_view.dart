@@ -136,69 +136,84 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
         color: p.background,
         child: SafeArea(
           bottom: false,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.pageTabs, AppSpacing.s8, AppSpacing.pageTabs, 0),
-                child: _Header(zone: widget.zone, onInfo: () => unawaited(_info())),
-              ),
-              const SizedBox(height: AppSpacing.s12 - _pillsExtra),
-              _GroupPills(
-                groups: widget.zone.groups,
-                selected: group.id,
-                onSelected: (id) => setState(() => _groupId = id),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.pageTabs,
-                  AppSpacing.s10 - _pillsExtra,
-                  AppSpacing.pageTabs,
-                  0,
-                ),
-                child: const _ModeratedNote(),
-              ),
-              Expanded(
-                child: switch (items) {
-                  AsyncData(value: final list) when list.isEmpty => Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.pageTabs),
-                      child: Text(
-                        l10n.communityEmptyGroup,
-                        textAlign: TextAlign.center,
-                        style: AppTypography.small.withColor(p.text2),
+          // Cu tastatura deschisă pe un ecran mic, titlul și nota de moderare se ascund, ca să
+          // rămână loc pentru conversație.
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final compact = constraints.maxHeight < _compactHeight;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (compact)
+                    const SizedBox(height: AppSpacing.s8 - _pillsExtra)
+                  else ...[
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(AppSpacing.pageTabs, AppSpacing.s8, AppSpacing.pageTabs, 0),
+                      child: _Header(zone: widget.zone, onInfo: () => unawaited(_info())),
+                    ),
+                    const SizedBox(height: AppSpacing.s12 - _pillsExtra),
+                  ],
+                  _GroupPills(
+                    groups: widget.zone.groups,
+                    selected: group.id,
+                    onSelected: (id) => setState(() => _groupId = id),
+                  ),
+                  if (!compact)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.pageTabs,
+                        AppSpacing.s10 - _pillsExtra,
+                        AppSpacing.pageTabs,
+                        0,
+                      ),
+                      child: const _ModeratedNote(),
+                    ),
+                  Expanded(
+                    child: switch (items) {
+                      AsyncData(value: final list) when list.isEmpty => Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.pageTabs),
+                          child: Text(
+                            l10n.communityEmptyGroup,
+                            textAlign: TextAlign.center,
+                            style: AppTypography.small.withColor(p.text2),
+                          ),
+                        ),
+                      ),
+                      AsyncData(value: final list) => _ChatList(items: list, onReport: _report),
+                      _ => const SizedBox.shrink(),
+                    },
+                  ),
+                  if (tooLong)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(AppSpacing.s16, 0, AppSpacing.s16, AppSpacing.s8),
+                      child: Semantics(
+                        liveRegion: true,
+                        child: InlineNote(icon: AppIcons.alert, text: l10n.communityTooLong(ChatText.maxLength)),
                       ),
                     ),
+                  ChatComposer(
+                    controller: _text,
+                    focusNode: _focus,
+                    placeholder: l10n.communityMessagePlaceholder,
+                    fieldLabel: l10n.communityMessageLabel,
+                    attachLabel: l10n.actionAttach,
+                    sendLabel: l10n.actionSend,
+                    maxLength: ChatText.maxLength,
+                    onAttach: () => unawaited(_share()),
+                    onSend: normalized == null ? null : () => unawaited(_send()),
                   ),
-                  AsyncData(value: final list) => _ChatList(items: list, onReport: _report),
-                  _ => const SizedBox.shrink(),
-                },
-              ),
-              if (tooLong)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.s16, 0, AppSpacing.s16, AppSpacing.s8),
-                  child: Semantics(
-                    liveRegion: true,
-                    child: InlineNote(icon: AppIcons.alert, text: l10n.communityTooLong(ChatText.maxLength)),
-                  ),
-                ),
-              ChatComposer(
-                controller: _text,
-                focusNode: _focus,
-                placeholder: l10n.communityMessagePlaceholder,
-                fieldLabel: l10n.communityMessageLabel,
-                attachLabel: l10n.actionAttach,
-                sendLabel: l10n.actionSend,
-                maxLength: ChatText.maxLength,
-                onAttach: () => unawaited(_share()),
-                onSend: normalized == null ? null : () => unawaited(_send()),
-              ),
-            ],
+                ],
+              );
+            },
           ),
         ),
       ),
     );
   }
+
+  /// Sub această înălțime (practic doar cu tastatura deschisă), chatul trece în forma compactă.
+  static const double _compactHeight = 480;
 
   @override
   void initState() {

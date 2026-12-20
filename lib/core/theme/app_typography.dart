@@ -42,6 +42,9 @@ abstract final class AppTypography {
   /// stilul implicit (corpul de text).
   static const double interNormalHeight = 1.21;
 
+  /// `line-height: normal` pentru Archivo (ascender + descender din font = 1,088).
+  static const double archivoNormalHeight = 1.088;
+
   /// Inter Tight. [lineHeight] e în px, ca în CSS (ex. 16/22 → size 16, lineHeight 22).
   static TextStyle inter({
     required double size,
@@ -205,8 +208,9 @@ abstract final class AppTypography {
   /// 12, 600.
   static final TextStyle microStrong = inter(size: 12, weight: 600);
 
-  /// Etichetă tab: 11 (500 normal, 700 activ).
-  static final TextStyle tabLabel = inter(size: 11, weight: 500);
+  /// Etichetă tab: 11 (500 normal, 700 activ), cu înălțimea „normală” a rândului (TabBar.dc.html
+  /// nu are `line-height`).
+  static final TextStyle tabLabel = inter(size: 11, weight: 500).copyWith(height: interNormalHeight);
 
   /// Eyebrow: 13, 600, MAJUSCULE, ls 0.06em.
   static final TextStyle eyebrow = inter(size: 13, weight: 600, letterSpacingEm: 0.06);

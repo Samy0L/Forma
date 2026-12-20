@@ -10,7 +10,8 @@ enum AppTab { today, plan, progress, community, profile }
 
 /// Bara de navigare (TabBar.dc.html): fundal `bg`, contur sus `line`, padding 6 8,
 /// activ = pastilă `volt` 52×30 sub iconiță + etichetă 700; inactiv = `ink3` 500.
-/// Înălțime 60 + inset-ul sistemului de jos (SafeArea).
+/// Înălțime 60 + inset-ul sistemului de jos (SafeArea); cu textul mărit mult din setările
+/// telefonului, bara crește cât să încapă eticheta.
 class AppTabBar extends StatelessWidget {
   const AppTabBar({super.key, required this.current, required this.onSelected});
 
@@ -41,8 +42,8 @@ class AppTabBar extends StatelessWidget {
           top: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.s8, AppSpacing.s6, AppSpacing.s8, 0),
-            child: SizedBox(
-              height: AppSizes.tabBar - AppSpacing.s6 - 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AppSizes.tabBar - AppSpacing.s6 - 1),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

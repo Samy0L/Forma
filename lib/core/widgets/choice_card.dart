@@ -61,9 +61,10 @@ class ChoiceCard extends StatelessWidget {
 
   Widget _buildNumbered(BuildContext context, bool pressed) {
     final p = context.palette;
+    // 58 în design; cu textul mărit din setările telefonului, cardul crește.
     return Container(
-      height: 58,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16),
+      constraints: const BoxConstraints(minHeight: 58),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s4),
       decoration: BoxDecoration(
         color: pressed ? p.pressedFill : (selected ? p.surface : p.choiceIdle),
         borderRadius: AppRadii.circular(AppRadii.button),

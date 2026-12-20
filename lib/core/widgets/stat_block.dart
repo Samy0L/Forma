@@ -38,8 +38,14 @@ class StatBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final large = size == StatBlockSize.large;
-    final valueStyle = (large ? AppTypography.numberL : AppTypography.numberM).withColor(p.text);
-    final captionStyle = AppTypography.inter(size: large ? 13 : 12).withColor(large ? p.text2 : p.text3);
+    // Cifra mică (cardul din Plan) n-are `line-height` în design: înălțimea „normală” a rândului.
+    final valueStyle = (large
+        ? AppTypography.numberL
+        : AppTypography.numberM.copyWith(height: AppTypography.archivoNormalHeight)).withColor(p.text);
+    // Legendele n-au `line-height` în design (Azi, Plan, Progres): înălțimea „normală” a rândului.
+    final captionStyle = AppTypography.inter(
+      size: large ? 13 : 12,
+    ).copyWith(height: AppTypography.interNormalHeight).withColor(large ? p.text2 : p.text3);
     final valueText = Text.rich(
       TextSpan(
         text: value,
@@ -61,7 +67,10 @@ class StatBlock extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (label != null) ...[
-            Text(label!, style: AppTypography.inter(size: 13).withColor(p.text2)),
+            Text(
+              label!,
+              style: AppTypography.inter(size: 13).copyWith(height: AppTypography.interNormalHeight).withColor(p.text2),
+            ),
             const SizedBox(height: AppSpacing.s4),
           ],
           // Pe coloanele înguste (ecrane de 320) cifra se micșorează în loc să iasă din coloană.

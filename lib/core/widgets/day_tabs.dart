@@ -76,8 +76,9 @@ class _DayTabButton extends StatelessWidget {
     return Pressable.builder(
       onTap: onTap,
       selected: selected,
+      // 48 în design; cu textul mărit din setările telefonului, fila crește.
       builder: (context, pressed) => Container(
-        height: 48,
+        constraints: const BoxConstraints(minHeight: 48),
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s6),
         decoration: BoxDecoration(
@@ -92,13 +93,17 @@ class _DayTabButton extends StatelessWidget {
               tab.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTypography.inter(size: 14, weight: 700).withColor(p.text),
+              // Plan.dc.html nu are `line-height` aici: înălțimea „normală” a rândului.
+              style: AppTypography.inter(
+                size: 14,
+                weight: 700,
+              ).copyWith(height: AppTypography.interNormalHeight).withColor(p.text),
             ),
             Text(
               tab.subtitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTypography.micro.withColor(p.text2),
+              style: AppTypography.micro.copyWith(height: AppTypography.interNormalHeight).withColor(p.text2),
             ),
           ],
         ),
