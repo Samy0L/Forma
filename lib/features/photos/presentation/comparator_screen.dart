@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
+import '../../../core/device/secure_screen.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
@@ -145,30 +146,33 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
     final kind = ref.watch(photoLockKindProvider).value ?? PhotoLockKind.screenLock;
     final frame = ComparatorScreen.frameHeightFor(context);
 
-    return ScreenLayout(
-      footer: access.open
-          ? PrimaryButton.centered(
-              icon: AppIcons.camera,
-              label: l10n.comparatorTakePhotos,
-              onPressed: () => context.push(AppRoutes.monthlyCapture(PhotoAngle.front)),
-            )
-          : PrimaryButton.centered(
+    // Pe Android: fără capturi de ecran și fără imagine în aplicațiile recente.
+    return SecureContent(
+      child: ScreenLayout(
+        footer: access.open
+            ? PrimaryButton.centered(
+                icon: AppIcons.camera,
+                label: l10n.comparatorTakePhotos,
+                onPressed: () => context.push(AppRoutes.monthlyCapture(PhotoAngle.front)),
+              )
+            : PrimaryButton.centered(
+                icon: AppIcons.lock,
+                label: l10n.comparatorUnlock,
+                onPressed: access.busy ? null : () => unawaited(_unlock()),
+              ),
+        children: [
+          ScreenHeader(
+            title: l10n.comparatorTitle,
+            trailing: AppPill(
+              label: l10n.comparatorPrivate,
               icon: AppIcons.lock,
-              label: l10n.comparatorUnlock,
-              onPressed: access.busy ? null : () => unawaited(_unlock()),
+              variant: AppPillVariant.filled,
+              size: AppPillSize.sm,
             ),
-      children: [
-        ScreenHeader(
-          title: l10n.comparatorTitle,
-          trailing: AppPill(
-            label: l10n.comparatorPrivate,
-            icon: AppIcons.lock,
-            variant: AppPillVariant.filled,
-            size: AppPillSize.sm,
           ),
-        ),
-        if (access.open) ..._unlocked(l10n, frame, access) else ..._locked(l10n, frame, kind, access),
-      ],
+          if (access.open) ..._unlocked(l10n, frame, access) else ..._locked(l10n, frame, kind, access),
+        ],
+      ),
     );
   }
 

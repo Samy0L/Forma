@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
+import '../../../core/device/secure_screen.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../core/time/clock.dart';
@@ -177,68 +178,71 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
     final l10n = AppLocalizations.of(context);
     final padding = MediaQuery.paddingOf(context);
     final bottom = math.max(padding.bottom, AppSpacing.s16) + 9;
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: AppPaletteScope.dark(
-        child: ColoredBox(
-          color: AppColors.darkBg,
-          child: ListenableBuilder(
-            listenable: _session,
-            builder: (context, _) {
-              final cameraOn = _session.phase == CameraPhase.ready || _session.phase == CameraPhase.starting;
-              final review = _review;
-              return Stack(
-                children: [
-                  if (review != null)
-                    Positioned.fill(
-                      child: Image.memory(review.bytes, fit: BoxFit.cover, gaplessPlayback: true),
-                    )
-                  else
-                    Positioned.fill(
-                      child: CameraView(
-                        session: _session,
-                        permissionBody: l10n.cameraPermissionPhotosBody,
-                        fallbackLabel: _monthly ? l10n.actionBack : l10n.photosSkip,
-                        onFallback: _monthly ? () => context.pop() : () => context.pushReplacement(AppRoutes.scan),
+    // Pe Android: fără capturi de ecran și fără imagine în aplicațiile recente.
+    return SecureContent(
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: AppPaletteScope.dark(
+          child: ColoredBox(
+            color: AppColors.darkBg,
+            child: ListenableBuilder(
+              listenable: _session,
+              builder: (context, _) {
+                final cameraOn = _session.phase == CameraPhase.ready || _session.phase == CameraPhase.starting;
+                final review = _review;
+                return Stack(
+                  children: [
+                    if (review != null)
+                      Positioned.fill(
+                        child: Image.memory(review.bytes, fit: BoxFit.cover, gaplessPlayback: true),
+                      )
+                    else
+                      Positioned.fill(
+                        child: CameraView(
+                          session: _session,
+                          permissionBody: l10n.cameraPermissionPhotosBody,
+                          fallbackLabel: _monthly ? l10n.actionBack : l10n.photosSkip,
+                          onFallback: _monthly ? () => context.pop() : () => context.pushReplacement(AppRoutes.scan),
+                        ),
                       ),
-                    ),
-                  if (cameraOn || review != null)
-                    Positioned.fill(
-                      child: Column(
-                        children: [
-                          SizedBox(height: padding.top + AppSpacing.s8 + AppSizes.control + AppSpacing.s16),
-                          if (review == null) _hint(l10n),
-                          Expanded(
-                            child: Center(
-                              child: switch ((review, _remaining)) {
-                                (null, final int seconds) => CountdownBadge(seconds: seconds),
-                                (null, null) => ExcludeSemantics(
-                                  child: BodySilhouette(color: AppColors.onDark3, filled: false, width: 150),
-                                ),
-                                _ => const SizedBox.shrink(),
-                              },
+                    if (cameraOn || review != null)
+                      Positioned.fill(
+                        child: Column(
+                          children: [
+                            SizedBox(height: padding.top + AppSpacing.s8 + AppSizes.control + AppSpacing.s16),
+                            if (review == null) _hint(l10n),
+                            Expanded(
+                              child: Center(
+                                child: switch ((review, _remaining)) {
+                                  (null, final int seconds) => CountdownBadge(seconds: seconds),
+                                  (null, null) => ExcludeSemantics(
+                                    child: BodySilhouette(color: AppColors.onDark3, filled: false, width: 150),
+                                  ),
+                                  _ => const SizedBox.shrink(),
+                                },
+                              ),
                             ),
-                          ),
-                          Container(
-                            padding: EdgeInsets.fromLTRB(AppSpacing.s20, AppSpacing.s16, AppSpacing.s20, bottom),
-                            decoration: const BoxDecoration(
-                              color: AppColors.darkBg,
-                              border: Border(top: BorderSide(color: AppColors.scanTrayLine)),
+                            Container(
+                              padding: EdgeInsets.fromLTRB(AppSpacing.s20, AppSpacing.s16, AppSpacing.s20, bottom),
+                              decoration: const BoxDecoration(
+                                color: AppColors.darkBg,
+                                border: Border(top: BorderSide(color: AppColors.scanTrayLine)),
+                              ),
+                              child: review == null ? _controls(l10n) : _reviewActions(l10n),
                             ),
-                            child: review == null ? _controls(l10n) : _reviewActions(l10n),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
+                    Positioned(
+                      left: AppSpacing.s16,
+                      right: AppSpacing.s16,
+                      top: padding.top + AppSpacing.s8,
+                      child: _topBar(l10n, cameraOn || review != null),
                     ),
-                  Positioned(
-                    left: AppSpacing.s16,
-                    right: AppSpacing.s16,
-                    top: padding.top + AppSpacing.s8,
-                    child: _topBar(l10n, cameraOn || review != null),
-                  ),
-                ],
-              );
-            },
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),

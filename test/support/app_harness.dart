@@ -11,6 +11,7 @@ import 'package:forma/app/debug_tools.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/device/keep_screen_on.dart';
+import 'package:forma/core/device/secure_screen.dart';
 import 'package:forma/core/time/clock.dart';
 import 'package:forma/features/onboarding/data/device_access.dart';
 import 'package:forma/features/onboarding/data/mock_equipment_recognizer.dart';
@@ -133,6 +134,21 @@ class FakeKeepScreenOn implements KeepScreenOn {
   Future<void> disable() async => enabled = false;
 }
 
+/// `FLAG_SECURE` controlat din test: ține minte dacă ecranul e protejat.
+class FakeSecureScreen implements SecureScreen {
+  bool enabled = false;
+  int enables = 0;
+
+  @override
+  Future<void> enable() async {
+    enables++;
+    enabled = true;
+  }
+
+  @override
+  Future<void> disable() async => enabled = false;
+}
+
 class TestServices {
   TestServices({SimulatedScanCamera? camera, FakeCameraPermission? permission, FakePhotoPicker? picker})
     : camera = camera ?? SimulatedScanCamera(),
@@ -144,6 +160,7 @@ class TestServices {
   final FakePhotoPicker picker;
   final FakeKeepScreenOn screen = FakeKeepScreenOn();
   final FakePhotoAuthenticator authenticator = FakePhotoAuthenticator();
+  final FakeSecureScreen secureScreen = FakeSecureScreen();
   final MockEquipmentRecognizer recognizer = MockEquipmentRecognizer(latency: Duration.zero);
 }
 
@@ -194,6 +211,7 @@ Future<ProviderContainer> pumpForma(
       // Un isolate nu se termină în timpul fals al testelor de widget.
       photoPreparerProvider.overrideWithValue((bytes) async => preparePhotoSync(bytes)),
       photoAuthenticatorProvider.overrideWithValue(s.authenticator),
+      secureScreenProvider.overrideWithValue(s.secureScreen),
       clockProvider.overrideWithValue(clock ?? () => designNow),
       initialDataLossProvider.overrideWithValue(dataLoss),
       debugToolsEnabledProvider.overrideWithValue(debugTools),
