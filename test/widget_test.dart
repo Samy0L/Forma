@@ -7,18 +7,23 @@ import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/theme/theme.dart';
 import 'package:forma/core/widgets/widgets.dart';
+import 'package:forma/features/photos/presentation/monthly_reminder_sync.dart';
 
+import 'support/app_harness.dart';
 import 'support/touch_targets.dart';
+
+/// Fără notificări reale (pluginul nu există în teste).
+final _noNotifications = reminderNotificationsProvider.overrideWithValue(FakeReminderNotifications());
 
 /// Aplicația pornită direct pe galeria de componente.
 Widget _galleryApp() => ProviderScope(
-  overrides: [initialLocationProvider.overrideWithValue(AppRoutes.gallery)],
+  overrides: [initialLocationProvider.overrideWithValue(AppRoutes.gallery), _noNotifications],
   child: const FormaApp(),
 );
 
 void main() {
   testWidgets('aplicația pornește în română, pe ecranul de bun venit', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: FormaApp()));
+    await tester.pumpWidget(ProviderScope(overrides: [_noNotifications], child: const FormaApp()));
     await tester.pump();
     expect(find.text('ȘTII EXACT CE SĂ FACI ÎN SALĂ.'), findsOneWidget);
     expect(find.text('RO · EN'), findsOneWidget);

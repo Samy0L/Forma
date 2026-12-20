@@ -1,5 +1,6 @@
 import '../../../core/domain/muscle.dart';
 import '../../../core/time/clock.dart';
+import '../../photos/domain/monthly_reminder.dart';
 import '../../plan/domain/exercise.dart';
 import '../../plan/domain/saved_plan.dart';
 import '../../plan/domain/weekday.dart';
@@ -150,7 +151,7 @@ class TodaySummary {
       plannedLast4Weeks: plan.input.days.length * 4,
       next: nextSession(plan, today: today, doneToday: doneDays.contains(today)),
       open: history.open,
-      photoReminder: saved.monthlyReminder ? nextPhotoDay(today) : null,
+      photoReminder: saved.monthlyReminder ? MonthlyReminder.nextPhotoDay(today) : null,
     );
   }
 
@@ -195,9 +196,6 @@ class TodaySummary {
     return null;
   }
 
-  /// 1 ale lunii următoare; azi dacă azi e 1.
-  static DateTime nextPhotoDay(DateTime today) =>
-      today.day == 1 ? today : DateTime(today.year, today.month + 1);
 
   static DateTime _addDays(DateTime date, int days) => DateTime(date.year, date.month, date.day + days);
 }

@@ -1555,5 +1555,58 @@
   "comparatorUnlockFailed": "Nu am putut verifica deblocarea. Încearcă din nou.",
   "comparatorUnlock": "Deblochează",
   "captureSaveFailed": "Poza nu a putut fi salvată. Încearcă din nou.",
+  "comparatorNextPhotos": "Următoarele poze: {date}",
+  "@comparatorNextPhotos": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "comparatorReminderOn": "Îți amintim la {time}, aceeași lumină",
+  "@comparatorReminderOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "comparatorReminderOff": "Reminderul e oprit",
+  "comparatorNotificationsOff": "Notificări oprite",
+  "comparatorNotificationsAllow": "Pornește notificările",
+  "comparatorNotificationsSettings": "Deschide Setările",
+  "comparatorDeleteFailed": "Pozele nu au putut fi șterse. Încearcă din nou.",
+  "reminderOnDay": "Pe 1 ale lunii, la {time}",
+  "@reminderOnDay": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTimeTitle": "Ora",
+  "reminderTimeSubtitle": "Aceeași lumină în fiecare lună",
+  "reminderEarlier": "Mai devreme cu 30 de minute",
+  "reminderLater": "Mai târziu cu 30 de minute",
+  "reminderDeletePhotos": "Șterge toate pozele",
+  "reminderDeletePhotosDetail": "Pozele de start și cele lunare",
+  "deletePhotosTitle": "Ștergi toate pozele?",
+  "deletePhotosBody": "Pozele de start și cele lunare se șterg de pe acest telefon și nu mai pot fi recuperate.",
+  "deletePhotosConfirm": "Șterge pozele",
+  "notificationsExplainTitle": "Reminderul lunar",
+  "notificationsExplainBody": "Pe 1 ale lunii, la {time}, îți amintim să faci pozele, în aceeași lumină. Pentru asta, telefonul îți cere acum voie să-ți trimitem notificări.",
+  "@notificationsExplainBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsExplainAllow": "Permite notificările",
+  "notificationsExplainLater": "Nu acum",
+  "reminderNotificationTitle": "Pozele lunare",
+  "reminderNotificationBody": "Azi e ziua pozelor: față, profil și spate, în aceeași lumină.",
+  "reminderChannelName": "Reminderul pentru poze",
+  "reminderChannelDescription": "Pe 1 ale lunii, la ora aleasă",
   "comparatorTitle": "Înainte / după"
 }

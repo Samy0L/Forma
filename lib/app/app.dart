@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show MaterialApp;
 
 import '../core/theme/theme.dart';
+import '../features/photos/presentation/monthly_reminder_sync.dart';
 import '../l10n/app_localizations.dart';
 import 'app_theme.dart';
 import 'locale_provider.dart';
@@ -15,6 +16,8 @@ class FormaApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(localeProvider);
+    // Reminderele lunare se refac la pornire și după fiecare schimbare din plan.
+    ref.watch(monthlyReminderSyncProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,

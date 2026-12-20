@@ -2755,5 +2755,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureSaveFailed => 'The photo couldn\'t be saved. Try again.';
 
   @override
+  String comparatorNextPhotos(String date) {
+    return 'Next photos: $date';
+  }
+
+  @override
+  String comparatorReminderOn(String time) {
+    return 'We\'ll remind you at $time, same light';
+  }
+
+  @override
+  String get comparatorReminderOff => 'The reminder is off';
+
+  @override
+  String get comparatorNotificationsOff => 'Notifications are off';
+
+  @override
+  String get comparatorNotificationsAllow => 'Turn on notifications';
+
+  @override
+  String get comparatorNotificationsSettings => 'Open Settings';
+
+  @override
+  String get comparatorDeleteFailed =>
+      'The photos couldn\'t be deleted. Try again.';
+
+  @override
+  String reminderOnDay(String time) {
+    return 'On the 1st of each month, at $time';
+  }
+
+  @override
+  String get reminderTimeTitle => 'Time';
+
+  @override
+  String get reminderTimeSubtitle => 'The same light every month';
+
+  @override
+  String get reminderEarlier => '30 minutes earlier';
+
+  @override
+  String get reminderLater => '30 minutes later';
+
+  @override
+  String get reminderDeletePhotos => 'Delete all photos';
+
+  @override
+  String get reminderDeletePhotosDetail => 'Your start and monthly photos';
+
+  @override
+  String get deletePhotosTitle => 'Delete all photos?';
+
+  @override
+  String get deletePhotosBody =>
+      'Your start and monthly photos will be deleted from this phone and can\'t be recovered.';
+
+  @override
+  String get deletePhotosConfirm => 'Delete photos';
+
+  @override
+  String get notificationsExplainTitle => 'Monthly reminder';
+
+  @override
+  String notificationsExplainBody(String time) {
+    return 'On the 1st of each month, at $time, we\'ll remind you to take your photos in the same light. For that, your phone will now ask if we can send you notifications.';
+  }
+
+  @override
+  String get notificationsExplainAllow => 'Allow notifications';
+
+  @override
+  String get notificationsExplainLater => 'Not now';
+
+  @override
+  String get reminderNotificationTitle => 'Monthly photos';
+
+  @override
+  String get reminderNotificationBody =>
+      'It\'s photo day: front, side and back, in the same light.';
+
+  @override
+  String get reminderChannelName => 'Photo reminder';
+
+  @override
+  String get reminderChannelDescription =>
+      'On the 1st of each month, at the time you chose';
+
+  @override
   String get comparatorTitle => 'Before / after';
 }

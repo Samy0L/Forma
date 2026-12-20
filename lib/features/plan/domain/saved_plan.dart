@@ -1,4 +1,5 @@
 import '../../../core/time/clock.dart';
+import '../../photos/domain/monthly_reminder.dart';
 import 'plan_generator.dart';
 import 'plan_replacements.dart';
 import 'weekly_plan.dart';
@@ -14,6 +15,7 @@ class SavedPlan {
     required this.variant,
     required this.startedOn,
     this.monthlyReminder = true,
+    this.reminderTime = ReminderTime.standard,
     this.photosLocalOnly = false,
     this.replacements = PlanReplacements.none,
   });
@@ -26,8 +28,10 @@ class SavedPlan {
   /// Ziua în care a început planul (pentru „Săptămâna n din 8”).
   final DateTime startedOn;
 
-  /// Opțiunile din Poze: reminderul lunar și „doar pe acest telefon”.
+  /// Opțiunile din Poze (și din „Setări reminder” în Comparator): reminderul lunar, ora lui
+  /// și „doar pe acest telefon”.
   final bool monthlyReminder;
+  final ReminderTime reminderTime;
   final bool photosLocalOnly;
 
   /// Exercițiile înlocuite din Înlocuire.
@@ -36,14 +40,22 @@ class SavedPlan {
   /// Planul generat, cu înlocuirile aplicate.
   WeeklyPlan generate() => replacements.apply(PlanGenerator.generate(input, variant: variant));
 
-  SavedPlan withReplacements(PlanReplacements replacements) => SavedPlan(
+  SavedPlan copyWith({
+    bool? monthlyReminder,
+    ReminderTime? reminderTime,
+    bool? photosLocalOnly,
+    PlanReplacements? replacements,
+  }) => SavedPlan(
     input: input,
     variant: variant,
     startedOn: startedOn,
-    monthlyReminder: monthlyReminder,
-    photosLocalOnly: photosLocalOnly,
-    replacements: replacements,
+    monthlyReminder: monthlyReminder ?? this.monthlyReminder,
+    reminderTime: reminderTime ?? this.reminderTime,
+    photosLocalOnly: photosLocalOnly ?? this.photosLocalOnly,
+    replacements: replacements ?? this.replacements,
   );
+
+  SavedPlan withReplacements(PlanReplacements replacements) => copyWith(replacements: replacements);
 
   /// Săptămâna planului în care e [today]: 1 în primele 7 zile, apoi 2… până la
   /// [WeeklyPlan.totalWeeks] (rămâne acolo și după).

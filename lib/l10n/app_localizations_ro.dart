@@ -2761,5 +2761,91 @@ class AppLocalizationsRo extends AppLocalizations {
       'Poza nu a putut fi salvată. Încearcă din nou.';
 
   @override
+  String comparatorNextPhotos(String date) {
+    return 'Următoarele poze: $date';
+  }
+
+  @override
+  String comparatorReminderOn(String time) {
+    return 'Îți amintim la $time, aceeași lumină';
+  }
+
+  @override
+  String get comparatorReminderOff => 'Reminderul e oprit';
+
+  @override
+  String get comparatorNotificationsOff => 'Notificări oprite';
+
+  @override
+  String get comparatorNotificationsAllow => 'Pornește notificările';
+
+  @override
+  String get comparatorNotificationsSettings => 'Deschide Setările';
+
+  @override
+  String get comparatorDeleteFailed =>
+      'Pozele nu au putut fi șterse. Încearcă din nou.';
+
+  @override
+  String reminderOnDay(String time) {
+    return 'Pe 1 ale lunii, la $time';
+  }
+
+  @override
+  String get reminderTimeTitle => 'Ora';
+
+  @override
+  String get reminderTimeSubtitle => 'Aceeași lumină în fiecare lună';
+
+  @override
+  String get reminderEarlier => 'Mai devreme cu 30 de minute';
+
+  @override
+  String get reminderLater => 'Mai târziu cu 30 de minute';
+
+  @override
+  String get reminderDeletePhotos => 'Șterge toate pozele';
+
+  @override
+  String get reminderDeletePhotosDetail => 'Pozele de start și cele lunare';
+
+  @override
+  String get deletePhotosTitle => 'Ștergi toate pozele?';
+
+  @override
+  String get deletePhotosBody =>
+      'Pozele de start și cele lunare se șterg de pe acest telefon și nu mai pot fi recuperate.';
+
+  @override
+  String get deletePhotosConfirm => 'Șterge pozele';
+
+  @override
+  String get notificationsExplainTitle => 'Reminderul lunar';
+
+  @override
+  String notificationsExplainBody(String time) {
+    return 'Pe 1 ale lunii, la $time, îți amintim să faci pozele, în aceeași lumină. Pentru asta, telefonul îți cere acum voie să-ți trimitem notificări.';
+  }
+
+  @override
+  String get notificationsExplainAllow => 'Permite notificările';
+
+  @override
+  String get notificationsExplainLater => 'Nu acum';
+
+  @override
+  String get reminderNotificationTitle => 'Pozele lunare';
+
+  @override
+  String get reminderNotificationBody =>
+      'Azi e ziua pozelor: față, profil și spate, în aceeași lumină.';
+
+  @override
+  String get reminderChannelName => 'Reminderul pentru poze';
+
+  @override
+  String get reminderChannelDescription => 'Pe 1 ale lunii, la ora aleasă';
+
+  @override
   String get comparatorTitle => 'Înainte / după';
 }

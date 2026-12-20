@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +7,7 @@ import 'package:forma/app/app_storage.dart';
 import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/features/photos/data/photo_key_store.dart';
+import 'package:forma/features/photos/domain/monthly_reminder.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/plan/domain/plan_replacements.dart';
@@ -102,6 +104,26 @@ void main() {
     );
     final c = await start();
     expect(c.read(savedPlanProvider)!.replacements.isEmpty, isTrue);
+    expect(c.read(savedPlanProvider)!.reminderTime, ReminderTime.standard);
     expect(c.read(initialDataLossProvider), isFalse);
+  });
+
+  test('un plan din schema 2 primește ora reminderului 09:00 și e rescris în schema 3 la salvare', () async {
+    final file = File('${dir.path}${Platform.pathSeparator}plan.json');
+    await file.writeAsString(
+      '{"schemaVersion": 2, "data": {"input": {"goal": "strength", "level": "some", "sessionLength": "min45", '
+      '"days": ["monday"], "profile": "gym", "equipment": [], "strength": {}, "injuries": []}, '
+      '"variant": 0, "startedOn": "2026-12-14", "monthlyReminder": false, "photosLocalOnly": true, '
+      '"replacements": {"permanent": {}, "nextTime": []}}}',
+    );
+    final c = await start();
+    final plan = c.read(savedPlanProvider)!;
+    expect((plan.monthlyReminder, plan.reminderTime, plan.photosLocalOnly), (false, ReminderTime.standard, true));
+    expect(c.read(initialDataLossProvider), isFalse);
+
+    await c.read(savedPlanProvider.notifier).setPhotoSettings(reminderTime: const ReminderTime(7, 30));
+    final raw = jsonDecode(await file.readAsString()) as Map<String, Object?>;
+    expect(raw['schemaVersion'], 3);
+    expect((raw['data']! as Map<String, Object?>)['reminderTime'], '07:30');
   });
 }

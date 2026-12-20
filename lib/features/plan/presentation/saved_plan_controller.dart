@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../photos/domain/monthly_reminder.dart';
 import '../data/plan_repository.dart';
 import '../domain/plan_replacements.dart';
 import '../domain/saved_plan.dart';
@@ -32,6 +33,15 @@ class SavedPlanController extends Notifier<SavedPlan?> {
     final current = state;
     if (current == null) return;
     await save(current.withReplacements(replacements));
+  }
+
+  /// „Setări reminder” din Comparator: reminderul lunar, ora lui și „doar pe acest telefon”.
+  Future<void> setPhotoSettings({bool? monthlyReminder, ReminderTime? reminderTime, bool? photosLocalOnly}) async {
+    final current = state;
+    if (current == null) return;
+    await save(
+      current.copyWith(monthlyReminder: monthlyReminder, reminderTime: reminderTime, photosLocalOnly: photosLocalOnly),
+    );
   }
 
   Future<void> clear() async {

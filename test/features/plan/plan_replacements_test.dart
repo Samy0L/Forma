@@ -123,7 +123,7 @@ void main() {
     });
   });
 
-  group('salvare (schema 2)', () {
+  group('salvare (înlocuirile, din schema 2)', () {
     final saved = designSavedPlan().withReplacements(
       PlanReplacements.none
           .withPermanent(ExerciseId.machineChestPress, ExerciseId.dumbbellBenchPress)

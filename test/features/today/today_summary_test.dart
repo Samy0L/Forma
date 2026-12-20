@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/domain/muscle.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
+import 'package:forma/features/photos/domain/monthly_reminder.dart';
 import 'package:forma/features/plan/domain/exercise_catalog.dart';
 import 'package:forma/features/plan/domain/saved_plan.dart';
 import 'package:forma/features/plan/domain/weekday.dart';
@@ -115,8 +116,9 @@ void main() {
   });
 
   test('pozele: azi dacă e 1 ale lunii; reminder oprit → nimic', () {
-    expect(TodaySummary.nextPhotoDay(DateTime(2027, 2)), DateTime(2027, 2));
-    expect(TodaySummary.nextPhotoDay(DateTime(2027, 2, 2)), DateTime(2027, 3));
+    expect(MonthlyReminder.nextPhotoDay(DateTime(2027, 2)), DateTime(2027, 2));
+    expect(MonthlyReminder.nextPhotoDay(DateTime(2027, 2, 2)), DateTime(2027, 3));
+    expect(MonthlyReminder.nextPhotoDay(DateTime(2026, 12, 20)), DateTime(2027));
     final off = SavedPlan(input: saved.input, variant: 0, startedOn: saved.startedOn, monthlyReminder: false);
     final summary = compute(savedPlan: off);
     expect(summary.photoReminder, isNull);

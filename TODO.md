@@ -20,6 +20,12 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
   - în comutatorul de aplicații pozele sunt acoperite (siluetele), iar după revenirea din fundal Face ID apare din nou;
   - un iPhone fără cod: pozele se deschid, cu nota „Pune o blocare pe telefon…”;
   - folderul `Application Support/photos/` exclus din backup-ul iCloud (`isExcludedFromBackup`, cod nativ mic). Copiile din backup oricum nu pot fi deschise (cheia e `first_unlock_this_device`, nu trece pe alt telefon), dar ocupă loc și ar reveni ca fișiere ilizibile după o restaurare.
+- [ ] **Permisiunile din `ios/Podfile`** (fișierul apare la primul build pe Mac): `permission_handler` cere permisiunile folosite în `GCC_PREPROCESSOR_DEFINITIONS`, altfel pe iOS dialogul nu apare și starea e mereu „refuzată”. De adăugat `PERMISSION_CAMERA=1` și `PERMISSION_NOTIFICATIONS=1` (și `PERMISSION_LOCATION_WHENINUSE=1` pentru Comunitate). Vezi README-ul `permission_handler`, secțiunea iOS.
+- [ ] **Reminderul lunar pe iPhone** (Etapa 4, pasul 6):
+  - explicația apare după „Salvează și începe”, apoi dialogul sistemului; după „Nu acum”, Comparatorul arată „Notificări oprite”, iar „Pornește notificările” cere dialogul;
+  - după refuz, „Deschide Setările” duce în Setări, iar la revenire cu notificările pornite cardul arată din nou „Îți amintim la 09:00”;
+  - notificarea apare la ora aleasă (de probat cu ora din „Setări reminder” și data telefonului mutată pe 1 ale lunii), și cu aplicația deschisă;
+  - în Setări → Notificări → Forma apare doar după ce s-a cerut permisiunea (nu la pornire).
 
 ## Prioritate mare
 
@@ -40,11 +46,13 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Nume scurte pentru toate exercițiile** (ro și en): acum doar 4 au, iar butonul din Înlocuire spune doar „Înlocuiește” când numele întreg nu încape.
 - [x] **Etapa 4: stocarea criptată a pozelor** (pasul 4): AES-256-GCM, cheia în Keychain / Keystore, micșorate și fără EXIF; pozele de start se salvează la „Salvează și începe”.
 - [x] **Etapa 4, pasul 5: deblocarea pozelor** cu Face ID sau amprentă (codul telefonului ca alternativă) și Comparatorul, cu pozele lunare din „Fă pozele acum”.
-- [ ] **Etapa 4, pasul 6: cardul reminderului din Comparator** („Următoarele poze: 1 ianuarie · Îți amintim la 09:00”, cu „…”): lipsește până există notificarea, ca să nu promită ceva ce nu se întâmplă.
+- [x] **Etapa 4, pasul 6: reminderul lunar** pe 1 ale lunii, la ora aleasă (09:00 implicit): următoarele 12 notificări, refăcute la fiecare pornire și la orice schimbare; cardul din Comparator, cu „Setări reminder” (pornit / oprit, ora din jumătate în jumătate de oră între 06:00 și 22:00, „Doar pe acest telefon”, „Șterge toate pozele”); explicația dinaintea dialogului de notificări, o dată, după „Salvează și începe”.
+- [ ] **Testarea reminderului pe un telefon Android**: dialogul de notificări pe Android 13+ (după explicație); notificarea apare pe 1 ale lunii la ora aleasă (de probat cu data telefonului mutată), cu clopoțelul în bara de stare; rămâne programată după repornirea telefonului; fără alarme exacte poate întârzia câteva minute. În Setări → Aplicații → Forma → Notificări canalul se numește „Reminderul pentru poze”.
+- [ ] **Atingerea notificării deschide Comparatorul** (acum deschide aplicația pe ecranul de pornire, adică Azi, de unde cardul pozelor duce la Comparator).
 - [ ] **Testarea deblocării pe un telefon Android**: amprenta și codul (PIN, model); codul deschis peste aplicație nu trebuie s-o blocheze din nou; după prea multe încercări apare mesajul lor; un telefon fără blocare deschide pozele cu nota. Tot acolo: captura de ecran e refuzată în Comparator și în captura pozelor, dar merge pe Azi și în Progres; în lista aplicațiilor recente Comparatorul apare gol.
 - [x] **Capturile de ecran în Comparator și în captura pozelor corpului (Android)**: blocate cu `FLAG_SECURE` (și imaginea din lista aplicațiilor recente) doar cât e deschis unul dintre aceste ecrane; restul aplicației rămâne normal. Pe iOS capturile nu pot fi blocate; acolo pozele se acoperă cât aplicația nu e în prim-plan.
 - [ ] **Etapa 5: sincronizarea pozelor în cloud** (criptate, cu cheia rămasă pe telefon; nu pentru cine a ales „doar pe acest telefon”). Abia atunci textul de pe Poze poate spune din nou „Criptate pe telefon și în cloud”; acum spune „Criptate pe telefon”.
-- [ ] **Etapa 4: permisiunile de locație și notificări** (cu `permission_handler`), inclusiv reminderul lunar pentru poze.
+- [ ] **Etapa 4: permisiunea de locație** pentru Comunitate (cu `permission_handler`). Cea de notificări e făcută (pasul 6).
 - [ ] **Serviciul real de recunoaștere a aparatelor**, care înlocuiește `MockEquipmentRecognizer` prin `equipmentRecognizerProvider`.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
 - [ ] **Animații reale pentru toate exercițiile** (video cu fundal transparent sau Rive), prin `ExerciseAnimation`. Acum doar împinsul de umeri are manechin animat; celelalte 40 de exerciții au silueta cu mușchii evidențiați (`MuscleSilhouette`). Un clip nou se leagă în `animationFor` din `exercise_player_view.dart` și în `AnimationSource` din `ExerciseMediaCatalog`.

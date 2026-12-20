@@ -12,14 +12,17 @@ bool _isAncestor(RenderObject ancestor, RenderObject node) {
 /// Verifică zonele de atingere vizibile acum (în [list], derulabilă, și în restul ecranului):
 /// minim 44×44, atingerea ajunge la element la
 /// marginile zonei și în centru, iar două zone care nu sunt una în alta nu se suprapun.
-void checkTouchTargets(WidgetTester tester, Finder list, Set<RenderMinTouchTarget> seen) {
+/// [within] limitează verificarea la un strat (ex. o foaie modală, care acoperă ecranul de sub ea).
+void checkTouchTargets(WidgetTester tester, Finder list, Set<RenderMinTouchTarget> seen, {Finder? within}) {
   final listBox = tester.renderObject<RenderBox>(list);
+  final root = within == null ? null : tester.renderObject(within);
   final listRect = listBox.localToGlobal(Offset.zero) & listBox.size;
   final screen = Offset.zero & tester.view.physicalSize / tester.view.devicePixelRatio;
   final zones = <(RenderMinTouchTarget, Rect)>[];
   // `allRenderObjects` întoarce același obiect pentru fiecare element care îl conține.
   for (final box in tester.allRenderObjects.whereType<RenderMinTouchTarget>().toSet()) {
     if (!box.attached || !box.hasSize) continue;
+    if (root != null && !_isAncestor(root, box)) continue;
     final local = box.touchRect;
     final zone = Rect.fromPoints(
       box.localToGlobal(local.topLeft),

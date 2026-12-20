@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/storage/json_document_store.dart';
 import 'package:forma/features/onboarding/domain/onboarding_answers.dart';
+import 'package:forma/features/photos/domain/monthly_reminder.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
 import 'package:forma/features/plan/data/saved_plan_codec.dart';
 import 'package:forma/features/plan/domain/plan_generator.dart';
@@ -47,6 +48,45 @@ void main() {
     test('o valoare necunoscută face documentul nevalid', () {
       final json = SavedPlanCodec.encode(designSaved());
       (json['input']! as Map<String, Object?>)['goal'] = 'fly';
+      expect(() => SavedPlanCodec.decode(json), throwsA(isA<StoreFormatException>()));
+    });
+
+    test('opțiunile pozelor și ora reminderului se salvează (schema 3)', () {
+      final plan = designSavedPlan().copyWith(
+        monthlyReminder: false,
+        reminderTime: const ReminderTime(20, 30),
+        photosLocalOnly: true,
+      );
+      final json = SavedPlanCodec.encode(plan);
+      expect(SavedPlanCodec.schemaVersion, 3);
+      expect(json['reminderTime'], '20:30');
+      expect((json['monthlyReminder'], json['photosLocalOnly']), (false, true));
+      final decoded = SavedPlanCodec.decode(json);
+      expect(decoded.reminderTime, const ReminderTime(20, 30));
+      expect((decoded.monthlyReminder, decoded.photosLocalOnly), (false, true));
+      expect(SavedPlanCodec.encode(decoded.copyWith(monthlyReminder: true))['monthlyReminder'], isTrue);
+      expect(SavedPlanCodec.encode(decoded), json);
+    });
+
+    test('un plan nou are reminderul pornit, la 09:00', () {
+      final plan = designSavedPlan();
+      expect((plan.monthlyReminder, plan.reminderTime), (true, ReminderTime.standard));
+      expect(SavedPlanCodec.encode(plan)['reminderTime'], '09:00');
+    });
+
+    test('migrarea de la schema 2 adaugă ora reminderului: 09:00', () {
+      final v2 = SavedPlanCodec.encode(designSaved())..remove('reminderTime');
+      expect(() => SavedPlanCodec.decode(v2), throwsA(isA<StoreFormatException>()), reason: 'fără migrare');
+      final migrated = SavedPlanCodec.migrations[2]!(v2);
+      expect(SavedPlanCodec.decode(migrated).reminderTime, ReminderTime.standard);
+    });
+
+    test('o oră scrisă greșit face documentul nevalid', () {
+      for (final time in ['9:00', '25:00', '', 'nouă']) {
+        final json = SavedPlanCodec.encode(designSaved())..['reminderTime'] = time;
+        expect(() => SavedPlanCodec.decode(json), throwsA(isA<StoreFormatException>()), reason: time);
+      }
+      final json = SavedPlanCodec.encode(designSaved())..['reminderTime'] = 900;
       expect(() => SavedPlanCodec.decode(json), throwsA(isA<StoreFormatException>()));
     });
   });

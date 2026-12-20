@@ -11,6 +11,7 @@ import 'package:forma/app/debug_tools.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/device/keep_screen_on.dart';
+import 'package:forma/core/device/notification_permission.dart';
 import 'package:forma/core/device/secure_screen.dart';
 import 'package:forma/core/time/clock.dart';
 import 'package:forma/features/onboarding/data/device_access.dart';
@@ -22,6 +23,8 @@ import 'package:forma/features/onboarding/presentation/onboarding_services.dart'
 import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
+import 'package:forma/features/photos/data/reminder_notifications.dart';
+import 'package:forma/features/photos/presentation/monthly_reminder_sync.dart';
 import 'package:forma/features/photos/presentation/photo_providers.dart';
 import 'package:forma/features/photos/presentation/photo_unlock.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
@@ -149,6 +152,53 @@ class FakeSecureScreen implements SecureScreen {
   Future<void> disable() async => enabled = false;
 }
 
+/// Permisiunea de notificări controlată din test.
+class FakeNotificationPermission implements NotificationPermission {
+  FakeNotificationPermission({this.status = NotificationAccess.granted, this.afterRequest = NotificationAccess.granted});
+
+  NotificationAccess status;
+  NotificationAccess afterRequest;
+  int requests = 0;
+  int settingsOpened = 0;
+
+  @override
+  Future<NotificationAccess> check() async => status;
+
+  @override
+  Future<NotificationAccess> request() async {
+    requests++;
+    return status = afterRequest;
+  }
+
+  @override
+  Future<bool> openSettings() async {
+    settingsOpened++;
+    return true;
+  }
+}
+
+/// Notificările reminderului lunar: ține minte ce e programat acum.
+class FakeReminderNotifications implements ReminderNotifications {
+  /// Momentele programate acum (gol = niciun reminder).
+  List<DateTime> scheduled = const [];
+  ReminderTexts? texts;
+  int replaces = 0;
+  int cancels = 0;
+
+  @override
+  Future<void> replace(List<DateTime> moments, ReminderTexts texts) async {
+    replaces++;
+    scheduled = List.unmodifiable(moments);
+    this.texts = texts;
+  }
+
+  @override
+  Future<void> cancel() async {
+    cancels++;
+    scheduled = const [];
+  }
+}
+
 class TestServices {
   TestServices({SimulatedScanCamera? camera, FakeCameraPermission? permission, FakePhotoPicker? picker})
     : camera = camera ?? SimulatedScanCamera(),
@@ -161,6 +211,8 @@ class TestServices {
   final FakeKeepScreenOn screen = FakeKeepScreenOn();
   final FakePhotoAuthenticator authenticator = FakePhotoAuthenticator();
   final FakeSecureScreen secureScreen = FakeSecureScreen();
+  final FakeNotificationPermission notifications = FakeNotificationPermission();
+  final FakeReminderNotifications reminders = FakeReminderNotifications();
   final MockEquipmentRecognizer recognizer = MockEquipmentRecognizer(latency: Duration.zero);
 }
 
@@ -212,6 +264,8 @@ Future<ProviderContainer> pumpForma(
       photoPreparerProvider.overrideWithValue((bytes) async => preparePhotoSync(bytes)),
       photoAuthenticatorProvider.overrideWithValue(s.authenticator),
       secureScreenProvider.overrideWithValue(s.secureScreen),
+      notificationPermissionProvider.overrideWithValue(s.notifications),
+      reminderNotificationsProvider.overrideWithValue(s.reminders),
       clockProvider.overrideWithValue(clock ?? () => designNow),
       initialDataLossProvider.overrideWithValue(dataLoss),
       debugToolsEnabledProvider.overrideWithValue(debugTools),

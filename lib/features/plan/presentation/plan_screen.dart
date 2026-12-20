@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
+import '../../../core/device/notification_permission.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
@@ -10,7 +11,9 @@ import '../../../l10n/app_localizations.dart';
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../onboarding/presentation/onboarding_l10n.dart';
+import '../../photos/domain/monthly_reminder.dart';
 import '../../photos/presentation/photo_providers.dart';
+import '../../photos/presentation/reminder_widgets.dart';
 import '../domain/exercise.dart';
 import '../domain/saved_plan.dart';
 import '../domain/weekly_plan.dart';
@@ -70,9 +73,24 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             photosLocalOnly: answers.photosLocalOnly,
           ),
         );
+    if (answers.monthlyReminder) await _askForNotifications();
     if (!mounted) return;
     setState(() => _saving = _savingPhotos = false);
     context.go(AppRoutes.today);
+  }
+
+  /// Reminderul lunar e pornit: întâi explicația, apoi (dacă vrea) dialogul sistemului. O singură
+  /// dată; dacă permisiunea e deja dată sau refuzată, nu apare nimic (Comparatorul arată starea).
+  Future<void> _askForNotifications() async {
+    final NotificationAccess access;
+    try {
+      access = await ref.read(notificationAccessProvider.future);
+    } on Object {
+      return;
+    }
+    if (access != NotificationAccess.askable || !mounted) return;
+    if (!await showNotificationExplainer(context, ReminderTime.standard) || !mounted) return;
+    await ref.read(notificationAccessProvider.notifier).request();
   }
 
   @override

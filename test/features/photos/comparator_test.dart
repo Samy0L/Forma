@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/core/device/notification_permission.dart';
 import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/onboarding/data/simulated_scan_camera.dart';
 import 'package:forma/features/onboarding/domain/onboarding_answers.dart';
@@ -14,6 +15,7 @@ import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/photos/domain/body_photo.dart';
+import 'package:forma/features/photos/presentation/comparator_screen.dart';
 import 'package:forma/features/photos/presentation/photo_unlock.dart';
 
 import '../../support/app_harness.dart';
@@ -416,15 +418,34 @@ void main() {
   });
 
   group('layout', () {
-    for (final (name, size) in [('390×844', designScreen), ('360×740', Size(360, 740)), ('320×568', smallScreen)]) {
+    setUpAll(loadAppFonts);
+
+    Rect footerButton(WidgetTester tester) =>
+        tester.getRect(find.ancestor(of: find.text('Fă pozele acum'), matching: find.byType(PrimaryButton)));
+
+    double frameHeight(WidgetTester tester) => tester.getSize(find.byType(BeforeAfterSlider)).height;
+
+    /// Bara de stare (sus) și bara de gesturi (jos) ale telefonului.
+    void systemBars(WidgetTester tester, {required double top, double bottom = 0}) {
+      final ratio = tester.view.devicePixelRatio;
+      tester.view.padding = FakeViewPadding(top: top * ratio, bottom: bottom * ratio);
+      addTearDown(tester.view.resetPadding);
+    }
+
+    // Pe ecranele obișnuite butonul de jos încape fără derulare: cadrul se micșorează.
+    for (final (name, size, top, bottom) in [
+      ('390×844', designScreen, 47.0, 34.0),
+      ('360×740', const Size(360, 740), 24.0, 0.0),
+      ('375×667 (iPhone SE)', const Size(375, 667), 20.0, 0.0),
+    ]) {
       testWidgets('zonele de atingere și butonul de jos pe ecran · $name', (tester) async {
+        tester.view.physicalSize = size * tester.view.devicePixelRatio;
+        systemBars(tester, top: top, bottom: bottom);
         await _open(tester, size: size);
         final list = find.byType(Scrollable).first;
         checkTouchTargets(tester, list, <RenderMinTouchTarget>{});
-        final button = tester.getRect(
-          find.ancestor(of: find.text('Fă pozele acum'), matching: find.byType(PrimaryButton)),
-        );
-        expect(button.bottom, lessThanOrEqualTo(size.height), reason: 'încape fără derulare');
+        expect(footerButton(tester).bottom, lessThanOrEqualTo(size.height - bottom), reason: 'încape fără derulare');
+        expect(frameHeight(tester), inInclusiveRange(ComparatorScreen.minFrameHeight, ComparatorScreen.frameHeight));
         expect(tester.takeException(), isNull);
 
         await tester.drag(find.byType(BeforeAfterSlider), const Offset(-60, 0), kind: PointerDeviceKind.touch);
@@ -433,17 +454,35 @@ void main() {
       });
     }
 
-    testWidgets('cadrul e de 380 pe ecranul din design și se micșorează pe cele mici', (tester) async {
+    testWidgets('pe 320×568 cadrul rămâne de 240 și ecranul se derulează până la buton', (tester) async {
+      tester.view.physicalSize = smallScreen * tester.view.devicePixelRatio;
+      systemBars(tester, top: 20);
+      final c = await _open(tester, size: smallScreen);
+      expect(frameHeight(tester), ComparatorScreen.minFrameHeight);
+      checkTouchTargets(tester, find.byType(Scrollable).first, <RenderMinTouchTarget>{});
+      await tapVisible(tester, find.text('Fă pozele acum'));
+      expect(_path(c), AppRoutes.monthlyCapture(PhotoAngle.front));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('cadrul e de 380 pe ecranul din design; când cardul crește, cadrul scade și butonul rămâne pe ecran', (
+      tester,
+    ) async {
+      const size = Size(360, 740);
       await _open(tester);
-      expect(tester.getSize(find.byType(BeforeAfterSlider)).height, 380);
-      // Fără bara de stare din test: 568 - 16 jos - restul ecranului.
-      await _open(tester, size: smallScreen);
-      expect(tester.getSize(find.byType(BeforeAfterSlider)).height, closeTo(256, 0.5));
-      // iPhone SE cu bara de stare de 20: minimul de 240.
-      tester.view.padding = FakeViewPadding(top: 20 * tester.view.devicePixelRatio);
-      addTearDown(tester.view.resetPadding);
-      await tester.pumpAndSettle();
-      expect(tester.getSize(find.byType(BeforeAfterSlider)).height, 240);
+      expect(frameHeight(tester), ComparatorScreen.frameHeight);
+
+      await _open(tester, size: size);
+      final normal = frameHeight(tester);
+      expect(normal, lessThan(ComparatorScreen.frameHeight));
+
+      // Cu notificările oprite, sub card apare încă un buton: cadrul îi face loc.
+      final services = TestServices();
+      services.notifications.status = NotificationAccess.askable;
+      await _open(tester, size: size, services: services);
+      expect(find.text('Pornește notificările'), findsOneWidget);
+      expect(frameHeight(tester), lessThan(normal));
+      expect(footerButton(tester).bottom, lessThanOrEqualTo(size.height));
     });
   });
 }

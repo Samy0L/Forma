@@ -2,6 +2,7 @@ import '../../../core/storage/json_document_store.dart';
 import '../../../core/storage/json_read.dart';
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/domain/onboarding_answers.dart';
+import '../../photos/domain/monthly_reminder.dart';
 import '../domain/exercise.dart';
 import '../domain/plan_replacements.dart';
 import '../domain/saved_plan.dart';
@@ -17,13 +18,15 @@ abstract final class SavedPlanCodec {
   ///
   /// 1: răspunsurile, varianta, data de start, opțiunile pentru poze.
   /// 2: + înlocuirile (`replacements`).
-  static const int schemaVersion = 2;
+  /// 3: + ora reminderului lunar (`reminderTime`, „HH:mm”); planurile mai vechi primesc 09:00.
+  static const int schemaVersion = 3;
 
   static final Map<int, JsonMigration> migrations = {
     1: (data) => {
       ...data,
       'replacements': {'permanent': <String, Object?>{}, 'nextTime': <Object?>[]},
     },
+    2: (data) => {...data, 'reminderTime': ReminderTime.standard.format()},
   };
 
   static JsonMap encode(SavedPlan plan) => {
@@ -31,6 +34,7 @@ abstract final class SavedPlanCodec {
     'variant': plan.variant,
     'startedOn': formatDate(plan.startedOn),
     'monthlyReminder': plan.monthlyReminder,
+    'reminderTime': plan.reminderTime.format(),
     'photosLocalOnly': plan.photosLocalOnly,
     'replacements': _encodeReplacements(plan.replacements),
   };
@@ -40,9 +44,18 @@ abstract final class SavedPlanCodec {
     variant: json.integer('variant'),
     startedOn: json.date('startedOn'),
     monthlyReminder: json.boolean('monthlyReminder'),
+    reminderTime: _decodeTime(json.string('reminderTime')),
     photosLocalOnly: json.boolean('photosLocalOnly'),
     replacements: _decodeReplacements(json.object('replacements')),
   );
+
+  static ReminderTime _decodeTime(String text) {
+    try {
+      return ReminderTime.parse(text);
+    } on FormatException {
+      throw StoreFormatException('ora reminderului „$text” nu e „HH:mm”');
+    }
+  }
 
   static JsonMap _encodeSwaps(Map<ExerciseId, ExerciseId> swaps) {
     final sorted = [...swaps.entries]..sort((a, b) => a.key.index.compareTo(b.key.index));
