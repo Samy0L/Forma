@@ -10,6 +10,7 @@ export 'buttons.dart';
 export 'camera_controls.dart';
 export 'camera_scene.dart';
 export 'chat.dart';
+export 'chat_composer.dart';
 export 'chip.dart';
 export 'choice_card.dart';
 export 'dashed_box.dart';

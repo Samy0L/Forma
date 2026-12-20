@@ -5,6 +5,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/core/device/approximate_location.dart';
+import 'package:forma/features/community/data/community_settings_repository.dart';
+import 'package:forma/features/community/domain/community_settings.dart';
+import 'package:forma/features/community/domain/zone_code.dart';
+import 'package:forma/features/community/presentation/community_providers.dart';
 import 'package:forma/app/app.dart';
 import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/debug_tools.dart';
@@ -205,6 +210,42 @@ class FakeReminderNotifications implements ReminderNotifications {
   Future<void> showNow(ReminderTexts texts) async => shownNow.add(texts);
 }
 
+/// Locația aproximativă controlată din test: permisiunea și zona (sau eșecul).
+class FakeApproximateLocation implements ApproximateLocation {
+  FakeApproximateLocation({
+    this.status = LocationAccess.askable,
+    this.afterRequest = LocationAccess.granted,
+    this.zone,
+  });
+
+  LocationAccess status;
+  LocationAccess afterRequest;
+
+  /// `null`: telefonul nu dă o poziție.
+  ZoneCode? zone;
+  ZoneLookupFailure failure = ZoneLookupFailure.unavailable;
+  int requests = 0;
+  int settingsOpened = 0;
+
+  @override
+  Future<LocationAccess> check() async => status;
+
+  @override
+  Future<LocationAccess> request() async {
+    requests++;
+    return status = afterRequest;
+  }
+
+  @override
+  Future<ZoneCode> currentZone() async => zone ?? (throw ZoneLookupException(failure));
+
+  @override
+  Future<bool> openSettings() async {
+    settingsOpened++;
+    return true;
+  }
+}
+
 class TestServices {
   TestServices({SimulatedScanCamera? camera, FakeCameraPermission? permission, FakePhotoPicker? picker})
     : camera = camera ?? SimulatedScanCamera(),
@@ -219,6 +260,7 @@ class TestServices {
   final FakeSecureScreen secureScreen = FakeSecureScreen();
   final FakeNotificationPermission notifications = FakeNotificationPermission();
   final FakeReminderNotifications reminders = FakeReminderNotifications();
+  final FakeApproximateLocation location = FakeApproximateLocation(zone: ZoneCode.parse('u82f1'));
   final MockEquipmentRecognizer recognizer = MockEquipmentRecognizer(latency: Duration.zero);
 }
 
@@ -226,6 +268,7 @@ class TestServices {
 /// (linia de scanare stă pe loc, deci `pumpAndSettle` se termină).
 Future<ProviderContainer> pumpForma(
   WidgetTester tester, {
+
   /// `null`: ruta aleasă de aplicație (Azi cu plan salvat, altfel Bun venit).
   String? route,
   Size size = designScreen,
@@ -242,6 +285,8 @@ Future<ProviderContainer> pumpForma(
   Clock? clock,
   bool dataLoss = false,
   bool debugTools = true,
+  CommunitySettings community = CommunitySettings.initial,
+  CommunitySettingsRepository? communityRepository,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -275,6 +320,11 @@ Future<ProviderContainer> pumpForma(
       clockProvider.overrideWithValue(clock ?? () => designNow),
       initialDataLossProvider.overrideWithValue(dataLoss),
       debugToolsEnabledProvider.overrideWithValue(debugTools),
+      approximateLocationProvider.overrideWithValue(s.location),
+      initialCommunitySettingsProvider.overrideWithValue(community),
+      communitySettingsRepositoryProvider.overrideWithValue(
+        communityRepository ?? InMemoryCommunitySettingsRepository(community),
+      ),
     ],
   );
   addTearDown(container.dispose);

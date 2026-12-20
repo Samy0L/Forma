@@ -179,14 +179,41 @@ void main() {
           {'id': 'radu', 'name': 'Radu T.'},
         ],
         'reported': ['a', 'b'],
+        'ageCorrected': false,
+        'resetNotice': false,
       });
       expect(CommunitySettingsCodec.decode(json), settings);
     });
 
     test('setările de la început se scriu fără zonă și fără reguli', () {
       final json = CommunitySettingsCodec.encode(CommunitySettings.initial);
-      expect(json, {'age': 'unanswered', 'blocked': <Object?>[], 'reported': <Object?>[]});
+      expect(json, {
+        'age': 'unanswered',
+        'blocked': <Object?>[],
+        'reported': <Object?>[],
+        'ageCorrected': false,
+        'resetNotice': false,
+      });
       expect(CommunitySettingsCodec.decode(json), CommunitySettings.initial);
+    });
+
+    test('corectura folosită și anunțul resetării se păstrează', () {
+      final settings = const CommunitySettings(age: AgeAnswer.under16).correctAge();
+      expect(CommunitySettingsCodec.decode(CommunitySettingsCodec.encode(settings)), settings);
+      const reset = CommunitySettings.afterReset;
+      expect(CommunitySettingsCodec.decode(CommunitySettingsCodec.encode(reset)).resetNotice, isTrue);
+    });
+
+    test('schema 1 primește fără corectură folosită și fără anunț', () {
+      final migrated = CommunitySettingsCodec.migrations[1]!({
+        'age': 'under16',
+        'blocked': <Object?>[],
+        'reported': <Object?>[],
+      });
+      final settings = CommunitySettingsCodec.decode(migrated);
+      expect(settings.age, AgeAnswer.under16);
+      expect(settings.canCorrectAge, isTrue);
+      expect(settings.resetNotice, isFalse);
     });
 
     test('date nevalide fac documentul stricat', () {

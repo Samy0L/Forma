@@ -11,13 +11,15 @@ import '../../../core/device/notification_permission.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../community/presentation/community_providers.dart';
+import '../../community/presentation/community_sheets.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../photos/presentation/photo_providers.dart';
 import '../../photos/presentation/photo_reminder_sync.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 
-/// Temporar: Comunitate vine în Etapa 4; Profil nu are încă design.
+/// Temporar: Profil nu are încă design. Are deja „Am greșit anul nașterii” (Comunitate).
 class TabPlaceholderScreen extends ConsumerWidget {
   const TabPlaceholderScreen({super.key, required this.tab});
 
@@ -59,6 +61,18 @@ class TabPlaceholderScreen extends ConsumerWidget {
         BrandLogo(name: l10n.appTitle),
         const SizedBox(height: AppSpacing.s24),
         ScreenTitle(title: title, lead: l10n.tabPlaceholderBody),
+        if (tab == AppTab.profile && ref.watch(communitySettingsProvider.select((s) => s.canCorrectAge))) ...[
+          const SizedBox(height: AppSpacing.s24),
+          ListCard(
+            children: [
+              ListRow(
+                title: l10n.communityCorrectAge,
+                trailing: AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3),
+                onTap: () => unawaited(_correctAge(context, ref)),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -88,12 +102,20 @@ Future<void> sendPhotoNotificationNow(WidgetRef ref, AppLocalizations l10n) asyn
   }
 }
 
-/// Șterge planul salvat, istoricul, pozele (și cheia lor) și răspunsurile din onboarding,
+/// Șterge planul salvat, istoricul, pozele (și cheia lor), setările Comunității și răspunsurile din onboarding,
 /// apoi revine la Bun venit.
 Future<void> resetAppData(BuildContext context, WidgetRef ref) async {
   await ref.read(savedPlanProvider.notifier).clear();
   await ref.read(workoutHistoryProvider.notifier).clear();
   await ref.read(photoLibraryProvider.notifier).deleteAll();
+  await ref.read(communitySettingsProvider.notifier).reset();
   ref.invalidate(onboardingProvider);
   if (context.mounted) context.go(AppRoutes.welcome);
+}
+
+/// „Am greșit anul nașterii”, cu confirmare; apoi Comunitatea cere din nou anul.
+Future<void> _correctAge(BuildContext context, WidgetRef ref) async {
+  if (!await showCorrectAgeConfirm(context)) return;
+  await ref.read(communitySettingsProvider.notifier).correctAge();
+  if (context.mounted) context.go(AppRoutes.community);
 }

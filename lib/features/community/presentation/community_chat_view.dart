@@ -1,0 +1,398 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/theme/theme.dart';
+import '../../../core/widgets/widgets.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../workout/presentation/workout_history_controller.dart';
+import '../../plan/presentation/plan_l10n.dart';
+import '../domain/community.dart';
+import '../domain/community_settings.dart';
+import '../domain/workout_share.dart';
+import 'community_l10n.dart';
+import 'community_providers.dart';
+import 'community_screen.dart';
+import 'community_sheets.dart';
+
+/// Chatul grupului (Comunitate.dc.html): antetul cu zona și ⓘ, pastilele grupurilor, nota
+/// „Grup moderat.”, mesajele și bara de scriere.
+class CommunityChatView extends ConsumerStatefulWidget {
+  const CommunityChatView({super.key, required this.zone});
+
+  final CommunityZone zone;
+
+  @override
+  ConsumerState<CommunityChatView> createState() => _CommunityChatViewState();
+}
+
+class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
+  final _text = TextEditingController();
+  final _focus = FocusNode();
+  String? _groupId;
+
+  CommunityGroup get _group {
+    final groups = widget.zone.groups;
+    return groups.firstWhere((g) => g.id == _groupId, orElse: () => groups.first);
+  }
+
+  @override
+  void dispose() {
+    _text.dispose();
+    _focus.dispose();
+    super.dispose();
+  }
+
+  /// Regulile se acceptă înainte de primul mesaj sau de prima partajare.
+  Future<bool> _ensureRules() async {
+    if (ref.read(communitySettingsProvider).canPost) return true;
+    final accepted = await showRulesSheet(context, accept: true);
+    if (accepted) await ref.read(communitySettingsProvider.notifier).acceptRules();
+    return accepted;
+  }
+
+  Future<void> _send() async {
+    final text = _text.text;
+    if (ChatText.normalize(text) == null || !await _ensureRules()) return;
+    await ref.read(chatRepositoryProvider).send(_group.id, text);
+    _text.clear();
+  }
+
+  Future<void> _share() async {
+    final l10n = AppLocalizations.of(context);
+    final share = WorkoutShare.latest(ref.read(workoutHistoryProvider));
+    final title = share?.log.session.label(l10n);
+    final ok = await showShareWorkoutSheet(
+      context,
+      groupName: _group.name,
+      title: title == null ? null : l10n.communityYouFinished(title),
+      subtitle: share == null ? null : activitySubtitle(l10n, exercises: share.exercises, records: share.records),
+    );
+    if (!ok || share == null || title == null || !mounted || !await _ensureRules()) return;
+    await ref
+        .read(chatRepositoryProvider)
+        .shareWorkout(_group.id, title: title, exerciseCount: share.exercises, newRecords: share.records);
+  }
+
+  Future<void> _report(ChatItem item) async {
+    final l10n = AppLocalizations.of(context);
+    unawaited(HapticFeedback.mediumImpact());
+    final choice = await showReportSheet(context, author: item.author);
+    if (!mounted) return;
+    final settings = ref.read(communitySettingsProvider.notifier);
+    switch (choice) {
+      case ReportMessage(:final reason):
+        await settings.report(item, reason);
+        if (mounted) announce(context, l10n.communityReportedAnnounce);
+      case BlockAuthor():
+        if (!await showBlockConfirm(context, member: item.author)) return;
+        await settings.block(item.author);
+        if (mounted) announce(context, l10n.communityBlockedAnnounce(item.author.name));
+      case null:
+        return;
+    }
+  }
+
+  Future<void> _info() async {
+    final settings = ref.read(communitySettingsProvider);
+    final action = await showCommunityInfo(context, zone: widget.zone, settings: settings);
+    if (!mounted) return;
+    final controller = ref.read(communitySettingsProvider.notifier);
+    switch (action) {
+      case CommunityInfoAction.changeZone:
+        final zones = await ref.read(communityDirectoryProvider).choices();
+        if (!mounted) return;
+        final zone = await showCityPicker(context, zones: zones, current: widget.zone.code);
+        if (zone != null) await controller.setZone(zone.code, ZoneSource.manual);
+      case CommunityInfoAction.rules:
+        await showRulesSheet(context);
+      case CommunityInfoAction.blocked:
+        await showBlockedPeople(
+          context,
+          blocked: () => ref.read(communitySettingsProvider).blocked,
+          onUnblock: (member) => controller.unblock(member.id),
+        );
+      case CommunityInfoAction.stopLocation:
+        await controller.clearZone();
+      case null:
+        return;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final group = _group;
+    final items = ref.watch(visibleChatProvider(group.id));
+    final text = _text.text;
+    final normalized = ChatText.normalize(text);
+    final tooLong = normalized == null && text.trim().isNotEmpty;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: ColoredBox(
+        color: p.background,
+        child: SafeArea(
+          bottom: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.pageTabs, AppSpacing.s8, AppSpacing.pageTabs, 0),
+                child: _Header(zone: widget.zone, onInfo: () => unawaited(_info())),
+              ),
+              const SizedBox(height: AppSpacing.s12 - _pillsExtra),
+              _GroupPills(
+                groups: widget.zone.groups,
+                selected: group.id,
+                onSelected: (id) => setState(() => _groupId = id),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.pageTabs,
+                  AppSpacing.s10 - _pillsExtra,
+                  AppSpacing.pageTabs,
+                  0,
+                ),
+                child: const _ModeratedNote(),
+              ),
+              Expanded(
+                child: switch (items) {
+                  AsyncData(value: final list) when list.isEmpty => Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.pageTabs),
+                      child: Text(
+                        l10n.communityEmptyGroup,
+                        textAlign: TextAlign.center,
+                        style: AppTypography.small.withColor(p.text2),
+                      ),
+                    ),
+                  ),
+                  AsyncData(value: final list) => _ChatList(items: list, onReport: _report),
+                  _ => const SizedBox.shrink(),
+                },
+              ),
+              if (tooLong)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.s16, 0, AppSpacing.s16, AppSpacing.s8),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: InlineNote(icon: AppIcons.alert, text: l10n.communityTooLong(ChatText.maxLength)),
+                  ),
+                ),
+              ChatComposer(
+                controller: _text,
+                focusNode: _focus,
+                placeholder: l10n.communityMessagePlaceholder,
+                fieldLabel: l10n.communityMessageLabel,
+                attachLabel: l10n.actionAttach,
+                sendLabel: l10n.actionSend,
+                maxLength: ChatText.maxLength,
+                onAttach: () => unawaited(_share()),
+                onSend: normalized == null ? null : () => unawaited(_send()),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // „Trimite” se activează / dezactivează după text.
+    _text.addListener(() => setState(() {}));
+  }
+}
+
+/// Cât e rândul pastilelor mai înalt decât pastilele (36): zona de atingere are 44.
+const double _pillsExtra = (AppSizes.minTouchTarget - AppSizes.chipMedium) / 2;
+
+/// „COMUNITATE” + ⓘ; „Cluj-Napoca · Mărăști · 128 membri”; „Folosim doar zona aproximativă…”.
+class _Header extends StatelessWidget {
+  const _Header({required this.zone, required this.onInfo});
+
+  final CommunityZone zone;
+  final VoidCallback onInfo;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(
+                  l10n.tabCommunity.toUpperCase(),
+                  style: AppTypography.archivo(size: 36, weight: 850, width: 68, height: 1).withColor(p.text),
+                ),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.s12),
+            AppIconButton(icon: AppIcons.info, semanticLabel: l10n.communityInfo, onPressed: onInfo),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.s8),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 1),
+              child: AppIcon(AppIcons.mapPin, size: 16, color: p.text),
+            ),
+            const SizedBox(width: AppSpacing.s8),
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: zoneName(l10n, zone),
+                      style: AppTypography.inter(size: 14, weight: 600).withColor(p.text),
+                    ),
+                    TextSpan(text: '  ${l10n.communityMembers(zone.members)}'),
+                  ],
+                ),
+                style: AppTypography.inter(size: 14).withColor(p.text2),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Padding(
+          padding: const EdgeInsets.only(left: 24),
+          child: Text(l10n.communityApproximateNote, style: AppTypography.micro.withColor(p.text2)),
+        ),
+      ],
+    );
+  }
+}
+
+/// Pastilele grupurilor, derulabile pe orizontală (`role="tablist"`).
+class _GroupPills extends StatelessWidget {
+  const _GroupPills({required this.groups, required this.selected, required this.onSelected});
+
+  final List<CommunityGroup> groups;
+  final String selected;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      label: l10n.communityGroupsLabel,
+      container: true,
+      child: SizedBox(
+        height: AppSizes.minTouchTarget,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.pageTabs),
+          itemCount: groups.length,
+          separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.s8),
+          itemBuilder: (context, i) => Center(
+            child: AppChip(
+              label: groups[i].name,
+              selected: groups[i].id == selected,
+              role: AppChipRole.tab,
+              onTap: () => onSelected(groups[i].id),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// „Grup moderat. Ține apăsat un mesaj ca să-l raportezi.” pe `track`, rază 12, min. 44.
+class _ModeratedNote extends StatelessWidget {
+  const _ModeratedNote();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    return Container(
+      constraints: const BoxConstraints(minHeight: AppSizes.control),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s6),
+      decoration: BoxDecoration(color: p.track, borderRadius: AppRadii.circular(AppRadii.control)),
+      child: Row(
+        children: [
+          AppIcon(AppIcons.shield, size: 16, color: p.text),
+          const SizedBox(width: AppSpacing.s10),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: l10n.communityModeratedStrong, style: const TextStyle().withWeight(600)),
+                  TextSpan(text: ' ${l10n.communityModeratedText}'),
+                ],
+              ),
+              style: AppTypography.inter(size: 13).withColor(p.text),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Mesajele, de jos în sus: lista pornește de la cel mai nou.
+class _ChatList extends ConsumerWidget {
+  const _ChatList({required this.items, required this.onReport});
+
+  final List<ChatItem> items;
+  final void Function(ChatItem item) onReport;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return ListView.separated(
+      reverse: true,
+      padding: const EdgeInsets.fromLTRB(AppSpacing.pageTabs, AppSpacing.s14, AppSpacing.pageTabs, AppSpacing.s14),
+      itemCount: items.length,
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.s12),
+      itemBuilder: (context, i) {
+        final item = items[items.length - 1 - i];
+        final time = chatTime(l10n, item.sentAt);
+        return KeyedSubtree(
+          key: ValueKey(item.id),
+          child: switch (item) {
+            ChatMessage(mine: true) => Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: ChatBubble.outgoing(text: item.text, time: item.seen ? l10n.communitySentSeen(time) : time),
+            ),
+            ChatMessage() => ChatBubble.incoming(
+              author: item.author.name,
+              initials: item.author.initials,
+              time: time,
+              text: item.text,
+              mentorLabel: item.author.mentor ? l10n.communityMentor.toUpperCase() : null,
+              onLongPress: () => onReport(item),
+            ),
+            ActivityPost() => ActivityCard(
+              initials: item.mine ? l10n.communityYouInitials : item.author.initials,
+              title: activityTitle(l10n, item),
+              subtitle: activitySubtitle(l10n, exercises: item.exerciseCount, records: item.newRecords),
+              actionLabel: l10n.communityCheer(item.bravoCount),
+              actionSelected: item.bravoByMe,
+              actionSemanticLabel: item.mine
+                  ? null
+                  : item.bravoByMe
+                  ? l10n.communityBravoTake(item.author.firstName, item.bravoCount)
+                  : l10n.communityBravoGive(item.author.firstName, item.bravoCount),
+              onAction: item.mine ? null : () => unawaited(ref.read(chatRepositoryProvider).toggleBravo(item.id)),
+              onLongPress: item.mine ? null : () => onReport(item),
+            ),
+          },
+        );
+      },
+    );
+  }
+}

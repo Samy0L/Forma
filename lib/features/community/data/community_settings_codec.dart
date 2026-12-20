@@ -8,7 +8,12 @@ abstract final class CommunitySettingsCodec {
   /// Versiunea schemei documentului `community.json`.
   ///
   /// 1: vârsta, zona și sursa ei, versiunea regulilor acceptate, blocările, raportările.
-  static const int schemaVersion = 1;
+  /// 2: + corectura unică a vârstei (`ageCorrected`) și anunțul resetării (`resetNotice`).
+  static const int schemaVersion = 2;
+
+  static final Map<int, JsonMigration> migrations = {
+    1: (data) => {...data, 'ageCorrected': false, 'resetNotice': false},
+  };
 
   static JsonMap encode(CommunitySettings settings) {
     final zone = settings.zone;
@@ -24,6 +29,8 @@ abstract final class CommunitySettingsCodec {
       ],
       // Sortate, ca fișierul să rămână stabil între salvări.
       'reported': [...settings.reported]..sort(),
+      'ageCorrected': settings.ageCorrected,
+      'resetNotice': settings.resetNotice,
     };
   }
 
@@ -48,6 +55,8 @@ abstract final class CommunitySettingsCodec {
         for (final raw in data.list('reported'))
           raw is String ? raw : throw const StoreFormatException('„reported” conține un id nevalid'),
       },
+      ageCorrected: data.boolean('ageCorrected'),
+      resetNotice: data.boolean('resetNotice'),
     );
   }
 }

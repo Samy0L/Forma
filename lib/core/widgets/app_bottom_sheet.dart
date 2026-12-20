@@ -112,13 +112,15 @@ class AppBottomSheet extends StatelessWidget {
 }
 
 /// Deschide un [AppBottomSheet] fără stilurile Material (fără umbră, fără mâner Material).
-/// Respectă „Reduce Motion”.
+/// Respectă „Reduce Motion”. Foaia acoperă tot ecranul, inclusiv bara de taburi (navigatorul
+/// principal, nu cel al tabului).
 Future<T?> showAppBottomSheet<T>({required BuildContext context, required WidgetBuilder builder}) {
   final reduceMotion = MediaQuery.disableAnimationsOf(context);
   return showModalBottomSheet<T>(
     context: context,
     builder: builder,
     isScrollControlled: true,
+    useRootNavigator: true,
     backgroundColor: AppColors.transparent,
     elevation: 0,
     showDragHandle: false,

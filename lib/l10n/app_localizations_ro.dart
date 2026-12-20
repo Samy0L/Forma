@@ -2878,4 +2878,339 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get comparatorTitle => 'Înainte / după';
+
+  @override
+  String get communityInfo => 'Detalii grup și setări locație';
+
+  @override
+  String communityZoneName(String city, String district) {
+    return '$city · $district';
+  }
+
+  @override
+  String communityMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de membri',
+      few: '$count membri',
+      one: '1 membru',
+    );
+    return '· $_temp0';
+  }
+
+  @override
+  String get communityApproximateNote =>
+      'Folosim doar zona aproximativă, niciodată locația exactă.';
+
+  @override
+  String get communityModeratedStrong => 'Grup moderat.';
+
+  @override
+  String get communityModeratedText =>
+      'Ține apăsat un mesaj ca să-l raportezi.';
+
+  @override
+  String get communityMessagePlaceholder => 'Scrie un mesaj grupului…';
+
+  @override
+  String get communityMessageLabel => 'Mesaj';
+
+  @override
+  String get communityEmptyGroup => 'Niciun mesaj încă. Scrie primul.';
+
+  @override
+  String communityYouFinished(String workout) {
+    return 'Ai terminat $workout';
+  }
+
+  @override
+  String communityExerciseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de exerciții',
+      few: '$count exerciții',
+      one: '1 exercițiu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityRecordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de recorduri noi',
+      few: '$count recorduri noi',
+      one: '1 record nou',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityBravoGive(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bravo',
+      one: '1 bravo',
+    );
+    return 'Spune bravo lui $name. $_temp0 până acum.';
+  }
+
+  @override
+  String communityBravoTake(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bravo',
+      one: '1 bravo',
+    );
+    return 'Retrage bravo-ul pentru $name. $_temp0 până acum.';
+  }
+
+  @override
+  String communityTooLong(int max) {
+    return 'Mesajul e prea lung: cel mult $max de caractere.';
+  }
+
+  @override
+  String get communityReportedAnnounce =>
+      'Mesajul a fost raportat și nu-ți mai apare.';
+
+  @override
+  String communityBlockedAnnounce(String name) {
+    return 'L-ai blocat pe $name.';
+  }
+
+  @override
+  String get communityAgeLead =>
+      'Înainte să intri, spune-ne anul în care te-ai născut. Îl folosim o singură dată, aici pe telefon, și nu-l păstrăm.';
+
+  @override
+  String get communityBirthYear => 'Anul nașterii';
+
+  @override
+  String get communityBirthYearPick => 'Alege anul';
+
+  @override
+  String communityBirthYearChange(String year) {
+    return 'Anul nașterii: $year. Schimbă';
+  }
+
+  @override
+  String get communityClosedLead =>
+      'Comunitatea nu e încă pentru tine. Restul aplicației merge la fel ca până acum: planul, antrenamentele și progresul tău.';
+
+  @override
+  String get communityClosedCorrect =>
+      'Dacă ai ales greșit anul, îl poți corecta o dată din Profil.';
+
+  @override
+  String get communityCorrectAge => 'Am greșit anul nașterii';
+
+  @override
+  String get communityCorrectAgeTitle => 'Corectezi anul?';
+
+  @override
+  String get communityCorrectAgeBody =>
+      'Poți face asta o singură dată. Comunitatea îți va cere din nou anul nașterii.';
+
+  @override
+  String get communityCorrectAgeConfirm => 'Corectează anul';
+
+  @override
+  String get communityResetTitle => 'Setările comunității';
+
+  @override
+  String get communityResetBody =>
+      'Setările comunității au fost resetate. Persoanele blocate anterior trebuie blocate din nou.';
+
+  @override
+  String get communityResetOk => 'Am înțeles';
+
+  @override
+  String get communityIntroLead =>
+      'Antrenează-te alături de oameni din zona ta: întrebări, sfaturi de la mentori și antrenamentele terminate.';
+
+  @override
+  String get communityPrivacyArea =>
+      'Folosim doar zona aproximativă (orașul și cartierul), niciodată locația exactă.';
+
+  @override
+  String get communityPrivacyCode =>
+      'Poziția devine pe loc un cod de zonă de circa 5 km. Coordonatele nu pleacă de pe telefon.';
+
+  @override
+  String get communityPrivacyPhotos =>
+      'Pozele tale de progres nu apar niciodată în comunitate.';
+
+  @override
+  String get communityUseLocation => 'Folosește locația aproximativă';
+
+  @override
+  String get communityChooseCity => 'Aleg orașul';
+
+  @override
+  String get communityLocating => 'Se caută zona…';
+
+  @override
+  String get communityLocationBlocked =>
+      'Locația e oprită pentru Forma. O poți porni din Setări sau poți alege orașul.';
+
+  @override
+  String get communityLocationServiceOff =>
+      'Localizarea telefonului e oprită. Pornește-o din setările telefonului sau alege orașul.';
+
+  @override
+  String get communityLocationFailed =>
+      'Nu am putut afla zona. Încearcă din nou sau alege orașul.';
+
+  @override
+  String get communityNoGroupHere =>
+      'Încă nu există un grup în zona ta. Alege cel mai apropiat oraș din listă.';
+
+  @override
+  String get communityCityPickerTitle => 'Alege orașul';
+
+  @override
+  String get communityRulesTitle => 'Regulile grupului';
+
+  @override
+  String get communityRuleRespect =>
+      'Fii respectuos: fără insulte, hărțuire sau discriminare.';
+
+  @override
+  String get communityRuleNoSpam => 'Fără reclame, spam sau vânzări.';
+
+  @override
+  String get communityRulePrivacy =>
+      'Nu publica date personale, nici ale tale, nici ale altora.';
+
+  @override
+  String get communityRuleHealth =>
+      'Sfaturile din grup nu înlocuiesc un medic sau un antrenor.';
+
+  @override
+  String get communityRuleReport =>
+      'Mesajele care încalcă regulile se pot raporta, iar autorii lor se pot bloca.';
+
+  @override
+  String get communityRulesAcceptLead =>
+      'Înainte de primul mesaj, citește regulile și acceptă-le.';
+
+  @override
+  String get communityRulesAccept => 'Accept regulile';
+
+  @override
+  String get communityInfoTitle => 'Grupul tău';
+
+  @override
+  String get communityInfoZone => 'Zona';
+
+  @override
+  String get communityZoneFromLocation => 'Din locația aproximativă';
+
+  @override
+  String get communityZoneChosen => 'Aleasă de tine';
+
+  @override
+  String get communityChangeZone => 'Schimbă zona';
+
+  @override
+  String get communityBlockedPeople => 'Persoane blocate';
+
+  @override
+  String get communityBlockedNone => 'Nimeni';
+
+  @override
+  String get communityStopLocation => 'Oprește locația';
+
+  @override
+  String get communityStopLocationDetail =>
+      'Zona se șterge de pe telefon. O poți alege din nou oricând.';
+
+  @override
+  String get communityUnblock => 'Deblochează';
+
+  @override
+  String communityUnblockName(String name) {
+    return 'Deblochează pe $name';
+  }
+
+  @override
+  String get communityBlockedEmpty => 'Nu ai blocat pe nimeni.';
+
+  @override
+  String get communityReportTitle => 'Raportează mesajul';
+
+  @override
+  String get communityReportLead => 'Mesajul dispare din conversația ta.';
+
+  @override
+  String get communityReportSpam => 'Spam sau reclamă';
+
+  @override
+  String get communityReportHarassment => 'Hărțuire sau insulte';
+
+  @override
+  String get communityReportInappropriate => 'Conținut nepotrivit';
+
+  @override
+  String get communityReportDangerous => 'Sfat periculos';
+
+  @override
+  String get communityReportOther => 'Altceva';
+
+  @override
+  String get communityReportConfirm => 'Raportează';
+
+  @override
+  String communityBlockName(String name) {
+    return 'Blochează pe $name';
+  }
+
+  @override
+  String communityBlockTitle(String name) {
+    return 'Blochezi pe $name?';
+  }
+
+  @override
+  String get communityBlockBody =>
+      'Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului.';
+
+  @override
+  String get communityBlockConfirm => 'Blochează';
+
+  @override
+  String get communityShareTitle => 'Partajează ultimul antrenament';
+
+  @override
+  String get communityShareLead =>
+      'Grupul vede doar numele antrenamentului, câte exerciții ai făcut și recordurile noi. Fără poze, fără locație.';
+
+  @override
+  String communityShareConfirm(String group) {
+    return 'Partajează în $group';
+  }
+
+  @override
+  String get communityShareNone =>
+      'Termină un antrenament ca să-l poți partaja.';
+
+  @override
+  String communityMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de membri',
+      few: '$count membri',
+      one: '1 membru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityYouInitials => 'Tu';
 }

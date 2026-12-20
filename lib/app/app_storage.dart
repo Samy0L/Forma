@@ -45,13 +45,18 @@ class AppStorage {
   late final JsonDocumentStore history = _store('history', WorkoutHistoryCodec.schemaVersion);
 
   /// Un `community.json` stricat nu e anunțat ca „date pierdute” (planul și antrenamentele sunt
-  /// întregi): Comunitatea cere din nou vârsta și zona. Copia stricată rămâne, ca la celelalte.
+  /// întregi): Comunitatea anunță singură resetarea, la prima deschidere. Copia stricată rămâne.
   late final JsonDocumentStore community = JsonDocumentStore(
     directory: directory,
     name: 'community',
     schemaVersion: CommunitySettingsCodec.schemaVersion,
-    onIssue: (issue) => debugPrint('Forma: $issue'),
+    migrations: CommunitySettingsCodec.migrations,
+    onIssue: (issue) {
+      _communityReset = true;
+      debugPrint('Forma: $issue');
+    },
   );
+  bool _communityReset = false;
 
   JsonDocumentStore _store(String name, int schemaVersion, [Map<int, JsonMigration> migrations = const {}]) =>
       JsonDocumentStore(
@@ -81,7 +86,16 @@ class AppStorage {
     final savedPlan = await planRepository.load();
     final savedHistory = await historyRepository.load();
     final communityRepository = JsonCommunitySettingsRepository(community);
-    final savedCommunity = await communityRepository.load();
+    var savedCommunity = await communityRepository.load();
+    if (_communityReset) {
+      // Salvat imediat: anunțul rămâne până când e văzut, chiar dacă tabul nu e deschis acum.
+      savedCommunity = CommunitySettings.afterReset;
+      try {
+        await communityRepository.save(savedCommunity);
+      } on Object catch (error) {
+        debugPrint('Forma: community.json nu a putut fi rescris: $error');
+      }
+    }
     return [
       planRepositoryProvider.overrideWithValue(planRepository),
       initialSavedPlanProvider.overrideWithValue(savedPlan),

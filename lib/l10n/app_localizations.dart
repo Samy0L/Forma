@@ -4786,6 +4786,486 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Înainte / după'**
   String get comparatorTitle;
+
+  /// No description provided for @communityInfo.
+  ///
+  /// In ro, this message translates to:
+  /// **'Detalii grup și setări locație'**
+  String get communityInfo;
+
+  /// No description provided for @communityZoneName.
+  ///
+  /// In ro, this message translates to:
+  /// **'{city} · {district}'**
+  String communityZoneName(String city, String district);
+
+  /// No description provided for @communityMembers.
+  ///
+  /// In ro, this message translates to:
+  /// **'· {count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}'**
+  String communityMembers(int count);
+
+  /// No description provided for @communityApproximateNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosim doar zona aproximativă, niciodată locația exactă.'**
+  String get communityApproximateNote;
+
+  /// No description provided for @communityModeratedStrong.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grup moderat.'**
+  String get communityModeratedStrong;
+
+  /// No description provided for @communityModeratedText.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ține apăsat un mesaj ca să-l raportezi.'**
+  String get communityModeratedText;
+
+  /// No description provided for @communityMessagePlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie un mesaj grupului…'**
+  String get communityMessagePlaceholder;
+
+  /// No description provided for @communityMessageLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj'**
+  String get communityMessageLabel;
+
+  /// No description provided for @communityEmptyGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun mesaj încă. Scrie primul.'**
+  String get communityEmptyGroup;
+
+  /// No description provided for @communityYouFinished.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai terminat {workout}'**
+  String communityYouFinished(String workout);
+
+  /// No description provided for @communityExerciseCount.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{1 exercițiu} few{{count} exerciții} other{{count} de exerciții}}'**
+  String communityExerciseCount(int count);
+
+  /// No description provided for @communityRecordCount.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{1 record nou} few{{count} recorduri noi} other{{count} de recorduri noi}}'**
+  String communityRecordCount(int count);
+
+  /// No description provided for @communityBravoGive.
+  ///
+  /// In ro, this message translates to:
+  /// **'Spune bravo lui {name}. {count, plural, one{1 bravo} other{{count} bravo}} până acum.'**
+  String communityBravoGive(String name, int count);
+
+  /// No description provided for @communityBravoTake.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retrage bravo-ul pentru {name}. {count, plural, one{1 bravo} other{{count} bravo}} până acum.'**
+  String communityBravoTake(String name, int count);
+
+  /// No description provided for @communityTooLong.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul e prea lung: cel mult {max} de caractere.'**
+  String communityTooLong(int max);
+
+  /// No description provided for @communityReportedAnnounce.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul a fost raportat și nu-ți mai apare.'**
+  String get communityReportedAnnounce;
+
+  /// No description provided for @communityBlockedAnnounce.
+  ///
+  /// In ro, this message translates to:
+  /// **'L-ai blocat pe {name}.'**
+  String communityBlockedAnnounce(String name);
+
+  /// No description provided for @communityAgeLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înainte să intri, spune-ne anul în care te-ai născut. Îl folosim o singură dată, aici pe telefon, și nu-l păstrăm.'**
+  String get communityAgeLead;
+
+  /// No description provided for @communityBirthYear.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anul nașterii'**
+  String get communityBirthYear;
+
+  /// No description provided for @communityBirthYearPick.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege anul'**
+  String get communityBirthYearPick;
+
+  /// No description provided for @communityBirthYearChange.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anul nașterii: {year}. Schimbă'**
+  String communityBirthYearChange(String year);
+
+  /// No description provided for @communityClosedLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Comunitatea nu e încă pentru tine. Restul aplicației merge la fel ca până acum: planul, antrenamentele și progresul tău.'**
+  String get communityClosedLead;
+
+  /// No description provided for @communityClosedCorrect.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dacă ai ales greșit anul, îl poți corecta o dată din Profil.'**
+  String get communityClosedCorrect;
+
+  /// No description provided for @communityCorrectAge.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am greșit anul nașterii'**
+  String get communityCorrectAge;
+
+  /// No description provided for @communityCorrectAgeTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Corectezi anul?'**
+  String get communityCorrectAgeTitle;
+
+  /// No description provided for @communityCorrectAgeBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți face asta o singură dată. Comunitatea îți va cere din nou anul nașterii.'**
+  String get communityCorrectAgeBody;
+
+  /// No description provided for @communityCorrectAgeConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Corectează anul'**
+  String get communityCorrectAgeConfirm;
+
+  /// No description provided for @communityResetTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Setările comunității'**
+  String get communityResetTitle;
+
+  /// No description provided for @communityResetBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Setările comunității au fost resetate. Persoanele blocate anterior trebuie blocate din nou.'**
+  String get communityResetBody;
+
+  /// No description provided for @communityResetOk.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am înțeles'**
+  String get communityResetOk;
+
+  /// No description provided for @communityIntroLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenează-te alături de oameni din zona ta: întrebări, sfaturi de la mentori și antrenamentele terminate.'**
+  String get communityIntroLead;
+
+  /// No description provided for @communityPrivacyArea.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosim doar zona aproximativă (orașul și cartierul), niciodată locația exactă.'**
+  String get communityPrivacyArea;
+
+  /// No description provided for @communityPrivacyCode.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poziția devine pe loc un cod de zonă de circa 5 km. Coordonatele nu pleacă de pe telefon.'**
+  String get communityPrivacyCode;
+
+  /// No description provided for @communityPrivacyPhotos.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele tale de progres nu apar niciodată în comunitate.'**
+  String get communityPrivacyPhotos;
+
+  /// No description provided for @communityUseLocation.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosește locația aproximativă'**
+  String get communityUseLocation;
+
+  /// No description provided for @communityChooseCity.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aleg orașul'**
+  String get communityChooseCity;
+
+  /// No description provided for @communityLocating.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se caută zona…'**
+  String get communityLocating;
+
+  /// No description provided for @communityLocationBlocked.
+  ///
+  /// In ro, this message translates to:
+  /// **'Locația e oprită pentru Forma. O poți porni din Setări sau poți alege orașul.'**
+  String get communityLocationBlocked;
+
+  /// No description provided for @communityLocationServiceOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localizarea telefonului e oprită. Pornește-o din setările telefonului sau alege orașul.'**
+  String get communityLocationServiceOff;
+
+  /// No description provided for @communityLocationFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut afla zona. Încearcă din nou sau alege orașul.'**
+  String get communityLocationFailed;
+
+  /// No description provided for @communityNoGroupHere.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încă nu există un grup în zona ta. Alege cel mai apropiat oraș din listă.'**
+  String get communityNoGroupHere;
+
+  /// No description provided for @communityCityPickerTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege orașul'**
+  String get communityCityPickerTitle;
+
+  /// No description provided for @communityRulesTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Regulile grupului'**
+  String get communityRulesTitle;
+
+  /// No description provided for @communityRuleRespect.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fii respectuos: fără insulte, hărțuire sau discriminare.'**
+  String get communityRuleRespect;
+
+  /// No description provided for @communityRuleNoSpam.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără reclame, spam sau vânzări.'**
+  String get communityRuleNoSpam;
+
+  /// No description provided for @communityRulePrivacy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu publica date personale, nici ale tale, nici ale altora.'**
+  String get communityRulePrivacy;
+
+  /// No description provided for @communityRuleHealth.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sfaturile din grup nu înlocuiesc un medic sau un antrenor.'**
+  String get communityRuleHealth;
+
+  /// No description provided for @communityRuleReport.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajele care încalcă regulile se pot raporta, iar autorii lor se pot bloca.'**
+  String get communityRuleReport;
+
+  /// No description provided for @communityRulesAcceptLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înainte de primul mesaj, citește regulile și acceptă-le.'**
+  String get communityRulesAcceptLead;
+
+  /// No description provided for @communityRulesAccept.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accept regulile'**
+  String get communityRulesAccept;
+
+  /// No description provided for @communityInfoTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul tău'**
+  String get communityInfoTitle;
+
+  /// No description provided for @communityInfoZone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zona'**
+  String get communityInfoZone;
+
+  /// No description provided for @communityZoneFromLocation.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din locația aproximativă'**
+  String get communityZoneFromLocation;
+
+  /// No description provided for @communityZoneChosen.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aleasă de tine'**
+  String get communityZoneChosen;
+
+  /// No description provided for @communityChangeZone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă zona'**
+  String get communityChangeZone;
+
+  /// No description provided for @communityBlockedPeople.
+  ///
+  /// In ro, this message translates to:
+  /// **'Persoane blocate'**
+  String get communityBlockedPeople;
+
+  /// No description provided for @communityBlockedNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nimeni'**
+  String get communityBlockedNone;
+
+  /// No description provided for @communityStopLocation.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprește locația'**
+  String get communityStopLocation;
+
+  /// No description provided for @communityStopLocationDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zona se șterge de pe telefon. O poți alege din nou oricând.'**
+  String get communityStopLocationDetail;
+
+  /// No description provided for @communityUnblock.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deblochează'**
+  String get communityUnblock;
+
+  /// No description provided for @communityUnblockName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deblochează pe {name}'**
+  String communityUnblockName(String name);
+
+  /// No description provided for @communityBlockedEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu ai blocat pe nimeni.'**
+  String get communityBlockedEmpty;
+
+  /// No description provided for @communityReportTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Raportează mesajul'**
+  String get communityReportTitle;
+
+  /// No description provided for @communityReportLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul dispare din conversația ta.'**
+  String get communityReportLead;
+
+  /// No description provided for @communityReportSpam.
+  ///
+  /// In ro, this message translates to:
+  /// **'Spam sau reclamă'**
+  String get communityReportSpam;
+
+  /// No description provided for @communityReportHarassment.
+  ///
+  /// In ro, this message translates to:
+  /// **'Hărțuire sau insulte'**
+  String get communityReportHarassment;
+
+  /// No description provided for @communityReportInappropriate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Conținut nepotrivit'**
+  String get communityReportInappropriate;
+
+  /// No description provided for @communityReportDangerous.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sfat periculos'**
+  String get communityReportDangerous;
+
+  /// No description provided for @communityReportOther.
+  ///
+  /// In ro, this message translates to:
+  /// **'Altceva'**
+  String get communityReportOther;
+
+  /// No description provided for @communityReportConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Raportează'**
+  String get communityReportConfirm;
+
+  /// No description provided for @communityBlockName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Blochează pe {name}'**
+  String communityBlockName(String name);
+
+  /// No description provided for @communityBlockTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Blochezi pe {name}?'**
+  String communityBlockTitle(String name);
+
+  /// No description provided for @communityBlockBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului.'**
+  String get communityBlockBody;
+
+  /// No description provided for @communityBlockConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Blochează'**
+  String get communityBlockConfirm;
+
+  /// No description provided for @communityShareTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Partajează ultimul antrenament'**
+  String get communityShareTitle;
+
+  /// No description provided for @communityShareLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul vede doar numele antrenamentului, câte exerciții ai făcut și recordurile noi. Fără poze, fără locație.'**
+  String get communityShareLead;
+
+  /// No description provided for @communityShareConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Partajează în {group}'**
+  String communityShareConfirm(String group);
+
+  /// No description provided for @communityShareNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Termină un antrenament ca să-l poți partaja.'**
+  String get communityShareNone;
+
+  /// No description provided for @communityMemberCount.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}'**
+  String communityMemberCount(int count);
+
+  /// No description provided for @communityYouInitials.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tu'**
+  String get communityYouInitials;
 }
 
 class _AppLocalizationsDelegate

@@ -2869,4 +2869,322 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comparatorTitle => 'Before / after';
+
+  @override
+  String get communityInfo => 'Group details and location settings';
+
+  @override
+  String communityZoneName(String city, String district) {
+    return '$city · $district';
+  }
+
+  @override
+  String communityMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '· $_temp0';
+  }
+
+  @override
+  String get communityApproximateNote =>
+      'We only use your approximate area, never your exact location.';
+
+  @override
+  String get communityModeratedStrong => 'Moderated group.';
+
+  @override
+  String get communityModeratedText => 'Press and hold a message to report it.';
+
+  @override
+  String get communityMessagePlaceholder => 'Write a message to the group…';
+
+  @override
+  String get communityMessageLabel => 'Message';
+
+  @override
+  String get communityEmptyGroup => 'No messages yet. Be the first to write.';
+
+  @override
+  String communityYouFinished(String workout) {
+    return 'You finished $workout';
+  }
+
+  @override
+  String communityExerciseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exercises',
+      one: '1 exercise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityRecordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new records',
+      one: '1 new record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communityBravoGive(String name, int count) {
+    return 'Give $name kudos. $count so far.';
+  }
+
+  @override
+  String communityBravoTake(String name, int count) {
+    return 'Take back your kudos for $name. $count so far.';
+  }
+
+  @override
+  String communityTooLong(int max) {
+    return 'The message is too long: $max characters at most.';
+  }
+
+  @override
+  String get communityReportedAnnounce =>
+      'The message was reported and is hidden for you.';
+
+  @override
+  String communityBlockedAnnounce(String name) {
+    return 'You blocked $name.';
+  }
+
+  @override
+  String get communityAgeLead =>
+      'Before you join, tell us the year you were born. We use it once, here on your phone, and don\'t keep it.';
+
+  @override
+  String get communityBirthYear => 'Year of birth';
+
+  @override
+  String get communityBirthYearPick => 'Choose the year';
+
+  @override
+  String communityBirthYearChange(String year) {
+    return 'Year of birth: $year. Change';
+  }
+
+  @override
+  String get communityClosedLead =>
+      'Community isn\'t for you yet. The rest of the app works just as before: your plan, workouts and progress.';
+
+  @override
+  String get communityClosedCorrect =>
+      'If you picked the wrong year, you can correct it once from Profile.';
+
+  @override
+  String get communityCorrectAge => 'I picked the wrong birth year';
+
+  @override
+  String get communityCorrectAgeTitle => 'Correct the year?';
+
+  @override
+  String get communityCorrectAgeBody =>
+      'You can only do this once. Community will ask for your year of birth again.';
+
+  @override
+  String get communityCorrectAgeConfirm => 'Correct the year';
+
+  @override
+  String get communityResetTitle => 'Community settings';
+
+  @override
+  String get communityResetBody =>
+      'Your community settings were reset. People you blocked before need to be blocked again.';
+
+  @override
+  String get communityResetOk => 'Got it';
+
+  @override
+  String get communityIntroLead =>
+      'Train alongside people near you: questions, tips from mentors and finished workouts.';
+
+  @override
+  String get communityPrivacyArea =>
+      'We only use your approximate area (city and neighbourhood), never your exact location.';
+
+  @override
+  String get communityPrivacyCode =>
+      'Your position instantly becomes an area code of about 5 km. Coordinates never leave your phone.';
+
+  @override
+  String get communityPrivacyPhotos =>
+      'Your progress photos never appear in the community.';
+
+  @override
+  String get communityUseLocation => 'Use approximate location';
+
+  @override
+  String get communityChooseCity => 'I\'ll choose the city';
+
+  @override
+  String get communityLocating => 'Finding your area…';
+
+  @override
+  String get communityLocationBlocked =>
+      'Location is off for Forma. You can turn it on in Settings or choose the city.';
+
+  @override
+  String get communityLocationServiceOff =>
+      'Your phone\'s location is off. Turn it on in the phone settings or choose the city.';
+
+  @override
+  String get communityLocationFailed =>
+      'We couldn\'t find your area. Try again or choose the city.';
+
+  @override
+  String get communityNoGroupHere =>
+      'There\'s no group in your area yet. Choose the nearest city from the list.';
+
+  @override
+  String get communityCityPickerTitle => 'Choose the city';
+
+  @override
+  String get communityRulesTitle => 'Group rules';
+
+  @override
+  String get communityRuleRespect =>
+      'Be respectful: no insults, harassment or discrimination.';
+
+  @override
+  String get communityRuleNoSpam => 'No ads, spam or selling.';
+
+  @override
+  String get communityRulePrivacy =>
+      'Don\'t post personal details, yours or anyone else\'s.';
+
+  @override
+  String get communityRuleHealth =>
+      'Tips in the group don\'t replace a doctor or a coach.';
+
+  @override
+  String get communityRuleReport =>
+      'Messages that break the rules can be reported and their authors blocked.';
+
+  @override
+  String get communityRulesAcceptLead =>
+      'Before your first message, read the rules and accept them.';
+
+  @override
+  String get communityRulesAccept => 'I accept the rules';
+
+  @override
+  String get communityInfoTitle => 'Your group';
+
+  @override
+  String get communityInfoZone => 'Area';
+
+  @override
+  String get communityZoneFromLocation => 'From your approximate location';
+
+  @override
+  String get communityZoneChosen => 'Chosen by you';
+
+  @override
+  String get communityChangeZone => 'Change area';
+
+  @override
+  String get communityBlockedPeople => 'Blocked people';
+
+  @override
+  String get communityBlockedNone => 'No one';
+
+  @override
+  String get communityStopLocation => 'Stop using location';
+
+  @override
+  String get communityStopLocationDetail =>
+      'The area is removed from your phone. You can choose it again anytime.';
+
+  @override
+  String get communityUnblock => 'Unblock';
+
+  @override
+  String communityUnblockName(String name) {
+    return 'Unblock $name';
+  }
+
+  @override
+  String get communityBlockedEmpty => 'You haven\'t blocked anyone.';
+
+  @override
+  String get communityReportTitle => 'Report message';
+
+  @override
+  String get communityReportLead =>
+      'The message disappears from your conversation.';
+
+  @override
+  String get communityReportSpam => 'Spam or advertising';
+
+  @override
+  String get communityReportHarassment => 'Harassment or insults';
+
+  @override
+  String get communityReportInappropriate => 'Inappropriate content';
+
+  @override
+  String get communityReportDangerous => 'Dangerous advice';
+
+  @override
+  String get communityReportOther => 'Something else';
+
+  @override
+  String get communityReportConfirm => 'Report';
+
+  @override
+  String communityBlockName(String name) {
+    return 'Block $name';
+  }
+
+  @override
+  String communityBlockTitle(String name) {
+    return 'Block $name?';
+  }
+
+  @override
+  String get communityBlockBody =>
+      'You won\'t see their messages or workouts anymore. You can unblock them anytime from the group details.';
+
+  @override
+  String get communityBlockConfirm => 'Block';
+
+  @override
+  String get communityShareTitle => 'Share your last workout';
+
+  @override
+  String get communityShareLead =>
+      'The group only sees the workout name, how many exercises you did and new records. No photos, no location.';
+
+  @override
+  String communityShareConfirm(String group) {
+    return 'Share in $group';
+  }
+
+  @override
+  String get communityShareNone => 'Finish a workout to share it.';
+
+  @override
+  String communityMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityYouInitials => 'You';
 }

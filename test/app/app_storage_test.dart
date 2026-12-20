@@ -120,18 +120,28 @@ void main() {
     expect(text, isNot(contains('23.6')));
   });
 
-  test('un community.json stricat: Comunitatea o ia de la capăt, fără mesajul de date pierdute', () async {
-    final first = await start();
-    await first.read(planRepositoryProvider).save(designSavedPlan());
-    await File('${dir.path}${Platform.pathSeparator}community.json')
-        .writeAsString('{"schemaVersion": 1, "data": {"age": 7}}');
+  test(
+    'un community.json stricat: Comunitatea o ia de la capăt, cu anunțul ei, fără mesajul de date pierdute',
+    () async {
+      final first = await start();
+      await first.read(planRepositoryProvider).save(designSavedPlan());
+      await File('${dir.path}${Platform.pathSeparator}community.json')
+          .writeAsString('{"schemaVersion": 1, "data": {"age": 7}}');
 
-    final c = await start();
-    expect(c.read(savedPlanProvider), isNotNull);
-    expect(c.read(communitySettingsProvider).step, CommunityStep.age);
-    expect(c.read(initialDataLossProvider), isFalse);
-    expect(dir.listSync().map((f) => f.uri.pathSegments.last), contains(startsWith('community.corrupt-')));
-  });
+      final c = await start();
+      expect(c.read(savedPlanProvider), isNotNull);
+      expect(c.read(communitySettingsProvider).step, CommunityStep.age);
+      expect(c.read(communitySettingsProvider).resetNotice, isTrue);
+      expect(c.read(initialDataLossProvider), isFalse);
+
+      // Anunțul rămâne salvat până e văzut, chiar dacă tabul nu e deschis la pornirea asta.
+      final next = await start();
+      expect(next.read(communitySettingsProvider).resetNotice, isTrue);
+      await next.read(communitySettingsProvider.notifier).dismissResetNotice();
+      expect((await start()).read(communitySettingsProvider).resetNotice, isFalse);
+      expect(dir.listSync().map((f) => f.uri.pathSegments.last), contains(startsWith('community.corrupt-')));
+    },
+  );
 
   test('un plan din schema 1 e migrat la pornire', () async {
     await File('${dir.path}${Platform.pathSeparator}plan.json').writeAsString(

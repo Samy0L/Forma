@@ -46,6 +46,18 @@ class CommunitySettingsController extends Notifier<CommunitySettings> {
   /// Răspunsul de la întrebarea despre vârstă.
   Future<void> answerAge(AgeAnswer answer) => _set(state.withAge(answer));
 
+  /// Anul ales în listă: se păstrează doar rezultatul, nu anul.
+  Future<void> answerBirthYear(int year) => answerAge(AgeCheck.fromBirthYear(year, ref.read(clockProvider)()));
+
+  /// „Am greșit anul nașterii” (Profil), o singură dată.
+  Future<void> correctAge() => _set(state.correctAge());
+
+  /// „Resetează datele” (build-urile de test): Comunitatea o ia de la capăt.
+  Future<void> reset() => _set(CommunitySettings.initial);
+
+  /// Anunțul resetării a fost văzut.
+  Future<void> dismissResetNotice() => _set(state.dismissResetNotice());
+
   /// Zona din locația aproximativă (coordonatele devin cod imediat) sau din lista de orașe.
   Future<void> setZone(ZoneCode code, ZoneSource source) => _set(state.withZone(code, source));
 

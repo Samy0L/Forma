@@ -3,16 +3,33 @@ import 'package:flutter/foundation.dart';
 import 'community.dart';
 import 'zone_code.dart';
 
-/// Răspunsul la întrebarea despre vârstă, înainte de primul acces în Comunitate.
+/// Rezultatul întrebării despre vârstă, înainte de primul acces în Comunitate. Anul nașterii
+/// nu se păstrează: doar acest rezultat.
 enum AgeAnswer {
-  /// Nu a răspuns încă: Comunitatea cere confirmarea.
+  /// Nu a răspuns încă: Comunitatea cere anul nașterii.
   unanswered,
 
-  /// A confirmat că are cel puțin 16 ani.
+  /// Din anul nașterii reiese că are cel puțin 16 ani.
   atLeast16,
 
-  /// A spus că are sub 16 ani: tabul rămâne închis (restul aplicației merge normal).
+  /// Din anul nașterii poate avea sub 16 ani: tabul rămâne închis (restul aplicației merge normal).
   under16,
+}
+
+/// Vârsta din anul nașterii, calculată pe telefon.
+abstract final class AgeCheck {
+  static const int minimumAge = 16;
+
+  /// Câți ani înapoi merge lista de ani.
+  static const int oldestAge = 100;
+
+  /// Anii din listă, de la cel curent înapoi. Lista nu arată pragul: are și anii sub 16.
+  static List<int> birthYears(DateTime today) => [for (var age = 0; age <= oldestAge; age++) today.year - age];
+
+  /// Doar cu anul, ziua de naștere nu se știe: contează vârsta cea mai mică posibilă (născut pe
+  /// 31 decembrie). Cine împlinește 16 ani anul acesta intră de la 1 ianuarie anul viitor.
+  static AgeAnswer fromBirthYear(int year, DateTime today) =>
+      today.year - year - 1 >= minimumAge ? AgeAnswer.atLeast16 : AgeAnswer.under16;
 }
 
 /// De unde vine zona: din locația aproximativă sau aleasă din lista de orașe.
@@ -65,6 +82,8 @@ class CommunitySettings {
     this.rulesAccepted,
     this.blocked = const [],
     this.reported = const {},
+    this.ageCorrected = false,
+    this.resetNotice = false,
   });
 
   static const CommunitySettings initial = CommunitySettings();
@@ -84,6 +103,15 @@ class CommunitySettings {
   /// Id-urile mesajelor raportate: nu mai apar pentru utilizator.
   final Set<String> reported;
 
+  /// A folosit deja corectura unică „Am greșit anul nașterii” din Profil.
+  final bool ageCorrected;
+
+  /// `community.json` era stricat și s-a resetat: Comunitatea anunță asta o dată.
+  final bool resetNotice;
+
+  /// „Am greșit anul nașterii” apare în Profil doar cu tabul închis și doar o dată.
+  bool get canCorrectAge => age == AgeAnswer.under16 && !ageCorrected;
+
   CommunityStep get step => switch (age) {
     AgeAnswer.unanswered => CommunityStep.age,
     AgeAnswer.under16 => CommunityStep.closed,
@@ -98,6 +126,14 @@ class CommunitySettings {
   bool isBlocked(String memberId) => blocked.any((b) => b.id == memberId);
 
   CommunitySettings withAge(AgeAnswer answer) => _copy(age: answer);
+
+  /// Corectura unică: Comunitatea cere din nou anul nașterii.
+  CommunitySettings correctAge() => canCorrectAge ? _copy(age: AgeAnswer.unanswered, ageCorrected: true) : this;
+
+  /// Setările de după un `community.json` stricat: de la zero, cu anunțul resetării.
+  static const CommunitySettings afterReset = CommunitySettings(resetNotice: true);
+
+  CommunitySettings dismissResetNotice() => _copy(resetNotice: false);
 
   CommunitySettings withZone(ZoneCode code, ZoneSource source) => _copy(zone: code, zoneSource: source);
 
@@ -128,6 +164,8 @@ class CommunitySettings {
     int? rulesAccepted,
     List<BlockedMember>? blocked,
     Set<String>? reported,
+    bool? ageCorrected,
+    bool? resetNotice,
   }) => CommunitySettings(
     age: age ?? this.age,
     zone: clearZone ? null : zone ?? this.zone,
@@ -135,6 +173,8 @@ class CommunitySettings {
     rulesAccepted: rulesAccepted ?? this.rulesAccepted,
     blocked: blocked ?? this.blocked,
     reported: reported ?? this.reported,
+    ageCorrected: ageCorrected ?? this.ageCorrected,
+    resetNotice: resetNotice ?? this.resetNotice,
   );
 
   @override
@@ -145,11 +185,21 @@ class CommunitySettings {
       other.zoneSource == zoneSource &&
       other.rulesAccepted == rulesAccepted &&
       listEquals(other.blocked, blocked) &&
-      setEquals(other.reported, reported);
+      setEquals(other.reported, reported) &&
+      other.ageCorrected == ageCorrected &&
+      other.resetNotice == resetNotice;
 
   @override
-  int get hashCode =>
-      Object.hash(age, zone, zoneSource, rulesAccepted, Object.hashAll(blocked), Object.hashAllUnordered(reported));
+  int get hashCode => Object.hash(
+    age,
+    zone,
+    zoneSource,
+    rulesAccepted,
+    Object.hashAll(blocked),
+    Object.hashAllUnordered(reported),
+    ageCorrected,
+    resetNotice,
+  );
 }
 
 /// Ce vede utilizatorul din chat.

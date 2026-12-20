@@ -48,6 +48,19 @@ void main() {
     expect(c.read(communitySettingsProvider).step, CommunityStep.chat);
   });
 
+  test('anul nașterii: se salvează doar rezultatul', () async {
+    final c = start();
+    await c.read(communitySettingsProvider.notifier).answerBirthYear(2001);
+    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast16);
+    await c.read(communitySettingsProvider.notifier).correctAge();
+    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast16, reason: 'nimic de corectat');
+    final closed = start();
+    await closed.read(communitySettingsProvider.notifier).answerBirthYear(2012);
+    expect(closed.read(communitySettingsProvider).step, CommunityStep.closed);
+    await closed.read(communitySettingsProvider.notifier).correctAge();
+    expect((await saved.load())?.step, CommunityStep.age);
+  });
+
   test('pornește din setările citite de pe disc', () {
     const initial = CommunitySettings(age: AgeAnswer.under16);
     expect(start(initial).read(communitySettingsProvider).step, CommunityStep.closed);

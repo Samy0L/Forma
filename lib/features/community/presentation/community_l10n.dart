@@ -1,0 +1,36 @@
+import 'package:intl/intl.dart';
+
+import '../../../l10n/app_localizations.dart';
+import '../domain/community.dart';
+
+/// „08:12”.
+String chatTime(AppLocalizations l10n, DateTime moment) => DateFormat.Hm(l10n.localeName).format(moment);
+
+/// „Cluj-Napoca · Mărăști”.
+String zoneName(AppLocalizations l10n, CommunityZone zone) => l10n.communityZoneName(zone.city, zone.district);
+
+/// „Mara a terminat Corp întreg A” / „Ai terminat Corp întreg A”.
+String activityTitle(AppLocalizations l10n, ActivityPost post) => post.mine
+    ? l10n.communityYouFinished(post.workoutTitle)
+    : l10n.communityFinished(post.author.firstName, post.workoutTitle);
+
+/// „6 exerciții · 2 recorduri noi”; fără recorduri, doar exercițiile.
+String activitySubtitle(AppLocalizations l10n, {required int exercises, required int records}) =>
+    [l10n.communityExerciseCount(exercises), if (records > 0) l10n.communityRecordCount(records)].join(' · ');
+
+String reportReasonLabel(AppLocalizations l10n, ReportReason reason) => switch (reason) {
+  ReportReason.spam => l10n.communityReportSpam,
+  ReportReason.harassment => l10n.communityReportHarassment,
+  ReportReason.inappropriate => l10n.communityReportInappropriate,
+  ReportReason.dangerousAdvice => l10n.communityReportDangerous,
+  ReportReason.other => l10n.communityReportOther,
+};
+
+/// Regulile grupului, în ordinea din foaie.
+List<String> communityRules(AppLocalizations l10n) => [
+  l10n.communityRuleRespect,
+  l10n.communityRuleNoSpam,
+  l10n.communityRulePrivacy,
+  l10n.communityRuleHealth,
+  l10n.communityRuleReport,
+];

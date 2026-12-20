@@ -1620,5 +1620,199 @@
   "reminderNotificationBody": "Fă pozele de progres: față, profil și spate, în aceeași lumină.",
   "reminderChannelName": "Reminderul pentru poze",
   "reminderChannelDescription": "Dimineața, în ziua aleasă pentru poze",
-  "comparatorTitle": "Înainte / după"
+  "comparatorTitle": "Înainte / după",
+  "communityInfo": "Detalii grup și setări locație",
+  "communityZoneName": "{city} · {district}",
+  "@communityZoneName": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "district": {
+        "type": "String"
+      }
+    }
+  },
+  "communityMembers": "· {count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
+  "@communityMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityApproximateNote": "Folosim doar zona aproximativă, niciodată locația exactă.",
+  "communityModeratedStrong": "Grup moderat.",
+  "communityModeratedText": "Ține apăsat un mesaj ca să-l raportezi.",
+  "communityMessagePlaceholder": "Scrie un mesaj grupului…",
+  "communityMessageLabel": "Mesaj",
+  "communityEmptyGroup": "Niciun mesaj încă. Scrie primul.",
+  "communityYouFinished": "Ai terminat {workout}",
+  "@communityYouFinished": {
+    "placeholders": {
+      "workout": {
+        "type": "String"
+      }
+    }
+  },
+  "communityExerciseCount": "{count, plural, one{1 exercițiu} few{{count} exerciții} other{{count} de exerciții}}",
+  "@communityExerciseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityRecordCount": "{count, plural, one{1 record nou} few{{count} recorduri noi} other{{count} de recorduri noi}}",
+  "@communityRecordCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityBravoGive": "Spune bravo lui {name}. {count, plural, one{1 bravo} other{{count} bravo}} până acum.",
+  "@communityBravoGive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityBravoTake": "Retrage bravo-ul pentru {name}. {count, plural, one{1 bravo} other{{count} bravo}} până acum.",
+  "@communityBravoTake": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityTooLong": "Mesajul e prea lung: cel mult {max} de caractere.",
+  "@communityTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "communityReportedAnnounce": "Mesajul a fost raportat și nu-ți mai apare.",
+  "communityBlockedAnnounce": "L-ai blocat pe {name}.",
+  "@communityBlockedAnnounce": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communityAgeLead": "Înainte să intri, spune-ne anul în care te-ai născut. Îl folosim o singură dată, aici pe telefon, și nu-l păstrăm.",
+  "communityBirthYear": "Anul nașterii",
+  "communityBirthYearPick": "Alege anul",
+  "communityBirthYearChange": "Anul nașterii: {year}. Schimbă",
+  "@communityBirthYearChange": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "communityClosedLead": "Comunitatea nu e încă pentru tine. Restul aplicației merge la fel ca până acum: planul, antrenamentele și progresul tău.",
+  "communityClosedCorrect": "Dacă ai ales greșit anul, îl poți corecta o dată din Profil.",
+  "communityCorrectAge": "Am greșit anul nașterii",
+  "communityCorrectAgeTitle": "Corectezi anul?",
+  "communityCorrectAgeBody": "Poți face asta o singură dată. Comunitatea îți va cere din nou anul nașterii.",
+  "communityCorrectAgeConfirm": "Corectează anul",
+  "communityResetTitle": "Setările comunității",
+  "communityResetBody": "Setările comunității au fost resetate. Persoanele blocate anterior trebuie blocate din nou.",
+  "communityResetOk": "Am înțeles",
+  "communityIntroLead": "Antrenează-te alături de oameni din zona ta: întrebări, sfaturi de la mentori și antrenamentele terminate.",
+  "communityPrivacyArea": "Folosim doar zona aproximativă (orașul și cartierul), niciodată locația exactă.",
+  "communityPrivacyCode": "Poziția devine pe loc un cod de zonă de circa 5 km. Coordonatele nu pleacă de pe telefon.",
+  "communityPrivacyPhotos": "Pozele tale de progres nu apar niciodată în comunitate.",
+  "communityUseLocation": "Folosește locația aproximativă",
+  "communityChooseCity": "Aleg orașul",
+  "communityLocating": "Se caută zona…",
+  "communityLocationBlocked": "Locația e oprită pentru Forma. O poți porni din Setări sau poți alege orașul.",
+  "communityLocationServiceOff": "Localizarea telefonului e oprită. Pornește-o din setările telefonului sau alege orașul.",
+  "communityLocationFailed": "Nu am putut afla zona. Încearcă din nou sau alege orașul.",
+  "communityNoGroupHere": "Încă nu există un grup în zona ta. Alege cel mai apropiat oraș din listă.",
+  "communityCityPickerTitle": "Alege orașul",
+  "communityRulesTitle": "Regulile grupului",
+  "communityRuleRespect": "Fii respectuos: fără insulte, hărțuire sau discriminare.",
+  "communityRuleNoSpam": "Fără reclame, spam sau vânzări.",
+  "communityRulePrivacy": "Nu publica date personale, nici ale tale, nici ale altora.",
+  "communityRuleHealth": "Sfaturile din grup nu înlocuiesc un medic sau un antrenor.",
+  "communityRuleReport": "Mesajele care încalcă regulile se pot raporta, iar autorii lor se pot bloca.",
+  "communityRulesAcceptLead": "Înainte de primul mesaj, citește regulile și acceptă-le.",
+  "communityRulesAccept": "Accept regulile",
+  "communityInfoTitle": "Grupul tău",
+  "communityInfoZone": "Zona",
+  "communityZoneFromLocation": "Din locația aproximativă",
+  "communityZoneChosen": "Aleasă de tine",
+  "communityChangeZone": "Schimbă zona",
+  "communityBlockedPeople": "Persoane blocate",
+  "communityBlockedNone": "Nimeni",
+  "communityStopLocation": "Oprește locația",
+  "communityStopLocationDetail": "Zona se șterge de pe telefon. O poți alege din nou oricând.",
+  "communityUnblock": "Deblochează",
+  "communityUnblockName": "Deblochează pe {name}",
+  "@communityUnblockName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communityBlockedEmpty": "Nu ai blocat pe nimeni.",
+  "communityReportTitle": "Raportează mesajul",
+  "communityReportLead": "Mesajul dispare din conversația ta.",
+  "communityReportSpam": "Spam sau reclamă",
+  "communityReportHarassment": "Hărțuire sau insulte",
+  "communityReportInappropriate": "Conținut nepotrivit",
+  "communityReportDangerous": "Sfat periculos",
+  "communityReportOther": "Altceva",
+  "communityReportConfirm": "Raportează",
+  "communityBlockName": "Blochează pe {name}",
+  "@communityBlockName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communityBlockTitle": "Blochezi pe {name}?",
+  "@communityBlockTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communityBlockBody": "Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului.",
+  "communityBlockConfirm": "Blochează",
+  "communityShareTitle": "Partajează ultimul antrenament",
+  "communityShareLead": "Grupul vede doar numele antrenamentului, câte exerciții ai făcut și recordurile noi. Fără poze, fără locație.",
+  "communityShareConfirm": "Partajează în {group}",
+  "@communityShareConfirm": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "communityShareNone": "Termină un antrenament ca să-l poți partaja.",
+  "communityMemberCount": "{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
+  "@communityMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityYouInitials": "Tu"
 }

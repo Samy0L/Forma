@@ -9,6 +9,52 @@ void main() {
   final designChat = CommunityTestData.seed(CommunityTestData.designGroupId, DateTime(2026, 12, 20, 10));
   List<String> ids(List<ChatItem> items) => [for (final i in items) i.id];
 
+  group('anul nașterii', () {
+    final today = DateTime(2026, 12, 20);
+
+    test('lista are anii de la cel curent înapoi, inclusiv cei sub prag', () {
+      final years = AgeCheck.birthYears(today);
+      expect(years.first, 2026);
+      expect(years.last, 2026 - AgeCheck.oldestAge);
+      expect(years, contains(2015));
+    });
+
+    test('doar cu anul contează vârsta cea mai mică posibilă', () {
+      expect(AgeCheck.fromBirthYear(2009, today), AgeAnswer.atLeast16);
+      expect(AgeCheck.fromBirthYear(1990, today), AgeAnswer.atLeast16);
+      // Născut în 2010: poate avea încă 15 ani (dacă e născut pe 31 decembrie).
+      expect(AgeCheck.fromBirthYear(2010, today), AgeAnswer.under16);
+      expect(AgeCheck.fromBirthYear(2010, DateTime(2027, 1, 1)), AgeAnswer.atLeast16);
+      expect(AgeCheck.fromBirthYear(2026, today), AgeAnswer.under16);
+    });
+  });
+
+  group('corectura unică', () {
+    test('cu tabul închis, „Am greșit anul nașterii” readuce întrebarea, o singură dată', () {
+      const closed = CommunitySettings(age: AgeAnswer.under16);
+      expect(closed.canCorrectAge, isTrue);
+      final corrected = closed.correctAge();
+      expect(corrected.step, CommunityStep.age);
+      expect(corrected.ageCorrected, isTrue);
+      final again = corrected.withAge(AgeAnswer.under16);
+      expect(again.step, CommunityStep.closed);
+      expect(again.canCorrectAge, isFalse);
+      expect(again.correctAge(), again);
+    });
+
+    test('cu 16+ sau fără răspuns nu e nimic de corectat', () {
+      expect(CommunitySettings.initial.canCorrectAge, isFalse);
+      expect(CommunitySettings.initial.withAge(AgeAnswer.atLeast16).canCorrectAge, isFalse);
+    });
+  });
+
+  test('anunțul resetării apare o dată', () {
+    const reset = CommunitySettings.afterReset;
+    expect(reset.resetNotice, isTrue);
+    expect(reset.step, CommunityStep.age);
+    expect(reset.dismissResetNotice(), CommunitySettings.initial);
+  });
+
   group('confirmarea vârstei', () {
     test('la început Comunitatea cere vârsta și nu se poate scrie', () {
       const s = CommunitySettings.initial;

@@ -38,7 +38,8 @@ class ChatAvatar extends StatelessWidget {
 ///   rază 4 16 16 16.
 /// - [ChatBubble.outgoing]: aliniat la dreapta, max 260, bulă `ink`, rază 16 4 16 16, meta dedesubt.
 ///
-/// [onLongPress] deschide raportarea („Ține apăsat un mesaj ca să-l raportezi”).
+/// [onLongPress] deschide raportarea („Ține apăsat un mesaj ca să-l raportezi”). Fără el,
+/// mesajul nu e o zonă apăsabilă (nici pentru cititorul de ecran).
 class ChatBubble extends StatelessWidget {
   const ChatBubble.incoming({
     super.key,
@@ -76,12 +77,12 @@ class ChatBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final bubbleText = AppTypography.small;
+    Widget pressable(Widget child) => onLongPress == null
+        ? MergeSemantics(child: child)
+        : Pressable(onLongPress: onLongPress, isButton: false, dimWhenDisabled: false, child: child);
     if (_outgoing) {
-      return Pressable(
-        onLongPress: onLongPress,
-        isButton: false,
-        dimWhenDisabled: false,
-        child: Column(
+      return pressable(
+        Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             ConstrainedBox(
@@ -106,11 +107,8 @@ class ChatBubble extends StatelessWidget {
         ),
       );
     }
-    return Pressable(
-      onLongPress: onLongPress,
-      isButton: false,
-      dimWhenDisabled: false,
-      child: Row(
+    return pressable(
+      Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ChatAvatar(initials: initials!, highlighted: mentorLabel != null),
@@ -172,6 +170,8 @@ class ActivityCard extends StatelessWidget {
     required this.actionLabel,
     required this.onAction,
     this.actionSemanticLabel,
+    this.actionSelected = false,
+    this.onLongPress,
   });
 
   final String initials;
@@ -181,10 +181,16 @@ class ActivityCard extends StatelessWidget {
   final VoidCallback? onAction;
   final String? actionSemanticLabel;
 
+  /// „Bravo” dat de utilizator: butonul devine plin (`ink`, ca un chip selectat).
+  final bool actionSelected;
+
+  /// Raportarea, ca la mesaje.
+  final VoidCallback? onLongPress;
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return Row(
+    final card = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ChatAvatar(initials: initials),
@@ -224,16 +230,22 @@ class ActivityCard extends StatelessWidget {
                 Pressable.builder(
                   onTap: onAction,
                   semanticLabel: actionSemanticLabel,
+                  toggled: onAction == null ? null : actionSelected,
+                  excludeChildSemantics: actionSemanticLabel != null,
+                  feedback: actionSelected ? PressFeedback.fade : PressFeedback.none,
                   builder: (context, pressed) => Container(
                     height: AppSizes.chipMedium,
                     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: pressed ? p.pressedFill : null,
-                      border: Border.all(color: p.chipLine),
+                      color: actionSelected ? p.selectedFill : (pressed ? p.pressedFill : null),
+                      border: Border.all(color: actionSelected ? p.selectedFill : p.chipLine),
                       borderRadius: AppRadii.circular(AppRadii.innerLarge),
                     ),
-                    child: Text(actionLabel, style: AppTypography.captionStrong.withColor(p.text)),
+                    child: Text(
+                      actionLabel,
+                      style: AppTypography.captionStrong.withColor(actionSelected ? p.onSelectedFill : p.text),
+                    ),
                   ),
                 ),
               ],
@@ -242,5 +254,7 @@ class ActivityCard extends StatelessWidget {
         ),
       ],
     );
+    if (onLongPress == null) return card;
+    return Pressable(onLongPress: onLongPress, isButton: false, dimWhenDisabled: false, child: card);
   }
 }

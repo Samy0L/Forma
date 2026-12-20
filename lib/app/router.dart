@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/time/clock.dart';
 import '../core/widgets/widgets.dart' show AppTab;
+import '../features/community/presentation/community_screen.dart';
 import '../features/exercise/presentation/exercise_screen.dart';
 import '../features/gallery/presentation/component_gallery_screen.dart';
 import '../features/onboarding/domain/onboarding_answers.dart';
@@ -206,5 +207,6 @@ Widget _tabScreen(AppTab tab) => switch (tab) {
   AppTab.today => const TodayScreen(),
   AppTab.plan => const PlanScreen(mode: PlanScreenMode.tab),
   AppTab.progress => const ProgressScreen(),
-  AppTab.community || AppTab.profile => TabPlaceholderScreen(tab: tab),
+  AppTab.community => const CommunityScreen(),
+  AppTab.profile => TabPlaceholderScreen(tab: tab),
 };
