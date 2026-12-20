@@ -1191,6 +1191,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get debugResetData => 'Resetează datele (versiunea de test)';
 
   @override
+  String get debugSendPhotoNotification => 'Trimite notificarea pozelor acum';
+
+  @override
   String get dataLossNotice =>
       'Nu am putut citi datele salvate, așa că am pornit de la zero.';
 
@@ -2857,7 +2860,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get reminderNotificationBody =>
-      'Față, profil și spate, în aceeași lumină ca data trecută.';
+      'Fă pozele de progres: față, profil și spate, în aceeași lumină.';
 
   @override
   String get reminderChannelName => 'Reminderul pentru poze';

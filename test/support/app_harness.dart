@@ -185,6 +185,9 @@ class FakeReminderNotifications implements ReminderNotifications {
   int replaces = 0;
   int cancels = 0;
 
+  /// Textele notificărilor arătate pe loc („Trimite notificarea pozelor acum”).
+  final List<ReminderTexts> shownNow = [];
+
   @override
   Future<void> replace(List<DateTime> moments, ReminderTexts texts) async {
     replaces++;
@@ -197,6 +200,9 @@ class FakeReminderNotifications implements ReminderNotifications {
     cancels++;
     scheduled = const [];
   }
+
+  @override
+  Future<void> showNow(ReminderTexts texts) async => shownNow.add(texts);
 }
 
 class TestServices {

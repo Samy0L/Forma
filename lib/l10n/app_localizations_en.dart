@@ -1185,6 +1185,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get debugResetData => 'Reset data (test build)';
 
   @override
+  String get debugSendPhotoNotification => 'Send the photo notification now';
+
+  @override
   String get dataLossNotice =>
       'We couldn\'t read your saved data, so we started from scratch.';
 
@@ -2849,7 +2852,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderNotificationBody =>
-      'Front, side and back, in the same light as last time.';
+      'Take your progress photos: front, side and back, in the same light.';
 
   @override
   String get reminderChannelName => 'Photo reminder';

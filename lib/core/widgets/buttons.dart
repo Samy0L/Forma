@@ -232,10 +232,19 @@ class CompactButton extends StatelessWidget {
 /// Link fără fundal („Am deja cont”, „Sari peste, poate mai târziu”, „Vezi exercițiile”).
 /// Apăsat: opacitate 85%.
 class GhostLink extends StatelessWidget {
-  const GhostLink({super.key, required this.label, required this.onPressed, this.compact = false});
+  const GhostLink({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.compact = false,
+    this.destructive = false,
+  });
 
   final String label;
   final VoidCallback? onPressed;
+
+  /// Acțiune ireversibilă (ex. „Șterge pozele”): text [AppColors.danger]. Doar pe fundal deschis.
+  final bool destructive;
 
   /// Text 14 (cardul „Azi”); altfel 15. Ambele au 44 de înălțime: în design varianta
   /// compactă are 40, dar zona de atingere nu coboară sub 44.
@@ -254,7 +263,7 @@ class GhostLink extends StatelessWidget {
             style: AppTypography.inter(
               size: compact ? 14 : 15,
               weight: 600,
-            ).withColor(context.palette.text),
+            ).withColor(destructive ? AppColors.danger : context.palette.text),
           ),
         ),
       ),

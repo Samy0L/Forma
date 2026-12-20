@@ -67,7 +67,7 @@ void main() {
     expect(services.reminders.scheduled, every(DateTime(2027, 1, 11)));
     expect(services.reminders.replaces, 1);
     expect(services.reminders.texts?.title, 'Ziua pozelor');
-    expect(services.reminders.texts?.body, 'Față, profil și spate, în aceeași lumină ca data trecută.');
+    expect(services.reminders.texts?.body, 'Fă pozele de progres: față, profil și spate, în aceeași lumină.');
     expect(services.reminders.texts?.channelName, 'Reminderul pentru poze');
   });
 

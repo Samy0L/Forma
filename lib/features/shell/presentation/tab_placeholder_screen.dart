@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,11 +7,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/debug_tools.dart';
 import '../../../app/router.dart';
+import '../../../core/device/notification_permission.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../photos/presentation/photo_providers.dart';
+import '../../photos/presentation/photo_reminder_sync.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 
@@ -31,12 +35,24 @@ class TabPlaceholderScreen extends ConsumerWidget {
     };
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
-      // Doar în build-urile de test: refacerea onboarding-ului fără ștergerea datelor din Setări.
+      // Doar în build-urile de test: notificarea pozelor pe loc și refacerea onboarding-ului fără
+      // ștergerea datelor din Setări.
       footer: kDebugMode && tab == AppTab.profile && ref.watch(debugToolsEnabledProvider)
-          ? SecondaryButton(
-              label: l10n.debugResetData,
-              variant: SecondaryButtonVariant.subtle,
-              onPressed: () => resetAppData(context, ref),
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SecondaryButton(
+                  label: l10n.debugSendPhotoNotification,
+                  variant: SecondaryButtonVariant.subtle,
+                  onPressed: () => unawaited(sendPhotoNotificationNow(ref, l10n)),
+                ),
+                const SizedBox(height: AppSpacing.s8),
+                SecondaryButton(
+                  label: l10n.debugResetData,
+                  variant: SecondaryButtonVariant.subtle,
+                  onPressed: () => resetAppData(context, ref),
+                ),
+              ],
             )
           : null,
       children: [
@@ -44,6 +60,30 @@ class TabPlaceholderScreen extends ConsumerWidget {
         const SizedBox(height: AppSpacing.s24),
         ScreenTitle(title: title, lead: l10n.tabPlaceholderBody),
       ],
+    );
+  }
+}
+
+/// Arată notificarea pozelor acum, cu textele din [l10n]. Dacă permisiunea încă se poate cere,
+/// apare întâi dialogul sistemului; dacă a fost refuzată, se deschid Setările aplicației.
+Future<void> sendPhotoNotificationNow(WidgetRef ref, AppLocalizations l10n) async {
+  final access = ref.read(notificationAccessProvider.notifier);
+  try {
+    await access.requestIfAskable();
+    final current = await ref.read(notificationAccessProvider.future);
+    if (current == NotificationAccess.blocked) {
+      await access.openSettings();
+      return;
+    }
+    await ref.read(reminderNotificationsProvider).showNow(reminderTexts(l10n));
+  } on Object catch (error, stack) {
+    FlutterError.reportError(
+      FlutterErrorDetails(
+        exception: error,
+        stack: stack,
+        library: 'forma',
+        context: ErrorDescription('notificarea pozelor de test'),
+      ),
     );
   }
 }

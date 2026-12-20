@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -58,5 +59,17 @@ void main() {
       expect(AppPalette.dark.selectedFill, AppColors.volt);
       expect(AppPalette.dark.onSelectedFill, AppColors.ink);
     });
+  });
+
+  test('danger (#B3261E): contrast de cel puțin 4,5:1 pe fundalurile deschise ale foilor', () {
+    double contrast(Color a, Color b) {
+      final (la, lb) = (a.computeLuminance(), b.computeLuminance());
+      return (max(la, lb) + 0.05) / (min(la, lb) + 0.05);
+    }
+
+    expect(AppColors.danger, const Color(0xFFB3261E));
+    for (final background in [AppColors.bg, AppColors.surface, AppColors.pressed]) {
+      expect(contrast(AppColors.danger, background), greaterThanOrEqualTo(4.5), reason: '$background');
+    }
   });
 }

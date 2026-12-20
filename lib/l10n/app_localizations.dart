@@ -2045,6 +2045,12 @@ abstract class AppLocalizations {
   /// **'Resetează datele (versiunea de test)'**
   String get debugResetData;
 
+  /// No description provided for @debugSendPhotoNotification.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trimite notificarea pozelor acum'**
+  String get debugSendPhotoNotification;
+
   /// No description provided for @dataLossNotice.
   ///
   /// In ro, this message translates to:
@@ -4748,7 +4754,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderNotificationBody.
   ///
   /// In ro, this message translates to:
-  /// **'Față, profil și spate, în aceeași lumină ca data trecută.'**
+  /// **'Fă pozele de progres: față, profil și spate, în aceeași lumină.'**
   String get reminderNotificationBody;
 
   /// No description provided for @reminderChannelName.

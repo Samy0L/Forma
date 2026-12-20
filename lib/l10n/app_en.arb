@@ -325,6 +325,7 @@
   "photosSaveFailedNotice": "Your starting photos couldn't be saved on your phone.",
   "tabPlaceholderBody": "This screen comes in a later stage.",
   "debugResetData": "Reset data (test build)",
+  "debugSendPhotoNotification": "Send the photo notification now",
   "dataLossNotice": "We couldn't read your saved data, so we started from scratch.",
   "exerciseChestPressShort": "Chest press",
   "exerciseSeatedCableRowShort": "Cable row",
@@ -775,7 +776,7 @@
   "notificationsExplainAllow": "Allow notifications",
   "notificationsExplainLater": "Not now",
   "reminderNotificationTitle": "Photo day",
-  "reminderNotificationBody": "Front, side and back, in the same light as last time.",
+  "reminderNotificationBody": "Take your progress photos: front, side and back, in the same light.",
   "reminderChannelName": "Photo reminder",
   "reminderChannelDescription": "In the morning, on your photo day",
   "comparatorTitle": "Before / after"

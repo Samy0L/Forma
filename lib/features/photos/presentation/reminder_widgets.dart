@@ -278,7 +278,8 @@ Future<Weekday?> showPhotoDayPicker(BuildContext context, Weekday current) => sh
   },
 );
 
-/// Confirmarea pentru „Șterge toate pozele”. `true` = utilizatorul a confirmat.
+/// Confirmarea pentru „Șterge toate pozele”. `true` = utilizatorul a confirmat. Ștergerea e
+/// ireversibilă, deci butonul principal e „Renunță”, iar „Șterge pozele” e textul roșu de sub el.
 Future<bool> confirmDeletePhotos(BuildContext context) async =>
     await showAppBottomSheet<bool>(context: context, builder: (context) => const DeletePhotosSheet()) ?? false;
 
@@ -294,9 +295,13 @@ class DeletePhotosSheet extends StatelessWidget {
       footer: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          PrimaryButton.centered(label: l10n.deletePhotosConfirm, onPressed: () => Navigator.of(context).pop(true)),
+          PrimaryButton.centered(label: l10n.actionCancel, onPressed: () => Navigator.of(context).pop(false)),
           const SizedBox(height: AppSpacing.s4),
-          GhostLink(label: l10n.actionCancel, onPressed: () => Navigator.of(context).pop(false)),
+          GhostLink(
+            label: l10n.deletePhotosConfirm,
+            destructive: true,
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
         ],
       ),
       child: const SizedBox.shrink(),

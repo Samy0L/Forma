@@ -38,6 +38,10 @@ abstract interface class ReminderNotifications {
 
   /// Anulează toate reminderele programate.
   Future<void> cancel();
+
+  /// Arată notificarea pozelor chiar acum (butonul din build-urile de test, ca notificarea să
+  /// poată fi verificată pe telefon fără să aștepți ziua pozelor). Nu atinge reminderele programate.
+  Future<void> showNow(ReminderTexts texts);
 }
 
 /// Notificări locale prin `flutter_local_notifications`.
@@ -54,6 +58,9 @@ class LocalReminderNotifications implements ReminderNotifications {
   /// Id-urile reminderelor: [firstId] … [firstId] + [slots] − 1 (celelalte notificări au alte id-uri).
   static const int firstId = 1000;
   static const int slots = 12;
+
+  /// Id-ul notificării arătate pe loc ([showNow]), în afara reminderelor programate.
+  static const int nowId = 1099;
 
   static const String channelId = 'photo_reminder';
 
@@ -87,15 +94,7 @@ class LocalReminderNotifications implements ReminderNotifications {
   Future<void> replace(List<DateTime> moments, ReminderTexts texts) async {
     await _initialize();
     await _cancelSlots();
-    final details = NotificationDetails(
-      android: AndroidNotificationDetails(
-        channelId,
-        texts.channelName,
-        channelDescription: texts.channelDescription,
-        icon: androidIcon,
-      ),
-      iOS: const DarwinNotificationDetails(),
-    );
+    final details = _details(texts);
     final now = DateTime.now();
     var id = firstId;
     for (final moment in moments.take(slots)) {
@@ -111,6 +110,22 @@ class LocalReminderNotifications implements ReminderNotifications {
       );
     }
   }
+
+  @override
+  Future<void> showNow(ReminderTexts texts) async {
+    await _initialize();
+    await _plugin.show(id: nowId, title: texts.title, body: texts.body, notificationDetails: _details(texts));
+  }
+
+  static NotificationDetails _details(ReminderTexts texts) => NotificationDetails(
+    android: AndroidNotificationDetails(
+      channelId,
+      texts.channelName,
+      channelDescription: texts.channelDescription,
+      icon: androidIcon,
+    ),
+    iOS: const DarwinNotificationDetails(),
+  );
 
   @override
   Future<void> cancel() async {

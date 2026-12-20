@@ -732,6 +732,7 @@
   "photosSaveFailedNotice": "Pozele de start nu au putut fi salvate pe telefon.",
   "tabPlaceholderBody": "Ecranul vine într-o etapă următoare.",
   "debugResetData": "Resetează datele (versiunea de test)",
+  "debugSendPhotoNotification": "Trimite notificarea pozelor acum",
   "dataLossNotice": "Nu am putut citi datele salvate, așa că am pornit de la zero.",
   "exerciseChestPressShort": "Presă piept",
   "exerciseSeatedCableRowShort": "Ramat la scripete",
@@ -1614,7 +1615,7 @@
   "notificationsExplainAllow": "Permite notificările",
   "notificationsExplainLater": "Nu acum",
   "reminderNotificationTitle": "Ziua pozelor",
-  "reminderNotificationBody": "Față, profil și spate, în aceeași lumină ca data trecută.",
+  "reminderNotificationBody": "Fă pozele de progres: față, profil și spate, în aceeași lumină.",
   "reminderChannelName": "Reminderul pentru poze",
   "reminderChannelDescription": "Dimineața, în ziua aleasă pentru poze",
   "comparatorTitle": "Înainte / după"

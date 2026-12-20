@@ -54,6 +54,10 @@ abstract final class AppColors {
 
   static const Color transparent = Color(0x00000000);
 
+  /// Acțiuni ireversibile (ex. „Șterge pozele”): text roșu, contrast 5,8:1 pe [bg] și 5,4:1 pe
+  /// [pressed] (minim 4,5:1). Doar pe fundal deschis.
+  static const Color danger = Color(0xFFB3261E);
+
   // ── Tema închisă ───────────────────────────────────────────────────────────
   static const Color darkBg = Color(0xFF0E0F11);
   static const Color stage = Color(0xFF0B0C0E);

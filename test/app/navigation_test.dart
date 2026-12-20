@@ -3,7 +3,9 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/core/device/notification_permission.dart';
 import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/onboarding/domain/onboarding_answers.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
@@ -108,6 +110,53 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Ecranul vine într-o etapă următoare.'), findsOneWidget);
     expect(find.text('Resetează datele (versiunea de test)'), findsNothing);
+    expect(find.text('Trimite notificarea pozelor acum'), findsNothing);
+  });
+
+  group('„Trimite notificarea pozelor acum” din Profil (build-urile de test)', () {
+    Future<void> send(WidgetTester tester, TestServices services, {Locale locale = AppLocales.ro}) async {
+      await pumpForma(tester, services: services, savedPlan: designSavedPlan(), locale: locale);
+      await tester.tap(tab(locale == AppLocales.en ? 'Profile' : 'Profil'));
+      await tester.pumpAndSettle();
+      await tapVisible(
+        tester,
+        find.text(locale == AppLocales.en ? 'Send the photo notification now' : 'Trimite notificarea pozelor acum'),
+      );
+    }
+
+    testWidgets('arată notificarea pe loc, fără să schimbe reminderele programate', (tester) async {
+      final services = TestServices();
+      await send(tester, services);
+      final scheduled = services.reminders.scheduled;
+      expect(services.reminders.shownNow, hasLength(1));
+      final texts = services.reminders.shownNow.single;
+      expect(texts.title, 'Ziua pozelor');
+      expect(texts.body, 'Fă pozele de progres: față, profil și spate, în aceeași lumină.');
+      expect(services.reminders.scheduled, scheduled);
+      expect(services.notifications.requests, 0);
+    });
+
+    testWidgets('permisiunea încă necerută: întâi dialogul sistemului', (tester) async {
+      final services = TestServices();
+      services.notifications.status = NotificationAccess.askable;
+      await send(tester, services);
+      expect(services.notifications.requests, 1);
+      expect(services.reminders.shownNow, hasLength(1));
+    });
+
+    testWidgets('permisiunea refuzată: se deschid Setările, fără notificare', (tester) async {
+      final services = TestServices();
+      services.notifications.status = NotificationAccess.blocked;
+      await send(tester, services);
+      expect(services.notifications.settingsOpened, 1);
+      expect(services.reminders.shownNow, isEmpty);
+    });
+
+    testWidgets('în engleză', (tester) async {
+      final services = TestServices();
+      await send(tester, services, locale: AppLocales.en);
+      expect(services.reminders.shownNow.single.title, 'Photo day');
+    });
   });
 
   group('date stricate', () {

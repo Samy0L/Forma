@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/device/notification_permission.dart';
+import 'package:forma/core/theme/theme.dart';
 import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/onboarding/data/simulated_scan_camera.dart';
 import 'package:forma/features/onboarding/domain/equipment.dart';
@@ -299,6 +300,17 @@ void main() {
       await tapVisible(tester, find.text('Șterge toate pozele'));
       expect(find.text('ȘTERGI TOATE POZELE?'), findsOneWidget);
       expect(find.textContaining('nu mai pot fi recuperate'), findsOneWidget);
+      // Ireversibil: „Renunță” e butonul principal, „Șterge pozele” e textul roșu de sub el.
+      expect(find.widgetWithText(PrimaryButton, 'Renunță'), findsOneWidget);
+      expect(find.widgetWithText(PrimaryButton, 'Șterge pozele'), findsNothing);
+      expect(tester.widget<GhostLink>(find.widgetWithText(GhostLink, 'Șterge pozele')).destructive, isTrue);
+      expect(tester.widget<Text>(find.text('Șterge pozele')).style?.color, AppColors.danger);
+      expect(
+        tester.getTopLeft(find.text('Renunță')).dy,
+        lessThan(tester.getTopLeft(find.text('Șterge pozele')).dy),
+      );
+      final confirm = find.byType(AppBottomSheet).last;
+      checkTouchTargets(tester, confirm, {}, within: confirm);
 
       await tester.tap(find.text('Renunță'));
       await tester.pumpAndSettle();
