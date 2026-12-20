@@ -89,12 +89,18 @@ void main() {
       expect(_path(c), '/exercise/machineChestPress?day=friday');
     });
 
-    testWidgets('recordurile, antrenamentele și pozele duc la Progres', (tester) async {
-      for (final label in ['Recorduri în decembrie', 'Antrenamente', 'Pozele lunare, peste 14 zile']) {
+    testWidgets('recordurile și antrenamentele duc la Progres', (tester) async {
+      for (final label in ['Recorduri în decembrie', 'Antrenamente']) {
         final c = await pumpForma(tester, savedPlan: designSavedPlan());
         await tapVisible(tester, find.text(label));
         expect(_path(c), AppRoutes.progress, reason: label);
       }
+    });
+
+    testWidgets('cardul pozelor lunare duce la Comparator', (tester) async {
+      final c = await pumpForma(tester, savedPlan: designSavedPlan());
+      await tapVisible(tester, find.text('Pozele lunare, peste 14 zile'));
+      expect(_path(c), AppRoutes.comparator);
     });
   });
 

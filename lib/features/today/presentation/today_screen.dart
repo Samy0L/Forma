@@ -72,7 +72,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         _StatCards(summary: summary, onTap: _openProgress),
         if (summary.photoReminder != null) ...[
           const SizedBox(height: AppSpacing.s8),
-          _PhotosCard(summary: summary, onTap: _openProgress),
+          _PhotosCard(summary: summary, onTap: () => context.push(AppRoutes.comparator)),
         ],
       ],
     );
@@ -455,7 +455,7 @@ class _StatCard extends StatelessWidget {
   Widget build(BuildContext context) => Pressable(onTap: onTap, child: AppCard(child: child));
 }
 
-/// „Pozele lunare, peste 14 zile · 1 ianuarie · doar tu le vezi”. Duce la Progres ([onTap]).
+/// „Pozele lunare, peste 14 zile · 1 ianuarie · doar tu le vezi”. Duce la Comparator ([onTap]).
 class _PhotosCard extends StatelessWidget {
   const _PhotosCard({required this.summary, required this.onTap});
 

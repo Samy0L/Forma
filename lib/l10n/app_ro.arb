@@ -725,9 +725,9 @@
     }
   },
   "planSaveAndStart": "Salvează și începe",
-  "planSavingSecurely": "Se salvează în siguranță…",
-  "@planSavingSecurely": {
-    "description": "Butonul „Salvează și începe” cât timp pozele de start se micșorează și se criptează."
+  "photosSavingSecurely": "Se salvează în siguranță…",
+  "@photosSavingSecurely": {
+    "description": "Butonul „Salvează și începe” / „Folosește poza” cât timp pozele se micșorează și se criptează."
   },
   "photosSaveFailedNotice": "Pozele de start nu au putut fi salvate pe telefon.",
   "tabPlaceholderBody": "Ecranul vine într-o etapă următoare.",
@@ -1483,5 +1483,80 @@
     }
   },
   "progressPhotosNone": "Încă nicio poză · privat",
+  "actionCancel": "Renunță",
+  "photosUnlockReason": "Deschide pozele private",
+  "@photosUnlockReason": {
+    "description": "Motivul din dialogul de deblocare (iOS: sub Touch ID / cod; Android: descrierea)."
+  },
+  "photosUnlockTitle": "Pozele private",
+  "photosUnlockHint": "Confirmă că ești tu",
+  "comparatorPrivate": "Privat",
+  "comparatorAngleLabel": "Unghi",
+  "comparatorBeforeMonth": "Înainte: {month}. Schimbă luna",
+  "@comparatorBeforeMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "comparatorAfterMonth": "După: {month}. Schimbă luna",
+  "@comparatorAfterMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "comparatorPickBefore": "Înainte",
+  "comparatorPickAfter": "După",
+  "comparatorSlider": "{angle}, înainte {before}, după {after}",
+  "@comparatorSlider": {
+    "description": "Cititorul de ecran, pe slider: „Față, înainte 1 octombrie, după 1 decembrie”.",
+    "placeholders": {
+      "angle": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "comparatorNoPhoto": "{month} · fără poză",
+  "@comparatorNoPhoto": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "comparatorEmpty": "Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.",
+  "comparatorOneMonth": "Ai pozele din {month}. Comparația apare după pozele de luna viitoare.",
+  "@comparatorOneMonth": {
+    "description": "{month}: luna cu litere mici („decembrie”).",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "comparatorReadFailed": "Pozele nu pot fi deschise acum. Încearcă din nou mai târziu.",
+  "comparatorTakePhotos": "Fă pozele acum",
+  "comparatorNoteFaceId": "Doar tu vezi aceste poze. Criptate și deschise cu Face ID.",
+  "comparatorNoteTouchId": "Doar tu vezi aceste poze. Criptate și deschise cu Touch ID.",
+  "comparatorNoteScreenLock": "Doar tu vezi aceste poze. Criptate și deschise cu deblocarea telefonului.",
+  "comparatorNoteNoLock": "Doar tu vezi aceste poze. Criptate pe telefon.",
+  "comparatorSetLock": "Pune o blocare pe telefon ca să-ți protejezi pozele.",
+  "comparatorLockedTitle": "Pozele sunt blocate",
+  "comparatorLockedFaceId": "Deschide-le cu Face ID.",
+  "comparatorLockedTouchId": "Deschide-le cu Touch ID.",
+  "comparatorLockedScreenLock": "Deschide-le cu deblocarea telefonului.",
+  "comparatorLockedOut": "Prea multe încercări. Deblochează telefonul, apoi încearcă din nou.",
+  "comparatorUnlockFailed": "Nu am putut verifica deblocarea. Încearcă din nou.",
+  "comparatorUnlock": "Deblochează",
+  "captureSaveFailed": "Poza nu a putut fi salvată. Încearcă din nou.",
   "comparatorTitle": "Înainte / după"
 }

@@ -2021,11 +2021,11 @@ abstract class AppLocalizations {
   /// **'Salvează și începe'**
   String get planSaveAndStart;
 
-  /// Butonul „Salvează și începe” cât timp pozele de start se micșorează și se criptează.
+  /// Butonul „Salvează și începe” / „Folosește poza” cât timp pozele se micșorează și se criptează.
   ///
   /// In ro, this message translates to:
   /// **'Se salvează în siguranță…'**
-  String get planSavingSecurely;
+  String get photosSavingSecurely;
 
   /// No description provided for @photosSaveFailedNotice.
   ///
@@ -4438,6 +4438,180 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Încă nicio poză · privat'**
   String get progressPhotosNone;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Renunță'**
+  String get actionCancel;
+
+  /// Motivul din dialogul de deblocare (iOS: sub Touch ID / cod; Android: descrierea).
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide pozele private'**
+  String get photosUnlockReason;
+
+  /// No description provided for @photosUnlockTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele private'**
+  String get photosUnlockTitle;
+
+  /// No description provided for @photosUnlockHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmă că ești tu'**
+  String get photosUnlockHint;
+
+  /// No description provided for @comparatorPrivate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Privat'**
+  String get comparatorPrivate;
+
+  /// No description provided for @comparatorAngleLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Unghi'**
+  String get comparatorAngleLabel;
+
+  /// No description provided for @comparatorBeforeMonth.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înainte: {month}. Schimbă luna'**
+  String comparatorBeforeMonth(String month);
+
+  /// No description provided for @comparatorAfterMonth.
+  ///
+  /// In ro, this message translates to:
+  /// **'După: {month}. Schimbă luna'**
+  String comparatorAfterMonth(String month);
+
+  /// No description provided for @comparatorPickBefore.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înainte'**
+  String get comparatorPickBefore;
+
+  /// No description provided for @comparatorPickAfter.
+  ///
+  /// In ro, this message translates to:
+  /// **'După'**
+  String get comparatorPickAfter;
+
+  /// Cititorul de ecran, pe slider: „Față, înainte 1 octombrie, după 1 decembrie”.
+  ///
+  /// In ro, this message translates to:
+  /// **'{angle}, înainte {before}, după {after}'**
+  String comparatorSlider(String angle, String before, String after);
+
+  /// No description provided for @comparatorNoPhoto.
+  ///
+  /// In ro, this message translates to:
+  /// **'{month} · fără poză'**
+  String comparatorNoPhoto(String month);
+
+  /// No description provided for @comparatorEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.'**
+  String get comparatorEmpty;
+
+  /// {month}: luna cu litere mici („decembrie”).
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai pozele din {month}. Comparația apare după pozele de luna viitoare.'**
+  String comparatorOneMonth(String month);
+
+  /// No description provided for @comparatorReadFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele nu pot fi deschise acum. Încearcă din nou mai târziu.'**
+  String get comparatorReadFailed;
+
+  /// No description provided for @comparatorTakePhotos.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fă pozele acum'**
+  String get comparatorTakePhotos;
+
+  /// No description provided for @comparatorNoteFaceId.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar tu vezi aceste poze. Criptate și deschise cu Face ID.'**
+  String get comparatorNoteFaceId;
+
+  /// No description provided for @comparatorNoteTouchId.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar tu vezi aceste poze. Criptate și deschise cu Touch ID.'**
+  String get comparatorNoteTouchId;
+
+  /// No description provided for @comparatorNoteScreenLock.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar tu vezi aceste poze. Criptate și deschise cu deblocarea telefonului.'**
+  String get comparatorNoteScreenLock;
+
+  /// No description provided for @comparatorNoteNoLock.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar tu vezi aceste poze. Criptate pe telefon.'**
+  String get comparatorNoteNoLock;
+
+  /// No description provided for @comparatorSetLock.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pune o blocare pe telefon ca să-ți protejezi pozele.'**
+  String get comparatorSetLock;
+
+  /// No description provided for @comparatorLockedTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele sunt blocate'**
+  String get comparatorLockedTitle;
+
+  /// No description provided for @comparatorLockedFaceId.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide-le cu Face ID.'**
+  String get comparatorLockedFaceId;
+
+  /// No description provided for @comparatorLockedTouchId.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide-le cu Touch ID.'**
+  String get comparatorLockedTouchId;
+
+  /// No description provided for @comparatorLockedScreenLock.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide-le cu deblocarea telefonului.'**
+  String get comparatorLockedScreenLock;
+
+  /// No description provided for @comparatorLockedOut.
+  ///
+  /// In ro, this message translates to:
+  /// **'Prea multe încercări. Deblochează telefonul, apoi încearcă din nou.'**
+  String get comparatorLockedOut;
+
+  /// No description provided for @comparatorUnlockFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut verifica deblocarea. Încearcă din nou.'**
+  String get comparatorUnlockFailed;
+
+  /// No description provided for @comparatorUnlock.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deblochează'**
+  String get comparatorUnlock;
+
+  /// No description provided for @captureSaveFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poza nu a putut fi salvată. Încearcă din nou.'**
+  String get captureSaveFailed;
 
   /// No description provided for @comparatorTitle.
   ///

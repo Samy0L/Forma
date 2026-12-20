@@ -60,6 +60,7 @@ class ListRow extends StatelessWidget {
     this.subtitleSize = 13,
     this.subtitleMaxLines = 1,
     this.onTap,
+    this.selected,
   });
 
   final String title;
@@ -76,11 +77,16 @@ class ListRow extends StatelessWidget {
   final int subtitleMaxLines;
   final VoidCallback? onTap;
 
+  /// Opțiune dintr-o listă cu o singură alegere (ex. lunile din Comparator): citită ca selectată.
+  final bool? selected;
+
   @override
   Widget build(BuildContext context) {
     if (onTap == null) return _buildRow(context, pressed: false);
     return Pressable.builder(
       onTap: onTap,
+      selected: selected,
+      inMutuallyExclusiveGroup: selected != null,
       builder: (context, pressed) => _buildRow(context, pressed: pressed),
     );
   }

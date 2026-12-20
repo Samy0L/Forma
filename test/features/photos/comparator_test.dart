@@ -1,0 +1,427 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/app/locale_provider.dart';
+import 'package:forma/app/router.dart';
+import 'package:forma/core/widgets/widgets.dart';
+import 'package:forma/features/onboarding/data/simulated_scan_camera.dart';
+import 'package:forma/features/onboarding/domain/onboarding_answers.dart';
+import 'package:forma/features/photos/data/photo_authenticator.dart';
+import 'package:forma/features/photos/data/photo_processing.dart';
+import 'package:forma/features/photos/data/photo_repository.dart';
+import 'package:forma/features/photos/domain/body_photo.dart';
+import 'package:forma/features/photos/presentation/photo_unlock.dart';
+
+import '../../support/app_harness.dart';
+import '../../support/plan_fixtures.dart';
+import '../../support/touch_targets.dart';
+
+final Uint8List _jpeg = preparePhotoSync(SimulatedScanCamera.photoBytes);
+
+/// Octombrie (față), noiembrie (față, profil), decembrie (față, profil).
+Future<InMemoryPhotoRepository> _threeMonths() async {
+  final repo = InMemoryPhotoRepository();
+  await repo.save(angle: PhotoAngle.front, takenAt: DateTime(2026, 10, 1, 9), image: _jpeg);
+  for (final angle in [PhotoAngle.front, PhotoAngle.side]) {
+    await repo.save(angle: angle, takenAt: DateTime(2026, 11, 2, 9), image: _jpeg);
+    await repo.save(angle: angle, takenAt: DateTime(2026, 12, 1, 9), image: _jpeg);
+  }
+  return repo;
+}
+
+/// Depozit în care prima salvare așteaptă [gate] și apoi eșuează (disc plin); următoarele merg.
+class _FailOnceRepository extends InMemoryPhotoRepository {
+  final Completer<void> gate = Completer<void>();
+  bool failed = false;
+
+  @override
+  Future<BodyPhoto> save({required PhotoAngle angle, required DateTime takenAt, required Uint8List image}) async {
+    if (!failed) {
+      failed = true;
+      await gate.future;
+      throw StateError('disc plin');
+    }
+    return super.save(angle: angle, takenAt: takenAt, image: image);
+  }
+}
+
+const _toBackground = [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused];
+const _toForeground = [AppLifecycleState.hidden, AppLifecycleState.inactive, AppLifecycleState.resumed];
+
+Future<void> _lifecycle(WidgetTester tester, List<AppLifecycleState> states) async {
+  for (final state in states) {
+    tester.binding.handleAppLifecycleStateChanged(state);
+  }
+  await tester.pumpAndSettle();
+}
+
+Future<ProviderContainer> _open(
+  WidgetTester tester, {
+  TestServices? services,
+  PhotoRepository? photos,
+  Size size = designScreen,
+  Locale locale = AppLocales.ro,
+  DateTime? now,
+}) async {
+  addTearDown(() => tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed));
+  return pumpForma(
+    tester,
+    route: AppRoutes.comparator,
+    services: services,
+    savedPlan: designSavedPlan(),
+    photoRepository: photos ?? await _threeMonths(),
+    size: size,
+    locale: locale,
+    clock: now == null ? null : () => now,
+  );
+}
+
+String _path(ProviderContainer c) => c.read(routerProvider).state.uri.toString();
+
+Finder get _photoImages => find.byType(Image);
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  group('deblocarea', () {
+    testWidgets('Face ID apare singur la deschidere; după deblocare se văd pozele', (tester) async {
+      final services = TestServices();
+      await _open(tester, services: services);
+
+      expect(services.authenticator.requests, 1);
+      final texts = services.authenticator.lastTexts!;
+      expect(
+        (texts.reason, texts.title, texts.hint, texts.cancel),
+        ('Deschide pozele private', 'Pozele private', 'Confirmă că ești tu', 'Renunță'),
+      );
+      expect(find.text('Înainte / după'), findsOneWidget);
+      expect(find.text('Privat'), findsOneWidget);
+      expect(find.text('1 octombrie'), findsOneWidget);
+      expect(find.text('1 decembrie'), findsOneWidget);
+      expect(find.text('Octombrie'), findsOneWidget);
+      expect(find.text('Decembrie'), findsOneWidget);
+      expect(_photoImages, findsNWidgets(2));
+      expect(find.text('Doar tu vezi aceste poze. Criptate și deschise cu Face\u00a0ID.'), findsOneWidget);
+      expect(find.text('Fă pozele acum'), findsOneWidget);
+      expect(find.bySemanticsLabel('Față, înainte 1 octombrie, după 1 decembrie'), findsOneWidget);
+    });
+
+    testWidgets('după „Renunță” pozele rămân blocate; „Deblochează” cere din nou', (tester) async {
+      final services = TestServices();
+      services.authenticator.outcome = UnlockOutcome.canceled;
+      final c = await _open(tester, services: services);
+
+      expect(find.text('Pozele sunt blocate'), findsOneWidget);
+      expect(find.text('Deschide-le cu Face\u00a0ID.'), findsOneWidget);
+      expect(_photoImages, findsNothing);
+      expect(find.text('1 octombrie'), findsNothing);
+      expect(find.text('Fă pozele acum'), findsNothing);
+      expect(c.read(photoUnlockProvider).open, isFalse);
+
+      services.authenticator.outcome = UnlockOutcome.unlocked;
+      await tapVisible(tester, find.text('Deblochează'));
+      expect(services.authenticator.requests, 2);
+      expect(find.text('Pozele sunt blocate'), findsNothing);
+      expect(_photoImages, findsNWidgets(2));
+    });
+
+    testWidgets('cât e deschis dialogul, „Deblochează” nu-l deschide a doua oară', (tester) async {
+      final services = TestServices();
+      services.authenticator.gate = Completer<void>();
+      await _open(tester, services: services);
+      expect(services.authenticator.requests, 1);
+      await tester.tap(find.text('Deblochează'));
+      await tester.pump();
+      expect(services.authenticator.requests, 1);
+      services.authenticator.gate!.complete();
+      await tester.pumpAndSettle();
+      expect(_photoImages, findsNWidgets(2));
+    });
+
+    testWidgets('prea multe încercări și erorile au mesajul lor', (tester) async {
+      for (final (outcome, message) in [
+        (UnlockOutcome.lockedOut, 'Prea multe încercări. Deblochează telefonul, apoi încearcă din nou.'),
+        (UnlockOutcome.failed, 'Nu am putut verifica deblocarea. Încearcă din nou.'),
+      ]) {
+        final services = TestServices();
+        services.authenticator.outcome = outcome;
+        await _open(tester, services: services);
+        expect(find.text(message), findsOneWidget, reason: outcome.name);
+        expect(_photoImages, findsNothing);
+      }
+    });
+
+    testWidgets('Touch ID și blocarea telefonului (Android) au textele lor', (tester) async {
+      for (final (kind, locked, note) in [
+        (
+          PhotoLockKind.touchId,
+          'Deschide-le cu Touch\u00a0ID.',
+          'Doar tu vezi aceste poze. Criptate și deschise cu Touch\u00a0ID.',
+        ),
+        (
+          PhotoLockKind.screenLock,
+          'Deschide-le cu deblocarea telefonului.',
+          'Doar tu vezi aceste poze. Criptate și deschise cu deblocarea telefonului.',
+        ),
+      ]) {
+        final services = TestServices();
+        services.authenticator
+          ..kind = kind
+          ..outcome = UnlockOutcome.canceled;
+        await _open(tester, services: services);
+        expect(find.text(locked), findsOneWidget, reason: kind.name);
+
+        services.authenticator.outcome = UnlockOutcome.unlocked;
+        await tapVisible(tester, find.text('Deblochează'));
+        expect(find.text(note), findsOneWidget, reason: kind.name);
+      }
+    });
+
+    testWidgets('telefon fără blocare: pozele se deschid, cu nota despre blocare', (tester) async {
+      final services = TestServices();
+      services.authenticator
+        ..kind = PhotoLockKind.none
+        ..outcome = UnlockOutcome.noLock;
+      await _open(tester, services: services);
+      expect(_photoImages, findsNWidgets(2));
+      expect(find.text('Doar tu vezi aceste poze. Criptate pe telefon.'), findsOneWidget);
+      expect(find.text('Pune o blocare pe telefon ca să-ți protejezi pozele.'), findsOneWidget);
+    });
+
+    testWidgets('deblocarea ține între deschideri, până când aplicația trece în fundal', (tester) async {
+      final services = TestServices();
+      final c = await _open(tester, services: services);
+      expect(services.authenticator.requests, 1);
+
+      // Înapoi și din nou în Comparator: fără alt Face ID.
+      await tester.tap(find.bySemanticsLabel('Înapoi'));
+      await tester.pumpAndSettle();
+      c.read(routerProvider).push(AppRoutes.comparator);
+      await tester.pumpAndSettle();
+      expect(services.authenticator.requests, 1);
+      expect(_photoImages, findsNWidgets(2));
+
+      // În fundal: se blochează; la revenire, Face ID apare singur.
+      services.authenticator.outcome = UnlockOutcome.canceled;
+      await _lifecycle(tester, _toBackground);
+      expect(c.read(photoUnlockProvider).open, isFalse);
+      await _lifecycle(tester, _toForeground);
+      expect(services.authenticator.requests, 2);
+      expect(find.text('Pozele sunt blocate'), findsOneWidget);
+      expect(_photoImages, findsNothing);
+    });
+
+    testWidgets('pozele se acoperă cât aplicația nu e în prim-plan (comutatorul de aplicații)', (tester) async {
+      final services = TestServices();
+      await _open(tester, services: services);
+      expect(_photoImages, findsNWidgets(2));
+
+      await _lifecycle(tester, const [AppLifecycleState.inactive]);
+      expect(_photoImages, findsNothing);
+      expect(find.text('1 octombrie'), findsOneWidget, reason: 'restul ecranului rămâne');
+
+      await _lifecycle(tester, const [AppLifecycleState.resumed]);
+      expect(_photoImages, findsNWidgets(2));
+      expect(services.authenticator.requests, 1, reason: '„inactivă” nu blochează');
+    });
+
+    testWidgets('dialogul de deblocare poate ascunde aplicația fără s-o blocheze (codul pe Android)', (tester) async {
+      final services = TestServices();
+      services.authenticator.gate = Completer<void>();
+      final c = await _open(tester, services: services);
+
+      await _lifecycle(tester, _toBackground);
+      services.authenticator.gate!.complete();
+      await _lifecycle(tester, _toForeground);
+      expect(c.read(photoUnlockProvider).open, isTrue);
+      expect(services.authenticator.requests, 1);
+      expect(_photoImages, findsNWidgets(2));
+    });
+  });
+
+  group('comparația', () {
+    testWidgets('Profil: luna fără poză arată silueta și „fără poză”', (tester) async {
+      await _open(tester);
+      await tester.tap(find.text('Profil'));
+      await tester.pumpAndSettle();
+      expect(find.text('Octombrie · fără poză'), findsOneWidget);
+      expect(find.text('1 decembrie'), findsOneWidget);
+      expect(_photoImages, findsOneWidget);
+      expect(find.bySemanticsLabel('Profil, înainte Octombrie · fără poză, după 1 decembrie'), findsOneWidget);
+    });
+
+    testWidgets('lunile se aleg din foaie; apar doar lunile cu poze, cea mai nouă sus', (tester) async {
+      await _open(tester);
+      await tester.tap(find.bySemanticsLabel('Înainte: Octombrie. Schimbă luna'));
+      await tester.pumpAndSettle();
+      expect(find.text('ÎNAINTE'), findsOneWidget);
+      final rows = [
+        for (final m in ['Decembrie', 'Noiembrie', 'Octombrie'])
+          tester.getTopLeft(find.descendant(of: find.byType(AppBottomSheet), matching: find.text(m))).dy,
+      ];
+      expect(rows, orderedEquals([...rows]..sort()));
+      expect(find.descendant(of: find.byType(AppBottomSheet), matching: find.text('Septembrie')), findsNothing);
+
+      await tester.tap(find.descendant(of: find.byType(AppBottomSheet), matching: find.text('Noiembrie')));
+      await tester.pumpAndSettle();
+      expect(find.byType(AppBottomSheet), findsNothing);
+      expect(find.text('2 noiembrie'), findsOneWidget);
+      expect(find.text('1 decembrie'), findsOneWidget);
+      expect(find.bySemanticsLabel('Înainte: Noiembrie. Schimbă luna'), findsOneWidget);
+
+      // Unghiul schimbat păstrează lunile alese.
+      await tester.tap(find.text('Profil'));
+      await tester.pumpAndSettle();
+      expect(find.text('2 noiembrie'), findsOneWidget);
+    });
+
+    testWidgets('lunile din ani diferiți au și anul', (tester) async {
+      final repo = InMemoryPhotoRepository();
+      await repo.save(angle: PhotoAngle.front, takenAt: DateTime(2026, 12, 1), image: _jpeg);
+      await repo.save(angle: PhotoAngle.front, takenAt: DateTime(2027, 1, 3), image: _jpeg);
+      await _open(tester, photos: repo, now: DateTime(2027, 1, 10));
+      expect(find.text('Decembrie 2026'), findsOneWidget);
+      expect(find.text('Ianuarie 2027'), findsOneWidget);
+    });
+
+    testWidgets('fără poze și cu o singură lună: siluetele și un text scurt', (tester) async {
+      await _open(tester, photos: InMemoryPhotoRepository());
+      expect(find.text('Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.'), findsOneWidget);
+      expect(find.byType(SegmentedControl<PhotoAngle>), findsNothing);
+      expect(find.byType(SelectButton), findsNothing);
+
+      final one = InMemoryPhotoRepository();
+      await one.save(angle: PhotoAngle.front, takenAt: DateTime(2026, 12, 18), image: _jpeg);
+      await _open(tester, photos: one);
+      expect(find.text('Ai pozele din decembrie. Comparația apare după pozele de luna viitoare.'), findsOneWidget);
+      expect(_photoImages, findsNothing);
+    });
+
+    testWidgets('în engleză', (tester) async {
+      await _open(tester, locale: AppLocales.en);
+      expect(find.text('Before / after'), findsOneWidget);
+      expect(find.text('Private'), findsOneWidget);
+      expect(find.text('October 1'), findsOneWidget);
+      expect(find.text('December 1'), findsOneWidget);
+      expect(find.text('Take photos now'), findsOneWidget);
+      expect(find.text('Only you can see these photos. Encrypted and opened with Face\u00a0ID.'), findsOneWidget);
+    });
+  });
+
+  group('pozele lunare', () {
+    Future<void> takeAll(WidgetTester tester, {int count = 3}) async {
+      await tester.tap(find.text('10 s'));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < count; i++) {
+        await tester.tap(find.bySemanticsLabel('Fă poza'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Folosește poza'));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    testWidgets('„Fă pozele acum” face cele trei poze și le salvează criptat, cu data de azi', (tester) async {
+      final repo = InMemoryPhotoRepository();
+      await repo.save(angle: PhotoAngle.front, takenAt: DateTime(2026, 10, 1, 9), image: _jpeg);
+      final c = await _open(tester, photos: repo);
+      expect(find.textContaining('Ai pozele din octombrie'), findsOneWidget);
+
+      await tapVisible(tester, find.text('Fă pozele acum'));
+      expect(_path(c), AppRoutes.monthlyCapture(PhotoAngle.front));
+      expect(find.text('Față · 1/3'), findsOneWidget);
+      await takeAll(tester);
+
+      expect(_path(c), AppRoutes.comparator, reason: 'după ultima poză, înapoi în Comparator');
+      final saved = await repo.list();
+      expect(saved.where((p) => p.month == DateTime(2026, 12)).map((p) => p.angle), PhotoAngle.values);
+      expect(saved.where((p) => p.month == DateTime(2026, 12)).map((p) => p.takenAt).toSet(), {designNow});
+      expect(find.text('1 octombrie'), findsOneWidget);
+      expect(find.text('18 decembrie'), findsOneWidget);
+    });
+
+    testWidgets('cât se salvează: „Se salvează în siguranță…”; dacă nu merge, poza rămâne și se reîncearcă', (
+      tester,
+    ) async {
+      final errors = <FlutterErrorDetails>[];
+      final previous = FlutterError.onError;
+      FlutterError.onError = errors.add;
+      addTearDown(() => FlutterError.onError = previous);
+
+      final repo = _FailOnceRepository();
+      final c = await _open(tester, photos: repo);
+      c.read(routerProvider).push(AppRoutes.monthlyCapture(PhotoAngle.side));
+      await tester.pumpAndSettle();
+      expect(find.text('Profil · 2/3'), findsOneWidget);
+      await tester.tap(find.text('10 s'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Fă poza'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Folosește poza'));
+      await tester.pump();
+      final saving = find.text('Se salvează în siguranță…').evaluate().length;
+      final retakeWhileSaving = find.text('Refă').evaluate().length;
+      repo.gate.complete();
+      await tester.pumpAndSettle();
+      FlutterError.onError = previous;
+      expect(saving, 1);
+      expect(retakeWhileSaving, 0, reason: 'cât se salvează, nu se poate reface');
+      expect(errors, hasLength(1));
+      expect(find.text('Poza nu a putut fi salvată. Încearcă din nou.'), findsOneWidget);
+      expect(find.text('Profil · 2/3'), findsOneWidget, reason: 'aceeași poză, gata de salvat din nou');
+
+      await tester.tap(find.text('Folosește poza'));
+      await tester.pumpAndSettle();
+      expect(find.text('Spate · 3/3'), findsOneWidget);
+      expect((await repo.list()).map((p) => p.angle), [PhotoAngle.side]);
+    });
+
+    testWidgets('X închide captura; pozele deja folosite rămân salvate', (tester) async {
+      final repo = InMemoryPhotoRepository();
+      final c = await _open(tester, photos: repo);
+      await tapVisible(tester, find.text('Fă pozele acum'));
+      await takeAll(tester, count: 1);
+      expect(find.text('Profil · 2/3'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Închide'));
+      await tester.pumpAndSettle();
+      expect(_path(c), AppRoutes.comparator);
+      expect((await repo.list()).map((p) => p.angle), [PhotoAngle.front]);
+    });
+  });
+
+  group('layout', () {
+    for (final (name, size) in [('390×844', designScreen), ('360×740', Size(360, 740)), ('320×568', smallScreen)]) {
+      testWidgets('zonele de atingere și butonul de jos pe ecran · $name', (tester) async {
+        await _open(tester, size: size);
+        final list = find.byType(Scrollable).first;
+        checkTouchTargets(tester, list, <RenderMinTouchTarget>{});
+        final button = tester.getRect(
+          find.ancestor(of: find.text('Fă pozele acum'), matching: find.byType(PrimaryButton)),
+        );
+        expect(button.bottom, lessThanOrEqualTo(size.height), reason: 'încape fără derulare');
+        expect(tester.takeException(), isNull);
+
+        await tester.drag(find.byType(BeforeAfterSlider), const Offset(-60, 0), kind: PointerDeviceKind.touch);
+        await tester.pumpAndSettle();
+        expect(find.byType(BeforeAfterSlider), findsOneWidget);
+      });
+    }
+
+    testWidgets('cadrul e de 380 pe ecranul din design și se micșorează pe cele mici', (tester) async {
+      await _open(tester);
+      expect(tester.getSize(find.byType(BeforeAfterSlider)).height, 380);
+      // Fără bara de stare din test: 568 - 16 jos - restul ecranului.
+      await _open(tester, size: smallScreen);
+      expect(tester.getSize(find.byType(BeforeAfterSlider)).height, closeTo(256, 0.5));
+      // iPhone SE cu bara de stare de 20: minimul de 240.
+      tester.view.padding = FakeViewPadding(top: 20 * tester.view.devicePixelRatio);
+      addTearDown(tester.view.resetPadding);
+      await tester.pumpAndSettle();
+      expect(tester.getSize(find.byType(BeforeAfterSlider)).height, 240);
+    });
+  });
+}

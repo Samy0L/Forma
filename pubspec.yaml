@@ -36,6 +36,9 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   # Pozele private: deschise cu Face ID / amprentă (sau PIN-ul telefonului).
   local_auth: ^3.0.4
+  # Partea de Android a lui local_auth (vine deja cu el); declarată direct pentru textele
+  # dialogului în limba aplicației (implicit sunt în engleză: „Authentication required”).
+  local_auth_android: ^2.4.0
   # Criptarea pozelor cu AES-256-GCM (Dart nu are AES inclus); cryptography_flutter trece
   # aceleași apeluri pe implementarea nativă a telefonului.
   cryptography: ^2.9.0

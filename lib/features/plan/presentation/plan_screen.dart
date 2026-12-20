@@ -90,7 +90,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       horizontalPadding: AppSpacing.pageTabs,
       footer: _onboarding
           ? PrimaryButton(
-              label: _savingPhotos ? l10n.planSavingSecurely : l10n.planSaveAndStart,
+              label: _savingPhotos ? l10n.photosSavingSecurely : l10n.planSaveAndStart,
               onPressed: _saving || sessions.isEmpty ? null : _save,
             )
           : null,

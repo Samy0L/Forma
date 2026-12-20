@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -17,9 +18,11 @@ import 'package:forma/features/onboarding/data/scan_camera.dart';
 import 'package:forma/features/onboarding/data/simulated_scan_camera.dart';
 import 'package:forma/features/onboarding/domain/equipment_recognizer.dart';
 import 'package:forma/features/onboarding/presentation/onboarding_services.dart';
+import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/photos/presentation/photo_providers.dart';
+import 'package:forma/features/photos/presentation/photo_unlock.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
 import 'package:forma/features/plan/domain/saved_plan.dart';
 import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
@@ -79,6 +82,32 @@ class FakePhotoPicker implements PhotoPicker {
   }
 }
 
+/// Face ID / amprentă controlate din test.
+class FakePhotoAuthenticator implements PhotoAuthenticator {
+  FakePhotoAuthenticator({this.kind = PhotoLockKind.faceId, this.outcome = UnlockOutcome.unlocked});
+
+  PhotoLockKind kind;
+
+  /// Ce răspunde următoarea deblocare.
+  UnlockOutcome outcome;
+
+  /// Dacă e setat, deblocarea așteaptă până se completează (dialogul „deschis”).
+  Completer<void>? gate;
+  int requests = 0;
+  UnlockTexts? lastTexts;
+
+  @override
+  Future<PhotoLockKind> lockKind() async => kind;
+
+  @override
+  Future<UnlockOutcome> unlock(UnlockTexts texts) async {
+    requests++;
+    lastTexts = texts;
+    await gate?.future;
+    return outcome;
+  }
+}
+
 /// Încarcă Archivo și Inter Tight, ca măsurătorile textului să fie cele reale
 /// (fontul implicit din teste are toate literele pătrate și mult mai late).
 Future<void> loadAppFonts() async {
@@ -114,6 +143,7 @@ class TestServices {
   final FakeCameraPermission permission;
   final FakePhotoPicker picker;
   final FakeKeepScreenOn screen = FakeKeepScreenOn();
+  final FakePhotoAuthenticator authenticator = FakePhotoAuthenticator();
   final MockEquipmentRecognizer recognizer = MockEquipmentRecognizer(latency: Duration.zero);
 }
 
@@ -163,6 +193,7 @@ Future<ProviderContainer> pumpForma(
       photoRepositoryProvider.overrideWithValue(photoRepository ?? InMemoryPhotoRepository()),
       // Un isolate nu se termină în timpul fals al testelor de widget.
       photoPreparerProvider.overrideWithValue((bytes) async => preparePhotoSync(bytes)),
+      photoAuthenticatorProvider.overrideWithValue(s.authenticator),
       clockProvider.overrideWithValue(clock ?? () => designNow),
       initialDataLossProvider.overrideWithValue(dataLoss),
       debugToolsEnabledProvider.overrideWithValue(debugTools),

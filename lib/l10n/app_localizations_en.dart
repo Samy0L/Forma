@@ -1172,7 +1172,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planSaveAndStart => 'Save and start';
 
   @override
-  String get planSavingSecurely => 'Saving securely…';
+  String get photosSavingSecurely => 'Saving securely…';
 
   @override
   String get photosSaveFailedNotice =>
@@ -2642,6 +2642,113 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get progressPhotosNone => 'No photos yet · private';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get photosUnlockReason => 'Open your private photos';
+
+  @override
+  String get photosUnlockTitle => 'Private photos';
+
+  @override
+  String get photosUnlockHint => 'Confirm it\'s you';
+
+  @override
+  String get comparatorPrivate => 'Private';
+
+  @override
+  String get comparatorAngleLabel => 'Angle';
+
+  @override
+  String comparatorBeforeMonth(String month) {
+    return 'Before: $month. Change month';
+  }
+
+  @override
+  String comparatorAfterMonth(String month) {
+    return 'After: $month. Change month';
+  }
+
+  @override
+  String get comparatorPickBefore => 'Before';
+
+  @override
+  String get comparatorPickAfter => 'After';
+
+  @override
+  String comparatorSlider(String angle, String before, String after) {
+    return '$angle, before $before, after $after';
+  }
+
+  @override
+  String comparatorNoPhoto(String month) {
+    return '$month · no photo';
+  }
+
+  @override
+  String get comparatorEmpty =>
+      'No photos yet. Take your first ones to see the difference from one month to the next.';
+
+  @override
+  String comparatorOneMonth(String month) {
+    return 'Your $month photos are saved. The comparison starts after next month\'s photos.';
+  }
+
+  @override
+  String get comparatorReadFailed =>
+      'Your photos can\'t be opened right now. Try again later.';
+
+  @override
+  String get comparatorTakePhotos => 'Take photos now';
+
+  @override
+  String get comparatorNoteFaceId =>
+      'Only you can see these photos. Encrypted and opened with Face ID.';
+
+  @override
+  String get comparatorNoteTouchId =>
+      'Only you can see these photos. Encrypted and opened with Touch ID.';
+
+  @override
+  String get comparatorNoteScreenLock =>
+      'Only you can see these photos. Encrypted and opened with your phone\'s screen lock.';
+
+  @override
+  String get comparatorNoteNoLock =>
+      'Only you can see these photos. Encrypted on your phone.';
+
+  @override
+  String get comparatorSetLock =>
+      'Set a screen lock on your phone to protect your photos.';
+
+  @override
+  String get comparatorLockedTitle => 'Your photos are locked';
+
+  @override
+  String get comparatorLockedFaceId => 'Open them with Face ID.';
+
+  @override
+  String get comparatorLockedTouchId => 'Open them with Touch ID.';
+
+  @override
+  String get comparatorLockedScreenLock =>
+      'Open them with your phone\'s screen lock.';
+
+  @override
+  String get comparatorLockedOut =>
+      'Too many attempts. Unlock your phone, then try again.';
+
+  @override
+  String get comparatorUnlockFailed =>
+      'We couldn\'t verify your screen lock. Try again.';
+
+  @override
+  String get comparatorUnlock => 'Unlock';
+
+  @override
+  String get captureSaveFailed => 'The photo couldn\'t be saved. Try again.';
 
   @override
   String get comparatorTitle => 'Before / after';

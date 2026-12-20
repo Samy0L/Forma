@@ -1178,7 +1178,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get planSaveAndStart => 'Salvează și începe';
 
   @override
-  String get planSavingSecurely => 'Se salvează în siguranță…';
+  String get photosSavingSecurely => 'Se salvează în siguranță…';
 
   @override
   String get photosSaveFailedNotice =>
@@ -2647,6 +2647,114 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get progressPhotosNone => 'Încă nicio poză · privat';
+
+  @override
+  String get actionCancel => 'Renunță';
+
+  @override
+  String get photosUnlockReason => 'Deschide pozele private';
+
+  @override
+  String get photosUnlockTitle => 'Pozele private';
+
+  @override
+  String get photosUnlockHint => 'Confirmă că ești tu';
+
+  @override
+  String get comparatorPrivate => 'Privat';
+
+  @override
+  String get comparatorAngleLabel => 'Unghi';
+
+  @override
+  String comparatorBeforeMonth(String month) {
+    return 'Înainte: $month. Schimbă luna';
+  }
+
+  @override
+  String comparatorAfterMonth(String month) {
+    return 'După: $month. Schimbă luna';
+  }
+
+  @override
+  String get comparatorPickBefore => 'Înainte';
+
+  @override
+  String get comparatorPickAfter => 'După';
+
+  @override
+  String comparatorSlider(String angle, String before, String after) {
+    return '$angle, înainte $before, după $after';
+  }
+
+  @override
+  String comparatorNoPhoto(String month) {
+    return '$month · fără poză';
+  }
+
+  @override
+  String get comparatorEmpty =>
+      'Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.';
+
+  @override
+  String comparatorOneMonth(String month) {
+    return 'Ai pozele din $month. Comparația apare după pozele de luna viitoare.';
+  }
+
+  @override
+  String get comparatorReadFailed =>
+      'Pozele nu pot fi deschise acum. Încearcă din nou mai târziu.';
+
+  @override
+  String get comparatorTakePhotos => 'Fă pozele acum';
+
+  @override
+  String get comparatorNoteFaceId =>
+      'Doar tu vezi aceste poze. Criptate și deschise cu Face ID.';
+
+  @override
+  String get comparatorNoteTouchId =>
+      'Doar tu vezi aceste poze. Criptate și deschise cu Touch ID.';
+
+  @override
+  String get comparatorNoteScreenLock =>
+      'Doar tu vezi aceste poze. Criptate și deschise cu deblocarea telefonului.';
+
+  @override
+  String get comparatorNoteNoLock =>
+      'Doar tu vezi aceste poze. Criptate pe telefon.';
+
+  @override
+  String get comparatorSetLock =>
+      'Pune o blocare pe telefon ca să-ți protejezi pozele.';
+
+  @override
+  String get comparatorLockedTitle => 'Pozele sunt blocate';
+
+  @override
+  String get comparatorLockedFaceId => 'Deschide-le cu Face ID.';
+
+  @override
+  String get comparatorLockedTouchId => 'Deschide-le cu Touch ID.';
+
+  @override
+  String get comparatorLockedScreenLock =>
+      'Deschide-le cu deblocarea telefonului.';
+
+  @override
+  String get comparatorLockedOut =>
+      'Prea multe încercări. Deblochează telefonul, apoi încearcă din nou.';
+
+  @override
+  String get comparatorUnlockFailed =>
+      'Nu am putut verifica deblocarea. Încearcă din nou.';
+
+  @override
+  String get comparatorUnlock => 'Deblochează';
+
+  @override
+  String get captureSaveFailed =>
+      'Poza nu a putut fi salvată. Încearcă din nou.';
 
   @override
   String get comparatorTitle => 'Înainte / după';

@@ -1,23 +1,425 @@
-import 'package:flutter/widgets.dart';
+import 'dart:async';
+import 'dart:math' as math;
 
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+
+import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../onboarding/domain/onboarding_answers.dart' show PhotoAngle;
+import '../../onboarding/presentation/onboarding_l10n.dart';
+import '../../today/presentation/today_l10n.dart';
+import '../data/photo_authenticator.dart';
+import '../domain/body_photo.dart';
+import 'photo_providers.dart';
+import 'photo_unlock.dart';
 
-/// Comparator (Comparator.dc.html). Temporar: doar antetul; sliderul, unghiurile, lunile și
-/// deblocarea cu Face ID / amprentă vin odată cu stocarea criptată a pozelor (Etapa 4, pașii 4–5).
-class ComparatorScreen extends StatelessWidget {
+/// Comparatorul de poze (Comparator.dc.html): Față / Profil / Spate, sliderul înainte / după
+/// și lunile comparate. Se deschide cu Face ID / amprentă (sau codul telefonului); deblocarea
+/// ține până când aplicația trece în fundal.
+class ComparatorScreen extends ConsumerStatefulWidget {
   const ComparatorScreen({super.key});
+
+  /// Înălțimea cadrului din design; pe ecranele mici scade până la [minFrameHeight], ca butonul
+  /// de jos să rămână pe ecran.
+  static const double frameHeight = 380;
+  static const double minFrameHeight = 240;
+
+  /// Restul ecranului, fără cadru: spațiul de sus, antetul, unghiurile, lunile, nota (două rânduri)
+  /// și butonul, cu spațiile dintre ele (Comparator.dc.html).
+  static const double _chrome = 8 + 44 + 14 + 44 + 12 + 10 + 44 + 12 + 36 + 16 + 56;
+
+  /// Înălțimea cadrului pentru ecranul curent.
+  static double frameHeightFor(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final available = mq.size.height - mq.padding.top - math.max(mq.padding.bottom, AppSpacing.s16);
+    return (available - _chrome).clamp(minFrameHeight, frameHeight).toDouble();
+  }
+
+  @override
+  ConsumerState<ComparatorScreen> createState() => _ComparatorScreenState();
+}
+
+class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
+  PhotoAngle _angle = PhotoAngle.front;
+
+  /// Lunile alese; `null` = implicit (prima și ultima lună cu poze).
+  DateTime? _before;
+  DateTime? _after;
+
+  late final AppLifecycleListener _lifecycle;
+
+  /// Aplicația nu e în prim-plan (comutatorul de aplicații, Centrul de control): pozele se
+  /// acoperă, ca să nu apară în captura pe care sistemul o face ecranului.
+  bool _obscured = false;
+
+  /// Aplicația a trecut în fundal cu ecranul deschis: la revenire cerem din nou deblocarea.
+  bool _promptOnResume = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onStateChange: _onLifecycle);
+    _obscured = _isObscured(WidgetsBinding.instance.lifecycleState);
+    // La deschidere, dialogul apare singur (o dată); după „Renunță” rămâne butonul.
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_unlock()));
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  static bool _isObscured(AppLifecycleState? state) => state != null && state != AppLifecycleState.resumed;
+
+  void _onLifecycle(AppLifecycleState state) {
+    if (!mounted) return;
+    setState(() => _obscured = _isObscured(state));
+    final access = ref.read(photoUnlockProvider);
+    // Codul telefonului (Android) ascunde aplicația cât e deschis: nu e o ieșire din aplicație.
+    if ((state == AppLifecycleState.hidden || state == AppLifecycleState.paused) && !access.busy) {
+      _promptOnResume = true;
+    }
+    if (state == AppLifecycleState.resumed && _promptOnResume) {
+      _promptOnResume = false;
+      if (ModalRoute.of(context)?.isCurrent ?? false) unawaited(_unlock());
+    }
+  }
+
+  Future<void> _unlock() async {
+    if (!mounted) return;
+    final access = ref.read(photoUnlockProvider);
+    if (access.open || access.busy) return;
+    await ref.read(photoUnlockProvider.notifier).unlock(unlockTexts(AppLocalizations.of(context)));
+  }
+
+  Future<void> _pickMonth(List<DateTime> months, {required bool before}) async {
+    final l10n = AppLocalizations.of(context);
+    final current = before ? _resolvedBefore(months) : _resolvedAfter(months);
+    final withYear = _spansYears(months);
+    final picked = await showAppBottomSheet<DateTime>(
+      context: context,
+      builder: (context) => AppBottomSheet(
+        title: before ? l10n.comparatorPickBefore : l10n.comparatorPickAfter,
+        child: Flexible(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(top: AppSpacing.s16),
+            child: ListCard(
+              children: [
+                for (final month in months.reversed)
+                  ListRow(
+                    title: comparatorMonthName(l10n, month, withYear: withYear),
+                    height: 52,
+                    selected: month == current,
+                    trailing: month == current
+                        ? AppIcon(AppIcons.check, size: 18, color: context.palette.text, strokeWidth: 2.2)
+                        : null,
+                    onTap: () => Navigator.of(context).pop(month),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (picked == null || !mounted) return;
+    setState(() => before ? _before = picked : _after = picked);
+  }
+
+  DateTime _resolvedBefore(List<DateTime> months) =>
+      _before != null && months.contains(_before) ? _before! : months.first;
+
+  DateTime _resolvedAfter(List<DateTime> months) => _after != null && months.contains(_after) ? _after! : months.last;
+
+  static bool _spansYears(List<DateTime> months) => months.isNotEmpty && months.first.year != months.last.year;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final access = ref.watch(photoUnlockProvider);
+    final kind = ref.watch(photoLockKindProvider).value ?? PhotoLockKind.screenLock;
+    final frame = ComparatorScreen.frameHeightFor(context);
+
     return ScreenLayout(
+      footer: access.open
+          ? PrimaryButton.centered(
+              icon: AppIcons.camera,
+              label: l10n.comparatorTakePhotos,
+              onPressed: () => context.push(AppRoutes.monthlyCapture(PhotoAngle.front)),
+            )
+          : PrimaryButton.centered(
+              icon: AppIcons.lock,
+              label: l10n.comparatorUnlock,
+              onPressed: access.busy ? null : () => unawaited(_unlock()),
+            ),
       children: [
-        ScreenHeader(title: l10n.comparatorTitle),
-        const SizedBox(height: AppSpacing.s24),
-        Text(l10n.tabPlaceholderBody, style: AppTypography.body.withColor(context.palette.text2)),
+        ScreenHeader(
+          title: l10n.comparatorTitle,
+          trailing: AppPill(
+            label: l10n.comparatorPrivate,
+            icon: AppIcons.lock,
+            variant: AppPillVariant.filled,
+            size: AppPillSize.sm,
+          ),
+        ),
+        if (access.open) ..._unlocked(l10n, frame, access) else ..._locked(l10n, frame, kind, access),
       ],
     );
   }
+
+  List<Widget> _locked(AppLocalizations l10n, double frame, PhotoLockKind kind, PhotoAccess access) {
+    final p = context.palette;
+    final message = switch (access.lastOutcome) {
+      UnlockOutcome.lockedOut => l10n.comparatorLockedOut,
+      UnlockOutcome.failed => l10n.comparatorUnlockFailed,
+      _ => switch (kind) {
+        PhotoLockKind.faceId => l10n.comparatorLockedFaceId,
+        PhotoLockKind.touchId => l10n.comparatorLockedTouchId,
+        PhotoLockKind.screenLock || PhotoLockKind.none => l10n.comparatorLockedScreenLock,
+      },
+    };
+    return [
+      const SizedBox(height: AppSpacing.s14),
+      _PlaceholderFrame(
+        height: frame,
+        child: Container(
+          width: 56,
+          height: 56,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            color: AppColors.surface,
+            boxShadow: [BoxShadow(color: AppColors.knobShadow, offset: Offset(0, 2), blurRadius: 6)],
+          ),
+          child: const AppIcon(AppIcons.lock, size: 24, color: AppColors.ink),
+        ),
+      ),
+      const SizedBox(height: AppSpacing.s16),
+      Semantics(
+        liveRegion: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.comparatorLockedTitle, style: AppTypography.bodyStrong.withColor(p.text)),
+            const SizedBox(height: AppSpacing.s4),
+            Text(message, style: AppTypography.small.withColor(p.text2)),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _unlocked(AppLocalizations l10n, double frame, PhotoAccess access) {
+    final p = context.palette;
+    final library = ref.watch(photoLibraryProvider);
+    final photos = library.value ?? const <BodyPhoto>[];
+    final months = BodyPhotos.months(photos);
+    final kind = ref.watch(photoLockKindProvider).value ?? PhotoLockKind.screenLock;
+    final note = Text(switch ((access.withoutLock, kind)) {
+      (true, _) || (_, PhotoLockKind.none) => l10n.comparatorNoteNoLock,
+      (_, PhotoLockKind.faceId) => l10n.comparatorNoteFaceId,
+      (_, PhotoLockKind.touchId) => l10n.comparatorNoteTouchId,
+      (_, PhotoLockKind.screenLock) => l10n.comparatorNoteScreenLock,
+    }, style: AppTypography.inter(size: 13, lineHeight: 18).withColor(p.text2));
+    final setLock = access.withoutLock
+        ? [const SizedBox(height: AppSpacing.s10), InlineNote(icon: AppIcons.alert, text: l10n.comparatorSetLock)]
+        : const <Widget>[];
+
+    if (months.length < 2) {
+      final String text;
+      if (library.hasError) {
+        text = l10n.comparatorReadFailed;
+      } else if (months.isEmpty) {
+        text = library.isLoading ? '' : l10n.comparatorEmpty;
+      } else {
+        text = l10n.comparatorOneMonth(DateFormat.MMMM(l10n.localeName).format(months.single));
+      }
+      return [
+        const SizedBox(height: AppSpacing.s14),
+        _PlaceholderFrame(height: frame),
+        const SizedBox(height: AppSpacing.s14),
+        Text(text, style: AppTypography.body.withColor(p.text)),
+        const SizedBox(height: AppSpacing.s10),
+        note,
+        ...setLock,
+      ];
+    }
+
+    final beforeMonth = _resolvedBefore(months);
+    final afterMonth = _resolvedAfter(months);
+    final before = BodyPhotos.of(photos, _angle, beforeMonth);
+    final after = BodyPhotos.of(photos, _angle, afterMonth);
+    final withYear = _spansYears(months);
+    String label(BodyPhoto? photo, DateTime month) => photo == null
+        ? l10n.comparatorNoPhoto(comparatorMonthName(l10n, month, withYear: withYear))
+        : dayAndMonth(l10n, photo.takenAt);
+    final beforeLabel = label(before, beforeMonth);
+    final afterLabel = label(after, afterMonth);
+    final beforeName = comparatorMonthName(l10n, beforeMonth, withYear: withYear);
+    final afterName = comparatorMonthName(l10n, afterMonth, withYear: withYear);
+
+    return [
+      const SizedBox(height: AppSpacing.s14),
+      SegmentedControl<PhotoAngle>(
+        semanticLabel: l10n.comparatorAngleLabel,
+        value: _angle,
+        onChanged: (angle) => setState(() => _angle = angle),
+        options: [for (final a in PhotoAngle.values) SegmentedOption(value: a, label: a.label(l10n))],
+      ),
+      const SizedBox(height: AppSpacing.s12),
+      BeforeAfterSlider(
+        height: frame,
+        semanticLabel: l10n.comparatorSlider(_angle.label(l10n), beforeLabel, afterLabel),
+        beforeLabel: beforeLabel,
+        afterLabel: afterLabel,
+        before: _PhotoSide(photo: before, before: true, height: frame, obscured: _obscured),
+        after: _PhotoSide(photo: after, before: false, height: frame, obscured: _obscured),
+      ),
+      const SizedBox(height: AppSpacing.s10),
+      Row(
+        children: [
+          Expanded(
+            child: SelectButton(
+              label: beforeName,
+              semanticLabel: l10n.comparatorBeforeMonth(beforeName),
+              onPressed: () => unawaited(_pickMonth(months, before: true)),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.s8),
+          Expanded(
+            child: SelectButton(
+              label: afterName,
+              semanticLabel: l10n.comparatorAfterMonth(afterName),
+              onPressed: () => unawaited(_pickMonth(months, before: false)),
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(height: AppSpacing.s12),
+      note,
+      ...setLock,
+    ];
+  }
+}
+
+/// „Octombrie” sau, când lunile cu poze sunt în ani diferiți, „Octombrie 2026”.
+String comparatorMonthName(AppLocalizations l, DateTime month, {bool withYear = false}) =>
+    capitalize((withYear ? DateFormat.yMMMM(l.localeName) : DateFormat.MMMM(l.localeName)).format(month));
+
+/// O parte a sliderului: poza decriptată sau, dacă lipsește, silueta din design.
+class _PhotoSide extends ConsumerWidget {
+  const _PhotoSide({required this.photo, required this.before, required this.height, required this.obscured});
+
+  final BodyPhoto? photo;
+  final bool before;
+  final double height;
+
+  /// Aplicația nu e în prim-plan: în locul pozei, silueta.
+  final bool obscured;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final placeholder = _Silhouette(before: before, height: height);
+    final photo = this.photo;
+    if (photo == null || obscured) return placeholder;
+    final bytes = ref.watch(photoImageProvider(photo)).value;
+    if (bytes == null) return placeholder;
+    return ColoredBox(
+      color: before ? AppColors.photoBeforeBg : AppColors.photoAfterBg,
+      child: Image.memory(
+        bytes,
+        fit: BoxFit.cover,
+        gaplessPlayback: true,
+        errorBuilder: (context, error, stack) => placeholder,
+      ),
+    );
+  }
+}
+
+/// Fundalul și silueta unei părți din Comparator.dc.html (200×340, cu 20 px sub picioare),
+/// micșorate odată cu cadrul.
+class _Silhouette extends StatelessWidget {
+  const _Silhouette({required this.before, required this.height});
+
+  final bool before;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = height / ComparatorScreen.frameHeight;
+    return ColoredBox(
+      color: before ? AppColors.photoBeforeBg : AppColors.photoAfterBg,
+      child: Align(
+        alignment: Alignment.bottomCenter,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: 20 * scale),
+          child: BodySilhouette(
+            color: before ? AppColors.photoBeforeFigure : AppColors.photoAfterFigure,
+            width: 200 * scale,
+            variant: before ? 0 : 1,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Cadrul fără poze (gol, o singură lună, blocat): cele două siluete despărțite de linia albă,
+/// fără buton și fără etichete; [child] apare în mijloc.
+class _PlaceholderFrame extends StatelessWidget {
+  const _PlaceholderFrame({required this.height, this.child});
+
+  final double height;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: SizedBox(
+        height: height,
+        child: ClipRRect(
+          borderRadius: AppRadii.circular(AppRadii.hero),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final half = (constraints.maxWidth / 2).roundToDouble();
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  _Silhouette(before: true, height: height),
+                  ClipRect(
+                    clipper: _RightOf(half),
+                    child: _Silhouette(before: false, height: height),
+                  ),
+                  Positioned(
+                    top: 0,
+                    bottom: 0,
+                    left: half - 1,
+                    child: Container(width: 2, color: AppColors.surface),
+                  ),
+                  if (child != null) Center(child: child),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _RightOf extends CustomClipper<Rect> {
+  _RightOf(this.x);
+
+  final double x;
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(x, 0, size.width, size.height);
+
+  @override
+  bool shouldReclip(_RightOf old) => old.x != x;
 }

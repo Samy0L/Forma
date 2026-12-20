@@ -25,6 +25,7 @@ export 'photo_slot.dart';
 export 'pressable.dart';
 export 'screen_layout.dart';
 export 'segmented_control.dart';
+export 'select_button.dart';
 export 'stat_block.dart';
 export 'stepper.dart';
 export 'switch_row.dart';

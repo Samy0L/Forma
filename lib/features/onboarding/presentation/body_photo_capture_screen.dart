@@ -9,7 +9,9 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../../core/time/clock.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../photos/presentation/photo_providers.dart';
 import '../data/scan_camera.dart';
 import '../domain/equipment_recognizer.dart';
 import '../domain/onboarding_answers.dart';
@@ -18,14 +20,28 @@ import 'onboarding_controller.dart';
 import 'onboarding_l10n.dart';
 import 'onboarding_services.dart';
 
-/// Pozele de start: față, profil, spate. Pornește cu camera frontală și temporizatorul de 10 s
+/// Pentru ce sunt pozele.
+enum CapturePurpose {
+  /// Pozele de start: stau în memorie până la „Salvează și începe” (Plan).
+  onboarding,
+
+  /// Pozele lunare din Comparator: fiecare se salvează criptat la „Folosește poza”.
+  monthly,
+}
+
+/// Pozele corpului: față, profil, spate. Pornește cu camera frontală și temporizatorul de 10 s
 /// (oamenii își fac singuri pozele), cu comutare pe camera din spate.
 ///
-/// Pozele rămân doar în memorie: nu ajung niciodată în galeria telefonului.
+/// Pozele nu ajung niciodată în galeria telefonului.
 class BodyPhotoCaptureScreen extends ConsumerStatefulWidget {
-  const BodyPhotoCaptureScreen({super.key, this.startAngle = PhotoAngle.front});
+  const BodyPhotoCaptureScreen({
+    super.key,
+    this.startAngle = PhotoAngle.front,
+    this.purpose = CapturePurpose.onboarding,
+  });
 
   final PhotoAngle startAngle;
+  final CapturePurpose purpose;
 
   static const int timerSeconds = 10;
 
@@ -46,6 +62,13 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
   Timer? _countdown;
   bool _capturing = false;
   CapturedPhoto? _review;
+
+  /// Pozele lunare: unghiurile salvate în sesiunea asta, salvarea în curs și eroarea ei.
+  final Set<PhotoAngle> _saved = {};
+  bool _saving = false;
+  bool _saveFailed = false;
+
+  bool get _monthly => widget.purpose == CapturePurpose.monthly;
 
   @override
   void initState() {
@@ -102,17 +125,43 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
     }
   }
 
-  void _usePhoto() {
+  Future<void> _usePhoto() async {
     final photo = _review;
-    if (photo == null) return;
-    ref.read(onboardingProvider.notifier).setPhoto(_angle, photo);
-    final taken = ref.read(onboardingProvider).photos;
+    if (photo == null || _saving) return;
+    final Set<PhotoAngle> taken;
+    if (_monthly) {
+      setState(() {
+        _saving = true;
+        _saveFailed = false;
+      });
+      try {
+        await ref.read(photoLibraryProvider.notifier).save(_angle, photo.bytes, ref.read(clockProvider)());
+      } on Object catch (error, stack) {
+        FlutterError.reportError(
+          FlutterErrorDetails(
+            exception: error,
+            stack: stack,
+            library: 'forma',
+            context: ErrorDescription('salvarea pozei lunare'),
+          ),
+        );
+        if (mounted) setState(() => _saveFailed = true);
+        return;
+      } finally {
+        if (mounted) setState(() => _saving = false);
+      }
+      if (!mounted) return;
+      taken = _saved..add(_angle);
+    } else {
+      ref.read(onboardingProvider.notifier).setPhoto(_angle, photo);
+      taken = ref.read(onboardingProvider).photos.keys.toSet();
+    }
     // Următorul unghi lipsă, în ordinea față → profil → spate, pornind de la cel curent.
     final order = [
       for (var i = 1; i <= PhotoAngle.values.length; i++)
         PhotoAngle.values[(_angle.index + i) % PhotoAngle.values.length],
     ];
-    final next = order.where((a) => !taken.containsKey(a)).firstOrNull;
+    final next = order.where((a) => !taken.contains(a)).firstOrNull;
     if (next == null) {
       context.pop();
       return;
@@ -149,8 +198,8 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
                       child: CameraView(
                         session: _session,
                         permissionBody: l10n.cameraPermissionPhotosBody,
-                        fallbackLabel: l10n.photosSkip,
-                        onFallback: () => context.pushReplacement(AppRoutes.scan),
+                        fallbackLabel: _monthly ? l10n.actionBack : l10n.photosSkip,
+                        onFallback: _monthly ? () => context.pop() : () => context.pushReplacement(AppRoutes.scan),
                       ),
                     ),
                   if (cameraOn || review != null)
@@ -291,23 +340,36 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        InlineNote(icon: AppIcons.lock, text: l10n.captureNotSaved),
+        if (_saveFailed)
+          Semantics(
+            liveRegion: true,
+            child: InlineNote(icon: AppIcons.alert, text: l10n.captureSaveFailed),
+          )
+        else
+          InlineNote(icon: AppIcons.lock, text: l10n.captureNotSaved),
         const SizedBox(height: AppSpacing.s12),
-        Row(
-          children: [
-            Expanded(
-              child: SecondaryButton(
-                label: l10n.captureRetake,
-                height: AppSizes.primaryButton,
-                onPressed: () => setState(() => _review = null),
+        // Cât se micșorează și se criptează poza, butonul spune asta pe toată lățimea.
+        if (_saving)
+          PrimaryButton.centered(label: l10n.photosSavingSecurely, onPressed: null)
+        else
+          Row(
+            children: [
+              Expanded(
+                child: SecondaryButton(
+                  label: l10n.captureRetake,
+                  height: AppSizes.primaryButton,
+                  onPressed: () => setState(() {
+                    _review = null;
+                    _saveFailed = false;
+                  }),
+                ),
               ),
-            ),
-            const SizedBox(width: AppSpacing.s8),
-            Expanded(
-              child: PrimaryButton.centered(label: l10n.captureUse, onPressed: _usePhoto),
-            ),
-          ],
-        ),
+              const SizedBox(width: AppSpacing.s8),
+              Expanded(
+                child: PrimaryButton.centered(label: l10n.captureUse, onPressed: _usePhoto),
+              ),
+            ],
+          ),
       ],
     );
   }

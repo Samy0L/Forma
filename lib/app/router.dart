@@ -63,6 +63,9 @@ abstract final class AppRoutes {
   /// Comparatorul de poze.
   static const String comparator = '/progress/photos';
 
+  /// Pozele lunare din Comparator („Fă pozele acum”), cu `?angle=`: salvate criptat.
+  static const String photoCapture = '/progress/photos/capture';
+
   // ── Antrenamentul (fără bara de taburi) ───────────────────────────────
   /// Ghidat: continuă antrenamentul deschis sau, cu `?day=`, pornește sesiunea din ziua respectivă.
   static const String workout = '/workout';
@@ -89,6 +92,7 @@ abstract final class AppRoutes {
       tabs.contains(path) ||
       path == progressRecords ||
       path == comparator ||
+      path == photoCapture ||
       path == workout ||
       path.startsWith('$exercise/') ||
       path.startsWith('$workoutSummary/');
@@ -97,6 +101,8 @@ abstract final class AppRoutes {
   static const String gallery = '/gallery';
 
   static String capture(PhotoAngle angle) => '$photosCapture?angle=${angle.name}';
+
+  static String monthlyCapture(PhotoAngle angle) => '$photoCapture?angle=${angle.name}';
 }
 
 /// Ruta de pornire: Azi dacă există un plan salvat, altfel Bun venit. Testele o pot schimba.
@@ -117,7 +123,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.photosCapture,
         builder: (context, state) => BodyPhotoCaptureScreen(
-          startAngle: PhotoAngle.values.asNameMap()[state.uri.queryParameters['angle']] ?? PhotoAngle.front,
+          startAngle: _angleParam(state),
         ),
       ),
       GoRoute(path: AppRoutes.scan, builder: (context, state) => const ScanScreen()),
@@ -174,6 +180,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: AppRoutes.progressRecords, builder: (context, state) => const RecordsScreen()),
       GoRoute(path: AppRoutes.comparator, builder: (context, state) => const ComparatorScreen()),
+      GoRoute(
+        path: AppRoutes.photoCapture,
+        builder: (context, state) => BodyPhotoCaptureScreen(
+          startAngle: _angleParam(state),
+          purpose: CapturePurpose.monthly,
+        ),
+      ),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
   );
@@ -182,6 +195,10 @@ final routerProvider = Provider<GoRouter>((ref) {
 });
 
 Weekday? _dayParam(GoRouterState state) => Weekday.values.asNameMap()[state.uri.queryParameters['day']];
+
+/// `?angle=` din captura pozelor; implicit față.
+PhotoAngle _angleParam(GoRouterState state) =>
+    PhotoAngle.values.asNameMap()[state.uri.queryParameters['angle']] ?? PhotoAngle.front;
 
 ExerciseId? _exerciseId(GoRouterState state) => ExerciseId.values.asNameMap()[state.pathParameters['id']];
 

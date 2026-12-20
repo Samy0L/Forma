@@ -16,6 +16,9 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
   - gestul de întoarcere (glisare din stânga) și „Reduce Motion”.
 - [ ] **Pozele private pe iPhone** (Etapa 4):
   - cheia rămâne în Keychain după repornirea telefonului și după o actualizare a aplicației; pozele se deschid;
+  - Comparatorul: Face ID apare singur la deschidere, „Renunță” lasă pozele blocate, codul telefonului merge ca alternativă; pe un iPhone cu Touch ID textele spun „Touch ID”;
+  - în comutatorul de aplicații pozele sunt acoperite (siluetele), iar după revenirea din fundal Face ID apare din nou;
+  - un iPhone fără cod: pozele se deschid, cu nota „Pune o blocare pe telefon…”;
   - folderul `Application Support/photos/` exclus din backup-ul iCloud (`isExcludedFromBackup`, cod nativ mic). Copiile din backup oricum nu pot fi deschise (cheia e `first_unlock_this_device`, nu trece pe alt telefon), dar ocupă loc și ar reveni ca fișiere ilizibile după o restaurare.
 
 ## Prioritate mare
@@ -27,7 +30,7 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [x] **Testarea pe un telefon Android** cu camera reală: fluxul Bun venit → Plan merge (testat pe 18.12.2026).
 - [x] **Etapa 3: salvarea locală** a planului și a istoricului (fișiere JSON în folderul aplicației).
 - [x] **Etapa 3: ecranul Azi**, în locul ecranului temporar `/today`. Numărul de exerciții vine din plan (45 min → 6, nu „5” ca în design).
-- [ ] **Etapa 4: cardul pozelor lunare de pe Azi** duce încă la Progres; va duce la Comparator (pasul 5). Recordurile și antrenamentele duc la Progres, pe luna curentă.
+- [x] **Etapa 4: cardul pozelor lunare de pe Azi** duce la Comparator (pasul 5). Recordurile și antrenamentele duc la Progres, pe luna curentă.
 - [ ] **Etapa 4, pasul 11 (text mărit): bara de taburi** depășește cu 1 px la text 1,3×: eticheta de 11 moștenește înălțimea de rând 22/15 a corpului de text. Tot de aici vine o abatere mică față de design: textele Inter Tight fără `line-height` în design au înălțimea „normală” a fontului (1,21), dar în aplicație moștenesc 22/15 (ex. banda de statistici e cu ~3 px mai înaltă). În calendarul din Progres e deja corectat (`AppTypography.interNormalHeight`).
 - [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
 - [x] **Etapa 3: ecranul Exercițiu** cu playerul construit din `ExerciseMedia` (mușchii principali/secundari și tempo-ul vin din `ExerciseCatalog`).
@@ -36,7 +39,10 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Design pentru ecranul de final** („Antrenament terminat”): nu există în `design/`; acum e compus din elementele existente (banda de statistici și lista de recorduri din Progres, rândul de program din Zile). De revăzut cu designerul. Volumul numără ambele mâini la gantere și ambele părți la exercițiile pe o parte; plank-ul și setul de test nu intră.
 - [ ] **Nume scurte pentru toate exercițiile** (ro și en): acum doar 4 au, iar butonul din Înlocuire spune doar „Înlocuiește” când numele întreg nu încape.
 - [x] **Etapa 4: stocarea criptată a pozelor** (pasul 4): AES-256-GCM, cheia în Keychain / Keystore, micșorate și fără EXIF; pozele de start se salvează la „Salvează și începe”.
-- [ ] **Etapa 4, pasul 5: deblocarea pozelor** cu Face ID sau amprentă și Comparatorul (acum pozele se salvează criptat, dar nu se văd încă nicăieri).
+- [x] **Etapa 4, pasul 5: deblocarea pozelor** cu Face ID sau amprentă (codul telefonului ca alternativă) și Comparatorul, cu pozele lunare din „Fă pozele acum”.
+- [ ] **Etapa 4, pasul 6: cardul reminderului din Comparator** („Următoarele poze: 1 ianuarie · Îți amintim la 09:00”, cu „…”): lipsește până există notificarea, ca să nu promită ceva ce nu se întâmplă.
+- [ ] **Testarea deblocării pe un telefon Android**: amprenta și codul (PIN, model); codul deschis peste aplicație nu trebuie s-o blocheze din nou; după prea multe încercări apare mesajul lor; un telefon fără blocare deschide pozele cu nota.
+- [ ] **De decis: capturile de ecran în Comparator.** Pe Android, `FLAG_SECURE` ar bloca și capturile de ecran, și imaginea din lista aplicațiilor recente (acum pozele se acoperă doar cât aplicația nu e în prim-plan). Pe iOS capturile nu pot fi blocate.
 - [ ] **Etapa 5: sincronizarea pozelor în cloud** (criptate, cu cheia rămasă pe telefon; nu pentru cine a ales „doar pe acest telefon”). Abia atunci textul de pe Poze poate spune din nou „Criptate pe telefon și în cloud”; acum spune „Criptate pe telefon”.
 - [ ] **Etapa 4: permisiunile de locație și notificări** (cu `permission_handler`), inclusiv reminderul lunar pentru poze.
 - [ ] **Serviciul real de recunoaștere a aparatelor**, care înlocuiește `MockEquipmentRecognizer` prin `equipmentRecognizerProvider`.
