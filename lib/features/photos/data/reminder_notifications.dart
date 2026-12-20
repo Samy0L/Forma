@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/device/local_notifications.dart';
+
 /// Textele notificării, în limba aplicației.
 @immutable
 class ReminderTexts {
@@ -64,31 +66,9 @@ class LocalReminderNotifications implements ReminderNotifications {
 
   static const String channelId = 'photo_reminder';
 
-  /// Iconița din bara de stare (`res/drawable/ic_stat_reminder.xml`, clopoțelul din Comparator).
-  static const String androidIcon = 'ic_stat_reminder';
+  static const String androidIcon = LocalNotificationsSetup.androidIcon;
 
-  Future<bool?>? _ready;
-
-  /// O singură dată; după o eroare se reîncearcă la următorul apel.
-  Future<void> _initialize() async {
-    final ready = _ready ??= _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings(androidIcon),
-        // Permisiunea se cere separat, după explicația din aplicație (DESIGN.md §6).
-        iOS: DarwinInitializationSettings(
-          requestAlertPermission: false,
-          requestBadgePermission: false,
-          requestSoundPermission: false,
-        ),
-      ),
-    );
-    try {
-      await ready;
-    } on Object {
-      _ready = null;
-      rethrow;
-    }
-  }
+  Future<void> _initialize() => LocalNotificationsSetup.ensure(_plugin);
 
   @override
   Future<void> replace(List<DateTime> moments, ReminderTexts texts) async {

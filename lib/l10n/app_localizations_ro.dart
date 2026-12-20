@@ -430,6 +430,21 @@ class AppLocalizationsRo extends AppLocalizations {
   String get workoutSkipRest => 'Sari peste';
 
   @override
+  String get restNotificationTitle => 'Pauza s-a terminat';
+
+  @override
+  String restNotificationBody(int set, int total, String exercise) {
+    return 'Urmează seria $set din $total: $exercise.';
+  }
+
+  @override
+  String get restNotificationChannel => 'Pauza dintre serii';
+
+  @override
+  String get restNotificationChannelDescription =>
+      'Te anunță când se termină pauza, dacă ieși din aplicație în timpul antrenamentului.';
+
+  @override
   String get workoutHowTo => 'Cum se face';
 
   @override

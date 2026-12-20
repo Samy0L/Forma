@@ -857,6 +857,30 @@ abstract class AppLocalizations {
   /// **'Sari peste'**
   String get workoutSkipRest;
 
+  /// No description provided for @restNotificationTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pauza s-a terminat'**
+  String get restNotificationTitle;
+
+  /// No description provided for @restNotificationBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Urmează seria {set} din {total}: {exercise}.'**
+  String restNotificationBody(int set, int total, String exercise);
+
+  /// No description provided for @restNotificationChannel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pauza dintre serii'**
+  String get restNotificationChannel;
+
+  /// No description provided for @restNotificationChannelDescription.
+  ///
+  /// In ro, this message translates to:
+  /// **'Te anunță când se termină pauza, dacă ieși din aplicație în timpul antrenamentului.'**
+  String get restNotificationChannelDescription;
+
   /// No description provided for @workoutHowTo.
   ///
   /// In ro, this message translates to:

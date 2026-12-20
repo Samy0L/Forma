@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/locale_provider.dart';
@@ -79,6 +81,101 @@ void main() {
 
     await _tap(tester, 'Sari peste');
     expect(find.text('Pauză'), findsNothing);
+  });
+
+  group('finalul pauzei', () {
+    /// Aplicația iese din prim-plan / revine (prin `inactive`, ca pe telefon).
+    Future<void> toBackground(WidgetTester tester) async {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      await tester.pump();
+    }
+
+    Future<void> toForeground(WidgetTester tester) async {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+    }
+
+    /// Vibrațiile cerute telefonului (`HapticFeedback.vibrate`).
+    List<String> recordVibrations(WidgetTester tester) {
+      final calls = <String>[];
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        // Atingerile butoanelor folosesc același canal, cu tipul în argument (`lightImpact`).
+        if (call.method == 'HapticFeedback.vibrate' && call.arguments == null) calls.add(call.method);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      return calls;
+    }
+
+    testWidgets('cu aplicația deschisă: o vibrație scurtă la final, fără notificare', (tester) async {
+      final services = TestServices();
+      await pumpForma(tester, services: services, savedPlan: designSavedPlan(), history: _twoAt17(), route: friday);
+      final vibrations = recordVibrations(tester);
+      await _tap(tester, 'Sari peste');
+      await _tap(tester, 'Am terminat seria');
+      expect(find.text('Pauză'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 89));
+      expect(vibrations, isEmpty);
+      await tester.pump(const Duration(seconds: 1));
+      expect(vibrations, hasLength(1));
+      expect(services.rest.schedules, 0);
+    });
+
+    testWidgets('„Sari peste”: fără vibrație', (tester) async {
+      await pumpForma(tester, savedPlan: designSavedPlan(), history: _twoAt17(), route: friday);
+      final vibrations = recordVibrations(tester);
+      await _tap(tester, 'Sari peste');
+      await _tap(tester, 'Am terminat seria');
+      await _tap(tester, 'Sari peste');
+      await tester.pump(const Duration(seconds: 100));
+      expect(vibrations, isEmpty);
+    });
+
+    testWidgets('în fundal: notificarea la finalul pauzei, anulată la revenire', (tester) async {
+      var now = designNow;
+      final services = TestServices();
+      await pumpForma(
+        tester,
+        services: services,
+        savedPlan: designSavedPlan(),
+        history: _twoAt17(),
+        route: friday,
+        clock: () => now,
+      );
+      final vibrations = recordVibrations(tester);
+      await _tap(tester, 'Sari peste');
+      await _tap(tester, 'Am terminat seria');
+
+      now = now.add(const Duration(seconds: 20));
+      await toBackground(tester);
+      expect(services.rest.scheduledAt, designNow.add(const Duration(seconds: 90)));
+      expect(services.rest.texts!.title, 'Pauza s-a terminat');
+      expect(services.rest.texts!.body, 'Urmează seria 2 din 3: Presă piept la aparat.');
+      expect(services.rest.texts!.channelName, 'Pauza dintre serii');
+
+      // Fără vibrație cât aplicația e în fundal (vine notificarea).
+      await tester.pump(const Duration(seconds: 80));
+      expect(vibrations, isEmpty);
+
+      now = now.add(const Duration(seconds: 80));
+      await toForeground(tester);
+      expect(services.rest.scheduledAt, isNull);
+      expect(services.rest.cancels, 1);
+      expect(vibrations, isEmpty);
+    });
+
+    testWidgets('în fundal fără pauză: nicio notificare', (tester) async {
+      final services = TestServices();
+      await pumpForma(tester, services: services, savedPlan: designSavedPlan(), history: _twoAt17(), route: friday);
+      await _tap(tester, 'Sari peste');
+      await toBackground(tester);
+      await toForeground(tester);
+      expect((services.rest.schedules, services.rest.cancels), (0, 0));
+    });
   });
 
   testWidgets('după ultima serie: „Exercițiu terminat”, apoi „Următorul exercițiu”', (tester) async {

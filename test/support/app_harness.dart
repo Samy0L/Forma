@@ -29,6 +29,7 @@ import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/photos/data/reminder_notifications.dart';
+import 'package:forma/features/workout/data/rest_notifications.dart';
 import 'package:forma/features/photos/presentation/photo_reminder_sync.dart';
 import 'package:forma/features/photos/presentation/photo_providers.dart';
 import 'package:forma/features/photos/presentation/photo_unlock.dart';
@@ -38,6 +39,7 @@ import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
 import 'package:forma/features/workout/data/workout_history_repository.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
 import 'package:forma/features/workout/presentation/workout_history_controller.dart';
+import 'package:forma/features/workout/presentation/workout_screen.dart' show restNotificationsProvider;
 
 /// Ecranul din design (iPhone 14/15) și unul mic (iPhone SE de prima generație).
 const Size designScreen = Size(390, 844);
@@ -210,6 +212,28 @@ class FakeReminderNotifications implements ReminderNotifications {
   Future<void> showNow(ReminderTexts texts) async => shownNow.add(texts);
 }
 
+/// Notificarea de la finalul pauzei: ce e programat acum.
+class FakeRestNotifications implements RestNotifications {
+  /// `null` = nimic programat.
+  DateTime? scheduledAt;
+  RestNotificationTexts? texts;
+  int schedules = 0;
+  int cancels = 0;
+
+  @override
+  Future<void> schedule(DateTime at, RestNotificationTexts texts) async {
+    schedules++;
+    scheduledAt = at;
+    this.texts = texts;
+  }
+
+  @override
+  Future<void> cancel() async {
+    cancels++;
+    scheduledAt = null;
+  }
+}
+
 /// Locația aproximativă controlată din test: permisiunea și zona (sau eșecul).
 class FakeApproximateLocation implements ApproximateLocation {
   FakeApproximateLocation({
@@ -260,6 +284,7 @@ class TestServices {
   final FakeSecureScreen secureScreen = FakeSecureScreen();
   final FakeNotificationPermission notifications = FakeNotificationPermission();
   final FakeReminderNotifications reminders = FakeReminderNotifications();
+  final FakeRestNotifications rest = FakeRestNotifications();
   final FakeApproximateLocation location = FakeApproximateLocation(zone: ZoneCode.parse('u82f1'));
   final MockEquipmentRecognizer recognizer = MockEquipmentRecognizer(latency: Duration.zero);
 }
@@ -317,6 +342,7 @@ Future<ProviderContainer> pumpForma(
       secureScreenProvider.overrideWithValue(s.secureScreen),
       notificationPermissionProvider.overrideWithValue(s.notifications),
       reminderNotificationsProvider.overrideWithValue(s.reminders),
+      restNotificationsProvider.overrideWithValue(s.rest),
       clockProvider.overrideWithValue(clock ?? () => designNow),
       initialDataLossProvider.overrideWithValue(dataLoss),
       debugToolsEnabledProvider.overrideWithValue(debugTools),

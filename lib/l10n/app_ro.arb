@@ -239,6 +239,23 @@
   "workoutSeeExercises": "Vezi exercițiile",
   "workoutSetDone": "Am terminat seria",
   "workoutSkipRest": "Sari peste",
+  "restNotificationTitle": "Pauza s-a terminat",
+  "restNotificationBody": "Urmează seria {set} din {total}: {exercise}.",
+  "@restNotificationBody": {
+    "placeholders": {
+      "set": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "restNotificationChannel": "Pauza dintre serii",
+  "restNotificationChannelDescription": "Te anunță când se termină pauza, dacă ieși din aplicație în timpul antrenamentului.",
   "workoutHowTo": "Cum se face",
   "workoutMachineBusy": "Aparat ocupat?",
   "replaceAction": "Înlocuiește",

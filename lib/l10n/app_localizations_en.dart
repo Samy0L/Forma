@@ -430,6 +430,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workoutSkipRest => 'Skip';
 
   @override
+  String get restNotificationTitle => 'Rest is over';
+
+  @override
+  String restNotificationBody(int set, int total, String exercise) {
+    return 'Next: set $set of $total, $exercise.';
+  }
+
+  @override
+  String get restNotificationChannel => 'Rest between sets';
+
+  @override
+  String get restNotificationChannelDescription =>
+      'Tells you when your rest ends if you leave the app during a workout.';
+
+  @override
   String get workoutHowTo => 'How to do it';
 
   @override

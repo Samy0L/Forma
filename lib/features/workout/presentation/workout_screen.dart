@@ -22,8 +22,10 @@ import '../../plan/domain/weekly_plan.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../domain/guided_workout.dart';
+import '../data/rest_notifications.dart';
 import '../domain/progression.dart';
 import '../domain/replacement_finder.dart';
+import '../domain/rest_alert.dart';
 import '../domain/workout_hint.dart';
 import '../domain/workout_launch.dart';
 import '../domain/workout_log.dart';
@@ -59,8 +61,18 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   final Map<ExerciseId, ExerciseTarget> _targets = {};
 
   late final KeepScreenOn _screen;
+  late final RestNotifications _restNotifications;
   late final AppLifecycleListener _lifecycle;
   Timer? _ticker;
+
+  /// Vibrația de la finalul pauzei, cu aplicația deschisă.
+  Timer? _restTimer;
+
+  /// Aplicația e în prim-plan (altfel finalul pauzei vine ca notificare).
+  bool _foreground = true;
+
+  /// Momentul notificării programate acum; `null` = niciuna.
+  DateTime? _notificationAt;
 
   DateTime _now() => ref.read(clockProvider)();
 
@@ -68,6 +80,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   void initState() {
     super.initState();
     _screen = ref.read(keepScreenOnProvider);
+    _restNotifications = ref.read(restNotificationsProvider);
     final plan = ref.read(savedWeeklyPlanProvider);
     final history = ref.read(workoutHistoryProvider);
     final now = _now();
@@ -100,7 +113,17 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     }
     // Istoricul și planul se schimbă după primul cadru (nu în timpul construirii).
     WidgetsBinding.instance.addPostFrameCallback((_) => _afterOpen());
-    _lifecycle = AppLifecycleListener(onHide: _saveProgress);
+    _lifecycle = AppLifecycleListener(
+      onHide: () {
+        _saveProgress();
+        _foreground = false;
+        _syncRestAlert();
+      },
+      onShow: () {
+        _foreground = true;
+        _syncRestAlert();
+      },
+    );
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -109,6 +132,8 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   @override
   void dispose() {
     _ticker?.cancel();
+    _restTimer?.cancel();
+    if (_notificationAt != null) unawaited(_restNotifications.cancel());
     _lifecycle.dispose();
     _screen.disable();
     super.dispose();
@@ -129,6 +154,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
       return;
     }
     _screen.enable();
+    _syncRestAlert();
     final started = _started;
     if (started == null) return;
     await ref.read(workoutHistoryProvider.notifier).begin(workout.log);
@@ -147,7 +173,59 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     final current = _workout;
     if (current == null) return;
     setState(() => _workout = action(current));
+    _syncRestAlert();
     if (save) _saveProgress();
+  }
+
+  // ── Finalul pauzei ──────────────────────────────────────────────────
+
+  /// În prim-plan: vibrația la finalul pauzei, fără notificare. În fundal: notificarea programată
+  /// la finalul pauzei (dacă mai e pauză), anulată la revenire, la „Sari peste” sau la ieșire.
+  void _syncRestAlert() {
+    _restTimer?.cancel();
+    _restTimer = null;
+    final w = _workout;
+    final now = _now();
+    if (_foreground || w == null) {
+      _setNotification(null, w);
+      final delay = w == null ? null : RestAlert.vibrationIn(w, now);
+      if (delay != null) {
+        final end = w!.restEndsAt;
+        _restTimer = Timer(delay, () => _restEnded(end));
+      }
+    } else {
+      _setNotification(RestAlert.notificationAt(w, now), w);
+    }
+  }
+
+  void _setNotification(DateTime? at, GuidedWorkout? w) {
+    if (at == _notificationAt) return;
+    _notificationAt = at;
+    if (at == null || w == null) {
+      unawaited(_restNotifications.cancel());
+      return;
+    }
+    final l10n = AppLocalizations.of(context);
+    unawaited(
+      _restNotifications.schedule(
+        at,
+        RestNotificationTexts(
+          title: l10n.restNotificationTitle,
+          body: l10n.restNotificationBody(w.setNumber, w.exerciseLog.targetSets, w.exerciseLog.exercise.name(l10n)),
+          channelName: l10n.restNotificationChannel,
+          channelDescription: l10n.restNotificationChannelDescription,
+        ),
+      ),
+    );
+  }
+
+  /// Pauza s-a terminat cu aplicația deschisă: o vibrație scurtă (dacă pauza nu s-a schimbat
+  /// între timp, de ex. cu „Sari peste”).
+  void _restEnded(DateTime? end) {
+    _restTimer = null;
+    if (!mounted || !_foreground || _workout?.restEndsAt != end) return;
+    unawaited(HapticFeedback.vibrate());
+    setState(() {});
   }
 
   /// Salvează ce s-a făcut, cu timpul activ de până acum; antrenamentul rămâne deschis.
@@ -170,6 +248,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   Future<void> _finish() async {
     final finished = _workout!.finish(_now());
     setState(() => _workout = finished);
+    _syncRestAlert();
     await ref.read(workoutHistoryProvider.notifier).save(finished.log);
     if (mounted) context.go(AppRoutes.workoutSummaryOf(finished.log.id));
   }
@@ -673,3 +752,6 @@ class _RestCard extends StatelessWidget {
     );
   }
 }
+
+/// Notificarea de la finalul pauzei (în teste, una falsă).
+final restNotificationsProvider = Provider<RestNotifications>((ref) => LocalRestNotifications());
