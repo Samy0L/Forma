@@ -38,7 +38,7 @@ void main() {
     expect(state().sessionLength, SessionLength.min45);
     expect(state().days, designDays);
     expect(state().photosLocalOnly, isFalse);
-    expect(state().monthlyReminder, isTrue);
+    expect(state().photoReminder, isTrue);
     expect(state().activeProfile, EquipmentProfileKind.gym);
   });
 

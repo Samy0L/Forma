@@ -380,13 +380,13 @@ abstract class AppLocalizations {
   /// No description provided for @photosReminderTitle.
   ///
   /// In ro, this message translates to:
-  /// **'Reminder lunar'**
+  /// **'Reminder pentru poze'**
   String get photosReminderTitle;
 
   /// No description provided for @photosReminderSubtitle.
   ///
   /// In ro, this message translates to:
-  /// **'Pe 1 ale lunii, la 09:00'**
+  /// **'La 4 săptămâni, dimineața'**
   String get photosReminderSubtitle;
 
   /// No description provided for @photosPrivate.
@@ -1244,7 +1244,7 @@ abstract class AppLocalizations {
   /// No description provided for @photosLead.
   ///
   /// In ro, this message translates to:
-  /// **'Peste o lună le compari cu pozele noi. Progresul se vede mai bine decât pe cântar.'**
+  /// **'Peste 4 săptămâni le compari cu pozele noi. Progresul se vede mai bine decât pe cântar.'**
   String get photosLead;
 
   /// No description provided for @photoAngleFront.
@@ -2687,23 +2687,11 @@ abstract class AppLocalizations {
   /// **'încă niciunul'**
   String get todayNoRecords;
 
-  /// No description provided for @todayPhotosIn.
+  /// No description provided for @todayPhotosWhen.
   ///
   /// In ro, this message translates to:
-  /// **'{days, plural, one{Pozele lunare, mâine} few{Pozele lunare, peste {days} zile} other{Pozele lunare, peste {days} de zile}}'**
-  String todayPhotosIn(int days);
-
-  /// No description provided for @todayPhotosToday.
-  ///
-  /// In ro, this message translates to:
-  /// **'Pozele lunare, azi'**
-  String get todayPhotosToday;
-
-  /// No description provided for @todayPhotosDate.
-  ///
-  /// In ro, this message translates to:
-  /// **'{date} · doar tu le vezi'**
-  String todayPhotosDate(String date);
+  /// **'{days, plural, =0{Azi · doar tu le vezi} =1{Mâine · doar tu le vezi} few{Peste {days} zile · doar tu le vezi} other{Peste {days} de zile · doar tu le vezi}}'**
+  String todayPhotosWhen(int days);
 
   /// No description provided for @historyLossNotice.
   ///
@@ -4628,8 +4616,8 @@ abstract class AppLocalizations {
   /// No description provided for @comparatorReminderOn.
   ///
   /// In ro, this message translates to:
-  /// **'Îți amintim la {time}, aceeași lumină'**
-  String comparatorReminderOn(String time);
+  /// **'{weeks, plural, one{Îți amintim dimineața, în fiecare săptămână} few{Îți amintim dimineața, la {weeks} săptămâni} other{Îți amintim dimineața, la {weeks} de săptămâni}}'**
+  String comparatorReminderOn(int weeks);
 
   /// No description provided for @comparatorReminderOff.
   ///
@@ -4655,41 +4643,47 @@ abstract class AppLocalizations {
   /// **'Deschide Setările'**
   String get comparatorNotificationsSettings;
 
+  /// No description provided for @reminderSchedule.
+  ///
+  /// In ro, this message translates to:
+  /// **'{weeks, plural, one{{day}, în fiecare săptămână} few{{day}, la {weeks} săptămâni} other{{day}, la {weeks} de săptămâni}}'**
+  String reminderSchedule(String day, int weeks);
+
+  /// No description provided for @reminderEveryTwoWeeks.
+  ///
+  /// In ro, this message translates to:
+  /// **'La fiecare 2 săptămâni'**
+  String get reminderEveryTwoWeeks;
+
+  /// No description provided for @reminderEveryTwoWeeksDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Altfel, la 4 săptămâni'**
+  String get reminderEveryTwoWeeksDetail;
+
+  /// No description provided for @reminderDayTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ziua pozelor'**
+  String get reminderDayTitle;
+
+  /// No description provided for @reminderDayChange.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ziua pozelor: {day}. Schimbă ziua'**
+  String reminderDayChange(String day);
+
+  /// No description provided for @reminderDayHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fă pozele în aceeași zi și în condiții asemănătoare (dimineața, aceeași lumină), ca să le poți compara.'**
+  String get reminderDayHint;
+
   /// No description provided for @comparatorDeleteFailed.
   ///
   /// In ro, this message translates to:
   /// **'Pozele nu au putut fi șterse. Încearcă din nou.'**
   String get comparatorDeleteFailed;
-
-  /// No description provided for @reminderOnDay.
-  ///
-  /// In ro, this message translates to:
-  /// **'Pe 1 ale lunii, la {time}'**
-  String reminderOnDay(String time);
-
-  /// No description provided for @reminderTimeTitle.
-  ///
-  /// In ro, this message translates to:
-  /// **'Ora'**
-  String get reminderTimeTitle;
-
-  /// No description provided for @reminderTimeSubtitle.
-  ///
-  /// In ro, this message translates to:
-  /// **'Aceeași lumină în fiecare lună'**
-  String get reminderTimeSubtitle;
-
-  /// No description provided for @reminderEarlier.
-  ///
-  /// In ro, this message translates to:
-  /// **'Mai devreme cu 30 de minute'**
-  String get reminderEarlier;
-
-  /// No description provided for @reminderLater.
-  ///
-  /// In ro, this message translates to:
-  /// **'Mai târziu cu 30 de minute'**
-  String get reminderLater;
 
   /// No description provided for @reminderDeletePhotos.
   ///
@@ -4700,7 +4694,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderDeletePhotosDetail.
   ///
   /// In ro, this message translates to:
-  /// **'Pozele de start și cele lunare'**
+  /// **'Pozele de start și toate sesiunile'**
   String get reminderDeletePhotosDetail;
 
   /// No description provided for @deletePhotosTitle.
@@ -4712,7 +4706,7 @@ abstract class AppLocalizations {
   /// No description provided for @deletePhotosBody.
   ///
   /// In ro, this message translates to:
-  /// **'Pozele de start și cele lunare se șterg de pe acest telefon și nu mai pot fi recuperate.'**
+  /// **'Pozele de start și toate sesiunile foto se șterg de pe acest telefon și nu mai pot fi recuperate.'**
   String get deletePhotosBody;
 
   /// No description provided for @deletePhotosConfirm.
@@ -4724,14 +4718,14 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsExplainTitle.
   ///
   /// In ro, this message translates to:
-  /// **'Reminderul lunar'**
+  /// **'Reminderul pentru poze'**
   String get notificationsExplainTitle;
 
   /// No description provided for @notificationsExplainBody.
   ///
   /// In ro, this message translates to:
-  /// **'Pe 1 ale lunii, la {time}, îți amintim să faci pozele, în aceeași lumină. Pentru asta, telefonul îți cere acum voie să-ți trimitem notificări.'**
-  String notificationsExplainBody(String time);
+  /// **'{weeks, plural, one{O dată pe săptămână} few{La fiecare {weeks} săptămâni} other{La fiecare {weeks} de săptămâni}}, dimineața, îți amintim să faci pozele, în aceeași lumină. Pentru asta, telefonul îți cere acum voie să-ți trimitem notificări.'**
+  String notificationsExplainBody(int weeks);
 
   /// No description provided for @notificationsExplainAllow.
   ///
@@ -4748,13 +4742,13 @@ abstract class AppLocalizations {
   /// No description provided for @reminderNotificationTitle.
   ///
   /// In ro, this message translates to:
-  /// **'Pozele lunare'**
+  /// **'Ziua pozelor'**
   String get reminderNotificationTitle;
 
   /// No description provided for @reminderNotificationBody.
   ///
   /// In ro, this message translates to:
-  /// **'Azi e ziua pozelor: față, profil și spate, în aceeași lumină.'**
+  /// **'Față, profil și spate, în aceeași lumină ca data trecută.'**
   String get reminderNotificationBody;
 
   /// No description provided for @reminderChannelName.
@@ -4766,7 +4760,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderChannelDescription.
   ///
   /// In ro, this message translates to:
-  /// **'Pe 1 ale lunii, la ora aleasă'**
+  /// **'Dimineața, în ziua aleasă pentru poze'**
   String get reminderChannelDescription;
 
   /// No description provided for @comparatorTitle.

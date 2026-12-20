@@ -74,8 +74,8 @@
   "photosSkip": "Sari peste, poate mai târziu",
   "photosLocalOnlyTitle": "Păstrează doar pe acest telefon",
   "photosLocalOnlySubtitle": "Fără copie în cloud",
-  "photosReminderTitle": "Reminder lunar",
-  "photosReminderSubtitle": "Pe 1 ale lunii, la 09:00",
+  "photosReminderTitle": "Reminder pentru poze",
+  "photosReminderSubtitle": "La 4 săptămâni, dimineața",
   "photosPrivate": "Privat",
   "photosCompareLabel": "Comparator înainte și după",
   "equipmentProfileLabel": "Profil echipament",
@@ -426,7 +426,7 @@
   "bodyAreaKnee": "Genunchi",
   "bodyAreaAnkle": "Gleznă",
   "photosTitle": "Pozele de start",
-  "photosLead": "Peste o lună le compari cu pozele noi. Progresul se vede mai bine decât pe cântar.",
+  "photosLead": "Peste 4 săptămâni le compari cu pozele noi. Progresul se vede mai bine decât pe cântar.",
   "photoAngleFront": "Față",
   "photoAngleSide": "Profil",
   "photoAngleBack": "Spate",
@@ -918,20 +918,11 @@
     }
   },
   "todayNoRecords": "încă niciunul",
-  "todayPhotosIn": "{days, plural, one{Pozele lunare, mâine} few{Pozele lunare, peste {days} zile} other{Pozele lunare, peste {days} de zile}}",
-  "@todayPhotosIn": {
+  "todayPhotosWhen": "{days, plural, =0{Azi · doar tu le vezi} =1{Mâine · doar tu le vezi} few{Peste {days} zile · doar tu le vezi} other{Peste {days} de zile · doar tu le vezi}}",
+  "@todayPhotosWhen": {
     "placeholders": {
       "days": {
         "type": "int"
-      }
-    }
-  },
-  "todayPhotosToday": "Pozele lunare, azi",
-  "todayPhotosDate": "{date} · doar tu le vezi",
-  "@todayPhotosDate": {
-    "placeholders": {
-      "date": {
-        "type": "String"
       }
     }
   },
@@ -1538,7 +1529,14 @@
   "comparatorPhotoLabel": "{angle}, {date}",
   "@comparatorPhotoLabel": {
     "description": "Cititorul de ecran, pe poza singură: „Față, 18 decembrie”.",
-    "placeholders": {"angle": {"type": "String"}, "date": {"type": "String"}}
+    "placeholders": {
+      "angle": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "comparatorReadFailed": "Pozele nu pot fi deschise acum. Încearcă din nou mai târziu.",
   "comparatorTakePhotos": "Fă pozele acum",
@@ -1563,11 +1561,11 @@
       }
     }
   },
-  "comparatorReminderOn": "Îți amintim la {time}, aceeași lumină",
+  "comparatorReminderOn": "{weeks, plural, one{Îți amintim dimineața, în fiecare săptămână} few{Îți amintim dimineața, la {weeks} săptămâni} other{Îți amintim dimineața, la {weeks} de săptămâni}}",
   "@comparatorReminderOn": {
     "placeholders": {
-      "time": {
-        "type": "String"
+      "weeks": {
+        "type": "int"
       }
     }
   },
@@ -1575,38 +1573,49 @@
   "comparatorNotificationsOff": "Notificări oprite",
   "comparatorNotificationsAllow": "Pornește notificările",
   "comparatorNotificationsSettings": "Deschide Setările",
-  "comparatorDeleteFailed": "Pozele nu au putut fi șterse. Încearcă din nou.",
-  "reminderOnDay": "Pe 1 ale lunii, la {time}",
-  "@reminderOnDay": {
+  "reminderSchedule": "{weeks, plural, one{{day}, în fiecare săptămână} few{{day}, la {weeks} săptămâni} other{{day}, la {weeks} de săptămâni}}",
+  "@reminderSchedule": {
     "placeholders": {
-      "time": {
+      "day": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderEveryTwoWeeks": "La fiecare 2 săptămâni",
+  "reminderEveryTwoWeeksDetail": "Altfel, la 4 săptămâni",
+  "reminderDayTitle": "Ziua pozelor",
+  "reminderDayChange": "Ziua pozelor: {day}. Schimbă ziua",
+  "@reminderDayChange": {
+    "placeholders": {
+      "day": {
         "type": "String"
       }
     }
   },
-  "reminderTimeTitle": "Ora",
-  "reminderTimeSubtitle": "Aceeași lumină în fiecare lună",
-  "reminderEarlier": "Mai devreme cu 30 de minute",
-  "reminderLater": "Mai târziu cu 30 de minute",
+  "reminderDayHint": "Fă pozele în aceeași zi și în condiții asemănătoare (dimineața, aceeași lumină), ca să le poți compara.",
+  "comparatorDeleteFailed": "Pozele nu au putut fi șterse. Încearcă din nou.",
   "reminderDeletePhotos": "Șterge toate pozele",
-  "reminderDeletePhotosDetail": "Pozele de start și cele lunare",
+  "reminderDeletePhotosDetail": "Pozele de start și toate sesiunile",
   "deletePhotosTitle": "Ștergi toate pozele?",
-  "deletePhotosBody": "Pozele de start și cele lunare se șterg de pe acest telefon și nu mai pot fi recuperate.",
+  "deletePhotosBody": "Pozele de start și toate sesiunile foto se șterg de pe acest telefon și nu mai pot fi recuperate.",
   "deletePhotosConfirm": "Șterge pozele",
-  "notificationsExplainTitle": "Reminderul lunar",
-  "notificationsExplainBody": "Pe 1 ale lunii, la {time}, îți amintim să faci pozele, în aceeași lumină. Pentru asta, telefonul îți cere acum voie să-ți trimitem notificări.",
+  "notificationsExplainTitle": "Reminderul pentru poze",
+  "notificationsExplainBody": "{weeks, plural, one{O dată pe săptămână} few{La fiecare {weeks} săptămâni} other{La fiecare {weeks} de săptămâni}}, dimineața, îți amintim să faci pozele, în aceeași lumină. Pentru asta, telefonul îți cere acum voie să-ți trimitem notificări.",
   "@notificationsExplainBody": {
     "placeholders": {
-      "time": {
-        "type": "String"
+      "weeks": {
+        "type": "int"
       }
     }
   },
   "notificationsExplainAllow": "Permite notificările",
   "notificationsExplainLater": "Nu acum",
-  "reminderNotificationTitle": "Pozele lunare",
-  "reminderNotificationBody": "Azi e ziua pozelor: față, profil și spate, în aceeași lumină.",
+  "reminderNotificationTitle": "Ziua pozelor",
+  "reminderNotificationBody": "Față, profil și spate, în aceeași lumină ca data trecută.",
   "reminderChannelName": "Reminderul pentru poze",
-  "reminderChannelDescription": "Pe 1 ale lunii, la ora aleasă",
+  "reminderChannelDescription": "Dimineața, în ziua aleasă pentru poze",
   "comparatorTitle": "Înainte / după"
 }

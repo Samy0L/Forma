@@ -2,7 +2,7 @@ import '../../../core/storage/json_document_store.dart';
 import '../../../core/storage/json_read.dart';
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/domain/onboarding_answers.dart';
-import '../../photos/domain/monthly_reminder.dart';
+import '../../photos/domain/photo_schedule.dart';
 import '../domain/exercise.dart';
 import '../domain/plan_replacements.dart';
 import '../domain/saved_plan.dart';
@@ -19,22 +19,33 @@ abstract final class SavedPlanCodec {
   /// 1: răspunsurile, varianta, data de start, opțiunile pentru poze.
   /// 2: + înlocuirile (`replacements`).
   /// 3: + ora reminderului lunar (`reminderTime`, „HH:mm”); planurile mai vechi primesc 09:00.
-  static const int schemaVersion = 3;
+  /// 4: reminderul pentru poze vine la un interval de la ultimele poze, într-o zi a săptămânii:
+  ///    `monthlyReminder` → `photoReminder`, + `photoInterval` și `photoDay` (planurile mai vechi
+  ///    primesc 4 săptămâni și ziua de start a planului), fără `reminderTime`.
+  static const int schemaVersion = 4;
 
   static final Map<int, JsonMigration> migrations = {
     1: (data) => {
       ...data,
       'replacements': {'permanent': <String, Object?>{}, 'nextTime': <Object?>[]},
     },
-    2: (data) => {...data, 'reminderTime': ReminderTime.standard.format()},
+    2: (data) => {...data, 'reminderTime': '09:00'},
+    3: (data) {
+      final next = {...data}..remove('reminderTime');
+      next['photoReminder'] = next.remove('monthlyReminder');
+      next['photoInterval'] = PhotoInterval.fourWeeks.name;
+      next['photoDay'] = Weekday.of(data.date('startedOn')).name;
+      return next;
+    },
   };
 
   static JsonMap encode(SavedPlan plan) => {
     'input': _encodeInput(plan.input),
     'variant': plan.variant,
     'startedOn': formatDate(plan.startedOn),
-    'monthlyReminder': plan.monthlyReminder,
-    'reminderTime': plan.reminderTime.format(),
+    'photoReminder': plan.photoReminder,
+    'photoInterval': plan.photoInterval.name,
+    if (plan.photoDay case final day?) 'photoDay': day.name,
     'photosLocalOnly': plan.photosLocalOnly,
     'replacements': _encodeReplacements(plan.replacements),
   };
@@ -43,19 +54,12 @@ abstract final class SavedPlanCodec {
     input: _decodeInput(json.object('input')),
     variant: json.integer('variant'),
     startedOn: json.date('startedOn'),
-    monthlyReminder: json.boolean('monthlyReminder'),
-    reminderTime: _decodeTime(json.string('reminderTime')),
+    photoReminder: json.boolean('photoReminder'),
+    photoInterval: json.enumValue('photoInterval', PhotoInterval.values),
+    photoDay: json.enumOrNull('photoDay', Weekday.values),
     photosLocalOnly: json.boolean('photosLocalOnly'),
     replacements: _decodeReplacements(json.object('replacements')),
   );
-
-  static ReminderTime _decodeTime(String text) {
-    try {
-      return ReminderTime.parse(text);
-    } on FormatException {
-      throw StoreFormatException('ora reminderului „$text” nu e „HH:mm”');
-    }
-  }
 
   static JsonMap _encodeSwaps(Map<ExerciseId, ExerciseId> swaps) {
     final sorted = [...swaps.entries]..sort((a, b) => a.key.index.compareTo(b.key.index));

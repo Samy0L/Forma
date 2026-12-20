@@ -90,8 +90,8 @@ class PhotosScreen extends ConsumerWidget {
         SwitchRow(
           title: l10n.photosReminderTitle,
           subtitle: l10n.photosReminderSubtitle,
-          value: state.monthlyReminder,
-          onChanged: notifier.setMonthlyReminder,
+          value: state.photoReminder,
+          onChanged: notifier.setPhotoReminder,
         ),
       ],
     );

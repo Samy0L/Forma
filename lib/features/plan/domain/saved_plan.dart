@@ -1,7 +1,8 @@
 import '../../../core/time/clock.dart';
-import '../../photos/domain/monthly_reminder.dart';
+import '../../photos/domain/photo_schedule.dart';
 import 'plan_generator.dart';
 import 'plan_replacements.dart';
+import 'weekday.dart';
 import 'weekly_plan.dart';
 
 /// Planul ales la finalul onboarding-ului („Salvează și începe”).
@@ -14,8 +15,9 @@ class SavedPlan {
     required this.input,
     required this.variant,
     required this.startedOn,
-    this.monthlyReminder = true,
-    this.reminderTime = ReminderTime.standard,
+    this.photoReminder = true,
+    this.photoInterval = PhotoInterval.fourWeeks,
+    this.photoDay,
     this.photosLocalOnly = false,
     this.replacements = PlanReplacements.none,
   });
@@ -28,10 +30,14 @@ class SavedPlan {
   /// Ziua în care a început planul (pentru „Săptămâna n din 8”).
   final DateTime startedOn;
 
-  /// Opțiunile din Poze (și din „Setări reminder” în Comparator): reminderul lunar, ora lui
-  /// și „doar pe acest telefon”.
-  final bool monthlyReminder;
-  final ReminderTime reminderTime;
+  /// Opțiunile din Poze (și din „Setări reminder” în Comparator): reminderul pentru poze,
+  /// intervalul, ziua săptămânii și „doar pe acest telefon”.
+  final bool photoReminder;
+  final PhotoInterval photoInterval;
+
+  /// Ziua aleasă pentru poze; `null` = ziua ultimei sesiuni foto (sau a startului, fără poze),
+  /// vezi [PhotoSchedule.dayOf].
+  final Weekday? photoDay;
   final bool photosLocalOnly;
 
   /// Exercițiile înlocuite din Înlocuire.
@@ -41,16 +47,18 @@ class SavedPlan {
   WeeklyPlan generate() => replacements.apply(PlanGenerator.generate(input, variant: variant));
 
   SavedPlan copyWith({
-    bool? monthlyReminder,
-    ReminderTime? reminderTime,
+    bool? photoReminder,
+    PhotoInterval? photoInterval,
+    Weekday? photoDay,
     bool? photosLocalOnly,
     PlanReplacements? replacements,
   }) => SavedPlan(
     input: input,
     variant: variant,
     startedOn: startedOn,
-    monthlyReminder: monthlyReminder ?? this.monthlyReminder,
-    reminderTime: reminderTime ?? this.reminderTime,
+    photoReminder: photoReminder ?? this.photoReminder,
+    photoInterval: photoInterval ?? this.photoInterval,
+    photoDay: photoDay ?? this.photoDay,
     photosLocalOnly: photosLocalOnly ?? this.photosLocalOnly,
     replacements: replacements ?? this.replacements,
   );

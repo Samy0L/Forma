@@ -43,6 +43,14 @@ String monthName(AppLocalizations l, DateTime date) => DateFormat.MMMM(l.localeN
 /// „1 ianuarie”.
 String dayAndMonth(AppLocalizations l, DateTime date) => DateFormat.MMMMd(l.localeName).format(date);
 
+/// Ziua următoarelor poze: „duminică, 3 ianuarie” / „Sunday, January 3”. Spațiile din „3 ianuarie”
+/// sunt nedespărțitoare, ca data să nu se rupă pe ecran îngust; rândul se poate rupe după virgulă.
+String photoDayLabel(AppLocalizations l, DateTime date) => DateFormat.MMMMEEEEd(l.localeName)
+    .format(date)
+    .split(', ')
+    .map((part) => part.replaceAll(' ', '\u00A0'))
+    .join(', ');
+
 /// „Sală” / „Acasă”.
 String profileLabel(AppLocalizations l, EquipmentProfileKind profile) => switch (profile) {
   EquipmentProfileKind.gym => l.equipmentProfileGym,

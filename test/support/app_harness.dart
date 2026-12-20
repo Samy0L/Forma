@@ -24,7 +24,7 @@ import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/photos/data/reminder_notifications.dart';
-import 'package:forma/features/photos/presentation/monthly_reminder_sync.dart';
+import 'package:forma/features/photos/presentation/photo_reminder_sync.dart';
 import 'package:forma/features/photos/presentation/photo_providers.dart';
 import 'package:forma/features/photos/presentation/photo_unlock.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';

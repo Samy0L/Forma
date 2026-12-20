@@ -7,10 +7,11 @@ import 'package:forma/app/app_storage.dart';
 import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/features/photos/data/photo_key_store.dart';
-import 'package:forma/features/photos/domain/monthly_reminder.dart';
+import 'package:forma/features/photos/domain/photo_schedule.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/plan/domain/plan_replacements.dart';
+import 'package:forma/features/plan/domain/weekday.dart';
 import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
 import 'package:forma/features/workout/presentation/workout_history_controller.dart';
 
@@ -103,27 +104,33 @@ void main() {
       '"variant": 0, "startedOn": "2026-12-14", "monthlyReminder": true, "photosLocalOnly": false}}',
     );
     final c = await start();
-    expect(c.read(savedPlanProvider)!.replacements.isEmpty, isTrue);
-    expect(c.read(savedPlanProvider)!.reminderTime, ReminderTime.standard);
+    final plan = c.read(savedPlanProvider)!;
+    expect(plan.replacements.isEmpty, isTrue);
+    expect((plan.photoReminder, plan.photoInterval, plan.photoDay), (true, PhotoInterval.fourWeeks, Weekday.monday));
     expect(c.read(initialDataLossProvider), isFalse);
   });
 
-  test('un plan din schema 2 primește ora reminderului 09:00 și e rescris în schema 3 la salvare', () async {
+  test('un plan din schema 3 primește 4 săptămâni și ziua de start; la salvare e rescris în schema 4', () async {
     final file = File('${dir.path}${Platform.pathSeparator}plan.json');
     await file.writeAsString(
-      '{"schemaVersion": 2, "data": {"input": {"goal": "strength", "level": "some", "sessionLength": "min45", '
+      '{"schemaVersion": 3, "data": {"input": {"goal": "strength", "level": "some", "sessionLength": "min45", '
       '"days": ["monday"], "profile": "gym", "equipment": [], "strength": {}, "injuries": []}, '
-      '"variant": 0, "startedOn": "2026-12-14", "monthlyReminder": false, "photosLocalOnly": true, '
-      '"replacements": {"permanent": {}, "nextTime": []}}}',
+      '"variant": 0, "startedOn": "2026-12-17", "monthlyReminder": false, "reminderTime": "07:30", '
+      '"photosLocalOnly": true, "replacements": {"permanent": {}, "nextTime": []}}}',
     );
     final c = await start();
     final plan = c.read(savedPlanProvider)!;
-    expect((plan.monthlyReminder, plan.reminderTime, plan.photosLocalOnly), (false, ReminderTime.standard, true));
+    expect(
+      (plan.photoReminder, plan.photoInterval, plan.photoDay, plan.photosLocalOnly),
+      (false, PhotoInterval.fourWeeks, Weekday.thursday, true),
+    );
     expect(c.read(initialDataLossProvider), isFalse);
 
-    await c.read(savedPlanProvider.notifier).setPhotoSettings(reminderTime: const ReminderTime(7, 30));
+    await c.read(savedPlanProvider.notifier).setPhotoSettings(photoInterval: PhotoInterval.twoWeeks);
     final raw = jsonDecode(await file.readAsString()) as Map<String, Object?>;
-    expect(raw['schemaVersion'], 3);
-    expect((raw['data']! as Map<String, Object?>)['reminderTime'], '07:30');
+    expect(raw['schemaVersion'], 4);
+    final data = raw['data']! as Map<String, Object?>;
+    expect((data['photoInterval'], data['photoDay'], data['photoReminder']), ('twoWeeks', 'thursday', false));
+    expect(data.containsKey('reminderTime'), isFalse);
   });
 }

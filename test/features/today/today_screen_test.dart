@@ -40,8 +40,9 @@ void main() {
     expect(find.text('Recorduri în decembrie'), findsOneWidget);
     expect(find.text('ultimul: presă piept 20 kg'), findsOneWidget);
     expect(find.text('în ultimele 4 săptămâni'), findsOneWidget);
-    expect(find.text('Pozele lunare, peste 14 zile'), findsOneWidget);
-    expect(find.text('1 ianuarie · doar tu le vezi'), findsOneWidget);
+    // Planul a început luni, 14 decembrie, fără poze: următoarele, peste 4 săptămâni, tot luni.
+    expect(find.text('Următoarele poze: luni, 11\u00A0ianuarie'), findsOneWidget);
+    expect(find.text('Peste 24 de zile · doar tu le vezi'), findsOneWidget);
   });
 
   testWidgets('fără istoric: fără serie, fără recorduri, 0 / 12', (tester) async {
@@ -52,11 +53,11 @@ void main() {
     expect(find.text('0 / 12'), findsOneWidget);
   });
 
-  testWidgets('reminderul lunar oprit → fără cardul pozelor', (tester) async {
+  testWidgets('reminderul pentru poze oprit → fără cardul pozelor', (tester) async {
     final saved = designSavedPlan();
-    final off = SavedPlan(input: saved.input, variant: 0, startedOn: saved.startedOn, monthlyReminder: false);
+    final off = SavedPlan(input: saved.input, variant: 0, startedOn: saved.startedOn, photoReminder: false);
     await pumpForma(tester, savedPlan: off);
-    expect(find.textContaining('Pozele lunare'), findsNothing);
+    expect(find.textContaining('Următoarele poze'), findsNothing);
   });
 
   testWidgets('zi de pauză: cardul arată sesiunea următoare', (tester) async {
@@ -73,7 +74,8 @@ void main() {
     expect(find.text('HI!'), findsOneWidget);
     expect(find.text('TODAY · 45 MIN · GYM'), findsOneWidget);
     expect(find.text('latest: chest press 20 kg'), findsOneWidget);
-    expect(find.text('Monthly photos in 14 days'), findsOneWidget);
+    expect(find.text('Next photos: Monday, January\u00A011'), findsOneWidget);
+    expect(find.text('In 24 days · only you can see them'), findsOneWidget);
   });
 
   group('navigare', () {
@@ -97,9 +99,9 @@ void main() {
       }
     });
 
-    testWidgets('cardul pozelor lunare duce la Comparator', (tester) async {
+    testWidgets('cardul pozelor duce la Comparator', (tester) async {
       final c = await pumpForma(tester, savedPlan: designSavedPlan());
-      await tapVisible(tester, find.text('Pozele lunare, peste 14 zile'));
+      await tapVisible(tester, find.text('Peste 24 de zile · doar tu le vezi'));
       expect(_path(c), AppRoutes.comparator);
     });
   });
@@ -154,7 +156,7 @@ void main() {
   testWidgets('pe ecranul mic, totul încape fără erori', (tester) async {
     await pumpForma(tester, savedPlan: designSavedPlan(), history: designHistory(), size: smallScreen);
     expect(tester.takeException(), isNull);
-    await tester.scrollUntilVisible(find.text('Pozele lunare, peste 14 zile'), 200);
+    await tester.scrollUntilVisible(find.textContaining('doar tu le vezi'), 200);
     expect(tester.takeException(), isNull);
   });
 }

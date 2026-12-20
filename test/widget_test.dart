@@ -7,7 +7,7 @@ import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/theme/theme.dart';
 import 'package:forma/core/widgets/widgets.dart';
-import 'package:forma/features/photos/presentation/monthly_reminder_sync.dart';
+import 'package:forma/features/photos/presentation/photo_reminder_sync.dart';
 
 import 'support/app_harness.dart';
 import 'support/touch_targets.dart';

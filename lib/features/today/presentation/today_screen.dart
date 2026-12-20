@@ -455,7 +455,7 @@ class _StatCard extends StatelessWidget {
   Widget build(BuildContext context) => Pressable(onTap: onTap, child: AppCard(child: child));
 }
 
-/// „Pozele lunare, peste 14 zile · 1 ianuarie · doar tu le vezi”. Duce la Comparator ([onTap]).
+/// „Următoarele poze: duminică, 3 ianuarie / Peste 14 zile · doar tu le vezi”. Duce la Comparator ([onTap]).
 class _PhotosCard extends StatelessWidget {
   const _PhotosCard({required this.summary, required this.onTap});
 
@@ -492,13 +492,10 @@ class _PhotosCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    days == 0 ? l10n.todayPhotosToday : l10n.todayPhotosIn(days),
+                    l10n.comparatorNextPhotos(photoDayLabel(l10n, summary.photoReminder!)),
                     style: AppTypography.bodyStrong.withColor(p.text),
                   ),
-                  Text(
-                    l10n.todayPhotosDate(dayAndMonth(l10n, summary.photoReminder!)),
-                    style: AppTypography.inter(size: 13).withColor(p.text2),
-                  ),
+                  Text(l10n.todayPhotosWhen(days), style: AppTypography.inter(size: 13).withColor(p.text2)),
                 ],
               ),
             ),

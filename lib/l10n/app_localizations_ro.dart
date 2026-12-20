@@ -158,10 +158,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get photosLocalOnlySubtitle => 'Fără copie în cloud';
 
   @override
-  String get photosReminderTitle => 'Reminder lunar';
+  String get photosReminderTitle => 'Reminder pentru poze';
 
   @override
-  String get photosReminderSubtitle => 'Pe 1 ale lunii, la 09:00';
+  String get photosReminderSubtitle => 'La 4 săptămâni, dimineața';
 
   @override
   String get photosPrivate => 'Privat';
@@ -679,7 +679,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get photosLead =>
-      'Peste o lună le compari cu pozele noi. Progresul se vede mai bine decât pe cântar.';
+      'Peste 4 săptămâni le compari cu pozele noi. Progresul se vede mai bine decât pe cântar.';
 
   @override
   String get photoAngleFront => 'Față';
@@ -1545,23 +1545,16 @@ class AppLocalizationsRo extends AppLocalizations {
   String get todayNoRecords => 'încă niciunul';
 
   @override
-  String todayPhotosIn(int days) {
+  String todayPhotosWhen(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Pozele lunare, peste $days de zile',
-      few: 'Pozele lunare, peste $days zile',
-      one: 'Pozele lunare, mâine',
+      other: 'Peste $days de zile · doar tu le vezi',
+      few: 'Peste $days zile · doar tu le vezi',
+      one: 'Mâine · doar tu le vezi',
+      zero: 'Azi · doar tu le vezi',
     );
     return '$_temp0';
-  }
-
-  @override
-  String get todayPhotosToday => 'Pozele lunare, azi';
-
-  @override
-  String todayPhotosDate(String date) {
-    return '$date · doar tu le vezi';
   }
 
   @override
@@ -2765,8 +2758,15 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String comparatorReminderOn(String time) {
-    return 'Îți amintim la $time, aceeași lumină';
+  String comparatorReminderOn(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Îți amintim dimineața, la $weeks de săptămâni',
+      few: 'Îți amintim dimineața, la $weeks săptămâni',
+      one: 'Îți amintim dimineața, în fiecare săptămână',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2782,48 +2782,68 @@ class AppLocalizationsRo extends AppLocalizations {
   String get comparatorNotificationsSettings => 'Deschide Setările';
 
   @override
-  String get comparatorDeleteFailed =>
-      'Pozele nu au putut fi șterse. Încearcă din nou.';
-
-  @override
-  String reminderOnDay(String time) {
-    return 'Pe 1 ale lunii, la $time';
+  String reminderSchedule(String day, int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$day, la $weeks de săptămâni',
+      few: '$day, la $weeks săptămâni',
+      one: '$day, în fiecare săptămână',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get reminderTimeTitle => 'Ora';
+  String get reminderEveryTwoWeeks => 'La fiecare 2 săptămâni';
 
   @override
-  String get reminderTimeSubtitle => 'Aceeași lumină în fiecare lună';
+  String get reminderEveryTwoWeeksDetail => 'Altfel, la 4 săptămâni';
 
   @override
-  String get reminderEarlier => 'Mai devreme cu 30 de minute';
+  String get reminderDayTitle => 'Ziua pozelor';
 
   @override
-  String get reminderLater => 'Mai târziu cu 30 de minute';
+  String reminderDayChange(String day) {
+    return 'Ziua pozelor: $day. Schimbă ziua';
+  }
+
+  @override
+  String get reminderDayHint =>
+      'Fă pozele în aceeași zi și în condiții asemănătoare (dimineața, aceeași lumină), ca să le poți compara.';
+
+  @override
+  String get comparatorDeleteFailed =>
+      'Pozele nu au putut fi șterse. Încearcă din nou.';
 
   @override
   String get reminderDeletePhotos => 'Șterge toate pozele';
 
   @override
-  String get reminderDeletePhotosDetail => 'Pozele de start și cele lunare';
+  String get reminderDeletePhotosDetail => 'Pozele de start și toate sesiunile';
 
   @override
   String get deletePhotosTitle => 'Ștergi toate pozele?';
 
   @override
   String get deletePhotosBody =>
-      'Pozele de start și cele lunare se șterg de pe acest telefon și nu mai pot fi recuperate.';
+      'Pozele de start și toate sesiunile foto se șterg de pe acest telefon și nu mai pot fi recuperate.';
 
   @override
   String get deletePhotosConfirm => 'Șterge pozele';
 
   @override
-  String get notificationsExplainTitle => 'Reminderul lunar';
+  String get notificationsExplainTitle => 'Reminderul pentru poze';
 
   @override
-  String notificationsExplainBody(String time) {
-    return 'Pe 1 ale lunii, la $time, îți amintim să faci pozele, în aceeași lumină. Pentru asta, telefonul îți cere acum voie să-ți trimitem notificări.';
+  String notificationsExplainBody(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'La fiecare $weeks de săptămâni',
+      few: 'La fiecare $weeks săptămâni',
+      one: 'O dată pe săptămână',
+    );
+    return '$_temp0, dimineața, îți amintim să faci pozele, în aceeași lumină. Pentru asta, telefonul îți cere acum voie să-ți trimitem notificări.';
   }
 
   @override
@@ -2833,17 +2853,18 @@ class AppLocalizationsRo extends AppLocalizations {
   String get notificationsExplainLater => 'Nu acum';
 
   @override
-  String get reminderNotificationTitle => 'Pozele lunare';
+  String get reminderNotificationTitle => 'Ziua pozelor';
 
   @override
   String get reminderNotificationBody =>
-      'Azi e ziua pozelor: față, profil și spate, în aceeași lumină.';
+      'Față, profil și spate, în aceeași lumină ca data trecută.';
 
   @override
   String get reminderChannelName => 'Reminderul pentru poze';
 
   @override
-  String get reminderChannelDescription => 'Pe 1 ale lunii, la ora aleasă';
+  String get reminderChannelDescription =>
+      'Dimineața, în ziua aleasă pentru poze';
 
   @override
   String get comparatorTitle => 'Înainte / după';

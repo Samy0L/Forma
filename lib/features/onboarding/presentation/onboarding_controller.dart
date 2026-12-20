@@ -18,7 +18,7 @@ class OnboardingState {
     this.injuries = const {},
     this.photos = const {},
     this.photosLocalOnly = false,
-    this.monthlyReminder = true,
+    this.photoReminder = true,
     this.activeProfile = EquipmentProfileKind.gym,
     this.equipment = const {},
     this.strength = const {},
@@ -34,7 +34,7 @@ class OnboardingState {
   /// Pozele de start, doar în memorie (stocarea criptată vine într-o etapă separată).
   final Map<PhotoAngle, CapturedPhoto> photos;
   final bool photosLocalOnly;
-  final bool monthlyReminder;
+  final bool photoReminder;
 
   final EquipmentProfileKind activeProfile;
   final Map<EquipmentProfileKind, List<EquipmentItem>> equipment;
@@ -64,7 +64,7 @@ class OnboardingState {
     Set<BodyArea>? injuries,
     Map<PhotoAngle, CapturedPhoto>? photos,
     bool? photosLocalOnly,
-    bool? monthlyReminder,
+    bool? photoReminder,
     EquipmentProfileKind? activeProfile,
     Map<EquipmentProfileKind, List<EquipmentItem>>? equipment,
     Map<ExerciseId, StrengthEntry>? strength,
@@ -77,7 +77,7 @@ class OnboardingState {
     injuries: injuries ?? this.injuries,
     photos: photos ?? this.photos,
     photosLocalOnly: photosLocalOnly ?? this.photosLocalOnly,
-    monthlyReminder: monthlyReminder ?? this.monthlyReminder,
+    photoReminder: photoReminder ?? this.photoReminder,
     activeProfile: activeProfile ?? this.activeProfile,
     equipment: equipment ?? this.equipment,
     strength: strength ?? this.strength,
@@ -111,7 +111,7 @@ class OnboardingController extends Notifier<OnboardingState> {
 
   void setPhotosLocalOnly(bool value) => state = state.copyWith(photosLocalOnly: value);
 
-  void setMonthlyReminder(bool value) => state = state.copyWith(monthlyReminder: value);
+  void setPhotoReminder(bool value) => state = state.copyWith(photoReminder: value);
 
   // ── Echipament ────────────────────────────────────────────────────────
 

@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/domain/muscle.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
-import 'package:forma/features/photos/domain/monthly_reminder.dart';
 import 'package:forma/features/plan/domain/exercise_catalog.dart';
 import 'package:forma/features/plan/domain/saved_plan.dart';
 import 'package:forma/features/plan/domain/weekday.dart';
@@ -32,9 +31,17 @@ void main() {
   final saved = designSavedPlan();
   final now = DateTime(2026, 12, 18, 9, 30);
 
-  TodaySummary compute({WorkoutHistory? history, DateTime? at, SavedPlan? savedPlan}) {
+  /// [nextPhotos]: ziua următoarelor poze (din `PhotoSchedule`); planul din design a început luni,
+  /// 14 decembrie, fără poze, deci luni, 11 ianuarie.
+  TodaySummary compute({WorkoutHistory? history, DateTime? at, SavedPlan? savedPlan, DateTime? nextPhotos}) {
     final s = savedPlan ?? saved;
-    return TodaySummary.compute(saved: s, plan: s.generate(), history: history ?? designHistory(), now: at ?? now);
+    return TodaySummary.compute(
+      saved: s,
+      plan: s.generate(),
+      history: history ?? designHistory(),
+      now: at ?? now,
+      nextPhotos: nextPhotos ?? DateTime(2027, 1, 11),
+    );
   }
 
   group('ecranul din design (vineri, 18 decembrie)', () {
@@ -74,9 +81,9 @@ void main() {
       expect(muscles.secondaryMuscles.any(muscles.primaryMuscles.contains), isFalse);
     });
 
-    test('pozele lunare: 1 ianuarie, peste 14 zile', () {
-      expect(summary.photoReminder, DateTime(2027));
-      expect(summary.daysToPhotos, 14);
+    test('următoarele poze: luni, 11 ianuarie, peste 24 de zile', () {
+      expect(summary.photoReminder, DateTime(2027, 1, 11));
+      expect(summary.daysToPhotos, 24);
       expect(summary.open, isNull);
     });
   });
@@ -115,11 +122,9 @@ void main() {
     expect(SessionMuscles(const []).primaryGroups, isEmpty);
   });
 
-  test('pozele: azi dacă e 1 ale lunii; reminder oprit → nimic', () {
-    expect(MonthlyReminder.nextPhotoDay(DateTime(2027, 2)), DateTime(2027, 2));
-    expect(MonthlyReminder.nextPhotoDay(DateTime(2027, 2, 2)), DateTime(2027, 3));
-    expect(MonthlyReminder.nextPhotoDay(DateTime(2026, 12, 20)), DateTime(2027));
-    final off = SavedPlan(input: saved.input, variant: 0, startedOn: saved.startedOn, monthlyReminder: false);
+  test('pozele: azi → 0 zile; reminder oprit → nimic', () {
+    expect(compute(nextPhotos: DateTime(2026, 12, 18)).daysToPhotos, 0);
+    final off = SavedPlan(input: saved.input, variant: 0, startedOn: saved.startedOn, photoReminder: false);
     final summary = compute(savedPlan: off);
     expect(summary.photoReminder, isNull);
     expect(summary.daysToPhotos, isNull);

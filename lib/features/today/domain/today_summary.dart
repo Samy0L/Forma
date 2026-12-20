@@ -1,6 +1,5 @@
 import '../../../core/domain/muscle.dart';
 import '../../../core/time/clock.dart';
-import '../../photos/domain/monthly_reminder.dart';
 import '../../plan/domain/exercise.dart';
 import '../../plan/domain/saved_plan.dart';
 import '../../plan/domain/weekday.dart';
@@ -116,6 +115,7 @@ class TodaySummary {
     required WeeklyPlan plan,
     required WorkoutHistory history,
     required DateTime now,
+    DateTime? nextPhotos,
   }) {
     final today = dateOnly(now);
     final done = history.counted.toList();
@@ -151,7 +151,7 @@ class TodaySummary {
       plannedLast4Weeks: plan.input.days.length * 4,
       next: nextSession(plan, today: today, doneToday: doneDays.contains(today)),
       open: history.open,
-      photoReminder: saved.monthlyReminder ? MonthlyReminder.nextPhotoDay(today) : null,
+      photoReminder: saved.photoReminder ? nextPhotos : null,
     );
   }
 
@@ -179,7 +179,8 @@ class TodaySummary {
   /// Antrenamentul neterminat („Continuă antrenamentul”).
   final WorkoutLog? open;
 
-  /// Ziua pozelor lunare (1 ale lunii); `null` dacă reminderul e oprit.
+  /// Ziua următoarelor poze ([nextPhotos], vezi `PhotoSchedule`); `null` dacă reminderul e oprit
+  /// sau dacă pozele încă se citesc.
   final DateTime? photoReminder;
 
   int? get daysToPhotos => photoReminder == null ? null : daysBetween(today, photoReminder!);

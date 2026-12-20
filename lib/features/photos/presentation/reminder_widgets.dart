@@ -5,16 +5,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/device/notification_permission.dart';
 import '../../../core/theme/theme.dart';
-import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../today/presentation/today_l10n.dart';
-import '../domain/monthly_reminder.dart';
+import '../../plan/domain/weekday.dart';
+import '../../plan/presentation/plan_l10n.dart';
+import '../domain/photo_schedule.dart';
+import 'photo_reminder_sync.dart';
 
-/// Cardul reminderului din Comparator.dc.html: „Următoarele poze: 1 ianuarie / Îți amintim la
-/// 09:00, aceeași lumină”, cu „…” pentru „Setări reminder”. Cu notificările oprite, sub card
-/// apare butonul care le pornește (sau duce în Setări).
+/// Cardul reminderului din Comparator.dc.html: „Următoarele poze: duminică, 3 ianuarie / Îți
+/// amintim dimineața, la 4 săptămâni”, cu „…” pentru „Setări reminder”. Cu notificările oprite,
+/// sub card apare butonul care le pornește (sau duce în Setări).
 class ReminderCard extends ConsumerWidget {
   const ReminderCard({super.key, required this.onSettings});
 
@@ -28,17 +30,15 @@ class ReminderCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final plan = ref.watch(savedPlanProvider);
-    if (plan == null) return const SizedBox.shrink();
-    final today = dateOnly(ref.watch(clockProvider)());
+    final next = ref.watch(nextPhotoDayProvider);
+    if (plan == null || next == null) return const SizedBox.shrink();
     final access = ref.watch(notificationAccessProvider).value;
     // Până se află răspunsul, cardul arată reminderul pornit (fără să clipească „oprite”).
-    final blocked = plan.monthlyReminder && access != null && access != NotificationAccess.granted;
-    final active = plan.monthlyReminder && !blocked;
-    // Spațiu nedespărțitor: „1 ianuarie” trece întreg pe rândul următor (ecran îngust).
-    final nextDay = dayAndMonth(l10n, MonthlyReminder.nextPhotoDay(today)).replaceAll(' ', '\u00A0');
-    final subtitle = !plan.monthlyReminder
+    final blocked = plan.photoReminder && access != null && access != NotificationAccess.granted;
+    final active = plan.photoReminder && !blocked;
+    final subtitle = !plan.photoReminder
         ? l10n.comparatorReminderOff
-        : (blocked ? l10n.comparatorNotificationsOff : l10n.comparatorReminderOn(plan.reminderTime.format()));
+        : (blocked ? l10n.comparatorNotificationsOff : l10n.comparatorReminderOn(plan.photoInterval.weeks));
 
     final card = Container(
       constraints: const BoxConstraints(minHeight: height),
@@ -62,7 +62,7 @@ class ReminderCard extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    l10n.comparatorNextPhotos(nextDay),
+                    l10n.comparatorNextPhotos(photoDayLabel(l10n, next)),
                     style: AppTypography.bodyStrong.withColor(p.text),
                   ),
                   Text(subtitle, style: AppTypography.inter(size: 13).withColor(p.text2)),
@@ -130,8 +130,9 @@ class ReminderBell extends StatelessWidget {
 /// Ce a ales utilizatorul în „Setări reminder”, de făcut după ce se închide foaia.
 enum ReminderSheetAction { deletePhotos }
 
-/// „Setări reminder”: reminderul pornit / oprit, ora, „Doar pe acest telefon” și „Șterge toate
-/// pozele” (dacă există poze). Schimbările se salvează în plan pe loc.
+/// „Setări reminder”: reminderul pornit / oprit, „La fiecare 2 săptămâni”, ziua pozelor,
+/// „Doar pe acest telefon” și „Șterge toate pozele” (dacă există poze). Schimbările se salvează
+/// în plan pe loc.
 Future<ReminderSheetAction?> showReminderSettings(BuildContext context, {required bool hasPhotos}) =>
     showAppBottomSheet<ReminderSheetAction>(
       context: context,
@@ -151,21 +152,20 @@ class ReminderSettingsSheet extends ConsumerWidget {
     if (plan == null) return const SizedBox.shrink();
     final plans = ref.read(savedPlanProvider.notifier);
     final access = ref.read(notificationAccessProvider.notifier);
-    final time = plan.reminderTime;
-    final on = plan.monthlyReminder;
-
-    /// Pasul se aplică orei din plan de la momentul atingerii (două atingeri rapide = două pași).
-    VoidCallback? step(ReminderTime? Function(ReminderTime time) next) => !on || next(time) == null
-        ? null
-        : () {
-            final target = next(ref.read(savedPlanProvider)?.reminderTime ?? time);
-            if (target != null) unawaited(plans.setPhotoSettings(reminderTime: target));
-          };
+    final day =
+        ref.watch(photoScheduleInputsProvider)?.day ??
+        PhotoSchedule.dayOf(chosen: plan.photoDay, startedOn: plan.startedOn);
+    final dayName = day.label(l10n);
 
     Future<void> setReminder(bool value) async {
-      await plans.setPhotoSettings(monthlyReminder: value);
+      await plans.setPhotoSettings(photoReminder: value);
       // Utilizatorul tocmai a pornit reminderul: rândul spune la ce folosesc notificările.
       if (value) await access.requestIfAskable();
+    }
+
+    Future<void> pickDay() async {
+      final picked = await showPhotoDayPicker(context, day);
+      if (picked != null) await plans.setPhotoSettings(photoDay: picked);
     }
 
     return AppBottomSheet(
@@ -178,38 +178,46 @@ class ReminderSettingsSheet extends ConsumerWidget {
             children: [
               SwitchRow(
                 title: l10n.photosReminderTitle,
-                subtitle: l10n.reminderOnDay(time.format()),
-                value: on,
+                subtitle: l10n.reminderSchedule(dayName, plan.photoInterval.weeks),
+                value: plan.photoReminder,
                 onChanged: (value) => unawaited(setReminder(value)),
                 divider: true,
               ),
+              SwitchRow(
+                title: l10n.reminderEveryTwoWeeks,
+                subtitle: l10n.reminderEveryTwoWeeksDetail,
+                value: plan.photoInterval == PhotoInterval.twoWeeks,
+                onChanged: (value) => unawaited(
+                  plans.setPhotoSettings(photoInterval: value ? PhotoInterval.twoWeeks : PhotoInterval.fourWeeks),
+                ),
+                divider: true,
+              ),
               Container(
-                constraints: const BoxConstraints(minHeight: 56),
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.s6),
+                padding: const EdgeInsets.only(top: AppSpacing.s6, bottom: AppSpacing.s12),
                 decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.line))),
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(l10n.reminderTimeTitle, style: AppTypography.bodyStrong.withColor(p.text)),
-                          Text(l10n.reminderTimeSubtitle, style: AppTypography.inter(size: 13).withColor(p.text3)),
-                        ],
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: ExcludeSemantics(
+                            child: Text(l10n.reminderDayTitle, style: AppTypography.bodyStrong.withColor(p.text)),
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.s12),
+                        SizedBox(
+                          width: 150,
+                          child: SelectButton(
+                            label: dayName,
+                            semanticLabel: l10n.reminderDayChange(dayName),
+                            onPressed: () => unawaited(pickDay()),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: AppSpacing.s12),
-                    SizedBox(
-                      width: 140,
-                      child: AppStepper.inline(
-                        valueText: time.format(),
-                        decrementLabel: l10n.reminderEarlier,
-                        incrementLabel: l10n.reminderLater,
-                        onDecrement: step((time) => time.earlier),
-                        onIncrement: step((time) => time.later),
-                      ),
-                    ),
+                    const SizedBox(height: AppSpacing.s8),
+                    Text(l10n.reminderDayHint, style: AppTypography.inter(size: 13).withColor(p.text3)),
                   ],
                 ),
               ),
@@ -240,6 +248,36 @@ class ReminderSettingsSheet extends ConsumerWidget {
   }
 }
 
+/// Alegerea zilei pozelor, de luni la duminică (ca lista sesiunilor din Comparator).
+Future<Weekday?> showPhotoDayPicker(BuildContext context, Weekday current) => showAppBottomSheet<Weekday>(
+  context: context,
+  builder: (context) {
+    final l10n = AppLocalizations.of(context);
+    return AppBottomSheet(
+      title: l10n.reminderDayTitle,
+      child: Flexible(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.only(top: AppSpacing.s16),
+          child: ListCard(
+            children: [
+              for (final day in Weekday.values)
+                ListRow(
+                  title: day.label(l10n),
+                  height: 52,
+                  selected: day == current,
+                  trailing: day == current
+                      ? AppIcon(AppIcons.check, size: 18, color: context.palette.text, strokeWidth: 2.2)
+                      : null,
+                  onTap: () => Navigator.of(context).pop(day),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  },
+);
+
 /// Confirmarea pentru „Șterge toate pozele”. `true` = utilizatorul a confirmat.
 Future<bool> confirmDeletePhotos(BuildContext context) async =>
     await showAppBottomSheet<bool>(context: context, builder: (context) => const DeletePhotosSheet()) ?? false;
@@ -268,17 +306,17 @@ class DeletePhotosSheet extends StatelessWidget {
 
 /// Explicația dinaintea dialogului de notificări al sistemului (DESIGN.md §6), o dată, după
 /// „Salvează și începe”. `true` = „Permite notificările”.
-Future<bool> showNotificationExplainer(BuildContext context, ReminderTime time) async =>
+Future<bool> showNotificationExplainer(BuildContext context, PhotoInterval interval) async =>
     await showAppBottomSheet<bool>(
       context: context,
-      builder: (context) => NotificationExplainerSheet(time: time),
+      builder: (context) => NotificationExplainerSheet(interval: interval),
     ) ??
     false;
 
 class NotificationExplainerSheet extends StatelessWidget {
-  const NotificationExplainerSheet({super.key, required this.time});
+  const NotificationExplainerSheet({super.key, required this.interval});
 
-  final ReminderTime time;
+  final PhotoInterval interval;
 
   @override
   Widget build(BuildContext context) {
@@ -302,7 +340,7 @@ class NotificationExplainerSheet extends StatelessWidget {
             const ExcludeSemantics(child: ReminderBell()),
             const SizedBox(width: AppSpacing.s12),
             Expanded(
-              child: Text(l10n.notificationsExplainBody(time.format()), style: AppTypography.body.withColor(p.text2)),
+              child: Text(l10n.notificationsExplainBody(interval.weeks), style: AppTypography.body.withColor(p.text2)),
             ),
           ],
         ),

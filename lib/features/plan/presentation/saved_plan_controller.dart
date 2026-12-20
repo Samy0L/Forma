@@ -1,10 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../photos/domain/monthly_reminder.dart';
+import '../../photos/domain/photo_schedule.dart';
 import '../data/plan_repository.dart';
 import '../domain/plan_replacements.dart';
 import '../domain/saved_plan.dart';
+import '../domain/weekday.dart';
 import '../domain/weekly_plan.dart';
 
 /// Planul citit de pe disc la pornire (`main` îl încarcă înainte de `runApp`).
@@ -35,12 +36,22 @@ class SavedPlanController extends Notifier<SavedPlan?> {
     await save(current.withReplacements(replacements));
   }
 
-  /// „Setări reminder” din Comparator: reminderul lunar, ora lui și „doar pe acest telefon”.
-  Future<void> setPhotoSettings({bool? monthlyReminder, ReminderTime? reminderTime, bool? photosLocalOnly}) async {
+  /// „Setări reminder” din Comparator: reminderul pentru poze, intervalul, ziua și „doar pe acest telefon”.
+  Future<void> setPhotoSettings({
+    bool? photoReminder,
+    PhotoInterval? photoInterval,
+    Weekday? photoDay,
+    bool? photosLocalOnly,
+  }) async {
     final current = state;
     if (current == null) return;
     await save(
-      current.copyWith(monthlyReminder: monthlyReminder, reminderTime: reminderTime, photosLocalOnly: photosLocalOnly),
+      current.copyWith(
+        photoReminder: photoReminder,
+        photoInterval: photoInterval,
+        photoDay: photoDay,
+        photosLocalOnly: photosLocalOnly,
+      ),
     );
   }
 

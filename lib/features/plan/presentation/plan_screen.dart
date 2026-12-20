@@ -11,7 +11,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../onboarding/presentation/onboarding_l10n.dart';
-import '../../photos/domain/monthly_reminder.dart';
+import '../../photos/domain/photo_schedule.dart';
 import '../../photos/presentation/photo_providers.dart';
 import '../../photos/presentation/reminder_widgets.dart';
 import '../domain/exercise.dart';
@@ -69,17 +69,17 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             input: ref.read(planInputProvider),
             variant: answers.planVariant,
             startedOn: dateOnly(now),
-            monthlyReminder: answers.monthlyReminder,
+            photoReminder: answers.photoReminder,
             photosLocalOnly: answers.photosLocalOnly,
           ),
         );
-    if (answers.monthlyReminder) await _askForNotifications();
+    if (answers.photoReminder) await _askForNotifications();
     if (!mounted) return;
     setState(() => _saving = _savingPhotos = false);
     context.go(AppRoutes.today);
   }
 
-  /// Reminderul lunar e pornit: întâi explicația, apoi (dacă vrea) dialogul sistemului. O singură
+  /// Reminderul pentru poze e pornit: întâi explicația, apoi (dacă vrea) dialogul sistemului. O singură
   /// dată; dacă permisiunea e deja dată sau refuzată, nu apare nimic (Comparatorul arată starea).
   Future<void> _askForNotifications() async {
     final NotificationAccess access;
@@ -89,7 +89,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       return;
     }
     if (access != NotificationAccess.askable || !mounted) return;
-    if (!await showNotificationExplainer(context, ReminderTime.standard) || !mounted) return;
+    if (!await showNotificationExplainer(context, PhotoInterval.fourWeeks) || !mounted) return;
     await ref.read(notificationAccessProvider.notifier).request();
   }
 

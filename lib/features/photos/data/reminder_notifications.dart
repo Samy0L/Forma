@@ -31,9 +31,9 @@ class ReminderTexts {
   int get hashCode => Object.hash(title, body, channelName, channelDescription);
 }
 
-/// Notificările reminderului lunar pentru poze.
+/// Notificările reminderului pentru poze.
 abstract interface class ReminderNotifications {
-  /// Înlocuiește reminderele programate cu cele de la [moments] (cel mult `MonthlyReminder.count`).
+  /// Înlocuiește reminderele programate cu cele de la [moments] (cel mult `PhotoSchedule.count`).
   Future<void> replace(List<DateTime> moments, ReminderTexts texts);
 
   /// Anulează toate reminderele programate.
@@ -55,7 +55,7 @@ class LocalReminderNotifications implements ReminderNotifications {
   static const int firstId = 1000;
   static const int slots = 12;
 
-  static const String channelId = 'monthly_photos';
+  static const String channelId = 'photo_reminder';
 
   /// Iconița din bara de stare (`res/drawable/ic_stat_reminder.xml`, clopoțelul din Comparator).
   static const String androidIcon = 'ic_stat_reminder';

@@ -3,11 +3,12 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/storage/json_document_store.dart';
 import 'package:forma/features/onboarding/domain/onboarding_answers.dart';
-import 'package:forma/features/photos/domain/monthly_reminder.dart';
+import 'package:forma/features/photos/domain/photo_schedule.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
 import 'package:forma/features/plan/data/saved_plan_codec.dart';
 import 'package:forma/features/plan/domain/plan_generator.dart';
 import 'package:forma/features/plan/domain/saved_plan.dart';
+import 'package:forma/features/plan/domain/weekday.dart';
 
 import '../../support/plan_fixtures.dart';
 
@@ -15,7 +16,7 @@ SavedPlan designSaved({DateTime? startedOn, int variant = 0}) => SavedPlan(
   input: designInput(injuries: {BodyArea.knee}),
   variant: variant,
   startedOn: startedOn ?? DateTime(2026, 12, 14),
-  monthlyReminder: false,
+  photoReminder: false,
   photosLocalOnly: true,
 );
 
@@ -51,43 +52,63 @@ void main() {
       expect(() => SavedPlanCodec.decode(json), throwsA(isA<StoreFormatException>()));
     });
 
-    test('opțiunile pozelor și ora reminderului se salvează (schema 3)', () {
+    test('opțiunile pozelor, intervalul și ziua se salvează (schema 4)', () {
       final plan = designSavedPlan().copyWith(
-        monthlyReminder: false,
-        reminderTime: const ReminderTime(20, 30),
+        photoReminder: false,
+        photoInterval: PhotoInterval.twoWeeks,
+        photoDay: Weekday.sunday,
         photosLocalOnly: true,
       );
       final json = SavedPlanCodec.encode(plan);
-      expect(SavedPlanCodec.schemaVersion, 3);
-      expect(json['reminderTime'], '20:30');
-      expect((json['monthlyReminder'], json['photosLocalOnly']), (false, true));
+      expect(SavedPlanCodec.schemaVersion, 4);
+      expect((json['photoInterval'], json['photoDay']), ('twoWeeks', 'sunday'));
+      expect((json['photoReminder'], json['photosLocalOnly']), (false, true));
+      expect(json.containsKey('reminderTime'), isFalse);
       final decoded = SavedPlanCodec.decode(json);
-      expect(decoded.reminderTime, const ReminderTime(20, 30));
-      expect((decoded.monthlyReminder, decoded.photosLocalOnly), (false, true));
-      expect(SavedPlanCodec.encode(decoded.copyWith(monthlyReminder: true))['monthlyReminder'], isTrue);
+      expect((decoded.photoInterval, decoded.photoDay), (PhotoInterval.twoWeeks, Weekday.sunday));
+      expect((decoded.photoReminder, decoded.photosLocalOnly), (false, true));
+      expect(SavedPlanCodec.encode(decoded.copyWith(photoReminder: true))['photoReminder'], isTrue);
       expect(SavedPlanCodec.encode(decoded), json);
     });
 
-    test('un plan nou are reminderul pornit, la 09:00', () {
+    test('un plan nou: reminderul pornit, la 4 săptămâni, ziua după ultimele poze (nealeasă)', () {
       final plan = designSavedPlan();
-      expect((plan.monthlyReminder, plan.reminderTime), (true, ReminderTime.standard));
-      expect(SavedPlanCodec.encode(plan)['reminderTime'], '09:00');
+      expect((plan.photoReminder, plan.photoInterval, plan.photoDay), (true, PhotoInterval.fourWeeks, null));
+      final json = SavedPlanCodec.encode(plan);
+      expect(json['photoInterval'], 'fourWeeks');
+      expect(json.containsKey('photoDay'), isFalse);
+      expect(SavedPlanCodec.decode(json).photoDay, isNull);
     });
 
-    test('migrarea de la schema 2 adaugă ora reminderului: 09:00', () {
-      final v2 = SavedPlanCodec.encode(designSaved())..remove('reminderTime');
-      expect(() => SavedPlanCodec.decode(v2), throwsA(isA<StoreFormatException>()), reason: 'fără migrare');
-      final migrated = SavedPlanCodec.migrations[2]!(v2);
-      expect(SavedPlanCodec.decode(migrated).reminderTime, ReminderTime.standard);
+    test('migrarea de la schema 3: 4 săptămâni și ziua de start a planului, fără ora reminderului', () {
+      final v3 = SavedPlanCodec.encode(designSaved().copyWith(photoReminder: false))
+        ..remove('photoInterval')
+        ..remove('photoDay')
+        ..remove('photoReminder')
+        ..['monthlyReminder'] = false
+        ..['reminderTime'] = '20:30';
+      expect(() => SavedPlanCodec.decode(v3), throwsA(isA<StoreFormatException>()), reason: 'fără migrare');
+      final migrated = SavedPlanCodec.migrations[3]!(v3);
+      expect(migrated.containsKey('reminderTime'), isFalse);
+      expect(migrated.containsKey('monthlyReminder'), isFalse);
+      final plan = SavedPlanCodec.decode(migrated);
+      expect((plan.photoReminder, plan.photoInterval, plan.photoDay), (false, PhotoInterval.fourWeeks, Weekday.monday));
     });
 
-    test('o oră scrisă greșit face documentul nevalid', () {
-      for (final time in ['9:00', '25:00', '', 'nouă']) {
-        final json = SavedPlanCodec.encode(designSaved())..['reminderTime'] = time;
-        expect(() => SavedPlanCodec.decode(json), throwsA(isA<StoreFormatException>()), reason: time);
+    test('din schema 2 trece prin ambele migrări', () {
+      final v2 = SavedPlanCodec.encode(designSaved(startedOn: DateTime(2026, 12, 20)))
+        ..remove('photoInterval')
+        ..remove('photoReminder')
+        ..['monthlyReminder'] = true;
+      final plan = SavedPlanCodec.decode(SavedPlanCodec.migrations[3]!(SavedPlanCodec.migrations[2]!(v2)));
+      expect((plan.photoReminder, plan.photoInterval, plan.photoDay), (true, PhotoInterval.fourWeeks, Weekday.sunday));
+    });
+
+    test('un interval sau o zi necunoscută face documentul nevalid', () {
+      for (final (key, value) in [('photoInterval', 'monthly'), ('photoDay', 'someday'), ('photoInterval', 4)]) {
+        final json = SavedPlanCodec.encode(designSaved())..[key] = value;
+        expect(() => SavedPlanCodec.decode(json), throwsA(isA<StoreFormatException>()), reason: '$key: $value');
       }
-      final json = SavedPlanCodec.encode(designSaved())..['reminderTime'] = 900;
-      expect(() => SavedPlanCodec.decode(json), throwsA(isA<StoreFormatException>()));
     });
   });
 

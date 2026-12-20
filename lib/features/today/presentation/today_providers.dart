@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/clock.dart';
+import '../../photos/presentation/photo_reminder_sync.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 import '../domain/today_summary.dart';
@@ -15,5 +16,6 @@ final todaySummaryProvider = Provider<TodaySummary?>((ref) {
     plan: plan,
     history: ref.watch(workoutHistoryProvider),
     now: ref.watch(clockProvider)(),
+    nextPhotos: ref.watch(nextPhotoDayProvider),
   );
 });

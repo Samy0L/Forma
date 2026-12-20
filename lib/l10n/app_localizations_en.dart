@@ -158,10 +158,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photosLocalOnlySubtitle => 'No cloud copy';
 
   @override
-  String get photosReminderTitle => 'Monthly reminder';
+  String get photosReminderTitle => 'Photo reminder';
 
   @override
-  String get photosReminderSubtitle => 'On the 1st of each month, at 09:00';
+  String get photosReminderSubtitle => 'Every 4 weeks, in the morning';
 
   @override
   String get photosPrivate => 'Private';
@@ -679,7 +679,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosLead =>
-      'In a month you compare them with new ones. Progress shows better than on the scale.';
+      'In 4 weeks you compare them with new ones. Progress shows better than on the scale.';
 
   @override
   String get photoAngleFront => 'Front';
@@ -1537,22 +1537,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayNoRecords => 'none yet';
 
   @override
-  String todayPhotosIn(int days) {
+  String todayPhotosWhen(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'Monthly photos in $days days',
-      one: 'Monthly photos, tomorrow',
+      other: 'In $days days · only you can see them',
+      one: 'Tomorrow · only you can see them',
+      zero: 'Today · only you can see them',
     );
     return '$_temp0';
-  }
-
-  @override
-  String get todayPhotosToday => 'Monthly photos, today';
-
-  @override
-  String todayPhotosDate(String date) {
-    return '$date · only you can see them';
   }
 
   @override
@@ -2760,8 +2753,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String comparatorReminderOn(String time) {
-    return 'We\'ll remind you at $time, same light';
+  String comparatorReminderOn(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'We\'ll remind you in the morning, every $weeks weeks',
+      one: 'We\'ll remind you in the morning, every week',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2777,48 +2776,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comparatorNotificationsSettings => 'Open Settings';
 
   @override
-  String get comparatorDeleteFailed =>
-      'The photos couldn\'t be deleted. Try again.';
-
-  @override
-  String reminderOnDay(String time) {
-    return 'On the 1st of each month, at $time';
+  String reminderSchedule(String day, int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$day, every $weeks weeks',
+      one: '$day, every week',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get reminderTimeTitle => 'Time';
+  String get reminderEveryTwoWeeks => 'Every 2 weeks';
 
   @override
-  String get reminderTimeSubtitle => 'The same light every month';
+  String get reminderEveryTwoWeeksDetail => 'Otherwise, every 4 weeks';
 
   @override
-  String get reminderEarlier => '30 minutes earlier';
+  String get reminderDayTitle => 'Photo day';
 
   @override
-  String get reminderLater => '30 minutes later';
+  String reminderDayChange(String day) {
+    return 'Photo day: $day. Change day';
+  }
+
+  @override
+  String get reminderDayHint =>
+      'Take your photos on the same day and in similar conditions (in the morning, same light), so you can compare them.';
+
+  @override
+  String get comparatorDeleteFailed =>
+      'The photos couldn\'t be deleted. Try again.';
 
   @override
   String get reminderDeletePhotos => 'Delete all photos';
 
   @override
-  String get reminderDeletePhotosDetail => 'Your start and monthly photos';
+  String get reminderDeletePhotosDetail => 'Your start photos and all sessions';
 
   @override
   String get deletePhotosTitle => 'Delete all photos?';
 
   @override
   String get deletePhotosBody =>
-      'Your start and monthly photos will be deleted from this phone and can\'t be recovered.';
+      'Your start photos and all photo sessions will be deleted from this phone and can\'t be recovered.';
 
   @override
   String get deletePhotosConfirm => 'Delete photos';
 
   @override
-  String get notificationsExplainTitle => 'Monthly reminder';
+  String get notificationsExplainTitle => 'Photo reminder';
 
   @override
-  String notificationsExplainBody(String time) {
-    return 'On the 1st of each month, at $time, we\'ll remind you to take your photos in the same light. For that, your phone will now ask if we can send you notifications.';
+  String notificationsExplainBody(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: 'Every $weeks weeks',
+      one: 'Every week',
+    );
+    return '$_temp0, in the morning, we\'ll remind you to take your photos in the same light. For that, your phone will now ask if we can send you notifications.';
   }
 
   @override
@@ -2828,18 +2845,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsExplainLater => 'Not now';
 
   @override
-  String get reminderNotificationTitle => 'Monthly photos';
+  String get reminderNotificationTitle => 'Photo day';
 
   @override
   String get reminderNotificationBody =>
-      'It\'s photo day: front, side and back, in the same light.';
+      'Front, side and back, in the same light as last time.';
 
   @override
   String get reminderChannelName => 'Photo reminder';
 
   @override
-  String get reminderChannelDescription =>
-      'On the 1st of each month, at the time you chose';
+  String get reminderChannelDescription => 'In the morning, on your photo day';
 
   @override
   String get comparatorTitle => 'Before / after';
