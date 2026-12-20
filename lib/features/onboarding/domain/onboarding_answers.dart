@@ -14,6 +14,20 @@ enum ExperienceLevel {
   bool get isBeginner => this != ExperienceLevel.regular;
 }
 
+/// Sexul, opțional în Chestionar. Schimbă doar greutățile de pornire implicite și silueta
+/// afișată; exercițiile, seriile și progresia rămân aceleași.
+enum Sex {
+  female,
+  male,
+
+  /// „Prefer să nu spun” (și planurile salvate înainte de întrebare): greutățile cele mai prudente
+  /// și silueta neutră.
+  unspecified,
+}
+
+/// „Pe ce vrei să insiști”: mută serii spre zona aleasă, fără să schimbe durata.
+enum TrainingFocus { balanced, lowerBody, upperBody }
+
 /// Timpul pe antrenament și câte exerciții încap în el (fără încălzire și revenire).
 enum SessionLength {
   min30(30, 4),

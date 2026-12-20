@@ -39,6 +39,22 @@ extension ExperienceLevelL10n on ExperienceLevel {
   String planLabel(AppLocalizations l) => isBeginner ? l.levelBeginner : l.levelIntermediate;
 }
 
+extension SexL10n on Sex {
+  String label(AppLocalizations l) => switch (this) {
+    Sex.female => l.sexFemale,
+    Sex.male => l.sexMale,
+    Sex.unspecified => l.sexUnspecified,
+  };
+}
+
+extension TrainingFocusL10n on TrainingFocus {
+  String label(AppLocalizations l) => switch (this) {
+    TrainingFocus.balanced => l.focusBalanced,
+    TrainingFocus.lowerBody => l.focusLowerBody,
+    TrainingFocus.upperBody => l.focusUpperBody,
+  };
+}
+
 extension BodyAreaL10n on BodyArea {
   String label(AppLocalizations l) => switch (this) {
     BodyArea.shoulder => l.bodyAreaShoulder,

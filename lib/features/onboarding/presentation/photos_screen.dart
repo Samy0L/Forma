@@ -6,6 +6,7 @@ import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../plan/presentation/body_figure_provider.dart';
 import '../domain/onboarding_answers.dart';
 import 'onboarding_controller.dart';
 import 'onboarding_l10n.dart';
@@ -59,6 +60,7 @@ class PhotosScreen extends ConsumerWidget {
               if (angle.index > 0) const SizedBox(width: AppSpacing.s8),
               Expanded(
                 child: PhotoSlot(
+                  figure: state.sex.figure,
                   label: angle.label(l10n),
                   semanticLabel: state.photos.containsKey(angle)
                       ? l10n.photoRetake(angle.label(l10n).toLowerCase())

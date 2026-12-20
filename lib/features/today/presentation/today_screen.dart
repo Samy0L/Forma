@@ -12,6 +12,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
+import '../../plan/presentation/body_figure_provider.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../photos/presentation/photo_providers.dart';
@@ -246,7 +247,7 @@ class _DayCell extends StatelessWidget {
 }
 
 /// Cardul închis: ziua, sesiunea, mușchii, harta corpului și „Începe antrenamentul”.
-class _WorkoutCard extends StatelessWidget {
+class _WorkoutCard extends ConsumerWidget {
   const _WorkoutCard({
     required this.eyebrow,
     required this.title,
@@ -281,8 +282,9 @@ class _WorkoutCard extends StatelessWidget {
   static const double _linesWidth = 190;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final figure = ref.watch(bodyFigureProvider);
     final primary = muscles.primaryGroups;
     final secondary = muscles.secondaryGroups;
     final all = [...primary, ...secondary].map((g) => g.label(l10n)).join(', ');
@@ -344,6 +346,7 @@ class _WorkoutCard extends StatelessWidget {
                         top: AppSpacing.s2,
                         right: AppSpacing.s2,
                         child: BodyMap(
+                          figure: figure,
                           width: bodyWidth,
                           semanticLabel: isToday ? l10n.todayMusclesLabel(all) : l10n.sessionMusclesLabel(all),
                           primary: muscles.primaryMuscles,

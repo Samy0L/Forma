@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../domain/body_figure.dart';
 import '../theme/theme.dart';
 import 'before_after_slider.dart' show BodySilhouette;
 import 'dashed_box.dart';
@@ -17,6 +18,7 @@ class PhotoSlot extends StatelessWidget {
     required this.onTap,
     this.image,
     this.height = 150,
+    this.figure = BodyFigure.neutral,
   });
 
   final String label;
@@ -26,6 +28,7 @@ class PhotoSlot extends StatelessWidget {
   final VoidCallback? onTap;
   final ImageProvider? image;
   final double height;
+  final BodyFigure figure;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +48,7 @@ class PhotoSlot extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const BodySilhouette(color: AppColors.silhouetteStroke, filled: false),
+                      BodySilhouette(color: AppColors.silhouetteStroke, filled: false, figure: figure),
                       const SizedBox(height: AppSpacing.s8),
                       Text(label, style: AppTypography.captionStrong.withColor(p.text)),
                     ],

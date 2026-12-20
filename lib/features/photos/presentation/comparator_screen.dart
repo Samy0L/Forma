@@ -13,6 +13,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../onboarding/domain/onboarding_answers.dart' show PhotoAngle;
 import '../../onboarding/presentation/onboarding_l10n.dart';
+import '../../plan/presentation/body_figure_provider.dart';
 import '../../today/presentation/today_l10n.dart';
 import '../data/photo_authenticator.dart';
 import '../domain/body_photo.dart';
@@ -443,14 +444,14 @@ class _PhotoSide extends ConsumerWidget {
 
 /// Fundalul și silueta unei părți din Comparator.dc.html (200×340, cu 20 px sub picioare),
 /// micșorate odată cu cadrul.
-class _Silhouette extends StatelessWidget {
+class _Silhouette extends ConsumerWidget {
   const _Silhouette({required this.before, required this.height});
 
   final bool before;
   final double height;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final scale = height / ComparatorScreen.frameHeight;
     return ColoredBox(
       color: before ? AppColors.photoBeforeBg : AppColors.photoAfterBg,
@@ -462,6 +463,7 @@ class _Silhouette extends StatelessWidget {
             color: before ? AppColors.photoBeforeFigure : AppColors.photoAfterFigure,
             width: 200 * scale,
             variant: before ? 0 : 1,
+            figure: ref.watch(bodyFigureProvider),
           ),
         ),
       ),

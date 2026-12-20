@@ -323,6 +323,60 @@ abstract class AppLocalizations {
   /// **'Începător'**
   String get levelBeginner;
 
+  /// No description provided for @sexQuestion.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sex · opțional'**
+  String get sexQuestion;
+
+  /// No description provided for @sexFemale.
+  ///
+  /// In ro, this message translates to:
+  /// **'Femeie'**
+  String get sexFemale;
+
+  /// No description provided for @sexMale.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bărbat'**
+  String get sexMale;
+
+  /// No description provided for @sexUnspecified.
+  ///
+  /// In ro, this message translates to:
+  /// **'Prefer să nu spun'**
+  String get sexUnspecified;
+
+  /// No description provided for @sexNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă doar greutățile de pornire și silueta.'**
+  String get sexNote;
+
+  /// No description provided for @focusQuestion.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe ce vrei să insiști'**
+  String get focusQuestion;
+
+  /// No description provided for @focusBalanced.
+  ///
+  /// In ro, this message translates to:
+  /// **'Echilibrat'**
+  String get focusBalanced;
+
+  /// No description provided for @focusLowerBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Picioare și fesieri'**
+  String get focusLowerBody;
+
+  /// No description provided for @focusUpperBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Partea de sus'**
+  String get focusUpperBody;
+
   /// No description provided for @sessionLengthLabel.
   ///
   /// In ro, this message translates to:

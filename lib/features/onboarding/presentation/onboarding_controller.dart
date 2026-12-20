@@ -14,6 +14,8 @@ class OnboardingState {
   const OnboardingState({
     this.goal = Goal.strength,
     this.level = ExperienceLevel.some,
+    this.sex = Sex.unspecified,
+    this.focus = TrainingFocus.balanced,
     this.sessionLength = SessionLength.min45,
     this.injuries = const {},
     this.photos = const {},
@@ -28,6 +30,8 @@ class OnboardingState {
 
   final Goal goal;
   final ExperienceLevel level;
+  final Sex sex;
+  final TrainingFocus focus;
   final SessionLength sessionLength;
   final Set<BodyArea> injuries;
 
@@ -60,6 +64,8 @@ class OnboardingState {
   OnboardingState copyWith({
     Goal? goal,
     ExperienceLevel? level,
+    Sex? sex,
+    TrainingFocus? focus,
     SessionLength? sessionLength,
     Set<BodyArea>? injuries,
     Map<PhotoAngle, CapturedPhoto>? photos,
@@ -73,6 +79,8 @@ class OnboardingState {
   }) => OnboardingState(
     goal: goal ?? this.goal,
     level: level ?? this.level,
+    sex: sex ?? this.sex,
+    focus: focus ?? this.focus,
     sessionLength: sessionLength ?? this.sessionLength,
     injuries: injuries ?? this.injuries,
     photos: photos ?? this.photos,
@@ -86,8 +94,9 @@ class OnboardingState {
   );
 }
 
-/// Valoarea de pornire a stepper-elor din Forță: greutatea pentru începători din catalog, 10 repetări.
-StrengthEntry initialStrength(Exercise exercise) => StrengthEntry(weightKg: exercise.defaultLoadKg, reps: 10);
+/// Valoarea de pornire a stepper-elor din Forță: greutatea implicită după sex ([DefaultLoad]), 10 repetări.
+StrengthEntry initialStrength(Exercise exercise, [Sex sex = Sex.unspecified]) =>
+    StrengthEntry(weightKg: DefaultLoad.of(exercise, sex), reps: 10);
 
 class OnboardingController extends Notifier<OnboardingState> {
   @override
@@ -96,6 +105,11 @@ class OnboardingController extends Notifier<OnboardingState> {
   void setGoal(Goal goal) => state = state.copyWith(goal: goal);
 
   void setLevel(ExperienceLevel level) => state = state.copyWith(level: level);
+
+  /// Schimbă și valorile de pornire din Forță pe care utilizatorul nu le-a atins.
+  void setSex(Sex sex) => state = state.copyWith(sex: sex);
+
+  void setFocus(TrainingFocus focus) => state = state.copyWith(focus: focus);
 
   void setSessionLength(SessionLength length) => state = state.copyWith(sessionLength: length);
 
@@ -179,8 +193,9 @@ final keyLiftsProvider = Provider<List<Exercise>>((ref) {
 /// Forța de start pe exercițiile principale: ce a introdus utilizatorul sau valorile de pornire.
 final strengthEntriesProvider = Provider<Map<ExerciseId, StrengthEntry>>((ref) {
   final entered = ref.watch(onboardingProvider.select((s) => s.strength));
+  final sex = ref.watch(onboardingProvider.select((s) => s.sex));
   return {
-    for (final lift in ref.watch(keyLiftsProvider)) lift.id: entered[lift.id] ?? initialStrength(lift),
+    for (final lift in ref.watch(keyLiftsProvider)) lift.id: entered[lift.id] ?? initialStrength(lift, sex),
   };
 });
 
@@ -195,6 +210,8 @@ final planInputProvider = Provider<PlanInput>((ref) {
     equipment: s.confirmedEquipment,
     strength: ref.watch(strengthEntriesProvider),
     injuries: s.injuries,
+    sex: s.sex,
+    focus: s.focus,
   );
 });
 

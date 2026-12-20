@@ -129,6 +129,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get levelBeginner => 'Beginner';
 
   @override
+  String get sexQuestion => 'Sex · optional';
+
+  @override
+  String get sexFemale => 'Female';
+
+  @override
+  String get sexMale => 'Male';
+
+  @override
+  String get sexUnspecified => 'Prefer not to say';
+
+  @override
+  String get sexNote => 'Only changes the starting weights and the figure.';
+
+  @override
+  String get focusQuestion => 'What to focus on';
+
+  @override
+  String get focusBalanced => 'Balanced';
+
+  @override
+  String get focusLowerBody => 'Legs and glutes';
+
+  @override
+  String get focusUpperBody => 'Upper body';
+
+  @override
   String get sessionLengthLabel => 'Time per workout';
 
   @override

@@ -17,6 +17,8 @@ class PlanInput {
     required this.equipment,
     this.strength = const {},
     this.injuries = const {},
+    this.sex = Sex.unspecified,
+    this.focus = TrainingFocus.balanced,
   });
 
   final Goal goal;
@@ -33,6 +35,12 @@ class PlanInput {
 
   /// Zonele cu accidentări sau dureri.
   final Set<BodyArea> injuries;
+
+  /// Doar greutățile implicite și silueta ([DefaultLoad]).
+  final Sex sex;
+
+  /// „Pe ce vrei să insiști” ([PlanGenerator.applyFocus]).
+  final TrainingFocus focus;
 }
 
 /// Greutatea din dreapta unui rând de plan.
@@ -90,6 +98,14 @@ class PlannedExercise {
 
   /// „Nu știu încă” → primul antrenament începe cu un set de test; [load] e greutatea implicită.
   final bool testSetFirst;
+
+  /// Aceeași doză cu alt număr de serii (accentul planului).
+  PlannedExercise withSets(int sets) => PlannedExercise(
+    exercise: exercise,
+    prescription: Prescription(sets, prescription.dose, perSide: prescription.perSide),
+    load: load,
+    testSetFirst: testSetFirst,
+  );
 
   @override
   String toString() => '${exercise.id.name} $prescription @ $load${testSetFirst ? ' (test)' : ''}';

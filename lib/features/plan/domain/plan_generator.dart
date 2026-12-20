@@ -1,6 +1,7 @@
 import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/domain/onboarding_answers.dart';
 import 'exercise.dart';
+import 'body_zone.dart';
 import 'exercise_catalog.dart';
 import 'session_templates.dart';
 import 'split_planner.dart';
@@ -30,7 +31,7 @@ abstract final class PlanGenerator {
         PlannedSession(
           schedule: scheduled,
           warmup: warmup,
-          exercises: [
+          exercises: applyFocus([
             for (final exercise in _pick(
               SessionTemplates.forSession(scheduled.kind, scheduled.variant),
               count: input.sessionLength.exerciseCount,
@@ -40,7 +41,7 @@ abstract final class PlanGenerator {
               avoided: avoided,
             ))
               planExercise(exercise, input),
-          ],
+          ], input.focus),
         ),
     ];
 
@@ -70,6 +71,40 @@ abstract final class PlanGenerator {
     ))
       if (e.load.isWeighted) e,
   ];
+
+  /// Cele mai multe serii pe care le primește un exercițiu din accent.
+  static const int maxFocusSets = 4;
+
+  /// Cele mai puține serii la care coboară un exercițiu care cedează o serie.
+  static const int minDonorSets = 2;
+
+  /// „Pe ce vrei să insiști”: fiecare exercițiu din zona aleasă primește o serie în plus, luată
+  /// de la un exercițiu din cealaltă zonă (de la ultimul spre primul). Totalul seriilor rămâne
+  /// același, deci și durata. Exercițiile, ordinea și greutățile nu se schimbă; abdomenul și
+  /// mobilitatea nu dau și nu primesc. O sesiune doar cu zona aleasă (ex. „Picioare”) rămâne la fel.
+  static List<PlannedExercise> applyFocus(List<PlannedExercise> exercises, TrainingFocus focus) {
+    final target = switch (focus) {
+      TrainingFocus.balanced => null,
+      TrainingFocus.lowerBody => BodyZone.lower,
+      TrainingFocus.upperBody => BodyZone.upper,
+    };
+    if (target == null) return exercises;
+    final other = target == BodyZone.lower ? BodyZone.upper : BodyZone.lower;
+    final result = [...exercises];
+    final receivers = [
+      for (final (i, e) in result.indexed)
+        if (BodyZone.of(e.exercise) == target && e.prescription.sets < maxFocusSets) i,
+    ];
+    final donors = [
+      for (final (i, e) in result.indexed.toList().reversed)
+        if (BodyZone.of(e.exercise) == other && e.prescription.sets > minDonorSets) i,
+    ];
+    for (var k = 0; k < receivers.length && k < donors.length; k++) {
+      result[receivers[k]] = result[receivers[k]].withSets(result[receivers[k]].prescription.sets + 1);
+      result[donors[k]] = result[donors[k]].withSets(result[donors[k]].prescription.sets - 1);
+    }
+    return result;
+  }
 
   static List<Exercise> _pick(
     List<Slot> slots, {
@@ -116,7 +151,7 @@ abstract final class PlanGenerator {
       return PlannedExercise(
         exercise: exercise,
         prescription: prescription,
-        load: WeightLoad(exercise.defaultLoadKg, exercise.load),
+        load: WeightLoad(DefaultLoad.of(exercise, input.sex), exercise.load),
         testSetFirst: entry?.unknown ?? false,
       );
     }

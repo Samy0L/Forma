@@ -129,6 +129,33 @@ class AppLocalizationsRo extends AppLocalizations {
   String get levelBeginner => 'Începător';
 
   @override
+  String get sexQuestion => 'Sex · opțional';
+
+  @override
+  String get sexFemale => 'Femeie';
+
+  @override
+  String get sexMale => 'Bărbat';
+
+  @override
+  String get sexUnspecified => 'Prefer să nu spun';
+
+  @override
+  String get sexNote => 'Schimbă doar greutățile de pornire și silueta.';
+
+  @override
+  String get focusQuestion => 'Pe ce vrei să insiști';
+
+  @override
+  String get focusBalanced => 'Echilibrat';
+
+  @override
+  String get focusLowerBody => 'Picioare și fesieri';
+
+  @override
+  String get focusUpperBody => 'Partea de sus';
+
+  @override
   String get sessionLengthLabel => 'Timp pe antrenament';
 
   @override

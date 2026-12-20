@@ -1,3 +1,7 @@
+import '../../onboarding/domain/onboarding_answers.dart';
+import 'body_zone.dart';
+import 'exercise.dart';
+
 /// Cum se încarcă un exercițiu și cu ce pas crește greutatea (DESIGN.md §5).
 enum LoadKind {
   /// Aparat cu greutăți pe ghidaj.
@@ -46,6 +50,29 @@ class StrengthEntry {
 
   @override
   int get hashCode => Object.hash(weightKg, reps, unknown);
+}
+
+/// Greutatea implicită a unui exercițiu (când nu știm ce ridică utilizatorul), după sex.
+///
+/// Catalogul are valorile din design, folosite pentru „Bărbat”. Pentru „Femeie” sunt mai mici,
+/// mai ales la partea de sus; „Prefer să nu spun” folosește aceleași valori, cele mai prudente.
+/// Rotunjite la pasul aparatului, cel puțin un pas.
+abstract final class DefaultLoad {
+  static const double upperFactor = 0.6;
+  static const double lowerFactor = 0.8;
+
+  static double of(Exercise exercise, Sex sex) {
+    final base = exercise.defaultLoadKg;
+    final step = exercise.load.stepKg;
+    if (step == null || base == 0 || sex == Sex.male) return base;
+    final factor = switch (BodyZone.of(exercise)) {
+      BodyZone.upper => upperFactor,
+      BodyZone.lower => lowerFactor,
+      BodyZone.core => 1.0,
+    };
+    final rounded = (base * factor / step).round() * step;
+    return rounded < step ? step : rounded;
+  }
 }
 
 /// Greutatea de start (DESIGN.md §5, Forta.dc.html).

@@ -22,7 +22,9 @@ abstract final class SavedPlanCodec {
   /// 4: reminderul pentru poze vine la un interval de la ultimele poze, într-o zi a săptămânii:
   ///    `monthlyReminder` → `photoReminder`, + `photoInterval` și `photoDay` (planurile mai vechi
   ///    primesc 4 săptămâni și ziua de start a planului), fără `reminderTime`.
-  static const int schemaVersion = 4;
+  /// 5: + sexul (`sex`) și accentul (`focus`); planurile mai vechi primesc „Prefer să nu spun” și
+  ///    „Echilibrat”.
+  static const int schemaVersion = 5;
 
   static final Map<int, JsonMigration> migrations = {
     1: (data) => {
@@ -36,6 +38,10 @@ abstract final class SavedPlanCodec {
       next['photoInterval'] = PhotoInterval.fourWeeks.name;
       next['photoDay'] = Weekday.of(data.date('startedOn')).name;
       return next;
+    },
+    4: (data) => {
+      ...data,
+      'input': {...data.object('input'), 'sex': Sex.unspecified.name, 'focus': TrainingFocus.balanced.name},
     },
   };
 
@@ -101,6 +107,8 @@ abstract final class SavedPlanCodec {
           key.name: {'weightKg': value.weightKg, 'reps': value.reps, 'unknown': value.unknown},
       },
       'injuries': enumNames(input.injuries),
+      'sex': input.sex.name,
+      'focus': input.focus.name,
     };
   }
 
@@ -118,6 +126,8 @@ abstract final class SavedPlanCodec {
           parseEnum(ExerciseId.values, key): _decodeStrength(value),
       },
       injuries: parseEnumSet(BodyArea.values, json.list('injuries')),
+      sex: json.enumValue('sex', Sex.values),
+      focus: json.enumValue('focus', TrainingFocus.values),
     );
   }
 

@@ -58,6 +58,28 @@ class GoalScreen extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.s14),
+        SectionLabel(l10n.sexQuestion),
+        const SizedBox(height: AppSpacing.s8),
+        _ChoicePills<Sex>(
+          semanticLabel: l10n.sexQuestion,
+          value: state.sex,
+          onChanged: notifier.setSex,
+          options: {
+            for (final sex in const [Sex.female, Sex.male, Sex.unspecified]) sex: sex.label(l10n),
+          },
+        ),
+        const SizedBox(height: AppSpacing.s2),
+        Text(l10n.sexNote, style: AppTypography.caption.withColor(context.palette.text2)),
+        const SizedBox(height: AppSpacing.s14),
+        SectionLabel(l10n.focusQuestion),
+        const SizedBox(height: AppSpacing.s8),
+        _ChoicePills<TrainingFocus>(
+          semanticLabel: l10n.focusQuestion,
+          value: state.focus,
+          onChanged: notifier.setFocus,
+          options: {for (final focus in TrainingFocus.values) focus: focus.label(l10n)},
+        ),
+        const SizedBox(height: AppSpacing.s14),
         SectionLabel(l10n.sessionLengthLabel),
         const SizedBox(height: AppSpacing.s8),
         Semantics(
@@ -95,6 +117,36 @@ class GoalScreen extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// O alegere din câteva opțiuni cu etichete lungi („Prefer să nu spun”): pastile care trec
+/// pe rândul următor, în loc de un control segmentat care le-ar tăia.
+class _ChoicePills<T> extends StatelessWidget {
+  const _ChoicePills({
+    required this.semanticLabel,
+    required this.value,
+    required this.onChanged,
+    required this.options,
+  });
+
+  final String semanticLabel;
+  final T value;
+  final ValueChanged<T> onChanged;
+  final Map<T, String> options;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: semanticLabel,
+    container: true,
+    explicitChildNodes: true,
+    child: Wrap(
+      spacing: AppSpacing.s8,
+      children: [
+        for (final MapEntry(key: option, value: label) in options.entries)
+          AppChip(label: label, selected: option == value, onTap: () => onChanged(option)),
+      ],
+    ),
+  );
 }
 
 /// Foaia „Accidentări sau dureri”: zonele bifate ajung în generator, care ocolește

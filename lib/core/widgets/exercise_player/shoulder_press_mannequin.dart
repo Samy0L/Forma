@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
+import '../../domain/body_figure.dart';
 import '../../theme/app_colors.dart';
 import 'exercise_animation.dart';
 
@@ -11,12 +12,18 @@ import 'exercise_animation.dart';
 /// Rotații (easing cubic, ca `keySplines` din SVG):
 /// - brațul: 0° → 70° la umăr; antebrațul: 0° → −62° la cot, în faza „sus”, apoi înapoi;
 /// - mușchii (umerii) pulsează 0.45 → 1 → 0.45, cu vârful la finalul fazei „sus”.
+///
+/// Manechinul din design e [BodyFigure.male]. [BodyFigure.female] are talia mai subțire, bazinul
+/// mai lat și părul mai lung; [BodyFigure.neutral] e cel din design fără liniile abdomenului.
+/// Umerii, brațele și picioarele rămân pe loc, ca indicațiile de pe scenă să cadă tot pe ele.
 class ShoulderPressMannequin extends ExerciseAnimation {
-  const ShoulderPressMannequin();
+  const ShoulderPressMannequin({this.figure = BodyFigure.male});
+
+  final BodyFigure figure;
 
   @override
   Widget build(BuildContext context, ExerciseLoop loop) {
-    return CustomPaint(size: kPlayerCanvasSize, painter: _MannequinPainter(loop));
+    return CustomPaint(size: kPlayerCanvasSize, painter: _MannequinPainter(loop, figure));
   }
 }
 
@@ -37,9 +44,11 @@ double musclePulse(double t, double upFraction) {
 }
 
 class _MannequinPainter extends CustomPainter {
-  _MannequinPainter(this.loop) : super(repaint: loop.progress);
+  _MannequinPainter(this.loop, this.figure) : super(repaint: loop.progress);
 
   final ExerciseLoop loop;
+  final BodyFigure figure;
+  bool get _female => figure == BodyFigure.female;
 
   static const double _armMaxDeg = 70;
   static const double _forearmMaxDeg = -62;
@@ -109,44 +118,66 @@ class _MannequinPainter extends CustomPainter {
   }
 
   void _paintBody(Canvas canvas) {
+    final hips = _female ? 3.0 : 0.0;
     final shorts = Path()
-      ..moveTo(148, 206)
-      ..lineTo(194, 206)
-      ..lineTo(200, 262)
+      ..moveTo(148 - hips, 206)
+      ..lineTo(194 + hips, 206)
+      ..lineTo(200 + hips, 262)
       ..lineTo(176, 262)
       ..lineTo(171, 238)
       ..lineTo(166, 262)
-      ..lineTo(142, 262)
+      ..lineTo(142 - hips, 262)
       ..close();
     canvas
       ..drawPath(shorts, Paint()..color = AppColors.volt)
       ..drawPath(shorts, _stroke(AppColors.mannequinShortsLine, 1.5, round: false));
 
-    final torso = Path()
-      ..moveTo(143, 132)
-      ..quadraticBezierTo(171, 124, 199, 132)
-      ..lineTo(204, 160)
-      ..quadraticBezierTo(200, 190, 193, 208)
-      ..lineTo(149, 208)
-      ..quadraticBezierTo(142, 190, 138, 160)
-      ..close();
+    final torso = _female
+        ? (Path()
+            ..moveTo(145, 132)
+            ..quadraticBezierTo(171, 125, 197, 132)
+            ..lineTo(200, 158)
+            ..quadraticBezierTo(189, 182, 197, 208)
+            ..lineTo(145, 208)
+            ..quadraticBezierTo(153, 182, 142, 158)
+            ..close())
+        : (Path()
+            ..moveTo(143, 132)
+            ..quadraticBezierTo(171, 124, 199, 132)
+            ..lineTo(204, 160)
+            ..quadraticBezierTo(200, 190, 193, 208)
+            ..lineTo(149, 208)
+            ..quadraticBezierTo(142, 190, 138, 160)
+            ..close());
     canvas
       ..drawPath(torso, Paint()..shader = _skin)
       ..drawPath(torso, _stroke(AppColors.mannequinOutline, 1.5, round: false));
 
-    final details = Path()
-      ..moveTo(146, 160)
-      ..quadraticBezierTo(158, 167, 170, 160)
-      ..moveTo(172, 160)
-      ..quadraticBezierTo(184, 167, 196, 160)
-      ..moveTo(171, 165)
+    final details = switch (figure) {
+      BodyFigure.female => Path()
+        ..moveTo(150, 158)
+        ..quadraticBezierTo(160, 167, 170, 161)
+        ..moveTo(172, 161)
+        ..quadraticBezierTo(182, 167, 192, 158),
+      BodyFigure.neutral => Path()
+        ..moveTo(146, 160)
+        ..quadraticBezierTo(158, 167, 170, 160)
+        ..moveTo(172, 160)
+        ..quadraticBezierTo(184, 167, 196, 160),
+      BodyFigure.male => Path()
+        ..moveTo(146, 160)
+        ..quadraticBezierTo(158, 167, 170, 160)
+        ..moveTo(172, 160)
+        ..quadraticBezierTo(184, 167, 196, 160)
+        ..moveTo(171, 165)
       ..lineTo(171, 204)
       ..moveTo(162, 176)
       ..lineTo(180, 176)
       ..moveTo(162, 188)
       ..lineTo(180, 188)
       ..moveTo(163, 199)
-      ..lineTo(179, 199);
+      ..lineTo(179, 199),
+    };
     canvas.drawPath(details, _stroke(AppColors.mannequinDetail, 1.3));
 
     final neck = RRect.fromRectAndRadius(const Rect.fromLTWH(164, 114, 14, 18), const Radius.circular(5));
@@ -159,13 +190,25 @@ class _MannequinPainter extends CustomPainter {
       ..drawOval(head, Paint()..color = AppColors.mannequinHead)
       ..drawOval(head, _stroke(AppColors.mannequinOutline, 1.5, round: false));
 
-    final hair = Path()
-      ..moveTo(155, 98)
-      ..quadraticBezierTo(154, 78, 171, 78)
-      ..quadraticBezierTo(188, 78, 187, 98)
-      ..quadraticBezierTo(181, 87, 171, 89)
-      ..quadraticBezierTo(161, 87, 155, 98)
-      ..close();
+    final hair = _female
+        // Păr până sub urechi.
+        ? (Path()
+            ..moveTo(154, 100)
+            ..quadraticBezierTo(152, 77, 171, 77)
+            ..quadraticBezierTo(190, 77, 188, 100)
+            ..lineTo(189, 115)
+            ..quadraticBezierTo(184, 111, 184, 99)
+            ..quadraticBezierTo(181, 87, 171, 89)
+            ..quadraticBezierTo(161, 87, 158, 99)
+            ..quadraticBezierTo(158, 111, 153, 115)
+            ..close())
+        : (Path()
+            ..moveTo(155, 98)
+            ..quadraticBezierTo(154, 78, 171, 78)
+            ..quadraticBezierTo(188, 78, 187, 98)
+            ..quadraticBezierTo(181, 87, 171, 89)
+            ..quadraticBezierTo(161, 87, 155, 98)
+            ..close());
     canvas.drawPath(hair, Paint()..color = AppColors.darkLine);
   }
 
@@ -241,5 +284,5 @@ class _MannequinPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_MannequinPainter old) => old.loop != loop;
+  bool shouldRepaint(_MannequinPainter old) => old.loop != loop || old.figure != figure;
 }

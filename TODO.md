@@ -31,6 +31,7 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 ## Prioritate mare
 
 - [ ] **Verificarea ghidurilor de către un antrenor înainte de publicare**: pașii și greșelile frecvente ale celor 41 de exerciții (ro și en) au fost scrise în Etapa 3, fără verificare de specialitate. Textele sunt în `lib/l10n/app_*.arb` (cheile `guide…`); indicațiile scurte din player sunt cheile `cue…`, iar pașii încălzirii din Ghidat cheile `warmup…`.
+- [ ] **Greutățile implicite după sex, verificate de un antrenor** (Etapa 4, pasul 9): pentru „Femeie” și „Prefer să nu spun” sunt valorile din catalog × 0,6 la partea de sus și × 0,8 la partea de jos, rotunjite la pas (`DefaultLoad` în `plan/domain/start_weight.dart`). Accentul („Picioare și fesieri” / „Partea de sus”) mută o serie de la un exercițiu din cealaltă zonă, cel mult 4 serii pe exercițiu și cel puțin 2 la cel care cedează (`PlanGenerator.applyFocus`).
 
 ## Amânate
 

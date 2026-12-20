@@ -28,6 +28,12 @@ void main() {
     expect(find.text('CE VREI SĂ OBȚII?'), findsOneWidget);
     expect(find.text('2/6'), findsOneWidget);
 
+    // Sexul: valorile din design (Forță, planul) sunt cele pentru „Bărbat”.
+    expect(find.text('Schimbă doar greutățile de pornire și silueta.'), findsOneWidget);
+    await tapVisible(tester, find.text('Bărbat'));
+    expect(container.read(onboardingProvider).sex, Sex.male);
+    expect(container.read(onboardingProvider).focus, TrainingFocus.balanced);
+
     // Accidentări: genunchi.
     await tapVisible(tester, find.text('Accidentări sau dureri? Adaugă (opțional)'));
     expect(find.text('ACCIDENTĂRI SAU DURERI'), findsOneWidget);

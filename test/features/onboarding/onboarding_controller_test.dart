@@ -122,11 +122,38 @@ void main() {
       expect(container.read(keyLiftsProvider), isEmpty);
     });
 
-    test('valorile de pornire sunt greutatea din catalog cu 10 repetări', () async {
+    test('valorile de pornire: greutatea implicită după sex, cu 10 repetări', () async {
       await scanAll();
-      final entries = container.read(strengthEntriesProvider);
+      // „Prefer să nu spun” (implicit) = valorile cele mai prudente, ca la „Femeie”.
+      var entries = container.read(strengthEntriesProvider);
+      expect(entries[ExerciseId.machineChestPress], const StrengthEntry(weightKg: 10, reps: 10));
+      expect(entries[ExerciseId.legPress], const StrengthEntry(weightKg: 45, reps: 10));
+      notifier().setSex(Sex.female);
+      expect(container.read(strengthEntriesProvider), entries);
+      // „Bărbat”: valorile din catalog (Forta.dc.html).
+      notifier().setSex(Sex.male);
+      entries = container.read(strengthEntriesProvider);
       expect(entries[ExerciseId.machineChestPress], const StrengthEntry(weightKg: 17.5, reps: 10));
       expect(entries[ExerciseId.legPress], const StrengthEntry(weightKg: 55, reps: 10));
+    });
+
+    test('ce a introdus utilizatorul în Forță nu se schimbă cu sexul', () async {
+      await scanAll();
+      notifier().setStrength(ExerciseId.machineChestPress, const StrengthEntry(weightKg: 30, reps: 8));
+      notifier().setSex(Sex.female);
+      expect(
+        container.read(strengthEntriesProvider)[ExerciseId.machineChestPress],
+        const StrengthEntry(weightKg: 30, reps: 8),
+      );
+    });
+
+    test('sexul și accentul ajung în planul generat', () async {
+      await scanAll();
+      notifier()
+        ..setSex(Sex.female)
+        ..setFocus(TrainingFocus.lowerBody);
+      final input = container.read(planInputProvider);
+      expect((input.sex, input.focus), (Sex.female, TrainingFocus.lowerBody));
     });
 
     test('planul din valorile din design arată ca Plan.dc.html', () async {

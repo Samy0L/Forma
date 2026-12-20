@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../plan/domain/exercise.dart';
+import '../../plan/presentation/body_figure_provider.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../domain/exercise_media.dart';
 import '../domain/exercise_media_catalog.dart';
@@ -10,7 +12,7 @@ import 'exercise_l10n.dart';
 
 /// Playerul pentru un exercițiu, construit din [ExerciseMedia]: animația, indicațiile și
 /// tempo-ul vin din date, nu sunt scrise în ecran.
-class ExercisePlayerView extends StatelessWidget {
+class ExercisePlayerView extends ConsumerWidget {
   const ExercisePlayerView({super.key, required this.exercise, required this.prescription, required this.index});
 
   final Exercise exercise;
@@ -23,13 +25,13 @@ class ExercisePlayerView extends StatelessWidget {
   static const Offset _defaultCueOrigin = Offset(16, 62);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final media = ExerciseMediaCatalog.of(exercise.id);
     final tempo = PlayerTempo(up: exercise.tempo.up, down: exercise.tempo.down);
     final hold = prescription.dose is HoldDose;
     return ExercisePlayer(
-      animation: animationFor(media.animation, exercise),
+      animation: animationFor(media.animation, exercise, ref.watch(bodyFigureProvider)),
       index: index.toString().padLeft(2, '0'),
       title: exercise.id.shortName(l10n),
       dose: doseLabel(l10n, prescription),
@@ -73,10 +75,15 @@ class ExercisePlayerView extends StatelessWidget {
 
 /// Figura animată pentru [source]. Un clip real (video, Rive) se adaugă aici, cu o nouă
 /// [ExerciseAnimation]; restul playerului nu se schimbă.
-ExerciseAnimation animationFor(AnimationSource source, Exercise exercise) => switch (source) {
-  MannequinSource(kind: MannequinKind.shoulderPress) => const ShoulderPressMannequin(),
-  SilhouetteSource() => MuscleSilhouette(primary: exercise.primaryMuscles, secondary: exercise.secondaryMuscles),
-};
+ExerciseAnimation animationFor(AnimationSource source, Exercise exercise, [BodyFigure figure = BodyFigure.neutral]) =>
+    switch (source) {
+      MannequinSource(kind: MannequinKind.shoulderPress) => ShoulderPressMannequin(figure: figure),
+      SilhouetteSource() => MuscleSilhouette(
+        primary: exercise.primaryMuscles,
+        secondary: exercise.secondaryMuscles,
+        figure: figure,
+      ),
+    };
 
 /// Intervalul din buclă în care e vizibilă o indicație.
 PlayerWindow windowOf(CueTiming timing, PlayerTempo tempo) => switch (timing) {

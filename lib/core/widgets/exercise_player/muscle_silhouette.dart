@@ -14,13 +14,19 @@ import 'shoulder_press_mannequin.dart' show musclePulse;
 ///
 /// Se înlocuiește cu un clip real (video, Rive) prin altă [ExerciseAnimation], fără alte schimbări.
 class MuscleSilhouette extends ExerciseAnimation {
-  const MuscleSilhouette({required this.primary, this.secondary = const {}, this.view});
+  const MuscleSilhouette({
+    required this.primary,
+    this.secondary = const {},
+    this.view,
+    this.figure = BodyFigure.neutral,
+  });
 
   final Set<Muscle> primary;
   final Set<Muscle> secondary;
 
   /// Implicit vederea în care se văd mai bine mușchii principali ([bodyViewFor]).
   final BodyView? view;
+  final BodyFigure figure;
 
   @override
   Widget build(BuildContext context, ExerciseLoop loop) => CustomPaint(
@@ -30,18 +36,25 @@ class MuscleSilhouette extends ExerciseAnimation {
       primary: primary,
       secondary: secondary.difference(primary),
       view: view ?? bodyViewFor(primary),
+      figure: figure,
     ),
   );
 }
 
 class _SilhouettePainter extends CustomPainter {
-  _SilhouettePainter({required this.loop, required this.primary, required this.secondary, required this.view})
-    : super(repaint: loop.progress);
+  _SilhouettePainter({
+    required this.loop,
+    required this.primary,
+    required this.secondary,
+    required this.view,
+    required this.figure,
+  }) : super(repaint: loop.progress);
 
   final ExerciseLoop loop;
   final Set<Muscle> primary;
   final Set<Muscle> secondary;
   final BodyView view;
+  final BodyFigure figure;
 
   /// Silueta de 120×240 mărită la 150×300, centrată pe scenă (puțin spre dreapta, ca să lase
   /// loc indicațiilor din stânga sus).
@@ -65,7 +78,7 @@ class _SilhouettePainter extends CustomPainter {
 
     final base = Paint()..color = AppColors.darkLineStrong;
     // Silueta întreagă, apoi mușchii lucrați peste ea, cu opacitatea pulsului.
-    paintBodyRegions(canvas, view, (_) => base);
+    paintBodyRegions(canvas, view, (_) => base, figure: figure);
 
     canvas.saveLayer(null, Paint()..color = AppColors.ink.withValues(alpha: pulse));
     final glow = Paint()
@@ -74,7 +87,7 @@ class _SilhouettePainter extends CustomPainter {
     final holo = Paint()..shader = _holo;
     final soft = Paint()..color = AppColors.holoSecondary.withValues(alpha: AppOpacity.secondaryMuscle);
     final clear = Paint()..color = AppColors.transparent;
-    paintBodyRegions(canvas, view, (m) => primary.contains(m) ? glow : clear);
+    paintBodyRegions(canvas, view, (m) => primary.contains(m) ? glow : clear, figure: figure);
     paintBodyRegions(
       canvas,
       view,
@@ -83,6 +96,7 @@ class _SilhouettePainter extends CustomPainter {
           : secondary.contains(m)
           ? soft
           : clear,
+      figure: figure,
     );
     canvas.restore();
     canvas.restore();
@@ -90,5 +104,9 @@ class _SilhouettePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SilhouettePainter old) =>
-      old.loop != loop || old.view != view || !setEquals(old.primary, primary) || !setEquals(old.secondary, secondary);
+      old.loop != loop ||
+      old.view != view ||
+      old.figure != figure ||
+      !setEquals(old.primary, primary) ||
+      !setEquals(old.secondary, secondary);
 }

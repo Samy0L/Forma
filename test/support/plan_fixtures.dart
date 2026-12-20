@@ -36,6 +36,9 @@ PlanInput designInput({
   Set<EquipmentType> equipment = designGym,
   Map<ExerciseId, StrengthEntry> strength = designStrength,
   Set<BodyArea> injuries = const {},
+  // Greutățile și manechinul din design sunt cele pentru „Bărbat”.
+  Sex sex = Sex.male,
+  TrainingFocus focus = TrainingFocus.balanced,
 }) => PlanInput(
   goal: goal,
   level: level,
@@ -45,6 +48,8 @@ PlanInput designInput({
   equipment: equipment,
   strength: strength,
   injuries: injuries,
+  sex: sex,
+  focus: focus,
 );
 
 /// Planul din design, salvat luni, 14 decembrie 2026 (Azi.dc.html e vineri, 18 decembrie).

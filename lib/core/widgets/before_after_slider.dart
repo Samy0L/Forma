@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../domain/body_figure.dart';
+
 import '../theme/theme.dart';
 import 'icons/app_icon.dart';
 
@@ -175,6 +177,7 @@ class BodySilhouette extends StatelessWidget {
     this.filled = true,
     this.width = 54,
     this.variant = 0,
+    this.figure = BodyFigure.neutral,
   });
 
   final Color color;
@@ -186,23 +189,64 @@ class BodySilhouette extends StatelessWidget {
   /// 0 = „înainte”, 1 = „după” (silueta ușor mai subțire din Comparator).
   final int variant;
 
+  /// Proporțiile figurii; conturul din design e cel neutru.
+  final BodyFigure figure;
+
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: CustomPaint(
         size: Size(width, width * 1.5),
-        painter: _SilhouettePainter(color: color, filled: filled, variant: variant),
+        painter: _SilhouettePainter(color: color, filled: filled, variant: variant, figure: figure),
       ),
     );
   }
 }
 
 class _SilhouettePainter extends CustomPainter {
-  _SilhouettePainter({required this.color, required this.filled, required this.variant});
+  _SilhouettePainter({required this.color, required this.filled, required this.variant, required this.figure});
 
   final Color color;
   final bool filled;
   final int variant;
+  final BodyFigure figure;
+
+  // Conturul: umerii (cu punctul de control al curbei), apoi punctele de la umărul drept, în jurul
+  // corpului, până la brațul stâng. Coordonatele din PozeCorp.dc.html și Comparator.dc.html.
+  static const _outline = [
+    Offset(24, 34), Offset(40, 28), Offset(56, 34), //
+    Offset(60, 70), Offset(54, 72), Offset(52, 52), Offset(50, 78), Offset(52, 116), Offset(44, 116),
+    Offset(40, 84), Offset(36, 116), Offset(28, 116), Offset(30, 78), Offset(28, 52), Offset(26, 72),
+    Offset(20, 70),
+  ];
+  static const _before = [
+    Offset(21, 33), Offset(40, 26), Offset(59, 33), //
+    Offset(63, 70), Offset(56, 72), Offset(54, 54), Offset(53, 78), Offset(54, 120), Offset(44, 120),
+    Offset(40, 86), Offset(36, 120), Offset(26, 120), Offset(27, 78), Offset(26, 54), Offset(24, 72),
+    Offset(17, 70),
+  ];
+  static const _after = [
+    Offset(23, 33), Offset(40, 27), Offset(57, 33), //
+    Offset(61, 70), Offset(55, 72), Offset(53, 53), Offset(51, 78), Offset(53, 120), Offset(44, 120),
+    Offset(40, 86), Offset(36, 120), Offset(27, 120), Offset(29, 78), Offset(27, 53), Offset(25, 72),
+    Offset(19, 70),
+  ];
+
+  /// Cât se mută spre exterior umerii și brațele (până la talie) și șoldurile, după figură.
+  static (double shoulders, double hips) _shift(BodyFigure figure) => switch (figure) {
+    BodyFigure.female => (-2, 2.5),
+    BodyFigure.male => (2, -0.5),
+    BodyFigure.neutral => (0, 0),
+  };
+
+  /// Punctul [p] adaptat figurii: peste talie (y < 75) se mișcă cu umerii, la șolduri (75–90)
+  /// cu bazinul, iar picioarele rămân pe loc.
+  static Offset _adapt(Offset p, BodyFigure figure) {
+    final (shoulders, hips) = _shift(figure);
+    final side = (p.dx - 40).sign;
+    final dx = p.dy < 75 ? shoulders : (p.dy <= 90 ? hips : 0.0);
+    return Offset(p.dx + side * dx, p.dy);
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -213,73 +257,18 @@ class _SilhouettePainter extends CustomPainter {
       ..style = filled ? PaintingStyle.fill : PaintingStyle.stroke
       ..strokeWidth = 2
       ..strokeJoin = StrokeJoin.round;
-    final Path body;
-    final Offset headCenter;
-    final double headRadius;
-    if (!filled) {
-      // PozeCorp.dc.html
-      headCenter = const Offset(40, 16);
-      headRadius = 10;
-      body = Path()
-        ..moveTo(24, 34)
-        ..quadraticBezierTo(40, 28, 56, 34)
-        ..lineTo(60, 70)
-        ..lineTo(54, 72)
-        ..lineTo(52, 52)
-        ..lineTo(50, 78)
-        ..lineTo(52, 116)
-        ..lineTo(44, 116)
-        ..lineTo(40, 84)
-        ..lineTo(36, 116)
-        ..lineTo(28, 116)
-        ..lineTo(30, 78)
-        ..lineTo(28, 52)
-        ..lineTo(26, 72)
-        ..lineTo(20, 70)
-        ..close();
-    } else if (variant == 0) {
-      // Comparator: „înainte”
-      headCenter = const Offset(40, 15);
-      headRadius = 9.5;
-      body = Path()
-        ..moveTo(21, 33)
-        ..quadraticBezierTo(40, 26, 59, 33)
-        ..lineTo(63, 70)
-        ..lineTo(56, 72)
-        ..lineTo(54, 54)
-        ..lineTo(53, 78)
-        ..lineTo(54, 120)
-        ..lineTo(44, 120)
-        ..lineTo(40, 86)
-        ..lineTo(36, 120)
-        ..lineTo(26, 120)
-        ..lineTo(27, 78)
-        ..lineTo(26, 54)
-        ..lineTo(24, 72)
-        ..lineTo(17, 70)
-        ..close();
-    } else {
-      // Comparator: „după”
-      headCenter = const Offset(40, 15);
-      headRadius = 9.5;
-      body = Path()
-        ..moveTo(23, 33)
-        ..quadraticBezierTo(40, 27, 57, 33)
-        ..lineTo(61, 70)
-        ..lineTo(55, 72)
-        ..lineTo(53, 53)
-        ..lineTo(51, 78)
-        ..lineTo(53, 120)
-        ..lineTo(44, 120)
-        ..lineTo(40, 86)
-        ..lineTo(36, 120)
-        ..lineTo(27, 120)
-        ..lineTo(29, 78)
-        ..lineTo(27, 53)
-        ..lineTo(25, 72)
-        ..lineTo(19, 70)
-        ..close();
+    final points = [
+      for (final p in !filled ? _outline : (variant == 0 ? _before : _after)) _adapt(p, figure),
+    ];
+    final body = Path()
+      ..moveTo(points[0].dx, points[0].dy)
+      ..quadraticBezierTo(points[1].dx, points[1].dy, points[2].dx, points[2].dy);
+    for (final p in points.skip(3)) {
+      body.lineTo(p.dx, p.dy);
     }
+    body.close();
+    final headCenter = filled ? const Offset(40, 15) : const Offset(40, 16);
+    final headRadius = filled ? 9.5 : 10.0;
     canvas.drawCircle(headCenter, headRadius, paint);
     canvas.drawPath(body, paint);
     canvas.restore();
@@ -287,5 +276,5 @@ class _SilhouettePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SilhouettePainter old) =>
-      old.color != color || old.filled != filled || old.variant != variant;
+      old.color != color || old.filled != filled || old.variant != variant || old.figure != figure;
 }

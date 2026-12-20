@@ -13,6 +13,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../core/time/clock.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../photos/presentation/photo_providers.dart';
+import '../../plan/presentation/body_figure_provider.dart';
 import '../data/scan_camera.dart';
 import '../domain/equipment_recognizer.dart';
 import '../domain/onboarding_answers.dart';
@@ -253,7 +254,12 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
                                 child: switch ((review, _remaining)) {
                                   (null, final int seconds) => CountdownBadge(seconds: seconds),
                                   (null, null) => ExcludeSemantics(
-                                    child: BodySilhouette(color: AppColors.onDark3, filled: false, width: 150),
+                                    child: BodySilhouette(
+                                      color: AppColors.onDark3,
+                                      filled: false,
+                                      width: 150,
+                                      figure: ref.watch(onboardingProvider.select((s) => s.sex)).figure,
+                                    ),
                                   ),
                                   _ => const SizedBox.shrink(),
                                 },
