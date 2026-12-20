@@ -5,6 +5,10 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:path_provider/path_provider.dart';
 
 import '../core/storage/json_document_store.dart';
+import '../features/community/data/community_settings_codec.dart';
+import '../features/community/data/community_settings_repository.dart';
+import '../features/community/domain/community_settings.dart';
+import '../features/community/presentation/community_providers.dart';
 import '../features/photos/data/photo_key_store.dart';
 import '../features/photos/data/photo_repository.dart';
 import '../features/photos/presentation/photo_providers.dart';
@@ -40,6 +44,15 @@ class AppStorage {
   late final JsonDocumentStore plan = _store('plan', SavedPlanCodec.schemaVersion, SavedPlanCodec.migrations);
   late final JsonDocumentStore history = _store('history', WorkoutHistoryCodec.schemaVersion);
 
+  /// Un `community.json` stricat nu e anunțat ca „date pierdute” (planul și antrenamentele sunt
+  /// întregi): Comunitatea cere din nou vârsta și zona. Copia stricată rămâne, ca la celelalte.
+  late final JsonDocumentStore community = JsonDocumentStore(
+    directory: directory,
+    name: 'community',
+    schemaVersion: CommunitySettingsCodec.schemaVersion,
+    onIssue: (issue) => debugPrint('Forma: $issue'),
+  );
+
   JsonDocumentStore _store(String name, int schemaVersion, [Map<int, JsonMigration> migrations = const {}]) =>
       JsonDocumentStore(
         directory: directory,
@@ -67,12 +80,16 @@ class AppStorage {
     final historyRepository = JsonWorkoutHistoryRepository(history);
     final savedPlan = await planRepository.load();
     final savedHistory = await historyRepository.load();
+    final communityRepository = JsonCommunitySettingsRepository(community);
+    final savedCommunity = await communityRepository.load();
     return [
       planRepositoryProvider.overrideWithValue(planRepository),
       initialSavedPlanProvider.overrideWithValue(savedPlan),
       workoutHistoryRepositoryProvider.overrideWithValue(historyRepository),
       initialWorkoutHistoryProvider.overrideWithValue(savedHistory ?? WorkoutHistory.empty),
       photoRepositoryProvider.overrideWithValue(photos),
+      communitySettingsRepositoryProvider.overrideWithValue(communityRepository),
+      initialCommunitySettingsProvider.overrideWithValue(savedCommunity ?? CommunitySettings.initial),
       // Un document era stricat: mesajul despre datele pierdute apare o dată (pe Bun venit
       // dacă s-a pierdut planul, altfel pe Azi).
       initialDataLossProvider.overrideWithValue(issues.isNotEmpty),

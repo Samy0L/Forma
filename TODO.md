@@ -64,6 +64,10 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Indicațiile vocale în Ghidat** (butonul din design e ascuns; ar cere un pachet text-to-speech, de ex. `flutter_tts`).
 - [ ] **Favoritele** („Salvează la favorite” pe ecranul Exercițiu e ascuns până există un loc unde se văd favoritele).
 - [ ] **Etapa 4: notificarea la finalul pauzei** dintre serii, când aplicația e în fundal.
+- [ ] **Etapa 5: serverul Comunității**: mesajele, grupurile și zonele vin de pe server în locul datelor de test (`CommunityTestData`, `InMemoryChatRepository`, `TestCommunityDirectory`). Serverul primește doar codul de zonă (geohash cu 5 caractere), niciodată coordonatele; numele zonei („Cluj-Napoca · Mărăști”) vine tot de la el. Numele afișat al utilizatorului în grup (acum mesajele lui apar doar ca „ale tale”).
+- [ ] **Etapa 5: raportările la moderare**: acum un mesaj raportat dispare doar pe telefonul celui care l-a raportat (`ChatRepository.report` doar îl reține). De făcut: coada de moderare pe server, ascunderea automată a unui mesaj după mai multe raportări, blocările transmise serverului (acum se aplică doar local).
+- [ ] **Etapa 5: criteriile insignei „Mentor”** (acum vine din datele de test).
+- [ ] **Vârsta pentru Comunitate**: acum e o confirmare „am cel puțin 16 ani”, salvată pe telefon (`community.json`). De verificat la publicare dacă Apple / Google cer altă formă (de ex. anul nașterii) și ce clasificare de vârstă primește aplicația din cauza chatului.
 - [ ] **Etapa 5: „Am deja cont”** pe Bun venit (ascuns până există conturi și sincronizare).
 - [ ] **Profil**: ecranul nu are design; acum e temporar (în build-urile de test are „Resetează datele”).
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”).

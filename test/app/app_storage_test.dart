@@ -6,6 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/app_storage.dart';
 import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/features/community/data/community_test_data.dart';
+import 'package:forma/features/community/domain/community_settings.dart';
+import 'package:forma/features/community/domain/zone_code.dart';
+import 'package:forma/features/community/presentation/community_providers.dart';
 import 'package:forma/features/photos/data/photo_key_store.dart';
 import 'package:forma/features/photos/domain/photo_schedule.dart';
 import 'package:forma/features/plan/data/plan_repository.dart';
@@ -95,6 +99,38 @@ void main() {
     expect(c.read(workoutHistoryProvider).workouts, isEmpty);
     expect(c.read(initialDataLossProvider), isTrue);
     expect(dir.listSync().map((f) => f.uri.pathSegments.last), contains(startsWith('history.corrupt-')));
+  });
+
+  test('setările Comunității se păstrează între porniri, fără coordonate în fișier', () async {
+    final first = await start();
+    final community = first.read(communitySettingsProvider.notifier);
+    await community.answerAge(AgeAnswer.atLeast16);
+    await community.setZone(ZoneCode.fromPosition(46.7784, 23.6175), ZoneSource.location);
+    await community.acceptRules();
+    await community.block(CommunityTestData.radu);
+
+    final c = await start();
+    final settings = c.read(communitySettingsProvider);
+    expect(settings.step, CommunityStep.chat);
+    expect(settings.zone, ZoneCode.parse('u82f1'));
+    expect(settings.canPost, isTrue);
+    expect(settings.blockedIds, {'radu'});
+    final text = await File('${dir.path}${Platform.pathSeparator}community.json').readAsString();
+    expect(text, isNot(contains('46.7')));
+    expect(text, isNot(contains('23.6')));
+  });
+
+  test('un community.json stricat: Comunitatea o ia de la capăt, fără mesajul de date pierdute', () async {
+    final first = await start();
+    await first.read(planRepositoryProvider).save(designSavedPlan());
+    await File('${dir.path}${Platform.pathSeparator}community.json')
+        .writeAsString('{"schemaVersion": 1, "data": {"age": 7}}');
+
+    final c = await start();
+    expect(c.read(savedPlanProvider), isNotNull);
+    expect(c.read(communitySettingsProvider).step, CommunityStep.age);
+    expect(c.read(initialDataLossProvider), isFalse);
+    expect(dir.listSync().map((f) => f.uri.pathSegments.last), contains(startsWith('community.corrupt-')));
   });
 
   test('un plan din schema 1 e migrat la pornire', () async {
