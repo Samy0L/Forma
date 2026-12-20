@@ -77,3 +77,8 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Etapa 5: „Am deja cont”** pe Bun venit (ascuns până există conturi și sincronizare).
 - [ ] **Profil**: ecranul nu are design; acum e temporar (în build-urile de test are „Resetează datele”).
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”).
+
+## Idei pentru versiuni viitoare
+
+- [ ] **Mesajele private** între membrii aceluiași grup (cu blocare, raportare și moderare ca în grupuri; doar între persoane de 16+).
+- [ ] **Poza reală de profil**: doar cu moderare automată a imaginilor și raportare; până atunci, avatarul se alege din setul predefinit. Pozele de progres nu pot fi folosite niciodată ca poză de profil.
