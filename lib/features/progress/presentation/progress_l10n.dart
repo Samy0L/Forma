@@ -11,17 +11,15 @@ String monthTitle(AppLocalizations l, DateTime month) => capitalize(DateFormat.y
 String recordDate(AppLocalizations l, DateTime date) =>
     capitalize('${DateFormat.EEEE(l.localeName).format(date)}, ${DateFormat.MMMd(l.localeName).format(date)}');
 
-/// Subtitlul „Compară pozele” din lunile care au poze ([months], de la cea mai veche):
-/// „Octombrie → decembrie · privat”, „Decembrie · privat” sau „Încă nicio poză · privat”.
-/// Când lunile sunt în ani diferiți, apare și anul: „Dec. 2026 → mar. 2027 · privat”.
-String comparePhotosSubtitle(AppLocalizations l, List<DateTime> months) {
-  if (months.isEmpty) return l.progressPhotosNone;
-  final first = months.first;
-  final last = months.last;
-  if (first.year == last.year && first.month == last.month) {
-    return l.progressPhotosOneMonth(capitalize(DateFormat.MMMM(l.localeName).format(first)));
-  }
-  final format = first.year == last.year ? DateFormat.MMMM(l.localeName) : DateFormat.yMMM(l.localeName);
+/// Subtitlul „Compară pozele” din zilele sesiunilor foto ([days], de la cea mai veche):
+/// „1 octombrie → 29 octombrie · privat”, „1 octombrie · privat” sau „Încă nicio poză · privat”.
+/// Când sesiunile sunt în ani diferiți, apare și anul: „6 dec. 2026 → 3 ian. 2027 · privat”.
+String comparePhotosSubtitle(AppLocalizations l, List<DateTime> days) {
+  if (days.isEmpty) return l.progressPhotosNone;
+  final first = days.first;
+  final last = days.last;
+  if (days.length == 1) return l.progressPhotosOneSession(capitalize(dayAndMonth(l, first)));
+  final format = first.year == last.year ? DateFormat.MMMMd(l.localeName) : DateFormat.yMMMd(l.localeName);
   return l.progressPhotosRange(capitalize(format.format(first)), format.format(last));
 }
 

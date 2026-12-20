@@ -2636,8 +2636,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String progressPhotosOneMonth(String month) {
-    return '$month · private';
+  String progressPhotosOneSession(String date) {
+    return '$date · private';
   }
 
   @override
@@ -2662,13 +2662,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comparatorAngleLabel => 'Angle';
 
   @override
-  String comparatorBeforeMonth(String month) {
-    return 'Before: $month. Change month';
+  String comparatorBeforeSession(String date) {
+    return 'Before: $date. Change date';
   }
 
   @override
-  String comparatorAfterMonth(String month) {
-    return 'After: $month. Change month';
+  String comparatorAfterSession(String date) {
+    return 'After: $date. Change date';
   }
 
   @override
@@ -2683,17 +2683,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String comparatorNoPhoto(String month) {
-    return '$month · no photo';
+  String comparatorNoPhoto(String date) {
+    return '$date · no photo';
   }
 
   @override
   String get comparatorEmpty =>
-      'No photos yet. Take your first ones to see the difference from one month to the next.';
+      'No photos yet. Take your first ones, then compare them with the next ones.';
 
   @override
-  String get comparatorOneMonth =>
-      'The comparison starts after next month\'s photos.';
+  String get comparatorOneSession =>
+      'The comparison starts after your next photos.';
 
   @override
   String comparatorPhotoLabel(String angle, String date) {

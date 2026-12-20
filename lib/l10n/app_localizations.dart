@@ -4427,11 +4427,11 @@ abstract class AppLocalizations {
   /// **'{from} → {to} · privat'**
   String progressPhotosRange(String from, String to);
 
-  /// No description provided for @progressPhotosOneMonth.
+  /// No description provided for @progressPhotosOneSession.
   ///
   /// In ro, this message translates to:
-  /// **'{month} · privat'**
-  String progressPhotosOneMonth(String month);
+  /// **'{date} · privat'**
+  String progressPhotosOneSession(String date);
 
   /// No description provided for @progressPhotosNone.
   ///
@@ -4475,17 +4475,17 @@ abstract class AppLocalizations {
   /// **'Unghi'**
   String get comparatorAngleLabel;
 
-  /// No description provided for @comparatorBeforeMonth.
+  /// No description provided for @comparatorBeforeSession.
   ///
   /// In ro, this message translates to:
-  /// **'Înainte: {month}. Schimbă luna'**
-  String comparatorBeforeMonth(String month);
+  /// **'Înainte: {date}. Schimbă data'**
+  String comparatorBeforeSession(String date);
 
-  /// No description provided for @comparatorAfterMonth.
+  /// No description provided for @comparatorAfterSession.
   ///
   /// In ro, this message translates to:
-  /// **'După: {month}. Schimbă luna'**
-  String comparatorAfterMonth(String month);
+  /// **'După: {date}. Schimbă data'**
+  String comparatorAfterSession(String date);
 
   /// No description provided for @comparatorPickBefore.
   ///
@@ -4508,20 +4508,20 @@ abstract class AppLocalizations {
   /// No description provided for @comparatorNoPhoto.
   ///
   /// In ro, this message translates to:
-  /// **'{month} · fără poză'**
-  String comparatorNoPhoto(String month);
+  /// **'{date} · fără poză'**
+  String comparatorNoPhoto(String date);
 
   /// No description provided for @comparatorEmpty.
   ///
   /// In ro, this message translates to:
-  /// **'Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.'**
+  /// **'Încă nicio poză. Fă primele poze, apoi le compari cu următoarele.'**
   String get comparatorEmpty;
 
-  /// No description provided for @comparatorOneMonth.
+  /// No description provided for @comparatorOneSession.
   ///
   /// In ro, this message translates to:
-  /// **'Comparația apare după pozele de luna viitoare.'**
-  String get comparatorOneMonth;
+  /// **'Comparația apare după următoarele poze.'**
+  String get comparatorOneSession;
 
   /// Cititorul de ecran, pe poza singură: „Față, 18 decembrie”.
   ///

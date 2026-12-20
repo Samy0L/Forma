@@ -19,8 +19,9 @@ abstract interface class PhotoRepository {
   /// Imaginea unei poze; `null` dacă fișierul lipsește sau e stricat.
   Future<Uint8List?> read(BodyPhoto photo);
 
-  /// Salvează [image] (deja pregătită: micșorată, fără EXIF). Înlocuiește poza din aceeași lună
-  /// și cu același unghi.
+  /// Salvează [image] (deja pregătită: micșorată, fără EXIF). Înlocuiește ce acoperă poza nouă
+  /// după regulile sesiunilor ([BodyPhotos]): poza aceluiași unghi din aceeași zi sau sesiunea
+  /// precedentă, dacă a fost cu mai puțin de 7 zile în urmă.
   Future<BodyPhoto> save({required PhotoAngle angle, required DateTime takenAt, required Uint8List image});
 
   /// Șterge toate pozele și cheia lor.
@@ -40,9 +41,9 @@ class InMemoryPhotoRepository implements PhotoRepository {
 
   @override
   Future<BodyPhoto> save({required PhotoAngle angle, required DateTime takenAt, required Uint8List image}) async {
-    final photo = BodyPhoto(id: 'p${_next++}', angle: angle, takenAt: takenAt);
-    _photos.removeWhere((p, _) => p.angle == angle && p.month == photo.month);
+    final photo = BodyPhoto(id: 'p${_next++}', angle: angle, takenAt: BodyPhotos.saveTime(_photos.keys, takenAt));
     _photos[photo] = image;
+    BodyPhotos.replaced(_photos.keys).forEach(_photos.remove);
     return photo;
   }
 
@@ -56,8 +57,9 @@ class InMemoryPhotoRepository implements PhotoRepository {
 /// - **Scriere atomică**: fișierul se scrie ca `<id>.fph.tmp` și apoi se redenumește.
 /// - **Fișiere stricate** (sau criptate cu altă cheie): sunt sărite, [onIssue] e anunțat, iar
 ///   restul pozelor se văd normal.
-/// - **O poză pe lună și unghi**: poza nouă o înlocuiește pe cea veche. Dacă salvarea a fost
-///   întreruptă înainte de ștergerea celei vechi, curățarea se face la următoarea listare.
+/// - **Sesiuni foto** ([BodyPhotos]): poza nouă înlocuiește ce acoperă (același unghi în aceeași
+///   zi, sau toată sesiunea precedentă dacă a fost cu mai puțin de 7 zile în urmă). Dacă salvarea
+///   a fost întreruptă înainte de ștergerea celor vechi, curățarea se face la următoarea listare.
 ///
 /// Operațiile se execută pe rând, în ordinea apelurilor.
 class EncryptedPhotoRepository implements PhotoRepository {
@@ -106,10 +108,10 @@ class EncryptedPhotoRepository implements PhotoRepository {
       _enqueue(() async {
         final index = await _load();
         final key = await keys.obtain(_codec.newKey);
-        final photo = BodyPhoto(id: _newId(), angle: angle, takenAt: takenAt);
+        final photo = BodyPhoto(id: _newId(), angle: angle, takenAt: BodyPhotos.saveTime(index.values, takenAt));
         final bytes = await _codec.encode(
           key: key,
-          meta: {'angle': angle.name, 'takenAt': formatInstant(takenAt)},
+          meta: {'angle': angle.name, 'takenAt': formatInstant(photo.takenAt)},
           image: image,
         );
         await directory.create(recursive: true);
@@ -122,16 +124,12 @@ class EncryptedPhotoRepository implements PhotoRepository {
           if (await temp.exists()) await temp.delete();
           rethrow;
         }
-        // Abia acum, cu poza nouă pe disc, o ștergem pe cea veche din aceeași lună.
-        final replaced = [
-          for (final p in index.values)
-            if (p.angle == angle && p.month == photo.month) p,
-        ];
-        for (final old in replaced) {
+        // Abia acum, cu poza nouă pe disc, le ștergem pe cele înlocuite.
+        index[photo.id] = photo;
+        for (final old in BodyPhotos.replaced(index.values)) {
           await _deleteFile(old.id);
           index.remove(old.id);
         }
-        index[photo.id] = photo;
         return photo;
       });
 

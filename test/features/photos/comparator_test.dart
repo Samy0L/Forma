@@ -24,13 +24,14 @@ import '../../support/touch_targets.dart';
 
 final Uint8List _jpeg = preparePhotoSync(SimulatedScanCamera.photoBytes);
 
-/// Octombrie (față), noiembrie (față, profil), decembrie (față, profil).
-Future<InMemoryPhotoRepository> _threeMonths() async {
+/// Trei sesiuni: 1 octombrie (față), 2 noiembrie (față, profil), 1 decembrie (față, profil).
+Future<InMemoryPhotoRepository> _threeSessions() async {
   final repo = InMemoryPhotoRepository();
   await repo.save(angle: PhotoAngle.front, takenAt: DateTime(2026, 10, 1, 9), image: _jpeg);
-  for (final angle in [PhotoAngle.front, PhotoAngle.side]) {
-    await repo.save(angle: angle, takenAt: DateTime(2026, 11, 2, 9), image: _jpeg);
-    await repo.save(angle: angle, takenAt: DateTime(2026, 12, 1, 9), image: _jpeg);
+  for (final day in [DateTime(2026, 11, 2, 9), DateTime(2026, 12, 1, 9)]) {
+    for (final angle in [PhotoAngle.front, PhotoAngle.side]) {
+      await repo.save(angle: angle, takenAt: day, image: _jpeg);
+    }
   }
   return repo;
 }
@@ -75,7 +76,7 @@ Future<ProviderContainer> _open(
     route: AppRoutes.comparator,
     services: services,
     savedPlan: designSavedPlan(),
-    photoRepository: photos ?? await _threeMonths(),
+    photoRepository: photos ?? await _threeSessions(),
     size: size,
     locale: locale,
     clock: now == null ? null : () => now,
@@ -102,10 +103,11 @@ void main() {
       );
       expect(find.text('Înainte / după'), findsOneWidget);
       expect(find.text('Privat'), findsOneWidget);
-      expect(find.text('1 octombrie'), findsOneWidget);
-      expect(find.text('1 decembrie'), findsOneWidget);
-      expect(find.text('Octombrie'), findsOneWidget);
-      expect(find.text('Decembrie'), findsOneWidget);
+      // Data apare sub poză și pe butonul care alege sesiunea; implicit prima față de ultima.
+      expect(find.text('1 octombrie'), findsNWidgets(2));
+      expect(find.text('1 decembrie'), findsNWidgets(2));
+      expect(find.widgetWithText(SelectButton, '1 octombrie'), findsOneWidget);
+      expect(find.widgetWithText(SelectButton, '1 decembrie'), findsOneWidget);
       expect(_photoImages, findsNWidgets(2));
       expect(find.text('Doar tu vezi aceste poze. Criptate și deschise cu Face\u00a0ID.'), findsOneWidget);
       expect(find.text('Fă pozele acum'), findsOneWidget);
@@ -224,7 +226,7 @@ void main() {
 
       await _lifecycle(tester, const [AppLifecycleState.inactive]);
       expect(_photoImages, findsNothing);
-      expect(find.text('1 octombrie'), findsOneWidget, reason: 'restul ecranului rămâne');
+      expect(find.widgetWithText(SelectButton, '1 octombrie'), findsOneWidget, reason: 'restul ecranului rămâne');
 
       await _lifecycle(tester, const [AppLifecycleState.resumed]);
       expect(_photoImages, findsNWidgets(2));
@@ -246,63 +248,63 @@ void main() {
   });
 
   group('comparația', () {
-    testWidgets('Profil: luna fără poză arată silueta și „fără poză”', (tester) async {
+    testWidgets('Profil: sesiunea fără poză arată silueta și „fără poză”', (tester) async {
       await _open(tester);
       await tester.tap(find.text('Profil'));
       await tester.pumpAndSettle();
-      expect(find.text('Octombrie · fără poză'), findsOneWidget);
-      expect(find.text('1 decembrie'), findsOneWidget);
+      expect(find.text('1 octombrie · fără poză'), findsOneWidget);
+      expect(find.text('1 decembrie'), findsNWidgets(2));
       expect(_photoImages, findsOneWidget);
-      expect(find.bySemanticsLabel('Profil, înainte Octombrie · fără poză, după 1 decembrie'), findsOneWidget);
+      expect(find.bySemanticsLabel('Profil, înainte 1 octombrie · fără poză, după 1 decembrie'), findsOneWidget);
     });
 
-    testWidgets('lunile se aleg din foaie; apar doar lunile cu poze, cea mai nouă sus', (tester) async {
+    testWidgets('sesiunile se aleg din foaie, după dată, cea mai nouă sus', (tester) async {
       await _open(tester);
-      await tester.tap(find.bySemanticsLabel('Înainte: Octombrie. Schimbă luna'));
+      await tester.tap(find.bySemanticsLabel('Înainte: 1 octombrie. Schimbă data'));
       await tester.pumpAndSettle();
       expect(find.text('ÎNAINTE'), findsOneWidget);
       final rows = [
-        for (final m in ['Decembrie', 'Noiembrie', 'Octombrie'])
+        for (final m in ['1 decembrie', '2 noiembrie', '1 octombrie'])
           tester.getTopLeft(find.descendant(of: find.byType(AppBottomSheet), matching: find.text(m))).dy,
       ];
       expect(rows, orderedEquals([...rows]..sort()));
-      expect(find.descendant(of: find.byType(AppBottomSheet), matching: find.text('Septembrie')), findsNothing);
+      expect(find.descendant(of: find.byType(AppBottomSheet), matching: find.byType(ListRow)), findsNWidgets(3));
 
-      await tester.tap(find.descendant(of: find.byType(AppBottomSheet), matching: find.text('Noiembrie')));
+      await tester.tap(find.descendant(of: find.byType(AppBottomSheet), matching: find.text('2 noiembrie')));
       await tester.pumpAndSettle();
       expect(find.byType(AppBottomSheet), findsNothing);
-      expect(find.text('2 noiembrie'), findsOneWidget);
-      expect(find.text('1 decembrie'), findsOneWidget);
-      expect(find.bySemanticsLabel('Înainte: Noiembrie. Schimbă luna'), findsOneWidget);
+      expect(find.text('2 noiembrie'), findsNWidgets(2));
+      expect(find.text('1 octombrie'), findsNothing);
+      expect(find.bySemanticsLabel('Înainte: 2 noiembrie. Schimbă data'), findsOneWidget);
 
-      // Unghiul schimbat păstrează lunile alese.
+      // Unghiul schimbat păstrează sesiunile alese.
       await tester.tap(find.text('Profil'));
       await tester.pumpAndSettle();
-      expect(find.text('2 noiembrie'), findsOneWidget);
+      expect(find.text('2 noiembrie'), findsNWidgets(2));
     });
 
-    testWidgets('lunile din ani diferiți au și anul', (tester) async {
+    testWidgets('sesiunile din ani diferiți au și anul', (tester) async {
       final repo = InMemoryPhotoRepository();
       await repo.save(angle: PhotoAngle.front, takenAt: DateTime(2026, 12, 1), image: _jpeg);
       await repo.save(angle: PhotoAngle.front, takenAt: DateTime(2027, 1, 3), image: _jpeg);
       await _open(tester, photos: repo, now: DateTime(2027, 1, 10));
-      expect(find.text('Decembrie 2026'), findsOneWidget);
-      expect(find.text('Ianuarie 2027'), findsOneWidget);
+      expect(find.widgetWithText(SelectButton, '1 dec. 2026'), findsOneWidget);
+      expect(find.widgetWithText(SelectButton, '3 ian. 2027'), findsOneWidget);
     });
 
     testWidgets('fără poze: siluetele și un text scurt', (tester) async {
       await _open(tester, photos: InMemoryPhotoRepository());
-      expect(find.text('Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.'), findsOneWidget);
+      expect(find.text('Încă nicio poză. Fă primele poze, apoi le compari cu următoarele.'), findsOneWidget);
       expect(find.byType(SegmentedControl<PhotoAngle>), findsNothing);
       expect(find.byType(SelectButton), findsNothing);
       expect(_photoImages, findsNothing);
     });
 
-    testWidgets('o singură lună: poza unghiului ales, fără slider, cu textul despre luna viitoare', (tester) async {
+    testWidgets('o singură sesiune: poza unghiului ales, fără slider, cu textul despre următoarele poze', (tester) async {
       final one = InMemoryPhotoRepository();
       await one.save(angle: PhotoAngle.front, takenAt: DateTime(2026, 12, 18, 9), image: _jpeg);
       await _open(tester, photos: one);
-      expect(find.text('Comparația apare după pozele de luna viitoare.'), findsOneWidget);
+      expect(find.text('Comparația apare după următoarele poze.'), findsOneWidget);
       expect(find.text('18 decembrie'), findsOneWidget);
       expect(_photoImages, findsOneWidget);
       expect(find.bySemanticsLabel('Față, 18 decembrie'), findsOneWidget);
@@ -312,7 +314,7 @@ void main() {
       // Profilul n-a fost făcut: silueta și „fără poză”.
       await tester.tap(find.text('Profil'));
       await tester.pumpAndSettle();
-      expect(find.text('Decembrie · fără poză'), findsOneWidget);
+      expect(find.text('18 decembrie · fără poză'), findsOneWidget);
       expect(_photoImages, findsNothing);
 
       // Acoperită și ea cât aplicația nu e în prim-plan.
@@ -328,14 +330,15 @@ void main() {
       await _open(tester, locale: AppLocales.en);
       expect(find.text('Before / after'), findsOneWidget);
       expect(find.text('Private'), findsOneWidget);
-      expect(find.text('October 1'), findsOneWidget);
-      expect(find.text('December 1'), findsOneWidget);
+      expect(find.widgetWithText(SelectButton, 'October 1'), findsOneWidget);
+      expect(find.widgetWithText(SelectButton, 'December 1'), findsOneWidget);
+      expect(find.bySemanticsLabel('Before: October 1. Change date'), findsOneWidget);
       expect(find.text('Take photos now'), findsOneWidget);
       expect(find.text('Only you can see these photos. Encrypted and opened with Face\u00a0ID.'), findsOneWidget);
     });
   });
 
-  group('pozele lunare', () {
+  group('o sesiune nouă', () {
     Future<void> takeAll(WidgetTester tester, {int count = 3}) async {
       await tester.tap(find.text('10 s'));
       await tester.pumpAndSettle();
@@ -351,20 +354,41 @@ void main() {
       final repo = InMemoryPhotoRepository();
       await repo.save(angle: PhotoAngle.front, takenAt: DateTime(2026, 10, 1, 9), image: _jpeg);
       final c = await _open(tester, photos: repo);
-      expect(find.text('Comparația apare după pozele de luna viitoare.'), findsOneWidget);
+      expect(find.text('Comparația apare după următoarele poze.'), findsOneWidget);
       expect(find.text('1 octombrie'), findsOneWidget);
 
       await tapVisible(tester, find.text('Fă pozele acum'));
-      expect(_path(c), AppRoutes.monthlyCapture(PhotoAngle.front));
+      expect(_path(c), AppRoutes.sessionCapture(PhotoAngle.front));
       expect(find.text('Față · 1/3'), findsOneWidget);
       await takeAll(tester);
 
       expect(_path(c), AppRoutes.comparator, reason: 'după ultima poză, înapoi în Comparator');
       final saved = await repo.list();
-      expect(saved.where((p) => p.month == DateTime(2026, 12)).map((p) => p.angle), PhotoAngle.values);
-      expect(saved.where((p) => p.month == DateTime(2026, 12)).map((p) => p.takenAt).toSet(), {designNow});
-      expect(find.text('1 octombrie'), findsOneWidget);
-      expect(find.text('18 decembrie'), findsOneWidget);
+      expect(saved.where((p) => p.day == DateTime(2026, 12, 18)).map((p) => p.angle), PhotoAngle.values);
+      expect(saved.where((p) => p.day == DateTime(2026, 12, 18)).map((p) => p.takenAt).toSet(), {designNow});
+      expect(find.text('1 octombrie'), findsNWidgets(2));
+      expect(find.text('18 decembrie'), findsNWidgets(2));
+    });
+
+    testWidgets('pozele refăcute la mai puțin de 7 zile înlocuiesc sesiunea dinainte', (tester) async {
+      final repo = InMemoryPhotoRepository();
+      for (final day in [DateTime(2026, 10, 1, 9), DateTime(2026, 12, 14, 9)]) {
+        for (final angle in PhotoAngle.values) {
+          await repo.save(angle: angle, takenAt: day, image: _jpeg);
+        }
+      }
+      final c = await _open(tester, photos: repo);
+      expect(find.text('14 decembrie'), findsNWidgets(2));
+
+      await tapVisible(tester, find.text('Fă pozele acum'));
+      await takeAll(tester, count: 1);
+      expect(BodyPhotos.sessionDays(await repo.list()), [DateTime(2026, 10, 1), DateTime(2026, 12, 18)]);
+      c.read(routerProvider).pop();
+      await tester.pumpAndSettle();
+
+      expect(_path(c), AppRoutes.comparator);
+      expect(find.text('14 decembrie'), findsNothing, reason: 'sesiunea din 14 decembrie a fost înlocuită');
+      expect(find.text('18 decembrie'), findsNWidgets(2));
     });
 
     testWidgets('cât se salvează: „Se salvează în siguranță…”; dacă nu merge, poza rămâne și se reîncearcă', (
@@ -377,7 +401,7 @@ void main() {
 
       final repo = _FailOnceRepository();
       final c = await _open(tester, photos: repo);
-      c.read(routerProvider).push(AppRoutes.monthlyCapture(PhotoAngle.side));
+      c.read(routerProvider).push(AppRoutes.sessionCapture(PhotoAngle.side));
       await tester.pumpAndSettle();
       expect(find.text('Profil · 2/3'), findsOneWidget);
       await tester.tap(find.text('10 s'));
@@ -461,7 +485,7 @@ void main() {
       expect(frameHeight(tester), ComparatorScreen.minFrameHeight);
       checkTouchTargets(tester, find.byType(Scrollable).first, <RenderMinTouchTarget>{});
       await tapVisible(tester, find.text('Fă pozele acum'));
-      expect(_path(c), AppRoutes.monthlyCapture(PhotoAngle.front));
+      expect(_path(c), AppRoutes.sessionCapture(PhotoAngle.front));
       expect(tester.takeException(), isNull);
     });
 

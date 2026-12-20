@@ -1474,10 +1474,10 @@
       }
     }
   },
-  "progressPhotosOneMonth": "{month} · privat",
-  "@progressPhotosOneMonth": {
+  "progressPhotosOneSession": "{date} · privat",
+  "@progressPhotosOneSession": {
     "placeholders": {
-      "month": {
+      "date": {
         "type": "String"
       }
     }
@@ -1492,18 +1492,18 @@
   "photosUnlockHint": "Confirmă că ești tu",
   "comparatorPrivate": "Privat",
   "comparatorAngleLabel": "Unghi",
-  "comparatorBeforeMonth": "Înainte: {month}. Schimbă luna",
-  "@comparatorBeforeMonth": {
+  "comparatorBeforeSession": "Înainte: {date}. Schimbă data",
+  "@comparatorBeforeSession": {
     "placeholders": {
-      "month": {
+      "date": {
         "type": "String"
       }
     }
   },
-  "comparatorAfterMonth": "După: {month}. Schimbă luna",
-  "@comparatorAfterMonth": {
+  "comparatorAfterSession": "După: {date}. Schimbă data",
+  "@comparatorAfterSession": {
     "placeholders": {
-      "month": {
+      "date": {
         "type": "String"
       }
     }
@@ -1525,16 +1525,16 @@
       }
     }
   },
-  "comparatorNoPhoto": "{month} · fără poză",
+  "comparatorNoPhoto": "{date} · fără poză",
   "@comparatorNoPhoto": {
     "placeholders": {
-      "month": {
+      "date": {
         "type": "String"
       }
     }
   },
-  "comparatorEmpty": "Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.",
-  "comparatorOneMonth": "Comparația apare după pozele de luna viitoare.",
+  "comparatorEmpty": "Încă nicio poză. Fă primele poze, apoi le compari cu următoarele.",
+  "comparatorOneSession": "Comparația apare după următoarele poze.",
   "comparatorPhotoLabel": "{angle}, {date}",
   "@comparatorPhotoLabel": {
     "description": "Cititorul de ecran, pe poza singură: „Față, 18 decembrie”.",

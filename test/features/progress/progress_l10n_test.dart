@@ -29,20 +29,20 @@ void main() {
       expect(comparePhotosSubtitle(en, const []), 'No photos yet · private');
     });
 
-    test('o singură lună', () {
-      expect(comparePhotosSubtitle(ro, [DateTime(2026, 12)]), 'Decembrie · privat');
+    test('o singură sesiune', () {
+      expect(comparePhotosSubtitle(ro, [DateTime(2026, 12, 18)]), '18 decembrie · privat');
     });
 
-    test('mai multe luni din același an: prima și ultima, ca în design', () {
-      final months = [DateTime(2026, 10), DateTime(2026, 11), DateTime(2026, 12)];
-      expect(comparePhotosSubtitle(ro, months), 'Octombrie → decembrie · privat');
-      expect(comparePhotosSubtitle(en, months), 'October → December · private');
+    test('mai multe sesiuni din același an: prima și ultima, după dată', () {
+      final days = [DateTime(2026, 10, 1), DateTime(2026, 10, 29), DateTime(2026, 11, 26)];
+      expect(comparePhotosSubtitle(ro, days), '1 octombrie → 26 noiembrie · privat');
+      expect(comparePhotosSubtitle(en, days), 'October 1 → November 26 · private');
     });
 
     test('ani diferiți: apare și anul', () {
-      final months = [DateTime(2026, 12), DateTime(2027, 3)];
-      expect(comparePhotosSubtitle(ro, months), 'Dec. 2026 → mar. 2027 · privat');
-      expect(comparePhotosSubtitle(en, months), 'Dec 2026 → Mar 2027 · private');
+      final days = [DateTime(2026, 12, 6), DateTime(2027, 1, 3)];
+      expect(comparePhotosSubtitle(ro, days), '6 dec. 2026 → 3 ian. 2027 · privat');
+      expect(comparePhotosSubtitle(en, days), 'Dec 6, 2026 → Jan 3, 2027 · private');
     });
   });
 }

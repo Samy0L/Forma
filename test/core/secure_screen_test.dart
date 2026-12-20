@@ -80,7 +80,7 @@ void main() {
       expect(secure.enabled, isTrue, reason: 'Comparator');
 
       await tapVisible(tester, find.text('Fă pozele acum'));
-      expect(_path(c), AppRoutes.monthlyCapture(PhotoAngle.front));
+      expect(_path(c), AppRoutes.sessionCapture(PhotoAngle.front));
       expect(secure.enabled, isTrue, reason: 'captura');
 
       await tester.tap(find.bySemanticsLabel('Închide'));

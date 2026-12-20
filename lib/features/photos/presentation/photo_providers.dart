@@ -14,12 +14,12 @@ final photoRepositoryProvider = Provider<PhotoRepository>((ref) => InMemoryPhoto
 /// firul curent: un isolate nu se termină în timpul fals al testului.
 final photoPreparerProvider = Provider<Future<Uint8List> Function(Uint8List bytes)>((ref) => preparePhoto);
 
-/// Pozele salvate: cea mai nouă pentru fiecare lună și unghi.
+/// Pozele salvate, grupate în sesiuni foto (vezi [BodyPhotos]).
 class PhotoLibraryController extends AsyncNotifier<List<BodyPhoto>> {
   @override
   Future<List<BodyPhoto>> build() => ref.watch(photoRepositoryProvider).list();
 
-  /// Pregătește și salvează o poză; înlocuiește poza din aceeași lună cu același unghi.
+  /// Pregătește și salvează o poză (cu regulile sesiunilor din [BodyPhotos]).
   Future<BodyPhoto> save(PhotoAngle angle, Uint8List bytes, DateTime takenAt) async {
     final image = await ref.read(photoPreparerProvider)(bytes);
     final photo = await ref.read(photoRepositoryProvider).save(angle: angle, takenAt: takenAt, image: image);
@@ -61,10 +61,10 @@ class PhotoLibraryController extends AsyncNotifier<List<BodyPhoto>> {
 
 final photoLibraryProvider = AsyncNotifierProvider<PhotoLibraryController, List<BodyPhoto>>(PhotoLibraryController.new);
 
-/// Lunile care au poze ale corpului, de la cea mai veche (subtitlul „Compară pozele” din Progres).
+/// Zilele sesiunilor foto, de la cea mai veche (subtitlul „Compară pozele” din Progres).
 /// Gol cât timp pozele se citesc sau dacă nu pot fi citite.
-final photoMonthsProvider = Provider<List<DateTime>>(
-  (ref) => BodyPhotos.months(ref.watch(photoLibraryProvider).value ?? const []),
+final photoSessionDaysProvider = Provider<List<DateTime>>(
+  (ref) => BodyPhotos.sessionDays(ref.watch(photoLibraryProvider).value ?? const []),
 );
 
 /// Pozele de start n-au putut fi salvate (Plan → „Salvează și începe”): Azi spune asta o dată.

@@ -75,7 +75,7 @@ class ProgressScreen extends ConsumerWidget {
         const SizedBox(height: AppSpacing.s12),
         page(
           _ComparePhotosCard(
-            subtitle: comparePhotosSubtitle(l10n, ref.watch(photoMonthsProvider)),
+            subtitle: comparePhotosSubtitle(l10n, ref.watch(photoSessionDaysProvider)),
             onTap: () => context.push(AppRoutes.comparator),
           ),
         ),

@@ -2641,8 +2641,8 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String progressPhotosOneMonth(String month) {
-    return '$month · privat';
+  String progressPhotosOneSession(String date) {
+    return '$date · privat';
   }
 
   @override
@@ -2667,13 +2667,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get comparatorAngleLabel => 'Unghi';
 
   @override
-  String comparatorBeforeMonth(String month) {
-    return 'Înainte: $month. Schimbă luna';
+  String comparatorBeforeSession(String date) {
+    return 'Înainte: $date. Schimbă data';
   }
 
   @override
-  String comparatorAfterMonth(String month) {
-    return 'După: $month. Schimbă luna';
+  String comparatorAfterSession(String date) {
+    return 'După: $date. Schimbă data';
   }
 
   @override
@@ -2688,17 +2688,16 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String comparatorNoPhoto(String month) {
-    return '$month · fără poză';
+  String comparatorNoPhoto(String date) {
+    return '$date · fără poză';
   }
 
   @override
   String get comparatorEmpty =>
-      'Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.';
+      'Încă nicio poză. Fă primele poze, apoi le compari cu următoarele.';
 
   @override
-  String get comparatorOneMonth =>
-      'Comparația apare după pozele de luna viitoare.';
+  String get comparatorOneSession => 'Comparația apare după următoarele poze.';
 
   @override
   String comparatorPhotoLabel(String angle, String date) {

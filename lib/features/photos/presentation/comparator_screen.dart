@@ -65,7 +65,7 @@ class ComparatorScreen extends ConsumerStatefulWidget {
 class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
   PhotoAngle _angle = PhotoAngle.front;
 
-  /// Lunile alese; `null` = implicit (prima și ultima lună cu poze).
+  /// Sesiunile alese (după zi); `null` = implicit (prima și ultima sesiune).
   DateTime? _before;
   DateTime? _after;
 
@@ -119,10 +119,10 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
     await ref.read(photoUnlockProvider.notifier).unlock(unlockTexts(AppLocalizations.of(context)));
   }
 
-  Future<void> _pickMonth(List<DateTime> months, {required bool before}) async {
+  Future<void> _pickSession(List<DateTime> days, {required bool before}) async {
     final l10n = AppLocalizations.of(context);
-    final current = before ? _resolvedBefore(months) : _resolvedAfter(months);
-    final withYear = _spansYears(months);
+    final current = before ? _resolvedBefore(days) : _resolvedAfter(days);
+    final withYear = _spansYears(days);
     final picked = await showAppBottomSheet<DateTime>(
       context: context,
       builder: (context) => AppBottomSheet(
@@ -132,15 +132,15 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
             padding: const EdgeInsets.only(top: AppSpacing.s16),
             child: ListCard(
               children: [
-                for (final month in months.reversed)
+                for (final day in days.reversed)
                   ListRow(
-                    title: comparatorMonthName(l10n, month, withYear: withYear),
+                    title: comparatorSessionName(l10n, day, withYear: withYear),
                     height: 52,
-                    selected: month == current,
-                    trailing: month == current
+                    selected: day == current,
+                    trailing: day == current
                         ? AppIcon(AppIcons.check, size: 18, color: context.palette.text, strokeWidth: 2.2)
                         : null,
-                    onTap: () => Navigator.of(context).pop(month),
+                    onTap: () => Navigator.of(context).pop(day),
                   ),
               ],
             ),
@@ -172,12 +172,11 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
     });
   }
 
-  DateTime _resolvedBefore(List<DateTime> months) =>
-      _before != null && months.contains(_before) ? _before! : months.first;
+  DateTime _resolvedBefore(List<DateTime> days) => _before != null && days.contains(_before) ? _before! : days.first;
 
-  DateTime _resolvedAfter(List<DateTime> months) => _after != null && months.contains(_after) ? _after! : months.last;
+  DateTime _resolvedAfter(List<DateTime> days) => _after != null && days.contains(_after) ? _after! : days.last;
 
-  static bool _spansYears(List<DateTime> months) => months.isNotEmpty && months.first.year != months.last.year;
+  static bool _spansYears(List<DateTime> days) => days.isNotEmpty && days.first.year != days.last.year;
 
   @override
   Widget build(BuildContext context) {
@@ -192,7 +191,7 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
             ? PrimaryButton.centered(
                 icon: AppIcons.camera,
                 label: l10n.comparatorTakePhotos,
-                onPressed: () => context.push(AppRoutes.monthlyCapture(PhotoAngle.front)),
+                onPressed: () => context.push(AppRoutes.sessionCapture(PhotoAngle.front)),
               )
             : PrimaryButton.centered(
                 icon: AppIcons.lock,
@@ -264,7 +263,7 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
     final p = context.palette;
     final library = ref.watch(photoLibraryProvider);
     final photos = library.value ?? const <BodyPhoto>[];
-    final months = BodyPhotos.months(photos);
+    final days = BodyPhotos.sessionDays(photos);
     final kind = ref.watch(photoLockKindProvider).value ?? PhotoLockKind.screenLock;
     final note = Text(switch ((access.withoutLock, kind)) {
       (true, _) || (_, PhotoLockKind.none) => l10n.comparatorNoteNoLock,
@@ -295,7 +294,7 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
       options: [for (final a in PhotoAngle.values) SegmentedOption(value: a, label: a.label(l10n))],
     );
 
-    if (months.isEmpty) {
+    if (days.isEmpty) {
       final text = library.hasError ? l10n.comparatorReadFailed : (library.isLoading ? '' : l10n.comparatorEmpty);
       return ComparatorScreen._layout(
         context,
@@ -312,12 +311,12 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
       );
     }
 
-    if (months.length == 1) {
-      // O singură lună: poza unghiului ales, fără slider, ca utilizatorul să vadă că s-a salvat.
-      final month = months.single;
-      final photo = BodyPhotos.of(photos, _angle, month);
+    if (days.length == 1) {
+      // O singură sesiune: poza unghiului ales, fără slider, ca utilizatorul să vadă că s-a salvat.
+      final day = days.single;
+      final photo = BodyPhotos.of(photos, _angle, day);
       final label = photo == null
-          ? l10n.comparatorNoPhoto(comparatorMonthName(l10n, month))
+          ? l10n.comparatorNoPhoto(comparatorSessionName(l10n, day))
           : dayAndMonth(l10n, photo.takenAt);
       return ComparatorScreen._layout(
         context,
@@ -344,7 +343,7 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
         ),
         after: [
           const SizedBox(height: AppSpacing.s14),
-          Text(l10n.comparatorOneMonth, style: AppTypography.body.withColor(p.text)),
+          Text(l10n.comparatorOneSession, style: AppTypography.body.withColor(p.text)),
           const SizedBox(height: AppSpacing.s12),
           ...reminder,
           note,
@@ -353,18 +352,18 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
       );
     }
 
-    final beforeMonth = _resolvedBefore(months);
-    final afterMonth = _resolvedAfter(months);
-    final before = BodyPhotos.of(photos, _angle, beforeMonth);
-    final after = BodyPhotos.of(photos, _angle, afterMonth);
-    final withYear = _spansYears(months);
-    String label(BodyPhoto? photo, DateTime month) => photo == null
-        ? l10n.comparatorNoPhoto(comparatorMonthName(l10n, month, withYear: withYear))
+    final beforeDay = _resolvedBefore(days);
+    final afterDay = _resolvedAfter(days);
+    final before = BodyPhotos.of(photos, _angle, beforeDay);
+    final after = BodyPhotos.of(photos, _angle, afterDay);
+    final withYear = _spansYears(days);
+    String label(BodyPhoto? photo, DateTime day) => photo == null
+        ? l10n.comparatorNoPhoto(comparatorSessionName(l10n, day, withYear: withYear))
         : dayAndMonth(l10n, photo.takenAt);
-    final beforeLabel = label(before, beforeMonth);
-    final afterLabel = label(after, afterMonth);
-    final beforeName = comparatorMonthName(l10n, beforeMonth, withYear: withYear);
-    final afterName = comparatorMonthName(l10n, afterMonth, withYear: withYear);
+    final beforeLabel = label(before, beforeDay);
+    final afterLabel = label(after, afterDay);
+    final beforeName = comparatorSessionName(l10n, beforeDay, withYear: withYear);
+    final afterName = comparatorSessionName(l10n, afterDay, withYear: withYear);
 
     return ComparatorScreen._layout(
       context,
@@ -384,16 +383,16 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
             Expanded(
               child: SelectButton(
                 label: beforeName,
-                semanticLabel: l10n.comparatorBeforeMonth(beforeName),
-                onPressed: () => unawaited(_pickMonth(months, before: true)),
+                semanticLabel: l10n.comparatorBeforeSession(beforeName),
+                onPressed: () => unawaited(_pickSession(days, before: true)),
               ),
             ),
             const SizedBox(width: AppSpacing.s8),
             Expanded(
               child: SelectButton(
                 label: afterName,
-                semanticLabel: l10n.comparatorAfterMonth(afterName),
-                onPressed: () => unawaited(_pickMonth(months, before: false)),
+                semanticLabel: l10n.comparatorAfterSession(afterName),
+                onPressed: () => unawaited(_pickSession(days, before: false)),
               ),
             ),
           ],
@@ -407,9 +406,10 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
   }
 }
 
-/// „Octombrie” sau, când lunile cu poze sunt în ani diferiți, „Octombrie 2026”.
-String comparatorMonthName(AppLocalizations l, DateTime month, {bool withYear = false}) =>
-    capitalize((withYear ? DateFormat.yMMMM(l.localeName) : DateFormat.MMMM(l.localeName)).format(month));
+/// Ziua unei sesiuni: „1 octombrie” sau, când sesiunile sunt în ani diferiți, „28 sept. 2026” (luna
+/// scurtă, ca data să încapă pe butonul de jumătate de lățime la 360 px).
+String comparatorSessionName(AppLocalizations l, DateTime day, {bool withYear = false}) =>
+    capitalize((withYear ? DateFormat.yMMMd(l.localeName) : DateFormat.MMMMd(l.localeName)).format(day));
 
 /// O parte a sliderului: poza decriptată sau, dacă lipsește, silueta din design.
 class _PhotoSide extends ConsumerWidget {

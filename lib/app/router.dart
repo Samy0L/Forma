@@ -63,7 +63,7 @@ abstract final class AppRoutes {
   /// Comparatorul de poze.
   static const String comparator = '/progress/photos';
 
-  /// Pozele lunare din Comparator („Fă pozele acum”), cu `?angle=`: salvate criptat.
+  /// O sesiune foto din Comparator („Fă pozele acum”), cu `?angle=`: salvate criptat.
   static const String photoCapture = '/progress/photos/capture';
 
   // ── Antrenamentul (fără bara de taburi) ───────────────────────────────
@@ -102,7 +102,7 @@ abstract final class AppRoutes {
 
   static String capture(PhotoAngle angle) => '$photosCapture?angle=${angle.name}';
 
-  static String monthlyCapture(PhotoAngle angle) => '$photoCapture?angle=${angle.name}';
+  static String sessionCapture(PhotoAngle angle) => '$photoCapture?angle=${angle.name}';
 }
 
 /// Ruta de pornire: Azi dacă există un plan salvat, altfel Bun venit. Testele o pot schimba.
@@ -184,7 +184,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.photoCapture,
         builder: (context, state) => BodyPhotoCaptureScreen(
           startAngle: _angleParam(state),
-          purpose: CapturePurpose.monthly,
+          purpose: CapturePurpose.session,
         ),
       ),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),

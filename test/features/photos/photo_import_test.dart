@@ -99,11 +99,11 @@ void main() {
       reason: 'pregătite (JPEG fără EXIF) înainte de salvare',
     );
     expect(container.read(onboardingProvider).photos, isEmpty, reason: 'pozele nu mai stau în memorie');
-    expect(container.read(photoMonthsProvider), [DateTime(2026, 12)]);
+    expect(container.read(photoSessionDaysProvider), [DateTime(2026, 12, 18)]);
     expect(await plans.load(), isNotNull);
   });
 
-  testWidgets('Progres arată luna pozelor salvate', (tester) async {
+  testWidgets('Progres arată data sesiunii salvate', (tester) async {
     await pumpForma(
       tester,
       route: AppRoutes.onboardingPlan,
@@ -113,7 +113,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Progres'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.textContaining('· privat'), 200);
-    expect(find.text('Decembrie · privat'), findsOneWidget);
+    expect(find.text('18 decembrie · privat'), findsOneWidget);
   });
 
   testWidgets('fără poze de start nu apare indicatorul și nu se salvează nicio poză', (tester) async {
@@ -155,7 +155,7 @@ void main() {
     expect(await plans.load(), isNotNull);
     expect(errors.map((e) => e.exception), everyElement(isA<FileSystemFullException>()));
     expect(errors, hasLength(2));
-    expect(container.read(photoMonthsProvider), isEmpty);
+    expect(container.read(photoSessionDaysProvider), isEmpty);
 
     // Azi l-a preluat: nu mai apare când ecranul e construit din nou.
     expect(container.read(photoSaveNoticeProvider).take(), isFalse);

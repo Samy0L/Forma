@@ -88,7 +88,7 @@ void main() {
       photoRepository: photos,
     );
     await container.read(photoLibraryProvider.future);
-    expect(container.read(photoMonthsProvider), [DateTime(2026, 12)]);
+    expect(container.read(photoSessionDaysProvider), hasLength(1));
     await tester.tap(tab('Profil'));
     await tester.pumpAndSettle();
     await tapVisible(tester, find.text('Resetează datele (versiunea de test)'));
@@ -97,7 +97,7 @@ void main() {
     expect(container.read(savedPlanProvider), isNull);
     expect(await repository.load(), isNull);
     expect(await photos.list(), isEmpty);
-    expect(container.read(photoMonthsProvider), isEmpty);
+    expect(container.read(photoSessionDaysProvider), isEmpty);
   });
 
   testWidgets('„Resetează datele” lipsește când uneltele de test sunt oprite (ca în build-ul publicat)', (

@@ -26,7 +26,7 @@ import '../../support/touch_targets.dart';
 
 final Uint8List _jpeg = preparePhotoSync(SimulatedScanCamera.photoBytes);
 
-/// Octombrie și decembrie (față).
+/// Sesiunile din 1 octombrie și 1 decembrie (față).
 Future<InMemoryPhotoRepository> _twoMonths() async {
   final repo = InMemoryPhotoRepository();
   await repo.save(angle: PhotoAngle.front, takenAt: DateTime(2026, 10, 1, 9), image: _jpeg);
@@ -155,7 +155,7 @@ void main() {
       expect(find.textContaining('Următoarele poze'), findsNothing);
     });
 
-    testWidgets('apare și fără poze, și cu o singură lună', (tester) async {
+    testWidgets('apare și fără poze, și cu o singură sesiune', (tester) async {
       await _open(tester, photos: InMemoryPhotoRepository());
       expect(find.text(_nextJanuary), findsOneWidget);
 
@@ -163,7 +163,7 @@ void main() {
       await one.save(angle: PhotoAngle.front, takenAt: DateTime(2026, 12, 1, 9), image: _jpeg);
       await _open(tester, photos: one);
       expect(find.text(_nextJanuary), findsOneWidget);
-      expect(find.text('Comparația apare după pozele de luna viitoare.'), findsOneWidget);
+      expect(find.text('Comparația apare după următoarele poze.'), findsOneWidget);
     });
   });
 
@@ -296,7 +296,7 @@ void main() {
       FlutterError.onError = previous;
       expect(errors, hasLength(1));
       expect(find.text('Pozele nu au putut fi șterse. Încearcă din nou.'), findsOneWidget);
-      expect(find.text('Comparația apare după pozele de luna viitoare.'), findsOneWidget);
+      expect(find.text('Comparația apare după următoarele poze.'), findsOneWidget);
     });
 
     testWidgets('în foaie, zonele de atingere au minim 44×44, fără suprapuneri', (tester) async {

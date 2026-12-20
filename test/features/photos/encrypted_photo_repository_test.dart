@@ -78,6 +78,7 @@ void main() {
       dir.existsSync() ? dir.listSync(recursive: true).whereType<File>().toList() : const <File>[];
 
   final dec1 = DateTime(2026, 12, 1, 9);
+  final dec4 = DateTime(2026, 12, 4, 9);
   final dec18 = DateTime(2026, 12, 18, 7, 30);
   final nov3 = DateTime(2026, 11, 3, 8);
 
@@ -119,23 +120,47 @@ void main() {
     }
   });
 
-  test('o poză pe lună și unghi: poza nouă o înlocuiește pe cea veche, și pe disc', () async {
+  test('sesiuni: în aceeași zi poza nouă o înlocuiește pe cea veche, și pe disc', () async {
     final repo = open();
+    await repo.save(angle: PhotoAngle.front, takenAt: nov3, image: _jpeg(6));
     await repo.save(angle: PhotoAngle.front, takenAt: dec1, image: _jpeg(4));
     await repo.save(angle: PhotoAngle.back, takenAt: dec1, image: _jpeg(5));
-    await repo.save(angle: PhotoAngle.front, takenAt: nov3, image: _jpeg(6));
     final newer = _jpeg(7);
-    final replacement = await repo.save(angle: PhotoAngle.front, takenAt: dec18, image: newer);
+    final replacement = await repo.save(angle: PhotoAngle.front, takenAt: dec1.add(const Duration(hours: 2)), image: newer);
 
     final photos = await repo.list();
-    expect(photos.map((p) => (p.month, p.angle)), [
-      (DateTime(2026, 11), PhotoAngle.front),
-      (DateTime(2026, 12), PhotoAngle.front),
-      (DateTime(2026, 12), PhotoAngle.back),
+    expect(photos.map((p) => (p.day, p.angle)), [
+      (DateTime(2026, 11, 3), PhotoAngle.front),
+      (DateTime(2026, 12, 1), PhotoAngle.front),
+      (DateTime(2026, 12, 1), PhotoAngle.back),
     ]);
     expect(photos[1], replacement);
     expect(filesOnDisk(), hasLength(3));
     expect(await open().read((await open().list())[1]), newer);
+  });
+
+  test('o sesiune nouă la mai puțin de 7 zile o înlocuiește pe cea dinainte, cu tot cu fișiere', () async {
+    final repo = open();
+    await repo.save(angle: PhotoAngle.front, takenAt: dec1, image: _jpeg(4));
+    await repo.save(angle: PhotoAngle.back, takenAt: dec1, image: _jpeg(5));
+    final retake = await repo.save(angle: PhotoAngle.front, takenAt: dec4, image: _jpeg(6));
+
+    expect(await repo.list(), [retake]);
+    expect(filesOnDisk(), hasLength(1));
+    expect(await open().list(), [retake]);
+  });
+
+  test('cu ceasul dat înapoi, poza nouă intră în sesiunea cea mai nouă și nu se pierde', () async {
+    final repo = open();
+    await repo.save(angle: PhotoAngle.front, takenAt: dec18, image: _jpeg(12));
+    final back = await repo.save(angle: PhotoAngle.back, takenAt: dec1, image: _jpeg(13));
+
+    expect(back.takenAt, dec18);
+    final restarted = await open().list();
+    expect(restarted.map((p) => (p.day, p.angle)), [
+      (DateTime(2026, 12, 18), PhotoAngle.front),
+      (DateTime(2026, 12, 18), PhotoAngle.back),
+    ]);
   });
 
   test('o salvare întreruptă înainte de ștergerea pozei vechi se curăță la listare', () async {
@@ -145,7 +170,7 @@ void main() {
     final second = open();
     await second.list();
     await first.save(angle: PhotoAngle.front, takenAt: dec1, image: _jpeg(8));
-    final newer = await second.save(angle: PhotoAngle.front, takenAt: dec18, image: _jpeg(9));
+    final newer = await second.save(angle: PhotoAngle.front, takenAt: dec4, image: _jpeg(9));
     expect(filesOnDisk(), hasLength(2));
 
     expect(await open().list(), [newer]);
@@ -255,11 +280,14 @@ void main() {
     expect(await open().list(), hasLength(1));
   });
 
-  test('depozitul din memorie respectă aceeași regulă: o poză pe lună și unghi', () async {
+  test('depozitul din memorie respectă aceleași reguli ale sesiunilor', () async {
     final repo = InMemoryPhotoRepository();
     await repo.save(angle: PhotoAngle.front, takenAt: dec1, image: _jpeg(22));
-    final newer = await repo.save(angle: PhotoAngle.front, takenAt: dec18, image: _jpeg(23));
+    await repo.save(angle: PhotoAngle.back, takenAt: dec1, image: _jpeg(24));
+    final newer = await repo.save(angle: PhotoAngle.front, takenAt: dec4, image: _jpeg(23));
     expect(await repo.list(), [newer]);
+    final later = await repo.save(angle: PhotoAngle.front, takenAt: dec18, image: _jpeg(25));
+    expect(await repo.list(), [newer, later]);
     await repo.deleteAll();
     expect(await repo.list(), isEmpty);
   });

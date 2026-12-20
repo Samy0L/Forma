@@ -26,8 +26,8 @@ enum CapturePurpose {
   /// Pozele de start: stau în memorie până la „Salvează și începe” (Plan).
   onboarding,
 
-  /// Pozele lunare din Comparator: fiecare se salvează criptat la „Folosește poza”.
-  monthly,
+  /// O sesiune foto nouă din Comparator: fiecare poză se salvează criptat la „Folosește poza”.
+  session,
 }
 
 /// Pozele corpului: față, profil, spate. Pornește cu camera frontală și temporizatorul de 10 s
@@ -64,12 +64,12 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
   bool _capturing = false;
   CapturedPhoto? _review;
 
-  /// Pozele lunare: unghiurile salvate în sesiunea asta, salvarea în curs și eroarea ei.
+  /// O sesiune nouă: unghiurile salvate în sesiunea asta, salvarea în curs și eroarea ei.
   final Set<PhotoAngle> _saved = {};
   bool _saving = false;
   bool _saveFailed = false;
 
-  bool get _monthly => widget.purpose == CapturePurpose.monthly;
+  bool get _savesEach => widget.purpose == CapturePurpose.session;
 
   @override
   void initState() {
@@ -130,7 +130,7 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
     final photo = _review;
     if (photo == null || _saving) return;
     final Set<PhotoAngle> taken;
-    if (_monthly) {
+    if (_savesEach) {
       setState(() {
         _saving = true;
         _saveFailed = false;
@@ -143,7 +143,7 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
             exception: error,
             stack: stack,
             library: 'forma',
-            context: ErrorDescription('salvarea pozei lunare'),
+            context: ErrorDescription('salvarea pozei din sesiune'),
           ),
         );
         if (mounted) setState(() => _saveFailed = true);
@@ -201,8 +201,8 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
                         child: CameraView(
                           session: _session,
                           permissionBody: l10n.cameraPermissionPhotosBody,
-                          fallbackLabel: _monthly ? l10n.actionBack : l10n.photosSkip,
-                          onFallback: _monthly ? () => context.pop() : () => context.pushReplacement(AppRoutes.scan),
+                          fallbackLabel: _savesEach ? l10n.actionBack : l10n.photosSkip,
+                          onFallback: _savesEach ? () => context.pop() : () => context.pushReplacement(AppRoutes.scan),
                         ),
                       ),
                     if (cameraOn || review != null)
