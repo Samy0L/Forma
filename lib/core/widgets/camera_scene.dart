@@ -115,6 +115,8 @@ class CameraMessage extends StatelessWidget {
     this.onAction,
     this.secondaryLabel,
     this.onSecondary,
+    this.extraLabel,
+    this.onExtra,
   });
 
   final AppIconData icon;
@@ -124,6 +126,10 @@ class CameraMessage extends StatelessWidget {
   final VoidCallback? onAction;
   final String? secondaryLabel;
   final VoidCallback? onSecondary;
+
+  /// O alternativă în plus, între acțiunea principală și [secondaryLabel] (ex. „Alege din galerie”).
+  final String? extraLabel;
+  final VoidCallback? onExtra;
 
   @override
   Widget build(BuildContext context) {
@@ -156,6 +162,10 @@ class CameraMessage extends StatelessWidget {
           if (actionLabel != null) ...[
             const SizedBox(height: AppSpacing.s24),
             PrimaryButton.centered(label: actionLabel!, onPressed: onAction),
+          ],
+          if (extraLabel != null) ...[
+            const SizedBox(height: AppSpacing.s4),
+            GhostLink(label: extraLabel!, onPressed: onExtra),
           ],
           if (secondaryLabel != null) ...[
             const SizedBox(height: AppSpacing.s4),

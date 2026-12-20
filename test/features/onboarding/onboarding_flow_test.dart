@@ -138,6 +138,7 @@ void main() {
       expect(find.text('10'), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
       expect(find.text('7'), findsOneWidget);
+      expect(find.bySemanticsLabel('Alege din galerie'), findsNothing, reason: 'nu în timpul numărătorii');
       // Oprirea numărătorii.
       await tester.tap(find.bySemanticsLabel('Oprește numărătoarea'));
       await tester.pump(const Duration(seconds: 10));
@@ -163,6 +164,61 @@ void main() {
       expect(find.bySemanticsLabel('Fă poza'), findsOneWidget);
       expect(container.read(onboardingProvider).photos, isEmpty);
     });
+
+    testWidgets('o poză din galerie trece prin aceeași verificare, apoi urmează unghiul următor', (tester) async {
+      final services = TestServices();
+      final container = await pumpForma(tester, route: AppRoutes.capture(PhotoAngle.front), services: services);
+      await tester.tap(find.bySemanticsLabel('Alege din galerie'));
+      await tester.pumpAndSettle();
+      expect(services.picker.picks, 1);
+      expect(services.camera.captures, 0);
+      expect(find.text('Folosește poza'), findsOneWidget);
+      expect(find.text('Alege alta'), findsOneWidget);
+      expect(find.text('Refă'), findsNothing);
+      expect(find.text('Aplicația păstrează o copie privată. Originalul rămâne în galerie, neatins.'), findsOneWidget);
+      expect(find.text('Poza nu se salvează în galeria telefonului.'), findsNothing);
+
+      // „Alege alta” redeschide galeria.
+      await tester.tap(find.text('Alege alta'));
+      await tester.pumpAndSettle();
+      expect(services.picker.picks, 2);
+
+      await tester.tap(find.text('Folosește poza'));
+      await tester.pumpAndSettle();
+      expect(container.read(onboardingProvider).photos.keys, {PhotoAngle.front});
+      expect(find.text('Profil · 2/3'), findsOneWidget);
+      expect(find.bySemanticsLabel('Fă poza'), findsOneWidget, reason: 'înapoi la cameră');
+      expect(find.text('Aplicația păstrează o copie privată. Originalul rămâne în galerie, neatins.'), findsNothing);
+    });
+
+    testWidgets('dacă renunți la galerie, rămâi la cameră', (tester) async {
+      final services = TestServices(picker: FakePhotoPicker(cancel: true));
+      final container = await pumpForma(tester, route: AppRoutes.capture(PhotoAngle.front), services: services);
+      await tester.tap(find.bySemanticsLabel('Alege din galerie'));
+      await tester.pumpAndSettle();
+      expect(services.picker.picks, 1);
+      expect(find.text('Folosește poza'), findsNothing);
+      expect(find.bySemanticsLabel('Fă poza'), findsOneWidget);
+      expect(container.read(onboardingProvider).photos, isEmpty);
+    });
+
+    for (final (name, services, title) in [
+      ('camera blocată', () => TestServices(permission: FakeCameraPermission(status: CameraAccess.blocked)), 'CAMERA E BLOCATĂ'),
+      ('fără cameră', () => TestServices(camera: UnavailableCamera()), 'CAMERA NU E DISPONIBILĂ'),
+    ]) {
+      testWidgets('$name: pozele se pot alege din galerie', (tester) async {
+        final s = services();
+        final container = await pumpForma(tester, route: AppRoutes.capture(PhotoAngle.front), services: s);
+        expect(find.text(title), findsOneWidget);
+        await tester.tap(find.text('Alege din galerie'));
+        await tester.pumpAndSettle();
+        expect(find.text('Față · 1/3'), findsOneWidget);
+        await tester.tap(find.text('Folosește poza'));
+        await tester.pumpAndSettle();
+        expect(container.read(onboardingProvider).photos.keys, {PhotoAngle.front});
+        expect(find.text(title), findsOneWidget, reason: 'următorul unghi, tot fără cameră');
+      });
+    }
 
     testWidgets('slotul cu poză arată poza și se poate reface', (tester) async {
       await pumpForma(

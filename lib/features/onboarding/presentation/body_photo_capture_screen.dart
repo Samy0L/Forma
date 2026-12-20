@@ -31,9 +31,11 @@ enum CapturePurpose {
 }
 
 /// Pozele corpului: față, profil, spate. Pornește cu camera frontală și temporizatorul de 10 s
-/// (oamenii își fac singuri pozele), cu comutare pe camera din spate.
+/// (oamenii își fac singuri pozele), cu comutare pe camera din spate. Fiecare poză se poate alege
+/// și din galerie (și când camera nu e permisă sau lipsește); intră în sesiunea de azi.
 ///
-/// Pozele nu ajung niciodată în galeria telefonului.
+/// Pozele făcute aici nu ajung niciodată în galeria telefonului; cele alese din galerie rămân acolo
+/// neatinse, iar aplicația păstrează doar copia ei.
 class BodyPhotoCaptureScreen extends ConsumerStatefulWidget {
   const BodyPhotoCaptureScreen({
     super.key,
@@ -63,6 +65,10 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
   Timer? _countdown;
   bool _capturing = false;
   CapturedPhoto? _review;
+
+  /// Poza de verificat vine din galerie (nu din cameră); [_picking] = alegerea e deschisă.
+  bool _fromGallery = false;
+  bool _picking = false;
 
   /// O sesiune nouă: unghiurile salvate în sesiunea asta, salvarea în curs și eroarea ei.
   final Set<PhotoAngle> _saved = {};
@@ -126,6 +132,34 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
     }
   }
 
+  /// „Alege din galerie”: poza aleasă trece prin aceeași verificare („Folosește poza”). Dacă
+  /// utilizatorul renunță, rămâne ce era pe ecran.
+  Future<void> _pickFromGallery() async {
+    if (_picking || _saving) return;
+    setState(() => _picking = true);
+    try {
+      final photo = await ref.read(photoPickerProvider).pickFromGallery();
+      if (photo != null && mounted) {
+        setState(() {
+          _review = photo;
+          _fromGallery = true;
+          _saveFailed = false;
+        });
+      }
+    } on Object catch (error, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          library: 'forma',
+          context: ErrorDescription('alegerea pozei din galerie'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _picking = false);
+    }
+  }
+
   Future<void> _usePhoto() async {
     final photo = _review;
     if (photo == null || _saving) return;
@@ -170,6 +204,7 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
     setState(() {
       _angle = next;
       _review = null;
+      _fromGallery = false;
     });
   }
 
@@ -203,6 +238,8 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
                           permissionBody: l10n.cameraPermissionPhotosBody,
                           fallbackLabel: _savesEach ? l10n.actionBack : l10n.photosSkip,
                           onFallback: _savesEach ? () => context.pop() : () => context.pushReplacement(AppRoutes.scan),
+                          galleryLabel: l10n.scanGallery,
+                          onGallery: _picking ? null : () => unawaited(_pickFromGallery()),
                         ),
                       ),
                     if (cameraOn || review != null)
@@ -331,9 +368,25 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
           ShutterButton(
             semanticLabel: counting ? l10n.captureCancelTimer : l10n.captureShutter,
             busy: _capturing,
-            onPressed: _session.isReady && !_capturing ? _onShutter : null,
+            onPressed: _session.isReady && !_capturing && !_picking ? _onShutter : null,
           ),
-          const Expanded(child: SizedBox.shrink()),
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: counting
+                  ? const SizedBox.shrink()
+                  // Ca „Alege din galerie” din Scanare.
+                  : AppIconButton(
+                      icon: AppIcons.image,
+                      semanticLabel: l10n.scanGallery,
+                      variant: AppIconButtonVariant.tile,
+                      size: 48,
+                      iconSize: 20,
+                      iconStrokeWidth: 1.8,
+                      onPressed: _capturing || _picking ? null : () => unawaited(_pickFromGallery()),
+                    ),
+            ),
+          ),
         ],
       ),
     );
@@ -350,7 +403,7 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
             child: InlineNote(icon: AppIcons.alert, text: l10n.captureSaveFailed),
           )
         else
-          InlineNote(icon: AppIcons.lock, text: l10n.captureNotSaved),
+          InlineNote(icon: AppIcons.lock, text: _fromGallery ? l10n.captureGalleryCopy : l10n.captureNotSaved),
         const SizedBox(height: AppSpacing.s12),
         // Cât se micșorează și se criptează poza, butonul spune asta pe toată lățimea.
         if (_saving)
@@ -359,14 +412,21 @@ class _BodyPhotoCaptureScreenState extends ConsumerState<BodyPhotoCaptureScreen>
           Row(
             children: [
               Expanded(
-                child: SecondaryButton(
-                  label: l10n.captureRetake,
-                  height: AppSizes.primaryButton,
-                  onPressed: () => setState(() {
-                    _review = null;
-                    _saveFailed = false;
-                  }),
-                ),
+                // Din galerie: „Alege alta” redeschide galeria; din cameră: „Refă” revine la cameră.
+                child: _fromGallery
+                    ? SecondaryButton(
+                        label: l10n.captureChooseAnother,
+                        height: AppSizes.primaryButton,
+                        onPressed: _picking ? null : () => unawaited(_pickFromGallery()),
+                      )
+                    : SecondaryButton(
+                        label: l10n.captureRetake,
+                        height: AppSizes.primaryButton,
+                        onPressed: () => setState(() {
+                          _review = null;
+                          _saveFailed = false;
+                        }),
+                      ),
               ),
               const SizedBox(width: AppSpacing.s8),
               Expanded(

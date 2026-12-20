@@ -215,6 +215,8 @@
   "captureRetake": "Retake",
   "captureUse": "Use this photo",
   "captureNotSaved": "The photo isn't saved to your phone's gallery.",
+  "captureGalleryCopy": "The app keeps a private copy. The original stays in your gallery, untouched.",
+  "captureChooseAnother": "Choose another",
   "cameraPermissionTitle": "Turn on the camera",
   "cameraPermissionScanBody": "Forma uses the camera only to recognize machines. Photos don't go to your phone's gallery.",
   "cameraPermissionPhotosBody": "Your starting photos stay in the app only, not in your phone's gallery.",

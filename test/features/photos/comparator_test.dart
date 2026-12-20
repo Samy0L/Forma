@@ -370,6 +370,22 @@ void main() {
       expect(find.text('18 decembrie'), findsNWidgets(2));
     });
 
+    testWidgets('o poză aleasă din galerie se salvează criptat în sesiunea de azi', (tester) async {
+      final repo = InMemoryPhotoRepository();
+      final services = TestServices();
+      final c = await _open(tester, photos: repo, services: services);
+      await tapVisible(tester, find.text('Fă pozele acum'));
+      await tester.tap(find.bySemanticsLabel('Alege din galerie'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Folosește poza'));
+      await tester.pumpAndSettle();
+      expect(services.picker.picks, 1);
+      final saved = await repo.list();
+      expect(saved.map((p) => (p.angle, p.takenAt)), [(PhotoAngle.front, designNow)]);
+      expect(find.text('Profil · 2/3'), findsOneWidget);
+      expect(_path(c), AppRoutes.sessionCapture(PhotoAngle.front));
+    });
+
     testWidgets('pozele refăcute la mai puțin de 7 zile înlocuiesc sesiunea dinainte', (tester) async {
       final repo = InMemoryPhotoRepository();
       for (final day in [DateTime(2026, 10, 1, 9), DateTime(2026, 12, 14, 9)]) {

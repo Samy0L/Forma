@@ -766,6 +766,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The photo isn\'t saved to your phone\'s gallery.';
 
   @override
+  String get captureGalleryCopy =>
+      'The app keeps a private copy. The original stays in your gallery, untouched.';
+
+  @override
+  String get captureChooseAnother => 'Choose another';
+
+  @override
   String get cameraPermissionTitle => 'Turn on the camera';
 
   @override

@@ -169,6 +169,8 @@ class CameraView extends StatelessWidget {
     required this.permissionBody,
     required this.fallbackLabel,
     required this.onFallback,
+    this.galleryLabel,
+    this.onGallery,
   });
 
   final CameraSession session;
@@ -179,6 +181,10 @@ class CameraView extends StatelessWidget {
   /// Alternativa fără cameră (ex. „Adaugă aparatele manual”, „Sari peste”).
   final String fallbackLabel;
   final VoidCallback onFallback;
+
+  /// Fără cameră, poza se poate alege și din galerie (ex. pozele corpului).
+  final String? galleryLabel;
+  final VoidCallback? onGallery;
 
   @override
   Widget build(BuildContext context) {
@@ -193,6 +199,8 @@ class CameraView extends StatelessWidget {
             body: permissionBody,
             actionLabel: l10n.cameraPermissionAllow,
             onAction: session.requestPermission,
+            extraLabel: galleryLabel,
+            onExtra: onGallery,
             secondaryLabel: fallbackLabel,
             onSecondary: onFallback,
           ),
@@ -202,6 +210,8 @@ class CameraView extends StatelessWidget {
             body: l10n.cameraBlockedBody,
             actionLabel: l10n.cameraOpenSettings,
             onAction: session.openSettings,
+            extraLabel: galleryLabel,
+            onExtra: onGallery,
             secondaryLabel: fallbackLabel,
             onSecondary: onFallback,
           ),
@@ -211,6 +221,8 @@ class CameraView extends StatelessWidget {
             body: l10n.cameraUnavailableBody,
             actionLabel: fallbackLabel,
             onAction: onFallback,
+            extraLabel: galleryLabel,
+            onExtra: onGallery,
           ),
         };
         if (message != null) {

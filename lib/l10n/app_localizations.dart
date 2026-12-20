@@ -1385,6 +1385,18 @@ abstract class AppLocalizations {
   /// **'Poza nu se salvează în galeria telefonului.'**
   String get captureNotSaved;
 
+  /// No description provided for @captureGalleryCopy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aplicația păstrează o copie privată. Originalul rămâne în galerie, neatins.'**
+  String get captureGalleryCopy;
+
+  /// No description provided for @captureChooseAnother.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege alta'**
+  String get captureChooseAnother;
+
   /// No description provided for @cameraPermissionTitle.
   ///
   /// In ro, this message translates to:

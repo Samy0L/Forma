@@ -765,6 +765,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get captureNotSaved => 'Poza nu se salvează în galeria telefonului.';
 
   @override
+  String get captureGalleryCopy =>
+      'Aplicația păstrează o copie privată. Originalul rămâne în galerie, neatins.';
+
+  @override
+  String get captureChooseAnother => 'Alege alta';
+
+  @override
   String get cameraPermissionTitle => 'Pornește camera';
 
   @override

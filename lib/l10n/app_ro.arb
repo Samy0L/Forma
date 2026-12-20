@@ -491,6 +491,8 @@
   "captureRetake": "Refă",
   "captureUse": "Folosește poza",
   "captureNotSaved": "Poza nu se salvează în galeria telefonului.",
+  "captureGalleryCopy": "Aplicația păstrează o copie privată. Originalul rămâne în galerie, neatins.",
+  "captureChooseAnother": "Alege alta",
   "cameraPermissionTitle": "Pornește camera",
   "cameraPermissionScanBody": "Forma folosește camera doar ca să recunoască aparatele. Pozele nu ajung în galeria telefonului.",
   "cameraPermissionPhotosBody": "Pozele de start rămân doar în aplicație, nu în galeria telefonului.",
