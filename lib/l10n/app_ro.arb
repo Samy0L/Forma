@@ -1534,14 +1534,11 @@
     }
   },
   "comparatorEmpty": "Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.",
-  "comparatorOneMonth": "Ai pozele din {month}. Comparația apare după pozele de luna viitoare.",
-  "@comparatorOneMonth": {
-    "description": "{month}: luna cu litere mici („decembrie”).",
-    "placeholders": {
-      "month": {
-        "type": "String"
-      }
-    }
+  "comparatorOneMonth": "Comparația apare după pozele de luna viitoare.",
+  "comparatorPhotoLabel": "{angle}, {date}",
+  "@comparatorPhotoLabel": {
+    "description": "Cititorul de ecran, pe poza singură: „Față, 18 decembrie”.",
+    "placeholders": {"angle": {"type": "String"}, "date": {"type": "String"}}
   },
   "comparatorReadFailed": "Pozele nu pot fi deschise acum. Încearcă din nou mai târziu.",
   "comparatorTakePhotos": "Fă pozele acum",

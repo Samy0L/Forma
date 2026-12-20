@@ -230,20 +230,62 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
         ? [const SizedBox(height: AppSpacing.s10), InlineNote(icon: AppIcons.alert, text: l10n.comparatorSetLock)]
         : const <Widget>[];
 
-    if (months.length < 2) {
-      final String text;
-      if (library.hasError) {
-        text = l10n.comparatorReadFailed;
-      } else if (months.isEmpty) {
-        text = library.isLoading ? '' : l10n.comparatorEmpty;
-      } else {
-        text = l10n.comparatorOneMonth(DateFormat.MMMM(l10n.localeName).format(months.single));
-      }
+    final angles = SegmentedControl<PhotoAngle>(
+      semanticLabel: l10n.comparatorAngleLabel,
+      value: _angle,
+      onChanged: (angle) => setState(() => _angle = angle),
+      options: [for (final a in PhotoAngle.values) SegmentedOption(value: a, label: a.label(l10n))],
+    );
+
+    if (months.isEmpty) {
+      final text = library.hasError ? l10n.comparatorReadFailed : (library.isLoading ? '' : l10n.comparatorEmpty);
       return [
         const SizedBox(height: AppSpacing.s14),
         _PlaceholderFrame(height: frame),
         const SizedBox(height: AppSpacing.s14),
         Text(text, style: AppTypography.body.withColor(p.text)),
+        const SizedBox(height: AppSpacing.s10),
+        note,
+        ...setLock,
+      ];
+    }
+
+    if (months.length == 1) {
+      // O singură lună: poza unghiului ales, fără slider, ca utilizatorul să vadă că s-a salvat.
+      final month = months.single;
+      final photo = BodyPhotos.of(photos, _angle, month);
+      final label = photo == null
+          ? l10n.comparatorNoPhoto(comparatorMonthName(l10n, month))
+          : dayAndMonth(l10n, photo.takenAt);
+      return [
+        const SizedBox(height: AppSpacing.s14),
+        angles,
+        const SizedBox(height: AppSpacing.s12),
+        Semantics(
+          image: true,
+          label: l10n.comparatorPhotoLabel(_angle.label(l10n), label),
+          child: ExcludeSemantics(
+            child: SizedBox(
+              height: frame,
+              child: ClipRRect(
+                borderRadius: AppRadii.circular(AppRadii.hero),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    _PhotoSide(photo: photo, before: true, height: frame, obscured: _obscured),
+                    Positioned(
+                      left: AppSpacing.s12,
+                      top: AppSpacing.s12,
+                      child: PhotoDateLabel(text: label),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.s14),
+        Text(l10n.comparatorOneMonth, style: AppTypography.body.withColor(p.text)),
         const SizedBox(height: AppSpacing.s10),
         note,
         ...setLock,
@@ -265,12 +307,7 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
 
     return [
       const SizedBox(height: AppSpacing.s14),
-      SegmentedControl<PhotoAngle>(
-        semanticLabel: l10n.comparatorAngleLabel,
-        value: _angle,
-        onChanged: (angle) => setState(() => _angle = angle),
-        options: [for (final a in PhotoAngle.values) SegmentedOption(value: a, label: a.label(l10n))],
-      ),
+      angles,
       const SizedBox(height: AppSpacing.s12),
       BeforeAfterSlider(
         height: frame,
@@ -369,7 +406,7 @@ class _Silhouette extends StatelessWidget {
   }
 }
 
-/// Cadrul fără poze (gol, o singură lună, blocat): cele două siluete despărțite de linia albă,
+/// Cadrul fără poze (gol sau blocat): cele două siluete despărțite de linia albă,
 /// fără buton și fără etichete; [child] apare în mijloc.
 class _PlaceholderFrame extends StatelessWidget {
   const _PlaceholderFrame({required this.height, this.child});

@@ -2697,8 +2697,12 @@ class AppLocalizationsRo extends AppLocalizations {
       'Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.';
 
   @override
-  String comparatorOneMonth(String month) {
-    return 'Ai pozele din $month. Comparația apare după pozele de luna viitoare.';
+  String get comparatorOneMonth =>
+      'Comparația apare după pozele de luna viitoare.';
+
+  @override
+  String comparatorPhotoLabel(String angle, String date) {
+    return '$angle, $date';
   }
 
   @override

@@ -4517,11 +4517,17 @@ abstract class AppLocalizations {
   /// **'Încă nicio poză. Fă primele poze ca să vezi diferența de la o lună la alta.'**
   String get comparatorEmpty;
 
-  /// {month}: luna cu litere mici („decembrie”).
+  /// No description provided for @comparatorOneMonth.
   ///
   /// In ro, this message translates to:
-  /// **'Ai pozele din {month}. Comparația apare după pozele de luna viitoare.'**
-  String comparatorOneMonth(String month);
+  /// **'Comparația apare după pozele de luna viitoare.'**
+  String get comparatorOneMonth;
+
+  /// Cititorul de ecran, pe poza singură: „Față, 18 decembrie”.
+  ///
+  /// In ro, this message translates to:
+  /// **'{angle}, {date}'**
+  String comparatorPhotoLabel(String angle, String date);
 
   /// No description provided for @comparatorReadFailed.
   ///

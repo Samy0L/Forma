@@ -85,12 +85,12 @@ class _BeforeAfterSliderState extends State<BeforeAfterSlider> {
                     Positioned(
                       left: AppSpacing.s12,
                       top: AppSpacing.s12,
-                      child: _DateLabel(text: widget.beforeLabel, after: false),
+                      child: PhotoDateLabel(text: widget.beforeLabel),
                     ),
                     Positioned(
                       right: AppSpacing.s12,
                       top: AppSpacing.s12,
-                      child: _DateLabel(text: widget.afterLabel, after: true),
+                      child: PhotoDateLabel(text: widget.afterLabel, after: true),
                     ),
                     Positioned(
                       top: 0,
@@ -139,8 +139,9 @@ class _FromLeftClipper extends CustomClipper<Rect> {
   bool shouldReclip(_FromLeftClipper old) => old.x != x;
 }
 
-class _DateLabel extends StatelessWidget {
-  const _DateLabel({required this.text, required this.after});
+/// Eticheta de dată peste o poză: închisă („înainte”) sau `volt` ([after]), 28 înălțime, rază 8.
+class PhotoDateLabel extends StatelessWidget {
+  const PhotoDateLabel({super.key, required this.text, this.after = false});
 
   final String text;
   final bool after;

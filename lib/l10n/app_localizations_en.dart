@@ -2692,8 +2692,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'No photos yet. Take your first ones to see the difference from one month to the next.';
 
   @override
-  String comparatorOneMonth(String month) {
-    return 'Your $month photos are saved. The comparison starts after next month\'s photos.';
+  String get comparatorOneMonth =>
+      'The comparison starts after next month\'s photos.';
+
+  @override
+  String comparatorPhotoLabel(String angle, String date) {
+    return '$angle, $date';
   }
 
   @override
