@@ -570,6 +570,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tabGroupAnswer(String tab) {
+    return '$tab, reply to your group request';
+  }
+
+  @override
   String get tabToday => 'Today';
 
   @override

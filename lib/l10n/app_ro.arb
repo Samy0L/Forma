@@ -350,6 +350,14 @@
       }
     }
   },
+  "tabGroupAnswer": "{tab}, răspuns la cererea de grup",
+  "@tabGroupAnswer": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
   "tabToday": "Azi",
   "tabPlan": "Plan",
   "tabProgress": "Progres",

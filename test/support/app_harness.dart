@@ -11,6 +11,7 @@ import 'package:forma/core/device/file_saver.dart';
 import 'package:forma/features/account/data/account_repository.dart';
 import 'package:forma/features/account/data/locality_atlas_source.dart';
 import 'package:forma/features/community/data/chat_repository.dart';
+import 'package:forma/features/community/data/group_request_repository.dart';
 import 'package:forma/features/community/data/community_directory.dart';
 import 'package:forma/features/community/data/community_settings_repository.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
@@ -351,6 +352,7 @@ Future<ProviderContainer> pumpForma(
 
   /// `null`: chatul din memorie, cu conversația din design.
   ChatRepository? chatRepository,
+  GroupRequestRepository? groupRequestRepository,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -404,6 +406,7 @@ Future<ProviderContainer> pumpForma(
       localityAtlasProvider.overrideWithValue(localityAtlas ?? FakeLocalityAtlas()),
       if (communityDirectory != null) communityDirectoryProvider.overrideWithValue(communityDirectory),
       if (chatRepository != null) chatRepositoryProvider.overrideWithValue(chatRepository),
+      if (groupRequestRepository != null) groupRequestRepositoryProvider.overrideWithValue(groupRequestRepository),
     ],
   );
   addTearDown(container.dispose);

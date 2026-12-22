@@ -6,7 +6,9 @@ import 'package:go_router/go_router.dart';
 
 import '../core/theme/theme.dart';
 import '../core/widgets/widgets.dart';
+import '../features/community/domain/group_request.dart';
 import '../features/community/presentation/community_providers.dart';
+import '../l10n/app_localizations.dart';
 
 /// Ecranele principale (Azi, Plan, Progres, Comunitate, Profil) cu bara de taburi dedesubt.
 /// Fiecare tab își păstrează starea și istoricul de navigare.
@@ -29,7 +31,8 @@ class TabShell extends ConsumerWidget {
     ref.listen(communityLatestProvider, (_, _) {
       if (current == AppTab.community) markSeen();
     });
-    final unread = current != AppTab.community && ref.watch(communityUnreadProvider);
+    final notice = current == AppTab.community ? null : ref.watch(communityNoticeProvider);
+    final l10n = AppLocalizations.of(context);
     // Cu tastatura deschisă (chatul din Comunitate), bara de taburi se ascunde și ecranul se
     // oprește deasupra tastaturii (nu există Scaffold care să facă asta).
     final keyboard = MediaQuery.viewInsetsOf(context).bottom;
@@ -52,10 +55,22 @@ class TabShell extends ConsumerWidget {
           else
             AppTabBar(
               current: current,
-              unread: {if (unread) AppTab.community},
+              unread: {
+                if (notice != null)
+                  AppTab.community: switch (notice) {
+                    CommunityNotice.messages => l10n.tabUnread(l10n.tabCommunity),
+                    CommunityNotice.groupAnswer => l10n.tabGroupAnswer(l10n.tabCommunity),
+                  },
+              },
               // Pe tabul curent, încă o atingere duce la începutul lui.
               onSelected: (tab) {
-                if (tab == AppTab.community) markSeen();
+                if (tab == AppTab.community) {
+                  markSeen();
+                  // Răspunsul la o cerere în așteptare vine de la admin: se întreabă serverul la fiecare deschidere.
+                  if (ref.read(groupRequestProvider).value?.step == GroupRequestStep.mine) {
+                    ref.invalidate(groupRequestProvider);
+                  }
+                }
                 shell.goBranch(tab.index, initialLocation: tab.index == shell.currentIndex);
               },
             ),

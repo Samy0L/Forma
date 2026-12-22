@@ -1061,6 +1061,12 @@ abstract class AppLocalizations {
   /// **'{tab}, mesaje noi'**
   String tabUnread(String tab);
 
+  /// No description provided for @tabGroupAnswer.
+  ///
+  /// In ro, this message translates to:
+  /// **'{tab}, răspuns la cererea de grup'**
+  String tabGroupAnswer(String tab);
+
   /// No description provided for @tabToday.
   ///
   /// In ro, this message translates to:

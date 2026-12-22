@@ -11,8 +11,10 @@ import '../../account/presentation/account_providers.dart';
 import '../data/chat_repository.dart';
 import '../data/community_directory.dart';
 import '../data/community_settings_repository.dart';
+import '../data/group_request_repository.dart';
 import '../domain/community.dart';
 import '../domain/community_settings.dart';
+import '../domain/group_request.dart';
 
 /// Cu server, chatul de pe server (cu Realtime); fără, cel din memorie, cu datele de test.
 final chatRepositoryProvider = Provider<ChatRepository>((ref) {
@@ -159,6 +161,73 @@ final communityLatestProvider = StreamProvider<DateTime?>((ref) {
 final communityUnreadProvider = Provider<bool>((ref) {
   final latest = ref.watch(communityLatestProvider).value;
   return ref.watch(communitySettingsProvider.select((s) => s.hasUnread(latest)));
+});
+
+/// Cu server, cererile de grup de pe server; fără, cele din memorie (zona are grupuri).
+final groupRequestRepositoryProvider = Provider<GroupRequestRepository>((ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return client == null
+      ? InMemoryGroupRequestRepository(now: ref.read(clockProvider))
+      : SupabaseGroupRequestRepository(client);
+});
+
+/// Starea cererii de grup pentru zona din profil. `null` înainte de vârstă, sub 16 ani, fără cont
+/// confirmat (cu server) sau fără acces. Se reîncarcă după o schimbare a localității sau a vârstei.
+final groupRequestProvider = FutureProvider<GroupRequestState?>((ref) async {
+  if (!ref.watch(communitySettingsProvider.select((s) => s.age.allowsCommunity))) return null;
+  final confirmed = ref.watch(accountUserProvider.select((user) => user.value?.emailConfirmed ?? false));
+  if (ref.watch(accountsAvailableProvider) && !confirmed) return null;
+  ref.watch(accountProfileProvider.select((p) => (p.value?.locality.siruta, p.value?.ageGroup)));
+  return ref.watch(groupRequestRepositoryProvider).mine();
+});
+
+/// „Cere grupul”, „Retrage cererea” și răspunsul văzut; după fiecare, starea se ia din nou de pe server.
+final groupRequestActionsProvider = Provider<GroupRequestActions>(GroupRequestActions.new);
+
+class GroupRequestActions {
+  GroupRequestActions(this._ref);
+
+  final Ref _ref;
+
+  GroupRequestRepository get _repository => _ref.read(groupRequestRepositoryProvider);
+
+  /// Aruncă [GroupRequestException]; după orice refuz, starea se reîncarcă (ex. altcineva a cerut între timp).
+  Future<void> request({required bool wantsModerator}) async {
+    try {
+      await _repository.request(wantsModerator: wantsModerator);
+    } finally {
+      _ref.invalidate(groupRequestProvider);
+    }
+  }
+
+  Future<void> withdraw() async {
+    try {
+      await _repository.withdraw();
+    } finally {
+      _ref.invalidate(groupRequestProvider);
+    }
+  }
+
+  /// După o aprobare, zona are grupuri: se reîncarcă și ea.
+  Future<void> markSeen() async {
+    try {
+      await _repository.markSeen();
+    } on Object catch (error) {
+      debugPrint('Forma: răspunsul la cererea de grup nu s-a putut marca văzut ($error)');
+    }
+    _ref
+      ..invalidate(groupRequestProvider)
+      ..invalidate(communityZoneProvider);
+  }
+}
+
+/// Ce anunță punctul de pe tabul Comunității.
+enum CommunityNotice { messages, groupAnswer }
+
+/// Răspunsul la cererea de grup are întâietate față de mesajele noi.
+final communityNoticeProvider = Provider<CommunityNotice?>((ref) {
+  if (ref.watch(groupRequestProvider).value?.unseenAnswer != null) return CommunityNotice.groupAnswer;
+  return ref.watch(communityUnreadProvider) ? CommunityNotice.messages : null;
 });
 
 /// Toate mesajele grupului, așa cum vin de la depozit.

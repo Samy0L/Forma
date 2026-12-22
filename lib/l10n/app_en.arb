@@ -161,6 +161,7 @@
   "bodyBack": "Back",
   "tabBarLabel": "Main navigation",
   "tabUnread": "{tab}, new messages",
+  "tabGroupAnswer": "{tab}, reply to your group request",
   "tabToday": "Today",
   "tabPlan": "Plan",
   "tabProgress": "Progress",
