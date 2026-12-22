@@ -383,14 +383,6 @@
       }
     }
   },
-  "communitySentSeen": "{time} · Văzut",
-  "@communitySentSeen": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "communityFinished": "{name} a terminat {workout}",
   "@communityFinished": {
     "placeholders": {
@@ -1651,7 +1643,7 @@
   "reminderChannelName": "Reminderul pentru poze",
   "reminderChannelDescription": "Dimineața, în ziua aleasă pentru poze",
   "comparatorTitle": "Înainte / după",
-  "communityInfo": "Detalii grup și setări locație",
+  "communityInfo": "Detalii grup",
   "communityZoneName": "{city} · {district}",
   "@communityZoneName": {
     "placeholders": {
@@ -1671,7 +1663,7 @@
       }
     }
   },
-  "communityApproximateNote": "Folosim doar zona aproximativă, niciodată locația exactă.",
+  "communityApproximateNote": "Grupul localității din profilul tău.",
   "communityModeratedStrong": "Grup moderat.",
   "communityModeratedText": "Ține apăsat un mesaj ca să-l raportezi.",
   "communityMessagePlaceholder": "Scrie un mesaj grupului…",
@@ -1760,18 +1752,34 @@
   "communityResetTitle": "Setările comunității",
   "communityResetBody": "Setările comunității au fost resetate. Persoanele blocate anterior trebuie blocate din nou.",
   "communityResetOk": "Am înțeles",
-  "communityIntroLead": "Antrenează-te alături de oameni din zona ta: întrebări, sfaturi de la mentori și antrenamentele terminate.",
-  "communityPrivacyArea": "Folosim doar zona aproximativă (orașul și cartierul), niciodată locația exactă.",
-  "communityPrivacyCode": "Poziția devine pe loc un cod de zonă de circa 5 km. Coordonatele nu pleacă de pe telefon.",
+  "communityIntroLead": "Antrenează-te alături de oameni din localitatea ta: întrebări, sfaturi și antrenamentele terminate.",
+  "communityPrivacyArea": "Grupul e al localității din profil: comuna, orașul sau sectorul. Nu folosim locația telefonului.",
+  "communityPrivacyCode": "Ceilalți văd doar numele tău scurt și avatarul, niciodată emailul sau telefonul.",
   "communityPrivacyPhotos": "Pozele tale de progres nu apar niciodată în comunitate.",
-  "communityUseLocation": "Folosește locația aproximativă",
-  "communityChooseCity": "Aleg orașul",
-  "communityLocating": "Se caută zona…",
-  "communityLocationBlocked": "Locația e oprită pentru Forma. O poți porni din Setări sau poți alege orașul.",
-  "communityLocationServiceOff": "Localizarea telefonului e oprită. Pornește-o din setările telefonului sau alege orașul.",
-  "communityLocationFailed": "Nu am putut afla zona. Încearcă din nou sau alege orașul.",
-  "communityNoGroupHere": "Încă nu există un grup în zona ta. Alege cel mai apropiat oraș din listă.",
-  "communityCityPickerTitle": "Alege orașul",
+  "communityNoGroupHere": "Încă nu există un grup pentru localitatea ta.",
+  "communityIntroGroup": "Grupul localității tale",
+  "communityMemberCount": "{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
+  "@communityMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityJoin": "Intră în grup",
+  "communityChangeLocality": "Schimbă localitatea",
+  "communityLoadFailed": "Nu am putut încărca grupul. Verifică internetul și încearcă din nou.",
+  "communityLocalityRow": "Localitatea: {name}",
+  "@communityLocalityRow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communityChange": "Schimbă",
+  "communityGroupBeginners": "Începători",
+  "communityGroupHome": "Antrenament acasă",
   "communityRulesTitle": "Regulile grupului",
   "communityRuleRespect": "Fii respectuos: fără insulte, hărțuire sau discriminare.",
   "communityRuleNoSpam": "Fără reclame, spam sau vânzări.",
@@ -1782,13 +1790,8 @@
   "communityRulesAccept": "Accept regulile",
   "communityInfoTitle": "Grupul tău",
   "communityInfoZone": "Zona",
-  "communityZoneFromLocation": "Din locația aproximativă",
-  "communityZoneChosen": "Aleasă de tine",
-  "communityChangeZone": "Schimbă zona",
   "communityBlockedPeople": "Persoane blocate",
   "communityBlockedNone": "Nimeni",
-  "communityStopLocation": "Oprește locația",
-  "communityStopLocationDetail": "Zona se șterge de pe telefon. O poți alege din nou oricând.",
   "communityUnblock": "Deblochează",
   "communityUnblockName": "Deblochează pe {name}",
   "@communityUnblockName": {
@@ -1836,14 +1839,6 @@
     }
   },
   "communityShareNone": "Termină un antrenament ca să-l poți partaja.",
-  "communityMemberCount": "{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
-  "@communityMemberCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "communityYouInitials": "Tu",
   "accountOptional": "· opțional",
   "accountEmail": "Email",
@@ -1887,6 +1882,16 @@
   "accountErrorLocalityMissing": "Alege localitatea din listă.",
   "localityTitle": "Localitatea ta",
   "localitySubtitle": "Din lista oficială a localităților. Stabilește grupul tău din comunitate.",
+  "localitySubtitleChange": "Stabilește grupul tău din Comunitate. Se poate schimba o dată la 30 de zile.",
+  "localityLockedUntil": "Poți schimba localitatea din nou de pe {date}.",
+  "@localityLockedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "localityChangeRule": "Localitatea se poate schimba o dată la 30 de zile, ca grupurile din Comunitate să rămână ale oamenilor din zonă.",
   "localitySearchLabel": "Caută localitatea",
   "localityTypeMore": "Scrie cel puțin 2 litere.",
   "localityNone": "Nicio localitate găsită. Verifică numele sau caută comuna.",
@@ -2040,6 +2045,7 @@
   "accountFailureRejected": "Serverul n-a acceptat datele. Verifică formularul și încearcă din nou.",
   "accountFailureLinkExpired": "Linkul a expirat sau a fost deja folosit. Cere unul nou.",
   "accountFailureAgeLocked": "Categoria de vârstă nu se mai poate schimba în sus.",
+  "accountFailureLocalityTooSoon": "Localitatea s-a schimbat de curând. O poți schimba din nou peste câteva zile.",
   "accountFailureUnknown": "Ceva n-a mers. Încearcă din nou.",
   "profileAccountCreate": "Creează-ți contul",
   "profileAccountSignIn": "Intră în cont",

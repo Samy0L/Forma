@@ -206,6 +206,7 @@ class SupabaseAccountRepository implements AccountRepository {
         .from('profiles')
         .select(
           'first_name, last_name, phone, avatar, created_at, age_group, age_group_set_at, age_corrected, '
+          'locality_changed_at, '
           'locality:localities(siruta, name, uat:uats(name, kind, county:counties(name)))',
         )
         .eq('id', _userId)
@@ -225,6 +226,7 @@ class SupabaseAccountRepository implements AccountRepository {
         DateTime.now(),
       ),
       ageCorrected: row['age_corrected'] as bool? ?? false,
+      localityChangedAt: _time(row['locality_changed_at'])?.toLocal(),
       locality: Locality(
         siruta: locality['siruta'] as int,
         name: locality['name'] as String,
@@ -318,10 +320,16 @@ class SupabaseAccountRepository implements AccountRepository {
       throw AccountException(failure == AccountFailure.unknown && e.statusCode == '500' ? serverError : failure, e);
     } on PostgrestException catch (e) {
       // Regulile profilului (`private.check_profile_change`) vin cu numele lor ca mesaj.
-      throw AccountException(switch (e.message) {
-        'age_group_locked' => AccountFailure.ageLocked,
-        _ => AccountFailure.rejected,
-      }, e);
+      throw switch (e.message) {
+        'age_group_locked' => AccountException(AccountFailure.ageLocked, e),
+        // Detaliul e data de la care se poate schimba din nou, în UTC.
+        'locality_change_too_soon' => AccountException(
+          AccountFailure.localityTooSoon,
+          e,
+          DateTime.tryParse('${e.details}')?.toLocal(),
+        ),
+        _ => AccountException(AccountFailure.rejected, e),
+      };
     } on SocketException catch (e) {
       throw AccountException(AccountFailure.network, e);
     } on TimeoutException catch (e) {

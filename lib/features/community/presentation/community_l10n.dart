@@ -6,8 +6,18 @@ import '../domain/community.dart';
 /// „08:12”.
 String chatTime(AppLocalizations l10n, DateTime moment) => DateFormat.Hm(l10n.localeName).format(moment);
 
-/// „Cluj-Napoca · Mărăști”.
-String zoneName(AppLocalizations l10n, CommunityZone zone) => l10n.communityZoneName(zone.city, zone.district);
+/// „Cluj-Napoca”; în București, „București · Sectorul 3”.
+String zoneName(AppLocalizations l10n, CommunityZone zone) {
+  final district = zone.district;
+  return district == null ? zone.city : l10n.communityZoneName(zone.city, district);
+}
+
+/// Numele pastilei: grupul zonei poartă numele ei („Cluj-Napoca”, „Sectorul 3”).
+String groupName(AppLocalizations l10n, CommunityZone zone, CommunityGroup group) => switch (group.kind) {
+  GroupKind.general => zone.name,
+  GroupKind.beginners => l10n.communityGroupBeginners,
+  GroupKind.home => l10n.communityGroupHome,
+};
 
 /// „Mara a terminat Corp întreg A” / „Ai terminat Corp întreg A”.
 String activityTitle(AppLocalizations l10n, ActivityPost post) => post.mine

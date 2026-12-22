@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 
 import '../../account/domain/account_models.dart';
 import 'community.dart';
-import 'zone_code.dart';
 
 /// Rezultatul întrebării despre vârstă, înainte de primul acces în Comunitate. Anul nașterii
 /// nu se păstrează: doar categoria.
@@ -76,9 +75,6 @@ abstract final class AgeSync {
   }
 }
 
-/// De unde vine zona: din locația aproximativă sau aleasă din lista de orașe.
-enum ZoneSource { location, manual }
-
 /// Un om blocat: numele rămâne salvat ca să apară în lista de deblocare.
 @immutable
 class BlockedMember {
@@ -108,21 +104,21 @@ enum CommunityStep {
   /// A spus că are sub 16 ani: tabul e închis.
   closed,
 
-  /// Explicația, regulile și alegerea zonei (locația aproximativă sau orașul).
-  zone,
+  /// O singură dată: grupul localității din profil, ce află serverul, regulile și „Intră în grup”.
+  intro,
 
   /// Chatul grupului.
   chat,
 }
 
-/// Ce ține telefonul despre Comunitate (`community.json`): răspunsul despre vârstă, zona,
-/// regulile acceptate, oamenii blocați și mesajele raportate. Coordonatele nu sunt aici.
+/// Ce ține telefonul despre Comunitate (`community.json`): răspunsul despre vârstă, dacă a intrat
+/// în grup, regulile acceptate, oamenii blocați și mesajele raportate. Zona vine din localitatea
+/// profilului, pe server; coordonatele nu sunt nicăieri.
 @immutable
 class CommunitySettings {
   const CommunitySettings({
     this.age = AgeAnswer.unanswered,
-    this.zone,
-    this.zoneSource,
+    this.joined = false,
     this.rulesAccepted,
     this.blocked = const [],
     this.reported = const {},
@@ -133,10 +129,9 @@ class CommunitySettings {
   static const CommunitySettings initial = CommunitySettings();
 
   final AgeAnswer age;
-  final ZoneCode? zone;
 
-  /// `null` când [zone] e `null`.
-  final ZoneSource? zoneSource;
+  /// A trecut de ecranul „Grupul localității tale” („Intră în grup”).
+  final bool joined;
 
   /// Versiunea regulilor acceptate; `null` dacă nu le-a acceptat încă.
   final int? rulesAccepted;
@@ -159,7 +154,7 @@ class CommunitySettings {
   CommunityStep get step => switch (age) {
     AgeAnswer.unanswered => CommunityStep.age,
     AgeAnswer.under16 => CommunityStep.closed,
-    AgeAnswer.from16to17 || AgeAnswer.atLeast18 => zone == null ? CommunityStep.zone : CommunityStep.chat,
+    AgeAnswer.from16to17 || AgeAnswer.atLeast18 => joined ? CommunityStep.chat : CommunityStep.intro,
   };
 
   /// Poate scrie în grup: are 16+ și a acceptat regulile în versiunea curentă.
@@ -179,10 +174,8 @@ class CommunitySettings {
 
   CommunitySettings dismissResetNotice() => _copy(resetNotice: false);
 
-  CommunitySettings withZone(ZoneCode code, ZoneSource source) => _copy(zone: code, zoneSource: source);
-
-  /// „Oprește locația”: zona se uită, iar Comunitatea revine la alegerea zonei.
-  CommunitySettings withoutZone() => _copy(clearZone: true);
+  /// „Intră în grup”.
+  CommunitySettings join() => _copy(joined: true);
 
   CommunitySettings acceptRules() => _copy(rulesAccepted: CommunityRules.version);
 
@@ -202,9 +195,7 @@ class CommunitySettings {
 
   CommunitySettings _copy({
     AgeAnswer? age,
-    ZoneCode? zone,
-    ZoneSource? zoneSource,
-    bool clearZone = false,
+    bool? joined,
     int? rulesAccepted,
     List<BlockedMember>? blocked,
     Set<String>? reported,
@@ -212,8 +203,7 @@ class CommunitySettings {
     bool? resetNotice,
   }) => CommunitySettings(
     age: age ?? this.age,
-    zone: clearZone ? null : zone ?? this.zone,
-    zoneSource: clearZone ? null : zoneSource ?? this.zoneSource,
+    joined: joined ?? this.joined,
     rulesAccepted: rulesAccepted ?? this.rulesAccepted,
     blocked: blocked ?? this.blocked,
     reported: reported ?? this.reported,
@@ -225,8 +215,7 @@ class CommunitySettings {
   bool operator ==(Object other) =>
       other is CommunitySettings &&
       other.age == age &&
-      other.zone == zone &&
-      other.zoneSource == zoneSource &&
+      other.joined == joined &&
       other.rulesAccepted == rulesAccepted &&
       listEquals(other.blocked, blocked) &&
       setEquals(other.reported, reported) &&
@@ -236,8 +225,7 @@ class CommunitySettings {
   @override
   int get hashCode => Object.hash(
     age,
-    zone,
-    zoneSource,
+    joined,
     rulesAccepted,
     Object.hashAll(blocked),
     Object.hashAllUnordered(reported),

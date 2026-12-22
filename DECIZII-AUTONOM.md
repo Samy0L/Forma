@@ -396,6 +396,46 @@ Se poate inversa ușor, dacă vrei varianta mai largă.
    - Corectura începută pe telefon așteaptă noul răspuns, chiar dacă profilul spune încă „sub 16”.
 6. **Trecerea de la 16–17 la 18+ după 2 ani** se calculează și pe telefon, la citirea profilului, la fel ca `public.current_age_group`.
 
+#### D2. Grupul vine din localitatea profilului
+
+1. **Zona e cea a localității din profil**, adusă de `my_community()`: comuna, orașul sau, în București, sectorul.
+   - Au dispărut codul de zonă (geohash), lista „Aleg orașul”, potrivirea zonelor și `currentZone()`.
+   - Locația telefonului mai servește doar pentru „Lângă tine” din foaia de localitate. Excepția se numește acum `LocationException`.
+2. **Ecranul „Grupul localității tale” apare o singură dată**, după vârstă. Conține:
+   - localitatea și numărul de membri;
+   - trei note: grupul e al localității din profil, fără locația telefonului; ceilalți văd doar numele scurt și avatarul; pozele nu apar;
+   - regulile;
+   - butoanele „Intră în grup” și „Schimbă localitatea”. Al doilea apare doar cu cont, pentru că fără server nu există profil.
+3. **Stările ecranului:**
+   - fără grupuri în zonă: mesajul „Încă nu există un grup pentru localitatea ta.”, fără „Intră în grup”, până la pasul 11;
+   - grupul nu se încarcă (fără internet sau fără acces): mesajul și „Încearcă din nou”;
+   - fără server: zona din datele de test (Cluj-Napoca).
+4. **`community.json` trece la schema 4:**
+   - codul de zonă și sursa lui ies din fișier, iar în locul lor rămâne `joined`;
+   - ecranul nou apare o dată și celor care aveau deja o zonă, pentru că s-a schimbat temeiul (profilul, nu locația);
+   - regulile acceptate rămân.
+5. **Numele grupurilor:**
+   - grupul zonei poartă numele ei: „Cluj-Napoca” sau „Sectorul 3”;
+   - celelalte se numesc „Începători” și „Antrenament acasă”;
+   - antetul arată „București · Sectorul 3” în sectoare.
+6. **Foaia ⓘ:**
+   - primul rând e „Localitatea: Cluj-Napoca”, cu numărul de membri și „Schimbă” (doar cu cont);
+   - „Schimbă zona” și „Oprește locația” au dispărut.
+7. **Limita de 30 de zile pe telefon**: `LocalityChangeRule` urmează aceeași regulă ca serverul.
+   - Dacă localitatea s-a schimbat de curând, înaintea căutării apare foaia cu data: „Poți schimba localitatea din nou de pe 12 ianuarie 2027.”, plus de ce există limita.
+   - Dacă serverul refuză totuși (`locality_change_too_soon`), apare aceeași foaie, cu data trimisă de server.
+   - În foaia de căutare, subtitlul amintește limita.
+   - Fluxul e același în Profil și în Comunitate.
+8. **„Văzut” și insigna Mentor au ieșit din chat.**
+   - Sub mesajele tale rămâne doar ora.
+   - Insigna rămâne doar în galeria de componente, până se hotărăsc criteriile.
+9. **Teste:** testele vechi pentru coduri de zonă și alegerea orașului au fost înlocuite cu teste pentru:
+   - ecranul unic și starea fără grupuri;
+   - starea fără internet;
+   - schimbarea localității, inclusiv limita afișată și refuzul serverului;
+   - migrarea la schema 4 și răspunsul `my_community` (cu sectoarele);
+   - regula de 30 de zile.
+
 ## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
 
 În planul aprobat, pasul 10 e „Comunitatea pe server”, inclusiv ștergerea automată, după cel mult 90 de zile, a mesajelor raportate aflate în moderare. Nu e nevoie de design nou: ecranele Comunității există din Etapa 4. Excepție poate face sugestia de localitate, vezi întrebarea 1.

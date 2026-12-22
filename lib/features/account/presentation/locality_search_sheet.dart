@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../../core/device/approximate_location.dart';
 import '../../../core/theme/theme.dart';
@@ -32,16 +33,38 @@ String localityDetail(AppLocalizations l10n, Locality locality) {
 /// Alegerea localității din lista oficială (ContNou › Localitate, Profil › Localitate). Designul
 /// arată doar câmpul: căutarea se face într-o foaie, ca rezultatele să aibă loc deasupra tastaturii.
 /// Primul rând propune localitățile din apropiere, calculate pe telefon din locația aproximativă.
-Future<Locality?> showLocalitySearch(BuildContext context, AccountRepository repository) =>
+/// Cu [change] (schimbarea din Profil sau din Comunitate), subtitlul amintește limita de 30 de zile.
+Future<Locality?> showLocalitySearch(BuildContext context, AccountRepository repository, {bool change = false}) =>
     showAppBottomSheet<Locality>(
       context: context,
-      builder: (context) => LocalitySearchSheet(repository: repository),
+      builder: (context) => LocalitySearchSheet(repository: repository, change: change),
     );
 
+/// Localitatea s-a schimbat în ultimele 30 de zile: data de la care se poate schimba din nou.
+Future<void> showLocalityLocked(BuildContext context, DateTime until) => showAppBottomSheet<void>(
+  context: context,
+  builder: (context) {
+    final l10n = AppLocalizations.of(context);
+    final date = DateFormat.yMMMMd(l10n.localeName).format(until);
+    return AppBottomSheet(
+      title: l10n.localityTitle,
+      subtitle: l10n.localityLockedUntil(date),
+      footer: PrimaryButton.centered(label: l10n.actionDone, onPressed: () => Navigator.of(context).pop()),
+      child: Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.s16),
+        child: InlineNote(icon: AppIcons.info, style: InlineNoteStyle.body, text: l10n.localityChangeRule),
+      ),
+    );
+  },
+);
+
 class LocalitySearchSheet extends ConsumerStatefulWidget {
-  const LocalitySearchSheet({super.key, required this.repository});
+  const LocalitySearchSheet({super.key, required this.repository, this.change = false});
 
   final AccountRepository repository;
+
+  /// Schimbarea localității din profil (nu alegerea de la ContNou).
+  final bool change;
 
   /// Pauza de după ultima literă, înainte de căutare.
   static const Duration debounce = Duration(milliseconds: 300);
@@ -141,8 +164,8 @@ class _LocalitySearchSheetState extends ConsumerState<LocalitySearchSheet> {
         _nearbyResults = nearby;
         _nearby = nearby.isEmpty ? _Nearby.failed : _Nearby.done;
       });
-    } on ZoneLookupException catch (e) {
-      _setNearby(e.failure == ZoneLookupFailure.serviceOff ? _Nearby.serviceOff : _Nearby.failed);
+    } on LocationException catch (e) {
+      _setNearby(e.failure == LocationFailure.serviceOff ? _Nearby.serviceOff : _Nearby.failed);
     } on Object {
       _setNearby(_Nearby.failed);
     }
@@ -266,7 +289,7 @@ class _LocalitySearchSheetState extends ConsumerState<LocalitySearchSheet> {
       padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
       child: AppBottomSheet(
         title: l10n.localityTitle,
-        subtitle: l10n.localitySubtitle,
+        subtitle: widget.change ? l10n.localitySubtitleChange : l10n.localitySubtitle,
         // Flexibil (copil direct al coloanei foii): pe un ecran mic, cu text mărit, lista se derulează
         // în spațiul rămas, iar foaia nu iese din ecran.
         child: Flexible(

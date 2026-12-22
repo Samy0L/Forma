@@ -8,7 +8,6 @@ import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
-import 'package:forma/features/community/domain/zone_code.dart';
 import 'package:forma/features/community/presentation/community_providers.dart';
 import 'package:forma/features/photos/data/photo_key_store.dart';
 import 'package:forma/features/photos/domain/photo_schedule.dart';
@@ -64,10 +63,7 @@ void main() {
     expect(c.read(initialLocationProvider), AppRoutes.welcome);
     expect(c.read(dataLossNoticeProvider).take(), isTrue);
     expect(c.read(dataLossNoticeProvider).take(), isFalse, reason: 'o singură dată');
-    expect(
-      dir.listSync().map((f) => f.uri.pathSegments.last),
-      [startsWith('plan.corrupt-')],
-    );
+    expect(dir.listSync().map((f) => f.uri.pathSegments.last), [startsWith('plan.corrupt-')]);
 
     // La pornirea următoare copia nu mai e citită: fără mesaj.
     final next = await start();
@@ -101,23 +97,21 @@ void main() {
     expect(dir.listSync().map((f) => f.uri.pathSegments.last), contains(startsWith('history.corrupt-')));
   });
 
-  test('setările Comunității se păstrează între porniri, fără coordonate în fișier', () async {
+  test('setările Comunității se păstrează între porniri, fără zonă în fișier', () async {
     final first = await start();
     final community = first.read(communitySettingsProvider.notifier);
     await community.answerAge(AgeAnswer.atLeast18);
-    await community.setZone(ZoneCode.fromPosition(46.7784, 23.6175), ZoneSource.location);
+    await community.join();
     await community.acceptRules();
     await community.block(CommunityTestData.radu);
 
     final c = await start();
     final settings = c.read(communitySettingsProvider);
     expect(settings.step, CommunityStep.chat);
-    expect(settings.zone, ZoneCode.parse('u82f1'));
     expect(settings.canPost, isTrue);
     expect(settings.blockedIds, {'radu'});
     final text = await File('${dir.path}${Platform.pathSeparator}community.json').readAsString();
-    expect(text, isNot(contains('46.7')));
-    expect(text, isNot(contains('23.6')));
+    expect(text, isNot(contains('zone')));
   });
 
   test(

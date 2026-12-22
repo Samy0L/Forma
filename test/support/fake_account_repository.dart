@@ -40,6 +40,9 @@ class FakeAccountRepository implements AccountRepository {
   /// Următoarea operație eșuează cu această eroare.
   AccountFailure? failNext;
 
+  /// Ca [failNext], cu toată excepția (de ex. data de la `locality_change_too_soon`).
+  AccountException? failNextException;
+
   /// Ce întoarce crearea contului.
   SignUpOutcome signUpOutcome = SignUpOutcome.confirmationSent;
 
@@ -60,7 +63,10 @@ class FakeAccountRepository implements AccountRepository {
 
   void _maybeFail() {
     final failure = failNext;
+    final exception = failNextException;
     failNext = null;
+    failNextException = null;
+    if (exception != null) throw exception;
     if (failure != null) throw AccountException(failure);
   }
 

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/backend/backend.dart';
 import '../../../core/time/clock.dart';
 import '../../account/data/account_repository.dart';
 import '../../account/domain/account_models.dart';
@@ -12,11 +13,14 @@ import '../data/community_directory.dart';
 import '../data/community_settings_repository.dart';
 import '../domain/community.dart';
 import '../domain/community_settings.dart';
-import '../domain/zone_code.dart';
 
 final chatRepositoryProvider = Provider<ChatRepository>((ref) => InMemoryChatRepository(now: ref.read(clockProvider)));
 
-final communityDirectoryProvider = Provider<CommunityDirectory>((ref) => TestCommunityDirectory());
+/// Cu server, comunitatea din profil (`my_community`); fără, cea din datele de test.
+final communityDirectoryProvider = Provider<CommunityDirectory>((ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return client == null ? TestCommunityDirectory() : SupabaseCommunityDirectory(client);
+});
 
 final communitySettingsRepositoryProvider = Provider<CommunitySettingsRepository>(
   (ref) => InMemoryCommunitySettingsRepository(),
@@ -94,11 +98,8 @@ class CommunitySettingsController extends Notifier<CommunitySettings> {
   /// Anunțul resetării a fost văzut.
   Future<void> dismissResetNotice() => _set(state.dismissResetNotice());
 
-  /// Zona din locația aproximativă (coordonatele devin cod imediat) sau din lista de orașe.
-  Future<void> setZone(ZoneCode code, ZoneSource source) => _set(state.withZone(code, source));
-
-  /// „Oprește locația”.
-  Future<void> clearZone() => _set(state.withoutZone());
+  /// „Intră în grup”, de pe ecranul „Grupul localității tale”.
+  Future<void> join() => _set(state.join());
 
   Future<void> acceptRules() => _set(state.acceptRules());
 
@@ -125,11 +126,11 @@ final communitySettingsProvider = NotifierProvider<CommunitySettingsController, 
   CommunitySettingsController.new,
 );
 
-/// Comunitatea zonei salvate; `null` fără zonă sau dacă zona nu are încă o comunitate.
+/// Comunitatea localității din profil; `null` fără acces (vezi [CommunityDirectory.mine]). Se
+/// reîncarcă după o schimbare a localității sau a categoriei de vârstă.
 final communityZoneProvider = FutureProvider<CommunityZone?>((ref) async {
-  final code = ref.watch(communitySettingsProvider.select((s) => s.zone));
-  if (code == null) return null;
-  return ref.watch(communityDirectoryProvider).zoneFor(code);
+  ref.watch(accountProfileProvider.select((p) => (p.value?.locality.siruta, p.value?.ageGroup)));
+  return ref.watch(communityDirectoryProvider).mine();
 });
 
 /// Toate mesajele grupului, așa cum vin de la depozit.

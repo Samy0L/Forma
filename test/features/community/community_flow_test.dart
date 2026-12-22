@@ -4,10 +4,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/router.dart';
-import 'package:forma/core/device/approximate_location.dart';
 import 'package:forma/features/account/domain/account_models.dart';
+import 'package:forma/features/account/presentation/locality_search_sheet.dart';
+import 'package:forma/features/community/data/community_directory.dart';
+import 'package:forma/features/community/data/community_test_data.dart';
+import 'package:forma/features/community/domain/community.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
-import 'package:forma/features/community/domain/zone_code.dart';
 import 'package:forma/features/community/presentation/community_providers.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/today/presentation/today_screen.dart';
@@ -21,13 +23,7 @@ import '../../support/workout_fixtures.dart';
 void main() {
   // Fonturile reale: cu fontul de test, conversația nu mai încape și lista nu o construiește.
   setUpAll(loadAppFonts);
-  final marasti = ZoneCode.parse('u82f1');
-  final inChat = CommunitySettings(
-    age: AgeAnswer.atLeast18,
-    zone: marasti,
-    zoneSource: ZoneSource.location,
-    rulesAccepted: CommunityRules.version,
-  );
+  const inChat = CommunitySettings(age: AgeAnswer.atLeast18, joined: true, rulesAccepted: CommunityRules.version);
 
   Future<ProviderContainer> open(
     WidgetTester tester, {
@@ -62,7 +58,7 @@ void main() {
       expect(find.textContaining('16'), findsNothing, reason: 'pragul nu se afișează');
       await pickYear(tester, 1995);
       expect(settings(c).age, AgeAnswer.atLeast18);
-      expect(find.text('Folosește locația aproximativă'), findsOneWidget);
+      expect(find.text('Intră în grup'), findsOneWidget);
       expect(find.text('Regulile grupului'), findsOneWidget);
     });
 
@@ -125,54 +121,135 @@ void main() {
     });
   });
 
-  group('zona', () {
+  group('grupul localității', () {
     const adult = CommunitySettings(age: AgeAnswer.atLeast18);
 
-    testWidgets('locația aproximativă: dialogul abia după buton, apoi chatul zonei', (tester) async {
+    FakeAccountRepository signedIn({DateTime? localityChangedAt}) {
+      final account = FakeAccountRepository()
+        ..emitUser(const AccountUser(id: 'u1', email: 'andrei@exemplu.ro', emailConfirmed: true));
+      final p = account.profile;
+      account.profile = AccountProfile(
+        firstName: p.firstName,
+        lastName: p.lastName,
+        phone: p.phone,
+        email: p.email,
+        locality: p.locality,
+        avatar: p.avatar,
+        memberSince: DateTime(2026, 10, 1),
+        ageGroup: AgeGroup.atLeast18,
+        localityChangedAt: localityChangedAt,
+      );
+      addTearDown(account.dispose);
+      return account;
+    }
+
+    testWidgets('o singură dată: localitatea, ce văd ceilalți, regulile, apoi „Intră în grup”', (tester) async {
       final services = TestServices();
       final c = await open(tester, community: adult, services: services);
-      expect(services.location.requests, 0);
-      await tapVisible(tester, find.text('Folosește locația aproximativă'));
-      expect(services.location.requests, 1);
-      expect(settings(c).zone, marasti);
-      expect(settings(c).zoneSource, ZoneSource.location);
-      expect(find.textContaining('Cluj-Napoca · Mărăști', findRichText: true), findsOneWidget);
+      expect(find.text('GRUPUL LOCALITĂȚII TALE'), findsOneWidget);
+      expect(find.text('Cluj-Napoca'), findsOneWidget);
+      expect(find.text('128 de membri'), findsOneWidget);
+      expect(find.textContaining('Nu folosim locația telefonului'), findsOneWidget);
+      expect(find.textContaining('niciodată emailul sau telefonul'), findsOneWidget);
+      expect(find.text('Regulile grupului'), findsOneWidget);
+      expect(find.text('Schimbă localitatea'), findsNothing, reason: 'fără server nu există profil');
+
+      await tapVisible(tester, find.text('Intră în grup'));
+      expect(settings(c).joined, isTrue);
+      expect(services.location.requests, 0, reason: 'locația telefonului nu se mai folosește');
+      expect(find.textContaining('Cluj-Napoca  · 128 de membri', findRichText: true), findsOneWidget);
+      expect(find.text('Grupul localității din profilul tău.'), findsOneWidget);
       expect(find.textContaining('Grup moderat.', findRichText: true), findsOneWidget);
     });
 
-    testWidgets('locația refuzată: Setările sau orașul ales din listă', (tester) async {
-      final services = TestServices();
-      services.location.status = LocationAccess.blocked;
-      final c = await open(tester, community: adult, services: services);
-      await tapVisible(tester, find.text('Folosește locația aproximativă'));
-      expect(find.textContaining('Locația e oprită pentru Forma'), findsOneWidget);
-      await tapVisible(tester, find.text('Deschide Setările'));
-      expect(services.location.settingsOpened, 1);
+    testWidgets('fără grupuri în zonă: mesajul sincer, fără „Intră în grup”', (tester) async {
+      final directory = TestCommunityDirectory(
+        const CommunityZone(id: 'x', city: 'București', district: 'Sectorul 3', members: 4, groups: []),
+      );
+      await pumpForma(
+        tester,
+        route: AppRoutes.community,
+        savedPlan: designSavedPlan(),
+        community: inChat,
+        communityDirectory: directory,
+      );
+      expect(find.text('București · Sectorul 3'), findsOneWidget);
+      expect(find.text('Încă nu există un grup pentru localitatea ta.'), findsOneWidget);
+      expect(find.text('Intră în grup'), findsNothing);
+    });
 
-      await tapVisible(tester, find.text('Aleg orașul'));
-      await tester.tap(find.text('București · Universitate'));
+    testWidgets('fără internet: mesajul și „Încearcă din nou”', (tester) async {
+      final directory = TestCommunityDirectory(null);
+      await pumpForma(
+        tester,
+        route: AppRoutes.community,
+        savedPlan: designSavedPlan(),
+        community: adult,
+        communityDirectory: directory,
+      );
+      expect(find.textContaining('Nu am putut încărca grupul'), findsOneWidget);
+      directory.zone = CommunityTestData.zone;
+      await tapVisible(tester, find.text('Încearcă din nou'));
+      expect(find.text('Intră în grup'), findsOneWidget);
+    });
+
+    testWidgets('cu cont: „Schimbă localitatea” salvează în profil, cu limita de 30 de zile', (tester) async {
+      final account = signedIn();
+      await pumpForma(
+        tester,
+        route: AppRoutes.community,
+        savedPlan: designSavedPlan(),
+        community: adult,
+        accountRepository: account,
+      );
+      await tapVisible(tester, find.text('Schimbă localitatea'));
+      expect(find.text('Stabilește grupul tău din Comunitate. Se poate schimba o dată la 30 de zile.'), findsOneWidget);
+      await tester.enterText(find.byType(EditableText), 'Flor');
+      await tester.pump(LocalitySearchSheet.debounce);
       await tester.pumpAndSettle();
-      expect(settings(c).zoneSource, ZoneSource.manual);
-      expect(find.textContaining('București · Universitate  · 342 de membri', findRichText: true), findsOneWidget);
+      await tester.tap(find.text('Florești'));
+      await tester.pumpAndSettle();
+      expect(account.profile.locality.siruta, 57706);
+      expect(find.byType(LocalitySearchSheet), findsNothing);
     });
 
-    testWidgets('departe de orice grup: spune sincer și oferă lista', (tester) async {
-      final services = TestServices();
-      services.location.zone = ZoneCode.fromPosition(45.7983, 24.1256);
-      final c = await open(tester, community: adult, services: services);
-      await tapVisible(tester, find.text('Folosește locația aproximativă'));
-      expect(find.textContaining('Încă nu există un grup în zona ta'), findsOneWidget);
-      expect(settings(c).zone, isNull);
+    testWidgets('schimbată acum 5 zile: foaia arată data de la care se poate schimba din nou', (tester) async {
+      final account = signedIn(localityChangedAt: DateTime(2026, 12, 13, 10));
+      await pumpForma(
+        tester,
+        route: AppRoutes.community,
+        savedPlan: designSavedPlan(),
+        community: inChat,
+        accountRepository: account,
+      );
+      await tester.tap(find.bySemanticsLabel('Detalii grup'));
+      await tester.pumpAndSettle();
+      expect(find.text('Localitatea: Cluj-Napoca'), findsOneWidget);
+      await tester.tap(find.text('Schimbă'));
+      await tester.pumpAndSettle();
+      expect(find.text('Poți schimba localitatea din nou de pe 12 ianuarie 2027.'), findsOneWidget);
+      expect(find.byType(LocalitySearchSheet), findsNothing);
+      expect(account.calls, isNot(contains('updateProfile')));
     });
 
-    testWidgets('localizarea telefonului oprită', (tester) async {
-      final services = TestServices();
-      services.location
-        ..zone = null
-        ..failure = ZoneLookupFailure.serviceOff;
-      await open(tester, community: adult, services: services);
-      await tapVisible(tester, find.text('Folosește locația aproximativă'));
-      expect(find.textContaining('Localizarea telefonului e oprită'), findsOneWidget);
+    testWidgets('serverul refuză schimbarea: aceeași foaie, cu data de la server', (tester) async {
+      final account = signedIn();
+      await pumpForma(
+        tester,
+        route: AppRoutes.community,
+        savedPlan: designSavedPlan(),
+        community: adult,
+        accountRepository: account,
+      );
+      await tapVisible(tester, find.text('Schimbă localitatea'));
+      await tester.enterText(find.byType(EditableText), 'Flor');
+      await tester.pump(LocalitySearchSheet.debounce);
+      await tester.pumpAndSettle();
+      account.failNextException = AccountException(AccountFailure.localityTooSoon, null, DateTime(2027, 1, 3, 12));
+      await tester.tap(find.text('Florești'));
+      await tester.pumpAndSettle();
+      expect(find.text('Poți schimba localitatea din nou de pe 3 ianuarie 2027.'), findsOneWidget);
+      expect(account.profile.locality.siruta, 54984);
     });
   });
 
@@ -180,18 +257,17 @@ void main() {
     testWidgets('conversația din design', (tester) async {
       await open(tester, community: inChat);
       expect(find.text('COMUNITATE'), findsOneWidget);
-      expect(find.text('MENTOR'), findsOneWidget);
-      expect(find.text('08:24 · Văzut'), findsOneWidget);
+      expect(find.text('MENTOR'), findsNothing, reason: 'insigna rămâne ascunsă până la criterii');
+      expect(find.text('08:24'), findsOneWidget);
+      expect(find.textContaining('Văzut'), findsNothing);
+      expect(find.text('Începători'), findsOneWidget);
       expect(find.text('Mara a terminat Corp întreg A'), findsOneWidget);
       expect(find.text('6 exerciții · 2 recorduri noi'), findsOneWidget);
       expect(find.text('Bravo · 12'), findsOneWidget);
     });
 
     testWidgets('primul mesaj cere regulile; după acceptare, mesajul apare', (tester) async {
-      final c = await open(
-        tester,
-        community: CommunitySettings(age: AgeAnswer.atLeast18, zone: marasti, zoneSource: ZoneSource.manual),
-      );
+      final c = await open(tester, community: const CommunitySettings(age: AgeAnswer.atLeast18, joined: true));
       final send = find.bySemanticsLabel('Trimite');
       await tester.enterText(find.byType(EditableText), '  Vin și eu sâmbătă!  ');
       await tester.pumpAndSettle();
@@ -212,10 +288,7 @@ void main() {
     });
 
     testWidgets('regulile refuzate: mesajul nu pleacă', (tester) async {
-      await open(
-        tester,
-        community: CommunitySettings(age: AgeAnswer.atLeast18, zone: marasti, zoneSource: ZoneSource.manual),
-      );
+      await open(tester, community: const CommunitySettings(age: AgeAnswer.atLeast18, joined: true));
       await tester.enterText(find.byType(EditableText), 'Salut');
       await tester.pumpAndSettle();
       await tester.tap(find.bySemanticsLabel('Trimite'));
@@ -258,7 +331,7 @@ void main() {
       expect(find.text('Ioana M.'), findsNothing);
       expect(settings(c).blockedIds, {'ioana'});
 
-      await tester.tap(find.bySemanticsLabel('Detalii grup și setări locație'));
+      await tester.tap(find.bySemanticsLabel('Detalii grup'));
       await tester.pumpAndSettle();
       expect(find.text('Ioana M.'), findsOneWidget, reason: 'în rândul „Persoane blocate”');
       await tester.tap(find.text('Persoane blocate'));
@@ -308,7 +381,7 @@ void main() {
       expect(find.textContaining('Fără poze, fără locație.'), findsOneWidget);
       expect(find.text('Ai terminat Corp întreg B'), findsOneWidget);
       expect(find.text('1 exercițiu · 1 record nou'), findsOneWidget);
-      await tester.tap(find.text('Partajează în Mărăști'));
+      await tester.tap(find.text('Partajează în Cluj-Napoca'));
       await tester.pumpAndSettle();
       expect(find.text('Ai terminat Corp întreg B'), findsOneWidget);
       expect(find.text('Bravo · 0'), findsOneWidget);
@@ -322,14 +395,13 @@ void main() {
       expect(find.textContaining('Partajează în'), findsNothing);
     });
 
-    testWidgets('„Oprește locația” uită zona și revine la explicație', (tester) async {
-      final c = await open(tester, community: inChat);
-      await tester.tap(find.bySemanticsLabel('Detalii grup și setări locație'));
+    testWidgets('ⓘ fără server: localitatea, fără „Schimbă”', (tester) async {
+      await open(tester, community: inChat);
+      await tester.tap(find.bySemanticsLabel('Detalii grup'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Oprește locația'));
-      await tester.pumpAndSettle();
-      expect(settings(c).zone, isNull);
-      expect(find.text('Folosește locația aproximativă'), findsOneWidget);
+      expect(find.text('Localitatea: Cluj-Napoca'), findsOneWidget);
+      expect(find.text('Schimbă'), findsNothing);
+      expect(find.text('Oprește locația'), findsNothing);
     });
 
     testWidgets('cu tastatura deschisă, bara de taburi se ascunde', (tester) async {

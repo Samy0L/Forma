@@ -7,7 +7,6 @@ import 'package:forma/features/community/data/community_settings_repository.dart
 import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/domain/community.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
-import 'package:forma/features/community/domain/zone_code.dart';
 import 'package:forma/features/community/presentation/community_providers.dart';
 
 void main() {
@@ -42,7 +41,7 @@ void main() {
     final controller = c.read(communitySettingsProvider.notifier);
     await controller.answerAge(AgeAnswer.atLeast18);
     expect((await saved.load())?.age, AgeAnswer.atLeast18);
-    await controller.setZone(ZoneCode.parse('u82f1'), ZoneSource.manual);
+    await controller.join();
     await controller.acceptRules();
     expect(await saved.load(), c.read(communitySettingsProvider));
     expect(c.read(communitySettingsProvider).step, CommunityStep.chat);
@@ -108,13 +107,12 @@ void main() {
     );
   });
 
-  test('zona salvată dă comunitatea ei; fără zonă, nimic', () async {
+  test('fără server, comunitatea vine din datele de test, indiferent de „Intră în grup”', () async {
     final c = start();
-    expect(await c.read(communityZoneProvider.future), isNull);
-    await c.read(communitySettingsProvider.notifier).setZone(ZoneCode.parse('u82f1'), ZoneSource.location);
-    expect((await c.read(communityZoneProvider.future))?.district, 'Mărăști');
-    await c.read(communitySettingsProvider.notifier).clearZone();
-    expect(await c.read(communityZoneProvider.future), isNull);
+    expect(await c.read(communityZoneProvider.future), CommunityTestData.zone);
+    await c.read(communitySettingsProvider.notifier).join();
+    expect(c.read(communitySettingsProvider).joined, isTrue);
+    expect(await c.read(communityZoneProvider.future), CommunityTestData.zone);
   });
 
   test('o scriere eșuată nu anulează schimbarea', () async {

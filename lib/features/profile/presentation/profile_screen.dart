@@ -19,7 +19,7 @@ import '../../account/domain/avatars.dart';
 import '../../account/presentation/account_providers.dart';
 import '../../account/presentation/account_widgets.dart';
 import '../../account/presentation/avatar_view.dart';
-import '../../account/presentation/locality_search_sheet.dart';
+import '../../account/presentation/locality_change.dart';
 import '../../calendar/presentation/calendar_controller.dart';
 import '../../community/presentation/community_providers.dart';
 import '../../community/presentation/community_sheets.dart';
@@ -84,7 +84,7 @@ class ProfileScreen extends ConsumerWidget {
           label: l10n.profileLocality,
           value: profile.locality.name,
           trailing: chevron,
-          onTap: () => unawaited(_changeLocality(context, ref, profile)),
+          onTap: () => unawaited(changeProfileLocality(context, ref)),
         ),
         _ProfileRow(label: l10n.profileAvatar, trailing: chevron, onTap: () => context.push(AppRoutes.profileAvatar)),
       ] else if (user == null && accounts) ...[
@@ -405,34 +405,6 @@ class _ProfileRow extends StatelessWidget {
       builder: (context, pressed) => row(pressed),
     );
   }
-}
-
-Future<void> _changeLocality(BuildContext context, WidgetRef ref, AccountProfile profile) async {
-  final repository = ref.read(accountRepositoryProvider);
-  if (repository == null) return;
-  final locality = await showLocalitySearch(context, repository);
-  if (locality == null || locality.siruta == profile.locality.siruta) return;
-  try {
-    await repository.updateProfile(localitySiruta: locality.siruta);
-  } on Object catch (error) {
-    if (context.mounted) _showError(context, error);
-    return;
-  }
-  ref.invalidate(accountProfileProvider);
-}
-
-void _showError(BuildContext context, Object error) {
-  final l10n = AppLocalizations.of(context);
-  unawaited(
-    showAppBottomSheet<void>(
-      context: context,
-      builder: (context) => AppBottomSheet(
-        title: l10n.accountFailureUnknown.split('.').first,
-        subtitle: accountErrorText(l10n, error),
-        child: const SizedBox(height: AppSpacing.s8),
-      ),
-    ),
-  );
 }
 
 /// „Deconectează-te”: întâi întrebarea „Ștergi datele de antrenament de pe acest telefon?”

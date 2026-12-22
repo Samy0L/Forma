@@ -7,10 +7,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/presentation/account_providers.dart';
+import '../../account/presentation/locality_change.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../domain/community.dart';
-import '../domain/community_settings.dart';
 import '../domain/workout_share.dart';
 import 'community_l10n.dart';
 import 'community_providers.dart';
@@ -66,7 +67,7 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
     final title = share?.log.session.label(l10n);
     final ok = await showShareWorkoutSheet(
       context,
-      groupName: _group.name,
+      groupName: groupName(l10n, widget.zone, _group),
       title: title == null ? null : l10n.communityYouFinished(title),
       subtitle: share == null ? null : activitySubtitle(l10n, exercises: share.exercises, records: share.records),
     );
@@ -97,15 +98,17 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
 
   Future<void> _info() async {
     final settings = ref.read(communitySettingsProvider);
-    final action = await showCommunityInfo(context, zone: widget.zone, settings: settings);
+    final action = await showCommunityInfo(
+      context,
+      zone: widget.zone,
+      settings: settings,
+      canChangeLocality: ref.read(accountsAvailableProvider),
+    );
     if (!mounted) return;
     final controller = ref.read(communitySettingsProvider.notifier);
     switch (action) {
-      case CommunityInfoAction.changeZone:
-        final zones = await ref.read(communityDirectoryProvider).choices();
-        if (!mounted) return;
-        final zone = await showCityPicker(context, zones: zones, current: widget.zone.code);
-        if (zone != null) await controller.setZone(zone.code, ZoneSource.manual);
+      case CommunityInfoAction.changeLocality:
+        await changeProfileLocality(context, ref);
       case CommunityInfoAction.rules:
         await showRulesSheet(context);
       case CommunityInfoAction.blocked:
@@ -114,8 +117,6 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
           blocked: () => ref.read(communitySettingsProvider).blocked,
           onUnblock: (member) => controller.unblock(member.id),
         );
-      case CommunityInfoAction.stopLocation:
-        await controller.clearZone();
       case null:
         return;
     }
@@ -153,11 +154,7 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
                     ),
                     const SizedBox(height: AppSpacing.s12 - _pillsExtra),
                   ],
-                  _GroupPills(
-                    groups: widget.zone.groups,
-                    selected: group.id,
-                    onSelected: (id) => setState(() => _groupId = id),
-                  ),
+                  _GroupPills(zone: widget.zone, selected: group.id, onSelected: (id) => setState(() => _groupId = id)),
                   if (!compact)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(
@@ -226,7 +223,7 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
 /// Cât e rândul pastilelor mai înalt decât pastilele (36): zona de atingere are 44.
 const double _pillsExtra = (AppSizes.minTouchTarget - AppSizes.chipMedium) / 2;
 
-/// „COMUNITATE” + ⓘ; „Cluj-Napoca · Mărăști · 128 membri”; „Folosim doar zona aproximativă…”.
+/// „COMUNITATE” + ⓘ; „Cluj-Napoca · 128 membri”; „Grupul localității din profilul tău.”.
 class _Header extends StatelessWidget {
   const _Header({required this.zone, required this.onInfo});
 
@@ -292,15 +289,16 @@ class _Header extends StatelessWidget {
 
 /// Pastilele grupurilor, derulabile pe orizontală (`role="tablist"`).
 class _GroupPills extends StatelessWidget {
-  const _GroupPills({required this.groups, required this.selected, required this.onSelected});
+  const _GroupPills({required this.zone, required this.selected, required this.onSelected});
 
-  final List<CommunityGroup> groups;
+  final CommunityZone zone;
   final String selected;
   final ValueChanged<String> onSelected;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final groups = zone.groups;
     return Semantics(
       label: l10n.communityGroupsLabel,
       container: true,
@@ -313,7 +311,7 @@ class _GroupPills extends StatelessWidget {
           separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.s8),
           itemBuilder: (context, i) => Center(
             child: AppChip(
-              label: groups[i].name,
+              label: groupName(l10n, zone, groups[i]),
               selected: groups[i].id == selected,
               role: AppChipRole.tab,
               onTap: () => onSelected(groups[i].id),
@@ -381,14 +379,13 @@ class _ChatList extends ConsumerWidget {
           child: switch (item) {
             ChatMessage(mine: true) => Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: ChatBubble.outgoing(text: item.text, time: item.seen ? l10n.communitySentSeen(time) : time),
+              child: ChatBubble.outgoing(text: item.text, time: time),
             ),
             ChatMessage() => ChatBubble.incoming(
               author: item.author.name,
               initials: item.author.initials,
               time: time,
               text: item.text,
-              mentorLabel: item.author.mentor ? l10n.communityMentor.toUpperCase() : null,
               onLongPress: () => onReport(item),
             ),
             ActivityPost() => ActivityCard(

@@ -2,10 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/domain/community.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
-import 'package:forma/features/community/domain/zone_code.dart';
 
 void main() {
-  final marasti = ZoneCode.parse('u82f1');
   final designChat = CommunityTestData.seed(CommunityTestData.designGroupId, DateTime(2026, 12, 20, 10));
   List<String> ids(List<ChatItem> items) => [for (final i in items) i.id];
 
@@ -40,7 +38,7 @@ void main() {
       for (final answer in AgeAnswer.values) {
         expect(AgeAnswer.fromGroup(answer.group), answer);
       }
-      expect(const CommunitySettings(age: AgeAnswer.from16to17).step, CommunityStep.zone);
+      expect(const CommunitySettings(age: AgeAnswer.from16to17).step, CommunityStep.intro);
       expect(const CommunitySettings(age: AgeAnswer.from16to17).acceptRules().canPost, isTrue);
     });
   });
@@ -78,22 +76,22 @@ void main() {
       expect(s.canPost, isFalse);
     });
 
-    test('sub 16 ani: tabul rămâne închis, chiar cu zonă și reguli acceptate', () {
-      final s = CommunitySettings.initial.withZone(marasti, ZoneSource.manual).acceptRules().withAge(AgeAnswer.under16);
+    test('sub 16 ani: tabul rămâne închis, chiar după „Intră în grup” și reguli acceptate', () {
+      final s = CommunitySettings.initial.join().acceptRules().withAge(AgeAnswer.under16);
       expect(s.step, CommunityStep.closed);
       expect(s.canPost, isFalse);
     });
 
-    test('16+: urmează zona, apoi chatul', () {
+    test('16+: urmează o dată grupul localității, apoi chatul', () {
       final adult = CommunitySettings.initial.withAge(AgeAnswer.atLeast18);
-      expect(adult.step, CommunityStep.zone);
-      expect(adult.withZone(marasti, ZoneSource.location).step, CommunityStep.chat);
+      expect(adult.step, CommunityStep.intro);
+      expect(adult.join().step, CommunityStep.chat);
     });
   });
 
   group('regulile', () {
     test('se scrie doar după acceptarea regulilor', () {
-      final s = CommunitySettings.initial.withAge(AgeAnswer.atLeast18).withZone(marasti, ZoneSource.location);
+      final s = CommunitySettings.initial.withAge(AgeAnswer.atLeast18).join();
       expect(s.canPost, isFalse);
       expect(s.acceptRules().canPost, isTrue);
       expect(s.acceptRules().rulesAccepted, CommunityRules.version);
@@ -102,25 +100,6 @@ void main() {
     test('regulile acceptate într-o versiune mai veche trebuie acceptate din nou', () {
       const s = CommunitySettings(age: AgeAnswer.atLeast18, rulesAccepted: CommunityRules.version - 1);
       expect(s.canPost, isFalse);
-    });
-  });
-
-  group('zona', () {
-    test('„Oprește locația” uită zona și sursa ei; vârsta și regulile rămân', () {
-      final s = CommunitySettings.initial
-          .withAge(AgeAnswer.atLeast18)
-          .withZone(marasti, ZoneSource.location)
-          .acceptRules()
-          .withoutZone();
-      expect(s.zone, isNull);
-      expect(s.zoneSource, isNull);
-      expect(s.step, CommunityStep.zone);
-      expect(s.canPost, isTrue);
-    });
-
-    test('zona aleasă manual își păstrează sursa', () {
-      final s = CommunitySettings.initial.withZone(marasti, ZoneSource.manual);
-      expect(s.zoneSource, ZoneSource.manual);
     });
   });
 

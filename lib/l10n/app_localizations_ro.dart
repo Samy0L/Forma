@@ -633,11 +633,6 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String communitySentSeen(String time) {
-    return '$time · Văzut';
-  }
-
-  @override
   String communityFinished(String name, String workout) {
     return '$name a terminat $workout';
   }
@@ -2925,7 +2920,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get comparatorTitle => 'Înainte / după';
 
   @override
-  String get communityInfo => 'Detalii grup și setări locație';
+  String get communityInfo => 'Detalii grup';
 
   @override
   String communityZoneName(String city, String district) {
@@ -2945,8 +2940,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get communityApproximateNote =>
-      'Folosim doar zona aproximativă, niciodată locația exactă.';
+  String get communityApproximateNote => 'Grupul localității din profilul tău.';
 
   @override
   String get communityModeratedStrong => 'Grup moderat.';
@@ -3077,47 +3071,62 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get communityIntroLead =>
-      'Antrenează-te alături de oameni din zona ta: întrebări, sfaturi de la mentori și antrenamentele terminate.';
+      'Antrenează-te alături de oameni din localitatea ta: întrebări, sfaturi și antrenamentele terminate.';
 
   @override
   String get communityPrivacyArea =>
-      'Folosim doar zona aproximativă (orașul și cartierul), niciodată locația exactă.';
+      'Grupul e al localității din profil: comuna, orașul sau sectorul. Nu folosim locația telefonului.';
 
   @override
   String get communityPrivacyCode =>
-      'Poziția devine pe loc un cod de zonă de circa 5 km. Coordonatele nu pleacă de pe telefon.';
+      'Ceilalți văd doar numele tău scurt și avatarul, niciodată emailul sau telefonul.';
 
   @override
   String get communityPrivacyPhotos =>
       'Pozele tale de progres nu apar niciodată în comunitate.';
 
   @override
-  String get communityUseLocation => 'Folosește locația aproximativă';
-
-  @override
-  String get communityChooseCity => 'Aleg orașul';
-
-  @override
-  String get communityLocating => 'Se caută zona…';
-
-  @override
-  String get communityLocationBlocked =>
-      'Locația e oprită pentru Forma. O poți porni din Setări sau poți alege orașul.';
-
-  @override
-  String get communityLocationServiceOff =>
-      'Localizarea telefonului e oprită. Pornește-o din setările telefonului sau alege orașul.';
-
-  @override
-  String get communityLocationFailed =>
-      'Nu am putut afla zona. Încearcă din nou sau alege orașul.';
-
-  @override
   String get communityNoGroupHere =>
-      'Încă nu există un grup în zona ta. Alege cel mai apropiat oraș din listă.';
+      'Încă nu există un grup pentru localitatea ta.';
 
   @override
-  String get communityCityPickerTitle => 'Alege orașul';
+  String get communityIntroGroup => 'Grupul localității tale';
+
+  @override
+  String communityMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de membri',
+      few: '$count membri',
+      one: '1 membru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get communityJoin => 'Intră în grup';
+
+  @override
+  String get communityChangeLocality => 'Schimbă localitatea';
+
+  @override
+  String get communityLoadFailed =>
+      'Nu am putut încărca grupul. Verifică internetul și încearcă din nou.';
+
+  @override
+  String communityLocalityRow(String name) {
+    return 'Localitatea: $name';
+  }
+
+  @override
+  String get communityChange => 'Schimbă';
+
+  @override
+  String get communityGroupBeginners => 'Începători';
+
+  @override
+  String get communityGroupHome => 'Antrenament acasă';
 
   @override
   String get communityRulesTitle => 'Regulile grupului';
@@ -3155,26 +3164,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get communityInfoZone => 'Zona';
 
   @override
-  String get communityZoneFromLocation => 'Din locația aproximativă';
-
-  @override
-  String get communityZoneChosen => 'Aleasă de tine';
-
-  @override
-  String get communityChangeZone => 'Schimbă zona';
-
-  @override
   String get communityBlockedPeople => 'Persoane blocate';
 
   @override
   String get communityBlockedNone => 'Nimeni';
-
-  @override
-  String get communityStopLocation => 'Oprește locația';
-
-  @override
-  String get communityStopLocationDetail =>
-      'Zona se șterge de pe telefon. O poți alege din nou oricând.';
 
   @override
   String get communityUnblock => 'Deblochează';
@@ -3243,18 +3236,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get communityShareNone =>
       'Termină un antrenament ca să-l poți partaja.';
-
-  @override
-  String communityMemberCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count de membri',
-      few: '$count membri',
-      one: '1 membru',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get communityYouInitials => 'Tu';
@@ -3371,6 +3352,19 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get localitySubtitle =>
       'Din lista oficială a localităților. Stabilește grupul tău din comunitate.';
+
+  @override
+  String get localitySubtitleChange =>
+      'Stabilește grupul tău din Comunitate. Se poate schimba o dată la 30 de zile.';
+
+  @override
+  String localityLockedUntil(String date) {
+    return 'Poți schimba localitatea din nou de pe $date.';
+  }
+
+  @override
+  String get localityChangeRule =>
+      'Localitatea se poate schimba o dată la 30 de zile, ca grupurile din Comunitate să rămână ale oamenilor din zonă.';
 
   @override
   String get localitySearchLabel => 'Caută localitatea';
@@ -3694,6 +3688,10 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get accountFailureAgeLocked =>
       'Categoria de vârstă nu se mai poate schimba în sus.';
+
+  @override
+  String get accountFailureLocalityTooSoon =>
+      'Localitatea s-a schimbat de curând. O poți schimba din nou peste câteva zile.';
 
   @override
   String get accountFailureUnknown => 'Ceva n-a mers. Încearcă din nou.';

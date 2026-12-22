@@ -176,15 +176,22 @@ enum AccountFailure {
   /// Categoria de vârstă nu mai poate urca (corectura de la „sub 16” s-a folosit deja).
   ageLocked,
 
+  /// Localitatea s-a schimbat în ultimele 30 de zile ([AccountException.until] spune de când se
+  /// poate schimba din nou).
+  localityTooSoon,
+
   /// Altă eroare.
   unknown,
 }
 
 class AccountException implements Exception {
-  const AccountException(this.failure, [this.cause]);
+  const AccountException(this.failure, [this.cause, this.until]);
 
   final AccountFailure failure;
   final Object? cause;
+
+  /// La [AccountFailure.localityTooSoon]: de când se poate schimba din nou.
+  final DateTime? until;
 
   @override
   String toString() => 'AccountException(${failure.name}${cause == null ? '' : ': $cause'})';
@@ -227,6 +234,7 @@ class AccountProfile {
     required this.memberSince,
     this.ageGroup,
     this.ageCorrected = false,
+    this.localityChangedAt,
   });
 
   final String firstName;
@@ -245,6 +253,9 @@ class AccountProfile {
   /// A folosit corectura unică de la „sub 16” în sus.
   final bool ageCorrected;
 
+  /// Ultima schimbare a localității (`null`: niciodată schimbată după crearea contului).
+  final DateTime? localityChangedAt;
+
   AccountProfile copyWith({String? avatar, Locality? locality}) => AccountProfile(
     firstName: firstName,
     lastName: lastName,
@@ -255,6 +266,7 @@ class AccountProfile {
     memberSince: memberSince,
     ageGroup: ageGroup,
     ageCorrected: ageCorrected,
+    localityChangedAt: localityChangedAt,
   );
 }
 

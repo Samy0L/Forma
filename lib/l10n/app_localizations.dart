@@ -1169,12 +1169,6 @@ abstract class AppLocalizations {
   /// **'Bravo · {count}'**
   String communityCheer(int count);
 
-  /// No description provided for @communitySentSeen.
-  ///
-  /// In ro, this message translates to:
-  /// **'{time} · Văzut'**
-  String communitySentSeen(String time);
-
   /// No description provided for @communityFinished.
   ///
   /// In ro, this message translates to:
@@ -4874,7 +4868,7 @@ abstract class AppLocalizations {
   /// No description provided for @communityInfo.
   ///
   /// In ro, this message translates to:
-  /// **'Detalii grup și setări locație'**
+  /// **'Detalii grup'**
   String get communityInfo;
 
   /// No description provided for @communityZoneName.
@@ -4892,7 +4886,7 @@ abstract class AppLocalizations {
   /// No description provided for @communityApproximateNote.
   ///
   /// In ro, this message translates to:
-  /// **'Folosim doar zona aproximativă, niciodată locația exactă.'**
+  /// **'Grupul localității din profilul tău.'**
   String get communityApproximateNote;
 
   /// No description provided for @communityModeratedStrong.
@@ -5054,19 +5048,19 @@ abstract class AppLocalizations {
   /// No description provided for @communityIntroLead.
   ///
   /// In ro, this message translates to:
-  /// **'Antrenează-te alături de oameni din zona ta: întrebări, sfaturi de la mentori și antrenamentele terminate.'**
+  /// **'Antrenează-te alături de oameni din localitatea ta: întrebări, sfaturi și antrenamentele terminate.'**
   String get communityIntroLead;
 
   /// No description provided for @communityPrivacyArea.
   ///
   /// In ro, this message translates to:
-  /// **'Folosim doar zona aproximativă (orașul și cartierul), niciodată locația exactă.'**
+  /// **'Grupul e al localității din profil: comuna, orașul sau sectorul. Nu folosim locația telefonului.'**
   String get communityPrivacyArea;
 
   /// No description provided for @communityPrivacyCode.
   ///
   /// In ro, this message translates to:
-  /// **'Poziția devine pe loc un cod de zonă de circa 5 km. Coordonatele nu pleacă de pe telefon.'**
+  /// **'Ceilalți văd doar numele tău scurt și avatarul, niciodată emailul sau telefonul.'**
   String get communityPrivacyCode;
 
   /// No description provided for @communityPrivacyPhotos.
@@ -5075,53 +5069,65 @@ abstract class AppLocalizations {
   /// **'Pozele tale de progres nu apar niciodată în comunitate.'**
   String get communityPrivacyPhotos;
 
-  /// No description provided for @communityUseLocation.
-  ///
-  /// In ro, this message translates to:
-  /// **'Folosește locația aproximativă'**
-  String get communityUseLocation;
-
-  /// No description provided for @communityChooseCity.
-  ///
-  /// In ro, this message translates to:
-  /// **'Aleg orașul'**
-  String get communityChooseCity;
-
-  /// No description provided for @communityLocating.
-  ///
-  /// In ro, this message translates to:
-  /// **'Se caută zona…'**
-  String get communityLocating;
-
-  /// No description provided for @communityLocationBlocked.
-  ///
-  /// In ro, this message translates to:
-  /// **'Locația e oprită pentru Forma. O poți porni din Setări sau poți alege orașul.'**
-  String get communityLocationBlocked;
-
-  /// No description provided for @communityLocationServiceOff.
-  ///
-  /// In ro, this message translates to:
-  /// **'Localizarea telefonului e oprită. Pornește-o din setările telefonului sau alege orașul.'**
-  String get communityLocationServiceOff;
-
-  /// No description provided for @communityLocationFailed.
-  ///
-  /// In ro, this message translates to:
-  /// **'Nu am putut afla zona. Încearcă din nou sau alege orașul.'**
-  String get communityLocationFailed;
-
   /// No description provided for @communityNoGroupHere.
   ///
   /// In ro, this message translates to:
-  /// **'Încă nu există un grup în zona ta. Alege cel mai apropiat oraș din listă.'**
+  /// **'Încă nu există un grup pentru localitatea ta.'**
   String get communityNoGroupHere;
 
-  /// No description provided for @communityCityPickerTitle.
+  /// No description provided for @communityIntroGroup.
   ///
   /// In ro, this message translates to:
-  /// **'Alege orașul'**
-  String get communityCityPickerTitle;
+  /// **'Grupul localității tale'**
+  String get communityIntroGroup;
+
+  /// No description provided for @communityMemberCount.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}'**
+  String communityMemberCount(int count);
+
+  /// No description provided for @communityJoin.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră în grup'**
+  String get communityJoin;
+
+  /// No description provided for @communityChangeLocality.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă localitatea'**
+  String get communityChangeLocality;
+
+  /// No description provided for @communityLoadFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut încărca grupul. Verifică internetul și încearcă din nou.'**
+  String get communityLoadFailed;
+
+  /// No description provided for @communityLocalityRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitatea: {name}'**
+  String communityLocalityRow(String name);
+
+  /// No description provided for @communityChange.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă'**
+  String get communityChange;
+
+  /// No description provided for @communityGroupBeginners.
+  ///
+  /// In ro, this message translates to:
+  /// **'Începători'**
+  String get communityGroupBeginners;
+
+  /// No description provided for @communityGroupHome.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenament acasă'**
+  String get communityGroupHome;
 
   /// No description provided for @communityRulesTitle.
   ///
@@ -5183,24 +5189,6 @@ abstract class AppLocalizations {
   /// **'Zona'**
   String get communityInfoZone;
 
-  /// No description provided for @communityZoneFromLocation.
-  ///
-  /// In ro, this message translates to:
-  /// **'Din locația aproximativă'**
-  String get communityZoneFromLocation;
-
-  /// No description provided for @communityZoneChosen.
-  ///
-  /// In ro, this message translates to:
-  /// **'Aleasă de tine'**
-  String get communityZoneChosen;
-
-  /// No description provided for @communityChangeZone.
-  ///
-  /// In ro, this message translates to:
-  /// **'Schimbă zona'**
-  String get communityChangeZone;
-
   /// No description provided for @communityBlockedPeople.
   ///
   /// In ro, this message translates to:
@@ -5212,18 +5200,6 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Nimeni'**
   String get communityBlockedNone;
-
-  /// No description provided for @communityStopLocation.
-  ///
-  /// In ro, this message translates to:
-  /// **'Oprește locația'**
-  String get communityStopLocation;
-
-  /// No description provided for @communityStopLocationDetail.
-  ///
-  /// In ro, this message translates to:
-  /// **'Zona se șterge de pe telefon. O poți alege din nou oricând.'**
-  String get communityStopLocationDetail;
 
   /// No description provided for @communityUnblock.
   ///
@@ -5338,12 +5314,6 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Termină un antrenament ca să-l poți partaja.'**
   String get communityShareNone;
-
-  /// No description provided for @communityMemberCount.
-  ///
-  /// In ro, this message translates to:
-  /// **'{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}'**
-  String communityMemberCount(int count);
 
   /// No description provided for @communityYouInitials.
   ///
@@ -5560,6 +5530,24 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Din lista oficială a localităților. Stabilește grupul tău din comunitate.'**
   String get localitySubtitle;
+
+  /// No description provided for @localitySubtitleChange.
+  ///
+  /// In ro, this message translates to:
+  /// **'Stabilește grupul tău din Comunitate. Se poate schimba o dată la 30 de zile.'**
+  String get localitySubtitleChange;
+
+  /// No description provided for @localityLockedUntil.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți schimba localitatea din nou de pe {date}.'**
+  String localityLockedUntil(String date);
+
+  /// No description provided for @localityChangeRule.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitatea se poate schimba o dată la 30 de zile, ca grupurile din Comunitate să rămână ale oamenilor din zonă.'**
+  String get localityChangeRule;
 
   /// No description provided for @localitySearchLabel.
   ///
@@ -6106,6 +6094,12 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Categoria de vârstă nu se mai poate schimba în sus.'**
   String get accountFailureAgeLocked;
+
+  /// No description provided for @accountFailureLocalityTooSoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitatea s-a schimbat de curând. O poți schimba din nou peste câteva zile.'**
+  String get accountFailureLocalityTooSoon;
 
   /// No description provided for @accountFailureUnknown.
   ///

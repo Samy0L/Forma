@@ -633,11 +633,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String communitySentSeen(String time) {
-    return '$time · Seen';
-  }
-
-  @override
   String communityFinished(String name, String workout) {
     return '$name finished $workout';
   }
@@ -2916,7 +2911,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comparatorTitle => 'Before / after';
 
   @override
-  String get communityInfo => 'Group details and location settings';
+  String get communityInfo => 'Group details';
 
   @override
   String communityZoneName(String city, String district) {
@@ -2936,7 +2931,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityApproximateNote =>
-      'We only use your approximate area, never your exact location.';
+      'The group of the town in your profile.';
 
   @override
   String get communityModeratedStrong => 'Moderated group.';
@@ -3052,47 +3047,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityIntroLead =>
-      'Train alongside people near you: questions, tips from mentors and finished workouts.';
+      'Train alongside people from your town: questions, tips and finished workouts.';
 
   @override
   String get communityPrivacyArea =>
-      'We only use your approximate area (city and neighbourhood), never your exact location.';
+      'The group belongs to the town in your profile: the commune, town or sector. We don\'t use your phone\'s location.';
 
   @override
   String get communityPrivacyCode =>
-      'Your position instantly becomes an area code of about 5 km. Coordinates never leave your phone.';
+      'Others see only your short name and avatar, never your email or phone number.';
 
   @override
   String get communityPrivacyPhotos =>
       'Your progress photos never appear in the community.';
 
   @override
-  String get communityUseLocation => 'Use approximate location';
+  String get communityNoGroupHere => 'There\'s no group for your town yet.';
 
   @override
-  String get communityChooseCity => 'I\'ll choose the city';
+  String get communityIntroGroup => 'Your town\'s group';
 
   @override
-  String get communityLocating => 'Finding your area…';
+  String communityMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get communityLocationBlocked =>
-      'Location is off for Forma. You can turn it on in Settings or choose the city.';
+  String get communityJoin => 'Join the group';
 
   @override
-  String get communityLocationServiceOff =>
-      'Your phone\'s location is off. Turn it on in the phone settings or choose the city.';
+  String get communityChangeLocality => 'Change town';
 
   @override
-  String get communityLocationFailed =>
-      'We couldn\'t find your area. Try again or choose the city.';
+  String get communityLoadFailed =>
+      'We couldn\'t load the group. Check your internet connection and try again.';
 
   @override
-  String get communityNoGroupHere =>
-      'There\'s no group in your area yet. Choose the nearest city from the list.';
+  String communityLocalityRow(String name) {
+    return 'Town: $name';
+  }
 
   @override
-  String get communityCityPickerTitle => 'Choose the city';
+  String get communityChange => 'Change';
+
+  @override
+  String get communityGroupBeginners => 'Beginners';
+
+  @override
+  String get communityGroupHome => 'Home workouts';
 
   @override
   String get communityRulesTitle => 'Group rules';
@@ -3130,26 +3138,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityInfoZone => 'Area';
 
   @override
-  String get communityZoneFromLocation => 'From your approximate location';
-
-  @override
-  String get communityZoneChosen => 'Chosen by you';
-
-  @override
-  String get communityChangeZone => 'Change area';
-
-  @override
   String get communityBlockedPeople => 'Blocked people';
 
   @override
   String get communityBlockedNone => 'No one';
-
-  @override
-  String get communityStopLocation => 'Stop using location';
-
-  @override
-  String get communityStopLocationDetail =>
-      'The area is removed from your phone. You can choose it again anytime.';
 
   @override
   String get communityUnblock => 'Unblock';
@@ -3218,17 +3210,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityShareNone => 'Finish a workout to share it.';
-
-  @override
-  String communityMemberCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count members',
-      one: '1 member',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get communityYouInitials => 'You';
@@ -3346,6 +3327,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get localitySubtitle =>
       'From the official list of towns. It sets your community group.';
+
+  @override
+  String get localitySubtitleChange =>
+      'It sets your Community group. It can be changed once every 30 days.';
+
+  @override
+  String localityLockedUntil(String date) {
+    return 'You can change your town again from $date.';
+  }
+
+  @override
+  String get localityChangeRule =>
+      'Your town can be changed once every 30 days, so Community groups stay with the people who live there.';
 
   @override
   String get localitySearchLabel => 'Search for your town';
@@ -3664,6 +3658,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountFailureAgeLocked =>
       'Your age group can no longer be changed upwards.';
+
+  @override
+  String get accountFailureLocalityTooSoon =>
+      'Your town changed recently. You can change it again in a few days.';
 
   @override
   String get accountFailureUnknown => 'Something went wrong. Try again.';

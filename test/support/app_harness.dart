@@ -10,9 +10,9 @@ import 'package:forma/core/device/email_app.dart';
 import 'package:forma/core/device/file_saver.dart';
 import 'package:forma/features/account/data/account_repository.dart';
 import 'package:forma/features/account/data/locality_atlas_source.dart';
+import 'package:forma/features/community/data/community_directory.dart';
 import 'package:forma/features/community/data/community_settings_repository.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
-import 'package:forma/features/community/domain/zone_code.dart';
 import 'package:forma/features/community/presentation/community_providers.dart';
 import 'package:forma/app/app.dart';
 import 'package:forma/app/data_loss_notice.dart';
@@ -249,21 +249,14 @@ class FakeRestNotifications implements RestNotifications {
 
 /// Locația aproximativă controlată din test: permisiunea și zona (sau eșecul).
 class FakeApproximateLocation implements ApproximateLocation {
-  FakeApproximateLocation({
-    this.status = LocationAccess.askable,
-    this.afterRequest = LocationAccess.granted,
-    this.zone,
-  });
+  FakeApproximateLocation({this.status = LocationAccess.askable, this.afterRequest = LocationAccess.granted});
 
   LocationAccess status;
   LocationAccess afterRequest;
 
-  /// `null`: telefonul nu dă o poziție.
-  ZoneCode? zone;
-
   /// Poziția pentru localitățile din apropiere; `null`: telefonul nu dă o poziție.
   ApproximatePosition? position = const ApproximatePosition(46.7712, 23.6236);
-  ZoneLookupFailure failure = ZoneLookupFailure.unavailable;
+  LocationFailure failure = LocationFailure.unavailable;
   int requests = 0;
   int settingsOpened = 0;
 
@@ -277,10 +270,7 @@ class FakeApproximateLocation implements ApproximateLocation {
   }
 
   @override
-  Future<ZoneCode> currentZone() async => zone ?? (throw ZoneLookupException(failure));
-
-  @override
-  Future<ApproximatePosition> currentPosition() async => position ?? (throw ZoneLookupException(failure));
+  Future<ApproximatePosition> currentPosition() async => position ?? (throw LocationException(failure));
 
   @override
   Future<bool> openSettings() async {
@@ -304,7 +294,7 @@ class TestServices {
   final FakeNotificationPermission notifications = FakeNotificationPermission();
   final FakeReminderNotifications reminders = FakeReminderNotifications();
   final FakeRestNotifications rest = FakeRestNotifications();
-  final FakeApproximateLocation location = FakeApproximateLocation(zone: ZoneCode.parse('u82f1'));
+  final FakeApproximateLocation location = FakeApproximateLocation();
   final MockEquipmentRecognizer recognizer = MockEquipmentRecognizer(latency: Duration.zero);
 }
 
@@ -354,6 +344,9 @@ Future<ProviderContainer> pumpForma(
 
   /// `null`: câteva localități din jurul Clujului (fără fișierul întreg).
   LocalityAtlas? localityAtlas,
+
+  /// `null`: comunitatea din datele de test (Cluj-Napoca, cu cele 3 grupuri).
+  CommunityDirectory? communityDirectory,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -405,6 +398,7 @@ Future<ProviderContainer> pumpForma(
       healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner)),
       fileSaverProvider.overrideWithValue(fileSaver ?? FakeFileSaver()),
       localityAtlasProvider.overrideWithValue(localityAtlas ?? FakeLocalityAtlas()),
+      if (communityDirectory != null) communityDirectoryProvider.overrideWithValue(communityDirectory),
     ],
   );
   addTearDown(container.dispose);

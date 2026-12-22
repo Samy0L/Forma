@@ -53,7 +53,7 @@ void main() {
     test('pe un telefon nou, categoria vine din profil', () {
       final next = AgeSync.adopt(CommunitySettings.initial, profileWith(base, age: AgeGroup.atLeast18));
       expect(next.age, AgeAnswer.atLeast18);
-      expect(next.step, CommunityStep.zone);
+      expect(next.step, CommunityStep.intro);
     });
 
     test('profilul fără categorie: întrebarea apare din nou, răspunsul de pe telefon nu urcă singur', () {

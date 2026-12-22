@@ -127,7 +127,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(inSheet(find.text('Nu am putut afla locația. Încearcă din nou sau caută după nume.')), findsOneWidget);
 
-    services.location.failure = ZoneLookupFailure.serviceOff;
+    services.location.failure = LocationFailure.serviceOff;
     await tester.tap(inSheet(find.text('Folosește locația aproximativă')));
     await tester.pumpAndSettle();
     expect(inSheet(find.textContaining('Localizarea telefonului e oprită')), findsOneWidget);

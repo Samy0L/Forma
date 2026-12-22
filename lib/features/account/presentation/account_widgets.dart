@@ -17,6 +17,7 @@ String accountFailureText(AppLocalizations l10n, AccountFailure failure) => swit
   AccountFailure.rejected => l10n.accountFailureRejected,
   AccountFailure.linkExpired => l10n.accountFailureLinkExpired,
   AccountFailure.ageLocked => l10n.accountFailureAgeLocked,
+  AccountFailure.localityTooSoon => l10n.accountFailureLocalityTooSoon,
   AccountFailure.unknown => l10n.accountFailureUnknown,
 };
 
