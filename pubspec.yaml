@@ -52,6 +52,12 @@ dependencies:
   # Pozele private: micșorate (latura lungă ≤ 1600 px, JPEG ~85%) și fără EXIF (poate conține
   # locația GPS) înainte de criptare. Rulează într-un isolate.
   image: ^4.13.1
+  # Serverul (Etapa 5, Supabase în UE): conturi, Comunitate, catalog. Opțional: fără
+  # `env/<mediu>.json` aplicația merge doar pe telefon. Sesiunea stă în seif, nu în
+  # SharedPreferences (vezi lib/core/backend/).
+  supabase_flutter: ^2.18.5
+  # Versiunea instalată, comparată cu versiunea minimă de pe server (actualizarea forțată).
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:

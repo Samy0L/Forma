@@ -33,6 +33,12 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Verificarea ghidurilor de către un antrenor înainte de publicare**: pașii și greșelile frecvente ale celor 41 de exerciții (ro și en) au fost scrise în Etapa 3, fără verificare de specialitate. Textele sunt în `lib/l10n/app_*.arb` (cheile `guide…`); indicațiile scurte din player sunt cheile `cue…`, iar pașii încălzirii din Ghidat cheile `warmup…`.
 - [ ] **Greutățile implicite după sex, verificate de un antrenor** (Etapa 4, pasul 9): pentru „Femeie” și „Prefer să nu spun” sunt valorile din catalog × 0,6 la partea de sus și × 0,8 la partea de jos, rotunjite la pas (`DefaultLoad` în `plan/domain/start_weight.dart`). Accentul („Picioare și fesieri” / „Partea de sus”) mută o serie de la un exercițiu din cealaltă zonă, cel mult 4 serii pe exercițiu și cel puțin 2 la cel care cedează (`PlanGenerator.applyFocus`).
 
+- [ ] **Termenii și Politica de confidențialitate**, cu versiuni (de scris de tine sau de un jurist; consimțămintele din Etapa 5 se leagă de versiunea lor). Ce trebuie să conțină, din deciziile Etapei 5:
+  - datele stau în UE (Supabase Frankfurt; PostHog și Sentry în regiunea UE, doar cu consimțământ);
+  - planul, istoricul și accidentările ajung pe server doar cu consimțământul separat pentru datele de sănătate; fără el rămân pe telefon;
+  - la ștergerea contului, mesajele din Comunitate se șterg; **excepție: mesajele raportate și aflate în moderare se păstrează cel mult 90 de zile, doar pentru moderare, apoi se șterg automat**;
+  - calendarul: evenimentele au titlul neutru „Forma · Antrenament”, fără greutăți, exerciții sau accidentări; intervalele ocupate (fără titluri) se citesc doar cu bifa separată, doar pe telefon; nimic din calendar nu pleacă de pe telefon.
+
 ## Amânate
 
 - [x] **Testarea pe un telefon Android** cu camera reală: fluxul Bun venit → Plan merge (testat pe 18.12.2026).
@@ -59,7 +65,7 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Atingerea notificării deschide Comparatorul** (acum deschide aplicația pe ecranul de pornire, adică Azi, de unde cardul pozelor duce la Comparator).
 - [x] **Testarea deblocării pe un telefon Android** (20.12.2026): amprenta și codul (PIN, model); codul deschis peste aplicație nu trebuie s-o blocheze din nou; după prea multe încercări apare mesajul lor; un telefon fără blocare deschide pozele cu nota. Tot acolo: captura de ecran e refuzată în Comparator și în captura pozelor, dar merge pe Azi și în Progres; în lista aplicațiilor recente Comparatorul apare gol.
 - [x] **Capturile de ecran în Comparator și în captura pozelor corpului (Android)**: blocate cu `FLAG_SECURE` (și imaginea din lista aplicațiilor recente) doar cât e deschis unul dintre aceste ecrane; restul aplicației rămâne normal. Pe iOS capturile nu pot fi blocate; acolo pozele se acoperă cât aplicația nu e în prim-plan.
-- [ ] **Etapa 5: sincronizarea pozelor în cloud** (criptate, cu cheia rămasă pe telefon; nu pentru cine a ales „doar pe acest telefon”). Abia atunci textul de pe Poze poate spune din nou „Criptate pe telefon și în cloud”; acum spune „Criptate pe telefon”.
+- [ ] **Etapa 6: sincronizarea pozelor în cloud** (mutată din Etapa 5, decizia din 22.12.2026) (criptate, cu cheia rămasă pe telefon; nu pentru cine a ales „doar pe acest telefon”). Abia atunci textul de pe Poze poate spune din nou „Criptate pe telefon și în cloud”; acum spune „Criptate pe telefon”.
 - [x] **Etapa 4: permisiunea de locație** pentru Comunitate (pasul 8): `permission_handler` cere „cât folosești aplicația”, `geolocator` dă poziția cu precizie redusă, iar poziția devine pe loc cod de zonă (`core/device/approximate_location.dart`). Dialogul apare abia după „Folosește locația aproximativă”.
 - [ ] **Comunitatea pe un telefon Android**: dialogul de locație (doar „aproximativă”), refuzul și „Deschide Setările”, localizarea oprită; tastatura (bara de taburi se ascunde, câmpul rămâne deasupra); lipirea textului în câmp (meniul nostru, cu „Lipește”); apăsarea lungă pe mesaje.
 - [ ] **Câmpul de mesaj: mânerele de selecție.** E construit pe `EditableText` (fără Material) și are meniul copiere / lipire, dar nu are mânerele care se trag pentru a mări selecția. Pe iOS meniul e cel al sistemului.
@@ -75,6 +81,7 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Etapa 5: criteriile insignei „Mentor”** (acum vine din datele de test).
 - [ ] **Etapa 5: verificarea reală a vârstei la publicare** trebuie decisă. Acum Comunitatea cere anul nașterii (fără să arate pragul), calculează pe telefon și păstrează doar rezultatul (16+ / sub 16) în `community.json`; cu anul singur contează vârsta cea mai mică posibilă. Corectura „Am greșit anul nașterii” din Profil se poate folosi o dată. De verificat ce cer Apple / Google și ce clasificare de vârstă primește aplicația din cauza chatului.
 - [ ] **Etapa 5: „Am deja cont”** pe Bun venit (ascuns până există conturi și sincronizare).
+- [ ] **Notificările push** (Firebase Cloud Messaging / APNs). În Etapa 5, răspunsul la o cerere de grup (aprobare sau respingere, cu motiv) se anunță în aplicație și pe email, fără push (decizia din 22.12.2026). Push-ul ar cere `firebase_messaging` și configurarea Firebase și APNs.
 - [ ] **Profil**: ecranul nu are design; acum e temporar (în build-urile de test are „Resetează datele”).
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”).
 
