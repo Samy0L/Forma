@@ -117,7 +117,9 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **„Exportă datele mele”** (GDPR, rândul din designul Profil): un fișier JSON cu profilul, acordurile și, cu acordul pentru sănătate, planul și istoricul. Lipsește din Profil până se face (probabil o funcție de server).
 - [ ] **Schimbarea emailului** din „Date personale” (acum doar de citit): cere confirmarea noii adrese prin email (`updateUser(email:)` + șablonul „Change email” în română).
 - [ ] **Schimbarea echipamentului din Profil** (rândul „Profil echipament” arată doar valoarea): ar cere și refacerea planului.
-- [ ] **Migrările de aplicat în cloud** (după aprobarea ta, toate odată): `20261222130000_minimal_token.sql`, `20261222140000_signup_fields_and_locality_search.sql` (crearea contului: profil, acorduri, căutarea localităților), `20261222150000_avatars_and_account_deletion.sql` (id-urile avatarelor, `delete_my_account()`), `20261222160000_health_sync.sql` (tabelele `health_documents` și `workouts`, RLS cu acordul pentru sănătate, ștergerea la retragere), plus cele mai vechi care nu sunt încă în cloud.
+- [x] **Migrările pe forma-dev** (proiectul de dezvoltare, 22.12.2026, aprobat): toate cele 7 (`20261222120000` … `20261222160000`) + documentele legale de TEST din `seed.sql`. Verificat după aplicare: RLS pe toate tabelele din `public`, 13 755 de localități, drepturile funcției pentru rol.
+- [ ] **Hook-ul pentru rol pe forma-dev**: Authentication › Hooks › Custom Access Token → `private.custom_access_token_hook` (de activat de utilizator în consolă).
+- [ ] **Proiectul de producție**: migrările și documentele legale reale (nu cele de test), doar după aprobare, înainte de lansare.
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”).
 
 ## Idei pentru versiuni viitoare
