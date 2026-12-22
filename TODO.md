@@ -81,6 +81,12 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Etapa 5: criteriile insignei „Mentor”** (acum vine din datele de test).
 - [ ] **Etapa 5: verificarea reală a vârstei la publicare** trebuie decisă. Acum Comunitatea cere anul nașterii (fără să arate pragul), calculează pe telefon și păstrează doar rezultatul (16+ / sub 16) în `community.json`; cu anul singur contează vârsta cea mai mică posibilă. Corectura „Am greșit anul nașterii” din Profil se poate folosi o dată. De verificat ce cer Apple / Google și ce clasificare de vârstă primește aplicația din cauza chatului.
 - [ ] **Etapa 5: „Am deja cont”** pe Bun venit (ascuns până există conturi și sincronizare).
+- [ ] **Etapa 5: proiectul din cloud** (după pasul 0): `npx supabase link` și `npx supabase db push` (doar cu acordul tău, de fiecare dată); apoi, din consolă:
+  - Authentication → Hooks → Custom Access Token: funcția `private.custom_access_token_hook` (rolul `app_role` în token);
+  - versiunile reale ale Termenilor, Politicii și textelor de consimțământ în `legal_documents` (fără ele nu se pot crea conturi);
+  - contul tău de admin: `select private.set_role('emailul@tau.ro', 'admin');` în SQL Editor, după ce îți faci cont din aplicație.
+- [ ] **Atribuirea SIRUTA în aplicație** (licența CC BY 4.0 o cere): „Lista localităților: INS, registrul SIRUTA 2025, data.gov.ro, CC BY 4.0”, de pus în ecranul cu licențele / Despre. Lista se actualizează când INS publică o versiune nouă (`tool/siruta/build_siruta.py` + o migrare nouă; localitățile noi primesc zona UAT-ului lor).
+- [ ] **Metadatele contului în token**: prenumele, localitatea și lista consimțămintelor de la creare rămân în `user_metadata` (deci și în tokenul utilizatorului; numele de familie și telefonul nu ajung acolo). Sursa de adevăr e tabelul `profiles`; de văzut la pasul 5 dacă se golesc după prima autentificare.
 - [ ] **Notificările push** (Firebase Cloud Messaging / APNs). În Etapa 5, răspunsul la o cerere de grup (aprobare sau respingere, cu motiv) se anunță în aplicație și pe email, fără push (decizia din 22.12.2026). Push-ul ar cere `firebase_messaging` și configurarea Firebase și APNs.
 - [ ] **Profil**: ecranul nu are design; acum e temporar (în build-urile de test are „Resetează datele”).
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”).

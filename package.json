@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Unelte de dezvoltare pentru Forma (nu face parte din aplicație): Supabase CLI, rulat cu npx supabase.",
+  "devDependencies": {
+    "supabase": "3.7.0"
+  }
+}

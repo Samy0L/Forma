@@ -30,9 +30,26 @@ Pentru serverul local din Docker (Supabase CLI), URL-ul poate fi `http://127.0.0
 (`http://10.0.2.2:54321` din emulatorul Android, adresa calculatorului din rețea de pe un
 telefon). Adresele `http` sunt acceptate doar în debug și doar pentru servere locale.
 
+## Serverul local (Docker)
+
+Schema bazei de date stă în `supabase/migrations/`, iar testele regulilor de acces în
+`supabase/tests/database/`. Cerințe: Docker Desktop pornit și Node.js. Supabase CLI e fixat în
+`package.json` (o singură dată: `npm install`).
+
+```
+npx supabase start -x realtime,storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,postgres-meta
+npx supabase test db      # testele SQL (pgTAP)
+npx supabase db reset     # baza de la zero: migrările și supabase/seed.sql
+npx supabase stop
+```
+
+`npx supabase status` arată URL-ul și cheile locale (doar pentru calculatorul tău). Lista
+localităților se regenerează cu `tool/siruta/build_siruta.py` (instrucțiunile sunt în fișier).
+
 ## Verificări
 
 ```
 flutter analyze
 flutter test
+npx supabase test db
 ```

@@ -50,3 +50,6 @@ app.*.map.json
 # Configurarea serverului pe fiecare mediu (env/dev.json etc.): doar exemplul intră în git.
 /env/*
 !/env/example.json
+
+# Supabase CLI (package.json): instalat local cu npm install, nu intră în git.
+/node_modules/
