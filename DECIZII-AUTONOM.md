@@ -268,6 +268,60 @@ Plan aprobat, cu variantele recomandate:
    - jurnalul are un rând `account.deleted`, cu `null`/`null`/`{}` și fără email;
    - o a doua ștergere cu tokenul vechi dă eroare.
 
+### Pasul 10 (Comunitatea pe server), început pe 22.12.2026
+
+**Aprobat pe 22.12.2026:**
+- planul pe sub-pași A–E (A serverul, B ștergerea și cele 90 de zile, C locația și „Surse de date”, D aplicația, E verificarea);
+- cele 8 puncte, în varianta recomandată (vezi „Plan pas 10” mai jos);
+- ajustările tale:
+  1. **Punctul de pe iconița Comunității** are 8 px, culoarea #141518 și un contur de 1,5 px #D6F84A. Lime singur avea contrast prea mic pe fundalul barei.
+  2. **„Văzut” se scoate din chatul de grup**: sub mesaj rămâne doar ora. DESIGN-etapa5.md nu-l menționa, așa că am adăugat o notă, ca să nu revină din `Comunitate.dc.html`.
+  3. **La mesajul tău ascuns**, lângă „Ascuns până la verificare”, apare linkul „Ce înseamnă?”. El deschide o foaie scurtă: mesajul e verificat de un moderator și, dacă respectă regulile, devine vizibil pentru toți.
+  4. **Localitatea din profil se schimbă cel mult o dată la 30 de zile**, verificat pe server. Excepție fac primele 24 de ore după crearea contului. În foaie apare data de la care se poate schimba din nou.
+  5. **Lista de cuvinte filtrate pornește goală** și se completează din consolă, cu o funcție de admin.
+
+**Cum am interpretat (prudent) ajustarea 4:**
+- în primele 24 de ore după crearea contului, localitatea se poate schimba oricât;
+- ultima schimbare din acest interval pornește totuși cele 30 de zile;
+- altfel, cine își corectează localitatea în prima zi ar mai putea s-o schimbe o dată imediat după cele 24 de ore.
+
+Se poate inversa ușor, dacă vrei varianta mai largă.
+
+#### A. Serverul (migrarea `20261222180000_community.sql`, doar local)
+
+1. **Profilul** primește `age_group` (`under_16` / `16_17` / `18_plus`), plus trei câmpuri ținute doar de server: data categoriei, corectura folosită și data schimbării localității.
+   - Din aplicație se scrie doar categoria.
+   - Regulile pentru categorie și localitate sunt cele aprobate.
+   - Erorile au coduri pe care aplicația le traduce: `age_group_locked`, `age_group_required`, `locality_change_too_soon` (cu data de la care se poate schimba din nou).
+2. **Grupurile**:
+   - se creează din SQL Editor cu `select * from private.create_groups_for(<siruta localității>);`;
+   - funcția creează cele 3 grupuri ale zonei din care face parte localitatea;
+   - rularea se scrie în jurnal, iar o a doua rulare nu dublează nimic;
+   - seed-ul local creează grupurile pentru Cluj-Napoca direct în tabelă, fără rând în jurnal.
+3. **Mesajele**:
+   - text de cel mult 500 de caractere, sau cardul de antrenament: titlul de cel mult 60 de caractere, 1–30 de exerciții, 0–30 de recorduri;
+   - autorul și ora le pune serverul;
+   - din aplicație mesajele nu se modifică și nu se șterg.
+4. **Anti-spam**, cu valorile aprobate:
+   - **„mesaj identic”** se aplică doar mesajelor text, nu cardurilor de antrenament;
+   - **„link”** înseamnă `http(s)://`, `www.` sau un domeniu cu o terminație obișnuită (`.ro`, `.com`, `.net`, `t.me` …); „3.5 km” sau „ora 7.30” nu sunt linkuri;
+   - **refuzurile** au coduri pentru aplicație: `community_rate_limited` (cu ora de la care se poate scrie din nou), `community_links_not_allowed`, `community_duplicate_message`.
+5. **Filtrul de cuvinte**:
+   - prinde doar cuvântul întreg, fără diferențe de majuscule și de diacritice: „cuvântrău” prinde și „CUVANTRAU”, dar nu și „cuvântrăului”;
+   - mesajul intră ascuns și ajunge la moderare ca o raportare a serverului (motivul `word_filter`, fără autor);
+   - adăugarea și scoaterea unui cuvânt (`private.add_blocked_term` / `private.remove_blocked_term`) se scriu în jurnal.
+6. **Raportările**:
+   - la ascunderea automată contează doar raportările deschise ale conturilor care aveau peste 7 zile în momentul raportării;
+   - raportarea unui cont nou ajunge totuși la moderare;
+   - după raportare, mesajul nu i se mai arată celui care l-a raportat, deci a doua raportare e refuzată;
+   - autorul nu vede cine l-a raportat.
+7. **Numele afișate** („Andrei P.”) și avatarele le dă doar `community_profiles`, și doar pentru: tine, autorii mesajelor din grupurile zonei tale și oamenii pe care i-ai blocat. Niciodată emailul, telefonul sau localitatea.
+8. **Realtime**:
+   - mesajele și reacțiile sunt în publicația `supabase_realtime`, cu aceleași reguli de acces;
+   - **limită:** când un mesaj se ascunde, ceilalți nu primesc evenimentul, pentru că regula de acces îl ascunde. Mesajul dispare la următoarea reîncărcare a chatului. În D, aplicația reîncarcă lista la fiecare eveniment și la deschidere.
+9. **Până la B**, ștergerea unui cont ar lăsa mesajele lui pe server, fără autor. B schimbă asta, iar cele două migrări ajung pe forma-dev împreună.
+10. **Teste**: 117 teste pgTAP noi; toate cele 8 fișiere trec (259 de teste). Testele Flutter (963) și `flutter analyze` sunt neschimbate și verzi.
+
 ## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
 
 În planul aprobat, pasul 10 e „Comunitatea pe server”, inclusiv ștergerea automată, după cel mult 90 de zile, a mesajelor raportate aflate în moderare. Nu e nevoie de design nou: ecranele Comunității există din Etapa 4. Excepție poate face sugestia de localitate, vezi întrebarea 1.
