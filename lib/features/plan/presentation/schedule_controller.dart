@@ -48,6 +48,9 @@ class ScheduleController extends Notifier<ScheduleChanges> {
     );
   }
 
+  /// Programul adus din cont, odată cu planul (telefon nou).
+  Future<void> restore(ScheduleChanges changes) => _set(changes.prunedBefore(ref.read(clockProvider)()));
+
   Future<void> clear() async {
     state = ScheduleChanges.none;
     await ref.read(scheduleChangesRepositoryProvider).clear();

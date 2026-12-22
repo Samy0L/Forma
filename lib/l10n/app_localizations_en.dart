@@ -4191,4 +4191,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calendarPermissionLater => 'Not now';
+
+  @override
+  String get profileHealthData => 'Training data';
+
+  @override
+  String get profileHealthSynced => 'Backed up to your account';
+
+  @override
+  String get profileHealthLocal => 'Only on this phone';
+
+  @override
+  String get profileHealthSyncing => 'Syncing…';
+
+  @override
+  String get profileHealthFailed => 'Not synced yet';
+
+  @override
+  String get consentsHealthWithdrawNote =>
+      'When you save, the copy of your health data in your account is deleted. Everything stays on this phone.';
+
+  @override
+  String get profileHealthOtherAccount => 'Linked to another account';
 }

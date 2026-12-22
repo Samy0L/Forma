@@ -227,6 +227,13 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
             ),
             const SizedBox(height: AppSpacing.s8),
           ],
+          if (manage && saved?.healthData == true && !_choices.healthData) ...[
+            Semantics(
+              liveRegion: true,
+              child: InlineNote(icon: AppIcons.alert, text: l10n.consentsHealthWithdrawNote),
+            ),
+            const SizedBox(height: AppSpacing.s12),
+          ],
           if (manage)
             PrimaryButton.centered(
               label: l10n.consentsManageSave,

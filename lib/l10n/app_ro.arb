@@ -2509,5 +2509,12 @@
   "calendarPermissionUpdate": "Le mutăm când muți o zi și le ștergem dacă oprești sincronizarea. Nu atingem alte evenimente.",
   "calendarPermissionRead": "Nu citim titlurile altor evenimente. Doar dacă vrei, folosim orele ocupate ca să-ți sugerăm zile libere.",
   "calendarPermissionNote": "Telefonul îți va cere acces la calendar. Îl poți retrage oricând din Setări.",
-  "calendarPermissionLater": "Nu acum"
+  "calendarPermissionLater": "Nu acum",
+  "profileHealthData": "Datele de antrenament",
+  "profileHealthSynced": "Copie în cont",
+  "profileHealthLocal": "Doar pe telefon",
+  "profileHealthSyncing": "Se sincronizează…",
+  "profileHealthFailed": "Nesincronizate încă",
+  "consentsHealthWithdrawNote": "Când salvezi, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.",
+  "profileHealthOtherAccount": "Legate de alt cont"
 }

@@ -31,6 +31,8 @@ import '../../photos/presentation/photo_reminder_sync.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../plan/presentation/schedule_controller.dart';
+import '../../sync/data/health_sync_owner_repository.dart';
+import '../../sync/presentation/health_sync_controller.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 
 /// Tabul Profil (Profil.dc.html). Cu cont: avatarul, „Andrei P.”, localitatea și grupurile Cont,
@@ -131,11 +133,26 @@ class ProfileScreen extends ConsumerWidget {
         ),
     ];
 
+    final healthSync = ref.watch(healthSyncProvider.select((s) => s.state));
     final privacyRows = <Widget>[
       if (user != null && consents != null)
         _ProfileRow(
           label: l10n.profileConsents,
           value: l10n.profileConsentsValue('${consents.activeCount}', '${ConsentState.total}'),
+          trailing: chevron,
+          onTap: () => context.push(AppRoutes.profileConsents),
+        ),
+      if (user != null && consents != null)
+        _ProfileRow(
+          label: l10n.profileHealthData,
+          value: consents.granted[ConsentKind.healthData] != true
+              ? l10n.profileHealthLocal
+              : switch (healthSync) {
+                  HealthSyncState.syncing => l10n.profileHealthSyncing,
+                  HealthSyncState.failed => l10n.profileHealthFailed,
+                  HealthSyncState.otherAccount => l10n.profileHealthOtherAccount,
+                  _ => l10n.profileHealthSynced,
+                },
           trailing: chevron,
           onTap: () => context.push(AppRoutes.profileConsents),
         ),
@@ -426,6 +443,8 @@ Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
   if (confirmed != true) return;
   try {
     await repository.deleteAccount();
+    // Copia din cont a dispărut cu contul; datele de pe telefon pot merge într-un cont nou.
+    await ref.read(healthSyncOwnerRepositoryProvider).clear();
   } on Object catch (error) {
     if (context.mounted) _showError(context, error);
   }
@@ -495,6 +514,7 @@ Future<void> resetAppData(BuildContext context, WidgetRef ref) async {
   await ref.read(workoutHistoryProvider.notifier).clear();
   await ref.read(photoLibraryProvider.notifier).deleteAll();
   await ref.read(communitySettingsProvider.notifier).reset();
+  await ref.read(healthSyncOwnerRepositoryProvider).clear();
   ref.invalidate(onboardingProvider);
   if (context.mounted) context.go(AppRoutes.welcome);
 }

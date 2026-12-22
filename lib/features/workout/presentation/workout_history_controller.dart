@@ -23,6 +23,13 @@ class WorkoutHistoryController extends Notifier<WorkoutHistory> {
   /// „Încheie” de pe Azi.
   Future<void> end(String id) => _set(state.end(id, ref.read(clockProvider)()));
 
+  /// Antrenamentele aduse din cont (alt telefon): se adaugă doar cele care lipsesc.
+  Future<void> addMissing(Iterable<WorkoutLog> logs) async {
+    final missing = [for (final log in logs) if (state.byId(log.id) == null) log];
+    if (missing.isEmpty) return;
+    await _set(WorkoutHistory([...state.workouts, ...missing]));
+  }
+
   Future<void> clear() async {
     state = WorkoutHistory.empty;
     await ref.read(workoutHistoryRepositoryProvider).clear();

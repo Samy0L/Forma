@@ -32,6 +32,7 @@ import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/photos/data/reminder_notifications.dart';
+import 'package:forma/features/sync/data/health_sync_repository.dart';
 import 'package:forma/features/workout/data/rest_notifications.dart';
 import 'package:forma/features/photos/presentation/photo_reminder_sync.dart';
 import 'package:forma/features/photos/presentation/photo_providers.dart';
@@ -326,6 +327,9 @@ Future<ProviderContainer> pumpForma(
 
   /// `null`: calendarul din memorie implicit (acces necerut, un calendar „Personal”).
   CalendarGateway? calendarGateway,
+
+  /// `null`: fără copie în cont.
+  HealthSyncRepository? healthSyncRepository,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -373,6 +377,7 @@ Future<ProviderContainer> pumpForma(
       if (emailApp != null) emailAppProvider.overrideWithValue(emailApp),
       if (linkOpener != null) linkOpenerProvider.overrideWithValue(linkOpener),
       if (calendarGateway != null) calendarGatewayProvider.overrideWithValue(calendarGateway),
+      healthSyncRepositoryProvider.overrideWithValue(healthSyncRepository),
     ],
   );
   addTearDown(container.dispose);

@@ -1540,5 +1540,12 @@
   "calendarPermissionUpdate": "We move them when you move a day and delete them if you stop syncing. We don't touch other events.",
   "calendarPermissionRead": "We don't read the titles of other events. Only if you want, we use busy times to suggest free days.",
   "calendarPermissionNote": "Your phone will ask for calendar access. You can withdraw it anytime in Settings.",
-  "calendarPermissionLater": "Not now"
+  "calendarPermissionLater": "Not now",
+  "profileHealthData": "Training data",
+  "profileHealthSynced": "Backed up to your account",
+  "profileHealthLocal": "Only on this phone",
+  "profileHealthSyncing": "Syncing…",
+  "profileHealthFailed": "Not synced yet",
+  "consentsHealthWithdrawNote": "When you save, the copy of your health data in your account is deleted. Everything stays on this phone.",
+  "profileHealthOtherAccount": "Linked to another account"
 }

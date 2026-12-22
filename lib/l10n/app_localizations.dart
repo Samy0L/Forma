@@ -6976,6 +6976,48 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Nu acum'**
   String get calendarPermissionLater;
+
+  /// No description provided for @profileHealthData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele de antrenament'**
+  String get profileHealthData;
+
+  /// No description provided for @profileHealthSynced.
+  ///
+  /// In ro, this message translates to:
+  /// **'Copie în cont'**
+  String get profileHealthSynced;
+
+  /// No description provided for @profileHealthLocal.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar pe telefon'**
+  String get profileHealthLocal;
+
+  /// No description provided for @profileHealthSyncing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se sincronizează…'**
+  String get profileHealthSyncing;
+
+  /// No description provided for @profileHealthFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nesincronizate încă'**
+  String get profileHealthFailed;
+
+  /// No description provided for @consentsHealthWithdrawNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Când salvezi, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.'**
+  String get consentsHealthWithdrawNote;
+
+  /// No description provided for @profileHealthOtherAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Legate de alt cont'**
+  String get profileHealthOtherAccount;
 }
 
 class _AppLocalizationsDelegate

@@ -84,8 +84,57 @@
 12. **„Permisiune calendar”**: cardul de sus arată săptămâna reală (zilele de antrenament, numărul săptămânii, următorul eveniment), nu datele fixe din design.
 13. **Profil › Calendar** deschide „Setări calendar”.
 
+### Pasul 8 (sincronizarea)
+
+1. **Ce se sincronizează**: planul salvat, programul flexibil (mutări și sărituri, de care seria are nevoie pentru pauze) și antrenamentele terminate, cu tot cu antrenamentele în plus. Antrenamentul în curs pleacă abia după ce e terminat.
+2. **Ce nu se sincronizează**:
+   - setările calendarului și id-urile evenimentelor (planul cere ca datele de calendar să rămână pe telefon);
+   - setările Comunității (zona, anul nașterii pentru vârstă: nu sunt date de sănătate și au deja tabelele lor de server);
+   - pozele, care vin în Etapa 6.
+3. **Doar cu acordul pentru sănătate.** Acordul se citește proaspăt de pe server la fiecare sincronizare, fiindcă poate fi retras de pe alt telefon. Pe server, RLS cere același acord la citire și scriere (`health_sync_allowed()`), așa că o aplicație veche sau modificată nu poate ocoli regula.
+4. **Telefonul rămâne sursa principală** (cum cere planul):
+   - planul și programul de pe telefon înlocuiesc copia din cont;
+   - din cont se aduc doar pe un telefon fără plan (telefon nou sau după reinstalare);
+   - antrenamentele se unesc după id;
+   - nu se șterge nimic automat, nici pe telefon, nici în cont. Copia din cont dispare doar la retragerea acordului sau odată cu contul (`on delete cascade`).
+5. **La retragerea acordului**, un trigger pe `consents` (`private.purge_health_data`) șterge imediat documentele și antrenamentele contului, în aceeași tranzacție cu acordul retras. În „Acordurile tale”, când debifezi datele de sănătate apare nota „Când salvezi, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.” Designul n-o are; am pus-o ca să nu fie o surpriză.
+6. **Când se sincronizează**:
+   - la 3 secunde după ultima schimbare (pornire, intrare în cont, acord, plan, program, antrenament terminat), nu după fiecare serie;
+   - sincronizările merg pe rând;
+   - dacă serverul nu răspunde, datele rămân pe telefon și se reîncearcă la următoarea schimbare (fără reîncercări în buclă).
+7. **„Intră” pe un telefon fără plan** așteaptă sincronizarea (cel mult 15 secunde), apoi merge la Azi dacă planul a venit din cont, altfel la Bun venit.
+8. **Formatul de pe server**:
+   - același JSON ca fișierele de pe telefon, cu `schema_version`;
+   - un plan scris de o versiune mai nouă a aplicației, sau stricat, nu se restaurează (telefonul rămâne fără plan, nu cu unul greșit);
+   - limite pe server: 256 KB pentru un document, 64 KB pentru un antrenament, id de 1–64 de caractere.
+9. **Ce s-a schimbat** se află comparând conținutul: planul și programul după JSON-ul cu cheile ordonate, antrenamentele după o amprentă (FNV-1a pe 32 de biți, păstrată în `payload_hash`). Amprenta nu e o protecție, doar o comparație. Numerele întregi se compară la fel, fie că vin scrise „12”, fie „12.0”.
+10. **⚠️ Alt cont pe același telefon (decizie prudentă, vezi Întrebări).**
+    - Telefonul ține minte în `sync.json` contul cu care s-a sincronizat prima dată.
+    - Dacă intră alt cont, nu se mai sincronizează nimic, nici încolo, nici încoace, și Profil arată „Legate de alt cont”. Altfel antrenamentele primei persoane ar ajunge în contul celei de-a doua.
+    - „Resetează datele” și „Șterge contul” uită contul ținut minte.
+    - „Resetează datele” (doar în build-urile debug) cu un cont care are acordul dat lasă telefonul fără plan, deci la următoarea sincronizare planul revine din cont. Pentru o pornire de la zero în teste: întâi „Deconectează-te”.
+    - Un `sync.json` stricat se citește ca „niciun cont”, deci se leagă de contul care intră atunci. Riscul e foarte mic.
+11. **Profil › „Datele de antrenament”**, rând nou sub Acorduri, ca să se vadă unde sunt datele. Valorile:
+    - „Copie în cont”;
+    - „Doar pe telefon” (fără acord);
+    - „Se sincronizează…”;
+    - „Nesincronizate încă” (serverul n-a răspuns);
+    - „Legate de alt cont”.
+
+    Rândul deschide „Acordurile tale”. Designul Profil nu are acest rând.
+12. **Verificat pe serverul local**:
+    - pgTAP: 16 teste noi în `health_sync.test.sql`;
+    - un test REST cu un utilizator de test, creat și șters de mine: fără acord scrierea e refuzată, upsert-ul merge peste același id, iar după retragerea acordului copia din cont e ștearsă.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.
+
+- **Pasul 8: ce facem când pe același telefon intră alt cont?** Acum (cea mai prudentă variantă) datele rămân legate de primul cont cu care s-au sincronizat. Cu alt cont nu se sincronizează nimic, iar Profil arată „Legate de alt cont”. Variante pentru mai târziu:
+  - (a) la „Deconectează-te”, întrebăm dacă ștergem datele de pe telefon;
+  - (b) la intrarea altui cont, oferim „Resetează datele de pe telefon și adu-le pe ale tale”;
+  - (c) lăsăm cum e.
+
+  Planul aprobat nu acoperă cazul, iar e vorba de date de sănătate, așa că n-am ales în locul tău.
 
 ## Rezumat

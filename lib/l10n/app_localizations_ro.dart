@@ -4221,4 +4221,26 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get calendarPermissionLater => 'Nu acum';
+
+  @override
+  String get profileHealthData => 'Datele de antrenament';
+
+  @override
+  String get profileHealthSynced => 'Copie în cont';
+
+  @override
+  String get profileHealthLocal => 'Doar pe telefon';
+
+  @override
+  String get profileHealthSyncing => 'Se sincronizează…';
+
+  @override
+  String get profileHealthFailed => 'Nesincronizate încă';
+
+  @override
+  String get consentsHealthWithdrawNote =>
+      'Când salvezi, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.';
+
+  @override
+  String get profileHealthOtherAccount => 'Legate de alt cont';
 }

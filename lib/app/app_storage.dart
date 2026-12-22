@@ -21,6 +21,7 @@ import '../features/plan/data/schedule_changes_codec.dart';
 import '../features/plan/data/schedule_changes_repository.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
 import '../features/plan/presentation/schedule_controller.dart';
+import '../features/sync/data/health_sync_owner_repository.dart';
 import '../features/workout/data/workout_history_codec.dart';
 import '../features/workout/data/workout_history_repository.dart';
 import '../features/workout/domain/workout_log.dart';
@@ -49,6 +50,15 @@ class AppStorage {
 
   late final JsonDocumentStore plan = _store('plan', SavedPlanCodec.schemaVersion, SavedPlanCodec.migrations);
   late final JsonDocumentStore history = _store('history', WorkoutHistoryCodec.schemaVersion);
+
+  /// Contul cu care s-au sincronizat datele. Un `sync.json` stricat se citește ca „niciun cont”
+  /// abia după ce copia stricată e pusă deoparte; nu e anunțat ca „date pierdute”.
+  late final JsonDocumentStore syncOwner = JsonDocumentStore(
+    directory: directory,
+    name: 'sync',
+    schemaVersion: JsonHealthSyncOwnerRepository.schemaVersion,
+    onIssue: (issue) => debugPrint('Forma: $issue'),
+  );
 
   /// Un `community.json` stricat nu e anunțat ca „date pierdute” (planul și antrenamentele sunt
   /// întregi): Comunitatea anunță singură resetarea, la prima deschidere. Copia stricată rămâne.
@@ -135,6 +145,7 @@ class AppStorage {
       calendarStoreRepositoryProvider.overrideWithValue(calendarRepository),
       initialCalendarStoreProvider.overrideWithValue(savedCalendar),
       photoRepositoryProvider.overrideWithValue(photos),
+      healthSyncOwnerRepositoryProvider.overrideWithValue(JsonHealthSyncOwnerRepository(syncOwner)),
       communitySettingsRepositoryProvider.overrideWithValue(communityRepository),
       initialCommunitySettingsProvider.overrideWithValue(savedCommunity ?? CommunitySettings.initial),
       // Un document era stricat: mesajul despre datele pierdute apare o dată (pe Bun venit

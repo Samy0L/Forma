@@ -9,6 +9,8 @@ import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../plan/presentation/saved_plan_controller.dart';
+import '../../sync/presentation/health_sync_controller.dart';
 import '../data/account_repository.dart';
 import '../domain/account_rules.dart';
 import 'account_widgets.dart';
@@ -62,6 +64,13 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     try {
       await repository.signIn(email: AccountRules.cleanEmail(_email.text), password: _password.text);
       TextInput.finishAutofillContext();
+      // Telefon nou: planul și istoricul vin din cont (doar cu acordul pentru sănătate).
+      if (ref.read(savedPlanProvider) == null) {
+        await ref
+            .read(healthSyncProvider.notifier)
+            .syncNow()
+            .timeout(const Duration(seconds: 15), onTimeout: () => HealthSyncState.failed);
+      }
       if (mounted) context.go(AppRoutes.today);
     } on Object catch (error) {
       if (!mounted) return;
