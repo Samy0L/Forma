@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Alege avatarul</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;padding:56px 24px 34px;overflow:hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <a href="Profil.dc.html" aria-label="Înapoi" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span style="font-size:15px;font-weight:600">Avatarul tău</span>
+    <span style="width:44px"></span>
+  </div>
+
+  <div style="margin-top:20px;display:flex;align-items:center;gap:16px">
+    <svg width="112" height="112" viewBox="0 0 64 64" aria-label="Avatarul ales" role="img" style="flex:none">
+      <circle cx="32" cy="32" r="32" fill="{{cur.bg}}"></circle>
+      <g opacity="{{cur.figOp}}">
+        <path d="M12 60 Q14 42 32 42 Q50 42 52 60 Z" fill="{{cur.fg}}"></path>
+        <circle cx="32" cy="26" r="11" fill="{{cur.fg}}"></circle>
+        <path d="{{cur.hair}}" fill="{{cur.hairColor}}"></path>
+      </g>
+      <g opacity="{{cur.txtOp}}">
+        <text x="32" y="40" text-anchor="middle" fill="{{cur.fg}}" style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:850;font-size:24px">AP</text>
+      </g>
+    </svg>
+    <div>
+      <div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:850;font-size:30px;line-height:1;text-transform:uppercase">Andrei P.</div>
+      <div style="margin-top:6px;font-size:14px;line-height:20px;color:#4A4D54">Așa apari în comunitate, lângă mesajele tale.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">Alege unul</div>
+  <div role="radiogroup" aria-label="Avatare" style="margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+    <sc-for list="{{avatars}}" as="a" hint-placeholder-count="12">
+      <button role="radio" aria-checked="{{a.checked}}" aria-label="{{a.label}}" onClick="{{a.pick}}" style="aspect-ratio:1 / 1;border-radius:50%;border:0;padding:3px;background:{{a.ring}};display:flex;align-items:center;justify-content:center">
+        <svg width="100%" height="100%" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="32" fill="{{a.bg}}"></circle>
+          <g opacity="{{a.figOp}}">
+            <path d="M12 60 Q14 42 32 42 Q50 42 52 60 Z" fill="{{a.fg}}"></path>
+            <circle cx="32" cy="26" r="11" fill="{{a.fg}}"></circle>
+            <path d="{{a.hair}}" fill="{{a.hairColor}}"></path>
+          </g>
+          <g opacity="{{a.txtOp}}">
+            <text x="32" y="40" text-anchor="middle" fill="{{a.fg}}" style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:850;font-size:24px">AP</text>
+          </g>
+        </svg>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:16px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:18px;color:#4A4D54">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A4D54" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+    Poza reală de profil va veni într-o versiune viitoare. Pozele de progres nu pot fi folosite ca avatar.
+  </div>
+
+  <a href="Profil.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:#141518;color:#F3F1EC;font-weight:600;font-size:16px">Salvează avatarul</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 0 };
+  }
+  renderVals() {
+    const H = {
+      short: 'M21 25 Q21 13 32 13 Q43 13 43 25 Q40 18 32 18 Q24 18 21 25Z',
+      bun: 'M21 25 Q21 13 32 13 Q43 13 43 25 Q40 18 32 18 Q24 18 21 25Z M27 12 A5 5 0 1 0 37 12 A5 5 0 1 0 27 12Z',
+      long: 'M20 27 Q19 12 32 12 Q45 12 44 27 L46 42 Q40 38 40 30 Q38 19 32 19 Q26 19 24 30 Q24 38 18 42Z',
+      curly: 'M20 24 Q18 14 26 13 Q29 9 34 11 Q40 9 42 15 Q46 19 44 25 Q41 19 36 19 Q32 16 28 19 Q23 18 20 24Z',
+      band: 'M21 26 Q20 13 33 13 Q44 14 43 26 Q42 19 36 17 Q28 21 21 26Z',
+      none: 'M0 0Z'
+    };
+    const src = [
+      { bg: '#D6F84A', hair: 'short', label: 'Siluetă, păr scurt, fundal lime' },
+      { bg: '#141518', hair: 'long', label: 'Siluetă, păr lung, fundal negru' },
+      { bg: '#B9A4FF', hair: 'bun', label: 'Siluetă, coc, fundal mov' },
+      { bg: '#7FD6FF', hair: 'curly', label: 'Siluetă, păr creț, fundal albastru' },
+      { bg: '#FFA08C', hair: 'band', label: 'Siluetă, cărare laterală, fundal coral' },
+      { bg: '#E6E2DA', hair: 'none', label: 'Siluetă fără păr, fundal gri' },
+      { bg: '#141518', hair: 'short', label: 'Siluetă, păr scurt, fundal negru' },
+      { bg: '#D6F84A', hair: 'long', label: 'Siluetă, păr lung, fundal lime' },
+      { bg: '#FF9EC6', hair: 'curly', label: 'Siluetă, păr creț, fundal roz' },
+      { bg: '#D6F84A', initials: true, label: 'Inițiale pe fundal lime' },
+      { bg: '#141518', initials: true, label: 'Inițiale pe fundal negru' },
+      { bg: '#B9A4FF', initials: true, label: 'Inițiale pe fundal mov' }
+    ];
+    const build = (a, i) => {
+      const dark = a.bg === '#141518';
+      return {
+        bg: a.bg,
+        isFigure: !a.initials,
+        isInitials: !!a.initials,
+        figOp: a.initials ? '0' : '1',
+        txtOp: a.initials ? '1' : '0',
+        fg: a.initials ? (dark ? '#D6F84A' : '#141518') : (dark ? '#F3F1EC' : '#FFFFFF'),
+        hair: H[a.hair || 'none'],
+        hairColor: dark ? '#D6F84A' : '#141518',
+        label: a.label,
+        checked: this.state.sel === i ? 'true' : 'false',
+        ring: this.state.sel === i ? '#141518' : 'transparent',
+        pick: () => this.setState({ sel: i })
+      };
+    };
+    const avatars = src.map(build);
+    return { avatars, cur: avatars[this.state.sel] };
+  }
+}
+</script>
+</body>
+</html>

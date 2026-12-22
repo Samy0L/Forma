@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Forma · Administrare</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F1EC}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+button{cursor:pointer}
+input::placeholder{color:#6B6E75}
+.t{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;overflow:clip;background:#FFFFFF;border:1px solid #DFDBD2;border-radius:16px;font-size:14px}
+.t th{font-size:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#4A4D54;text-align:left;padding:12px 16px;border-bottom:1px solid #DFDBD2;background:#F8F7F3}
+.t td{padding:14px 16px;border-bottom:1px solid #ECE9E2;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif">
+  <header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid #DFDBD2;background:#FFFFFF">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:14px;height:14px;background:#D6F84A;border:2px solid #141518;box-sizing:border-box;display:block"></span>
+      <span style="font-family:Archivo,sans-serif;font-stretch:72%;font-weight:900;font-size:20px;letter-spacing:0.06em">FORMA</span>
+      <span style="font-size:14px;color:#4A4D54">Administrare</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <label for="cauta" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Caută utilizatori, grupuri sau mesaje</label>
+      <input id="cauta" type="search" placeholder="Caută utilizatori, grupuri, mesaje" style="width:300px;max-width:100%;height:40px;border-radius:10px;border:1px solid #DCD8CF;background:#F8F7F3;padding:0 14px;font-size:14px;box-sizing:border-box">
+      <span style="height:40px;padding:0 12px;border-radius:10px;border:1px solid #DCD8CF;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600">
+        Sami · Admin
+        <span style="height:22px;padding:0 7px;border-radius:5px;background:#D6F84A;font-size:11px;font-weight:700;display:flex;align-items:center">2FA ACTIV</span>
+      </span>
+    </div>
+  </header>
+
+  <div style="max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;padding:24px;box-sizing:border-box">
+    <nav aria-label="Secțiuni" style="flex:1 1 220px;max-width:260px;display:flex;flex-direction:column;gap:4px">
+      <a href="#" aria-current="page" style="height:44px;padding:0 14px;border-radius:12px;background:#141518;color:#F3F1EC;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600">Cereri de grupuri <span style="height:22px;min-width:22px;padding:0 6px;border-radius:999px;background:#D6F84A;color:#141518;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">3</span></a>
+      <a href="#" style="height:44px;padding:0 14px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:500">Raportări <span style="height:22px;min-width:22px;padding:0 6px;border-radius:999px;background:#141518;color:#F3F1EC;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box">7</span></a>
+      <a href="#" style="height:44px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:15px;font-weight:500">Utilizatori și suspendări</a>
+      <a href="#" style="height:44px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:15px;font-weight:500">Anunțuri pe zone</a>
+      <a href="#" style="height:44px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:15px;font-weight:500">Moderatori locali</a>
+      <a href="#" style="height:44px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:15px;font-weight:500">Jurnalul acțiunilor</a>
+      <a href="#" style="height:44px;padding:0 14px;border-radius:12px;display:flex;align-items:center;font-size:15px;font-weight:500">Aplicație · versiune minimă</a>
+    </nav>
+
+    <main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
+        <div>
+          <h1 style="margin:0;font-family:Archivo,sans-serif;font-stretch:70%;font-weight:850;font-size:40px;line-height:1;text-transform:uppercase">Cereri de grupuri</h1>
+          <p style="margin:6px 0 0;font-size:15px;color:#4A4D54">O cerere pe localitate. La aprobare se creează automat General, Începători și Antrenament acasă.</p>
+        </div>
+        <div style="display:flex;gap:24px">
+          <div><div style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:850;font-size:30px;line-height:1">3</div><div style="font-size:13px;color:#4A4D54">în așteptare</div></div>
+          <div><div style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:850;font-size:30px;line-height:1">12</div><div style="font-size:13px;color:#4A4D54">aprobate în decembrie</div></div>
+          <div><div style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:850;font-size:30px;line-height:1">2</div><div style="font-size:13px;color:#4A4D54">respinse</div></div>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="t">
+          <thead>
+            <tr>
+              <th scope="col" style="width:20%">Localitate</th>
+              <th scope="col" style="width:11%">Județ</th>
+              <th scope="col" style="width:19%">Cerut de</th>
+              <th scope="col" style="width:12%">Data</th>
+              <th scope="col" style="width:12%">Moderator local</th>
+              <th scope="col" style="width:26%;text-align:right">Acțiuni</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align:left;font-weight:600;padding:14px 16px;border-bottom:1px solid #ECE9E2">Florești</th>
+              <td>Cluj</td>
+              <td><div style="display:flex;flex-direction:column"><span style="font-weight:600">Andrei P.</span><span style="font-size:12px;color:#4A4D54">cont din dec. 2026</span></div></td>
+              <td>18 dec. 2026</td>
+              <td><span style="height:24px;padding:0 8px;border-radius:6px;background:#D6F84A;font-size:12px;font-weight:700;display:inline-flex;align-items:center">DA</span></td>
+              <td style="text-align:right"><div style="display:flex;gap:8px;justify-content:flex-end"><button style="height:36px;padding:0 14px;border-radius:9px;border:0;background:#141518;color:#F3F1EC;font-size:13px;font-weight:600">Aprobă</button><button style="height:36px;padding:0 14px;border-radius:9px;border:1px solid #DCD8CF;background:transparent;font-size:13px;font-weight:600;color:#141518">Respinge…</button></div></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align:left;font-weight:600;padding:14px 16px;border-bottom:1px solid #ECE9E2">Sectorul 6</th>
+              <td>București</td>
+              <td><div style="display:flex;flex-direction:column"><span style="font-weight:600">Ioana T.</span><span style="font-size:12px;color:#4A4D54">cont din nov. 2026</span></div></td>
+              <td>17 dec. 2026</td>
+              <td><span style="height:24px;padding:0 8px;border-radius:6px;background:#D6F84A;font-size:12px;font-weight:700;display:inline-flex;align-items:center">DA</span></td>
+              <td style="text-align:right"><div style="display:flex;gap:8px;justify-content:flex-end"><button style="height:36px;padding:0 14px;border-radius:9px;border:0;background:#141518;color:#F3F1EC;font-size:13px;font-weight:600">Aprobă</button><button style="height:36px;padding:0 14px;border-radius:9px;border:1px solid #DCD8CF;background:transparent;font-size:13px;font-weight:600;color:#141518">Respinge…</button></div></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align:left;font-weight:600;padding:14px 16px;border-bottom:0">Bragadiru</th>
+              <td>Ilfov</td>
+              <td><div style="display:flex;flex-direction:column"><span style="font-weight:600">Mihai D.</span><span style="font-size:12px;color:#4A4D54">cont din dec. 2026</span></div></td>
+              <td>16 dec. 2026</td>
+              <td><span style="height:24px;padding:0 8px;border-radius:6px;border:1px solid #CFCBC2;font-size:12px;font-weight:700;display:inline-flex;align-items:center;color:#4A4D54">NU</span></td>
+              <td style="text-align:right"><div style="display:flex;gap:8px;justify-content:flex-end"><button style="height:36px;padding:0 14px;border-radius:9px;border:0;background:#141518;color:#F3F1EC;font-size:13px;font-weight:600">Aprobă</button><button style="height:36px;padding:0 14px;border-radius:9px;border:1px solid #DCD8CF;background:transparent;font-size:13px;font-weight:600;color:#141518">Respinge…</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px">
+        <h2 style="margin:0;font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:28px;line-height:1;text-transform:uppercase">Raportări recente</h2>
+        <span style="font-size:13px;color:#4A4D54">Mesajele cu 3 raportări se ascund automat până la verificare. Se păstrează maximum 90 de zile.</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="t">
+          <thead>
+            <tr>
+              <th scope="col" style="width:30%">Mesaj</th>
+              <th scope="col" style="width:16%">Grup</th>
+              <th scope="col" style="width:11%">Motiv</th>
+              <th scope="col" style="width:8%;text-align:right">Raportări</th>
+              <th scope="col" style="width:13%">Stare</th>
+              <th scope="col" style="width:22%;text-align:right">Acțiuni</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div style="display:flex;flex-direction:column;gap:2px"><span>„Vând suplimente ieftine, scrie-mi în privat…”</span><span style="font-size:12px;color:#4A4D54">Radu V. · azi, 09:14</span></div></td>
+              <td>Cluj-Napoca · General</td>
+              <td>Spam</td>
+              <td style="text-align:right;font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:16px">4</td>
+              <td><span style="height:24px;padding:0 8px;border-radius:6px;background:#141518;color:#F3F1EC;font-size:12px;font-weight:700;display:inline-flex;align-items:center">ASCUNS AUTOMAT</span></td>
+              <td style="text-align:right"><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button style="height:36px;padding:0 12px;border-radius:9px;border:1px solid #DCD8CF;background:transparent;font-size:13px;font-weight:600;color:#141518">Restabilește</button><button style="height:36px;padding:0 12px;border-radius:9px;border:1px solid #DCD8CF;background:transparent;font-size:13px;font-weight:600;color:#B3261E">Suspendă autorul…</button></div></td>
+            </tr>
+            <tr>
+              <td><div style="display:flex;flex-direction:column;gap:2px"><span>Comentariu jignitor la adresa unui membru</span><span style="font-size:12px;color:#4A4D54">Cosmin L. · ieri, 21:40</span></div></td>
+              <td>Iași · Începători</td>
+              <td>Hărțuire</td>
+              <td style="text-align:right;font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:16px">2</td>
+              <td><span style="height:24px;padding:0 8px;border-radius:6px;border:1px solid #141518;font-size:12px;font-weight:700;display:inline-flex;align-items:center">ÎN VERIFICARE</span></td>
+              <td style="text-align:right"><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button style="height:36px;padding:0 12px;border-radius:9px;border:0;background:#141518;color:#F3F1EC;font-size:13px;font-weight:600">Ascunde</button><button style="height:36px;padding:0 12px;border-radius:9px;border:1px solid #DCD8CF;background:transparent;font-size:13px;font-weight:600;color:#B3261E">Suspendă autorul…</button></div></td>
+            </tr>
+            <tr>
+              <td><div style="display:flex;flex-direction:column;gap:2px"><span>Link către un site necunoscut</span><span style="font-size:12px;color:#4A4D54">Elena M. · 16 dec., 18:02</span></div></td>
+              <td>Timișoara · General</td>
+              <td>Link suspect</td>
+              <td style="text-align:right;font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:16px">1</td>
+              <td><span style="height:24px;padding:0 8px;border-radius:6px;border:1px solid #CFCBC2;font-size:12px;font-weight:700;display:inline-flex;align-items:center;color:#4A4D54">VIZIBIL</span></td>
+              <td style="text-align:right"><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button style="height:36px;padding:0 12px;border-radius:9px;border:0;background:#141518;color:#F3F1EC;font-size:13px;font-weight:600">Ascunde</button><button style="height:36px;padding:0 12px;border-radius:9px;border:1px solid #DCD8CF;background:transparent;font-size:13px;font-weight:600;color:#141518">Respinge raportul</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;font-size:13px;color:#4A4D54">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A4D54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path></svg>
+        Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini.
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
