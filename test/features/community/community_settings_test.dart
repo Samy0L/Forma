@@ -20,12 +20,28 @@ void main() {
     });
 
     test('doar cu anul contează vârsta cea mai mică posibilă', () {
-      expect(AgeCheck.fromBirthYear(2009, today), AgeAnswer.atLeast16);
-      expect(AgeCheck.fromBirthYear(1990, today), AgeAnswer.atLeast16);
+      expect(AgeCheck.fromBirthYear(2009, today), AgeAnswer.from16to17);
+      expect(AgeCheck.fromBirthYear(2008, today), AgeAnswer.from16to17);
+      // Născut în 2007: poate avea încă 18 ani abia împliniți, dar nu mai puțin.
+      expect(AgeCheck.fromBirthYear(2007, today), AgeAnswer.atLeast18);
+      expect(AgeCheck.fromBirthYear(1990, today), AgeAnswer.atLeast18);
       // Născut în 2010: poate avea încă 15 ani (dacă e născut pe 31 decembrie).
       expect(AgeCheck.fromBirthYear(2010, today), AgeAnswer.under16);
-      expect(AgeCheck.fromBirthYear(2010, DateTime(2027, 1, 1)), AgeAnswer.atLeast16);
+      expect(AgeCheck.fromBirthYear(2010, DateTime(2027, 1, 1)), AgeAnswer.from16to17);
+      expect(AgeCheck.fromBirthYear(2008, DateTime(2027, 1, 1)), AgeAnswer.atLeast18);
       expect(AgeCheck.fromBirthYear(2026, today), AgeAnswer.under16);
+    });
+
+    test('Comunitatea e deschisă de la 16 ani, în ambele categorii', () {
+      expect(AgeAnswer.unanswered.allowsCommunity, isFalse);
+      expect(AgeAnswer.under16.allowsCommunity, isFalse);
+      expect(AgeAnswer.from16to17.allowsCommunity, isTrue);
+      expect(AgeAnswer.atLeast18.allowsCommunity, isTrue);
+      for (final answer in AgeAnswer.values) {
+        expect(AgeAnswer.fromGroup(answer.group), answer);
+      }
+      expect(const CommunitySettings(age: AgeAnswer.from16to17).step, CommunityStep.zone);
+      expect(const CommunitySettings(age: AgeAnswer.from16to17).acceptRules().canPost, isTrue);
     });
   });
 
@@ -44,7 +60,7 @@ void main() {
 
     test('cu 16+ sau fără răspuns nu e nimic de corectat', () {
       expect(CommunitySettings.initial.canCorrectAge, isFalse);
-      expect(CommunitySettings.initial.withAge(AgeAnswer.atLeast16).canCorrectAge, isFalse);
+      expect(CommunitySettings.initial.withAge(AgeAnswer.atLeast18).canCorrectAge, isFalse);
     });
   });
 
@@ -69,7 +85,7 @@ void main() {
     });
 
     test('16+: urmează zona, apoi chatul', () {
-      final adult = CommunitySettings.initial.withAge(AgeAnswer.atLeast16);
+      final adult = CommunitySettings.initial.withAge(AgeAnswer.atLeast18);
       expect(adult.step, CommunityStep.zone);
       expect(adult.withZone(marasti, ZoneSource.location).step, CommunityStep.chat);
     });
@@ -77,14 +93,14 @@ void main() {
 
   group('regulile', () {
     test('se scrie doar după acceptarea regulilor', () {
-      final s = CommunitySettings.initial.withAge(AgeAnswer.atLeast16).withZone(marasti, ZoneSource.location);
+      final s = CommunitySettings.initial.withAge(AgeAnswer.atLeast18).withZone(marasti, ZoneSource.location);
       expect(s.canPost, isFalse);
       expect(s.acceptRules().canPost, isTrue);
       expect(s.acceptRules().rulesAccepted, CommunityRules.version);
     });
 
     test('regulile acceptate într-o versiune mai veche trebuie acceptate din nou', () {
-      const s = CommunitySettings(age: AgeAnswer.atLeast16, rulesAccepted: CommunityRules.version - 1);
+      const s = CommunitySettings(age: AgeAnswer.atLeast18, rulesAccepted: CommunityRules.version - 1);
       expect(s.canPost, isFalse);
     });
   });
@@ -92,7 +108,7 @@ void main() {
   group('zona', () {
     test('„Oprește locația” uită zona și sursa ei; vârsta și regulile rămân', () {
       final s = CommunitySettings.initial
-          .withAge(AgeAnswer.atLeast16)
+          .withAge(AgeAnswer.atLeast18)
           .withZone(marasti, ZoneSource.location)
           .acceptRules()
           .withoutZone();

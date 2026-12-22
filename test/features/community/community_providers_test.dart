@@ -40,8 +40,8 @@ void main() {
   test('fiecare schimbare se salvează pe telefon', () async {
     final c = start();
     final controller = c.read(communitySettingsProvider.notifier);
-    await controller.answerAge(AgeAnswer.atLeast16);
-    expect((await saved.load())?.age, AgeAnswer.atLeast16);
+    await controller.answerAge(AgeAnswer.atLeast18);
+    expect((await saved.load())?.age, AgeAnswer.atLeast18);
     await controller.setZone(ZoneCode.parse('u82f1'), ZoneSource.manual);
     await controller.acceptRules();
     expect(await saved.load(), c.read(communitySettingsProvider));
@@ -51,9 +51,9 @@ void main() {
   test('anul nașterii: se salvează doar rezultatul', () async {
     final c = start();
     await c.read(communitySettingsProvider.notifier).answerBirthYear(2001);
-    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast16);
+    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast18);
     await c.read(communitySettingsProvider.notifier).correctAge();
-    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast16, reason: 'nimic de corectat');
+    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast18, reason: 'nimic de corectat');
     final closed = start();
     await closed.read(communitySettingsProvider.notifier).answerBirthYear(2012);
     expect(closed.read(communitySettingsProvider).step, CommunityStep.closed);
@@ -127,8 +127,8 @@ void main() {
     FlutterError.onError = errors.add;
     addTearDown(() => FlutterError.onError = previous);
 
-    await c.read(communitySettingsProvider.notifier).answerAge(AgeAnswer.atLeast16);
-    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast16);
+    await c.read(communitySettingsProvider.notifier).answerAge(AgeAnswer.atLeast18);
+    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast18);
     expect(errors, hasLength(1));
   });
 }

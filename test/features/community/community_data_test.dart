@@ -163,7 +163,7 @@ void main() {
   group('CommunitySettingsCodec', () {
     test('dus-întors păstrează tot', () {
       final settings = CommunitySettings.initial
-          .withAge(AgeAnswer.atLeast16)
+          .withAge(AgeAnswer.atLeast18)
           .withZone(ZoneCode.parse('u82f1'), ZoneSource.manual)
           .acceptRules()
           .block(CommunityTestData.radu)
@@ -171,7 +171,7 @@ void main() {
           .report('a');
       final json = CommunitySettingsCodec.encode(settings);
       expect(json, {
-        'age': 'atLeast16',
+        'age': 'atLeast18',
         'zone': 'u82f1',
         'zoneSource': 'manual',
         'rulesAccepted': CommunityRules.version,
@@ -216,10 +216,19 @@ void main() {
       expect(settings.resetNotice, isFalse);
     });
 
+    test('schema 2: vechiul „16+” devine 16–17, restul rămâne', () {
+      final migration = CommunitySettingsCodec.migrations[2]!;
+      final valid = CommunitySettingsCodec.encode(CommunitySettings.initial);
+      expect(CommunitySettingsCodec.decode(migration({...valid, 'age': 'atLeast16'})).age, AgeAnswer.from16to17);
+      expect(CommunitySettingsCodec.decode(migration({...valid, 'age': 'under16'})).age, AgeAnswer.under16);
+      expect(CommunitySettingsCodec.decode(migration(valid)).age, AgeAnswer.unanswered);
+    });
+
     test('date nevalide fac documentul stricat', () {
       final valid = CommunitySettingsCodec.encode(CommunitySettings.initial);
       for (final bad in <JsonMap>[
         {...valid, 'age': 'maybe'},
+        {...valid, 'age': 'atLeast16'},
         {...valid, 'zone': 'u82'},
         {...valid, 'zone': 'u82f1'},
         {

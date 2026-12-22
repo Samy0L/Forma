@@ -2039,6 +2039,7 @@
   "accountFailureNetwork": "Nu ne putem conecta. Verifică internetul și încearcă din nou.",
   "accountFailureRejected": "Serverul n-a acceptat datele. Verifică formularul și încearcă din nou.",
   "accountFailureLinkExpired": "Linkul a expirat sau a fost deja folosit. Cere unul nou.",
+  "accountFailureAgeLocked": "Categoria de vârstă nu se mai poate schimba în sus.",
   "accountFailureUnknown": "Ceva n-a mers. Încearcă din nou.",
   "profileAccountCreate": "Creează-ți contul",
   "profileAccountSignIn": "Intră în cont",

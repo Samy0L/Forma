@@ -1070,6 +1070,7 @@
   "accountFailureNetwork": "We can't connect. Check your connection and try again.",
   "accountFailureRejected": "The server didn't accept the details. Check the form and try again.",
   "accountFailureLinkExpired": "The link has expired or was already used. Ask for a new one.",
+  "accountFailureAgeLocked": "Your age group can no longer be changed upwards.",
   "accountFailureUnknown": "Something went wrong. Try again.",
   "profileAccountCreate": "Create your account",
   "profileAccountSignIn": "Sign in",

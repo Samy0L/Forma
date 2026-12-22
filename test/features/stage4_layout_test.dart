@@ -32,7 +32,7 @@ void main() {
   setUpAll(loadAppFonts);
 
   final inChat = CommunitySettings(
-    age: AgeAnswer.atLeast16,
+    age: AgeAnswer.atLeast18,
     zone: ZoneCode.parse('u82f1'),
     zoneSource: ZoneSource.location,
     rulesAccepted: CommunityRules.version,
@@ -66,7 +66,7 @@ void main() {
           await open(const CommunitySettings(age: AgeAnswer.under16));
           await _scrollAndCheck(tester, 'tabul închis');
 
-          await open(const CommunitySettings(age: AgeAnswer.atLeast16));
+          await open(const CommunitySettings(age: AgeAnswer.atLeast18));
           await _scrollAndCheck(tester, 'zona');
           await tapVisible(tester, find.text(ro ? 'Aleg orașul' : "I'll choose the city"));
           await _scrollAndCheck(tester, 'lista orașelor');

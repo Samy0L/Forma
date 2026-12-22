@@ -104,7 +104,7 @@ void main() {
   test('setările Comunității se păstrează între porniri, fără coordonate în fișier', () async {
     final first = await start();
     final community = first.read(communitySettingsProvider.notifier);
-    await community.answerAge(AgeAnswer.atLeast16);
+    await community.answerAge(AgeAnswer.atLeast18);
     await community.setZone(ZoneCode.fromPosition(46.7784, 23.6175), ZoneSource.location);
     await community.acceptRules();
     await community.block(CommunityTestData.radu);

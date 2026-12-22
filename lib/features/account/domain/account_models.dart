@@ -173,6 +173,9 @@ enum AccountFailure {
   /// Linkul din email a expirat sau a fost deja folosit.
   linkExpired,
 
+  /// Categoria de vârstă nu mai poate urca (corectura de la „sub 16” s-a folosit deja).
+  ageLocked,
+
   /// Altă eroare.
   unknown,
 }
@@ -187,6 +190,31 @@ class AccountException implements Exception {
   String toString() => 'AccountException(${failure.name}${cause == null ? '' : ': $cause'})';
 }
 
+/// Categoria de vârstă din profil, pentru Comunitate (doar categoria, niciodată anul nașterii).
+enum AgeGroup {
+  under16('under_16'),
+  from16to17('16_17'),
+  atLeast18('18_plus');
+
+  const AgeGroup(this.wire);
+
+  /// Valoarea de pe server (`public.age_group`).
+  final String wire;
+
+  static AgeGroup? fromWire(String? value) => values.where((g) => g.wire == value).firstOrNull;
+
+  /// Comunitatea e deschisă de la 16 ani.
+  bool get allowsCommunity => this != under16;
+
+  /// Categoria de azi: cine avea 16–17 ani acum cel puțin 2 ani are acum 18+ (ca
+  /// `public.current_age_group` de pe server).
+  static AgeGroup? current(AgeGroup? group, DateTime? setAt, DateTime now) {
+    if (group != from16to17 || setAt == null) return group;
+    final adult = DateTime.utc(setAt.year + 2, setAt.month, setAt.day, setAt.hour, setAt.minute, setAt.second);
+    return now.isBefore(adult) ? group : atLeast18;
+  }
+}
+
 /// Profilul contului (tabelul `profiles`), cu localitatea și emailul contului.
 class AccountProfile {
   const AccountProfile({
@@ -197,6 +225,8 @@ class AccountProfile {
     required this.locality,
     required this.avatar,
     required this.memberSince,
+    this.ageGroup,
+    this.ageCorrected = false,
   });
 
   final String firstName;
@@ -209,6 +239,12 @@ class AccountProfile {
   final String avatar;
   final DateTime memberSince;
 
+  /// Categoria de azi (cu trecerea la 18+ deja aplicată); `null` dacă nu a răspuns încă.
+  final AgeGroup? ageGroup;
+
+  /// A folosit corectura unică de la „sub 16” în sus.
+  final bool ageCorrected;
+
   AccountProfile copyWith({String? avatar, Locality? locality}) => AccountProfile(
     firstName: firstName,
     lastName: lastName,
@@ -217,6 +253,8 @@ class AccountProfile {
     locality: locality ?? this.locality,
     avatar: avatar ?? this.avatar,
     memberSince: memberSince,
+    ageGroup: ageGroup,
+    ageCorrected: ageCorrected,
   );
 }
 

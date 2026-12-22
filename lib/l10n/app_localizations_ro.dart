@@ -3692,6 +3692,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'Linkul a expirat sau a fost deja folosit. Cere unul nou.';
 
   @override
+  String get accountFailureAgeLocked =>
+      'Categoria de vârstă nu se mai poate schimba în sus.';
+
+  @override
   String get accountFailureUnknown => 'Ceva n-a mers. Încearcă din nou.';
 
   @override

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/device/approximate_location.dart';
+import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
 import 'package:forma/features/community/domain/zone_code.dart';
 import 'package:forma/features/community/presentation/community_providers.dart';
@@ -13,6 +14,7 @@ import 'package:forma/features/today/presentation/today_screen.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
 
 import '../../support/app_harness.dart';
+import '../../support/fake_account_repository.dart';
 import '../../support/plan_fixtures.dart';
 import '../../support/workout_fixtures.dart';
 
@@ -21,7 +23,7 @@ void main() {
   setUpAll(loadAppFonts);
   final marasti = ZoneCode.parse('u82f1');
   final inChat = CommunitySettings(
-    age: AgeAnswer.atLeast16,
+    age: AgeAnswer.atLeast18,
     zone: marasti,
     zoneSource: ZoneSource.location,
     rulesAccepted: CommunityRules.version,
@@ -59,7 +61,7 @@ void main() {
       expect(find.text('Anul nașterii'), findsOneWidget);
       expect(find.textContaining('16'), findsNothing, reason: 'pragul nu se afișează');
       await pickYear(tester, 1995);
-      expect(settings(c).age, AgeAnswer.atLeast16);
+      expect(settings(c).age, AgeAnswer.atLeast18);
       expect(find.text('Folosește locația aproximativă'), findsOneWidget);
       expect(find.text('Regulile grupului'), findsOneWidget);
     });
@@ -90,6 +92,30 @@ void main() {
       expect(find.text('Am greșit anul nașterii'), findsNothing);
     });
 
+    testWidgets('cu cont: categoria se salvează în profil; fără internet, eroarea și același ecran', (tester) async {
+      final account = FakeAccountRepository()
+        ..emitUser(const AccountUser(id: 'u1', email: 'andrei@exemplu.ro', emailConfirmed: true));
+      addTearDown(account.dispose);
+      final c = await pumpForma(
+        tester,
+        route: AppRoutes.community,
+        savedPlan: designSavedPlan(),
+        accountRepository: account,
+      );
+      account.failNext = AccountFailure.network;
+      await pickYear(tester, 2009);
+      expect(find.text('Nu ne putem conecta. Verifică internetul și încearcă din nou.'), findsOneWidget);
+      expect(find.text('Anul nașterii'), findsOneWidget);
+      expect(account.profile.ageGroup, isNull);
+
+      await tester.tap(find.text('Continuă'));
+      await tester.pumpAndSettle();
+      expect(account.calls, contains('updateProfile:age=16_17'));
+      expect(account.profile.ageGroup, AgeGroup.from16to17);
+      expect(settings(c).age, AgeAnswer.from16to17);
+      expect(find.text('Anul nașterii'), findsNothing);
+    });
+
     testWidgets('restul aplicației merge cu tabul închis', (tester) async {
       await open(tester, community: const CommunitySettings(age: AgeAnswer.under16));
       await tester.tap(find.text('Azi'));
@@ -100,7 +126,7 @@ void main() {
   });
 
   group('zona', () {
-    const adult = CommunitySettings(age: AgeAnswer.atLeast16);
+    const adult = CommunitySettings(age: AgeAnswer.atLeast18);
 
     testWidgets('locația aproximativă: dialogul abia după buton, apoi chatul zonei', (tester) async {
       final services = TestServices();
@@ -164,7 +190,7 @@ void main() {
     testWidgets('primul mesaj cere regulile; după acceptare, mesajul apare', (tester) async {
       final c = await open(
         tester,
-        community: CommunitySettings(age: AgeAnswer.atLeast16, zone: marasti, zoneSource: ZoneSource.manual),
+        community: CommunitySettings(age: AgeAnswer.atLeast18, zone: marasti, zoneSource: ZoneSource.manual),
       );
       final send = find.bySemanticsLabel('Trimite');
       await tester.enterText(find.byType(EditableText), '  Vin și eu sâmbătă!  ');
@@ -188,7 +214,7 @@ void main() {
     testWidgets('regulile refuzate: mesajul nu pleacă', (tester) async {
       await open(
         tester,
-        community: CommunitySettings(age: AgeAnswer.atLeast16, zone: marasti, zoneSource: ZoneSource.manual),
+        community: CommunitySettings(age: AgeAnswer.atLeast18, zone: marasti, zoneSource: ZoneSource.manual),
       );
       await tester.enterText(find.byType(EditableText), 'Salut');
       await tester.pumpAndSettle();

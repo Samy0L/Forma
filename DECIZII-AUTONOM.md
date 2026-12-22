@@ -378,6 +378,24 @@ Se poate inversa ușor, dacă vrei varianta mai largă.
    - E construit din componentele existente (rânduri cu link, notă).
 8. **Teste:** 7 teste unitare (formatul, fișierul real, distanța, cele mai apropiate, Bucureștiul) și 10 teste de ecran. Toată suita trece (980 de teste).
 
+#### D1. Vârsta în trei categorii, în profil
+
+1. **Pe telefon, răspunsul are trei categorii:** sub 16, 16–17 și 18+.
+   - Se calculează din anul nașterii, cu vârsta cea mai mică posibilă, ca până acum. Anul nu se păstrează.
+   - Comunitatea e deschisă pentru 16–17 și 18+.
+2. **`community.json` trece la schema 3.** Vechiul „16+” devine 16–17, varianta prudentă. Peste 2 ani, serverul o trece singur la 18+.
+3. **Cu cont, categoria e a contului, nu a telefonului:**
+   - răspunsul pleacă întâi în profil (`age_group`) și abia apoi se salvează pe telefon;
+   - fără internet, ecranul arată eroarea și rămâne la întrebare, iar pe telefon nu se schimbă nimic;
+   - la fiecare încărcare a profilului, telefonul preia categoria și corectura de pe server, de exemplu pe un telefon nou.
+4. **Un răspuns rămas pe telefon nu urcă singur pe server.** Putea fi dat în alt cont, pe același telefon.
+   - Dacă profilul n-are categorie, întrebarea apare o dată, chiar dacă telefonul avea răspunsul vechi „16+”.
+5. **„Am greșit anul nașterii”** rămâne o singură dată, ca pe server.
+   - Dacă s-a folosit pe alt telefon, rândul dispare din Profil.
+   - Dacă serverul refuză urcarea (`age_group_locked`), rămâne categoria din profil.
+   - Corectura începută pe telefon așteaptă noul răspuns, chiar dacă profilul spune încă „sub 16”.
+6. **Trecerea de la 16–17 la 18+ după 2 ani** se calculează și pe telefon, la citirea profilului, la fel ca `public.current_age_group`.
+
 ## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
 
 În planul aprobat, pasul 10 e „Comunitatea pe server”, inclusiv ștergerea automată, după cel mult 90 de zile, a mesajelor raportate aflate în moderare. Nu e nevoie de design nou: ecranele Comunității există din Etapa 4. Excepție poate face sugestia de localitate, vezi întrebarea 1.

@@ -6101,6 +6101,12 @@ abstract class AppLocalizations {
   /// **'Linkul a expirat sau a fost deja folosit. Cere unul nou.'**
   String get accountFailureLinkExpired;
 
+  /// No description provided for @accountFailureAgeLocked.
+  ///
+  /// In ro, this message translates to:
+  /// **'Categoria de vârstă nu se mai poate schimba în sus.'**
+  String get accountFailureAgeLocked;
+
   /// No description provided for @accountFailureUnknown.
   ///
   /// In ro, this message translates to:

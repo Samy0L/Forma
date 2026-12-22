@@ -3662,6 +3662,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The link has expired or was already used. Ask for a new one.';
 
   @override
+  String get accountFailureAgeLocked =>
+      'Your age group can no longer be changed upwards.';
+
+  @override
   String get accountFailureUnknown => 'Something went wrong. Try again.';
 
   @override

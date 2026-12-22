@@ -51,7 +51,14 @@ abstract interface class AccountRepository {
   Future<AccountProfile> fetchProfile();
 
   /// Schimbă doar câmpurile date. [lastName] / [phone] gol șterg valoarea.
-  Future<void> updateProfile({String? firstName, String? lastName, String? phone, int? localitySiruta, String? avatar});
+  Future<void> updateProfile({
+    String? firstName,
+    String? lastName,
+    String? phone,
+    int? localitySiruta,
+    String? avatar,
+    AgeGroup? ageGroup,
+  });
 
   /// Ultimul răspuns pentru fiecare acord.
   Future<ConsentState> fetchConsents();
@@ -191,12 +198,14 @@ class SupabaseAccountRepository implements AccountRepository {
     _ => UatKind.commune,
   };
 
+  static DateTime? _time(Object? value) => value is String ? DateTime.parse(value) : null;
+
   @override
   Future<AccountProfile> fetchProfile() => _guard(() async {
     final row = await _client
         .from('profiles')
         .select(
-          'first_name, last_name, phone, avatar, created_at, '
+          'first_name, last_name, phone, avatar, created_at, age_group, age_group_set_at, age_corrected, '
           'locality:localities(siruta, name, uat:uats(name, kind, county:counties(name)))',
         )
         .eq('id', _userId)
@@ -210,6 +219,12 @@ class SupabaseAccountRepository implements AccountRepository {
       email: _auth.currentUser?.email ?? '',
       avatar: row['avatar'] as String,
       memberSince: DateTime.parse(row['created_at'] as String).toLocal(),
+      ageGroup: AgeGroup.current(
+        AgeGroup.fromWire(row['age_group'] as String?),
+        _time(row['age_group_set_at']),
+        DateTime.now(),
+      ),
+      ageCorrected: row['age_corrected'] as bool? ?? false,
       locality: Locality(
         siruta: locality['siruta'] as int,
         name: locality['name'] as String,
@@ -227,6 +242,7 @@ class SupabaseAccountRepository implements AccountRepository {
     String? phone,
     int? localitySiruta,
     String? avatar,
+    AgeGroup? ageGroup,
   }) => _guard(() async {
     final values = <String, Object?>{
       'first_name': ?firstName,
@@ -234,6 +250,7 @@ class SupabaseAccountRepository implements AccountRepository {
       if (phone != null) 'phone': phone.isEmpty ? null : phone,
       'locality_siruta': ?localitySiruta,
       'avatar': ?avatar,
+      'age_group': ?ageGroup?.wire,
     };
     if (values.isEmpty) return;
     await _client.from('profiles').update(values).eq('id', _userId);
@@ -300,7 +317,11 @@ class SupabaseAccountRepository implements AccountRepository {
       final failure = failureOf(e.code, e.statusCode);
       throw AccountException(failure == AccountFailure.unknown && e.statusCode == '500' ? serverError : failure, e);
     } on PostgrestException catch (e) {
-      throw AccountException(AccountFailure.rejected, e);
+      // Regulile profilului (`private.check_profile_change`) vin cu numele lor ca mesaj.
+      throw AccountException(switch (e.message) {
+        'age_group_locked' => AccountFailure.ageLocked,
+        _ => AccountFailure.rejected,
+      }, e);
     } on SocketException catch (e) {
       throw AccountException(AccountFailure.network, e);
     } on TimeoutException catch (e) {

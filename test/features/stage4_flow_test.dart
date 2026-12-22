@@ -78,6 +78,6 @@ void main() {
     expect(c.read(communitySettingsProvider).rulesAccepted, CommunityRules.version);
     expect(find.text('Ai terminat Corp întreg A'), findsOneWidget);
     expect(find.text('Bravo · 0'), findsOneWidget);
-    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast16);
+    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast18);
   });
 }

@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/clock.dart';
+import '../../account/data/account_repository.dart';
+import '../../account/domain/account_models.dart';
+import '../../account/presentation/account_providers.dart';
 import '../data/chat_repository.dart';
 import '../data/community_directory.dart';
 import '../data/community_settings_repository.dart';
@@ -23,9 +28,22 @@ final initialCommunitySettingsProvider = Provider<CommunitySettings>((ref) => Co
 /// Vârsta, zona, regulile, blocările și raportările. Fiecare schimbare se aplică imediat și se
 /// salvează; dacă scrierea pe disc eșuează, eroarea e raportată, iar schimbarea rămâne activă
 /// până la închiderea aplicației.
+///
+/// Cu server, categoria de vârstă e a contului: răspunsul pleacă întâi pe server, iar categoria
+/// din profil se preia pe telefon la fiecare încărcare a profilului ([AgeSync]).
 class CommunitySettingsController extends Notifier<CommunitySettings> {
   @override
-  CommunitySettings build() => ref.read(initialCommunitySettingsProvider);
+  CommunitySettings build() {
+    // Doar un profil abia sosit: în timpul reîncărcării, valoarea veche poate fi depășită.
+    ref.listen(accountProfileProvider, (_, next) {
+      if (next case AsyncData(value: final profile?)) unawaited(_set(AgeSync.adopt(state, profile)));
+    });
+    final initial = ref.read(initialCommunitySettingsProvider);
+    return switch (ref.read(accountProfileProvider)) {
+      AsyncData(value: final profile?) => AgeSync.adopt(initial, profile),
+      _ => initial,
+    };
+  }
 
   Future<void> _set(CommunitySettings next) async {
     if (next == state) return;
@@ -43,10 +61,28 @@ class CommunitySettingsController extends Notifier<CommunitySettings> {
     }
   }
 
-  /// Răspunsul de la întrebarea despre vârstă.
-  Future<void> answerAge(AgeAnswer answer) => _set(state.withAge(answer));
+  /// Răspunsul de la întrebarea despre vârstă. Cu cont, se salvează întâi în profil; dacă serverul
+  /// nu-l primește, aruncă [AccountException] și nimic nu se schimbă pe telefon.
+  Future<void> answerAge(AgeAnswer answer) async {
+    final repository = ref.read(accountRepositoryProvider);
+    final group = answer.group;
+    if (repository != null && repository.current != null && group != null) {
+      try {
+        await repository.updateProfile(ageGroup: group);
+      } on AccountException catch (e) {
+        if (e.failure != AccountFailure.ageLocked) rethrow;
+        // Corectura s-a folosit deja (de ex. pe alt telefon): rămâne categoria din profil.
+        ref.invalidate(accountProfileProvider);
+        return;
+      }
+      await _set(state.withAge(answer));
+      ref.invalidate(accountProfileProvider);
+      return;
+    }
+    await _set(state.withAge(answer));
+  }
 
-  /// Anul ales în listă: se păstrează doar rezultatul, nu anul.
+  /// Anul ales în listă: se păstrează doar categoria, nu anul.
   Future<void> answerBirthYear(int year) => answerAge(AgeCheck.fromBirthYear(year, ref.read(clockProvider)()));
 
   /// „Am greșit anul nașterii” (Profil), o singură dată.

@@ -11,7 +11,9 @@ import '../../../core/theme/theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/domain/account_models.dart';
 import '../../account/presentation/account_providers.dart';
+import '../../account/presentation/account_widgets.dart';
 import '../../account/presentation/pending_confirmation.dart';
 import '../domain/community_settings.dart';
 import 'community_chat_view.dart';
@@ -123,6 +125,8 @@ class CommunityAgeView extends ConsumerStatefulWidget {
 
 class _CommunityAgeViewState extends ConsumerState<CommunityAgeView> {
   int? _year;
+  bool _saving = false;
+  AccountFailure? _failure;
 
   Future<void> _pick() async {
     final years = AgeCheck.birthYears(ref.read(clockProvider)());
@@ -130,18 +134,53 @@ class _CommunityAgeViewState extends ConsumerState<CommunityAgeView> {
     if (picked != null && mounted) setState(() => _year = picked);
   }
 
+  /// Cu cont, răspunsul se salvează în profil; fără internet rămâne pe ecran, cu eroarea.
+  Future<void> _continue(int year) async {
+    setState(() {
+      _saving = true;
+      _failure = null;
+    });
+    AccountFailure? failure;
+    try {
+      await ref.read(communitySettingsProvider.notifier).answerBirthYear(year);
+    } on AccountException catch (e) {
+      failure = e.failure;
+    }
+    if (mounted) {
+      setState(() {
+        _saving = false;
+        _failure = failure;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final year = _year;
+    final failure = _failure;
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
-      footer: PrimaryButton(
-        label: l10n.actionContinue,
-        onPressed: year == null
-            ? null
-            : () => unawaited(ref.read(communitySettingsProvider.notifier).answerBirthYear(year)),
+      footer: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (failure != null) ...[
+            Semantics(
+              liveRegion: true,
+              child: InlineNote(
+                icon: AppIcons.alert,
+                style: InlineNoteStyle.body,
+                text: accountFailureText(l10n, failure),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.s16),
+          ],
+          PrimaryButton(
+            label: l10n.actionContinue,
+            onPressed: year == null || _saving ? null : () => unawaited(_continue(year)),
+          ),
+        ],
       ),
       children: [
         ScreenTitle(title: l10n.tabCommunity, lead: l10n.communityAgeLead),

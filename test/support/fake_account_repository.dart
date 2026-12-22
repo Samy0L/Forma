@@ -169,9 +169,18 @@ class FakeAccountRepository implements AccountRepository {
     String? phone,
     int? localitySiruta,
     String? avatar,
+    AgeGroup? ageGroup,
   }) async {
-    calls.add('updateProfile');
+    calls.add(ageGroup == null ? 'updateProfile' : 'updateProfile:age=${ageGroup.wire}');
     _maybeFail();
+    // Regula serverului (`private.check_profile_change`): prima dată și în jos oricând; de la
+    // „sub 16” în sus o singură dată.
+    var corrected = profile.ageCorrected;
+    final old = profile.ageGroup;
+    if (ageGroup != null && old != null && ageGroup.index > old.index) {
+      if (old != AgeGroup.under16 || corrected) throw const AccountException(AccountFailure.ageLocked);
+      corrected = true;
+    }
     profile = AccountProfile(
       firstName: firstName ?? profile.firstName,
       lastName: lastName == null ? profile.lastName : (lastName.isEmpty ? null : lastName),
@@ -180,6 +189,8 @@ class FakeAccountRepository implements AccountRepository {
       locality: localitySiruta == null ? profile.locality : localities.firstWhere((l) => l.siruta == localitySiruta),
       avatar: avatar ?? profile.avatar,
       memberSince: profile.memberSince,
+      ageGroup: ageGroup ?? profile.ageGroup,
+      ageCorrected: corrected,
     );
   }
 

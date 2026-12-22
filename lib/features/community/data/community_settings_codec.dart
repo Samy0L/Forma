@@ -9,10 +9,13 @@ abstract final class CommunitySettingsCodec {
   ///
   /// 1: vârsta, zona și sursa ei, versiunea regulilor acceptate, blocările, raportările.
   /// 2: + corectura unică a vârstei (`ageCorrected`) și anunțul resetării (`resetNotice`).
-  static const int schemaVersion = 2;
+  /// 3: vârsta în trei categorii (sub 16 / 16–17 / 18+); vechiul „16+” devine 16–17, varianta
+  ///    prudentă (peste 2 ani, serverul o trece singur la 18+).
+  static const int schemaVersion = 3;
 
   static final Map<int, JsonMigration> migrations = {
     1: (data) => {...data, 'ageCorrected': false, 'resetNotice': false},
+    2: (data) => {...data, if (data['age'] == 'atLeast16') 'age': AgeAnswer.from16to17.name},
   };
 
   static JsonMap encode(CommunitySettings settings) {
