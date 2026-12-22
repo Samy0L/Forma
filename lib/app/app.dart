@@ -6,6 +6,7 @@ import '../core/theme/theme.dart';
 import '../features/calendar/presentation/calendar_controller.dart';
 import '../features/photos/presentation/photo_reminder_sync.dart';
 import '../l10n/app_localizations.dart';
+import 'account_links.dart';
 import 'app_theme.dart';
 import 'locale_provider.dart';
 import 'router.dart';
@@ -21,6 +22,8 @@ class FormaApp extends ConsumerWidget {
     ref.watch(photoReminderSyncProvider);
     // Antrenamentele din calendarul telefonului (doar dacă sincronizarea e pornită).
     ref.watch(calendarAutoSyncProvider);
+    // Linkurile din emailurile contului (parolă uitată, linkuri expirate).
+    ref.watch(accountLinkNavigationProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,

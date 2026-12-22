@@ -62,7 +62,7 @@ select throws_ok(
   '23514', 'signup_required_consents_missing', 'fără Politica de confidențialitate nu se creează contul'
 );
 select throws_ok(
-  $$select pg_temp.signup(gen_random_uuid(), 'x2@test.ro', pg_temp.meta('Ion', 1026, array['terms', 'privacy'], '0-local'))$$,
+  $$select pg_temp.signup(gen_random_uuid(), 'x2@test.ro', pg_temp.meta('Ion', 1026, array['terms', 'privacy'], 'test-1'))$$,
   '23514', 'consent_version_not_current', 'o versiune veche a documentelor e refuzată'
 );
 select throws_ok(
@@ -154,7 +154,7 @@ select throws_ok(
 );
 select throws_ok(
   $$insert into public.consents (user_id, kind, version, granted)
-    values ((select id from ids where name = 'alice'), 'marketing', '0-local', true)$$,
+    values ((select id from ids where name = 'alice'), 'marketing', 'test-1', true)$$,
   '23514', 'consent_version_not_current', 'acordul se dă doar pentru versiunea în vigoare'
 );
 select throws_ok(

@@ -876,5 +876,188 @@
   "communityShareConfirm": "Share in {group}",
   "communityShareNone": "Finish a workout to share it.",
   "communityMemberCount": "{count, plural, one{1 member} other{{count} members}}",
-  "communityYouInitials": "You"
+  "communityYouInitials": "You",
+  "accountOptional": "· optional",
+  "accountEmail": "Email",
+  "accountEmailPlaceholder": "name@example.com",
+  "accountPassword": "Password",
+  "accountShowPassword": "Show password",
+  "accountHidePassword": "Hide password",
+  "signUpTitle": "Create your account",
+  "signUpLead": "Keep your plan on any phone and join the community in your area.",
+  "signUpFirstName": "First name",
+  "signUpFirstNamePlaceholder": "Andrei",
+  "signUpLastName": "Last name",
+  "signUpLastNamePlaceholder": "Popescu",
+  "signUpCommunityName": "In the community you appear as “{name}”",
+  "@signUpCommunityName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpPasswordPlaceholder": "At least 8 characters",
+  "signUpPhone": "Phone",
+  "signUpPhoneNote": "· optional, for account recovery",
+  "signUpPhonePrefix": "+40",
+  "signUpPhonePlaceholder": "7xx xxx xxx",
+  "signUpLocality": "Town",
+  "signUpLocalityPlaceholder": "Search, e.g. Cluj-Napoca",
+  "signUpLocalityHint": "From the official list of towns. It sets your community group.",
+  "signUpContinue": "Continue",
+  "signUpHaveAccount": "Already have an account?",
+  "signUpHaveAccountAction": "Sign in",
+  "accountErrorFirstNameMissing": "Enter your first name.",
+  "accountErrorNameInvalid": "Only letters, spaces, apostrophes, dots and hyphens.",
+  "accountErrorNameTooLong": "At most 40 characters.",
+  "accountErrorEmailMissing": "Enter your email address.",
+  "accountErrorEmailInvalid": "This email address doesn't look right.",
+  "accountErrorPasswordMissing": "Enter your password.",
+  "accountErrorPasswordShort": "The password needs at least 8 characters.",
+  "accountErrorPhoneInvalid": "Enter a Romanian number, e.g. 722 123 456.",
+  "accountErrorLocalityMissing": "Choose your town from the list.",
+  "localityTitle": "Your town",
+  "localitySubtitle": "From the official list of towns. It sets your community group.",
+  "localitySearchLabel": "Search for your town",
+  "localityTypeMore": "Type at least 2 letters.",
+  "localityNone": "No town found. Check the name or search for the commune.",
+  "localityError": "The list didn't load. Check your connection and try again.",
+  "localityKindMunicipality": "Municipality",
+  "localityKindTown": "Town",
+  "localityKindCommune": "Commune",
+  "localityOfMunicipality": "{name} municipality",
+  "@localityOfMunicipality": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityOfTown": "{name} town",
+  "@localityOfTown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityOfCommune": "{name} commune",
+  "@localityOfCommune": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityDetail": "{area} · {county}",
+  "@localityDetail": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "consentsTitle": "Your agreements",
+  "consentsLead": "You choose what data we keep in your account. You can change this anytime in Profile.",
+  "consentsTermsTitle": "Terms and privacy",
+  "consentsRequired": "REQUIRED",
+  "consentsTermsText": "I accept the {terms} and the {privacy}.",
+  "@consentsTermsText": {
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "consentsTermsLink": "Terms of use",
+  "consentsPrivacyLink": "Privacy policy",
+  "consentsTermsSemantic": "I accept the Terms and the Privacy policy",
+  "consentsHealthTitle": "Health data in your account",
+  "consentsHealthBody": "Injuries, weights and workout history, so we can sync your plan. Without consent, they stay only on this phone and the app works the same.",
+  "consentsHealthPhotos": "Progress photos never reach the server.",
+  "consentsHealthSemantic": "I agree to keep my health data in my account",
+  "consentsOptional": "Optional",
+  "consentsAnalyticsTitle": "Anonymous statistics",
+  "consentsAnalyticsBody": "Helps us see what works in the app.",
+  "consentsMarketingTitle": "News by notification",
+  "consentsMarketingBody": "New features and community challenges.",
+  "consentsCreate": "Create account",
+  "consentsHintRequired": "Tick Terms and privacy to continue.",
+  "consentsHintSaved": "We save the date and version of each agreement.",
+  "consentsDocumentsError": "The agreements didn't load. Check your connection and try again.",
+  "accountRetry": "Try again",
+  "confirmTitle": "Check your email",
+  "confirmBody": "We sent a confirmation link to {email}. Open it to activate your account.",
+  "@confirmBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmStep1": "Open the email from Forma.",
+  "confirmStep2": "Tap “Confirm account”. The app opens by itself.",
+  "confirmStep3": "Can't find it? Check Spam or Promotions too.",
+  "confirmOffline": "Until you confirm, the app works normally on this phone.",
+  "confirmOpenEmail": "Open email app",
+  "confirmOpenEmailFailed": "We couldn't find an email app on this phone. Open the email on another device.",
+  "confirmResend": "Resend email",
+  "confirmResendIn": "Resend email · {time}",
+  "@confirmResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmResent": "We sent the email again.",
+  "confirmWrongAddress": "Wrong address",
+  "signInTitle": "Welcome back",
+  "signInLead": "Sign in to bring back your plan, history and community group.",
+  "signInPasswordPlaceholder": "Your password",
+  "signInForgot": "Forgot password?",
+  "signInResetTitle": "Reset password",
+  "signInResetBody": "We'll email you a link. For your safety, the link is valid for one hour.",
+  "signInResetSend": "Send link",
+  "signInResetSent": "If there's an account for {email}, the link is on its way. Check Spam or Promotions too.",
+  "@signInResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signInSubmit": "Sign in",
+  "signInNoAccount": "No account?",
+  "signInNoAccountAction": "Create one",
+  "newPasswordTitle": "New password",
+  "newPasswordLead": "Choose a new password for your account.",
+  "newPasswordLabel": "New password",
+  "newPasswordSave": "Save password",
+  "accountFailureInvalidCredentials": "The email or password doesn't match.",
+  "accountFailureEmailNotConfirmed": "Confirm your email first, using the link we sent when you created your account.",
+  "accountFailureWeakPassword": "This password is too easy to guess. Choose another.",
+  "accountFailureRateLimited": "Too many attempts. Try again in a minute.",
+  "accountFailureNetwork": "We can't connect. Check your connection and try again.",
+  "accountFailureRejected": "The server didn't accept the details. Check the form and try again.",
+  "accountFailureLinkExpired": "The link has expired or was already used. Ask for a new one.",
+  "accountFailureUnknown": "Something went wrong. Try again.",
+  "profileAccountCreate": "Create your account",
+  "profileAccountSignIn": "Sign in",
+  "profileAccountEmail": "Account: {email}",
+  "@profileAccountEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSignOut": "Sign out"
 }

@@ -46,8 +46,9 @@ abstract final class Backend {
       authOptions: FlutterAuthClientOptions(
         localStorage: SecureSessionStorage(secrets),
         pkceAsyncStorage: SecurePkceStorage(secrets),
-        // Linkurile din emailuri (confirmare, parolă uitată) vin la pasul cu conturile.
-        detectSessionInUri: false,
+        // Linkurile din emailuri (confirmare, parolă uitată) deschid aplicația prin
+        // forma://auth-callback (PKCE: codul din link se schimbă pe sesiune doar pe acest telefon).
+        detectSessionInUri: true,
       ),
       debug: false,
     );

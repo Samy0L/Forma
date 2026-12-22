@@ -40,6 +40,9 @@ abstract final class AppColors {
   /// Placeholder în câmpuri de text.
   static const Color placeholder = Color(0xFF6B6E75);
 
+  /// Conturul bifei nebifate pe card deschis (Consimtaminte).
+  static const Color checkboxLine = Color(0xFF9A968D);
+
   /// Umbra segmentului activ: 0 1px 2px rgba(20,21,24,0.12).
   static const Color segmentShadow = Color(0x1F141518);
 

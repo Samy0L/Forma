@@ -11,6 +11,8 @@ import '../../../core/device/notification_permission.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/data/account_repository.dart';
+import '../../account/presentation/account_providers.dart';
 import '../../calendar/presentation/calendar_controller.dart';
 import '../../community/presentation/community_providers.dart';
 import '../../community/presentation/community_sheets.dart';
@@ -21,7 +23,8 @@ import '../../plan/presentation/saved_plan_controller.dart';
 import '../../plan/presentation/schedule_controller.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 
-/// Temporar: Profil nu are încă design. Are deja „Am greșit anul nașterii” (Comunitate).
+/// Temporar: Profil vine la pasul 6. Are deja „Am greșit anul nașterii” (Comunitate) și, cu server,
+/// intrările spre cont.
 class TabPlaceholderScreen extends ConsumerWidget {
   const TabPlaceholderScreen({super.key, required this.tab});
 
@@ -63,6 +66,10 @@ class TabPlaceholderScreen extends ConsumerWidget {
         BrandLogo(name: l10n.appTitle),
         const SizedBox(height: AppSpacing.s24),
         ScreenTitle(title: title, lead: l10n.tabPlaceholderBody),
+        if (tab == AppTab.profile && ref.watch(accountsAvailableProvider)) ...[
+          const SizedBox(height: AppSpacing.s24),
+          _AccountEntries(),
+        ],
         if (tab == AppTab.profile && ref.watch(communitySettingsProvider.select((s) => s.canCorrectAge))) ...[
           const SizedBox(height: AppSpacing.s24),
           ListCard(
@@ -75,6 +82,41 @@ class TabPlaceholderScreen extends ConsumerWidget {
             ],
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// Fără cont: „Creează-ți contul” și „Intră în cont”. Cu cont: emailul și „Deconectează-te”.
+class _AccountEntries extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final user = ref.watch(accountUserProvider).value;
+    final chevron = AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3);
+    if (user == null) {
+      return ListCard(
+        children: [
+          ListRow(
+            title: l10n.profileAccountCreate,
+            trailing: chevron,
+            onTap: () => context.push(AppRoutes.accountSignUp),
+          ),
+          ListRow(
+            title: l10n.profileAccountSignIn,
+            trailing: chevron,
+            onTap: () => context.push(AppRoutes.accountSignIn),
+          ),
+        ],
+      );
+    }
+    return ListCard(
+      children: [
+        ListRow(title: l10n.profileAccountEmail(user.email)),
+        ListRow(
+          title: l10n.profileSignOut,
+          onTap: () => unawaited(ref.read(accountRepositoryProvider)?.signOut().catchError((Object _) {})),
+        ),
       ],
     );
   }

@@ -3,11 +3,13 @@ import 'package:flutter/widgets.dart';
 import '../theme/theme.dart';
 import 'tags.dart';
 
-/// Sigla: pătrat 14 `volt` cu contur 2 px în culoarea textului + „FORMA” (Archivo 22/900).
+/// Sigla: pătrat 14 `volt` cu contur 2 px în culoarea textului + „FORMA” (Archivo 22/900;
+/// 20 în antetul din Autentificare, cu [small]).
 class BrandLogo extends StatelessWidget {
-  const BrandLogo({super.key, required this.name});
+  const BrandLogo({super.key, required this.name, this.small = false});
 
   final String name;
+  final bool small;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,10 @@ class BrandLogo extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacing.s8),
-          Text(name.toUpperCase(), style: AppTypography.logo.withColor(p.text)),
+          Text(
+            name.toUpperCase(),
+            style: (small ? AppTypography.logoSmall : AppTypography.logo).withColor(p.text),
+          ),
         ],
       ),
     );

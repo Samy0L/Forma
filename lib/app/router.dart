@@ -4,6 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../core/time/clock.dart';
 import '../core/widgets/widgets.dart' show AppTab;
+import '../features/account/data/account_repository.dart';
+import '../features/account/presentation/account_providers.dart';
+import '../features/account/presentation/confirm_email_screen.dart';
+import '../features/account/presentation/consents_screen.dart';
+import '../features/account/presentation/new_password_screen.dart';
+import '../features/account/presentation/sign_in_screen.dart';
+import '../features/account/presentation/sign_up_screen.dart';
 import '../features/community/presentation/community_screen.dart';
 import '../features/exercise/presentation/exercise_screen.dart';
 import '../features/gallery/presentation/component_gallery_screen.dart';
@@ -98,6 +105,25 @@ abstract final class AppRoutes {
       path.startsWith('$exercise/') ||
       path.startsWith('$workoutSummary/');
 
+  // ── Contul (doar cu server) ───────────────────────────────────────────
+  /// ContNou (1/3).
+  static const String accountSignUp = '/account/sign-up';
+
+  /// „Acordurile tale” (2/3).
+  static const String accountConsents = '/account/consents';
+
+  /// ConfirmaEmail (3/3).
+  static const String accountConfirm = '/account/confirm-email';
+
+  /// Autentificare; cu `?link=expired` după un link din email expirat.
+  static const String accountSignIn = '/account/sign-in';
+  static const String accountSignInLinkExpired = '$accountSignIn?link=expired';
+
+  /// „Parolă nouă”, după linkul de resetare.
+  static const String accountNewPassword = '/account/new-password';
+
+  static bool isAccount(String path) => path.startsWith('/account/');
+
   /// Temporar: galeria de componente.
   static const String gallery = '/gallery';
 
@@ -115,17 +141,20 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: ref.read(initialLocationProvider),
     // Fără plan salvat, taburile n-au ce arăta: începe onboarding-ul.
-    redirect: (context, state) =>
-        ref.read(savedPlanProvider) == null && AppRoutes.needsPlan(state.uri.path) ? AppRoutes.welcome : null,
+    redirect: (context, state) {
+      final path = state.uri.path;
+      if (ref.read(savedPlanProvider) == null && AppRoutes.needsPlan(path)) return AppRoutes.welcome;
+      // Fără server nu există conturi (ecranele lor n-ar avea ce face).
+      if (AppRoutes.isAccount(path) && ref.read(accountRepositoryProvider) == null) return AppRoutes.welcome;
+      return null;
+    },
     routes: [
       GoRoute(path: AppRoutes.welcome, builder: (context, state) => const WelcomeScreen()),
       GoRoute(path: AppRoutes.goal, builder: (context, state) => const GoalScreen()),
       GoRoute(path: AppRoutes.photos, builder: (context, state) => const PhotosScreen()),
       GoRoute(
         path: AppRoutes.photosCapture,
-        builder: (context, state) => BodyPhotoCaptureScreen(
-          startAngle: _angleParam(state),
-        ),
+        builder: (context, state) => BodyPhotoCaptureScreen(startAngle: _angleParam(state)),
       ),
       GoRoute(path: AppRoutes.scan, builder: (context, state) => const ScanScreen()),
       GoRoute(path: AppRoutes.equipment, builder: (context, state) => const EquipmentScreen()),
@@ -162,10 +191,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '${AppRoutes.exercise}/:id',
         // Un exercițiu necunoscut (link vechi) duce la Azi.
         redirect: (context, state) => _exerciseId(state) == null ? AppRoutes.today : null,
-        builder: (context, state) => ExerciseScreen(
-          exercise: _exerciseId(state)!,
-          day: _dayParam(state),
-        ),
+        builder: (context, state) => ExerciseScreen(exercise: _exerciseId(state)!, day: _dayParam(state)),
       ),
       GoRoute(
         path: '${AppRoutes.workoutSummary}/:id',
@@ -183,11 +209,27 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.comparator, builder: (context, state) => const ComparatorScreen()),
       GoRoute(
         path: AppRoutes.photoCapture,
-        builder: (context, state) => BodyPhotoCaptureScreen(
-          startAngle: _angleParam(state),
-          purpose: CapturePurpose.session,
-        ),
+        builder: (context, state) =>
+            BodyPhotoCaptureScreen(startAngle: _angleParam(state), purpose: CapturePurpose.session),
       ),
+      GoRoute(path: AppRoutes.accountSignUp, builder: (context, state) => const SignUpScreen()),
+      GoRoute(
+        path: AppRoutes.accountConsents,
+        // Acordurile vin după un formular complet (ex. nu după repornirea aplicației).
+        redirect: (context, state) => ref.read(signUpDraftProvider).isValid ? null : AppRoutes.accountSignUp,
+        builder: (context, state) => const ConsentsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.accountConfirm,
+        redirect: (context, state) =>
+            ref.read(signUpDraftProvider).email.trim().isEmpty ? AppRoutes.accountSignIn : null,
+        builder: (context, state) => const ConfirmEmailScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.accountSignIn,
+        builder: (context, state) => SignInScreen(linkExpired: state.uri.queryParameters['link'] == 'expired'),
+      ),
+      GoRoute(path: AppRoutes.accountNewPassword, builder: (context, state) => const NewPasswordScreen()),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
   );

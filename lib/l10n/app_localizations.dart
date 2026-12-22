@@ -5356,6 +5356,648 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Tu'**
   String get communityYouInitials;
+
+  /// No description provided for @accountOptional.
+  ///
+  /// In ro, this message translates to:
+  /// **'· opțional'**
+  String get accountOptional;
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Email'**
+  String get accountEmail;
+
+  /// No description provided for @accountEmailPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'nume@exemplu.ro'**
+  String get accountEmailPlaceholder;
+
+  /// No description provided for @accountPassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parolă'**
+  String get accountPassword;
+
+  /// No description provided for @accountShowPassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Arată parola'**
+  String get accountShowPassword;
+
+  /// No description provided for @accountHidePassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunde parola'**
+  String get accountHidePassword;
+
+  /// No description provided for @signUpTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează-ți contul'**
+  String get signUpTitle;
+
+  /// No description provided for @signUpLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îți păstrezi planul pe orice telefon și intri în comunitatea din zona ta.'**
+  String get signUpLead;
+
+  /// No description provided for @signUpFirstName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Prenume'**
+  String get signUpFirstName;
+
+  /// No description provided for @signUpFirstNamePlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Andrei'**
+  String get signUpFirstNamePlaceholder;
+
+  /// No description provided for @signUpLastName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nume'**
+  String get signUpLastName;
+
+  /// No description provided for @signUpLastNamePlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Popescu'**
+  String get signUpLastNamePlaceholder;
+
+  /// No description provided for @signUpCommunityName.
+  ///
+  /// In ro, this message translates to:
+  /// **'În comunitate apari ca „{name}”'**
+  String signUpCommunityName(String name);
+
+  /// No description provided for @signUpPasswordPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Minimum 8 caractere'**
+  String get signUpPasswordPlaceholder;
+
+  /// No description provided for @signUpPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Telefon'**
+  String get signUpPhone;
+
+  /// No description provided for @signUpPhoneNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'· opțional, pentru recuperarea contului'**
+  String get signUpPhoneNote;
+
+  /// No description provided for @signUpPhonePrefix.
+  ///
+  /// In ro, this message translates to:
+  /// **'+40'**
+  String get signUpPhonePrefix;
+
+  /// No description provided for @signUpPhonePlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'7xx xxx xxx'**
+  String get signUpPhonePlaceholder;
+
+  /// No description provided for @signUpLocality.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitate'**
+  String get signUpLocality;
+
+  /// No description provided for @signUpLocalityPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută, ex. Cluj-Napoca'**
+  String get signUpLocalityPlaceholder;
+
+  /// No description provided for @signUpLocalityHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din lista oficială a localităților. Stabilește grupul tău din comunitate.'**
+  String get signUpLocalityHint;
+
+  /// No description provided for @signUpContinue.
+  ///
+  /// In ro, this message translates to:
+  /// **'Continuă'**
+  String get signUpContinue;
+
+  /// No description provided for @signUpHaveAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai deja cont?'**
+  String get signUpHaveAccount;
+
+  /// No description provided for @signUpHaveAccountAction.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră'**
+  String get signUpHaveAccountAction;
+
+  /// No description provided for @accountErrorFirstNameMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie-ți prenumele.'**
+  String get accountErrorFirstNameMissing;
+
+  /// No description provided for @accountErrorNameInvalid.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar litere, spații, apostrof, punct și cratimă.'**
+  String get accountErrorNameInvalid;
+
+  /// No description provided for @accountErrorNameTooLong.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cel mult 40 de caractere.'**
+  String get accountErrorNameTooLong;
+
+  /// No description provided for @accountErrorEmailMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie adresa de email.'**
+  String get accountErrorEmailMissing;
+
+  /// No description provided for @accountErrorEmailInvalid.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adresa de email nu pare corectă.'**
+  String get accountErrorEmailInvalid;
+
+  /// No description provided for @accountErrorPasswordMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie parola.'**
+  String get accountErrorPasswordMissing;
+
+  /// No description provided for @accountErrorPasswordShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola are nevoie de minimum 8 caractere.'**
+  String get accountErrorPasswordShort;
+
+  /// No description provided for @accountErrorPhoneInvalid.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie un număr românesc, ex. 722 123 456.'**
+  String get accountErrorPhoneInvalid;
+
+  /// No description provided for @accountErrorLocalityMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege localitatea din listă.'**
+  String get accountErrorLocalityMissing;
+
+  /// No description provided for @localityTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitatea ta'**
+  String get localityTitle;
+
+  /// No description provided for @localitySubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din lista oficială a localităților. Stabilește grupul tău din comunitate.'**
+  String get localitySubtitle;
+
+  /// No description provided for @localitySearchLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută localitatea'**
+  String get localitySearchLabel;
+
+  /// No description provided for @localityTypeMore.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie cel puțin 2 litere.'**
+  String get localityTypeMore;
+
+  /// No description provided for @localityNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio localitate găsită. Verifică numele sau caută comuna.'**
+  String get localityNone;
+
+  /// No description provided for @localityError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Lista nu s-a încărcat. Verifică internetul și încearcă din nou.'**
+  String get localityError;
+
+  /// No description provided for @localityKindMunicipality.
+  ///
+  /// In ro, this message translates to:
+  /// **'Municipiu'**
+  String get localityKindMunicipality;
+
+  /// No description provided for @localityKindTown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oraș'**
+  String get localityKindTown;
+
+  /// No description provided for @localityKindCommune.
+  ///
+  /// In ro, this message translates to:
+  /// **'Comună'**
+  String get localityKindCommune;
+
+  /// No description provided for @localityOfMunicipality.
+  ///
+  /// In ro, this message translates to:
+  /// **'Municipiul {name}'**
+  String localityOfMunicipality(String name);
+
+  /// No description provided for @localityOfTown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Orașul {name}'**
+  String localityOfTown(String name);
+
+  /// No description provided for @localityOfCommune.
+  ///
+  /// In ro, this message translates to:
+  /// **'Comuna {name}'**
+  String localityOfCommune(String name);
+
+  /// No description provided for @localityDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'{area} · {county}'**
+  String localityDetail(String area, String county);
+
+  /// No description provided for @consentsTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acordurile tale'**
+  String get consentsTitle;
+
+  /// No description provided for @consentsLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alegi tu ce date păstrăm în cont. Le poți schimba oricând din Profil.'**
+  String get consentsLead;
+
+  /// No description provided for @consentsTermsTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Termeni și confidențialitate'**
+  String get consentsTermsTitle;
+
+  /// No description provided for @consentsRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'OBLIGATORIU'**
+  String get consentsRequired;
+
+  /// No description provided for @consentsTermsText.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accept {terms} și {privacy}.'**
+  String consentsTermsText(String terms, String privacy);
+
+  /// No description provided for @consentsTermsLink.
+  ///
+  /// In ro, this message translates to:
+  /// **'Termenii de utilizare'**
+  String get consentsTermsLink;
+
+  /// No description provided for @consentsPrivacyLink.
+  ///
+  /// In ro, this message translates to:
+  /// **'Politica de confidențialitate'**
+  String get consentsPrivacyLink;
+
+  /// No description provided for @consentsTermsSemantic.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accept Termenii și Politica de confidențialitate'**
+  String get consentsTermsSemantic;
+
+  /// No description provided for @consentsHealthTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele de sănătate în cont'**
+  String get consentsHealthTitle;
+
+  /// No description provided for @consentsHealthBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.'**
+  String get consentsHealthBody;
+
+  /// No description provided for @consentsHealthPhotos.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de progres nu ajung niciodată pe server.'**
+  String get consentsHealthPhotos;
+
+  /// No description provided for @consentsHealthSemantic.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sunt de acord ca datele de sănătate să fie salvate în cont'**
+  String get consentsHealthSemantic;
+
+  /// No description provided for @consentsOptional.
+  ///
+  /// In ro, this message translates to:
+  /// **'Opționale'**
+  String get consentsOptional;
+
+  /// No description provided for @consentsAnalyticsTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Statistici anonime'**
+  String get consentsAnalyticsTitle;
+
+  /// No description provided for @consentsAnalyticsBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ne ajută să vedem ce funcționează în aplicație.'**
+  String get consentsAnalyticsBody;
+
+  /// No description provided for @consentsMarketingTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Noutăți prin notificări'**
+  String get consentsMarketingTitle;
+
+  /// No description provided for @consentsMarketingBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Funcții noi și provocări din comunitate.'**
+  String get consentsMarketingBody;
+
+  /// No description provided for @consentsCreate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează contul'**
+  String get consentsCreate;
+
+  /// No description provided for @consentsHintRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bifează Termenii și confidențialitatea ca să continui.'**
+  String get consentsHintRequired;
+
+  /// No description provided for @consentsHintSaved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvăm data și versiunea fiecărui acord.'**
+  String get consentsHintSaved;
+
+  /// No description provided for @consentsDocumentsError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acordurile nu s-au încărcat. Verifică internetul și încearcă din nou.'**
+  String get consentsDocumentsError;
+
+  /// No description provided for @accountRetry.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încearcă din nou'**
+  String get accountRetry;
+
+  /// No description provided for @confirmTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Verifică-ți emailul'**
+  String get confirmTitle;
+
+  /// No description provided for @confirmBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am trimis un link de confirmare la {email}. Deschide-l ca să-ți activezi contul.'**
+  String confirmBody(String email);
+
+  /// No description provided for @confirmStep1.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide emailul de la Forma.'**
+  String get confirmStep1;
+
+  /// No description provided for @confirmStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Apasă „Confirmă contul”. Aplicația se deschide singură.'**
+  String get confirmStep2;
+
+  /// No description provided for @confirmStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu-l găsești? Uită-te și în Spam sau Promoții.'**
+  String get confirmStep3;
+
+  /// No description provided for @confirmOffline.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până confirmi, aplicația merge normal pe acest telefon.'**
+  String get confirmOffline;
+
+  /// No description provided for @confirmOpenEmail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide aplicația de email'**
+  String get confirmOpenEmail;
+
+  /// No description provided for @confirmOpenEmailFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am găsit o aplicație de email pe telefon. Deschide emailul de pe alt dispozitiv.'**
+  String get confirmOpenEmailFailed;
+
+  /// No description provided for @confirmResend.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retrimite emailul'**
+  String get confirmResend;
+
+  /// No description provided for @confirmResendIn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retrimite emailul · {time}'**
+  String confirmResendIn(String time);
+
+  /// No description provided for @confirmResent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ți-am trimis din nou emailul.'**
+  String get confirmResent;
+
+  /// No description provided for @confirmWrongAddress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am greșit adresa'**
+  String get confirmWrongAddress;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bine ai revenit'**
+  String get signInTitle;
+
+  /// No description provided for @signInLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră în cont ca să-ți aduci planul, istoricul și grupul din comunitate.'**
+  String get signInLead;
+
+  /// No description provided for @signInPasswordPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola ta'**
+  String get signInPasswordPlaceholder;
+
+  /// No description provided for @signInForgot.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai uitat parola?'**
+  String get signInForgot;
+
+  /// No description provided for @signInResetTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Resetează parola'**
+  String get signInResetTitle;
+
+  /// No description provided for @signInResetBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îți trimitem un link pe email. Din motive de siguranță, linkul e valabil o oră.'**
+  String get signInResetBody;
+
+  /// No description provided for @signInResetSend.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trimite linkul'**
+  String get signInResetSend;
+
+  /// No description provided for @signInResetSent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dacă există un cont cu {email}, linkul e pe drum. Verifică și Spam sau Promoții.'**
+  String signInResetSent(String email);
+
+  /// No description provided for @signInSubmit.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră'**
+  String get signInSubmit;
+
+  /// No description provided for @signInNoAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu ai cont?'**
+  String get signInNoAccount;
+
+  /// No description provided for @signInNoAccountAction.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează unul'**
+  String get signInNoAccountAction;
+
+  /// No description provided for @newPasswordTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parolă nouă'**
+  String get newPasswordTitle;
+
+  /// No description provided for @newPasswordLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege o parolă nouă pentru contul tău.'**
+  String get newPasswordLead;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola nouă'**
+  String get newPasswordLabel;
+
+  /// No description provided for @newPasswordSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează parola'**
+  String get newPasswordSave;
+
+  /// No description provided for @accountFailureInvalidCredentials.
+  ///
+  /// In ro, this message translates to:
+  /// **'Emailul sau parola nu se potrivesc.'**
+  String get accountFailureInvalidCredentials;
+
+  /// No description provided for @accountFailureEmailNotConfirmed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmă-ți întâi emailul, din linkul primit când ți-ai creat contul.'**
+  String get accountFailureEmailNotConfirmed;
+
+  /// No description provided for @accountFailureWeakPassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola e prea ușor de ghicit. Alege alta.'**
+  String get accountFailureWeakPassword;
+
+  /// No description provided for @accountFailureRateLimited.
+  ///
+  /// In ro, this message translates to:
+  /// **'Prea multe încercări. Mai încearcă peste un minut.'**
+  String get accountFailureRateLimited;
+
+  /// No description provided for @accountFailureNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu ne putem conecta. Verifică internetul și încearcă din nou.'**
+  String get accountFailureNetwork;
+
+  /// No description provided for @accountFailureRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Serverul n-a acceptat datele. Verifică formularul și încearcă din nou.'**
+  String get accountFailureRejected;
+
+  /// No description provided for @accountFailureLinkExpired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Linkul a expirat sau a fost deja folosit. Cere unul nou.'**
+  String get accountFailureLinkExpired;
+
+  /// No description provided for @accountFailureUnknown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ceva n-a mers. Încearcă din nou.'**
+  String get accountFailureUnknown;
+
+  /// No description provided for @profileAccountCreate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează-ți contul'**
+  String get profileAccountCreate;
+
+  /// No description provided for @profileAccountSignIn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră în cont'**
+  String get profileAccountSignIn;
+
+  /// No description provided for @profileAccountEmail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cont: {email}'**
+  String profileAccountEmail(String email);
+
+  /// No description provided for @profileSignOut.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deconectează-te'**
+  String get profileSignOut;
 }
 
 class _AppLocalizationsDelegate

@@ -1845,5 +1845,188 @@
       }
     }
   },
-  "communityYouInitials": "Tu"
+  "communityYouInitials": "Tu",
+  "accountOptional": "· opțional",
+  "accountEmail": "Email",
+  "accountEmailPlaceholder": "nume@exemplu.ro",
+  "accountPassword": "Parolă",
+  "accountShowPassword": "Arată parola",
+  "accountHidePassword": "Ascunde parola",
+  "signUpTitle": "Creează-ți contul",
+  "signUpLead": "Îți păstrezi planul pe orice telefon și intri în comunitatea din zona ta.",
+  "signUpFirstName": "Prenume",
+  "signUpFirstNamePlaceholder": "Andrei",
+  "signUpLastName": "Nume",
+  "signUpLastNamePlaceholder": "Popescu",
+  "signUpCommunityName": "În comunitate apari ca „{name}”",
+  "@signUpCommunityName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpPasswordPlaceholder": "Minimum 8 caractere",
+  "signUpPhone": "Telefon",
+  "signUpPhoneNote": "· opțional, pentru recuperarea contului",
+  "signUpPhonePrefix": "+40",
+  "signUpPhonePlaceholder": "7xx xxx xxx",
+  "signUpLocality": "Localitate",
+  "signUpLocalityPlaceholder": "Caută, ex. Cluj-Napoca",
+  "signUpLocalityHint": "Din lista oficială a localităților. Stabilește grupul tău din comunitate.",
+  "signUpContinue": "Continuă",
+  "signUpHaveAccount": "Ai deja cont?",
+  "signUpHaveAccountAction": "Intră",
+  "accountErrorFirstNameMissing": "Scrie-ți prenumele.",
+  "accountErrorNameInvalid": "Doar litere, spații, apostrof, punct și cratimă.",
+  "accountErrorNameTooLong": "Cel mult 40 de caractere.",
+  "accountErrorEmailMissing": "Scrie adresa de email.",
+  "accountErrorEmailInvalid": "Adresa de email nu pare corectă.",
+  "accountErrorPasswordMissing": "Scrie parola.",
+  "accountErrorPasswordShort": "Parola are nevoie de minimum 8 caractere.",
+  "accountErrorPhoneInvalid": "Scrie un număr românesc, ex. 722 123 456.",
+  "accountErrorLocalityMissing": "Alege localitatea din listă.",
+  "localityTitle": "Localitatea ta",
+  "localitySubtitle": "Din lista oficială a localităților. Stabilește grupul tău din comunitate.",
+  "localitySearchLabel": "Caută localitatea",
+  "localityTypeMore": "Scrie cel puțin 2 litere.",
+  "localityNone": "Nicio localitate găsită. Verifică numele sau caută comuna.",
+  "localityError": "Lista nu s-a încărcat. Verifică internetul și încearcă din nou.",
+  "localityKindMunicipality": "Municipiu",
+  "localityKindTown": "Oraș",
+  "localityKindCommune": "Comună",
+  "localityOfMunicipality": "Municipiul {name}",
+  "@localityOfMunicipality": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityOfTown": "Orașul {name}",
+  "@localityOfTown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityOfCommune": "Comuna {name}",
+  "@localityOfCommune": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityDetail": "{area} · {county}",
+  "@localityDetail": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "consentsTitle": "Acordurile tale",
+  "consentsLead": "Alegi tu ce date păstrăm în cont. Le poți schimba oricând din Profil.",
+  "consentsTermsTitle": "Termeni și confidențialitate",
+  "consentsRequired": "OBLIGATORIU",
+  "consentsTermsText": "Accept {terms} și {privacy}.",
+  "@consentsTermsText": {
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "consentsTermsLink": "Termenii de utilizare",
+  "consentsPrivacyLink": "Politica de confidențialitate",
+  "consentsTermsSemantic": "Accept Termenii și Politica de confidențialitate",
+  "consentsHealthTitle": "Datele de sănătate în cont",
+  "consentsHealthBody": "Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.",
+  "consentsHealthPhotos": "Pozele de progres nu ajung niciodată pe server.",
+  "consentsHealthSemantic": "Sunt de acord ca datele de sănătate să fie salvate în cont",
+  "consentsOptional": "Opționale",
+  "consentsAnalyticsTitle": "Statistici anonime",
+  "consentsAnalyticsBody": "Ne ajută să vedem ce funcționează în aplicație.",
+  "consentsMarketingTitle": "Noutăți prin notificări",
+  "consentsMarketingBody": "Funcții noi și provocări din comunitate.",
+  "consentsCreate": "Creează contul",
+  "consentsHintRequired": "Bifează Termenii și confidențialitatea ca să continui.",
+  "consentsHintSaved": "Salvăm data și versiunea fiecărui acord.",
+  "consentsDocumentsError": "Acordurile nu s-au încărcat. Verifică internetul și încearcă din nou.",
+  "accountRetry": "Încearcă din nou",
+  "confirmTitle": "Verifică-ți emailul",
+  "confirmBody": "Am trimis un link de confirmare la {email}. Deschide-l ca să-ți activezi contul.",
+  "@confirmBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmStep1": "Deschide emailul de la Forma.",
+  "confirmStep2": "Apasă „Confirmă contul”. Aplicația se deschide singură.",
+  "confirmStep3": "Nu-l găsești? Uită-te și în Spam sau Promoții.",
+  "confirmOffline": "Până confirmi, aplicația merge normal pe acest telefon.",
+  "confirmOpenEmail": "Deschide aplicația de email",
+  "confirmOpenEmailFailed": "Nu am găsit o aplicație de email pe telefon. Deschide emailul de pe alt dispozitiv.",
+  "confirmResend": "Retrimite emailul",
+  "confirmResendIn": "Retrimite emailul · {time}",
+  "@confirmResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmResent": "Ți-am trimis din nou emailul.",
+  "confirmWrongAddress": "Am greșit adresa",
+  "signInTitle": "Bine ai revenit",
+  "signInLead": "Intră în cont ca să-ți aduci planul, istoricul și grupul din comunitate.",
+  "signInPasswordPlaceholder": "Parola ta",
+  "signInForgot": "Ai uitat parola?",
+  "signInResetTitle": "Resetează parola",
+  "signInResetBody": "Îți trimitem un link pe email. Din motive de siguranță, linkul e valabil o oră.",
+  "signInResetSend": "Trimite linkul",
+  "signInResetSent": "Dacă există un cont cu {email}, linkul e pe drum. Verifică și Spam sau Promoții.",
+  "@signInResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signInSubmit": "Intră",
+  "signInNoAccount": "Nu ai cont?",
+  "signInNoAccountAction": "Creează unul",
+  "newPasswordTitle": "Parolă nouă",
+  "newPasswordLead": "Alege o parolă nouă pentru contul tău.",
+  "newPasswordLabel": "Parola nouă",
+  "newPasswordSave": "Salvează parola",
+  "accountFailureInvalidCredentials": "Emailul sau parola nu se potrivesc.",
+  "accountFailureEmailNotConfirmed": "Confirmă-ți întâi emailul, din linkul primit când ți-ai creat contul.",
+  "accountFailureWeakPassword": "Parola e prea ușor de ghicit. Alege alta.",
+  "accountFailureRateLimited": "Prea multe încercări. Mai încearcă peste un minut.",
+  "accountFailureNetwork": "Nu ne putem conecta. Verifică internetul și încearcă din nou.",
+  "accountFailureRejected": "Serverul n-a acceptat datele. Verifică formularul și încearcă din nou.",
+  "accountFailureLinkExpired": "Linkul a expirat sau a fost deja folosit. Cere unul nou.",
+  "accountFailureUnknown": "Ceva n-a mers. Încearcă din nou.",
+  "profileAccountCreate": "Creează-ți contul",
+  "profileAccountSignIn": "Intră în cont",
+  "profileAccountEmail": "Cont: {email}",
+  "@profileAccountEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSignOut": "Deconectează-te"
 }

@@ -8,6 +8,7 @@ import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/presentation/account_providers.dart';
 
 /// Bun venit (Main.dc.html).
 class WelcomeScreen extends ConsumerStatefulWidget {
@@ -25,11 +26,21 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
-    final start = PrimaryButton(label: l10n.welcomeStart, onPressed: () => context.push(AppRoutes.goal));
+    final startButton = PrimaryButton(label: l10n.welcomeStart, onPressed: () => context.push(AppRoutes.goal));
+    // „Am deja cont” apare doar cu server: fără el n-ar avea unde să ducă.
+    final start = ref.watch(accountsAvailableProvider)
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              startButton,
+              const SizedBox(height: AppSpacing.s4),
+              GhostLink(label: l10n.welcomeHaveAccount, onPressed: () => context.push(AppRoutes.accountSignIn)),
+            ],
+          )
+        : startButton;
     return ScreenLayout(
       topPadding: AppSpacing.s12,
       footerGap: AppSpacing.s24,
-      // „Am deja cont” e ascuns până există conturi (Etapa 5): fără el n-ar avea unde să ducă.
       footer: _showDataLoss
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

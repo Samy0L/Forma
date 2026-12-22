@@ -1,5 +1,7 @@
 package ro.numeletau.forma
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -21,6 +23,24 @@ class MainActivity : FlutterFragmentActivity() {
                     "disable" -> {
                         window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                         result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        // ConfirmaEmail: „Deschide aplicația de email” deschide inboxul, nu un email nou
+        // (email_app.dart). `false` dacă telefonul n-are o aplicație de email.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "forma/email_app")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "open" -> {
+                        val intent = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_EMAIL)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        try {
+                            startActivity(intent)
+                            result.success(true)
+                        } catch (e: ActivityNotFoundException) {
+                            result.success(false)
+                        }
                     }
                     else -> result.notImplemented()
                 }

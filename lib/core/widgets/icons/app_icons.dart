@@ -138,6 +138,26 @@ abstract final class AppIcons {
     IconCircle(12, 9, 2.5),
   ]);
 
+  // ── Cont (ContNou, Autentificare, ConfirmaEmail) ──────────────────────────
+  static const eye = AppIconData([
+    IconPath('M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'),
+    IconCircle(12, 12, 3),
+  ], strokeWidth: 1.9);
+
+  /// Parola e vizibilă: „Ascunde parola” (nu e în design, ochiul tăiat, stil Lucide).
+  static const eyeOff = AppIconData([
+    IconPath('M2 12s3.5-7 10-7c1.6 0 3 .4 4.3 1M22 12s-3.5 7-10 7c-1.6 0-3-.4-4.3-1'),
+    IconPath('M9.9 9.9a3 3 0 0 0 4.2 4.2'),
+    IconPath('M3 3l18 18'),
+  ], strokeWidth: 1.9);
+  static const search = AppIconData([IconCircle(11, 11, 7), IconPath('M20 20l-4-4')]);
+
+  /// Plicul mare din ConfirmaEmail (viewBox 48).
+  static const mail = AppIconData([
+    IconRect(6, 11, 36, 26, 4),
+    IconPath('M7 13l17 13 17-13'),
+  ], viewBox: 48, strokeWidth: 2.4);
+
   // ── Antrenament ────────────────────────────────────────────────────────────
   static const flame = AppIconData([
     IconPath('M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z'),

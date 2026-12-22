@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/device/approximate_location.dart';
+import 'package:forma/core/device/email_app.dart';
+import 'package:forma/features/account/data/account_repository.dart';
 import 'package:forma/features/community/data/community_settings_repository.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
 import 'package:forma/features/community/domain/zone_code.dart';
@@ -315,6 +317,11 @@ Future<ProviderContainer> pumpForma(
   bool debugTools = true,
   CommunitySettings community = CommunitySettings.initial,
   CommunitySettingsRepository? communityRepository,
+
+  /// `null`: fără server (ca în testele de până acum, fără ecrane de cont).
+  AccountRepository? accountRepository,
+  EmailApp? emailApp,
+  LinkOpener? linkOpener,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -358,6 +365,9 @@ Future<ProviderContainer> pumpForma(
       communitySettingsRepositoryProvider.overrideWithValue(
         communityRepository ?? InMemoryCommunitySettingsRepository(community),
       ),
+      accountRepositoryProvider.overrideWithValue(accountRepository),
+      if (emailApp != null) emailAppProvider.overrideWithValue(emailApp),
+      if (linkOpener != null) linkOpenerProvider.overrideWithValue(linkOpener),
     ],
   );
   addTearDown(container.dispose);

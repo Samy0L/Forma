@@ -3235,4 +3235,371 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityYouInitials => 'You';
+
+  @override
+  String get accountOptional => '· optional';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountEmailPlaceholder => 'name@example.com';
+
+  @override
+  String get accountPassword => 'Password';
+
+  @override
+  String get accountShowPassword => 'Show password';
+
+  @override
+  String get accountHidePassword => 'Hide password';
+
+  @override
+  String get signUpTitle => 'Create your account';
+
+  @override
+  String get signUpLead =>
+      'Keep your plan on any phone and join the community in your area.';
+
+  @override
+  String get signUpFirstName => 'First name';
+
+  @override
+  String get signUpFirstNamePlaceholder => 'Andrei';
+
+  @override
+  String get signUpLastName => 'Last name';
+
+  @override
+  String get signUpLastNamePlaceholder => 'Popescu';
+
+  @override
+  String signUpCommunityName(String name) {
+    return 'In the community you appear as “$name”';
+  }
+
+  @override
+  String get signUpPasswordPlaceholder => 'At least 8 characters';
+
+  @override
+  String get signUpPhone => 'Phone';
+
+  @override
+  String get signUpPhoneNote => '· optional, for account recovery';
+
+  @override
+  String get signUpPhonePrefix => '+40';
+
+  @override
+  String get signUpPhonePlaceholder => '7xx xxx xxx';
+
+  @override
+  String get signUpLocality => 'Town';
+
+  @override
+  String get signUpLocalityPlaceholder => 'Search, e.g. Cluj-Napoca';
+
+  @override
+  String get signUpLocalityHint =>
+      'From the official list of towns. It sets your community group.';
+
+  @override
+  String get signUpContinue => 'Continue';
+
+  @override
+  String get signUpHaveAccount => 'Already have an account?';
+
+  @override
+  String get signUpHaveAccountAction => 'Sign in';
+
+  @override
+  String get accountErrorFirstNameMissing => 'Enter your first name.';
+
+  @override
+  String get accountErrorNameInvalid =>
+      'Only letters, spaces, apostrophes, dots and hyphens.';
+
+  @override
+  String get accountErrorNameTooLong => 'At most 40 characters.';
+
+  @override
+  String get accountErrorEmailMissing => 'Enter your email address.';
+
+  @override
+  String get accountErrorEmailInvalid =>
+      'This email address doesn\'t look right.';
+
+  @override
+  String get accountErrorPasswordMissing => 'Enter your password.';
+
+  @override
+  String get accountErrorPasswordShort =>
+      'The password needs at least 8 characters.';
+
+  @override
+  String get accountErrorPhoneInvalid =>
+      'Enter a Romanian number, e.g. 722 123 456.';
+
+  @override
+  String get accountErrorLocalityMissing => 'Choose your town from the list.';
+
+  @override
+  String get localityTitle => 'Your town';
+
+  @override
+  String get localitySubtitle =>
+      'From the official list of towns. It sets your community group.';
+
+  @override
+  String get localitySearchLabel => 'Search for your town';
+
+  @override
+  String get localityTypeMore => 'Type at least 2 letters.';
+
+  @override
+  String get localityNone =>
+      'No town found. Check the name or search for the commune.';
+
+  @override
+  String get localityError =>
+      'The list didn\'t load. Check your connection and try again.';
+
+  @override
+  String get localityKindMunicipality => 'Municipality';
+
+  @override
+  String get localityKindTown => 'Town';
+
+  @override
+  String get localityKindCommune => 'Commune';
+
+  @override
+  String localityOfMunicipality(String name) {
+    return '$name municipality';
+  }
+
+  @override
+  String localityOfTown(String name) {
+    return '$name town';
+  }
+
+  @override
+  String localityOfCommune(String name) {
+    return '$name commune';
+  }
+
+  @override
+  String localityDetail(String area, String county) {
+    return '$area · $county';
+  }
+
+  @override
+  String get consentsTitle => 'Your agreements';
+
+  @override
+  String get consentsLead =>
+      'You choose what data we keep in your account. You can change this anytime in Profile.';
+
+  @override
+  String get consentsTermsTitle => 'Terms and privacy';
+
+  @override
+  String get consentsRequired => 'REQUIRED';
+
+  @override
+  String consentsTermsText(String terms, String privacy) {
+    return 'I accept the $terms and the $privacy.';
+  }
+
+  @override
+  String get consentsTermsLink => 'Terms of use';
+
+  @override
+  String get consentsPrivacyLink => 'Privacy policy';
+
+  @override
+  String get consentsTermsSemantic =>
+      'I accept the Terms and the Privacy policy';
+
+  @override
+  String get consentsHealthTitle => 'Health data in your account';
+
+  @override
+  String get consentsHealthBody =>
+      'Injuries, weights and workout history, so we can sync your plan. Without consent, they stay only on this phone and the app works the same.';
+
+  @override
+  String get consentsHealthPhotos => 'Progress photos never reach the server.';
+
+  @override
+  String get consentsHealthSemantic =>
+      'I agree to keep my health data in my account';
+
+  @override
+  String get consentsOptional => 'Optional';
+
+  @override
+  String get consentsAnalyticsTitle => 'Anonymous statistics';
+
+  @override
+  String get consentsAnalyticsBody => 'Helps us see what works in the app.';
+
+  @override
+  String get consentsMarketingTitle => 'News by notification';
+
+  @override
+  String get consentsMarketingBody => 'New features and community challenges.';
+
+  @override
+  String get consentsCreate => 'Create account';
+
+  @override
+  String get consentsHintRequired => 'Tick Terms and privacy to continue.';
+
+  @override
+  String get consentsHintSaved =>
+      'We save the date and version of each agreement.';
+
+  @override
+  String get consentsDocumentsError =>
+      'The agreements didn\'t load. Check your connection and try again.';
+
+  @override
+  String get accountRetry => 'Try again';
+
+  @override
+  String get confirmTitle => 'Check your email';
+
+  @override
+  String confirmBody(String email) {
+    return 'We sent a confirmation link to $email. Open it to activate your account.';
+  }
+
+  @override
+  String get confirmStep1 => 'Open the email from Forma.';
+
+  @override
+  String get confirmStep2 => 'Tap “Confirm account”. The app opens by itself.';
+
+  @override
+  String get confirmStep3 => 'Can\'t find it? Check Spam or Promotions too.';
+
+  @override
+  String get confirmOffline =>
+      'Until you confirm, the app works normally on this phone.';
+
+  @override
+  String get confirmOpenEmail => 'Open email app';
+
+  @override
+  String get confirmOpenEmailFailed =>
+      'We couldn\'t find an email app on this phone. Open the email on another device.';
+
+  @override
+  String get confirmResend => 'Resend email';
+
+  @override
+  String confirmResendIn(String time) {
+    return 'Resend email · $time';
+  }
+
+  @override
+  String get confirmResent => 'We sent the email again.';
+
+  @override
+  String get confirmWrongAddress => 'Wrong address';
+
+  @override
+  String get signInTitle => 'Welcome back';
+
+  @override
+  String get signInLead =>
+      'Sign in to bring back your plan, history and community group.';
+
+  @override
+  String get signInPasswordPlaceholder => 'Your password';
+
+  @override
+  String get signInForgot => 'Forgot password?';
+
+  @override
+  String get signInResetTitle => 'Reset password';
+
+  @override
+  String get signInResetBody =>
+      'We\'ll email you a link. For your safety, the link is valid for one hour.';
+
+  @override
+  String get signInResetSend => 'Send link';
+
+  @override
+  String signInResetSent(String email) {
+    return 'If there\'s an account for $email, the link is on its way. Check Spam or Promotions too.';
+  }
+
+  @override
+  String get signInSubmit => 'Sign in';
+
+  @override
+  String get signInNoAccount => 'No account?';
+
+  @override
+  String get signInNoAccountAction => 'Create one';
+
+  @override
+  String get newPasswordTitle => 'New password';
+
+  @override
+  String get newPasswordLead => 'Choose a new password for your account.';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get newPasswordSave => 'Save password';
+
+  @override
+  String get accountFailureInvalidCredentials =>
+      'The email or password doesn\'t match.';
+
+  @override
+  String get accountFailureEmailNotConfirmed =>
+      'Confirm your email first, using the link we sent when you created your account.';
+
+  @override
+  String get accountFailureWeakPassword =>
+      'This password is too easy to guess. Choose another.';
+
+  @override
+  String get accountFailureRateLimited =>
+      'Too many attempts. Try again in a minute.';
+
+  @override
+  String get accountFailureNetwork =>
+      'We can\'t connect. Check your connection and try again.';
+
+  @override
+  String get accountFailureRejected =>
+      'The server didn\'t accept the details. Check the form and try again.';
+
+  @override
+  String get accountFailureLinkExpired =>
+      'The link has expired or was already used. Ask for a new one.';
+
+  @override
+  String get accountFailureUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get profileAccountCreate => 'Create your account';
+
+  @override
+  String get profileAccountSignIn => 'Sign in';
+
+  @override
+  String profileAccountEmail(String email) {
+    return 'Account: $email';
+  }
+
+  @override
+  String get profileSignOut => 'Sign out';
 }

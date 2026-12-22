@@ -3261,4 +3261,374 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get communityYouInitials => 'Tu';
+
+  @override
+  String get accountOptional => '· opțional';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountEmailPlaceholder => 'nume@exemplu.ro';
+
+  @override
+  String get accountPassword => 'Parolă';
+
+  @override
+  String get accountShowPassword => 'Arată parola';
+
+  @override
+  String get accountHidePassword => 'Ascunde parola';
+
+  @override
+  String get signUpTitle => 'Creează-ți contul';
+
+  @override
+  String get signUpLead =>
+      'Îți păstrezi planul pe orice telefon și intri în comunitatea din zona ta.';
+
+  @override
+  String get signUpFirstName => 'Prenume';
+
+  @override
+  String get signUpFirstNamePlaceholder => 'Andrei';
+
+  @override
+  String get signUpLastName => 'Nume';
+
+  @override
+  String get signUpLastNamePlaceholder => 'Popescu';
+
+  @override
+  String signUpCommunityName(String name) {
+    return 'În comunitate apari ca „$name”';
+  }
+
+  @override
+  String get signUpPasswordPlaceholder => 'Minimum 8 caractere';
+
+  @override
+  String get signUpPhone => 'Telefon';
+
+  @override
+  String get signUpPhoneNote => '· opțional, pentru recuperarea contului';
+
+  @override
+  String get signUpPhonePrefix => '+40';
+
+  @override
+  String get signUpPhonePlaceholder => '7xx xxx xxx';
+
+  @override
+  String get signUpLocality => 'Localitate';
+
+  @override
+  String get signUpLocalityPlaceholder => 'Caută, ex. Cluj-Napoca';
+
+  @override
+  String get signUpLocalityHint =>
+      'Din lista oficială a localităților. Stabilește grupul tău din comunitate.';
+
+  @override
+  String get signUpContinue => 'Continuă';
+
+  @override
+  String get signUpHaveAccount => 'Ai deja cont?';
+
+  @override
+  String get signUpHaveAccountAction => 'Intră';
+
+  @override
+  String get accountErrorFirstNameMissing => 'Scrie-ți prenumele.';
+
+  @override
+  String get accountErrorNameInvalid =>
+      'Doar litere, spații, apostrof, punct și cratimă.';
+
+  @override
+  String get accountErrorNameTooLong => 'Cel mult 40 de caractere.';
+
+  @override
+  String get accountErrorEmailMissing => 'Scrie adresa de email.';
+
+  @override
+  String get accountErrorEmailInvalid => 'Adresa de email nu pare corectă.';
+
+  @override
+  String get accountErrorPasswordMissing => 'Scrie parola.';
+
+  @override
+  String get accountErrorPasswordShort =>
+      'Parola are nevoie de minimum 8 caractere.';
+
+  @override
+  String get accountErrorPhoneInvalid =>
+      'Scrie un număr românesc, ex. 722 123 456.';
+
+  @override
+  String get accountErrorLocalityMissing => 'Alege localitatea din listă.';
+
+  @override
+  String get localityTitle => 'Localitatea ta';
+
+  @override
+  String get localitySubtitle =>
+      'Din lista oficială a localităților. Stabilește grupul tău din comunitate.';
+
+  @override
+  String get localitySearchLabel => 'Caută localitatea';
+
+  @override
+  String get localityTypeMore => 'Scrie cel puțin 2 litere.';
+
+  @override
+  String get localityNone =>
+      'Nicio localitate găsită. Verifică numele sau caută comuna.';
+
+  @override
+  String get localityError =>
+      'Lista nu s-a încărcat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get localityKindMunicipality => 'Municipiu';
+
+  @override
+  String get localityKindTown => 'Oraș';
+
+  @override
+  String get localityKindCommune => 'Comună';
+
+  @override
+  String localityOfMunicipality(String name) {
+    return 'Municipiul $name';
+  }
+
+  @override
+  String localityOfTown(String name) {
+    return 'Orașul $name';
+  }
+
+  @override
+  String localityOfCommune(String name) {
+    return 'Comuna $name';
+  }
+
+  @override
+  String localityDetail(String area, String county) {
+    return '$area · $county';
+  }
+
+  @override
+  String get consentsTitle => 'Acordurile tale';
+
+  @override
+  String get consentsLead =>
+      'Alegi tu ce date păstrăm în cont. Le poți schimba oricând din Profil.';
+
+  @override
+  String get consentsTermsTitle => 'Termeni și confidențialitate';
+
+  @override
+  String get consentsRequired => 'OBLIGATORIU';
+
+  @override
+  String consentsTermsText(String terms, String privacy) {
+    return 'Accept $terms și $privacy.';
+  }
+
+  @override
+  String get consentsTermsLink => 'Termenii de utilizare';
+
+  @override
+  String get consentsPrivacyLink => 'Politica de confidențialitate';
+
+  @override
+  String get consentsTermsSemantic =>
+      'Accept Termenii și Politica de confidențialitate';
+
+  @override
+  String get consentsHealthTitle => 'Datele de sănătate în cont';
+
+  @override
+  String get consentsHealthBody =>
+      'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.';
+
+  @override
+  String get consentsHealthPhotos =>
+      'Pozele de progres nu ajung niciodată pe server.';
+
+  @override
+  String get consentsHealthSemantic =>
+      'Sunt de acord ca datele de sănătate să fie salvate în cont';
+
+  @override
+  String get consentsOptional => 'Opționale';
+
+  @override
+  String get consentsAnalyticsTitle => 'Statistici anonime';
+
+  @override
+  String get consentsAnalyticsBody =>
+      'Ne ajută să vedem ce funcționează în aplicație.';
+
+  @override
+  String get consentsMarketingTitle => 'Noutăți prin notificări';
+
+  @override
+  String get consentsMarketingBody =>
+      'Funcții noi și provocări din comunitate.';
+
+  @override
+  String get consentsCreate => 'Creează contul';
+
+  @override
+  String get consentsHintRequired =>
+      'Bifează Termenii și confidențialitatea ca să continui.';
+
+  @override
+  String get consentsHintSaved => 'Salvăm data și versiunea fiecărui acord.';
+
+  @override
+  String get consentsDocumentsError =>
+      'Acordurile nu s-au încărcat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get accountRetry => 'Încearcă din nou';
+
+  @override
+  String get confirmTitle => 'Verifică-ți emailul';
+
+  @override
+  String confirmBody(String email) {
+    return 'Am trimis un link de confirmare la $email. Deschide-l ca să-ți activezi contul.';
+  }
+
+  @override
+  String get confirmStep1 => 'Deschide emailul de la Forma.';
+
+  @override
+  String get confirmStep2 =>
+      'Apasă „Confirmă contul”. Aplicația se deschide singură.';
+
+  @override
+  String get confirmStep3 => 'Nu-l găsești? Uită-te și în Spam sau Promoții.';
+
+  @override
+  String get confirmOffline =>
+      'Până confirmi, aplicația merge normal pe acest telefon.';
+
+  @override
+  String get confirmOpenEmail => 'Deschide aplicația de email';
+
+  @override
+  String get confirmOpenEmailFailed =>
+      'Nu am găsit o aplicație de email pe telefon. Deschide emailul de pe alt dispozitiv.';
+
+  @override
+  String get confirmResend => 'Retrimite emailul';
+
+  @override
+  String confirmResendIn(String time) {
+    return 'Retrimite emailul · $time';
+  }
+
+  @override
+  String get confirmResent => 'Ți-am trimis din nou emailul.';
+
+  @override
+  String get confirmWrongAddress => 'Am greșit adresa';
+
+  @override
+  String get signInTitle => 'Bine ai revenit';
+
+  @override
+  String get signInLead =>
+      'Intră în cont ca să-ți aduci planul, istoricul și grupul din comunitate.';
+
+  @override
+  String get signInPasswordPlaceholder => 'Parola ta';
+
+  @override
+  String get signInForgot => 'Ai uitat parola?';
+
+  @override
+  String get signInResetTitle => 'Resetează parola';
+
+  @override
+  String get signInResetBody =>
+      'Îți trimitem un link pe email. Din motive de siguranță, linkul e valabil o oră.';
+
+  @override
+  String get signInResetSend => 'Trimite linkul';
+
+  @override
+  String signInResetSent(String email) {
+    return 'Dacă există un cont cu $email, linkul e pe drum. Verifică și Spam sau Promoții.';
+  }
+
+  @override
+  String get signInSubmit => 'Intră';
+
+  @override
+  String get signInNoAccount => 'Nu ai cont?';
+
+  @override
+  String get signInNoAccountAction => 'Creează unul';
+
+  @override
+  String get newPasswordTitle => 'Parolă nouă';
+
+  @override
+  String get newPasswordLead => 'Alege o parolă nouă pentru contul tău.';
+
+  @override
+  String get newPasswordLabel => 'Parola nouă';
+
+  @override
+  String get newPasswordSave => 'Salvează parola';
+
+  @override
+  String get accountFailureInvalidCredentials =>
+      'Emailul sau parola nu se potrivesc.';
+
+  @override
+  String get accountFailureEmailNotConfirmed =>
+      'Confirmă-ți întâi emailul, din linkul primit când ți-ai creat contul.';
+
+  @override
+  String get accountFailureWeakPassword =>
+      'Parola e prea ușor de ghicit. Alege alta.';
+
+  @override
+  String get accountFailureRateLimited =>
+      'Prea multe încercări. Mai încearcă peste un minut.';
+
+  @override
+  String get accountFailureNetwork =>
+      'Nu ne putem conecta. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get accountFailureRejected =>
+      'Serverul n-a acceptat datele. Verifică formularul și încearcă din nou.';
+
+  @override
+  String get accountFailureLinkExpired =>
+      'Linkul a expirat sau a fost deja folosit. Cere unul nou.';
+
+  @override
+  String get accountFailureUnknown => 'Ceva n-a mers. Încearcă din nou.';
+
+  @override
+  String get profileAccountCreate => 'Creează-ți contul';
+
+  @override
+  String get profileAccountSignIn => 'Intră în cont';
+
+  @override
+  String profileAccountEmail(String email) {
+    return 'Cont: $email';
+  }
+
+  @override
+  String get profileSignOut => 'Deconectează-te';
 }

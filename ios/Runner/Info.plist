@@ -78,6 +78,23 @@
 	<string>Forma adaugă antrenamentele în calendarul tău, cu titlul „Forma · Antrenament”, și le mută sau le șterge când schimbi programul. Alte evenimente nu sunt atinse și nimic nu pleacă de pe telefon.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Forma adaugă antrenamentele în calendarul tău, cu titlul „Forma · Antrenament”, și le mută sau le șterge când schimbi programul. Dacă pornești „Sugerează zile libere”, citește doar orele ocupate, fără titluri. Nimic nu pleacă de pe telefon.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>ro.numeletau.forma.auth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>forma</string>
+			</array>
+		</dict>
+	</array>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>message</string>
+	</array>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Forma poate recunoaște un aparat dintr-o poză pe care o alegi din galerie.</string>
 </dict>
