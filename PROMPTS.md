@@ -59,3 +59,44 @@ Arată-mi planul înainte de cod.
 ```
 Propune-mi 2 variante de backend pentru: conturi, sincronizarea planurilor și a istoricului, chat de grup pe zone aproximative cu moderare, recunoașterea aparatelor din poze și stocarea opțională în cloud a pozelor criptate. Compară costuri, complexitate și confidențialitate, apoi așteaptă alegerea mea înainte de implementare.
 ```
+
+
+
+
+
+Etapa 4: o testez pe telefon, apoi fă merge la etapa-4 în main și push. Etapa 5 o începi pe ramura etapa-5, din main.
+
+Planul Etapei 5 e aprobat. Răspunsuri:
+1. Grupuri pe localitate SIRUTA: da. Excepție: în București, grupurile sunt pe sector (sectoarele au coduri SIRUTA proprii). Lasă posibilitatea ca un admin să împartă mai târziu și alte orașe mari.
+2. Da.
+3. Da, push-ul în TODO.
+4. Da, cu condiția ca panoul să nu conțină niciodată cheia service_role: toate acțiunile adminului trec prin funcții pe server care verifică rolul și scriu în jurnal.
+5. Da.
+6. Ștergere, cu o excepție: mesajele raportate și aflate în moderare se păstrează maximum 90 de zile, doar pentru moderare, apoi se șterg automat. Notează asta pentru Politica de confidențialitate.
+7. Da, instalez Docker Desktop.
+
+Funcții noi pentru Etapa 5 (logica acum, ecranele după ce primești designul):
+
+A. Plan flexibil (doar pe telefon, fără server):
+1. La o sesiune planificată, pe Azi și în Plan: „Mută pe altă zi” (o zi din săptămâna curentă fără altă sesiune) sau „Sari peste” (sesiune marcată sărită, nu ratată; seria de săptămâni și progresia nu se strică). Ordinea sesiunilor se păstrează: sesiunea sărită devine următoarea.
+2. „Antrenament în plus”, o sesiune adaptată:
+   - numără seriile efective pe fiecare grupă musculară din ultimele 72 de ore, ponderate după cât de recente sunt;
+   - alege grupele cele mai odihnite și construiește sesiunea din catalog, cu echipamentul profilului activ, accidentările, accentul, greutățile după sex și durata aleasă;
+   - grupele lucrate intens în ultimele 48 de ore nu primesc exerciții grele;
+   - dacă toate grupele sunt obosite, propune mobilitate și cardio ușor, cu explicație;
+   - afișează motivul alegerii (ex. „Ai lucrat picioarele ieri și pieptul alaltăieri, azi: spate și umeri.”);
+   - avertisment la a 3-a zi la rând sau peste 5 antrenamente pe săptămână;
+   - sesiunea intră în istoric, contează la recorduri și progresie, dar nu schimbă programul planificat.
+   Logica în domain/, clase pure, cu teste: nimic făcut în ultimele 3 zile, totul obosit, doar gantere, accidentare la umăr, a 3-a zi la rând.
+
+B. Sincronizare cu calendarul:
+- Prin calendarul telefonului (EventKit pe iOS, Calendar Provider pe Android), nu prin API-ul Google.
+- Opțional, din Profil: utilizatorul alege calendarul (Google, iCloud, Outlook...) și ora preferată de antrenament. Permisiunea se cere cu explicație; pe iOS, doar acces de scriere, dacă nu e pornită citirea.
+- Scrie antrenamentele planificate pe următoarele 4 săptămâni, cu durata sesiunii. Le actualizează la orice schimbare (mutare, sărire, zi în plus, plan nou) și le șterge la dezactivare, doar pe cele create de aplicație.
+- Titlu neutru: „Forma · Antrenament”, fără greutăți, exerciții sau accidentări.
+- Opțional, cu bifă separată: citește doar intervalele ocupate (nu titlurile), pe telefon, ca să sugereze zile libere la „Mută pe altă zi” și la alegerea zilelor. Nimic din calendar nu pleacă de pe telefon.
+- Propune-mi pachetul (ex. device_calendar): verifică dacă e întreținut și ce permisiuni adaugă în manifest și în Info.plist.
+
+Pune A și B în planul Etapei 5 ca pași separați, cu logica înaintea ecranelor, și arată-mi numerotarea nouă.
+
+Ecranele noi (cont, consimțăminte, cererea unui grup, profil, avatare, panoul de admin): nu le compune singur. Le primești din design înainte de pasul 3. Până atunci lucrează la pașii 1 și 2, care nu au interfață.
