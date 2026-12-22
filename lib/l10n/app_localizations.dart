@@ -6131,29 +6131,11 @@ abstract class AppLocalizations {
   /// **'Șterge contul'**
   String get profileDeleteAccount;
 
-  /// No description provided for @deleteAccountTitle.
-  ///
-  /// In ro, this message translates to:
-  /// **'Ștergi contul?'**
-  String get deleteAccountTitle;
-
-  /// No description provided for @deleteAccountBody.
-  ///
-  /// In ro, this message translates to:
-  /// **'Contul, profilul și acordurile se șterg de pe server. Planul, istoricul și pozele rămân pe acest telefon.'**
-  String get deleteAccountBody;
-
   /// No description provided for @deleteAccountCalendarNote.
   ///
   /// In ro, this message translates to:
   /// **'Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar, ca să ștergem evenimentele Forma.'**
   String get deleteAccountCalendarNote;
-
-  /// No description provided for @deleteAccountConfirm.
-  ///
-  /// In ro, this message translates to:
-  /// **'Șterge definitiv'**
-  String get deleteAccountConfirm;
 
   /// No description provided for @deleteAccountCancel.
   ///
@@ -7198,6 +7180,180 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Confirmă-ți emailul ca să intri în comunitate. Linkul e în emailul trimis la {email}.'**
   String communityAccountPendingLead(String email);
+
+  /// No description provided for @deleteAccountScreenTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge contul'**
+  String get deleteAccountScreenTitle;
+
+  /// No description provided for @deleteAccountLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ștergerea e definitivă: contul nu mai poate fi recuperat.'**
+  String get deleteAccountLead;
+
+  /// No description provided for @deleteAccountDeletedLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se șterge'**
+  String get deleteAccountDeletedLabel;
+
+  /// No description provided for @deleteAccountDeletedAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul: emailul, parola și acordurile date'**
+  String get deleteAccountDeletedAccount;
+
+  /// No description provided for @deleteAccountDeletedProfile.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profilul: numele, telefonul, localitatea și avatarul'**
+  String get deleteAccountDeletedProfile;
+
+  /// No description provided for @deleteAccountDeletedHealth.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul și istoricul antrenamentelor din cont'**
+  String get deleteAccountDeletedHealth;
+
+  /// No description provided for @deleteAccountDeletedMessages.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajele tale din Comunitate'**
+  String get deleteAccountDeletedMessages;
+
+  /// No description provided for @deleteAccountKeptLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce rămâne'**
+  String get deleteAccountKeptLabel;
+
+  /// No description provided for @deleteAccountKeptReported.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajele raportate, aflate în moderare: le păstrăm cel mult 90 de zile, doar pentru moderare, apoi se șterg automat.'**
+  String get deleteAccountKeptReported;
+
+  /// No description provided for @deleteAccountKeptLog.
+  ///
+  /// In ro, this message translates to:
+  /// **'În jurnalul de administrare rămâne doar faptul că un cont a fost șters și când, fără date despre tine.'**
+  String get deleteAccountKeptLog;
+
+  /// No description provided for @deleteAccountPhoneLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe acest telefon'**
+  String get deleteAccountPhoneLabel;
+
+  /// No description provided for @deleteAccountWipe.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge și datele de pe acest telefon'**
+  String get deleteAccountWipe;
+
+  /// No description provided for @deleteAccountWipeBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul, antrenamentele și pozele de progres.'**
+  String get deleteAccountWipeBody;
+
+  /// No description provided for @deleteAccountKeepNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dacă nu bifezi, datele rămân pe telefon: le poți folosi fără cont sau într-un cont nou.'**
+  String get deleteAccountKeepNote;
+
+  /// No description provided for @deleteAccountCalendarOn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sincronizarea cu calendarul e pornită: ștergem și evenimentele Forma din calendar.'**
+  String get deleteAccountCalendarOn;
+
+  /// No description provided for @deleteAccountConfirmLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmare'**
+  String get deleteAccountConfirmLabel;
+
+  /// No description provided for @deleteAccountWordField.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie ȘTERGE ca să confirmi'**
+  String get deleteAccountWordField;
+
+  /// No description provided for @deleteAccountWord.
+  ///
+  /// In ro, this message translates to:
+  /// **'ȘTERGE'**
+  String get deleteAccountWord;
+
+  /// No description provided for @deleteAccountUsePassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirm cu parola'**
+  String get deleteAccountUsePassword;
+
+  /// No description provided for @deleteAccountUseWord.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirm cu ȘTERGE'**
+  String get deleteAccountUseWord;
+
+  /// No description provided for @deleteAccountPasswordField.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola contului'**
+  String get deleteAccountPasswordField;
+
+  /// No description provided for @deleteAccountWrongPassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola nu e corectă. Contul nu s-a șters.'**
+  String get deleteAccountWrongPassword;
+
+  /// No description provided for @deleteAccountNotDeleted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul nu s-a șters, iar datele de pe telefon au rămas.'**
+  String get deleteAccountNotDeleted;
+
+  /// No description provided for @deleteAccountButton.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge contul definitiv'**
+  String get deleteAccountButton;
+
+  /// No description provided for @deleteAccountBusy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se șterge contul…'**
+  String get deleteAccountBusy;
+
+  /// No description provided for @deleteAccountDoneTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul a fost șters'**
+  String get deleteAccountDoneTitle;
+
+  /// No description provided for @deleteAccountCalendarFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Evenimentele Forma nu s-au putut șterge din calendar. Șterge-le din aplicația Calendar.'**
+  String get deleteAccountCalendarFailed;
+
+  /// No description provided for @deleteAccountLocalFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Unele date de pe telefon nu s-au putut șterge. Ca să le ștergi, dezinstalează aplicația.'**
+  String get deleteAccountLocalFailed;
+
+  /// No description provided for @deleteAccountDoneOk.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am înțeles'**
+  String get deleteAccountDoneOk;
 }
 
 class _AppLocalizationsDelegate

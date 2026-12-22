@@ -166,7 +166,10 @@ class FakeSecureScreen implements SecureScreen {
 
 /// Permisiunea de notificări controlată din test.
 class FakeNotificationPermission implements NotificationPermission {
-  FakeNotificationPermission({this.status = NotificationAccess.granted, this.afterRequest = NotificationAccess.granted});
+  FakeNotificationPermission({
+    this.status = NotificationAccess.granted,
+    this.afterRequest = NotificationAccess.granted,
+  });
 
   NotificationAccess status;
   NotificationAccess afterRequest;
@@ -393,8 +396,21 @@ Future<ProviderContainer> pumpForma(
   return container;
 }
 
+/// Aduce câmpul [finder] în ecran (derulând) și scrie [text] în el.
+Future<void> enterVisible(WidgetTester tester, Finder finder, String text) async {
+  await _bringIntoView(tester, finder);
+  await tester.enterText(finder, text);
+  await tester.pumpAndSettle();
+}
+
 /// Aduce [finder] în ecran (derulând), îl atinge și așteaptă să se termine tot.
 Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  await _bringIntoView(tester, finder);
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _bringIntoView(WidgetTester tester, Finder finder) async {
   if (finder.evaluate().isEmpty) {
     // Ce e sub ecran nu e construit încă (slivere leneșe): derulăm până apare.
     await tester.scrollUntilVisible(
@@ -404,7 +420,5 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
     );
   }
   await tester.ensureVisible(finder);
-  await tester.pumpAndSettle();
-  await tester.tap(finder);
   await tester.pumpAndSettle();
 }

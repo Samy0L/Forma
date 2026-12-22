@@ -3681,18 +3681,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileDeleteAccount => 'Delete account';
 
   @override
-  String get deleteAccountTitle => 'Delete your account?';
-
-  @override
-  String get deleteAccountBody =>
-      'Your account, profile and agreements are deleted from the server. Your plan, history and photos stay on this phone.';
-
-  @override
   String get deleteAccountCalendarNote =>
       'Before you uninstall the app, turn off sync in Profile › Calendar so we can delete the Forma events.';
-
-  @override
-  String get deleteAccountConfirm => 'Delete permanently';
 
   @override
   String get deleteAccountCancel => 'Cancel';
@@ -4318,4 +4308,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String communityAccountPendingLead(String email) {
     return 'Confirm your email to join the community. The link is in the email we sent to $email.';
   }
+
+  @override
+  String get deleteAccountScreenTitle => 'Delete account';
+
+  @override
+  String get deleteAccountLead =>
+      'Deletion is permanent: the account can\'t be recovered.';
+
+  @override
+  String get deleteAccountDeletedLabel => 'What gets deleted';
+
+  @override
+  String get deleteAccountDeletedAccount =>
+      'Your account: email, password and the consents you gave';
+
+  @override
+  String get deleteAccountDeletedProfile =>
+      'Your profile: name, phone, locality and avatar';
+
+  @override
+  String get deleteAccountDeletedHealth =>
+      'The plan, schedule and workout history in your account';
+
+  @override
+  String get deleteAccountDeletedMessages => 'Your Community messages';
+
+  @override
+  String get deleteAccountKeptLabel => 'What stays';
+
+  @override
+  String get deleteAccountKeptReported =>
+      'Reported messages under moderation: we keep them for at most 90 days, only for moderation, then they\'re deleted automatically.';
+
+  @override
+  String get deleteAccountKeptLog =>
+      'The admin log keeps only the fact that an account was deleted and when, with no data about you.';
+
+  @override
+  String get deleteAccountPhoneLabel => 'On this phone';
+
+  @override
+  String get deleteAccountWipe => 'Also delete the data on this phone';
+
+  @override
+  String get deleteAccountWipeBody =>
+      'The plan, schedule, workouts and progress photos.';
+
+  @override
+  String get deleteAccountKeepNote =>
+      'If you leave this unchecked, the data stays on this phone: you can use it without an account or with a new one.';
+
+  @override
+  String get deleteAccountCalendarOn =>
+      'Calendar sync is on: we\'ll also delete the Forma events from your calendar.';
+
+  @override
+  String get deleteAccountConfirmLabel => 'Confirmation';
+
+  @override
+  String get deleteAccountWordField => 'Type DELETE to confirm';
+
+  @override
+  String get deleteAccountWord => 'DELETE';
+
+  @override
+  String get deleteAccountUsePassword => 'Confirm with my password';
+
+  @override
+  String get deleteAccountUseWord => 'Confirm with DELETE';
+
+  @override
+  String get deleteAccountPasswordField => 'Account password';
+
+  @override
+  String get deleteAccountWrongPassword =>
+      'That password isn\'t right. Your account wasn\'t deleted.';
+
+  @override
+  String get deleteAccountNotDeleted =>
+      'Your account wasn\'t deleted and the data on this phone is still there.';
+
+  @override
+  String get deleteAccountButton => 'Delete account permanently';
+
+  @override
+  String get deleteAccountBusy => 'Deleting your account…';
+
+  @override
+  String get deleteAccountDoneTitle => 'Your account was deleted';
+
+  @override
+  String get deleteAccountCalendarFailed =>
+      'The Forma events couldn\'t be removed from your calendar. Delete them in your Calendar app.';
+
+  @override
+  String get deleteAccountLocalFailed =>
+      'Some data on this phone couldn\'t be deleted. To remove it, uninstall the app.';
+
+  @override
+  String get deleteAccountDoneOk => 'Got it';
 }

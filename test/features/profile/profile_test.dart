@@ -180,22 +180,26 @@ void main() {
     expect(find.text('2 din 4 active'), findsOneWidget);
   });
 
-  testWidgets('deconectarea și ștergerea contului (cu confirmare și nota despre calendar)', (tester) async {
-    await pumpProfile(tester);
+  testWidgets('deconectarea și ștergerea contului (ecranul „Șterge contul”)', (tester) async {
+    final container = await pumpProfile(tester);
     await tapVisible(tester, find.text('Șterge contul'));
-    expect(find.text('ȘTERGI CONTUL?'), findsOneWidget);
+    expect(currentPath(container), AppRoutes.profileDeleteAccount);
     expect(
       find.text(
         'Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar, ca să ștergem evenimentele Forma.',
+        skipOffstage: false,
       ),
       findsOneWidget,
     );
     await tapVisible(tester, find.text('Renunță'));
+    expect(currentPath(container), AppRoutes.profile);
     expect(account.calls, isNot(contains('deleteAccount')));
 
     await tapVisible(tester, find.text('Șterge contul'));
-    await tapVisible(tester, find.text('Șterge definitiv'));
+    await enterVisible(tester, field('Scrie ȘTERGE ca să confirmi'), 'ȘTERGE');
+    await tapVisible(tester, find.text('Șterge contul definitiv'));
     expect(account.calls, contains('deleteAccount'));
+    expect(currentPath(container), AppRoutes.profile, reason: 'datele de pe telefon au rămas');
     expect(find.text('PROFIL'), findsOneWidget);
     expect(find.text('Creează-ți contul'), findsOneWidget);
 

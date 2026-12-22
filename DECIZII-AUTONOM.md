@@ -206,6 +206,27 @@ Plan aprobat, cu variantele recomandate:
    - jurnalul nu are id sau email și nu se citește și nu se scrie prin API;
    - fără cont, nici ștergerea, nici exportul nu se pot apela.
 
+**B. Ecranul „Șterge contul”** (Profil › „Șterge contul”, ruta `/profile/delete-account`; înlocuiește foaia „Ștergi contul?”)
+
+1. **Ordinea la apăsare.** Am schimbat ordinea din plan, ca să fie mai prudentă: **întâi serverul, apoi calendarul, apoi telefonul**. Planul punea calendarul primul. Așa, dacă serverul refuză (fără internet, parolă greșită), pe telefon nu se schimbă nimic, nici sincronizarea cu calendarul. Dacă evenimentele nu se pot șterge, contul e deja șters și apare mesajul „Șterge-le din aplicația Calendar”, cum ai cerut.
+2. **Calendarul, când păstrezi datele pe telefon.** Evenimentele Forma se șterg și sincronizarea se oprește, dacă era pornită sau dacă au rămas evenimente de la o încercare mai veche. O poți porni din nou din Profil › Calendar, fără cont.
+3. **Probleme pe telefon după ștergere** (evenimente care nu se pot șterge, date care nu se șterg toate): contul rămâne șters. Apare foaia „Contul a fost șters” cu ce n-a mers, apoi aplicația merge mai departe.
+4. **„Scrie ȘTERGE”** e acceptat cu litere mici sau mari, fără diacritice („STERGE”) și cu „Ş” cu sedilă, de pe tastaturile vechi. Alt cuvânt sau „ȘTERGE CONTUL” lasă butonul dezactivat. În engleză, cuvântul e „DELETE”. Câmpul nu are textul gri „ȘTERGE”, ca să nu pară deja completat.
+5. **„Confirm cu parola”** face o autentificare nouă cu emailul contului, fără să schimbe contul. Cu parola greșită apare „Parola nu e corectă. Contul nu s-a șters.” și nu se apelează ștergerea. Numărul de încercări e limitat de Supabase Auth.
+6. **Butonul roșu** nu are un stil nou: e butonul secundar cu text roșu, ca „Șterge contul” din Profil. Până la confirmare e dezactivat (estompat).
+7. **Lista „Ce rămâne”** are și o linie despre jurnalul de administrare („doar faptul că un cont a fost șters și când, fără date despre tine”), pentru transparență.
+8. **Avertismentul despre poze** („nu mai pot fi recuperate”) apare când bifezi. Nebifat, apare nota că datele rămân pe telefon.
+9. **Navigarea după ștergere:**
+   - cu bifa: Bun venit;
+   - fără bifă: Profil, fără cont, cu datele păstrate. Legătura cu contul se șterge, deci datele pot merge într-un cont nou.
+10. **Testele** (`delete_account_test.dart`, 9):
+    - ecranul complet, cu nota despre calendar;
+    - ștergerea completă: contul, planul, istoricul, pozele, evenimentele din calendar, apoi Bun venit;
+    - ștergerea cu datele păstrate;
+    - eșecul calendarului;
+    - refuzul: fără cuvânt sau cu alt cuvânt; parola greșită; eroare de server, cu bifa pusă, după care nimic nu s-a atins;
+    - 320×568 la text 1.3, în ro și en.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.

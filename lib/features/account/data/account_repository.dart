@@ -59,7 +59,16 @@ abstract interface class AccountRepository {
   /// Salvează acordurile schimbate, fiecare cu versiunea în vigoare a documentului lui.
   Future<void> recordConsents(Map<ConsentKind, bool> changes, List<LegalDocument> documents);
 
-  /// Șterge contul de pe server (cu profilul și acordurile), apoi închide sesiunea.
+  /// Verifică parola contului autentificat („Confirm cu parola” din „Șterge contul”). Parolă
+  /// greșită: [AccountFailure.invalidCredentials]; contul rămâne același.
+  Future<void> verifyPassword(String password);
+
+  /// Tot ce ține serverul despre cont (`export_my_data`): profilul, jurnalul acordurilor, planul,
+  /// programul și antrenamentele sincronizate.
+  Future<Map<String, Object?>> exportMyData();
+
+  /// Șterge contul de pe server (cu profilul, acordurile și datele sincronizate), apoi închide
+  /// sesiunea.
   Future<void> deleteAccount();
 }
 
@@ -251,6 +260,23 @@ class SupabaseAccountRepository implements AccountRepository {
         },
     ];
     await _client.from('consents').insert(rows);
+  });
+
+  @override
+  Future<void> verifyPassword(String password) => _guard(() async {
+    final user = _auth.currentUser;
+    final email = user?.email;
+    if (user == null || email == null) throw const AccountException(AccountFailure.invalidCredentials);
+    // O autentificare nouă, cu același email: reușește doar cu parola contului.
+    final response = await _auth.signInWithPassword(email: email, password: password);
+    if (response.user?.id != user.id) throw const AccountException(AccountFailure.invalidCredentials);
+  });
+
+  @override
+  Future<Map<String, Object?>> exportMyData() => _guard(() async {
+    final data = await _client.rpc<Object?>('export_my_data');
+    if (data is! Map) throw const AccountException(AccountFailure.unknown);
+    return data.cast<String, Object?>();
   });
 
   @override

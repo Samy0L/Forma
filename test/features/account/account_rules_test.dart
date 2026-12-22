@@ -158,6 +158,21 @@ void main() {
     });
   });
 
+  test('confirmarea ștergerii contului', () {
+    bool ok(String input, [String word = 'ȘTERGE']) => AccountRules.isDeleteConfirmation(input, word);
+    expect(ok('ȘTERGE'), isTrue);
+    expect(ok('  șterge '), isTrue);
+    expect(ok('STERGE'), isTrue);
+    expect(ok('ŞTERGE'), isTrue, reason: 'Ş cu sedilă, de pe tastaturile vechi');
+    expect(ok(''), isFalse);
+    expect(ok('   '), isFalse);
+    expect(ok('ȘTERG'), isFalse);
+    expect(ok('ȘTERGE CONTUL'), isFalse);
+    expect(ok('DA'), isFalse);
+    expect(ok('delete', 'DELETE'), isTrue);
+    expect(ok('ȘTERGE', 'DELETE'), isFalse);
+  });
+
   test('erorile serverului', () {
     AccountFailure of(String? code, [String? status]) => SupabaseAccountRepository.failureOf(code, status);
     expect(of('invalid_credentials'), AccountFailure.invalidCredentials);

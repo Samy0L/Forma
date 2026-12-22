@@ -199,6 +199,40 @@ class FakeAccountRepository implements AccountRepository {
   }
 
   @override
+  Future<void> verifyPassword(String password) async {
+    calls.add('verifyPassword');
+    _maybeFail();
+    if (password != this.password) throw const AccountException(AccountFailure.invalidCredentials);
+  }
+
+  /// Ce întoarce `export_my_data` (aceeași formă ca pe server).
+  Map<String, Object?> exported = {
+    'profile': {
+      'first_name': 'Andrei',
+      'last_name': 'Popescu',
+      'email': 'andrei@exemplu.ro',
+      'phone': '+40722123456',
+      'locality': {'siruta': 54984, 'name': 'Cluj-Napoca', 'uat': 'Cluj-Napoca', 'county': 'Cluj'},
+      'avatar': 'silhouette-1',
+      'member_since': '2026-12-01T10:00:00+00:00',
+    },
+    'consents': [
+      {'kind': 'terms', 'version': 'test-1', 'granted': true, 'at': '2026-12-01T10:00:00+00:00'},
+      {'kind': 'privacy', 'version': 'test-1', 'granted': true, 'at': '2026-12-01T10:00:00+00:00'},
+    ],
+    'plan': null,
+    'schedule': null,
+    'workouts': <Object?>[],
+  };
+
+  @override
+  Future<Map<String, Object?>> exportMyData() async {
+    calls.add('exportMyData');
+    _maybeFail();
+    return exported;
+  }
+
+  @override
   Future<void> deleteAccount() async {
     calls.add('deleteAccount');
     _maybeFail();

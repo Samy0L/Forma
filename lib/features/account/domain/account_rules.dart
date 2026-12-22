@@ -78,6 +78,21 @@ abstract final class AccountRules {
     if (last.isEmpty) return first;
     return '$first ${String.fromCharCode(last.runes.first).toUpperCase()}.';
   }
+
+  /// „Scrie ȘTERGE”: cuvântul [word], cu orice majuscule și fără spațiile de la capete. Merge și
+  /// fără diacritice („STERGE”) sau cu „Ş” cu sedilă (tastaturile vechi): contează intenția.
+  static bool isDeleteConfirmation(String input, String word) {
+    final typed = _plain(input);
+    return typed.isNotEmpty && typed == _plain(word);
+  }
+
+  static String _plain(String value) => value
+      .trim()
+      .toUpperCase()
+      .replaceAll(RegExp('[ȘŞ]'), 'S')
+      .replaceAll(RegExp('[ȚŢ]'), 'T')
+      .replaceAll(RegExp('[ĂÂ]'), 'A')
+      .replaceAll('Î', 'I');
 }
 
 /// Câmpurile din ContNou cu care se ajunge la „Acordurile tale”, ca problemele lor.

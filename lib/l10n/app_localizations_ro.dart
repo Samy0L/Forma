@@ -3710,18 +3710,8 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profileDeleteAccount => 'Șterge contul';
 
   @override
-  String get deleteAccountTitle => 'Ștergi contul?';
-
-  @override
-  String get deleteAccountBody =>
-      'Contul, profilul și acordurile se șterg de pe server. Planul, istoricul și pozele rămân pe acest telefon.';
-
-  @override
   String get deleteAccountCalendarNote =>
       'Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar, ca să ștergem evenimentele Forma.';
-
-  @override
-  String get deleteAccountConfirm => 'Șterge definitiv';
 
   @override
   String get deleteAccountCancel => 'Renunță';
@@ -4349,4 +4339,104 @@ class AppLocalizationsRo extends AppLocalizations {
   String communityAccountPendingLead(String email) {
     return 'Confirmă-ți emailul ca să intri în comunitate. Linkul e în emailul trimis la $email.';
   }
+
+  @override
+  String get deleteAccountScreenTitle => 'Șterge contul';
+
+  @override
+  String get deleteAccountLead =>
+      'Ștergerea e definitivă: contul nu mai poate fi recuperat.';
+
+  @override
+  String get deleteAccountDeletedLabel => 'Se șterge';
+
+  @override
+  String get deleteAccountDeletedAccount =>
+      'Contul: emailul, parola și acordurile date';
+
+  @override
+  String get deleteAccountDeletedProfile =>
+      'Profilul: numele, telefonul, localitatea și avatarul';
+
+  @override
+  String get deleteAccountDeletedHealth =>
+      'Planul, programul și istoricul antrenamentelor din cont';
+
+  @override
+  String get deleteAccountDeletedMessages => 'Mesajele tale din Comunitate';
+
+  @override
+  String get deleteAccountKeptLabel => 'Ce rămâne';
+
+  @override
+  String get deleteAccountKeptReported =>
+      'Mesajele raportate, aflate în moderare: le păstrăm cel mult 90 de zile, doar pentru moderare, apoi se șterg automat.';
+
+  @override
+  String get deleteAccountKeptLog =>
+      'În jurnalul de administrare rămâne doar faptul că un cont a fost șters și când, fără date despre tine.';
+
+  @override
+  String get deleteAccountPhoneLabel => 'Pe acest telefon';
+
+  @override
+  String get deleteAccountWipe => 'Șterge și datele de pe acest telefon';
+
+  @override
+  String get deleteAccountWipeBody =>
+      'Planul, programul, antrenamentele și pozele de progres.';
+
+  @override
+  String get deleteAccountKeepNote =>
+      'Dacă nu bifezi, datele rămân pe telefon: le poți folosi fără cont sau într-un cont nou.';
+
+  @override
+  String get deleteAccountCalendarOn =>
+      'Sincronizarea cu calendarul e pornită: ștergem și evenimentele Forma din calendar.';
+
+  @override
+  String get deleteAccountConfirmLabel => 'Confirmare';
+
+  @override
+  String get deleteAccountWordField => 'Scrie ȘTERGE ca să confirmi';
+
+  @override
+  String get deleteAccountWord => 'ȘTERGE';
+
+  @override
+  String get deleteAccountUsePassword => 'Confirm cu parola';
+
+  @override
+  String get deleteAccountUseWord => 'Confirm cu ȘTERGE';
+
+  @override
+  String get deleteAccountPasswordField => 'Parola contului';
+
+  @override
+  String get deleteAccountWrongPassword =>
+      'Parola nu e corectă. Contul nu s-a șters.';
+
+  @override
+  String get deleteAccountNotDeleted =>
+      'Contul nu s-a șters, iar datele de pe telefon au rămas.';
+
+  @override
+  String get deleteAccountButton => 'Șterge contul definitiv';
+
+  @override
+  String get deleteAccountBusy => 'Se șterge contul…';
+
+  @override
+  String get deleteAccountDoneTitle => 'Contul a fost șters';
+
+  @override
+  String get deleteAccountCalendarFailed =>
+      'Evenimentele Forma nu s-au putut șterge din calendar. Șterge-le din aplicația Calendar.';
+
+  @override
+  String get deleteAccountLocalFailed =>
+      'Unele date de pe telefon nu s-au putut șterge. Ca să le ștergi, dezinstalează aplicația.';
+
+  @override
+  String get deleteAccountDoneOk => 'Am înțeles';
 }

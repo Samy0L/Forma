@@ -27,6 +27,7 @@ import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/photos/presentation/comparator_screen.dart';
 import '../features/plan/presentation/plan_screen.dart';
 import '../features/profile/presentation/avatar_screen.dart';
+import '../features/profile/presentation/delete_account_screen.dart';
 import '../features/profile/presentation/personal_data_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
@@ -167,7 +168,11 @@ abstract final class AppRoutes {
   /// PermisiuneCalendar, înaintea dialogului sistemului; întoarce `true` la „Continuă”.
   static const String calendarAccess = '/profile/calendar/access';
 
-  static bool needsAccount(String path) => path == profileAvatar || path == profilePersonal || path == profileConsents;
+  /// „Șterge contul” din Profil.
+  static const String profileDeleteAccount = '/profile/delete-account';
+
+  static bool needsAccount(String path) =>
+      path == profileAvatar || path == profilePersonal || path == profileConsents || path == profileDeleteAccount;
 
   /// Temporar: galeria de componente.
   static const String gallery = '/gallery';
@@ -300,6 +305,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.profileAvatar, builder: (context, state) => const AvatarScreen()),
       GoRoute(path: AppRoutes.profilePersonal, builder: (context, state) => const PersonalDataScreen()),
       GoRoute(path: AppRoutes.profileConsents, builder: (context, state) => const ConsentsScreen(manage: true)),
+      GoRoute(path: AppRoutes.profileDeleteAccount, builder: (context, state) => const DeleteAccountScreen()),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
   );

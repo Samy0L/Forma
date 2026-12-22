@@ -28,7 +28,6 @@ import '../../photos/domain/photo_schedule.dart';
 import '../../photos/presentation/photo_reminder_sync.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
-import '../../sync/data/health_sync_owner_repository.dart';
 import '../../sync/presentation/account_binding.dart';
 import '../../sync/presentation/health_sync_controller.dart';
 import '../../sync/presentation/local_data_sheet.dart';
@@ -190,7 +189,7 @@ class ProfileScreen extends ConsumerWidget {
                           variant: SecondaryButtonVariant.subtle,
                           height: 48,
                           destructive: true,
-                          onPressed: () => unawaited(_deleteAccount(context, ref)),
+                          onPressed: () => context.push(AppRoutes.profileDeleteAccount),
                         ),
                       ),
                     ],
@@ -370,10 +369,7 @@ class _ProfileRow extends StatelessWidget {
       child: Row(
         children: [
           // Eticheta are lățimea ei; valoarea ocupă restul, aliniată la dreapta lângă săgeată (ca în design).
-          Flexible(
-            flex: 0,
-            child: Text(label, style: AppTypography.inter(size: 15, weight: 500).withColor(p.text)),
-          ),
+          Flexible(flex: 0, child: Text(label, style: AppTypography.inter(size: 15, weight: 500).withColor(p.text))),
           const SizedBox(width: AppSpacing.s12),
           Expanded(
             child: Text(
@@ -456,50 +452,6 @@ Future<void> _signOut(BuildContext context, WidgetRef ref) async {
     // Fără internet, sesiunea se închide oricum pe telefon (supabase_flutter).
   }
   if (choice == LocalDataChoice.delete && context.mounted) context.go(AppRoutes.welcome);
-}
-
-Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
-  final repository = ref.read(accountRepositoryProvider);
-  if (repository == null) return;
-  final confirmed = await showAppBottomSheet<bool>(context: context, builder: (context) => const DeleteAccountSheet());
-  if (confirmed != true) return;
-  try {
-    await repository.deleteAccount();
-    // Copia din cont a dispărut cu contul; datele de pe telefon pot merge într-un cont nou.
-    await ref.read(healthSyncOwnerRepositoryProvider).clear();
-  } on Object catch (error) {
-    if (context.mounted) _showError(context, error);
-  }
-}
-
-/// „Ștergi contul?”: ce se șterge, ce rămâne pe telefon și nota despre calendar.
-class DeleteAccountSheet extends StatelessWidget {
-  const DeleteAccountSheet({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return AppBottomSheet(
-      title: l10n.deleteAccountTitle,
-      subtitle: l10n.deleteAccountBody,
-      footer: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SecondaryButton(
-            label: l10n.deleteAccountConfirm,
-            destructive: true,
-            onPressed: () => Navigator.of(context).pop(true),
-          ),
-          const SizedBox(height: AppSpacing.s4),
-          GhostLink(label: l10n.deleteAccountCancel, onPressed: () => Navigator.of(context).pop(false)),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.only(top: AppSpacing.s16),
-        child: InlineNote(icon: AppIcons.calendar, text: l10n.deleteAccountCalendarNote),
-      ),
-    );
-  }
 }
 
 /// Arată notificarea pozelor acum, cu textele din [l10n]. Dacă permisiunea încă se poate cere,
