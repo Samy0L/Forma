@@ -1577,5 +1577,19 @@
   "accountSwitchUseNewNote": "The data on this phone is deleted, then the new account's data comes in.",
   "accountSwitchCancel": "Cancel",
   "accountSwitchCancelNote": "Signs you out of the new account. The data on this phone stays as it is.",
-  "accountSwitchFailed": "We couldn't delete all the data. Try again."
+  "accountSwitchFailed": "We couldn't delete all the data. Try again.",
+  "welcomeCreateAccount": "Create an account",
+  "welcomeWithoutAccount": "Continue without an account",
+  "confirmContinuePlan": "Continue with your plan",
+  "confirmEmailBanner": "Confirm your email",
+  "confirmEmailBannerDetail": "Syncing starts once you confirm.",
+  "communityAccountLead": "Groups are for members with an account, so we know who's writing. Your plan and workouts work the same without one.",
+  "communityAccountPendingLead": "Confirm your email to join the community. The link is in the email we sent to {email}.",
+  "@communityAccountPendingLead": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }

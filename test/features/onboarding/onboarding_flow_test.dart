@@ -26,7 +26,7 @@ void main() {
     // Bun venit → Chestionar.
     await tapVisible(tester, find.text('Începe · durează 2 minute'));
     expect(find.text('CE VREI SĂ OBȚII?'), findsOneWidget);
-    expect(find.text('2/6'), findsOneWidget);
+    expect(find.text('1/5'), findsOneWidget);
 
     // Sexul: valorile din design (Forță, planul) sunt cele pentru „Bărbat”.
     expect(find.text('Schimbă doar greutățile de pornire și silueta.'), findsOneWidget);

@@ -9,10 +9,12 @@ import '../../../core/device/email_app.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../plan/presentation/saved_plan_controller.dart';
 import '../data/account_repository.dart';
 import '../domain/account_models.dart';
 import 'account_providers.dart';
 import 'account_widgets.dart';
+import 'pending_confirmation.dart';
 
 /// ConfirmaEmail (3/3). Contul e deja creat: când linkul din email deschide aplicația și contul
 /// e confirmat, ecranul trece singur la Azi.
@@ -96,11 +98,15 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final repository = ref.watch(accountRepositoryProvider);
-    final email = ref.watch(signUpDraftProvider.select((d) => d.email.trim().toLowerCase()));
+    final draftEmail = ref.watch(signUpDraftProvider.select((d) => d.email.trim().toLowerCase()));
+    // După o repornire (sau din bannerul de pe Azi) ciorna nu mai există: emailul salvat.
+    final email = draftEmail.isNotEmpty ? draftEmail : (ref.watch(pendingConfirmationProvider) ?? '');
+    // Prima pornire: contul vine înaintea planului, care se face fără să aștepte confirmarea.
+    final hasPlan = ref.watch(savedPlanProvider) != null;
     ref.listen<AsyncValue<AccountUser?>>(accountUserProvider, (_, next) {
       if (next.value?.emailConfirmed ?? false) {
         ref.read(signUpDraftProvider.notifier).clear();
-        context.go(AppRoutes.today);
+        context.go(ref.read(savedPlanProvider) == null ? AppRoutes.goal : AppRoutes.today);
       }
     });
     final waiting = _secondsLeft > 0;
@@ -127,7 +133,13 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
                 ),
               ),
             ),
-          PrimaryButton.centered(label: l10n.confirmOpenEmail, onPressed: () => unawaited(_openEmail())),
+          if (hasPlan)
+            PrimaryButton.centered(label: l10n.confirmOpenEmail, onPressed: () => unawaited(_openEmail()))
+          else ...[
+            PrimaryButton.centered(label: l10n.confirmContinuePlan, onPressed: () => context.go(AppRoutes.goal)),
+            const SizedBox(height: AppSpacing.s8),
+            SecondaryButton(label: l10n.confirmOpenEmail, height: 48, onPressed: () => unawaited(_openEmail())),
+          ],
           const SizedBox(height: AppSpacing.s8),
           SecondaryButton(
             label: waiting ? l10n.confirmResendIn(time) : l10n.confirmResend,
@@ -146,8 +158,21 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
         ],
       ),
       children: [
-        // Contul e creat: „Înapoi” nu mai duce la acorduri, ci acolo de unde a pornit (Profil).
-        OnboardingProgress(step: 3, total: 3, onBack: () => context.go(AppRoutes.profile)),
+        // Contul e creat: „Înapoi” nu mai duce la acorduri, ci acolo de unde a pornit (Bun venit
+        // la prima pornire, altfel Profil sau Azi).
+        OnboardingProgress(
+          step: 3,
+          total: 3,
+          onBack: () {
+            if (!hasPlan) {
+              context.go(AppRoutes.welcome);
+            } else if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go(AppRoutes.profile);
+            }
+          },
+        ),
         const SizedBox(height: 56),
         const Align(alignment: AlignmentDirectional.centerStart, child: _MailTile()),
         const SizedBox(height: 28),

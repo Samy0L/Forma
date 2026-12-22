@@ -46,7 +46,7 @@ class PhotosScreen extends ConsumerWidget {
         ],
       ),
       children: [
-        const OnboardingProgress(step: 3),
+        const OnboardingProgress(step: 2),
         const SizedBox(height: AppSpacing.s22),
         ScreenTitle(
           title: l10n.photosTitle,

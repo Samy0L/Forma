@@ -6,7 +6,7 @@ import 'icon_button.dart';
 
 /// Bara de progres din onboarding: Înapoi + 6 segmente de 4 px + „n/6”.
 class OnboardingProgress extends StatelessWidget {
-  const OnboardingProgress({super.key, required this.step, this.total = 6, this.onBack});
+  const OnboardingProgress({super.key, required this.step, this.total = 5, this.onBack});
 
   final int step;
   final int total;

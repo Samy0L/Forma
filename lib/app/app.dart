@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show MaterialApp;
 
 import '../core/theme/theme.dart';
+import '../features/account/presentation/pending_confirmation.dart';
 import '../features/calendar/presentation/calendar_controller.dart';
 import '../features/photos/presentation/photo_reminder_sync.dart';
 import '../features/sync/presentation/account_binding.dart';
@@ -25,6 +26,7 @@ class FormaApp extends ConsumerWidget {
     // Antrenamentele din calendarul telefonului (doar dacă sincronizarea e pornită).
     ref.watch(calendarAutoSyncProvider);
     ref.watch(accountBindingWatchProvider);
+    ref.watch(pendingConfirmationWatchProvider);
     ref.watch(healthAutoSyncProvider);
     // Linkurile din emailurile contului (parolă uitată, linkuri expirate).
     ref.watch(accountLinkNavigationProvider);

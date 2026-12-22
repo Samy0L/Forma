@@ -78,7 +78,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             .syncNow()
             .timeout(const Duration(seconds: 15), onTimeout: () => HealthSyncState.failed);
       }
-      if (mounted) context.go(AppRoutes.today);
+      // Planul a venit din cont: Azi. Altfel chestionarul (fără plan, Azi ar duce la Bun venit).
+      if (mounted) context.go(ref.read(savedPlanProvider) == null ? AppRoutes.goal : AppRoutes.today);
     } on Object catch (error) {
       if (!mounted) return;
       setState(() {

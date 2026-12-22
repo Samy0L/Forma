@@ -4294,4 +4294,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountSwitchFailed =>
       'We couldn\'t delete all the data. Try again.';
+
+  @override
+  String get welcomeCreateAccount => 'Create an account';
+
+  @override
+  String get welcomeWithoutAccount => 'Continue without an account';
+
+  @override
+  String get confirmContinuePlan => 'Continue with your plan';
+
+  @override
+  String get confirmEmailBanner => 'Confirm your email';
+
+  @override
+  String get confirmEmailBannerDetail => 'Syncing starts once you confirm.';
+
+  @override
+  String get communityAccountLead =>
+      'Groups are for members with an account, so we know who\'s writing. Your plan and workouts work the same without one.';
+
+  @override
+  String communityAccountPendingLead(String email) {
+    return 'Confirm your email to join the community. The link is in the email we sent to $email.';
+  }
 }

@@ -7156,6 +7156,48 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Nu am putut șterge toate datele. Încearcă din nou.'**
   String get accountSwitchFailed;
+
+  /// No description provided for @welcomeCreateAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează cont'**
+  String get welcomeCreateAccount;
+
+  /// No description provided for @welcomeWithoutAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Continuă fără cont'**
+  String get welcomeWithoutAccount;
+
+  /// No description provided for @confirmContinuePlan.
+  ///
+  /// In ro, this message translates to:
+  /// **'Continuă cu planul'**
+  String get confirmContinuePlan;
+
+  /// No description provided for @confirmEmailBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmă-ți emailul'**
+  String get confirmEmailBanner;
+
+  /// No description provided for @confirmEmailBannerDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sincronizarea pornește după confirmare.'**
+  String get confirmEmailBannerDetail;
+
+  /// No description provided for @communityAccountLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupurile sunt doar pentru membrii cu cont, ca să știm cine scrie. Planul și antrenamentele merg la fel și fără cont.'**
+  String get communityAccountLead;
+
+  /// No description provided for @communityAccountPendingLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmă-ți emailul ca să intri în comunitate. Linkul e în emailul trimis la {email}.'**
+  String communityAccountPendingLead(String email);
 }
 
 class _AppLocalizationsDelegate

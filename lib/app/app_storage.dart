@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:path_provider/path_provider.dart';
 
 import '../core/storage/json_document_store.dart';
+import '../features/account/data/pending_confirmation_repository.dart';
 import '../features/calendar/data/calendar_store_codec.dart';
 import '../features/calendar/data/calendar_store_repository.dart';
 import '../features/calendar/presentation/calendar_controller.dart';
@@ -50,6 +51,15 @@ class AppStorage {
 
   late final JsonDocumentStore plan = _store('plan', SavedPlanCodec.schemaVersion, SavedPlanCodec.migrations);
   late final JsonDocumentStore history = _store('history', WorkoutHistoryCodec.schemaVersion);
+
+  /// Emailul unui cont creat aici și încă neconfirmat. Un `account.json` stricat înseamnă doar
+  /// că bannerul „Confirmă-ți emailul” nu mai apare.
+  late final JsonDocumentStore account = JsonDocumentStore(
+    directory: directory,
+    name: 'account',
+    schemaVersion: JsonPendingConfirmationRepository.schemaVersion,
+    onIssue: (issue) => debugPrint('Forma: $issue'),
+  );
 
   /// Contul cu care s-au sincronizat datele. Un `sync.json` stricat se citește ca „niciun cont”
   /// abia după ce copia stricată e pusă deoparte; nu e anunțat ca „date pierdute”.
@@ -124,6 +134,8 @@ class AppStorage {
     final savedSchedule = await scheduleRepository.load();
     final calendarRepository = JsonCalendarStoreRepository(calendar);
     final savedCalendar = await calendarRepository.load();
+    final pendingRepository = JsonPendingConfirmationRepository(account);
+    final pendingEmail = await pendingRepository.load();
     final communityRepository = JsonCommunitySettingsRepository(community);
     var savedCommunity = await communityRepository.load();
     if (_communityReset) {
@@ -146,6 +158,8 @@ class AppStorage {
       initialCalendarStoreProvider.overrideWithValue(savedCalendar),
       photoRepositoryProvider.overrideWithValue(photos),
       healthSyncOwnerRepositoryProvider.overrideWithValue(JsonHealthSyncOwnerRepository(syncOwner)),
+      pendingConfirmationRepositoryProvider.overrideWithValue(pendingRepository),
+      initialPendingConfirmationProvider.overrideWithValue(pendingEmail),
       communitySettingsRepositoryProvider.overrideWithValue(communityRepository),
       initialCommunitySettingsProvider.overrideWithValue(savedCommunity ?? CommunitySettings.initial),
       // Un document era stricat: mesajul despre datele pierdute apare o dată (pe Bun venit

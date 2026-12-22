@@ -159,7 +159,7 @@ void main() {
     expect(currentPath(container), AppRoutes.today);
   });
 
-  testWidgets('telefon nou fără acord: „Intră” duce la Bun venit, fără să ceară datele', (tester) async {
+  testWidgets('telefon nou fără acord: „Intră” duce la chestionar, fără să ceară datele', (tester) async {
     account.consents = consentsWith(health: false);
     final container = await pumpForma(
       tester,
@@ -172,7 +172,7 @@ void main() {
     await tapVisible(tester, find.text('Intră'));
     expect(remote.calls, isEmpty);
     expect(container.read(savedPlanProvider), isNull);
-    expect(currentPath(container), AppRoutes.welcome);
+    expect(currentPath(container), AppRoutes.goal);
   });
 
   testWidgets('Acordurile tale: la debifarea datelor de sănătate se spune că se șterge copia din cont', (tester) async {

@@ -9,6 +9,7 @@ import '../features/account/presentation/account_providers.dart';
 import '../features/account/presentation/confirm_email_screen.dart';
 import '../features/account/presentation/consents_screen.dart';
 import '../features/account/presentation/new_password_screen.dart';
+import '../features/account/presentation/pending_confirmation.dart';
 import '../features/account/presentation/sign_in_screen.dart';
 import '../features/account/presentation/sign_up_screen.dart';
 import '../features/community/presentation/community_screen.dart';
@@ -285,7 +286,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.accountConfirm,
         redirect: (context, state) =>
-            ref.read(signUpDraftProvider).email.trim().isEmpty ? AppRoutes.accountSignIn : null,
+            ref.read(signUpDraftProvider).email.trim().isEmpty && ref.read(pendingConfirmationProvider) == null
+            ? AppRoutes.accountSignIn
+            : null,
         builder: (context, state) => const ConfirmEmailScreen(),
       ),
       GoRoute(

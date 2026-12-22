@@ -4324,4 +4324,29 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get accountSwitchFailed =>
       'Nu am putut șterge toate datele. Încearcă din nou.';
+
+  @override
+  String get welcomeCreateAccount => 'Creează cont';
+
+  @override
+  String get welcomeWithoutAccount => 'Continuă fără cont';
+
+  @override
+  String get confirmContinuePlan => 'Continuă cu planul';
+
+  @override
+  String get confirmEmailBanner => 'Confirmă-ți emailul';
+
+  @override
+  String get confirmEmailBannerDetail =>
+      'Sincronizarea pornește după confirmare.';
+
+  @override
+  String get communityAccountLead =>
+      'Grupurile sunt doar pentru membrii cu cont, ca să știm cine scrie. Planul și antrenamentele merg la fel și fără cont.';
+
+  @override
+  String communityAccountPendingLead(String email) {
+    return 'Confirmă-ți emailul ca să intri în comunitate. Linkul e în emailul trimis la $email.';
+  }
 }

@@ -10,11 +10,13 @@ import '../../../core/device/email_app.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../plan/presentation/saved_plan_controller.dart';
 import '../data/account_repository.dart';
 import '../domain/account_models.dart';
 import '../domain/account_rules.dart';
 import 'account_providers.dart';
 import 'account_widgets.dart';
+import 'pending_confirmation.dart';
 
 /// Consimtaminte (2/3): Termenii (obligatoriu), datele de sănătate (separat, explicit) și cele
 /// opționale. „Creează contul” trimite formularul și acordurile, cu versiunea fiecăruia.
@@ -70,10 +72,13 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
       if (!mounted) return;
       switch (outcome) {
         case SignUpOutcome.confirmationSent:
-          context.go(AppRoutes.accountConfirm);
+          // Fără să aștepte confirmarea: ConfirmaEmail are „Continuă cu planul”, iar Azi amintește.
+          await ref.read(pendingConfirmationProvider.notifier).set(AccountRules.cleanEmail(draft.email));
+          if (mounted) context.go(AppRoutes.accountConfirm);
         case SignUpOutcome.signedIn:
           ref.read(signUpDraftProvider.notifier).clear();
-          context.go(AppRoutes.today);
+          // Contul e nou: fără plan, urmează chestionarul.
+          context.go(ref.read(savedPlanProvider) == null ? AppRoutes.goal : AppRoutes.today);
       }
     } on Object catch (error) {
       if (!mounted) return;

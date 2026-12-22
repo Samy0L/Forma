@@ -196,7 +196,7 @@ void main() {
     testWidgets('telefon fără date: contul nou le ia fără întrebări', (tester) async {
       final container = await pumpPhone(tester, route: AppRoutes.accountSignIn, withData: false);
       await signIn(tester);
-      expect(currentPath(container), AppRoutes.welcome);
+      expect(currentPath(container), AppRoutes.goal, reason: 'fără plan în cont: chestionarul');
       expect(await container.read(healthSyncOwnerRepositoryProvider).load(), newUser.id);
     });
 

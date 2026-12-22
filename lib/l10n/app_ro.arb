@@ -2546,5 +2546,19 @@
   "accountSwitchUseNewNote": "Datele de pe telefon se șterg, apoi vin cele ale contului nou.",
   "accountSwitchCancel": "Renunță",
   "accountSwitchCancelNote": "Ieși din contul nou. Datele de pe telefon rămân cum sunt.",
-  "accountSwitchFailed": "Nu am putut șterge toate datele. Încearcă din nou."
+  "accountSwitchFailed": "Nu am putut șterge toate datele. Încearcă din nou.",
+  "welcomeCreateAccount": "Creează cont",
+  "welcomeWithoutAccount": "Continuă fără cont",
+  "confirmContinuePlan": "Continuă cu planul",
+  "confirmEmailBanner": "Confirmă-ți emailul",
+  "confirmEmailBannerDetail": "Sincronizarea pornește după confirmare.",
+  "communityAccountLead": "Grupurile sunt doar pentru membrii cu cont, ca să știm cine scrie. Planul și antrenamentele merg la fel și fără cont.",
+  "communityAccountPendingLead": "Confirmă-ți emailul ca să intri în comunitate. Linkul e în emailul trimis la {email}.",
+  "@communityAccountPendingLead": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -151,6 +151,32 @@ Varianta cea mai apropiată dintre cele trei: **(b)**, ecranul de la intrarea al
 7. Valoarea **„Legate de alt cont”** din Profil rămâne doar ca rezervă: în mod normal se vede ecranul de alegere.
 8. **Designul** nu are aceste ecrane. Am folosit componentele existente: titlu cu eticheta de secțiune, card de listă, note, butonul principal plus cel secundar, și foaia ca la „Șterge contul”.
 
+### Fluxul cu contul întâi (cerut pe 22.12.2026, după testul pe telefon)
+
+1. **Bun venit**, cu server și fără cont:
+   - „Creează cont” e butonul principal, cu săgeată, ca vechiul „Începe”;
+   - „Am deja cont” e buton secundar;
+   - „Continuă fără cont” e un link text mic, sub ele.
+
+   Fără server (build fără `env/dev.json`), ecranul rămâne cum era, cu „Începe · durează 2 minute”, pentru că nu există conturi. Același buton apare și cu un cont deschis sau cu unul care așteaptă confirmarea.
+2. **Bara de progres**: chestionarul are acum 5 pași: Obiectiv 1/5, Poze 2/5, Scanare (fără bară) 3, Forță 4/5, Zile 5/5. Bun venit nu mai e pasul 1, fiindcă acolo se alege contul. Crearea contului își păstrează numărătoarea 1/3–3/3: sunt două fluxuri separate, fiecare cu bara lui.
+3. **ConfirmaEmail la prima pornire**, adică fără plan:
+   - „Continuă cu planul” e butonul principal;
+   - „Deschide aplicația de email” devine buton secundar;
+   - „Retrimite” și „Am greșit adresa” rămân;
+   - „Înapoi” duce la Bun venit.
+
+   Cu plan (deschis din Profil sau din bannerul de pe Azi), ecranul e cel din design. Dacă emailul se confirmă cât ecranul e deschis, urmează chestionarul, respectiv Azi.
+4. **Emailul neconfirmat se ține minte** în `account.json`, ca bannerul și ConfirmaEmail să meargă și după o repornire. Așteptarea se termină când intră un cont confirmat, oricare ar fi.
+5. **Bannerul de pe Azi** e un rând de card sub banda săptămânii: „Confirmă-ți emailul · Sincronizarea pornește după confirmare.” Deschide ConfirmaEmail. Nu se poate închide; dispare la confirmare.
+6. **Comunitatea cere un cont confirmat**, dar doar cu server.
+   - Fără cont arată de ce, cu „Creează cont” și „Am deja cont”.
+   - Cu contul neconfirmat, butonul principal e „Confirmă-ți emailul”.
+   - Fără server, Comunitatea rămâne cu datele de test, ca până acum.
+   - Designul nu are acest ecran: titlul „Comunitate”, un text și două butoane, ca ecranul „închis” existent.
+7. **„Am deja cont”**: planul vine din cont doar dacă acordul pentru sănătate e dat (fără acord, contul n-are plan), apoi Azi. Altfel urmează chestionarul. „Înapoi” de acolo duce la Bun venit.
+8. **„Creează-ți contul” din Profil** leagă datele de pe telefon de contul nou după regula de la pasul 8: datele fără cont le ia primul cont care intră.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.

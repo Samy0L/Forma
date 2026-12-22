@@ -9,6 +9,7 @@ import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../plan/presentation/saved_plan_controller.dart';
 import '../data/account_repository.dart';
 import '../domain/account_models.dart';
 import '../domain/account_rules.dart';
@@ -202,7 +203,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     if (context.canPop()) {
       context.pop();
     } else {
-      context.go(AppRoutes.profile);
+      context.go(ref.read(savedPlanProvider) == null ? AppRoutes.welcome : AppRoutes.profile);
     }
   }
 }

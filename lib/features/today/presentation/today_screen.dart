@@ -10,6 +10,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/presentation/pending_confirmation.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
 import '../../plan/presentation/body_figure_provider.dart';
@@ -58,6 +59,22 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         if (summary.nextPauseFrom case final nextPause?) ...[
           const SizedBox(height: AppSpacing.s10),
           InlineNote(icon: AppIcons.flame, text: l10n.todayPauseUsed(dayAndMonth(l10n, nextPause))),
+        ],
+        // Contul creat la prima pornire așteaptă confirmarea; sincronizarea pornește după.
+        if (ref.watch(awaitingConfirmationProvider)) ...[
+          const SizedBox(height: AppSpacing.s16),
+          ListCard(
+            children: [
+              ListRow(
+                title: l10n.confirmEmailBanner,
+                subtitle: l10n.confirmEmailBannerDetail,
+                subtitleSize: 12,
+                leading: AppIcon(AppIcons.mail, size: 20, color: context.palette.text),
+                trailing: AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3),
+                onTap: () => context.push(AppRoutes.accountConfirm),
+              ),
+            ],
+          ),
         ],
         if (_showDataLoss) ...[
           const SizedBox(height: AppSpacing.s16),

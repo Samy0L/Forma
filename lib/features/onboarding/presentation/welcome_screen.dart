@@ -9,6 +9,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../account/presentation/account_providers.dart';
+import '../../account/presentation/pending_confirmation.dart';
 
 /// Bun venit (Main.dc.html).
 class WelcomeScreen extends ConsumerStatefulWidget {
@@ -27,14 +28,28 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final startButton = PrimaryButton(label: l10n.welcomeStart, onPressed: () => context.push(AppRoutes.goal));
-    // „Am deja cont” apare doar cu server: fără el n-ar avea unde să ducă.
-    final start = ref.watch(accountsAvailableProvider)
+    // Contul vine înaintea chestionarului, dar nu e obligatoriu (planul merge și fără el). Fără
+    // server, cu un cont deja deschis sau cu unul care așteaptă confirmarea: direct chestionarul.
+    final signedIn = ref.watch(accountUserProvider.select((user) => user.value?.emailConfirmed ?? false));
+    final pending = ref.watch(pendingConfirmationProvider) != null;
+    final offerAccount = ref.watch(accountsAvailableProvider) && !signedIn && !pending;
+    final start = offerAccount
         ? Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              startButton,
+              PrimaryButton(label: l10n.welcomeCreateAccount, onPressed: () => context.push(AppRoutes.accountSignUp)),
+              const SizedBox(height: AppSpacing.s8),
+              SecondaryButton(
+                label: l10n.welcomeHaveAccount,
+                variant: SecondaryButtonVariant.subtle,
+                onPressed: () => context.push(AppRoutes.accountSignIn),
+              ),
               const SizedBox(height: AppSpacing.s4),
-              GhostLink(label: l10n.welcomeHaveAccount, onPressed: () => context.push(AppRoutes.accountSignIn)),
+              GhostLink(
+                label: l10n.welcomeWithoutAccount,
+                compact: true,
+                onPressed: () => context.push(AppRoutes.goal),
+              ),
             ],
           )
         : startButton;

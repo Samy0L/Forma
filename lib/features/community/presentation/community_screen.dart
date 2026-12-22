@@ -3,12 +3,16 @@ import 'dart:async';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../core/device/approximate_location.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/presentation/account_providers.dart';
+import '../../account/presentation/pending_confirmation.dart';
 import '../domain/community_settings.dart';
 import 'community_chat_view.dart';
 import 'community_l10n.dart';
@@ -40,6 +44,9 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Cu server, comunitatea cere un cont confirmat (planul și antrenamentele merg și fără).
+    final confirmed = ref.watch(accountUserProvider.select((user) => user.value?.emailConfirmed ?? false));
+    if (ref.watch(accountsAvailableProvider) && !confirmed) return const CommunityAccountView();
     final step = ref.watch(communitySettingsProvider.select((s) => s.step));
     return switch (step) {
       CommunityStep.age => const CommunityAgeView(),
@@ -47,6 +54,47 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
       CommunityStep.zone => const CommunityZoneView(),
       CommunityStep.chat => const _ChatOrZone(),
     };
+  }
+}
+
+/// Fără cont (sau cu emailul încă neconfirmat): de ce e nevoie de cont și drumul spre el.
+class CommunityAccountView extends ConsumerWidget {
+  const CommunityAccountView({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final pending = ref.watch(awaitingConfirmationProvider) ? ref.watch(pendingConfirmationProvider) : null;
+    return ScreenLayout(
+      horizontalPadding: AppSpacing.pageTabs,
+      footer: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (pending != null)
+            PrimaryButton.centered(
+              label: l10n.confirmEmailBanner,
+              onPressed: () => context.push(AppRoutes.accountConfirm),
+            )
+          else
+            PrimaryButton.centered(
+              label: l10n.welcomeCreateAccount,
+              onPressed: () => context.push(AppRoutes.accountSignUp),
+            ),
+          const SizedBox(height: AppSpacing.s8),
+          SecondaryButton(
+            label: l10n.welcomeHaveAccount,
+            variant: SecondaryButtonVariant.subtle,
+            onPressed: () => context.push(AppRoutes.accountSignIn),
+          ),
+        ],
+      ),
+      children: [
+        ScreenTitle(
+          title: l10n.tabCommunity,
+          lead: pending != null ? l10n.communityAccountPendingLead(pending) : l10n.communityAccountLead,
+        ),
+      ],
+    );
   }
 }
 
