@@ -138,3 +138,43 @@
   Planul aprobat nu acoperă cazul, iar e vorba de date de sănătate, așa că n-am ales în locul tău.
 
 ## Rezumat
+
+**Terminat** (fiecare pas cu `flutter analyze` curat, toate testele Flutter și SQL verzi, commit și push pe `etapa-5`; nimic pe `main`, nimic în cloud):
+
+- **Pasul 5, conturile** (`01904cb`): ContNou, Acordurile tale, ConfirmaEmail, Autentificare, cu documentele legale de test marcate „TEST · nu pentru publicare”.
+- **Pasul 6, Profil și Avatar** (`5db2050`): Date personale, Localitate, Acorduri, „Deconectează-te”, „Șterge contul” (cu nota despre calendar).
+- **Pasul 7, programul flexibil și calendarul** (`cae0a3a`): Opțiuni sesiune, MutaZi, Antrenament în plus, Setări calendar, Permisiune calendar.
+- **Pasul 8, sincronizarea** (`7e088b6`): planul, programul (mutări, sărituri) și antrenamentele terminate, cu cele în plus, doar cu acordul pentru sănătate; la retragere, copia din cont se șterge pe server.
+- La final: 921 de teste Flutter și 118 teste SQL (pgTAP), toate verzi. Serverul local e oprit.
+- Pasul 9 nu l-am început.
+
+**A rămas / așteaptă decizia ta:**
+
+1. **Migrările în cloud** (nu le-am aplicat; lista e în TODO.md): `20261222130000`, `20261222140000`, `20261222150000`, `20261222160000`, plus cele mai vechi care nu sunt încă acolo. Odată cu ele: documentele legale din `seed.sql`, sau textele reale.
+2. **Întrebările de mai sus**:
+   - ce facem când pe același telefon intră alt cont (acum: nu se sincronizează nimic);
+   - dacă pot șterge `tab_placeholder_screen.dart`, care nu mai e folosit.
+3. **Amânările noi din TODO.md**:
+   - „Anulează” la „Sari peste”;
+   - durata antrenamentului în plus;
+   - zilele libere la alegerea zilelor;
+   - exportul GDPR;
+   - schimbarea emailului;
+   - schimbarea echipamentului din Profil;
+   - două telefoane cu același cont;
+   - ștergerea antrenamentelor și în cont;
+   - textul despre dezinstalare în Întrebările frecvente.
+
+**De verificat de tine:**
+
+1. **Deciziile de mai sus**, mai ales:
+   - pasul 7: −/+ de 44 px; calendarele luate de pe telefon; switch-ul care șterge evenimentele;
+   - pasul 8: ce se sincronizează și ce nu; rândul nou „Datele de antrenament” din Profil; nota de retragere din Acorduri; protecția pentru alt cont.
+2. **Pe telefon, cu serverul local sau după migrări**:
+   - cont nou → confirmă emailul → Intră;
+   - Profil (avatar, date personale, localitate, acorduri);
+   - „Șterge contul”;
+   - calendarul pe Android (lista din TODO.md);
+   - sincronizarea: antrenament terminat → reinstalare → Intră (planul și istoricul revin); acord retras → copia din cont dispare.
+3. **Documentele legale de test** din `legal/test/`: rămân doar pentru teste. Înainte de publicare trebuie textele reale, pe un site al aplicației.
+4. **Ecranele noi față de design**: Opțiuni sesiune, MutaZi, Antrenament în plus, Setări calendar, Permisiune calendar, Profil. Butoanele principale sunt centrate, iar zonele de atingere sunt de 44 px peste tot.
