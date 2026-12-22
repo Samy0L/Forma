@@ -704,7 +704,38 @@ Ecranele: `CerereGrup` și `CerereTrimisa` (design/screens), cu notele din DESIG
 - motivul din exemplul de respingere al designului, „Te-am adăugat acolo”, nu se poate face: un admin nu poate muta un om în grupul altei zone;
 - „Cum arată răspunsul” rămâne pe ecranul cererii trimise, cu texte generale, fără motivul din exemplu.
 
+### Rezumat pasul 11 (23.12.2026, lucru autonom)
+
+Gata, pe `etapa-5`, în 4 commituri (11A–11D). Analiza e curată, cele 1054 de teste Flutter și cele 349 de teste pgTAP trec.
+
+- **Serverul** (doar local): migrarea `20261223100000_group_requests.sql`, descrisă mai sus la 11A.
+- **Aplicația:**
+  - zona fără grupuri arată `CerereGrup`;
+  - cererea mea arată `CerereTrimisa`;
+  - cererea altcuiva arată „În curs de aprobare”;
+  - răspunsul adminului: punctul de pe tab, foaia la deschiderea Comunității și cardul respingerii timp de 30 de zile.
+- **Verificarea cap-coadă**, pe serverul local: 53 de verificări, toate trecute. Scriptul `group_requests_e2e.mjs` din scratchpad face aceleași apeluri ca aplicația și ca panoul și a verificat:
+  - cererea și bifa de moderator;
+  - a doua cerere pe zonă (refuzată) și retragerea;
+  - adminul cu `aal1`, refuzat. Apoi adminul își adaugă TOTP; codul greșit e refuzat, iar cel corect dă `aal2`;
+  - lista din panou nu conține emailuri;
+  - respingerea: fără motiv e refuzată; cu motiv, răspunsul apare nevăzut, apoi văzut; o cerere nouă e refuzată 7 zile;
+  - aprobarea: se creează cele 3 grupuri, iar autorul devine moderator local;
+  - jurnalul, cu cele trei rânduri (respingerea cu motivul, aprobarea, moderatorul local); prin REST nu se poate șterge;
+  - ștergerea contului șterge cererea în așteptare și lasă cererea aprobată.
+- **Decizii mici, luate pe parcurs:**
+  - **„Schimbă localitatea”** apare sub butonul din `CerereGrup` și în „În curs de aprobare”, ca legătură (doar cu cont). Ecranul vechi „Încă nu există un grup pentru localitatea ta” avea acest buton. În design, locul lui e ocupat de legătura spre cel mai apropiat grup (vezi „Întrebări”).
+  - **TOTP e pornit în `supabase/config.jsonc`** (`auth.mfa.totp`: `enroll_enabled` și `verify_enabled`) pentru serverul local; pe forma-dev se verifică în consolă (vezi TODO). Funcțiile de admin cer `aal2`, deci fără TOTP niciun admin nu poate aproba.
+  - Foaia cu răspunsul așteaptă încărcarea zonei, ca să scrie numele ei („București · Sectorul 3”). Fără zonă, scrie numele localității din profil.
+  - Textul vechi `communityNoGroupHere` a fost scos din ARB.
+
 ## Întrebări
+
+- **Pasul 11: legătura „Între timp, vezi grupul Cluj-Napoca · 8 km” din `CerereGrup` și „Vezi grupul Cluj-Napoca între timp” din `CerereTrimisa`.** Ca să meargă, cine n-are grup ar trebui să poată citi (sau și scrie în) grupul celei mai apropiate zone cu grupuri. Asta schimbă regulile de acces de pe server: acum fiecare vede doar grupurile zonei din profil. Variante:
+  1. doar citire, în grupul cel mai apropiat (distanța după coordonatele localităților), până apare grupul propriu;
+  2. citire și scriere, ca membru „în vizită”;
+  3. fără legătură, ca acum.
+  Am rămas la varianta 3, cea mai prudentă. Spune-mi dacă vrei 1 sau 2.
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.
 
