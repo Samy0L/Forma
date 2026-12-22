@@ -192,7 +192,7 @@ Plan aprobat, cu variantele recomandate:
    - ia identitatea doar din tokenul sesiunii și nu primește niciun id, deci cererea pentru alt cont nici nu există ca apel;
    - în `private.audit_log` scrie `account.deleted`, cu ora în `at`, fără id, fără email și fără detalii;
    - cu tokenul unui cont deja șters răspunde „contul nu există” (P0002), ca aplicația să nu raporteze o a doua ștergere ca reușită.
-2. **Intrările mai vechi din jurnal** rămân, iar jurnalul nu se poate modifica. Doar „rol dat / luat” poate conține id-ul unui cont, și doar pentru moderatori și admini. După ștergere, id-ul nu mai e legat de niciun nume, email sau profil. ⚠️ De verificat la Politica de confidențialitate: jurnalul de administrare păstrează id-ul fără nume.
+2. **Intrările mai vechi din jurnal** rămân, iar jurnalul nu se poate modifica. Doar „rol dat / luat” poate conține id-ul unui cont, și doar pentru moderatori și admini. După ștergere, id-ul nu mai e legat de niciun nume, email sau profil. Pentru Politica de confidențialitate: jurnalul de administrare păstrează id-ul fără nume (notat în TODO pe 22.12.2026, la cererea ta).
 3. **`export_my_data()`** întoarce doar datele celui care o apelează:
    - profilul, cu emailul din cont și localitatea cu numele ei, comuna sau orașul, județul;
    - tot jurnalul de acorduri, cu versiunea și data fiecăruia;
@@ -342,6 +342,45 @@ Tabelele noi, toate cu RLS:
 4. **Vârsta 16+ pe server**: acum doar telefonul știe rezultatul (`community.json`). Îl trimitem în profil, ca serverul să refuze mesajele celor sub 16? E deja întrebare deschisă în TODO.
 5. **Notificările** (mesaje noi, mesaj ascuns): în pasul 10 sau mai târziu? Push e deja în TODO.
 
+### Răspunsurile tale (22.12.2026)
+
+1. **Sugestia de localitate: Wikidata (CC0), varianta B.**
+   - Coordonatele stau în aplicație, iar telefonul calculează localitatea cea mai apropiată.
+   - Pe server ajunge doar codul localității alese, niciodată coordonatele.
+   - Cele două sate fără coordonate (Calea Mare, Pătroaia-Vale) nu apar ca sugestie; se aleg manual.
+   - Atribuirea surselor (SIRUTA, Wikidata) se face într-un ecran „Surse de date” din Profil.
+2. **Cele 90 de zile se numără de la prima raportare a mesajului.** Dacă moderarea se închide mai devreme și autorul și-a șters contul, mesajul se șterge la închiderea cazului.
+3. **Pragurile:**
+   - ascundere automată la 3 raportări de la persoane diferite, cu conturi mai vechi de 7 zile;
+   - conturile mai noi de 7 zile: cel mult 10 mesaje pe oră, fără linkuri, fără mesaje identice repetate.
+4. **Vârsta:** aplicația trimite doar categoria (sub 16 / 16–17 / 18+), iar regulile serverului permit scrierea în Comunitate doar cu 16+. Verificarea reală rămâne în TODO.
+5. **Notificările:** doar în aplicație, plus email pentru rezultatul cererii de grup (pasul 11). Push rămâne în TODO.
+
+**Ce se schimbă în planul de mai sus:**
+
+- **Secțiunea 1:**
+  - funcția `suggest_localities(zone)` și coordonatele din tabela `localities` nu mai sunt necesare;
+  - scriptul `tool/siruta/add_coordinates.py` scrie un asset al aplicației, lista siruta → coordonate (vreo 160 KB), nu o migrare.
+- **Secțiunea 2:**
+  - pragul de 3 raportări numără doar conturile mai vechi de 7 zile;
+  - raportările conturilor noi intră totuși în coada de moderare: un mesaj raportat nu se ignoră, doar nu se ascunde automat (decizie prudentă, a mea);
+  - anti-spam: limitele noi pentru conturile sub 7 zile; filtrul de cuvinte rămâne ca în plan;
+  - profilul primește categoria de vârstă; pe telefon, `community.json` trece de la două valori (16+ / sub 16) la trei.
+- **Secțiunea 3:**
+  - `retain_until` = data primei raportări + 90 de zile;
+  - la închiderea cazului, mesajul unui cont șters se șterge pe loc.
+- **Notificările:** doar în aplicație, fără tabelă de push.
+
+### Rămase fără răspuns
+
+1. **Designul butonului „Folosește locația aproximativă”** (ContNou și Profil › Localitate): vine din design sau îl pun în foaia de căutare, cu componentele existente? Din întrebarea 1.
+2. **Limita pentru conturile mai vechi de 7 zile** (din întrebarea 3). Propun:
+   - 30 de mesaje pe oră;
+   - linkurile permise;
+   - mesajele identice repetate refuzate pentru toți.
+3. **Ecranul „Surse de date”** e nou: vine din design sau îl compun din componentele existente (o listă cu sursa, licența și linkul)?
+4. **Citirea pentru cei sub 16 ani**: pe telefon, Comunitatea e închisă cu totul pentru ei, nici măcar citire (`CommunityStep.closed`). Propun ca serverul să refuze și citirea, nu doar scrierea.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.
@@ -398,6 +437,17 @@ Tabelele noi, toate cu RLS:
    - intrările mai vechi „rol dat / luat” ale moderatorilor rămân cu un id fără nume;
    - mesajele raportate: cel mult 90 de zile.
 5. **Întrebările pentru pasul 10** (secțiunea „Plan pas 10”).
+
+**Răspunsul tău (22.12.2026):**
+
+- Pasul 9 e în regulă, iar ordinea la ștergere (întâi serverul, apoi calendarul) e aprobată.
+- Politica de confidențialitate: jurnalul de administrare și cele 90 de zile sunt notate în TODO.
+- Întrebările pasului 10: vezi „Răspunsurile tale” și „Rămase fără răspuns”, la „Plan pas 10”.
+- **Migrarea `20261222170000` e aplicată pe forma-dev:**
+  - rularea de probă (`db push --remote --dry-run`) a arătat doar această migrare, fără seed și fără roluri;
+  - aplicată apoi cu `db push --remote --yes` (CLI-ul cere `--yes` când rulează din agent);
+  - verificat, doar cu citire: istoricul forma-dev are toate cele 8 migrări;
+  - `delete_my_account` și `export_my_data` sunt `security definer` și le poate apela doar `authenticated`, nu `anon`.
 
 ## Rezumat pașii 5–8
 
