@@ -227,8 +227,9 @@ select is(
     'user_id', (select id from ids where name = 'bob'),
     'claims', jsonb_build_object('sub', (select id from ids where name = 'bob'), 'role', 'authenticated')
   )) -> 'claims',
-  jsonb_build_object('sub', (select id from ids where name = 'bob'), 'role', 'authenticated', 'app_role', 'user'),
-  'tokenul lui Bob are rolul user, iar restul datelor rămân'
+  jsonb_build_object('sub', (select id from ids where name = 'bob'), 'role', 'authenticated', 'app_role', 'user',
+    'email', '', 'phone', ''),
+  'tokenul lui Bob are rolul user, iar restul datelor rămân (emailul și telefonul goale, vezi token.test.sql)'
 );
 
 select throws_ok($$select private.set_role('nimeni@test.ro', 'admin')$$, 'P0001', null,
