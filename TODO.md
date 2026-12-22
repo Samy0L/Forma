@@ -122,7 +122,8 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 - [ ] **Sincronizarea pe telefon**: cont nou cu acord, antrenament terminat, apoi aplicația reinstalată și „Intră” (planul și istoricul revin); acordul retras din „Acordurile tale” (copia din cont dispare: verifică în tabelele `health_documents` / `workouts`).
 - [x] **Profil** (Etapa 5, pasul 6): ecranul din design, cu Avatar, Date personale, Localitate, Acorduri, „Deconectează-te” și „Șterge contul” (cu nota despre calendar). Butoanele de test rămân doar în build-urile debug.
 - [x] **„Exportă datele mele”** (Etapa 5, pasul 9): Profil › Confidențialitate, fișierul JSON cu secțiunile „din cont” (`export_my_data`) și „de pe telefon”, fără poze; salvat prin „Salvează ca” al sistemului.
-- [ ] **Ștergerea contului și exportul, de testat pe telefon** (pasul 9): lista din DECIZII-AUTONOM.md, „Rezumat pasul 9”.
+- [x] **Ștergerea contului și exportul, de testat pe telefon** (pasul 9, lista din DECIZII-AUTONOM.md, „Rezumat pasul 9”): testat de tine pe 22.12.2026, pe forma-dev. Merg ștergerea cu bifă și fără bifă, parola greșită, ștergerea fără internet și exportul.
+- [ ] **Ștergerea contului cu calendarul fără acces** (testul 6 din aceeași listă, încă netestat): accesul la calendar retras din Setări înainte de ștergere. Contul se șterge, apoi apare mesajul „Șterge-le din aplicația Calendar”.
 - [ ] **Pagina web pentru ștergerea contului** (cerută de Google Play): Cloudflare Pages, cu verificare prin linkul din email (Supabase Auth, `shouldCreateUser: false`, răspuns neutru; pagina de confirmare apelează `delete_my_account()`). Decisă pe 22.12.2026; se face după pașii 10–11.
 - [ ] **Schimbarea emailului** din „Date personale” (acum doar de citit): cere confirmarea noii adrese prin email (`updateUser(email:)` + șablonul „Change email” în română).
 - [ ] **Schimbarea echipamentului din Profil** (rândul „Profil echipament” arată doar valoarea): ar cere și refacerea planului.
