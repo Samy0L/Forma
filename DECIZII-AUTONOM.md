@@ -371,15 +371,22 @@ Tabelele noi, toate cu RLS:
   - la închiderea cazului, mesajul unui cont șters se șterge pe loc.
 - **Notificările:** doar în aplicație, fără tabelă de push.
 
-### Rămase fără răspuns
+### Rămase fără răspuns, rezolvate pe 22.12.2026
 
-1. **Designul butonului „Folosește locația aproximativă”** (ContNou și Profil › Localitate): vine din design sau îl pun în foaia de căutare, cu componentele existente? Din întrebarea 1.
-2. **Limita pentru conturile mai vechi de 7 zile** (din întrebarea 3). Propun:
-   - 30 de mesaje pe oră;
-   - linkurile permise;
-   - mesajele identice repetate refuzate pentru toți.
-3. **Ecranul „Surse de date”** e nou: vine din design sau îl compun din componentele existente (o listă cu sursa, licența și linkul)?
-4. **Citirea pentru cei sub 16 ani**: pe telefon, Comunitatea e închisă cu totul pentru ei, nici măcar citire (`CommunityStep.closed`). Propun ca serverul să refuze și citirea, nu doar scrierea.
+Toate cele patru au primit răspuns; nu mai e nicio întrebare deschisă pentru pasul 10.
+
+1. **„Folosește locația aproximativă”**:
+   - e primul rând în foaia de căutare a localității (ContNou și Profil › Localitate), cu componentele existente, fără design nou;
+   - înainte de permisiune vine explicația, ca în Comunitate.
+2. **Conturile mai vechi de 7 zile**:
+   - cel mult 30 de mesaje pe oră;
+   - linkurile sunt permise.
+
+   **Mesajele identice repetate se refuză pentru toți**, indiferent de vechimea contului.
+3. **Ecranul „Surse de date”** din Profil se compune din componentele existente: pentru fiecare sursă, numele, licența și linkul.
+4. **Sub 16 ani**: serverul refuză și citirea Comunității, nu doar scrierea, la fel ca pe telefon (`CommunityStep.closed`).
+
+**Pasul 10 începe abia după testul tău pe telefon pentru pasul 9.**
 
 ## Întrebări
 
