@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
@@ -111,11 +113,15 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
 
   Future<void> _info() async {
     final settings = ref.read(communitySettingsProvider);
+    final moderationOpen = ref.read(moderationSummaryProvider).value?.open;
+    // Data viitoare, numărul e proaspăt (alt moderator poate să fi decis între timp).
+    ref.invalidate(moderationSummaryProvider);
     final action = await showCommunityInfo(
       context,
       zone: widget.zone,
       settings: settings,
       canChangeLocality: ref.read(accountsAvailableProvider),
+      moderationOpen: moderationOpen,
     );
     if (!mounted) return;
     final controller = ref.read(communitySettingsProvider.notifier);
@@ -130,6 +136,8 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
           blocked: () => ref.read(communitySettingsProvider).blocked,
           onUnblock: (member) => controller.unblock(member.id),
         );
+      case CommunityInfoAction.moderation:
+        await context.push<void>(AppRoutes.communityModeration);
       case null:
         return;
     }
@@ -140,6 +148,8 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final group = _group;
+    // Pentru moderatorii locali, rândul „Moderare” din ⓘ: numărul se încarcă odată cu chatul.
+    ref.listen(moderationSummaryProvider, (_, _) {});
     final items = ref.watch(visibleChatProvider(group.id));
     final text = _text.text;
     final normalized = ChatText.normalize(text);

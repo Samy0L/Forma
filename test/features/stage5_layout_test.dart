@@ -9,9 +9,11 @@ import 'package:forma/features/community/data/chat_repository.dart';
 import 'package:forma/features/community/data/community_directory.dart';
 import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/data/group_request_repository.dart';
+import 'package:forma/features/community/data/moderation_repository.dart';
 import 'package:forma/features/community/domain/community.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
 import 'package:forma/features/community/domain/group_request.dart';
+import 'package:forma/features/community/domain/moderation.dart';
 import 'package:forma/features/community/presentation/group_request_view.dart';
 import 'package:forma/core/widgets/widgets.dart';
 
@@ -79,6 +81,7 @@ void main() {
         ChatRepository? chat,
         CommunityDirectory? directory,
         GroupRequestRepository? requests,
+        ModerationRepository? moderation,
       }) => pumpForma(
         tester,
         route: route,
@@ -91,6 +94,7 @@ void main() {
         chatRepository: chat,
         communityDirectory: directory,
         groupRequestRepository: requests,
+        moderationRepository: moderation,
       );
 
       testWidgets('grupul localității și schimbarea localității · $tag', (tester) async {
@@ -222,6 +226,47 @@ void main() {
         await open(tester, account: signedIn(), requests: requests);
         expect(find.byType(AppBottomSheet), findsOneWidget);
         await _scrollAndCheck(tester, 'foaia cu aprobarea');
+      });
+
+      testWidgets('moderarea · $tag', (tester) async {
+        ModerationCase item(String id, ModerationStatus status, {String? author = 'Ana P.'}) => ModerationCase(
+          messageId: id,
+          groupKind: GroupKind.home,
+          areaName: 'Cluj-Napoca',
+          createdAt: designNow.subtract(const Duration(days: 2)),
+          status: status,
+          text: 'Un mesaj destul de lung, raportat de mai mulți membri ai grupului, care trebuie să încapă pe două rânduri.',
+          authorName: author,
+          openReports: status == ModerationStatus.hiddenByModerator ? 0 : 3,
+          reasons: const [ReportReason.harassment, ReportReason.inappropriate, ReportReason.dangerousAdvice],
+          filtered: status == ModerationStatus.autoHidden,
+        );
+        final moderation = InMemoryModerationRepository(
+          summary: const ModerationSummary(
+            areas: [ModerationArea(id: '1', name: 'Cluj-Napoca', county: 'Cluj')],
+            open: 0,
+          ),
+          open: [item('m1', ModerationStatus.inReview), item('m2', ModerationStatus.autoHidden, author: null)],
+          hidden: [item('m3', ModerationStatus.hiddenByModerator)],
+        );
+        await open(tester, moderation: moderation);
+        await tester.tap(find.bySemanticsLabel(ro ? 'Detalii grup' : 'Group details'));
+        await tester.pumpAndSettle();
+        await _scrollAndCheck(tester, 'ⓘ cu „Moderare”');
+        final row = find.text(ro ? 'Moderare' : 'Moderation');
+        await tester.ensureVisible(row);
+        await tester.pumpAndSettle();
+        await tester.tap(row);
+        await tester.pumpAndSettle();
+        await _scrollAndCheck(tester, 'ecranul „Moderare”');
+
+        final first = find.textContaining('Un mesaj destul de lung').first;
+        await tester.ensureVisible(first);
+        await tester.pumpAndSettle();
+        await tester.tap(first);
+        await tester.pumpAndSettle();
+        expect(find.byType(AppBottomSheet), findsOneWidget);
+        await _scrollAndCheck(tester, 'foaia cazului');
       });
 
       testWidgets('punctul de pe tab · $tag', (tester) async {

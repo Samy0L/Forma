@@ -13,6 +13,7 @@ import '../features/account/presentation/pending_confirmation.dart';
 import '../features/account/presentation/sign_in_screen.dart';
 import '../features/account/presentation/sign_up_screen.dart';
 import '../features/community/presentation/community_screen.dart';
+import '../features/community/presentation/moderation_screen.dart';
 import '../features/exercise/presentation/exercise_screen.dart';
 import '../features/gallery/presentation/component_gallery_screen.dart';
 import '../features/onboarding/domain/onboarding_answers.dart';
@@ -170,6 +171,9 @@ abstract final class AppRoutes {
   /// PermisiuneCalendar, înaintea dialogului sistemului; întoarce `true` la „Continuă”.
   static const String calendarAccess = '/profile/calendar/access';
 
+  /// „Moderare”, din foaia ⓘ a grupului; doar pentru moderatorii locali.
+  static const String communityModeration = '/community/moderation';
+
   /// „Șterge contul” din Profil.
   static const String profileDeleteAccount = '/profile/delete-account';
 
@@ -268,6 +272,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.extraWorkout, builder: (context, state) => const ExtraWorkoutScreen()),
       GoRoute(path: AppRoutes.profileCalendar, builder: (context, state) => const CalendarSettingsScreen()),
       GoRoute(path: AppRoutes.calendarAccess, builder: (context, state) => const CalendarPermissionScreen()),
+      GoRoute(path: AppRoutes.communityModeration, builder: (context, state) => const ModerationScreen()),
       GoRoute(
         path: '${AppRoutes.exercise}/:id',
         // Un exercițiu necunoscut (link vechi) duce la Azi.

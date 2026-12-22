@@ -5231,6 +5231,180 @@ abstract class AppLocalizations {
   /// **'Cererea n-a putut fi retrasă. Verifică internetul și încearcă din nou.'**
   String get groupRequestWithdrawFailed;
 
+  /// No description provided for @moderationRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderare'**
+  String get moderationRow;
+
+  /// No description provided for @moderationRowCount.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, =0{Nimic de verificat} one{Un mesaj de verificat} few{{count} mesaje de verificat} other{{count} de mesaje de verificat}}'**
+  String moderationRowCount(int count);
+
+  /// No description provided for @moderationTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderare'**
+  String get moderationTitle;
+
+  /// No description provided for @moderationLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajele raportate din grupurile {area}. Decizia ta se vede la toți membrii.'**
+  String moderationLead(String area);
+
+  /// No description provided for @moderationOpen.
+  ///
+  /// In ro, this message translates to:
+  /// **'De verificat'**
+  String get moderationOpen;
+
+  /// No description provided for @moderationHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunse de moderare'**
+  String get moderationHidden;
+
+  /// No description provided for @moderationEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nimic de verificat acum.'**
+  String get moderationEmpty;
+
+  /// No description provided for @moderationHiddenEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun mesaj ascuns de moderare.'**
+  String get moderationHiddenEmpty;
+
+  /// No description provided for @moderationNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu vezi cine a raportat. Fiecare decizie se scrie în jurnal.'**
+  String get moderationNote;
+
+  /// No description provided for @moderationStatusInReview.
+  ///
+  /// In ro, this message translates to:
+  /// **'În verificare'**
+  String get moderationStatusInReview;
+
+  /// No description provided for @moderationStatusAutoHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascuns automat'**
+  String get moderationStatusAutoHidden;
+
+  /// No description provided for @moderationStatusHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascuns'**
+  String get moderationStatusHidden;
+
+  /// No description provided for @moderationReports.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{o raportare} few{{count} raportări} other{{count} de raportări}}'**
+  String moderationReports(int count);
+
+  /// No description provided for @moderationFiltered.
+  ///
+  /// In ro, this message translates to:
+  /// **'cuvânt din listă'**
+  String get moderationFiltered;
+
+  /// No description provided for @moderationAuthorDeleted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cont șters'**
+  String get moderationAuthorDeleted;
+
+  /// No description provided for @moderationMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'{author} · {time} · {group}'**
+  String moderationMeta(String author, String time, String group);
+
+  /// No description provided for @moderationCaseTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj raportat'**
+  String get moderationCaseTitle;
+
+  /// No description provided for @moderationCaseHiddenTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj ascuns'**
+  String get moderationCaseHiddenTitle;
+
+  /// No description provided for @moderationCaseExplain.
+  ///
+  /// In ro, this message translates to:
+  /// **'„Ascunde” îl scoate din grup pentru toți. „Restabilește” îl face din nou vizibil și închide raportările.'**
+  String get moderationCaseExplain;
+
+  /// No description provided for @moderationCaseAuthorDeleted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Autorul și-a șters contul. La închiderea cazului, mesajul se șterge.'**
+  String get moderationCaseAuthorDeleted;
+
+  /// No description provided for @moderationHide.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunde mesajul'**
+  String get moderationHide;
+
+  /// No description provided for @moderationKeepHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrează ascuns'**
+  String get moderationKeepHidden;
+
+  /// No description provided for @moderationRestore.
+  ///
+  /// In ro, this message translates to:
+  /// **'Restabilește'**
+  String get moderationRestore;
+
+  /// No description provided for @moderationDismiss.
+  ///
+  /// In ro, this message translates to:
+  /// **'Respinge raportarea'**
+  String get moderationDismiss;
+
+  /// No description provided for @moderationHiddenDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul a fost ascuns.'**
+  String get moderationHiddenDone;
+
+  /// No description provided for @moderationRestoredDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul a fost restabilit.'**
+  String get moderationRestoredDone;
+
+  /// No description provided for @moderationFailureStale.
+  ///
+  /// In ro, this message translates to:
+  /// **'Între timp, cazul s-a schimbat. Lista s-a reîncărcat.'**
+  String get moderationFailureStale;
+
+  /// No description provided for @moderationFailureNotAllowed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu mai ești moderator pentru această zonă.'**
+  String get moderationFailureNotAllowed;
+
+  /// No description provided for @moderationFailureNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Decizia n-a plecat. Verifică internetul și încearcă din nou.'**
+  String get moderationFailureNetwork;
+
   /// No description provided for @communityReportedAnnounce.
   ///
   /// In ro, this message translates to:

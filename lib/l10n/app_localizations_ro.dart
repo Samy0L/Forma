@@ -3196,6 +3196,122 @@ class AppLocalizationsRo extends AppLocalizations {
       'Cererea n-a putut fi retrasă. Verifică internetul și încearcă din nou.';
 
   @override
+  String get moderationRow => 'Moderare';
+
+  @override
+  String moderationRowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de mesaje de verificat',
+      few: '$count mesaje de verificat',
+      one: 'Un mesaj de verificat',
+      zero: 'Nimic de verificat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moderationTitle => 'Moderare';
+
+  @override
+  String moderationLead(String area) {
+    return 'Mesajele raportate din grupurile $area. Decizia ta se vede la toți membrii.';
+  }
+
+  @override
+  String get moderationOpen => 'De verificat';
+
+  @override
+  String get moderationHidden => 'Ascunse de moderare';
+
+  @override
+  String get moderationEmpty => 'Nimic de verificat acum.';
+
+  @override
+  String get moderationHiddenEmpty => 'Niciun mesaj ascuns de moderare.';
+
+  @override
+  String get moderationNote =>
+      'Nu vezi cine a raportat. Fiecare decizie se scrie în jurnal.';
+
+  @override
+  String get moderationStatusInReview => 'În verificare';
+
+  @override
+  String get moderationStatusAutoHidden => 'Ascuns automat';
+
+  @override
+  String get moderationStatusHidden => 'Ascuns';
+
+  @override
+  String moderationReports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de raportări',
+      few: '$count raportări',
+      one: 'o raportare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moderationFiltered => 'cuvânt din listă';
+
+  @override
+  String get moderationAuthorDeleted => 'Cont șters';
+
+  @override
+  String moderationMeta(String author, String time, String group) {
+    return '$author · $time · $group';
+  }
+
+  @override
+  String get moderationCaseTitle => 'Mesaj raportat';
+
+  @override
+  String get moderationCaseHiddenTitle => 'Mesaj ascuns';
+
+  @override
+  String get moderationCaseExplain =>
+      '„Ascunde” îl scoate din grup pentru toți. „Restabilește” îl face din nou vizibil și închide raportările.';
+
+  @override
+  String get moderationCaseAuthorDeleted =>
+      'Autorul și-a șters contul. La închiderea cazului, mesajul se șterge.';
+
+  @override
+  String get moderationHide => 'Ascunde mesajul';
+
+  @override
+  String get moderationKeepHidden => 'Păstrează ascuns';
+
+  @override
+  String get moderationRestore => 'Restabilește';
+
+  @override
+  String get moderationDismiss => 'Respinge raportarea';
+
+  @override
+  String get moderationHiddenDone => 'Mesajul a fost ascuns.';
+
+  @override
+  String get moderationRestoredDone => 'Mesajul a fost restabilit.';
+
+  @override
+  String get moderationFailureStale =>
+      'Între timp, cazul s-a schimbat. Lista s-a reîncărcat.';
+
+  @override
+  String get moderationFailureNotAllowed =>
+      'Nu mai ești moderator pentru această zonă.';
+
+  @override
+  String get moderationFailureNetwork =>
+      'Decizia n-a plecat. Verifică internetul și încearcă din nou.';
+
+  @override
   String get communityReportedAnnounce =>
       'Mesajul a fost raportat și nu-ți mai apare.';
 

@@ -3172,6 +3172,120 @@ class AppLocalizationsEn extends AppLocalizations {
       'The request couldn\'t be withdrawn. Check your internet connection and try again.';
 
   @override
+  String get moderationRow => 'Moderation';
+
+  @override
+  String moderationRowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages to review',
+      one: '1 message to review',
+      zero: 'Nothing to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moderationTitle => 'Moderation';
+
+  @override
+  String moderationLead(String area) {
+    return 'Reported messages from the $area groups. Your decision applies for every member.';
+  }
+
+  @override
+  String get moderationOpen => 'To review';
+
+  @override
+  String get moderationHidden => 'Hidden by moderators';
+
+  @override
+  String get moderationEmpty => 'Nothing to review right now.';
+
+  @override
+  String get moderationHiddenEmpty => 'No messages hidden by moderators.';
+
+  @override
+  String get moderationNote =>
+      'You don\'t see who reported. Every decision is written to the log.';
+
+  @override
+  String get moderationStatusInReview => 'In review';
+
+  @override
+  String get moderationStatusAutoHidden => 'Hidden automatically';
+
+  @override
+  String get moderationStatusHidden => 'Hidden';
+
+  @override
+  String moderationReports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports',
+      one: '1 report',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moderationFiltered => 'word from the list';
+
+  @override
+  String get moderationAuthorDeleted => 'Deleted account';
+
+  @override
+  String moderationMeta(String author, String time, String group) {
+    return '$author · $time · $group';
+  }
+
+  @override
+  String get moderationCaseTitle => 'Reported message';
+
+  @override
+  String get moderationCaseHiddenTitle => 'Hidden message';
+
+  @override
+  String get moderationCaseExplain =>
+      '“Hide” removes it from the group for everyone. “Restore” makes it visible again and closes the reports.';
+
+  @override
+  String get moderationCaseAuthorDeleted =>
+      'The author deleted their account. When the case is closed, the message is deleted.';
+
+  @override
+  String get moderationHide => 'Hide message';
+
+  @override
+  String get moderationKeepHidden => 'Keep hidden';
+
+  @override
+  String get moderationRestore => 'Restore';
+
+  @override
+  String get moderationDismiss => 'Dismiss the report';
+
+  @override
+  String get moderationHiddenDone => 'The message was hidden.';
+
+  @override
+  String get moderationRestoredDone => 'The message was restored.';
+
+  @override
+  String get moderationFailureStale =>
+      'The case changed in the meantime. The list was reloaded.';
+
+  @override
+  String get moderationFailureNotAllowed =>
+      'You\'re no longer a moderator for this area.';
+
+  @override
+  String get moderationFailureNetwork =>
+      'The decision wasn\'t sent. Check your internet connection and try again.';
+
+  @override
   String get communityReportedAnnounce =>
       'The message was reported and is hidden for you.';
 

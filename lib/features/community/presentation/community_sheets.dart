@@ -83,14 +83,16 @@ Future<bool> showRulesSheet(BuildContext context, {bool accept = false}) async =
     false;
 
 /// Ce s-a ales în foaia ⓘ.
-enum CommunityInfoAction { changeLocality, rules, blocked }
+enum CommunityInfoAction { changeLocality, rules, blocked, moderation }
 
-/// ⓘ: localitatea (cu „Schimbă”, doar cu cont), regulile și persoanele blocate.
+/// ⓘ: localitatea (cu „Schimbă”, doar cu cont), regulile, persoanele blocate și, doar pentru
+/// moderatorii locali, „Moderare” cu numărul mesajelor de verificat.
 Future<CommunityInfoAction?> showCommunityInfo(
   BuildContext context, {
   required CommunityZone zone,
   required CommunitySettings settings,
   required bool canChangeLocality,
+  int? moderationOpen,
 }) => showAppBottomSheet<CommunityInfoAction>(
   context: context,
   builder: (context) {
@@ -132,6 +134,13 @@ Future<CommunityInfoAction?> showCommunityInfo(
                 trailing: _chevron(context),
                 onTap: () => pick(CommunityInfoAction.blocked),
               ),
+              if (moderationOpen != null)
+                ListRow(
+                  title: l10n.moderationRow,
+                  subtitle: l10n.moderationRowCount(moderationOpen),
+                  trailing: _chevron(context),
+                  onTap: () => pick(CommunityInfoAction.moderation),
+                ),
             ],
           ),
         ),

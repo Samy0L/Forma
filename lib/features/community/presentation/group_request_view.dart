@@ -11,6 +11,7 @@ import '../../account/presentation/account_providers.dart';
 import '../../account/presentation/account_widgets.dart';
 import '../../account/presentation/locality_change.dart';
 import '../domain/community.dart';
+import '../domain/community_settings.dart';
 import '../domain/group_request.dart';
 import 'community_l10n.dart';
 import 'community_providers.dart';
@@ -127,7 +128,8 @@ class _RequestScreenState extends ConsumerState<_RequestScreen> {
       _failure = null;
     });
     try {
-      await ref.read(groupRequestActionsProvider).request(wantsModerator: _moderator);
+      final adult = ref.read(communitySettingsProvider).age == AgeAnswer.atLeast18;
+      await ref.read(groupRequestActionsProvider).request(wantsModerator: _moderator && adult);
     } on GroupRequestException catch (e) {
       if (mounted) setState(() => _failure = groupRequestFailureText(l10n, e, locale));
     } finally {
@@ -144,6 +146,7 @@ class _RequestScreenState extends ConsumerState<_RequestScreen> {
     // Localitatea se schimbă doar în profilul de pe server (în locul legăturii spre cel mai apropiat
     // grup din design, care cere reguli noi de acces: întrebare în DECIZII-AUTONOM.md).
     final canChange = ref.watch(accountsAvailableProvider);
+    final adult = ref.watch(communitySettingsProvider.select((s) => s.age == AgeAnswer.atLeast18));
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
       footer: widget.canRequest || canChange
@@ -184,7 +187,8 @@ class _RequestScreenState extends ConsumerState<_RequestScreen> {
           title: widget.canRequest ? l10n.groupRequestNoGroup(area) : l10n.groupRequestOtherTitle(area),
           lead: widget.canRequest ? l10n.groupRequestLead : l10n.groupRequestOtherLead,
         ),
-        if (widget.canRequest) ...[
+        // Moderatorii locali au 18+ (serverul refuză bifa sub 18 ani).
+        if (widget.canRequest && adult) ...[
           const SizedBox(height: AppSpacing.s14),
           _ModeratorCard(value: _moderator, onChanged: (value) => setState(() => _moderator = value)),
         ],

@@ -1863,6 +1863,69 @@
   "groupRequestFailureNetwork": "Cererea n-a plecat. Verifică internetul și încearcă din nou.",
   "groupRequestFailureRejected": "Cererea n-a putut fi trimisă. Încearcă din nou mai târziu.",
   "groupRequestWithdrawFailed": "Cererea n-a putut fi retrasă. Verifică internetul și încearcă din nou.",
+  "moderationRow": "Moderare",
+  "moderationRowCount": "{count, plural, =0{Nimic de verificat} one{Un mesaj de verificat} few{{count} mesaje de verificat} other{{count} de mesaje de verificat}}",
+  "@moderationRowCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moderationTitle": "Moderare",
+  "moderationLead": "Mesajele raportate din grupurile {area}. Decizia ta se vede la toți membrii.",
+  "@moderationLead": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationOpen": "De verificat",
+  "moderationHidden": "Ascunse de moderare",
+  "moderationEmpty": "Nimic de verificat acum.",
+  "moderationHiddenEmpty": "Niciun mesaj ascuns de moderare.",
+  "moderationNote": "Nu vezi cine a raportat. Fiecare decizie se scrie în jurnal.",
+  "moderationStatusInReview": "În verificare",
+  "moderationStatusAutoHidden": "Ascuns automat",
+  "moderationStatusHidden": "Ascuns",
+  "moderationReports": "{count, plural, one{o raportare} few{{count} raportări} other{{count} de raportări}}",
+  "@moderationReports": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moderationFiltered": "cuvânt din listă",
+  "moderationAuthorDeleted": "Cont șters",
+  "moderationMeta": "{author} · {time} · {group}",
+  "@moderationMeta": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationCaseTitle": "Mesaj raportat",
+  "moderationCaseHiddenTitle": "Mesaj ascuns",
+  "moderationCaseExplain": "„Ascunde” îl scoate din grup pentru toți. „Restabilește” îl face din nou vizibil și închide raportările.",
+  "moderationCaseAuthorDeleted": "Autorul și-a șters contul. La închiderea cazului, mesajul se șterge.",
+  "moderationHide": "Ascunde mesajul",
+  "moderationKeepHidden": "Păstrează ascuns",
+  "moderationRestore": "Restabilește",
+  "moderationDismiss": "Respinge raportarea",
+  "moderationHiddenDone": "Mesajul a fost ascuns.",
+  "moderationRestoredDone": "Mesajul a fost restabilit.",
+  "moderationFailureStale": "Între timp, cazul s-a schimbat. Lista s-a reîncărcat.",
+  "moderationFailureNotAllowed": "Nu mai ești moderator pentru această zonă.",
+  "moderationFailureNetwork": "Decizia n-a plecat. Verifică internetul și încearcă din nou.",
   "communityReportedAnnounce": "Mesajul a fost raportat și nu-ți mai apare.",
   "communityBlockedAnnounce": "L-ai blocat pe {name}.",
   "@communityBlockedAnnounce": {
