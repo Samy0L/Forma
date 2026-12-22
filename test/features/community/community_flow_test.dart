@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/core/theme/theme.dart';
 import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/account/presentation/locality_search_sheet.dart';
@@ -514,6 +515,100 @@ void main() {
       expect(find.text('Profil'), findsNothing);
       final composer = tester.getRect(find.bySemanticsLabel('Trimite'));
       expect(composer.bottom, lessThanOrEqualTo(844 - 300));
+    });
+  });
+
+  group('punctul de pe tab', () {
+    final dot = find.byKey(const ValueKey('tab-unread-dot'));
+    var next = 0;
+    ChatMessage fromIoana(DateTime at) => ChatMessage(
+      id: 'nou-${next++}',
+      groupId: CommunityTestData.designGroupId,
+      author: CommunityTestData.ioana,
+      sentAt: at,
+      text: 'Cine vine mâine la sală?',
+    );
+
+    Future<ProviderContainer> start(WidgetTester tester, InMemoryChatRepository chat, {String? route}) => pumpForma(
+      tester,
+      route: route ?? AppRoutes.today,
+      savedPlan: designSavedPlan(),
+      community: inChat,
+      chatRepository: chat,
+    );
+
+    testWidgets('un mesaj nou de la alții pune punctul pe Comunitate; tabul deschis îl șterge', (tester) async {
+      final chat = InMemoryChatRepository(now: () => designNow);
+      final c = await start(tester, chat);
+      expect(dot, findsNothing);
+      expect(find.bySemanticsLabel('Comunitate, mesaje noi'), findsNothing);
+
+      final first = designNow.add(const Duration(minutes: 1));
+      chat.receive(fromIoana(first));
+      await tester.pump();
+      expect(dot, findsOneWidget);
+      expect(tester.getSize(dot), const Size(11, 11), reason: '8 px + conturul de 1,5 px');
+      final decoration = tester.widget<Container>(dot).decoration! as BoxDecoration;
+      expect(decoration.color, AppColors.ink);
+      expect(decoration.shape, BoxShape.circle);
+      expect(decoration.border, Border.all(color: AppColors.volt, width: 1.5));
+      final icon = tester.getRect(
+        find.descendant(of: find.bySemanticsLabel('Comunitate, mesaje noi'), matching: find.byType(AppIcon)),
+      );
+      expect(tester.getRect(dot).center.dy, lessThan(icon.center.dy), reason: 'în colțul de sus al iconiței');
+      expect(tester.getRect(dot).center.dx, greaterThan(icon.center.dx));
+
+      await tester.tap(find.bySemanticsLabel('Comunitate, mesaje noi'));
+      await tester.pumpAndSettle();
+      expect(dot, findsNothing);
+      expect(settings(c).lastSeen, first.toUtc());
+
+      await tester.tap(find.text('Azi'));
+      await tester.pumpAndSettle();
+      expect(dot, findsNothing, reason: 'mesajul a fost văzut');
+      expect(find.bySemanticsLabel('Comunitate'), findsOneWidget);
+
+      chat.receive(fromIoana(first.add(const Duration(minutes: 5))));
+      await tester.pump();
+      expect(dot, findsOneWidget);
+    });
+
+    testWidgets('pe tabul Comunității, mesajele care sosesc sunt văzute pe loc', (tester) async {
+      final chat = InMemoryChatRepository(now: () => designNow);
+      final c = await start(tester, chat, route: AppRoutes.community);
+      final at = designNow.add(const Duration(minutes: 2));
+      chat.receive(fromIoana(at));
+      await tester.pump();
+      expect(dot, findsNothing);
+      expect(settings(c).lastSeen, at.toUtc());
+
+      await tester.tap(find.text('Azi'));
+      await tester.pumpAndSettle();
+      expect(dot, findsNothing);
+    });
+
+    testWidgets('mesajele tale nu pun punctul', (tester) async {
+      final chat = InMemoryChatRepository(now: () => designNow);
+      await start(tester, chat);
+      await chat.send(CommunityTestData.designGroupId, 'Am terminat antrenamentul');
+      await tester.pump();
+      expect(dot, findsNothing);
+    });
+
+    testWidgets('fără chat (vârsta, ecranul localității) nu apare punctul', (tester) async {
+      final chat = InMemoryChatRepository(now: () => designNow);
+      for (final community in [CommunitySettings.initial, const CommunitySettings(age: AgeAnswer.atLeast18)]) {
+        await pumpForma(
+          tester,
+          route: AppRoutes.today,
+          savedPlan: designSavedPlan(),
+          community: community,
+          chatRepository: chat,
+        );
+        chat.receive(fromIoana(designNow.add(const Duration(minutes: 3))));
+        await tester.pump();
+        expect(dot, findsNothing, reason: '${community.step}');
+      }
     });
   });
 

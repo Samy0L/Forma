@@ -160,6 +160,7 @@
   "bodyFront": "Front",
   "bodyBack": "Back",
   "tabBarLabel": "Main navigation",
+  "tabUnread": "{tab}, new messages",
   "tabToday": "Today",
   "tabPlan": "Plan",
   "tabProgress": "Progress",

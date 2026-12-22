@@ -175,6 +175,36 @@ void main() {
     });
   });
 
+  group('mesaje noi (punctul de pe tab)', () {
+    final noon = DateTime.utc(2026, 12, 18, 12);
+
+    test('fără mesaje de la alții nu e nimic nou; primul mesaj e nou', () {
+      expect(CommunitySettings.initial.hasUnread(null), isFalse);
+      expect(CommunitySettings.initial.hasUnread(noon), isTrue);
+    });
+
+    test('văzut până la o oră: doar unul mai nou e nou', () {
+      final seen = CommunitySettings.initial.markSeen(noon);
+      expect(seen.lastSeen, noon);
+      expect(seen.hasUnread(noon), isFalse);
+      expect(seen.hasUnread(noon.subtract(const Duration(minutes: 1))), isFalse);
+      expect(seen.hasUnread(noon.add(const Duration(seconds: 1))), isTrue);
+    });
+
+    test('ora văzută nu se dă înapoi și se ține în UTC', () {
+      final seen = CommunitySettings.initial.markSeen(noon);
+      expect(seen.markSeen(noon.subtract(const Duration(hours: 1))), same(seen));
+      final local = DateTime(2026, 12, 18, 15);
+      expect(seen.markSeen(local).lastSeen!.isUtc, isTrue);
+      expect(seen.markSeen(local).lastSeen, local.toUtc());
+    });
+
+    test('ora văzută contează la egalitate', () {
+      expect(CommunitySettings.initial.markSeen(noon), isNot(CommunitySettings.initial));
+      expect(CommunitySettings.initial.markSeen(noon), CommunitySettings.initial.markSeen(noon));
+    });
+  });
+
   group('CommunityMember', () {
     test('inițialele și prenumele din numele scurt', () {
       expect(CommunityTestData.ioana.initials, 'IM');

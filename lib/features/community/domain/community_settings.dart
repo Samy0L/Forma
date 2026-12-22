@@ -124,6 +124,7 @@ class CommunitySettings {
     this.reported = const {},
     this.ageCorrected = false,
     this.resetNotice = false,
+    this.lastSeen,
   });
 
   static const CommunitySettings initial = CommunitySettings();
@@ -147,6 +148,19 @@ class CommunitySettings {
 
   /// `community.json` era stricat și s-a resetat: Comunitatea anunță asta o dată.
   final bool resetNotice;
+
+  /// Ora (de pe server, UTC) celui mai nou mesaj de la alții văzut în Comunitate; `null` până la
+  /// primul. Punctul de pe tab apare pentru unul mai nou.
+  final DateTime? lastSeen;
+
+  /// Un mesaj de la alții, din [latest], e mai nou decât ce s-a văzut.
+  bool hasUnread(DateTime? latest) {
+    final seen = lastSeen;
+    return latest != null && (seen == null || latest.isAfter(seen));
+  }
+
+  /// A văzut Comunitatea cu mesajele până la [latest]. Ora nu se dă înapoi.
+  CommunitySettings markSeen(DateTime latest) => hasUnread(latest) ? _copy(lastSeen: latest.toUtc()) : this;
 
   /// „Am greșit anul nașterii” apare în Profil doar cu tabul închis și doar o dată.
   bool get canCorrectAge => age == AgeAnswer.under16 && !ageCorrected;
@@ -207,6 +221,7 @@ class CommunitySettings {
     Set<String>? reported,
     bool? ageCorrected,
     bool? resetNotice,
+    DateTime? lastSeen,
   }) => CommunitySettings(
     age: age ?? this.age,
     joined: joined ?? this.joined,
@@ -215,6 +230,7 @@ class CommunitySettings {
     reported: reported ?? this.reported,
     ageCorrected: ageCorrected ?? this.ageCorrected,
     resetNotice: resetNotice ?? this.resetNotice,
+    lastSeen: lastSeen ?? this.lastSeen,
   );
 
   @override
@@ -226,7 +242,8 @@ class CommunitySettings {
       listEquals(other.blocked, blocked) &&
       setEquals(other.reported, reported) &&
       other.ageCorrected == ageCorrected &&
-      other.resetNotice == resetNotice;
+      other.resetNotice == resetNotice &&
+      other.lastSeen == lastSeen;
 
   @override
   int get hashCode => Object.hash(
@@ -237,6 +254,7 @@ class CommunitySettings {
     Object.hashAllUnordered(reported),
     ageCorrected,
     resetNotice,
+    lastSeen,
   );
 }
 

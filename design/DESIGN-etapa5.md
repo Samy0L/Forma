@@ -23,4 +23,4 @@ Note:
 - Zona de grup e comuna sau orașul (UAT), iar în București sectorul: Florești din `CerereGrup` e o comună.
 - Numele și datele din ecrane sunt exemple.
 - Chatul de grup din `Comunitate` (Etapa 4) nu mai arată „Văzut” (decizia din 22.12.2026, pasul 10): sub mesajele proprii rămâne doar ora. Excepție: la un mesaj ascuns, rândul arată „Ascuns până la verificare” și linkul „Ce înseamnă?”.
-- Punctul pentru mesaje noi pe iconița Comunității din `TabBar` nu e în design (decizia din 22.12.2026): 8 px, culoarea #141518, cu un contur de 1,5 px #D6F84A.
+- Punctul pentru mesaje noi pe iconița Comunității din `TabBar` nu e în design (decizia din 22.12.2026): 8 px, culoarea #141518, cu un contur de 1,5 px #D6F84A, în colțul din dreapta sus al iconiței. Apare doar pe alt tab decât Comunitatea; cititorul de ecran spune „Comunitate, mesaje noi”.

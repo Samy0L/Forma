@@ -12,11 +12,15 @@ enum AppTab { today, plan, progress, community, profile }
 /// activ = pastilă `volt` 52×30 sub iconiță + etichetă 700; inactiv = `ink3` 500.
 /// Înălțime 60 + inset-ul sistemului de jos (SafeArea); cu textul mărit mult din setările
 /// telefonului, bara crește cât să încapă eticheta.
+///
+/// [unread]: taburile cu punct pentru noutăți (doar Comunitatea, la mesaje noi). Punctul nu e în
+/// design (DESIGN-etapa5.md): 8 px `ink`, cu contur de 1,5 px `volt`, în colțul de sus al iconiței.
 class AppTabBar extends StatelessWidget {
-  const AppTabBar({super.key, required this.current, required this.onSelected});
+  const AppTabBar({super.key, required this.current, required this.onSelected, this.unread = const {}});
 
   final AppTab current;
   final ValueChanged<AppTab> onSelected;
+  final Set<AppTab> unread;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +57,7 @@ class AppTabBar extends StatelessWidget {
                         icon: icon,
                         label: label,
                         active: tab == current,
+                        unread: unread.contains(tab),
                         onTap: () => onSelected(tab),
                       ),
                     ),
@@ -71,22 +76,29 @@ class _TabItem extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.active,
+    required this.unread,
     required this.onTap,
   });
 
   final AppIconData icon;
   final String label;
   final bool active;
+  final bool unread;
   final VoidCallback onTap;
+
+  /// Punctul (8) și conturul lui (1,5 de fiecare parte).
+  static const double _dot = 8;
+  static const double _ring = 1.5;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = AppLocalizations.of(context);
     final color = active ? AppColors.ink : p.text3;
     return Pressable(
       onTap: onTap,
       selected: active,
-      semanticLabel: label,
+      semanticLabel: unread ? l10n.tabUnread(label) : label,
       excludeChildSemantics: true,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -99,16 +111,34 @@ class _TabItem extends StatelessWidget {
               color: active ? AppColors.volt : AppColors.transparent,
               borderRadius: AppRadii.circular(AppRadii.pill),
             ),
-            child: AppIcon(icon, size: 22, color: active ? AppColors.ink : color),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                AppIcon(icon, size: 22, color: active ? AppColors.ink : color),
+                if (unread)
+                  Positioned(
+                    top: -_ring,
+                    right: -_ring - 1,
+                    child: Container(
+                      key: const ValueKey('tab-unread-dot'),
+                      width: _dot + 2 * _ring,
+                      height: _dot + 2 * _ring,
+                      decoration: BoxDecoration(
+                        color: AppColors.ink,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: AppColors.volt, width: _ring),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.s3),
           Text(
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTypography.tabLabel
-                .withWeight(active ? 700 : 500)
-                .withColor(active ? p.text : p.text3),
+            style: AppTypography.tabLabel.withWeight(active ? 700 : 500).withColor(active ? p.text : p.text3),
           ),
         ],
       ),

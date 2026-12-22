@@ -565,6 +565,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabBarLabel => 'Main navigation';
 
   @override
+  String tabUnread(String tab) {
+    return '$tab, new messages';
+  }
+
+  @override
   String get tabToday => 'Today';
 
   @override

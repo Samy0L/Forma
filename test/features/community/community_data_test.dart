@@ -269,9 +269,27 @@ void main() {
       expect(CommunitySettingsCodec.decode(CommunitySettingsCodec.encode(reset)).resetNotice, isTrue);
     });
 
+    test('ora celui mai nou mesaj văzut se păstrează, în UTC; lipsește până la primul', () {
+      final seen = const CommunitySettings(
+        age: AgeAnswer.atLeast18,
+        joined: true,
+      ).markSeen(DateTime.utc(2026, 12, 18, 7));
+      final json = CommunitySettingsCodec.encode(seen);
+      expect(json['lastSeen'], '2026-12-18T07:00:00.000Z');
+      expect(CommunitySettingsCodec.decode(json), seen);
+      expect(CommunitySettingsCodec.encode(CommunitySettings.initial).keys, isNot(contains('lastSeen')));
+    });
+
+    test('schema 4 rămâne la fel: fără mesaje văzute', () {
+      final schema4 = CommunitySettingsCodec.encode(const CommunitySettings(age: AgeAnswer.atLeast18, joined: true));
+      final settings = CommunitySettingsCodec.decode(CommunitySettingsCodec.migrations[4]!(schema4));
+      expect(settings, const CommunitySettings(age: AgeAnswer.atLeast18, joined: true));
+      expect(settings.lastSeen, isNull);
+    });
+
     test('schema 1 primește fără corectură folosită și fără anunț', () {
       final migrations = CommunitySettingsCodec.migrations;
-      final migrated = [1, 2, 3].fold<JsonMap>({
+      final migrated = [1, 2, 3, 4].fold<JsonMap>({
         'age': 'under16',
         'blocked': <Object?>[],
         'reported': <Object?>[],
@@ -314,6 +332,7 @@ void main() {
         {...valid, 'age': 'maybe'},
         {...valid, 'age': 'atLeast16'},
         {...valid, 'joined': 'da'},
+        {...valid, 'lastSeen': 'ieri'},
         {
           ...valid,
           'reported': [1],

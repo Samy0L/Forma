@@ -342,6 +342,14 @@
   "bodyFront": "Față",
   "bodyBack": "Spate",
   "tabBarLabel": "Navigare principală",
+  "tabUnread": "{tab}, mesaje noi",
+  "@tabUnread": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
   "tabToday": "Azi",
   "tabPlan": "Plan",
   "tabProgress": "Progres",

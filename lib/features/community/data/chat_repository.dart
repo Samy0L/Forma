@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/community.dart';
@@ -38,6 +39,11 @@ abstract interface class ChatRepository {
   /// Oamenii blocați, așa cum îi știe serverul (de ex. pe un telefon nou); `null` fără server,
   /// când lista de pe telefon e singura.
   Future<List<BlockedMember>?> blockedMembers();
+
+  /// Ora celui mai nou mesaj de la altcineva din grupurile zonei, apoi a fiecărui mesaj nou de la
+  /// altcineva, cât timp aplicația e deschisă (punctul de pe tabul Comunității). Mesajele pe care
+  /// utilizatorul nu le vede (ascunse, ale oamenilor blocați, raportate) nu contează.
+  Stream<DateTime> latestFromOthers();
 }
 
 /// Chatul în memorie, pornit cu datele de test. Nimeni nu răspunde. [rejects] și [hides]
@@ -55,6 +61,7 @@ class InMemoryChatRepository implements ChatRepository {
 
   final Map<String, List<ChatItem>> _groups = {};
   final StreamController<String> _changes = StreamController<String>.broadcast(sync: true);
+  final StreamController<DateTime> _fromOthers = StreamController<DateTime>.broadcast(sync: true);
   int _next = 0;
 
   /// Ce s-ar trimite la moderare.
@@ -151,6 +158,16 @@ class InMemoryChatRepository implements ChatRepository {
 
   @override
   Future<List<BlockedMember>?> blockedMembers() async => null;
+
+  /// Un mesaj de la alt membru, ca venit de pe server (testele: punctul de pe tab).
+  void receive(ChatItem item) {
+    _add(item);
+    _fromOthers.add(item.sentAt);
+  }
+
+  /// Datele de test nu primesc mesaje noi singure: doar cele din [receive].
+  @override
+  Stream<DateTime> latestFromOthers() => _fromOthers.stream;
 }
 
 /// Chatul pe server: mesajele din `group_messages` (regulile de acces ale tabelelor se aplică),
@@ -407,6 +424,58 @@ class SupabaseChatRepository implements ChatRepository {
     };
     if (missing.isNotEmpty) await _loadNames(missing);
     return [for (final id in ids) BlockedMember(id: id, name: _names[id]?.name ?? '')];
+  }
+
+  @override
+  Stream<DateTime> latestFromOthers() => _latestFromOthers();
+}
+
+/// Punctul de pe tab e doar o noutate: o eroare de rețea nu oprește aplicația, iar la
+/// reconectare se întreabă din nou serverul.
+extension on SupabaseChatRepository {
+  Stream<DateTime> _latestFromOthers() {
+    late final StreamController<DateTime> controller;
+    RealtimeChannel? channel;
+    Future<void> latest() async {
+      try {
+        final rows = await _client
+            .from('messages')
+            .select('created_at')
+            .neq('author_id', _me)
+            .order('created_at', ascending: false)
+            .limit(1);
+        if (rows.isNotEmpty && !controller.isClosed) controller.add(DateTime.parse(rows.first['created_at'] as String));
+      } on Object catch (error) {
+        debugPrint('Forma: noutățile din Comunitate nu s-au putut afla ($error)');
+      }
+    }
+
+    controller = StreamController<DateTime>(
+      onListen: () {
+        channel = _client
+            .channel('forma-community-latest-${identityHashCode(controller)}')
+            .onPostgresChanges(
+              event: PostgresChangeEvent.insert,
+              schema: 'public',
+              table: 'messages',
+              callback: (payload) {
+                final record = payload.newRecord;
+                final at = record['created_at'];
+                if (record['author_id'] != _me && at is String && !controller.isClosed) {
+                  controller.add(DateTime.parse(at));
+                }
+              },
+            )
+            .subscribe((status, _) {
+              if (status == RealtimeSubscribeStatus.subscribed) unawaited(latest());
+            });
+      },
+      onCancel: () async {
+        final open = channel;
+        if (open != null) await _client.removeChannel(open);
+      },
+    );
+    return controller.stream;
   }
 }
 

@@ -12,7 +12,8 @@ abstract final class CommunitySettingsCodec {
   ///    prudentă (peste 2 ani, serverul o trece singur la 18+).
   /// 4: zona vine din localitatea profilului: în locul codului de zonă (geohash) și al sursei lui,
   ///    doar `joined`. Ecranul „Grupul localității tale” apare o dată și celor care aveau o zonă.
-  static const int schemaVersion = 4;
+  /// 5: + ora celui mai nou mesaj văzut (`lastSeen`, opțională), pentru punctul de pe tab.
+  static const int schemaVersion = 5;
 
   static final Map<int, JsonMigration> migrations = {
     1: (data) => {...data, 'ageCorrected': false, 'resetNotice': false},
@@ -22,10 +23,13 @@ abstract final class CommunitySettingsCodec {
         if (entry.key != 'zone' && entry.key != 'zoneSource') entry.key: entry.value,
       'joined': false,
     },
+    // `lastSeen` lipsește până la primul mesaj văzut.
+    4: (data) => data,
   };
 
   static JsonMap encode(CommunitySettings settings) {
     final rules = settings.rulesAccepted;
+    final seen = settings.lastSeen;
     return {
       'age': settings.age.name,
       'joined': settings.joined,
@@ -37,6 +41,7 @@ abstract final class CommunitySettingsCodec {
       'reported': [...settings.reported]..sort(),
       'ageCorrected': settings.ageCorrected,
       'resetNotice': settings.resetNotice,
+      if (seen != null) 'lastSeen': formatInstant(seen),
     };
   }
 
@@ -55,6 +60,7 @@ abstract final class CommunitySettingsCodec {
       },
       ageCorrected: data.boolean('ageCorrected'),
       resetNotice: data.boolean('resetNotice'),
+      lastSeen: data.instantOrNull('lastSeen')?.toUtc(),
     );
   }
 }

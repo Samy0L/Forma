@@ -1055,6 +1055,12 @@ abstract class AppLocalizations {
   /// **'Navigare principală'**
   String get tabBarLabel;
 
+  /// No description provided for @tabUnread.
+  ///
+  /// In ro, this message translates to:
+  /// **'{tab}, mesaje noi'**
+  String tabUnread(String tab);
+
   /// No description provided for @tabToday.
   ///
   /// In ro, this message translates to:

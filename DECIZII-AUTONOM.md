@@ -471,6 +471,36 @@ Se poate inversa ușor, dacă vrei varianta mai largă.
 
    Testul cap-coadă prin REST și Realtime pe serverul local vine în sub-pasul E.
 
+#### D4. Punctul pentru mesaje noi pe tabul Comunității
+
+1. **Cum arată:** 8 px, `ink` (#141518), cu un contur de 1,5 px `volt` (#D6F84A), în colțul din dreapta sus al iconiței de mesaje. Notat și în DESIGN-etapa5.md.
+2. **Când apare:**
+   - există un mesaj de la alt membru, din grupurile zonei, mai nou decât ultimul văzut;
+   - utilizatorul e pe alt tab decât Comunitatea;
+   - utilizatorul a trecut de vârstă și de ecranul „Grupul localității tale”. Înainte de asta nu apare.
+3. **Ce nu contează:**
+   - mesajele proprii;
+   - mesajele ascunse ale altora, ale oamenilor blocați și cele raportate. Serverul nu le trimite nici aici: aceeași regulă RLS ca în chat, valabilă și pentru Realtime.
+4. **De unde se știe:**
+   - la pornire, serverul dă ora celui mai nou mesaj de la alții;
+   - apoi Realtime anunță fiecare mesaj nou, cât timp aplicația e deschisă;
+   - la reconectare se întreabă din nou;
+   - după o schimbare de localitate, se întreabă din nou pentru noua zonă.
+5. **„Văzut”:**
+   - deschiderea tabului Comunității șterge punctul;
+   - mesajele care sosesc cât timp ești pe tab sunt văzute pe loc.
+6. **Ce se ține pe telefon:**
+   - în `community.json` (schema 5) se ține ora de pe server a celui mai nou mesaj văzut, `lastSeen`. Ora telefonului nu intră în comparație;
+   - documentele vechi (schema 4) nu au încă ora: primul mesaj de la alții pune punctul.
+7. **Cititorul de ecran** spune „Comunitate, mesaje noi” (en: „Community, new messages”).
+8. **O eroare de rețea doar se scrie în jurnal.** Punctul e o noutate, nu oprește aplicația.
+9. **Nu e notificare push:** în afara aplicației nu apare nimic. Notificările push nu fac parte din pasul 10.
+10. **Teste:**
+    - regula „mai nou decât ce s-a văzut”;
+    - salvarea în schema 5;
+    - pe ecran: punctul apare și dispare, mărimea și culorile, mesajele proprii nu contează, nu apare înainte de chat;
+    - cererea către server se verifică cap-coadă în sub-pasul E.
+
 ## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
 
 În planul aprobat, pasul 10 e „Comunitatea pe server”, inclusiv ștergerea automată, după cel mult 90 de zile, a mesajelor raportate aflate în moderare. Nu e nevoie de design nou: ecranele Comunității există din Etapa 4. Excepție poate face sugestia de localitate, vezi întrebarea 1.

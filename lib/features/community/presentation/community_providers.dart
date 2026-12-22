@@ -105,6 +105,9 @@ class CommunitySettingsController extends Notifier<CommunitySettings> {
   /// „Intră în grup”, de pe ecranul „Grupul localității tale”.
   Future<void> join() => _set(state.join());
 
+  /// A văzut mesajele până la [latest] (punctul de pe tab dispare).
+  Future<void> markSeen(DateTime latest) => _set(state.markSeen(latest));
+
   Future<void> acceptRules() => _set(state.acceptRules());
 
   /// Mesajele lui [member] dispar imediat; blocarea se transmite apoi la server.
@@ -141,6 +144,21 @@ final communitySettingsProvider = NotifierProvider<CommunitySettingsController, 
 final communityZoneProvider = FutureProvider<CommunityZone?>((ref) async {
   ref.watch(accountProfileProvider.select((p) => (p.value?.locality.siruta, p.value?.ageGroup)));
   return ref.watch(communityDirectoryProvider).mine();
+});
+
+/// Ora celui mai nou mesaj de la alții din grupurile zonei; `null` până la chat (vârstă, ecranul
+/// localității) și cât nu e niciunul. Cu altă localitate, se întreabă din nou serverul.
+final communityLatestProvider = StreamProvider<DateTime?>((ref) {
+  final inChat = ref.watch(communitySettingsProvider.select((s) => s.step == CommunityStep.chat));
+  if (!inChat) return Stream.value(null);
+  ref.watch(accountProfileProvider.select((p) => p.value?.locality.siruta));
+  return ref.watch(chatRepositoryProvider).latestFromOthers();
+});
+
+/// Punctul de pe tabul Comunității: un mesaj de la alții, mai nou decât ce s-a văzut.
+final communityUnreadProvider = Provider<bool>((ref) {
+  final latest = ref.watch(communityLatestProvider).value;
+  return ref.watch(communitySettingsProvider.select((s) => s.hasUnread(latest)));
 });
 
 /// Toate mesajele grupului, așa cum vin de la depozit.
