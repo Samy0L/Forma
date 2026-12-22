@@ -164,6 +164,34 @@ class ActivityPost extends ChatItem {
 /// De ce raportează utilizatorul un mesaj (foaia de raportare).
 enum ReportReason { spam, harassment, inappropriate, dangerousAdvice, other }
 
+/// De ce n-a plecat un mesaj (regulile serverului împotriva spamului).
+enum ChatSendFailure {
+  /// Prea multe mesaje în ultima oră ([ChatSendException.retryAt] spune de când se poate scrie).
+  rateLimited,
+
+  /// Cont mai nou de 7 zile: fără linkuri.
+  linksNotAllowed,
+
+  /// Același text trimis deja în ultimele 24 de ore.
+  duplicate,
+
+  /// Fără internet sau serverul nu răspunde.
+  network,
+
+  /// Altă eroare a serverului.
+  rejected,
+}
+
+class ChatSendException implements Exception {
+  const ChatSendException(this.failure, [this.retryAt]);
+
+  final ChatSendFailure failure;
+  final DateTime? retryAt;
+
+  @override
+  String toString() => 'ChatSendException(${failure.name})';
+}
+
 /// Textul unui mesaj nou.
 abstract final class ChatText {
   /// Cel mult atâtea caractere într-un mesaj.

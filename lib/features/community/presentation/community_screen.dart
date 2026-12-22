@@ -108,12 +108,22 @@ class _ChatOrIntro extends ConsumerWidget {
   const _ChatOrIntro();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(communityZoneProvider)) {
-    AsyncData(value: final zone?) when zone.groups.isNotEmpty => CommunityChatView(zone: zone),
-    AsyncData(value: _?) => const CommunityIntroView(),
-    AsyncData() || AsyncError() => const CommunityLoadFailedView(),
-    _ => ColoredBox(color: context.palette.background),
-  };
+  Widget build(BuildContext context, WidgetRef ref) => _zoneView(
+    context,
+    ref.watch(communityZoneProvider),
+    (zone) => zone.groups.isEmpty ? const CommunityIntroView() : CommunityChatView(zone: zone),
+  );
+}
+
+/// Ce arată tabul după starea comunității: în timpul unei reîncărcări rămâne zona de dinainte; o
+/// eroare (și cât timp Riverpod reîncearcă singur) sau lipsa accesului dau „Încearcă din nou”.
+Widget _zoneView(BuildContext context, AsyncValue<CommunityZone?> zone, Widget Function(CommunityZone zone) view) {
+  if (zone.hasValue) {
+    final value = zone.value;
+    return value == null ? const CommunityLoadFailedView() : view(value);
+  }
+  if (zone.hasError) return const CommunityLoadFailedView();
+  return ColoredBox(color: context.palette.background);
 }
 
 /// Grupul nu s-a putut încărca (fără internet sau fără acces): mesajul și „Încearcă din nou”.
@@ -241,11 +251,8 @@ class CommunityIntroView extends ConsumerWidget {
   const CommunityIntroView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => switch (ref.watch(communityZoneProvider)) {
-    AsyncData(value: final zone?) => _CommunityIntro(zone: zone),
-    AsyncData() || AsyncError() => const CommunityLoadFailedView(),
-    _ => ColoredBox(color: context.palette.background),
-  };
+  Widget build(BuildContext context, WidgetRef ref) =>
+      _zoneView(context, ref.watch(communityZoneProvider), (zone) => _CommunityIntro(zone: zone));
 }
 
 class _CommunityIntro extends ConsumerWidget {

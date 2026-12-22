@@ -34,6 +34,9 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
   final _focus = FocusNode();
   String? _groupId;
 
+  /// De ce n-a plecat ultimul mesaj; dispare când se schimbă textul.
+  ChatSendException? _sendFailure;
+
   CommunityGroup get _group {
     final groups = widget.zone.groups;
     return groups.firstWhere((g) => g.id == _groupId, orElse: () => groups.first);
@@ -57,7 +60,13 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
   Future<void> _send() async {
     final text = _text.text;
     if (ChatText.normalize(text) == null || !await _ensureRules()) return;
-    await ref.read(chatRepositoryProvider).send(_group.id, text);
+    try {
+      await ref.read(chatRepositoryProvider).send(_group.id, text);
+    } on ChatSendException catch (e) {
+      // Textul rămâne în câmp, cu motivul dedesubt.
+      if (mounted) setState(() => _sendFailure = e);
+      return;
+    }
     _text.clear();
   }
 
@@ -72,9 +81,13 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
       subtitle: share == null ? null : activitySubtitle(l10n, exercises: share.exercises, records: share.records),
     );
     if (!ok || share == null || title == null || !mounted || !await _ensureRules()) return;
-    await ref
-        .read(chatRepositoryProvider)
-        .shareWorkout(_group.id, title: title, exerciseCount: share.exercises, newRecords: share.records);
+    try {
+      await ref
+          .read(chatRepositoryProvider)
+          .shareWorkout(_group.id, title: title, exerciseCount: share.exercises, newRecords: share.records);
+    } on ChatSendException catch (e) {
+      if (mounted) setState(() => _sendFailure = e);
+    }
   }
 
   Future<void> _report(ChatItem item) async {
@@ -131,6 +144,12 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
     final text = _text.text;
     final normalized = ChatText.normalize(text);
     final tooLong = normalized == null && text.trim().isNotEmpty;
+    final failure = _sendFailure;
+    final note = tooLong
+        ? l10n.communityTooLong(ChatText.maxLength)
+        : failure == null
+        ? null
+        : sendFailureText(l10n, failure);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: ColoredBox(
@@ -178,15 +197,34 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
                         ),
                       ),
                       AsyncData(value: final list) => _ChatList(items: list, onReport: _report),
+                      AsyncError() => Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.pageTabs),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                l10n.communityLoadFailed,
+                                textAlign: TextAlign.center,
+                                style: AppTypography.small.withColor(p.text2),
+                              ),
+                              GhostLink(
+                                label: l10n.accountRetry,
+                                onPressed: () => ref.invalidate(chatItemsProvider(group.id)),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                       _ => const SizedBox.shrink(),
                     },
                   ),
-                  if (tooLong)
+                  if (note != null)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(AppSpacing.s16, 0, AppSpacing.s16, AppSpacing.s8),
                       child: Semantics(
                         liveRegion: true,
-                        child: InlineNote(icon: AppIcons.alert, text: l10n.communityTooLong(ChatText.maxLength)),
+                        child: InlineNote(icon: AppIcons.alert, text: note),
                       ),
                     ),
                   ChatComposer(
@@ -212,11 +250,20 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
   /// Sub această înălțime (practic doar cu tastatura deschisă), chatul trece în forma compactă.
   static const double _compactHeight = 480;
 
+  String _lastText = '';
+
   @override
   void initState() {
     super.initState();
-    // „Trimite” se activează / dezactivează după text.
-    _text.addListener(() => setState(() {}));
+    // „Trimite” se activează / dezactivează după text; un text nou șterge motivul refuzului.
+    _text.addListener(() {
+      setState(() {
+        if (_text.text != _lastText) _sendFailure = null;
+        _lastText = _text.text;
+      });
+    });
+    // Blocările făcute pe alt telefon (doar cu server).
+    unawaited(ref.read(communitySettingsProvider.notifier).syncWithServer());
   }
 }
 
@@ -377,9 +424,12 @@ class _ChatList extends ConsumerWidget {
         return KeyedSubtree(
           key: ValueKey(item.id),
           child: switch (item) {
-            ChatMessage(mine: true) => Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: ChatBubble.outgoing(text: item.text, time: time),
+            ChatMessage(mine: true) => Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                ChatBubble.outgoing(text: item.text, time: time),
+                if (item.hidden) const _HiddenNote(),
+              ],
             ),
             ChatMessage() => ChatBubble.incoming(
               author: item.author.name,
@@ -388,23 +438,54 @@ class _ChatList extends ConsumerWidget {
               text: item.text,
               onLongPress: () => onReport(item),
             ),
-            ActivityPost() => ActivityCard(
-              initials: item.mine ? l10n.communityYouInitials : item.author.initials,
-              title: activityTitle(l10n, item),
-              subtitle: activitySubtitle(l10n, exercises: item.exerciseCount, records: item.newRecords),
-              actionLabel: l10n.communityCheer(item.bravoCount),
-              actionSelected: item.bravoByMe,
-              actionSemanticLabel: item.mine
-                  ? null
-                  : item.bravoByMe
-                  ? l10n.communityBravoTake(item.author.firstName, item.bravoCount)
-                  : l10n.communityBravoGive(item.author.firstName, item.bravoCount),
-              onAction: item.mine ? null : () => unawaited(ref.read(chatRepositoryProvider).toggleBravo(item.id)),
-              onLongPress: item.mine ? null : () => onReport(item),
+            ActivityPost(mine: true, hidden: true) => Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [_activity(ref, l10n, item), const _HiddenNote()],
             ),
+            ActivityPost() => _activity(ref, l10n, item),
           },
         );
       },
+    );
+  }
+
+  Widget _activity(WidgetRef ref, AppLocalizations l10n, ActivityPost item) => ActivityCard(
+    initials: item.mine ? l10n.communityYouInitials : item.author.initials,
+    title: activityTitle(l10n, item),
+    subtitle: activitySubtitle(l10n, exercises: item.exerciseCount, records: item.newRecords),
+    actionLabel: l10n.communityCheer(item.bravoCount),
+    actionSelected: item.bravoByMe,
+    actionSemanticLabel: item.mine
+        ? null
+        : item.bravoByMe
+        ? l10n.communityBravoTake(item.author.firstName, item.bravoCount)
+        : l10n.communityBravoGive(item.author.firstName, item.bravoCount),
+    onAction: item.mine ? null : () => unawaited(ref.read(chatRepositoryProvider).toggleBravo(item.id)),
+    onLongPress: item.mine ? null : () => onReport(item),
+  );
+}
+
+/// Sub mesajul tău ascuns: „Ascuns până la verificare” și „Ce înseamnă?” (doar tu îl mai vezi).
+class _HiddenNote extends StatelessWidget {
+  const _HiddenNote();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AppIcon(AppIcons.shield, size: 14, color: p.text2),
+        const SizedBox(width: AppSpacing.s6),
+        Flexible(child: Text(l10n.communityHiddenPending, style: AppTypography.micro.withColor(p.text2))),
+        const SizedBox(width: AppSpacing.s8),
+        GhostLink(
+          label: l10n.communityHiddenWhat,
+          compact: true,
+          onPressed: () => unawaited(showHiddenExplained(context)),
+        ),
+      ],
     );
   }
 }

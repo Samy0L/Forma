@@ -28,6 +28,18 @@ String activityTitle(AppLocalizations l10n, ActivityPost post) => post.mine
 String activitySubtitle(AppLocalizations l10n, {required int exercises, required int records}) =>
     [l10n.communityExerciseCount(exercises), if (records > 0) l10n.communityRecordCount(records)].join(' · ');
 
+/// De ce n-a plecat mesajul (sub bara de scriere).
+String sendFailureText(AppLocalizations l10n, ChatSendException e) => switch (e.failure) {
+  ChatSendFailure.rateLimited => switch (e.retryAt) {
+    final at? => l10n.communitySendRateLimited(chatTime(l10n, at)),
+    null => l10n.communitySendRejected,
+  },
+  ChatSendFailure.linksNotAllowed => l10n.communitySendLinks,
+  ChatSendFailure.duplicate => l10n.communitySendDuplicate,
+  ChatSendFailure.network => l10n.communitySendNetwork,
+  ChatSendFailure.rejected => l10n.communitySendRejected,
+};
+
 String reportReasonLabel(AppLocalizations l10n, ReportReason reason) => switch (reason) {
   ReportReason.spam => l10n.communityReportSpam,
   ReportReason.harassment => l10n.communityReportHarassment,

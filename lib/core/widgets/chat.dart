@@ -19,14 +19,8 @@ class ChatAvatar extends StatelessWidget {
         width: 36,
         height: 36,
         alignment: Alignment.center,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: highlighted ? AppColors.volt : context.palette.track,
-        ),
-        child: Text(
-          initials,
-          style: AppTypography.inter(size: 13, weight: 700).withColor(AppColors.ink),
-        ),
+        decoration: BoxDecoration(shape: BoxShape.circle, color: highlighted ? AppColors.volt : context.palette.track),
+        child: Text(initials, style: AppTypography.inter(size: 13, weight: 700).withColor(AppColors.ink)),
       ),
     );
   }
@@ -51,20 +45,16 @@ class ChatBubble extends StatelessWidget {
     this.onLongPress,
   }) : _outgoing = false;
 
-  const ChatBubble.outgoing({
-    super.key,
-    required this.text,
-    required this.time,
-    this.onLongPress,
-  }) : author = null,
-       initials = null,
-       mentorLabel = null,
-       _outgoing = true;
+  const ChatBubble.outgoing({super.key, required this.text, required this.time, this.onLongPress})
+    : author = null,
+      initials = null,
+      mentorLabel = null,
+      _outgoing = true;
 
   final String? author;
   final String? initials;
 
-  /// Ex. „08:12”; la mesajele proprii, „08:24 · Văzut”.
+  /// Ex. „08:12” (în chatul de grup nu există „Văzut”).
   final String time;
   final String text;
 
@@ -209,10 +199,7 @@ class ActivityCard extends StatelessWidget {
                   width: 40,
                   height: 40,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.ink,
-                    borderRadius: AppRadii.circular(AppRadii.innerLarge),
-                  ),
+                  decoration: BoxDecoration(color: AppColors.ink, borderRadius: AppRadii.circular(AppRadii.innerLarge)),
                   child: const AppIcon(AppIcons.check, size: 20, color: AppColors.volt, strokeWidth: 2.2),
                 ),
                 const SizedBox(width: AppSpacing.s12),

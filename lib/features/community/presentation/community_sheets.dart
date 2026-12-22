@@ -327,6 +327,21 @@ Future<bool> showShareWorkoutSheet(
     ) ??
     false;
 
+/// „Ce înseamnă?”, sub mesajul tău ascuns: un moderator îl verifică; dacă respectă regulile,
+/// devine vizibil pentru toți.
+Future<void> showHiddenExplained(BuildContext context) => showAppBottomSheet<void>(
+  context: context,
+  builder: (context) {
+    final l10n = AppLocalizations.of(context);
+    return AppBottomSheet(
+      title: l10n.communityHiddenTitle,
+      subtitle: l10n.communityHiddenBody,
+      footer: PrimaryButton.centered(label: l10n.communityResetOk, onPressed: () => Navigator.of(context).pop()),
+      child: const SizedBox.shrink(),
+    );
+  },
+);
+
 /// O dată, după ce `community.json` s-a resetat.
 Future<void> showCommunityResetNotice(BuildContext context) => showAppBottomSheet<void>(
   context: context,

@@ -60,6 +60,29 @@ void main() {
     expect((await saved.load())?.step, CommunityStep.age);
   });
 
+  test('cu server: blocările vin de pe server, raportările de pe telefon nu mai sunt ținute minte', () async {
+    final c = start(const CommunitySettings(age: AgeAnswer.atLeast18, joined: true));
+    final controller = c.read(communitySettingsProvider.notifier);
+    await controller.block(CommunityTestData.radu);
+    await controller.report(CommunityTestData.seed(group, DateTime(2026, 12, 20, 10)).first, ReportReason.spam);
+    await controller.syncWithServer();
+    expect(c.read(communitySettingsProvider).blockedIds, {'radu'}, reason: 'fără server, lista de pe telefon rămâne');
+
+    final server = ProviderContainer(
+      overrides: [
+        communitySettingsRepositoryProvider.overrideWithValue(saved),
+        initialCommunitySettingsProvider.overrideWithValue(c.read(communitySettingsProvider)),
+        chatRepositoryProvider.overrideWithValue(_ServerBlocks([const BlockedMember(id: 'u-ioana', name: 'Ioana M.')])),
+      ],
+    );
+    addTearDown(server.dispose);
+    await server.read(communitySettingsProvider.notifier).syncWithServer();
+    final settings = server.read(communitySettingsProvider);
+    expect(settings.blocked, [const BlockedMember(id: 'u-ioana', name: 'Ioana M.')]);
+    expect(settings.reported, isEmpty);
+    expect((await saved.load())?.blocked, settings.blocked);
+  });
+
   test('pornește din setările citite de pe disc', () {
     const initial = CommunitySettings(age: AgeAnswer.under16);
     expect(start(initial).read(communitySettingsProvider).step, CommunityStep.closed);
@@ -137,4 +160,14 @@ class _FailingRepository implements CommunitySettingsRepository {
 
   @override
   Future<void> save(CommunitySettings settings) async => throw StateError('disc plin');
+}
+
+/// Un server care știe doar blocările.
+class _ServerBlocks extends InMemoryChatRepository {
+  _ServerBlocks(this.server);
+
+  final List<BlockedMember> server;
+
+  @override
+  Future<List<BlockedMember>?> blockedMembers() async => server;
 }

@@ -14,7 +14,11 @@ import '../data/community_settings_repository.dart';
 import '../domain/community.dart';
 import '../domain/community_settings.dart';
 
-final chatRepositoryProvider = Provider<ChatRepository>((ref) => InMemoryChatRepository(now: ref.read(clockProvider)));
+/// Cu server, chatul de pe server (cu Realtime); fără, cel din memorie, cu datele de test.
+final chatRepositoryProvider = Provider<ChatRepository>((ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return client == null ? InMemoryChatRepository(now: ref.read(clockProvider)) : SupabaseChatRepository(client);
+});
 
 /// Cu server, comunitatea din profil (`my_community`); fără, cea din datele de test.
 final communityDirectoryProvider = Provider<CommunityDirectory>((ref) {
@@ -114,6 +118,12 @@ class CommunitySettingsController extends Notifier<CommunitySettings> {
     await _guard('deblocarea', () => ref.read(chatRepositoryProvider).unblock(memberId));
   }
 
+  /// Cu server, preia blocările de pe server (la deschiderea chatului).
+  Future<void> syncWithServer() => _guard('blocările de pe server', () async {
+    final blocked = await ref.read(chatRepositoryProvider).blockedMembers();
+    if (blocked != null) await _set(state.withServerState(blocked));
+  });
+
   /// Mesajul dispare imediat pentru utilizator; raportarea se transmite apoi la moderare.
   Future<void> report(ChatItem item, ReportReason reason) async {
     if (item.mine) return;
@@ -138,8 +148,11 @@ final chatItemsProvider = StreamProvider.family<List<ChatItem>, String>(
   (ref, groupId) => ref.watch(chatRepositoryProvider).watch(groupId),
 );
 
-/// Ce vede utilizatorul în grup: fără oamenii blocați și fără mesajele raportate.
+/// Ce vede utilizatorul în grup: fără oamenii blocați și fără mesajele raportate. O eroare fără
+/// mesaje încă rămâne eroare și cât timp Riverpod reîncearcă singur (starea e atunci „loading”).
 final visibleChatProvider = Provider.family<AsyncValue<List<ChatItem>>, String>((ref, groupId) {
   final settings = ref.watch(communitySettingsProvider);
-  return ref.watch(chatItemsProvider(groupId)).whenData((items) => ChatFilter.visible(items, settings));
+  final items = ref.watch(chatItemsProvider(groupId));
+  if (items case AsyncValue(:final error?, :final stackTrace?, hasValue: false)) return AsyncError(error, stackTrace);
+  return items.whenData((items) => ChatFilter.visible(items, settings));
 });

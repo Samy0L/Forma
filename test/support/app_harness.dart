@@ -10,6 +10,7 @@ import 'package:forma/core/device/email_app.dart';
 import 'package:forma/core/device/file_saver.dart';
 import 'package:forma/features/account/data/account_repository.dart';
 import 'package:forma/features/account/data/locality_atlas_source.dart';
+import 'package:forma/features/community/data/chat_repository.dart';
 import 'package:forma/features/community/data/community_directory.dart';
 import 'package:forma/features/community/data/community_settings_repository.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
@@ -347,6 +348,9 @@ Future<ProviderContainer> pumpForma(
 
   /// `null`: comunitatea din datele de test (Cluj-Napoca, cu cele 3 grupuri).
   CommunityDirectory? communityDirectory,
+
+  /// `null`: chatul din memorie, cu conversația din design.
+  ChatRepository? chatRepository,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -399,6 +403,7 @@ Future<ProviderContainer> pumpForma(
       fileSaverProvider.overrideWithValue(fileSaver ?? FakeFileSaver()),
       localityAtlasProvider.overrideWithValue(localityAtlas ?? FakeLocalityAtlas()),
       if (communityDirectory != null) communityDirectoryProvider.overrideWithValue(communityDirectory),
+      if (chatRepository != null) chatRepositoryProvider.overrideWithValue(chatRepository),
     ],
   );
   addTearDown(container.dispose);

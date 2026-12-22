@@ -2991,6 +2991,40 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String communitySendRateLimited(String time) {
+    return 'You\'ve sent a lot of messages in the last hour. You can write again from $time.';
+  }
+
+  @override
+  String get communitySendLinks =>
+      'For the first 7 days after creating your account, messages can\'t contain links.';
+
+  @override
+  String get communitySendDuplicate =>
+      'You already sent the same message in the last 24 hours.';
+
+  @override
+  String get communitySendNetwork =>
+      'The message wasn\'t sent. Check your internet connection and try again.';
+
+  @override
+  String get communitySendRejected =>
+      'The message couldn\'t be sent. Try again.';
+
+  @override
+  String get communityHiddenPending => 'Hidden until reviewed';
+
+  @override
+  String get communityHiddenWhat => 'What does this mean?';
+
+  @override
+  String get communityHiddenTitle => 'Hidden message';
+
+  @override
+  String get communityHiddenBody =>
+      'A moderator is reviewing the message. If it follows the rules, it becomes visible to everyone.';
+
+  @override
   String get communityReportedAnnounce =>
       'The message was reported and is hidden for you.';
 

@@ -3015,6 +3015,40 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String communitySendRateLimited(String time) {
+    return 'Ai trimis multe mesaje în ultima oră. Poți scrie din nou de la $time.';
+  }
+
+  @override
+  String get communitySendLinks =>
+      'În primele 7 zile de la crearea contului, mesajele nu pot avea linkuri.';
+
+  @override
+  String get communitySendDuplicate =>
+      'Ai trimis deja același mesaj în ultimele 24 de ore.';
+
+  @override
+  String get communitySendNetwork =>
+      'Mesajul n-a plecat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get communitySendRejected =>
+      'Mesajul n-a putut fi trimis. Încearcă din nou.';
+
+  @override
+  String get communityHiddenPending => 'Ascuns până la verificare';
+
+  @override
+  String get communityHiddenWhat => 'Ce înseamnă?';
+
+  @override
+  String get communityHiddenTitle => 'Mesaj ascuns';
+
+  @override
+  String get communityHiddenBody =>
+      'Un moderator verifică mesajul. Dacă respectă regulile, devine vizibil pentru toți.';
+
+  @override
   String get communityReportedAnnounce =>
       'Mesajul a fost raportat și nu-ți mai apare.';
 

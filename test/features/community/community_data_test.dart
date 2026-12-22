@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import 'package:forma/core/storage/json_document_store.dart';
 import 'package:forma/features/community/data/chat_repository.dart';
 import 'package:forma/features/community/data/community_directory.dart';
@@ -81,6 +82,84 @@ void main() {
       });
       expect((zone.city, zone.district, zone.name), ('București', 'Sectorul 3', 'Sectorul 3'));
       expect(zone.groups, isEmpty);
+    });
+  });
+
+  group('SupabaseChatRepository (fără rețea)', () {
+    const me = 'aaaaaaaa-0000-0000-0000-000000000001';
+    const radu = 'aaaaaaaa-0000-0000-0000-000000000002';
+    final names = {radu: (name: 'Radu T.', avatar: 'silhouette-2')};
+
+    test('un mesaj text: autorul din nume, ora locală, ascuns doar dacă serverul spune', () {
+      final item = SupabaseChatRepository.itemFrom(
+        {
+          'id': 'm1',
+          'author_id': radu,
+          'kind': 'text',
+          'body': 'Salut',
+          'created_at': '2026-12-18T07:20:00+00:00',
+          'hidden': false,
+          'bravo_count': 0,
+          'bravo_by_me': false,
+        },
+        groupId: '7',
+        me: me,
+        names: names,
+      );
+      expect(item, isA<ChatMessage>().having((m) => m.text, 'text', 'Salut'));
+      expect((item.author.name, item.mine, item.hidden, item.groupId), ('Radu T.', false, false, '7'));
+      expect(item.sentAt, DateTime.utc(2026, 12, 18, 7, 20).toLocal());
+    });
+
+    test('cardul tău de antrenament, ascuns: „Bravo” și numerele vin de pe server', () {
+      final item = SupabaseChatRepository.itemFrom(
+        {
+          'id': 'm2',
+          'author_id': me,
+          'kind': 'workout',
+          'workout_title': 'Corp întreg A',
+          'exercise_count': 6,
+          'new_records': 2,
+          'created_at': '2026-12-18T07:31:00Z',
+          'hidden': true,
+          'bravo_count': 3,
+          'bravo_by_me': false,
+        },
+        groupId: '7',
+        me: me,
+        names: names,
+      );
+      expect(item, isA<ActivityPost>());
+      final post = item as ActivityPost;
+      expect((post.mine, post.hidden, post.author.name), (true, true, ''));
+      expect((post.workoutTitle, post.exerciseCount, post.newRecords, post.bravoCount), ('Corp întreg A', 6, 2, 3));
+    });
+
+    test('erorile anti-spam devin motive; limita orară vine cu ora de reluare', () {
+      PostgrestException error(String message, [Object? details]) =>
+          PostgrestException(message: message, code: '23514', details: details);
+      final limited = SupabaseChatRepository.sendFailure(error('community_rate_limited', '2026-12-18T08:12:00Z'));
+      expect(limited.failure, ChatSendFailure.rateLimited);
+      expect(limited.retryAt, DateTime.utc(2026, 12, 18, 8, 12).toLocal());
+      expect(
+        SupabaseChatRepository.sendFailure(error('community_links_not_allowed')).failure,
+        ChatSendFailure.linksNotAllowed,
+      );
+      expect(
+        SupabaseChatRepository.sendFailure(error('community_duplicate_message')).failure,
+        ChatSendFailure.duplicate,
+      );
+      expect(SupabaseChatRepository.sendFailure(error('new row violates policy')).failure, ChatSendFailure.rejected);
+    });
+
+    test('motivele raportării, ca pe server', () {
+      expect(ReportReason.values.map(SupabaseChatRepository.reasonWire), [
+        'spam',
+        'harassment',
+        'inappropriate',
+        'dangerous_advice',
+        'other',
+      ]);
     });
   });
 

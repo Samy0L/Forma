@@ -436,6 +436,41 @@ Se poate inversa ușor, dacă vrei varianta mai largă.
    - migrarea la schema 4 și răspunsul `my_community` (cu sectoarele);
    - regula de 30 de zile.
 
+#### D3. Chatul pe server
+
+1. **`SupabaseChatRepository` ia locul chatului din memorie** când aplicația are server. Chatul din memorie rămâne pentru varianta fără server și pentru teste.
+2. **De unde vin datele:**
+   - mesajele vin din `group_messages`, cele mai noi 100. Cele mai vechi vin într-un pas următor (notat în TODO);
+   - numele scurte („Radu T.”) vin din `community_profiles` și se țin minte cât e deschisă aplicația.
+3. **Schimbările vin prin Realtime:**
+   - abonarea e pe `messages`, filtrat pe grup, și pe `message_reactions`;
+   - la orice eveniment, lista se reîncarcă de pe server, ca blocările, raportările și ascunderile să rămână ale serverului;
+   - evenimentele apropiate dau o singură reîncărcare (250 ms);
+   - la (re)conectare se reîncarcă tot ce s-a pierdut între timp.
+4. **Refuzurile serverului apar sub bara de scriere, iar textul rămâne în câmp:**
+   - „Ai trimis multe mesaje în ultima oră. Poți scrie din nou de la 10:12.”;
+   - „În primele 7 zile de la crearea contului, mesajele nu pot avea linkuri.”;
+   - „Ai trimis deja același mesaj în ultimele 24 de ore.”;
+   - „Mesajul n-a plecat…”, fără internet.
+
+   Un text nou șterge motivul vechi.
+5. **Mesajul tău ascuns** (filtrul de cuvinte sau 3 raportări):
+   - sub el apar „Ascuns până la verificare” și „Ce înseamnă?”, o zonă de atingere de 44;
+   - foaia „Mesaj ascuns” spune că un moderator îl verifică și că, dacă respectă regulile, devine vizibil pentru toți;
+   - la fel și pentru cardul de antrenament.
+6. **Raportările, blocările și „Bravo” merg la server.**
+   - La deschiderea chatului, lista de blocări se ia de pe server, cu nume. Așa apar și blocările făcute pe alt telefon.
+   - Raportările ținute pe telefon se șterg atunci, pentru că serverul nu mai trimite mesajele raportate. Odată cu ele dispar și id-urile rămase din datele de test.
+   - Fără server, lista de pe telefon rămâne singura.
+7. **Grupul sau mesajele nu se încarcă:**
+   - apar mesajul și „Încearcă din nou”;
+   - eroarea rămâne pe ecran și cât timp Riverpod reîncearcă singur. Înainte, ecranul rămânea gol în acest timp.
+8. **Teste:**
+   - teste de ecran pentru refuzuri, mesajul ascuns și erorile de încărcare;
+   - teste fără rețea pentru citirea rândurilor de pe server, maparea erorilor, motivele raportării și preluarea blocărilor.
+
+   Testul cap-coadă prin REST și Realtime pe serverul local vine în sub-pasul E.
+
 ## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
 
 În planul aprobat, pasul 10 e „Comunitatea pe server”, inclusiv ștergerea automată, după cel mult 90 de zile, a mesajelor raportate aflate în moderare. Nu e nevoie de design nou: ecranele Comunității există din Etapa 4. Excepție poate face sugestia de localitate, vezi întrebarea 1.

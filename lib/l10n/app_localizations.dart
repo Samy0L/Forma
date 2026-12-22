@@ -4955,6 +4955,60 @@ abstract class AppLocalizations {
   /// **'Mesajul e prea lung: cel mult {max} de caractere.'**
   String communityTooLong(int max);
 
+  /// No description provided for @communitySendRateLimited.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai trimis multe mesaje în ultima oră. Poți scrie din nou de la {time}.'**
+  String communitySendRateLimited(String time);
+
+  /// No description provided for @communitySendLinks.
+  ///
+  /// In ro, this message translates to:
+  /// **'În primele 7 zile de la crearea contului, mesajele nu pot avea linkuri.'**
+  String get communitySendLinks;
+
+  /// No description provided for @communitySendDuplicate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai trimis deja același mesaj în ultimele 24 de ore.'**
+  String get communitySendDuplicate;
+
+  /// No description provided for @communitySendNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul n-a plecat. Verifică internetul și încearcă din nou.'**
+  String get communitySendNetwork;
+
+  /// No description provided for @communitySendRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul n-a putut fi trimis. Încearcă din nou.'**
+  String get communitySendRejected;
+
+  /// No description provided for @communityHiddenPending.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascuns până la verificare'**
+  String get communityHiddenPending;
+
+  /// No description provided for @communityHiddenWhat.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce înseamnă?'**
+  String get communityHiddenWhat;
+
+  /// No description provided for @communityHiddenTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj ascuns'**
+  String get communityHiddenTitle;
+
+  /// No description provided for @communityHiddenBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Un moderator verifică mesajul. Dacă respectă regulile, devine vizibil pentru toți.'**
+  String get communityHiddenBody;
+
   /// No description provided for @communityReportedAnnounce.
   ///
   /// In ro, this message translates to:

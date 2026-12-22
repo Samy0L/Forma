@@ -193,6 +193,12 @@ class CommunitySettings {
 
   CommunitySettings report(String itemId) => _copy(reported: {...reported, itemId});
 
+  /// Cu server: blocările sunt cele de pe server (de ex. de pe alt telefon), iar raportările de
+  /// pe telefon nu mai trebuie ținute minte, pentru că serverul nu mai trimite mesajele raportate.
+  /// Așa dispar și id-urile rămase din datele de test.
+  CommunitySettings withServerState(List<BlockedMember> serverBlocked) =>
+      _copy(blocked: List.unmodifiable(serverBlocked), reported: const {});
+
   CommunitySettings _copy({
     AgeAnswer? age,
     bool? joined,

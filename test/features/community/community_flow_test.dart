@@ -4,8 +4,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/account/presentation/locality_search_sheet.dart';
+import 'package:forma/features/community/data/chat_repository.dart';
 import 'package:forma/features/community/data/community_directory.dart';
 import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/domain/community.dart';
@@ -193,6 +195,21 @@ void main() {
       expect(find.text('Intră în grup'), findsOneWidget);
     });
 
+    testWidgets('eroare la încărcare (Riverpod reîncearcă singur): tot „Încearcă din nou”', (tester) async {
+      final directory = _FailingDirectory();
+      await pumpForma(
+        tester,
+        route: AppRoutes.community,
+        savedPlan: designSavedPlan(),
+        community: inChat,
+        communityDirectory: directory,
+      );
+      expect(find.textContaining('Nu am putut încărca grupul'), findsOneWidget);
+      directory.failing = false;
+      await tapVisible(tester, find.text('Încearcă din nou'));
+      expect(find.textContaining('Fabricii'), findsOneWidget);
+    });
+
     testWidgets('cu cont: „Schimbă localitatea” salvează în profil, cu limita de 30 de zile', (tester) async {
       final account = signedIn();
       await pumpForma(
@@ -297,6 +314,90 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Salut'), findsOneWidget, reason: 'doar în câmp');
       expect(find.byType(EditableText), findsOneWidget);
+    });
+
+    Future<void> type(WidgetTester tester, String text) async {
+      await tester.enterText(find.byType(EditableText), text);
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Trimite'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('mesajul refuzat de server: motivul sub bară, textul rămâne în câmp', (tester) async {
+      final chat = InMemoryChatRepository(
+        now: () => designNow,
+        rejects: (text) => switch (text) {
+          'multe' => ChatSendException(ChatSendFailure.rateLimited, DateTime(2026, 12, 18, 10, 12)),
+          'link' => const ChatSendException(ChatSendFailure.linksNotAllowed),
+          'iar' => const ChatSendException(ChatSendFailure.duplicate),
+          'fără net' => const ChatSendException(ChatSendFailure.network),
+          _ => null,
+        },
+      );
+      await pumpForma(
+        tester,
+        route: AppRoutes.community,
+        savedPlan: designSavedPlan(),
+        community: inChat,
+        chatRepository: chat,
+      );
+      await type(tester, 'multe');
+      expect(find.text('Ai trimis multe mesaje în ultima oră. Poți scrie din nou de la 10:12.'), findsOneWidget);
+      expect(find.text('multe'), findsOneWidget, reason: 'doar în câmp');
+
+      await type(tester, 'link');
+      expect(find.textContaining('Poți scrie din nou'), findsNothing, reason: 'un text nou șterge motivul vechi');
+      expect(find.text('În primele 7 zile de la crearea contului, mesajele nu pot avea linkuri.'), findsOneWidget);
+      await type(tester, 'iar');
+      expect(find.text('Ai trimis deja același mesaj în ultimele 24 de ore.'), findsOneWidget);
+      await type(tester, 'fără net');
+      expect(find.text('Mesajul n-a plecat. Verifică internetul și încearcă din nou.'), findsOneWidget);
+
+      await type(tester, 'Merge acum');
+      expect(find.textContaining('n-a plecat'), findsNothing);
+      expect(find.text('Merge acum'), findsOneWidget, reason: 'în conversație');
+    });
+
+    testWidgets('mesajul tău ascuns: „Ascuns până la verificare” și „Ce înseamnă?”', (tester) async {
+      final chat = InMemoryChatRepository(now: () => designNow, hides: (text) => text.contains('cuvânt'));
+      await pumpForma(
+        tester,
+        route: AppRoutes.community,
+        savedPlan: designSavedPlan(),
+        community: inChat,
+        chatRepository: chat,
+      );
+      expect(find.text('Ascuns până la verificare'), findsNothing);
+      await type(tester, 'un cuvânt filtrat');
+      expect(find.text('un cuvânt filtrat'), findsOneWidget);
+      expect(find.text('Ascuns până la verificare'), findsOneWidget);
+      final link = find.ancestor(of: find.text('Ce înseamnă?'), matching: find.byType(GhostLink));
+      expect(tester.getSize(link).height, greaterThanOrEqualTo(44));
+      await tester.tap(find.text('Ce înseamnă?'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Un moderator verifică mesajul. Dacă respectă regulile, devine vizibil pentru toți.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Am înțeles'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mesaj ascuns'.toUpperCase()), findsNothing);
+    });
+
+    testWidgets('mesajele nu se încarcă: mesajul și „Încearcă din nou”', (tester) async {
+      final chat = _FailingChat(now: () => designNow);
+      await pumpForma(
+        tester,
+        route: AppRoutes.community,
+        savedPlan: designSavedPlan(),
+        community: inChat,
+        chatRepository: chat,
+      );
+      expect(find.textContaining('Nu am putut încărca grupul'), findsOneWidget);
+      chat.failing = false;
+      await tester.tap(find.text('Încearcă din nou'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Fabricii'), findsOneWidget);
     });
 
     testWidgets('„Trimite” e dezactivat fără text', (tester) async {
@@ -427,4 +528,24 @@ void main() {
     expect(settings(c).resetNotice, isFalse);
     expect(find.text('Alege anul'), findsOneWidget);
   });
+}
+
+/// Mesajele nu se încarcă (de ex. fără internet) cât timp [failing].
+class _FailingChat extends InMemoryChatRepository {
+  _FailingChat({super.now});
+
+  bool failing = true;
+
+  @override
+  Stream<List<ChatItem>> watch(String groupId) =>
+      failing ? Stream.error(const ChatSendException(ChatSendFailure.network)) : super.watch(groupId);
+}
+
+/// Comunitatea nu se încarcă (de ex. fără internet) cât timp [failing].
+class _FailingDirectory implements CommunityDirectory {
+  bool failing = true;
+
+  @override
+  Future<CommunityZone?> mine() async =>
+      failing ? throw const ChatSendException(ChatSendFailure.network) : CommunityTestData.zone;
 }
