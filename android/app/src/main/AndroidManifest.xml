@@ -29,6 +29,11 @@
     <!-- Serverul (conturi, Comunitate, catalog). Flutter o pune implicit doar în debug;
          fără ea, versiunea release nu ar putea ajunge la server. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Antrenamentele în calendarul telefonului („Forma · Antrenament”), cerute doar când
+         utilizatorul pornește sincronizarea. Scrierea mută și șterge doar evenimentele Forma;
+         citirea dă doar orele ocupate (fără titluri), dacă e pornit „Sugerează zile libere”. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <application
         android:label="forma"
         android:name="${applicationName}"

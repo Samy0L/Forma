@@ -2003,6 +2003,12 @@ abstract class AppLocalizations {
   /// **'Antrenament în plus'**
   String get sessionExtra;
 
+  /// Titlul neutru al evenimentelor din calendarul telefonului (fără exerciții sau detalii de sănătate).
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma · Antrenament'**
+  String get calendarEventTitle;
+
   /// No description provided for @planTitle.
   ///
   /// In ro, this message translates to:

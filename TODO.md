@@ -4,8 +4,8 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
 
 ## De făcut pe Mac
 
-- [ ] **Textele permisiunilor iOS în engleză și română.** Acum `ios/Runner/Info.plist` are doar textele în română pentru `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSFaceIDUsageDescription` și `NSLocationWhenInUseUsageDescription` (ultimele două din Etapa 4). De adăugat din Xcode:
-  - `InfoPlist.strings` localizat pentru `en` și `ro` (Runner → Info.plist strings → Localize), cu toate cele patru chei;
+- [ ] **Textele permisiunilor iOS în engleză și română.** Acum `ios/Runner/Info.plist` are doar textele în română pentru `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSFaceIDUsageDescription` și `NSLocationWhenInUseUsageDescription` (ultimele două din Etapa 4), plus `NSCalendarsUsageDescription` și `NSCalendarsFullAccessUsageDescription` (Etapa 5, pasul 4). De adăugat din Xcode:
+  - `InfoPlist.strings` localizat pentru `en` și `ro` (Runner → Info.plist strings → Localize), cu toate cele șase chei;
   - `ro` în lista de localizări a proiectului (Project → Info → Localizations).
 - [ ] **Testarea fluxului pe iPhone**, cu camera reală:
   - dialogul de permisiune apare abia după ecranul cu explicația; după refuz, „Deschide Setările” duce în Setări, iar la revenire camera pornește singură;
@@ -27,6 +27,8 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
   - notificarea arată bine (titlu, text, cu aplicația deschisă și închisă): în build-ul de test, Profil → „Trimite notificarea pozelor acum”;
   - notificarea apare la 09:00 în ziua din „Următoarele poze” (de probat cu data telefonului mutată); după o sesiune nouă de poze, data se mută;
   - în Setări → Notificări → Forma apare doar după ce s-a cerut permisiunea (nu la pornire).
+
+- [ ] **Calendarul pe iPhone** (Etapa 5, pasul 4; după ecranele de la pasul 7): dialogul cere accesul complet (iOS 17+: „Full Access”); evenimentele „Forma · Antrenament” apar în calendarul ales (iCloud, Google adăugat în iOS), se mută la „Mută pe altă zi” și dispar la „Sari peste” și la „Oprește și șterge”; cu accesul retras din Setări, nimic nu se strică (starea „fără acces”).
 
 ## Prioritate mare
 
@@ -94,6 +96,12 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
   - cardul de pe Azi arată și pornește deja sesiunea din program (după „Sari peste”, miercuri poate veni sesiunea de luni: `WorkoutLaunch` primește ziua din plan a sesiunii); tabul Plan arată încă zilele din plan, fără mutări și sărituri;
   - antrenamentul în plus (`SessionKind.extra`) nu e în plan: Ghidat, Înlocuire („Permanent în plan” nu are sens) și rezumatul trebuie să-l primească direct;
   - „Pauză folosită · următoarea disponibilă din [data]” pe Azi (`TodaySummary.nextPauseFrom`) și ziua sărită din banda săptămânii (`WeekDayMark.skipped`).
+- [ ] **Etapa 5, pasul 7: ecranele calendarului.** Logica e gata din pasul 4 (`features/calendar/`): `CalendarController` (acces, calendare, `enable`, ora −/+, „Sugerează zile libere”, `stop`, `availabilityThisWeek`) și `MoveSuggestions` pentru „Mută pe altă zi” (zilele, starea lor din orele ocupate, „RECOMANDAT”). De făcut: `PermisiuneCalendar` înaintea dialogului, `SetariCalendar` (din Profil → Antrenament), stările „fără acces” / „calendarul nu mai există” cu „Deschide Setările”, textele zilelor din `MutaZi` („liber la 18:00”, „Ocupat 17:30–19:00 · liber dimineața”) din `DayAvailability`.
+- [ ] **Calendarul pe un telefon Android**: Google Calendar și calendarul local; evenimentele apar, se mută, dispar; ora schimbată mută toate evenimentele viitoare; „Resetează datele” le șterge; permisiunea retrasă din Setări.
+- [ ] **Calendarul: limitele de acum.**
+  - evenimentele se refac la pornirea aplicației și la orice schimbare de plan sau program; dacă aplicația nu e deschisă câteva săptămâni, calendarul nu se mai prelungește (rămân evenimentele puse până atunci);
+  - Forma ține minte id-urile evenimentelor în `calendar.json`: după o reinstalare (sau un `calendar.json` stricat), evenimentele vechi rămân în calendar și trebuie șterse de mână (Forma nu caută evenimente după titlu, ca să nu citească titlurile altor evenimente);
+  - ora e locală: la o călătorie în alt fus orar, evenimentele rămân la ora locului unde au fost puse.
 - [ ] **Programul flexibil e doar pe telefon** (`schedule.json`): la sincronizarea din pasul 8 de hotărât dacă mutările și săriturile merg pe server (seria le folosește pentru pauze).
 - [ ] **Profil**: ecranul nu are design; acum e temporar (în build-urile de test are „Resetează datele”).
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”).

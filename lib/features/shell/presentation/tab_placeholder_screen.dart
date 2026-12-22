@@ -11,6 +11,7 @@ import '../../../core/device/notification_permission.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../calendar/presentation/calendar_controller.dart';
 import '../../community/presentation/community_providers.dart';
 import '../../community/presentation/community_sheets.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
@@ -103,9 +104,10 @@ Future<void> sendPhotoNotificationNow(WidgetRef ref, AppLocalizations l10n) asyn
   }
 }
 
-/// Șterge planul salvat, programul săptămânii, istoricul, pozele (și cheia lor), setările Comunității și răspunsurile din onboarding,
+/// Oprește calendarul (și șterge evenimentele Forma din el), șterge planul salvat, programul săptămânii, istoricul, pozele (și cheia lor), setările Comunității și răspunsurile din onboarding,
 /// apoi revine la Bun venit.
 Future<void> resetAppData(BuildContext context, WidgetRef ref) async {
+  await ref.read(calendarProvider.notifier).reset();
   await ref.read(savedPlanProvider.notifier).clear();
   await ref.read(scheduleChangesProvider.notifier).clear();
   await ref.read(workoutHistoryProvider.notifier).clear();

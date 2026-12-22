@@ -1154,6 +1154,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionExtra => 'Extra workout';
 
   @override
+  String get calendarEventTitle => 'Forma · Workout';
+
+  @override
   String get planTitle => 'Your plan';
 
   @override

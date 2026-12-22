@@ -58,6 +58,10 @@ dependencies:
   supabase_flutter: ^2.18.5
   # Versiunea instalată, comparată cu versiunea minimă de pe server (actualizarea forțată).
   package_info_plus: ^10.2.2
+  # Antrenamentele în calendarul telefonului (Etapa 5): adaugă, mută și șterge doar evenimentele
+  # Forma; citește doar orele ocupate, cu bifa separată. Ales în locul lui device_calendar
+  # (neîntreținut din 2024). Folosit doar prin CalendarGateway (lib/features/calendar/data/).
+  device_calendar_plus: ^0.12.0
 
 dev_dependencies:
   flutter_test:

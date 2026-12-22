@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:path_provider/path_provider.dart';
 
 import '../core/storage/json_document_store.dart';
+import '../features/calendar/data/calendar_store_codec.dart';
+import '../features/calendar/data/calendar_store_repository.dart';
+import '../features/calendar/presentation/calendar_controller.dart';
 import '../features/community/data/community_settings_codec.dart';
 import '../features/community/data/community_settings_repository.dart';
 import '../features/community/domain/community_settings.dart';
@@ -84,6 +87,16 @@ class AppStorage {
     debugPrint('Forma: $issue');
   }
 
+  /// Setările calendarului și id-urile evenimentelor puse de Forma. Un `calendar.json` stricat
+  /// nu e anunțat ca „date pierdute”: sincronizarea se oprește (copia stricată rămâne), iar
+  /// evenimentele deja puse rămân în calendar.
+  late final JsonDocumentStore calendar = JsonDocumentStore(
+    directory: directory,
+    name: 'calendar',
+    schemaVersion: CalendarStoreCodec.schemaVersion,
+    onIssue: (issue) => debugPrint('Forma: $issue'),
+  );
+
   /// Pozele se citesc abia când e nevoie de ele (cheia din Keychain / Keystore nu întârzie pornirea).
   late final PhotoRepository photos = EncryptedPhotoRepository(
     directory: photosDirectory,
@@ -99,6 +112,8 @@ class AppStorage {
     final savedHistory = await historyRepository.load();
     final scheduleRepository = JsonScheduleChangesRepository(schedule);
     final savedSchedule = await scheduleRepository.load();
+    final calendarRepository = JsonCalendarStoreRepository(calendar);
+    final savedCalendar = await calendarRepository.load();
     final communityRepository = JsonCommunitySettingsRepository(community);
     var savedCommunity = await communityRepository.load();
     if (_communityReset) {
@@ -117,6 +132,8 @@ class AppStorage {
       initialWorkoutHistoryProvider.overrideWithValue(savedHistory ?? WorkoutHistory.empty),
       scheduleChangesRepositoryProvider.overrideWithValue(scheduleRepository),
       initialScheduleChangesProvider.overrideWithValue(savedSchedule),
+      calendarStoreRepositoryProvider.overrideWithValue(calendarRepository),
+      initialCalendarStoreProvider.overrideWithValue(savedCalendar),
       photoRepositoryProvider.overrideWithValue(photos),
       communitySettingsRepositoryProvider.overrideWithValue(communityRepository),
       initialCommunitySettingsProvider.overrideWithValue(savedCommunity ?? CommunitySettings.initial),

@@ -318,6 +318,7 @@
   "sessionPull": "Pull",
   "sessionMobility": "Mobility",
   "sessionExtra": "Extra workout",
+  "calendarEventTitle": "Forma · Workout",
   "planTitle": "Your plan",
   "planHeroTitle": "{split} · {count, plural, one{1 day} other{{count} days}}",
   "planGoalLose": "Fat loss",

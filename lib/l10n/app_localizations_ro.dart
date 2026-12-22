@@ -1159,6 +1159,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get sessionExtra => 'Antrenament în plus';
 
   @override
+  String get calendarEventTitle => 'Forma · Antrenament';
+
+  @override
   String get planTitle => 'Planul tău';
 
   @override

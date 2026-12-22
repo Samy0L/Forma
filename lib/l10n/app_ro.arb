@@ -708,6 +708,10 @@
   "sessionPull": "Tras",
   "sessionMobility": "Mobilitate",
   "sessionExtra": "Antrenament în plus",
+  "calendarEventTitle": "Forma · Antrenament",
+  "@calendarEventTitle": {
+    "description": "Titlul neutru al evenimentelor din calendarul telefonului (fără exerciții sau detalii de sănătate)."
+  },
   "planTitle": "Planul tău",
   "planHeroTitle": "{split} · {count, plural, one{1 zi} few{{count} zile} other{{count} de zile}}",
   "@planHeroTitle": {
