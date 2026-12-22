@@ -322,6 +322,32 @@ Se poate inversa ușor, dacă vrei varianta mai largă.
 9. **Până la B**, ștergerea unui cont ar lăsa mesajele lui pe server, fără autor. B schimbă asta, iar cele două migrări ajung pe forma-dev împreună.
 10. **Teste**: 117 teste pgTAP noi; toate cele 8 fișiere trec (259 de teste). Testele Flutter (963) și `flutter analyze` sunt neschimbate și verzi.
 
+#### B. Ștergerea contului și cele 90 de zile (migrarea `20261222190000_community_deletion_retention.sql`, doar local)
+
+1. **Triggerul pe `auth.users`** se aplică la orice ștergere de cont: din aplicație (`delete_my_account`) sau din consolă.
+2. **Ce se șterge:**
+   - mesajele fără raportare deschisă (și cele cu raportările deja închise);
+   - cardurile de antrenament, cu „Bravo” primite;
+   - „Bravo” date;
+   - blocările lui și ale altora față de el.
+3. **Ce rămâne:**
+   - mesajele cu raportare deschisă, ascunse pentru toți și fără autor, până la prima raportare + 90 de zile (`retain_until`); unde termenul a trecut deja, mesajul se șterge pe loc;
+   - raportările făcute de el, fără numele lui.
+4. **La închiderea cazului** (când nu mai rămâne nicio raportare deschisă):
+   - mesajul unui cont șters se șterge pe loc;
+   - la un cont activ, dacă toate raportările au fost respinse, mesajul devine din nou vizibil;
+   - decizia „removed” îl lasă ascuns. Ce mai face „removed” (ștergerea, cu rând în jurnal) hotărâm la pasul 13, cu panoul.
+5. **Jobul zilnic** `forma-purge-moderation` (pg_cron, 03:17 UTC) șterge mesajele păstrate al căror termen a trecut. Migrarea pornește extensia `pg_cron`, pe forma-dev la fel.
+6. **Exportul** primește:
+   - categoria de vârstă de azi și data schimbării localității;
+   - partea „community”:
+     - mesajele (textul sau cardul, grupul, ora, dacă e ascuns);
+     - „Bravo” date (doar ora);
+     - raportările (motivul, ora, starea, fără textul mesajului raportat, care e al altcuiva);
+     - blocările (numele afișat și data).
+   - Fără id-uri interne.
+7. **Teste**: 35 de teste pgTAP noi; toate cele 9 fișiere trec (294 de teste), și după un `db reset` de la zero.
+
 ## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
 
 În planul aprobat, pasul 10 e „Comunitatea pe server”, inclusiv ștergerea automată, după cel mult 90 de zile, a mesajelor raportate aflate în moderare. Nu e nevoie de design nou: ecranele Comunității există din Etapa 4. Excepție poate face sugestia de localitate, vezi întrebarea 1.
