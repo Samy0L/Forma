@@ -12,9 +12,11 @@ import '../data/chat_repository.dart';
 import '../data/community_directory.dart';
 import '../data/community_settings_repository.dart';
 import '../data/group_request_repository.dart';
+import '../data/moderation_repository.dart';
 import '../domain/community.dart';
 import '../domain/community_settings.dart';
 import '../domain/group_request.dart';
+import '../domain/moderation.dart';
 
 /// Cu server, chatul de pe server (cu Realtime); fără, cel din memorie, cu datele de test.
 final chatRepositoryProvider = Provider<ChatRepository>((ref) {
@@ -218,6 +220,54 @@ class GroupRequestActions {
     _ref
       ..invalidate(groupRequestProvider)
       ..invalidate(communityZoneProvider);
+  }
+}
+
+final moderationRepositoryProvider = Provider<ModerationRepository>((ref) {
+  final client = ref.watch(supabaseClientProvider);
+  return client == null ? InMemoryModerationRepository() : SupabaseModerationRepository(client);
+});
+
+/// Zonele moderate de utilizator și câte mesaje așteaptă o decizie. `null` pentru cine nu e moderator
+/// local (sau fără cont confirmat, sub 16 ani). Rolul depinde de localitate și vârstă: se reîncarcă
+/// după schimbarea lor.
+final moderationSummaryProvider = FutureProvider<ModerationSummary?>((ref) async {
+  if (!ref.watch(communitySettingsProvider.select((s) => s.age.allowsCommunity))) return null;
+  final confirmed = ref.watch(accountUserProvider.select((user) => user.value?.emailConfirmed ?? false));
+  if (ref.watch(accountsAvailableProvider) && !confirmed) return null;
+  ref.watch(accountProfileProvider.select((p) => (p.value?.locality.siruta, p.value?.ageGroup)));
+  return ref.watch(moderationRepositoryProvider).mine();
+});
+
+/// Cele două liste din „Moderare”.
+final moderationCasesProvider = FutureProvider.family<List<ModerationCase>, ModerationView>(
+  (ref, view) => ref.watch(moderationRepositoryProvider).cases(view),
+);
+
+final moderationActionsProvider = Provider<ModerationActions>(ModerationActions.new);
+
+/// „Ascunde” și „Restabilește”; după fiecare (și după un refuz), listele și numărul se iau din nou.
+class ModerationActions {
+  ModerationActions(this._ref);
+
+  final Ref _ref;
+
+  ModerationRepository get _repository => _ref.read(moderationRepositoryProvider);
+
+  /// Aruncă [ModerationException].
+  Future<void> apply(ModerationCase item, ModerationAction action) async {
+    try {
+      switch (action) {
+        case ModerationAction.hide:
+          await _repository.hide(item.messageId);
+        case ModerationAction.restore:
+          await _repository.restore(item.messageId);
+      }
+    } finally {
+      _ref
+        ..invalidate(moderationCasesProvider)
+        ..invalidate(moderationSummaryProvider);
+    }
   }
 }
 
