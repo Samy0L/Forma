@@ -5585,6 +5585,144 @@ abstract class AppLocalizations {
   /// **'Lista nu s-a încărcat. Verifică internetul și încearcă din nou.'**
   String get localityError;
 
+  /// No description provided for @localityUseLocation.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosește locația aproximativă'**
+  String get localityUseLocation;
+
+  /// No description provided for @localityUseLocationDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Găsim localitățile din apropiere, pe telefon'**
+  String get localityUseLocationDetail;
+
+  /// No description provided for @localityLocating.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caut localitățile din apropiere…'**
+  String get localityLocating;
+
+  /// No description provided for @localityLocationWhy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ca să-ți propunem localitățile din apropiere, folosim o dată locația aproximativă a telefonului.'**
+  String get localityLocationWhy;
+
+  /// No description provided for @localityLocationPrivacy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calculul se face pe telefon. Coordonatele nu pleacă de pe telefon: în cont ajunge doar localitatea pe care o alegi.'**
+  String get localityLocationPrivacy;
+
+  /// No description provided for @localityLocationNotNow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu acum'**
+  String get localityLocationNotNow;
+
+  /// No description provided for @localityNearby.
+  ///
+  /// In ro, this message translates to:
+  /// **'Lângă tine'**
+  String get localityNearby;
+
+  /// No description provided for @localityLocationDenied.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acces la locație. Caută localitatea după nume.'**
+  String get localityLocationDenied;
+
+  /// No description provided for @localityLocationBlocked.
+  ///
+  /// In ro, this message translates to:
+  /// **'Locația e oprită pentru Forma. O poți porni din Setări sau poți căuta după nume.'**
+  String get localityLocationBlocked;
+
+  /// No description provided for @localityLocationServiceOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localizarea telefonului e oprită. Pornește-o din setările telefonului sau caută după nume.'**
+  String get localityLocationServiceOff;
+
+  /// No description provided for @localityLocationFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut afla locația. Încearcă din nou sau caută după nume.'**
+  String get localityLocationFailed;
+
+  /// No description provided for @profileDataSources.
+  ///
+  /// In ro, this message translates to:
+  /// **'Surse de date'**
+  String get profileDataSources;
+
+  /// No description provided for @profileDataSourcesValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'SIRUTA, Wikidata'**
+  String get profileDataSourcesValue;
+
+  /// No description provided for @dataSourcesTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Surse de date'**
+  String get dataSourcesTitle;
+
+  /// No description provided for @dataSourcesLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma folosește aceste date publice. Mulțumim celor care le întrețin.'**
+  String get dataSourcesLead;
+
+  /// No description provided for @dataSourcesLocalitiesLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Lista localităților'**
+  String get dataSourcesLocalitiesLabel;
+
+  /// No description provided for @dataSourcesSiruta.
+  ///
+  /// In ro, this message translates to:
+  /// **'INS, registrul SIRUTA 2025'**
+  String get dataSourcesSiruta;
+
+  /// No description provided for @dataSourcesCcBy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Licența CC BY 4.0'**
+  String get dataSourcesCcBy;
+
+  /// No description provided for @dataSourcesLocalitiesUse.
+  ///
+  /// In ro, this message translates to:
+  /// **'Numele localităților, comunelor, orașelor și județelor, la alegerea localității.'**
+  String get dataSourcesLocalitiesUse;
+
+  /// No description provided for @dataSourcesCoordinatesLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coordonatele localităților'**
+  String get dataSourcesCoordinatesLabel;
+
+  /// No description provided for @dataSourcesWikidata.
+  ///
+  /// In ro, this message translates to:
+  /// **'Wikidata'**
+  String get dataSourcesWikidata;
+
+  /// No description provided for @dataSourcesCc0.
+  ///
+  /// In ro, this message translates to:
+  /// **'Licența CC0 1.0 (domeniu public)'**
+  String get dataSourcesCc0;
+
+  /// No description provided for @dataSourcesCoordinatesUse.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosite doar pe telefon, la „Folosește locația aproximativă”.'**
+  String get dataSourcesCoordinatesUse;
+
   /// No description provided for @localityKindMunicipality.
   ///
   /// In ro, this message translates to:

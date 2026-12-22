@@ -3362,6 +3362,84 @@ class AppLocalizationsEn extends AppLocalizations {
       'The list didn\'t load. Check your connection and try again.';
 
   @override
+  String get localityUseLocation => 'Use approximate location';
+
+  @override
+  String get localityUseLocationDetail => 'We find nearby towns on your phone';
+
+  @override
+  String get localityLocating => 'Finding nearby towns…';
+
+  @override
+  String get localityLocationWhy =>
+      'To suggest nearby towns, we use your phone\'s approximate location once.';
+
+  @override
+  String get localityLocationPrivacy =>
+      'The calculation happens on your phone. Your coordinates never leave it: only the town you choose is saved to your account.';
+
+  @override
+  String get localityLocationNotNow => 'Not now';
+
+  @override
+  String get localityNearby => 'Near you';
+
+  @override
+  String get localityLocationDenied =>
+      'No location access. Search for your town by name.';
+
+  @override
+  String get localityLocationBlocked =>
+      'Location is off for Forma. Turn it on in Settings or search by name.';
+
+  @override
+  String get localityLocationServiceOff =>
+      'Your phone\'s location is off. Turn it on in the phone\'s settings or search by name.';
+
+  @override
+  String get localityLocationFailed =>
+      'We couldn\'t get your location. Try again or search by name.';
+
+  @override
+  String get profileDataSources => 'Data sources';
+
+  @override
+  String get profileDataSourcesValue => 'SIRUTA, Wikidata';
+
+  @override
+  String get dataSourcesTitle => 'Data sources';
+
+  @override
+  String get dataSourcesLead =>
+      'Forma uses these public datasets. Thank you to the people who maintain them.';
+
+  @override
+  String get dataSourcesLocalitiesLabel => 'List of towns';
+
+  @override
+  String get dataSourcesSiruta => 'INS, SIRUTA register 2025';
+
+  @override
+  String get dataSourcesCcBy => 'Licence CC BY 4.0';
+
+  @override
+  String get dataSourcesLocalitiesUse =>
+      'Names of towns, communes and counties, used when you choose your town.';
+
+  @override
+  String get dataSourcesCoordinatesLabel => 'Town coordinates';
+
+  @override
+  String get dataSourcesWikidata => 'Wikidata';
+
+  @override
+  String get dataSourcesCc0 => 'Licence CC0 1.0 (public domain)';
+
+  @override
+  String get dataSourcesCoordinatesUse =>
+      'Used only on your phone, for “Use approximate location”.';
+
+  @override
   String get localityKindMunicipality => 'Municipality';
 
   @override

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -35,8 +36,17 @@ class ZoneLookupException implements Exception {
   String toString() => 'ZoneLookupException($failure)';
 }
 
-/// Zona aproximativă a telefonului. Poziția e transformată în cod chiar aici: restul aplicației
-/// nu vede niciodată coordonatele.
+/// Poziția aproximativă a telefonului, doar în memorie: nu se salvează și nu pleacă de pe telefon.
+@immutable
+class ApproximatePosition {
+  const ApproximatePosition(this.latitude, this.longitude);
+
+  final double latitude;
+  final double longitude;
+}
+
+/// Locația aproximativă a telefonului. Restul aplicației primește fie codul de zonă (Comunitatea),
+/// fie poziția, folosită pe loc pentru localitățile din apropiere; coordonatele nu se păstrează.
 abstract interface class ApproximateLocation {
   Future<LocationAccess> check();
 
@@ -45,6 +55,9 @@ abstract interface class ApproximateLocation {
 
   /// Zona de acum; [ZoneLookupException] dacă nu se poate afla.
   Future<ZoneCode> currentZone();
+
+  /// Poziția de acum, aproximativă; [ZoneLookupException] dacă nu se poate afla.
+  Future<ApproximatePosition> currentPosition();
 
   /// Deschide setările aplicației. `false` dacă nu s-a putut.
   Future<bool> openSettings();
@@ -72,6 +85,12 @@ class DeviceApproximateLocation implements ApproximateLocation {
 
   @override
   Future<ZoneCode> currentZone() async {
+    final position = await currentPosition();
+    return ZoneCode.fromPosition(position.latitude, position.longitude);
+  }
+
+  @override
+  Future<ApproximatePosition> currentPosition() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       throw const ZoneLookupException(ZoneLookupFailure.serviceOff);
     }
@@ -86,7 +105,7 @@ class DeviceApproximateLocation implements ApproximateLocation {
       throw const ZoneLookupException(ZoneLookupFailure.serviceOff);
     }
     if (position == null) throw const ZoneLookupException(ZoneLookupFailure.unavailable);
-    return ZoneCode.fromPosition(position.latitude, position.longitude);
+    return ApproximatePosition(position.latitude, position.longitude);
   }
 
   @override

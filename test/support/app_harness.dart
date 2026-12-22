@@ -9,6 +9,7 @@ import 'package:forma/core/device/approximate_location.dart';
 import 'package:forma/core/device/email_app.dart';
 import 'package:forma/core/device/file_saver.dart';
 import 'package:forma/features/account/data/account_repository.dart';
+import 'package:forma/features/account/data/locality_atlas_source.dart';
 import 'package:forma/features/community/data/community_settings_repository.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
 import 'package:forma/features/community/domain/zone_code.dart';
@@ -48,6 +49,7 @@ import 'package:forma/features/workout/presentation/workout_history_controller.d
 import 'package:forma/features/workout/presentation/workout_screen.dart' show restNotificationsProvider;
 
 import 'fake_file_saver.dart';
+import 'fake_locality_atlas.dart';
 
 /// Ecranul din design (iPhone 14/15) și unul mic (iPhone SE de prima generație).
 const Size designScreen = Size(390, 844);
@@ -258,6 +260,9 @@ class FakeApproximateLocation implements ApproximateLocation {
 
   /// `null`: telefonul nu dă o poziție.
   ZoneCode? zone;
+
+  /// Poziția pentru localitățile din apropiere; `null`: telefonul nu dă o poziție.
+  ApproximatePosition? position = const ApproximatePosition(46.7712, 23.6236);
   ZoneLookupFailure failure = ZoneLookupFailure.unavailable;
   int requests = 0;
   int settingsOpened = 0;
@@ -273,6 +278,9 @@ class FakeApproximateLocation implements ApproximateLocation {
 
   @override
   Future<ZoneCode> currentZone() async => zone ?? (throw ZoneLookupException(failure));
+
+  @override
+  Future<ApproximatePosition> currentPosition() async => position ?? (throw ZoneLookupException(failure));
 
   @override
   Future<bool> openSettings() async {
@@ -343,6 +351,9 @@ Future<ProviderContainer> pumpForma(
 
   /// `null`: „Salvează ca” în memorie (niciodată dialogul adevărat).
   FileSaver? fileSaver,
+
+  /// `null`: câteva localități din jurul Clujului (fără fișierul întreg).
+  LocalityAtlas? localityAtlas,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -393,6 +404,7 @@ Future<ProviderContainer> pumpForma(
       healthSyncRepositoryProvider.overrideWithValue(healthSyncRepository),
       healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner)),
       fileSaverProvider.overrideWithValue(fileSaver ?? FakeFileSaver()),
+      localityAtlasProvider.overrideWithValue(localityAtlas ?? FakeLocalityAtlas()),
     ],
   );
   addTearDown(container.dispose);

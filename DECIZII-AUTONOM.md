@@ -348,6 +348,36 @@ Se poate inversa ușor, dacă vrei varianta mai largă.
    - Fără id-uri interne.
 7. **Teste**: 35 de teste pgTAP noi; toate cele 9 fișiere trec (294 de teste), și după un `db reset` de la zero.
 
+#### C. Localitățile din apropiere, pe telefon, și „Surse de date”
+
+1. **Fișierul cu localitățile** e `assets/data/localities.tsv`:
+   - 639 KB în aplicație, aproximativ 246 KB comprimat în pachet;
+   - județele, UAT-urile (comune, orașe, municipii) și 13.753 de localități, cu nume și coordonate;
+   - numele vin din SIRUTA, la fel ca pe server, iar coordonatele din Wikidata (CC0).
+   - Îl reface `tool/siruta/add_coordinates.py`, doar cu biblioteca standard Python, din migrarea cu datele SIRUTA și dintr-un CSV cerut de la serviciul SPARQL Wikidata. Comanda e în antetul scriptului.
+2. **Lipsesc 2 sate fără coordonate în Wikidata:** Calea Mare (29840) și Pătroaia-Vale (67210).
+   - Ele apar în căutarea după nume, dar nu printre „Lângă tine”.
+3. **Coduri cu mai multe puncte în Wikidata:** sunt 18.
+   - Scriptul păstrează punctul cel mai apropiat de punctul UAT-ului.
+   - De exemplu, Pielești (16070, Argeș) avea și un punct al satului cu același nume din Dolj, la 47 km.
+   - După alegere, nicio localitate nu e la mai mult de 30 km de UAT-ul ei și niciuna nu e în afara României. Scriptul verifică asta la fiecare rulare.
+4. **Sectoarele Bucureștiului** au în Wikidata aceleași coordonate (sectoarele 1, 3, 4, 5 și 6).
+   - Când cea mai apropiată localitate e în București, „Lângă tine” arată toate cele 6 sectoare, în ordine.
+   - Altfel, arată cele mai apropiate 5 localități (distanța în linie dreaptă).
+5. **Ce pleacă de pe telefon:**
+   - Coordonatele nu pleacă: telefonul calculează pe loc lista, iar fișierul se încarcă doar la prima apăsare pe rând.
+   - Serverul primește, ca până acum, doar codul localității alese.
+6. **Foaia de căutare a localității:**
+   - primul rând e „Folosește locația aproximativă”;
+   - înaintea dialogului sistemului apare explicația (de ce, ce rămâne pe telefon), cu „Continuă” și „Nu acum”, ca în Comunitate;
+   - cu permisiunea dată deja, lista apare direct;
+   - refuz, locația oprită din Setări (cu „Deschide Setările”), localizarea oprită sau fără poziție: câte un mesaj, iar căutarea după nume merge mai departe.
+   - Pe un ecran mic cu text mărit, lista se derulează în spațiul rămas sub câmp. Înainte, foaia ieșea din ecran cu aproape 80 px.
+7. **„Surse de date” în Profil** apare și fără cont.
+   - Conține sursa, licența și linkul pentru fiecare set: SIRUTA cu CC BY 4.0 și Wikidata cu CC0 1.0.
+   - E construit din componentele existente (rânduri cu link, notă).
+8. **Teste:** 7 teste unitare (formatul, fișierul real, distanța, cele mai apropiate, Bucureștiul) și 10 teste de ecran. Toată suita trece (980 de teste).
+
 ## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
 
 În planul aprobat, pasul 10 e „Comunitatea pe server”, inclusiv ștergerea automată, după cel mult 90 de zile, a mesajelor raportate aflate în moderare. Nu e nevoie de design nou: ecranele Comunității există din Etapa 4. Excepție poate face sugestia de localitate, vezi întrebarea 1.

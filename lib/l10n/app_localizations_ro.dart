@@ -3387,6 +3387,85 @@ class AppLocalizationsRo extends AppLocalizations {
       'Lista nu s-a încărcat. Verifică internetul și încearcă din nou.';
 
   @override
+  String get localityUseLocation => 'Folosește locația aproximativă';
+
+  @override
+  String get localityUseLocationDetail =>
+      'Găsim localitățile din apropiere, pe telefon';
+
+  @override
+  String get localityLocating => 'Caut localitățile din apropiere…';
+
+  @override
+  String get localityLocationWhy =>
+      'Ca să-ți propunem localitățile din apropiere, folosim o dată locația aproximativă a telefonului.';
+
+  @override
+  String get localityLocationPrivacy =>
+      'Calculul se face pe telefon. Coordonatele nu pleacă de pe telefon: în cont ajunge doar localitatea pe care o alegi.';
+
+  @override
+  String get localityLocationNotNow => 'Nu acum';
+
+  @override
+  String get localityNearby => 'Lângă tine';
+
+  @override
+  String get localityLocationDenied =>
+      'Fără acces la locație. Caută localitatea după nume.';
+
+  @override
+  String get localityLocationBlocked =>
+      'Locația e oprită pentru Forma. O poți porni din Setări sau poți căuta după nume.';
+
+  @override
+  String get localityLocationServiceOff =>
+      'Localizarea telefonului e oprită. Pornește-o din setările telefonului sau caută după nume.';
+
+  @override
+  String get localityLocationFailed =>
+      'Nu am putut afla locația. Încearcă din nou sau caută după nume.';
+
+  @override
+  String get profileDataSources => 'Surse de date';
+
+  @override
+  String get profileDataSourcesValue => 'SIRUTA, Wikidata';
+
+  @override
+  String get dataSourcesTitle => 'Surse de date';
+
+  @override
+  String get dataSourcesLead =>
+      'Forma folosește aceste date publice. Mulțumim celor care le întrețin.';
+
+  @override
+  String get dataSourcesLocalitiesLabel => 'Lista localităților';
+
+  @override
+  String get dataSourcesSiruta => 'INS, registrul SIRUTA 2025';
+
+  @override
+  String get dataSourcesCcBy => 'Licența CC BY 4.0';
+
+  @override
+  String get dataSourcesLocalitiesUse =>
+      'Numele localităților, comunelor, orașelor și județelor, la alegerea localității.';
+
+  @override
+  String get dataSourcesCoordinatesLabel => 'Coordonatele localităților';
+
+  @override
+  String get dataSourcesWikidata => 'Wikidata';
+
+  @override
+  String get dataSourcesCc0 => 'Licența CC0 1.0 (domeniu public)';
+
+  @override
+  String get dataSourcesCoordinatesUse =>
+      'Folosite doar pe telefon, la „Folosește locația aproximativă”.';
+
+  @override
   String get localityKindMunicipality => 'Municipiu';
 
   @override

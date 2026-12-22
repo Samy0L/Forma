@@ -28,6 +28,7 @@ import '../features/photos/presentation/comparator_screen.dart';
 import '../features/plan/presentation/plan_screen.dart';
 import '../features/profile/presentation/avatar_screen.dart';
 import '../features/profile/presentation/delete_account_screen.dart';
+import '../features/profile/presentation/data_sources_screen.dart';
 import '../features/profile/presentation/export_data_screen.dart';
 import '../features/profile/presentation/personal_data_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
@@ -175,6 +176,9 @@ abstract final class AppRoutes {
   /// „Exportă datele mele” din Profil › Confidențialitate.
   static const String profileExport = '/profile/export';
 
+  /// „Surse de date” din Profil › Confidențialitate (și fără cont).
+  static const String profileDataSources = '/profile/data-sources';
+
   static bool needsAccount(String path) =>
       path == profileAvatar ||
       path == profilePersonal ||
@@ -315,6 +319,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.profileConsents, builder: (context, state) => const ConsentsScreen(manage: true)),
       GoRoute(path: AppRoutes.profileDeleteAccount, builder: (context, state) => const DeleteAccountScreen()),
       GoRoute(path: AppRoutes.profileExport, builder: (context, state) => const ExportDataScreen()),
+      GoRoute(path: AppRoutes.profileDataSources, builder: (context, state) => const DataSourcesScreen()),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
   );

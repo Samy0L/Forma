@@ -167,6 +167,12 @@ class ProfileScreen extends ConsumerWidget {
           trailing: chevron,
           onTap: () => unawaited(_correctAge(context, ref)),
         ),
+      _ProfileRow(
+        label: l10n.profileDataSources,
+        value: l10n.profileDataSourcesValue,
+        trailing: chevron,
+        onTap: () => context.push(AppRoutes.profileDataSources),
+      ),
     ];
 
     final debug = kDebugMode && ref.watch(debugToolsEnabledProvider);
