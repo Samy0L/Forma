@@ -130,7 +130,7 @@ void main() {
     await tester.tap(find.text('Florești'));
     await tester.pumpAndSettle();
     expect(account.profile.locality.name, 'Florești');
-    expect(find.text('Florești · membru din decembrie 2026'), findsOneWidget);
+    expect(find.text('Florești · membru din decembrie 2026', skipOffstage: false), findsOneWidget);
   });
 
   testWidgets('datele personale: numele și telefonul, cu validare', (tester) async {
@@ -157,7 +157,7 @@ void main() {
     expect(account.profile.firstName, 'Maria');
     expect(account.profile.lastName, isNull);
     expect(account.profile.phone, isNull);
-    expect(find.text('MARIA'), findsOneWidget);
+    expect(find.text('MARIA', skipOffstage: false), findsOneWidget);
   });
 
   testWidgets('acordurile: Termenii rămân, celelalte se schimbă', (tester) async {

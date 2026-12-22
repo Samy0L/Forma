@@ -4439,4 +4439,68 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get deleteAccountDoneOk => 'Am înțeles';
+
+  @override
+  String get profileExportData => 'Exportă datele mele';
+
+  @override
+  String get profileExportDataValue => 'Fișier JSON';
+
+  @override
+  String get exportTitle => 'Exportă datele mele';
+
+  @override
+  String get exportLead =>
+      'Un fișier JSON cu datele tale din cont și de pe acest telefon. Îl poți deschide cu orice editor de text.';
+
+  @override
+  String get exportAccountLabel => 'Din cont';
+
+  @override
+  String get exportAccountProfile =>
+      'Profilul: numele, emailul, telefonul, localitatea, avatarul și data înscrierii';
+
+  @override
+  String get exportAccountConsents =>
+      'Jurnalul acordurilor: ce ai acceptat sau retras, cu versiunea documentului și data';
+
+  @override
+  String get exportAccountHealth =>
+      'Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate';
+
+  @override
+  String get exportPhoneLabel => 'De pe acest telefon';
+
+  @override
+  String get exportPhoneData =>
+      'Planul, programul și istoricul antrenamentelor';
+
+  @override
+  String get exportPhotosNote =>
+      'Pozele de progres nu sunt în cont, deci nu intră în fișier.';
+
+  @override
+  String get exportPersonalNote =>
+      'Fișierul conține date personale: păstrează-l într-un loc sigur și trimite-l doar cui ai încredere.';
+
+  @override
+  String get exportDownload => 'Descarcă fișierul';
+
+  @override
+  String get exportBusy => 'Se pregătește fișierul…';
+
+  @override
+  String exportSaved(String fileName) {
+    return 'Am salvat $fileName.';
+  }
+
+  @override
+  String get exportNotCreated => 'Fișierul nu s-a creat.';
+
+  @override
+  String get exportSaveFailed =>
+      'Fișierul nu s-a putut salva. Încearcă din nou.';
+
+  @override
+  String get deleteAccountExportFirst => 'Exportă-ți întâi datele';
 }

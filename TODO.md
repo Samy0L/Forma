@@ -20,6 +20,7 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
   - în comutatorul de aplicații pozele sunt acoperite (siluetele), iar după revenirea din fundal Face ID apare din nou;
   - un iPhone fără cod: pozele se deschid, cu nota „Pune o blocare pe telefon…”;
   - folderul `Application Support/photos/` exclus din backup-ul iCloud (`isExcludedFromBackup`, cod nativ mic). Copiile din backup oricum nu pot fi deschise (cheia e `first_unlock_this_device`, nu trece pe alt telefon), dar ocupă loc și ar reveni ca fișiere ilizibile după o restaurare.
+- [ ] **„Exportă datele mele” pe iOS**: „Descarcă fișierul” deschide „Salvează în Fișiere” (`file_picker`, iOS 14+; proiectul cere 15). De verificat pe un iPhone: fișierul ajunge în Fișiere și se deschide.
 - [ ] **Permisiunile din `ios/Podfile`** (fișierul apare la primul build pe Mac): `permission_handler` cere permisiunile folosite în `GCC_PREPROCESSOR_DEFINITIONS`, altfel pe iOS dialogul nu apare și starea e mereu „refuzată”. De adăugat `PERMISSION_CAMERA=1` și `PERMISSION_NOTIFICATIONS=1` (și `PERMISSION_LOCATION_WHENINUSE=1` pentru Comunitate). Vezi README-ul `permission_handler`, secțiunea iOS.
 - [ ] **Reminderul pentru poze pe iPhone** (Etapa 4, pasul 6):
   - explicația apare după „Salvează și începe”, apoi dialogul sistemului; după „Nu acum”, Comparatorul arată „Notificări oprite”, iar „Pornește notificările” cere dialogul;

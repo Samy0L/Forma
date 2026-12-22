@@ -227,6 +227,32 @@ Plan aprobat, cu variantele recomandate:
     - refuzul: fără cuvânt sau cu alt cuvânt; parola greșită; eroare de server, cu bifa pusă, după care nimic nu s-a atins;
     - 320×568 la text 1.3, în ro și en.
 
+**C. „Exportă datele mele”** (Profil › Confidențialitate, ruta `/profile/export`; și linkul „Exportă-ți întâi datele” de pe „Șterge contul”)
+
+1. **Pachetul `file_picker` 13.6.3** (aprobat). Folosește doar `FilePicker.saveFile`, adică „Salvează ca” al sistemului:
+   - pe Android: „Creează document”, fără permisiuni noi (pachetul adaugă doar `<queries>` pentru dialog);
+   - pe iOS: „Salvează în Fișiere”, de verificat pe Mac (în TODO).
+
+   Salvarea trece printr-un `FileSaver` (`core/device/file_saver.dart`), ca testele să nu deschidă niciodată dialogul adevărat.
+2. **Fișierul** `forma-export-AAAA-LL-ZZ.json` (data de pe telefon), JSON indentat, UTF-8:
+   - `format`, `version: 1`, `exported_at`;
+   - **`account`**: exact ce întoarce `export_my_data()`;
+   - **`phone`**: planul, programul și istoricul de pe telefon, cu `schema_version`, plus `progress_photos_included: false`.
+
+   Logica e pură (`sync/domain/data_export.dart`) și are teste unitare.
+3. **Fără datele din cont** (de ex. fără internet) fișierul nu se face, ca să nu pară complet un export pe jumătate. Apare eroarea „Fișierul nu s-a creat.” și se poate încerca din nou.
+4. **Dialogul închis fără salvare**: niciun mesaj. Salvat: „Am salvat forma-export-….json.”
+5. **Rândul „Exportă datele mele”** apare doar cu cont; ruta e închisă fără cont.
+6. **Testele** (`export_data_test.dart`, 8, și `data_export_test.dart`, 3):
+   - conținutul ecranului;
+   - salvarea, cu numele, tipul și cele două secțiuni, fără poze;
+   - anularea;
+   - eroarea serverului, apoi o nouă încercare;
+   - eroarea la salvare;
+   - fără cont;
+   - 320×568 la text 1.3, în ro și en.
+7. **Două teste mai vechi din Profil** căutau antetul după derulare. Lista e acum mai lungă, deci antetul iese din ecran: le-am pus `skipOffstage: false`. Comportamentul nu s-a schimbat.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.

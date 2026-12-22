@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/device/approximate_location.dart';
 import 'package:forma/core/device/email_app.dart';
+import 'package:forma/core/device/file_saver.dart';
 import 'package:forma/features/account/data/account_repository.dart';
 import 'package:forma/features/community/data/community_settings_repository.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
@@ -45,6 +46,8 @@ import 'package:forma/features/workout/data/workout_history_repository.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
 import 'package:forma/features/workout/presentation/workout_history_controller.dart';
 import 'package:forma/features/workout/presentation/workout_screen.dart' show restNotificationsProvider;
+
+import 'fake_file_saver.dart';
 
 /// Ecranul din design (iPhone 14/15) și unul mic (iPhone SE de prima generație).
 const Size designScreen = Size(390, 844);
@@ -337,6 +340,9 @@ Future<ProviderContainer> pumpForma(
 
   /// Contul de care sunt legate datele de pe telefon (`null`: de niciunul).
   String? healthSyncOwner,
+
+  /// `null`: „Salvează ca” în memorie (niciodată dialogul adevărat).
+  FileSaver? fileSaver,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -386,6 +392,7 @@ Future<ProviderContainer> pumpForma(
       if (calendarGateway != null) calendarGatewayProvider.overrideWithValue(calendarGateway),
       healthSyncRepositoryProvider.overrideWithValue(healthSyncRepository),
       healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner)),
+      fileSaverProvider.overrideWithValue(fileSaver ?? FakeFileSaver()),
     ],
   );
   addTearDown(container.dispose);

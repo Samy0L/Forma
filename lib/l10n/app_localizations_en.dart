@@ -4408,4 +4408,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountDoneOk => 'Got it';
+
+  @override
+  String get profileExportData => 'Export my data';
+
+  @override
+  String get profileExportDataValue => 'JSON file';
+
+  @override
+  String get exportTitle => 'Export my data';
+
+  @override
+  String get exportLead =>
+      'A JSON file with your data from your account and from this phone. Any text editor can open it.';
+
+  @override
+  String get exportAccountLabel => 'From your account';
+
+  @override
+  String get exportAccountProfile =>
+      'Your profile: name, email, phone, locality, avatar and the date you joined';
+
+  @override
+  String get exportAccountConsents =>
+      'Your consent log: what you accepted or withdrew, with the document version and date';
+
+  @override
+  String get exportAccountHealth =>
+      'The synced plan, schedule and workouts, if you allowed health data';
+
+  @override
+  String get exportPhoneLabel => 'From this phone';
+
+  @override
+  String get exportPhoneData => 'The plan, schedule and workout history';
+
+  @override
+  String get exportPhotosNote =>
+      'Progress photos aren\'t in your account, so they\'re not in the file.';
+
+  @override
+  String get exportPersonalNote =>
+      'The file contains personal data: keep it somewhere safe and only share it with people you trust.';
+
+  @override
+  String get exportDownload => 'Download the file';
+
+  @override
+  String get exportBusy => 'Preparing the file…';
+
+  @override
+  String exportSaved(String fileName) {
+    return 'Saved $fileName.';
+  }
+
+  @override
+  String get exportNotCreated => 'The file wasn\'t created.';
+
+  @override
+  String get exportSaveFailed => 'The file couldn\'t be saved. Try again.';
+
+  @override
+  String get deleteAccountExportFirst => 'Export your data first';
 }

@@ -1617,5 +1617,30 @@
   "deleteAccountDoneTitle": "Your account was deleted",
   "deleteAccountCalendarFailed": "The Forma events couldn't be removed from your calendar. Delete them in your Calendar app.",
   "deleteAccountLocalFailed": "Some data on this phone couldn't be deleted. To remove it, uninstall the app.",
-  "deleteAccountDoneOk": "Got it"
+  "deleteAccountDoneOk": "Got it",
+  "profileExportData": "Export my data",
+  "profileExportDataValue": "JSON file",
+  "exportTitle": "Export my data",
+  "exportLead": "A JSON file with your data from your account and from this phone. Any text editor can open it.",
+  "exportAccountLabel": "From your account",
+  "exportAccountProfile": "Your profile: name, email, phone, locality, avatar and the date you joined",
+  "exportAccountConsents": "Your consent log: what you accepted or withdrew, with the document version and date",
+  "exportAccountHealth": "The synced plan, schedule and workouts, if you allowed health data",
+  "exportPhoneLabel": "From this phone",
+  "exportPhoneData": "The plan, schedule and workout history",
+  "exportPhotosNote": "Progress photos aren't in your account, so they're not in the file.",
+  "exportPersonalNote": "The file contains personal data: keep it somewhere safe and only share it with people you trust.",
+  "exportDownload": "Download the file",
+  "exportBusy": "Preparing the file…",
+  "exportSaved": "Saved {fileName}.",
+  "@exportSaved": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "exportNotCreated": "The file wasn't created.",
+  "exportSaveFailed": "The file couldn't be saved. Try again.",
+  "deleteAccountExportFirst": "Export your data first"
 }

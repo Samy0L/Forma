@@ -153,6 +153,13 @@ class ProfileScreen extends ConsumerWidget {
           trailing: chevron,
           onTap: () => context.push(AppRoutes.profileConsents),
         ),
+      if (user != null)
+        _ProfileRow(
+          label: l10n.profileExportData,
+          value: l10n.profileExportDataValue,
+          trailing: chevron,
+          onTap: () => context.push(AppRoutes.profileExport),
+        ),
       if (canCorrectAge)
         _ProfileRow(
           label: l10n.communityCorrectAge,

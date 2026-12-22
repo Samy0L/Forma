@@ -2586,5 +2586,30 @@
   "deleteAccountDoneTitle": "Contul a fost șters",
   "deleteAccountCalendarFailed": "Evenimentele Forma nu s-au putut șterge din calendar. Șterge-le din aplicația Calendar.",
   "deleteAccountLocalFailed": "Unele date de pe telefon nu s-au putut șterge. Ca să le ștergi, dezinstalează aplicația.",
-  "deleteAccountDoneOk": "Am înțeles"
+  "deleteAccountDoneOk": "Am înțeles",
+  "profileExportData": "Exportă datele mele",
+  "profileExportDataValue": "Fișier JSON",
+  "exportTitle": "Exportă datele mele",
+  "exportLead": "Un fișier JSON cu datele tale din cont și de pe acest telefon. Îl poți deschide cu orice editor de text.",
+  "exportAccountLabel": "Din cont",
+  "exportAccountProfile": "Profilul: numele, emailul, telefonul, localitatea, avatarul și data înscrierii",
+  "exportAccountConsents": "Jurnalul acordurilor: ce ai acceptat sau retras, cu versiunea documentului și data",
+  "exportAccountHealth": "Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate",
+  "exportPhoneLabel": "De pe acest telefon",
+  "exportPhoneData": "Planul, programul și istoricul antrenamentelor",
+  "exportPhotosNote": "Pozele de progres nu sunt în cont, deci nu intră în fișier.",
+  "exportPersonalNote": "Fișierul conține date personale: păstrează-l într-un loc sigur și trimite-l doar cui ai încredere.",
+  "exportDownload": "Descarcă fișierul",
+  "exportBusy": "Se pregătește fișierul…",
+  "exportSaved": "Am salvat {fileName}.",
+  "@exportSaved": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "exportNotCreated": "Fișierul nu s-a creat.",
+  "exportSaveFailed": "Fișierul nu s-a putut salva. Încearcă din nou.",
+  "deleteAccountExportFirst": "Exportă-ți întâi datele"
 }

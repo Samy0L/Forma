@@ -190,6 +190,12 @@ class _DeleteAccountScreenState extends ConsumerState<DeleteAccountScreen> {
         ScreenHeader(title: l10n.deleteAccountScreenTitle, onBack: _busy ? () {} : _close),
         const SizedBox(height: AppSpacing.s20),
         Text(l10n.deleteAccountLead, style: AppTypography.body.withColor(p.text2)),
+        const SizedBox(height: AppSpacing.s4),
+        GhostLink(
+          compact: true,
+          label: l10n.deleteAccountExportFirst,
+          onPressed: _busy ? null : () => context.push(AppRoutes.profileExport),
+        ),
         const SizedBox(height: AppSpacing.s24),
         SectionLabel(l10n.deleteAccountDeletedLabel),
         const SizedBox(height: AppSpacing.s12),

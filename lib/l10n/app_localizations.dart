@@ -7354,6 +7354,114 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Am înțeles'**
   String get deleteAccountDoneOk;
+
+  /// No description provided for @profileExportData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Exportă datele mele'**
+  String get profileExportData;
+
+  /// No description provided for @profileExportDataValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fișier JSON'**
+  String get profileExportDataValue;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Exportă datele mele'**
+  String get exportTitle;
+
+  /// No description provided for @exportLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Un fișier JSON cu datele tale din cont și de pe acest telefon. Îl poți deschide cu orice editor de text.'**
+  String get exportLead;
+
+  /// No description provided for @exportAccountLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din cont'**
+  String get exportAccountLabel;
+
+  /// No description provided for @exportAccountProfile.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profilul: numele, emailul, telefonul, localitatea, avatarul și data înscrierii'**
+  String get exportAccountProfile;
+
+  /// No description provided for @exportAccountConsents.
+  ///
+  /// In ro, this message translates to:
+  /// **'Jurnalul acordurilor: ce ai acceptat sau retras, cu versiunea documentului și data'**
+  String get exportAccountConsents;
+
+  /// No description provided for @exportAccountHealth.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate'**
+  String get exportAccountHealth;
+
+  /// No description provided for @exportPhoneLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'De pe acest telefon'**
+  String get exportPhoneLabel;
+
+  /// No description provided for @exportPhoneData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul și istoricul antrenamentelor'**
+  String get exportPhoneData;
+
+  /// No description provided for @exportPhotosNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de progres nu sunt în cont, deci nu intră în fișier.'**
+  String get exportPhotosNote;
+
+  /// No description provided for @exportPersonalNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fișierul conține date personale: păstrează-l într-un loc sigur și trimite-l doar cui ai încredere.'**
+  String get exportPersonalNote;
+
+  /// No description provided for @exportDownload.
+  ///
+  /// In ro, this message translates to:
+  /// **'Descarcă fișierul'**
+  String get exportDownload;
+
+  /// No description provided for @exportBusy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se pregătește fișierul…'**
+  String get exportBusy;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am salvat {fileName}.'**
+  String exportSaved(String fileName);
+
+  /// No description provided for @exportNotCreated.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fișierul nu s-a creat.'**
+  String get exportNotCreated;
+
+  /// No description provided for @exportSaveFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fișierul nu s-a putut salva. Încearcă din nou.'**
+  String get exportSaveFailed;
+
+  /// No description provided for @deleteAccountExportFirst.
+  ///
+  /// In ro, this message translates to:
+  /// **'Exportă-ți întâi datele'**
+  String get deleteAccountExportFirst;
 }
 
 class _AppLocalizationsDelegate
