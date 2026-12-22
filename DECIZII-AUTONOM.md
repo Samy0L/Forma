@@ -530,6 +530,11 @@ Se poate inversa ușor, dacă vrei varianta mai largă.
    - `20261222190000_community_deletion_retention.sql`: ștergerea contului în Comunitate, cele 90 de zile și exportul. Pornește `pg_cron`, cu un job zilnic la 03:17 UTC.
 
    După migrări, grupurile se creează din SQL Editor, de exemplu pentru Cluj-Napoca: `select * from private.create_groups_for(54984);`. Lista de cuvinte pornește goală; se completează cu `private.add_blocked_term('…')`.
+6. **Aplicate pe forma-dev pe 23.12.2026**, cu aprobarea ta. Simularea a arătat doar aceste două migrări, fără seed și fără roluri. Verificări după aplicare, doar cu citire:
+   - `pg_cron` 1.6.4 e activ, iar jobul `forma-purge-moderation` (`17 3 * * *`, `select private.purge_expired_moderation()`) e activ;
+   - publicația `supabase_realtime` conține `messages` și `message_reactions`;
+   - RLS e pornit pe toate tabelele noi din `public`: `groups`, `messages`, `message_reactions`, `message_reports`, `blocks`. `private.blocked_terms` nu are RLS, ca `private.audit_log` și `private.user_roles`. Rolurile `anon` și `authenticated` nu au acces la schema `private`, deci lista nu se poate citi prin API;
+   - pe forma-dev nu există încă grupuri: le creezi tu din SQL Editor (`private.create_groups_for`).
 
 ## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
 
