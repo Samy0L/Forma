@@ -2139,5 +2139,375 @@
   "personalSave": "Salvează",
   "consentsManageSave": "Salvează acordurile",
   "consentsTermsAccepted": "Acceptate la crearea contului. Le retragi doar ștergând contul.",
-  "consentsHealthOffNote": "Fără acord, datele de sănătate rămân doar pe acest telefon."
+  "consentsHealthOffNote": "Fără acord, datele de sănătate rămân doar pe acest telefon.",
+  "sessionOptionsMeta": "{day} · {length}",
+  "@sessionOptionsMeta": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionMoveTitle": "Mută pe altă zi",
+  "sessionMoveSubtitle": "Alegi o zi liberă din săptămâna asta.",
+  "sessionSkipTitle": "Sari peste",
+  "sessionSkipMovesTo": "{session} trece pe {day}. Seria și progresia nu se pierd.",
+  "@sessionSkipMovesTo": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSkipDropped": "{session} nu mai încape săptămâna asta. Seria și progresia nu se pierd.",
+  "@sessionSkipDropped": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStreakNote": "Seria ta: {streak}. O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.",
+  "@sessionStreakNote": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPauseNote": "O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.",
+  "sessionPauseUsedNote": "Seria ta: {streak}. Pauza e folosită; următoarea e disponibilă din {date}.",
+  "@sessionPauseUsedNote": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionExtraPrompt": "Ai chef de încă o sesiune într-o zi liberă?",
+  "todayOptionsLink": "Mută sau sari peste",
+  "todayPauseUsed": "Pauză folosită · următoarea disponibilă din {date}",
+  "@todayPauseUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "todayDaySkipped": "{day}, sărit",
+  "@todayDaySkipped": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekMoved": "Săptămâna asta: mutat pe {day}",
+  "@planWeekMoved": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekSkipped": "Săptămâna asta: sărit",
+  "moveHeader": "Mută antrenamentul",
+  "moveTitle": "Când îl faci?",
+  "moveSubtitleToday": "{session}, {length}. Poți alege azi sau o zi liberă de până duminică.",
+  "@moveSubtitleToday": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "moveSubtitle": "{session}, {length}. Poți alege o zi liberă de azi până duminică.",
+  "@moveSubtitle": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "moveDaysLabel": "Zile disponibile",
+  "moveRecommended": "Recomandat",
+  "moveDayToday": "Azi, {date}",
+  "@moveDayToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePlannedDay": "Ziua planificată",
+  "moveNoWorkoutDay": "Zi fără antrenament",
+  "moveFreeAt": "liber la {time}",
+  "@moveFreeAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moveFreeAllDay": "liber toată ziua",
+  "moveFreeWholeMorning": "liber toată dimineața",
+  "moveFreeWholeAfternoon": "liber toată după-amiaza",
+  "moveFreeWholeEvening": "liber toată seara",
+  "moveFreeMorning": "liber dimineața",
+  "moveFreeAfternoon": "liber după-amiaza",
+  "moveFreeEvening": "liber seara",
+  "moveBusy": "ocupat {range}",
+  "@moveBusy": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "moveStatusPair": "{first} · {second}",
+  "@moveStatusPair": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "moveCalendarNote": "Din calendarul tău citim doar orele ocupate, fără titluri. Nimic nu pleacă de pe telefon.",
+  "moveStaysToday": "Rămâne azi",
+  "moveStaysOn": "Rămâne {day}",
+  "@moveStaysOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveTo": "Mută pe {day}",
+  "@moveTo": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveUnchanged": "Programul rămâne neschimbat.",
+  "movePreview": "După mutare: {session} {day}, apoi {next} {nextDay}.",
+  "@movePreview": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      },
+      "nextDay": {
+        "type": "String"
+      }
+    }
+  },
+  "movePreviewLast": "După mutare: {session} {day}.",
+  "@movePreviewLast": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveCalendarUpdates": "Evenimentul din calendar se actualizează.",
+  "extraMeta": "{date} · {length} · {profile}",
+  "@extraMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      },
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "extraTitleFullBody": "Corp întreg",
+  "extraTitleRecovery": "Mobilitate și cardio ușor",
+  "listAnd": "{first} și {second}",
+  "@listAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhyTitle": "De ce acest antrenament",
+  "extraWhyFullBody": "N-ai lucrat în ultimele 3 zile, așa că azi lucrezi tot corpul.",
+  "extraWhyRecovery": "Toate grupele mari au lucrat mult în ultimele zile. Azi te ajută mai mult mobilitatea și puțin cardio ușor.",
+  "extraWhyRecent": "Ai lucrat {worked}. Azi: {focus}.",
+  "@extraWhyRecent": {
+    "placeholders": {
+      "worked": {
+        "type": "String"
+      },
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhyRested": "Azi lucrezi grupele cele mai odihnite: {focus}.",
+  "@extraWhyRested": {
+    "placeholders": {
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWorkedOn": "{groups} {when}",
+  "@extraWorkedOn": {
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhenToday": "azi",
+  "extraWhenYesterday": "ieri",
+  "extraWhenTwoDaysAgo": "alaltăieri",
+  "muscleGroupTheLegs": "picioarele",
+  "muscleGroupTheBack": "spatele",
+  "muscleGroupTheChest": "pieptul",
+  "muscleGroupTheShoulders": "umerii",
+  "muscleGroupTheArms": "brațele",
+  "muscleGroupTheAbs": "abdomenul",
+  "extraMusclesTitle": "Mușchii tăi, din ultimele 3 zile",
+  "extraRested": "odihnit",
+  "extraPartial": "parțial",
+  "extraTired": "obosit",
+  "extraTiredWhen": "obosit · {when}",
+  "@extraTiredWhen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "extraMuscleLabel": "{group}: {state}",
+  "@extraMuscleLabel": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "extraCardio": "Cardio ușor · {minutes}",
+  "@extraCardio": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "extraCardioBike": "Pe bicicletă, în ritm de conversație",
+  "extraCardioWalk": "Mers alert, în ritm de conversație",
+  "extraSecondDay": "E a doua zi la rând de antrenament. Dacă mâine vrei încă una, îți recomandăm o zi de pauză.",
+  "extraThirdDay": "E a treia zi la rând de antrenament. Îți recomandăm o zi de pauză; dacă totuși vrei, mergi mai ușor.",
+  "extraOverWeekly": "Ai deja {count} antrenamente săptămâna asta. Corpul se reface și crește în zilele de pauză.",
+  "@extraOverWeekly": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "extraScheduleUnchanged": "Programul planificat nu se schimbă.",
+  "extraOtherVariant": "Altă variantă",
+  "extraStart": "Începe",
+  "calendarSettingsTitle": "Calendar",
+  "calendarSyncTitle": "Antrenamentele în calendar",
+  "calendarSyncSubtitle": "Următoarele 4 săptămâni, actualizate automat",
+  "calendarWhich": "În ce calendar",
+  "calendarOnThisPhone": "Pe acest telefon",
+  "calendarTime": "Ora antrenamentului",
+  "calendarEarlier": "Mai devreme",
+  "calendarLater": "Mai târziu",
+  "calendarDuration": "Durata",
+  "calendarFromPlan": "din planul tău",
+  "calendarSuggestTitle": "Sugerează zile libere",
+  "calendarSuggestSubtitle": "Citim doar orele ocupate, fără titluri, ca să-ți propunem zile la „Mută”.",
+  "calendarPreviewTitle": "Așa apare în calendar",
+  "calendarPreviewWhen": "{date} · {start}–{end}",
+  "@calendarPreviewWhen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPreviewNote": "Fără exerciții, greutăți sau alte detalii de sănătate în titlu. Nimic din calendar nu pleacă de pe telefon.",
+  "calendarStop": "Oprește și șterge evenimentele Forma",
+  "calendarNoAccess": "Forma nu are acces la calendar. Evenimentele puse deja rămân cum erau.",
+  "calendarWriteOnly": "Forma poate doar să adauge evenimente. Ca să le poată muta și șterge, dă-i acces complet la calendar din Setări.",
+  "calendarOpenSettings": "Deschide Setările",
+  "calendarMissing": "Calendarul ales nu mai există pe telefon. Alege altul.",
+  "calendarReadOnly": "În calendarul ales nu se poate scrie. Alege altul.",
+  "calendarFailed": "Calendarul nu a putut fi actualizat. Încercăm din nou la următoarea schimbare.",
+  "calendarNoCalendars": "Pe telefon nu e niciun calendar în care să putem adăuga evenimente.",
+  "calendarPermissionWeek": "Săpt. {week}",
+  "@calendarPermissionWeek": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPermissionTitle": "Antrenamentele, în calendarul tău",
+  "calendarPermissionAdd": "Adăugăm doar antrenamentele planificate, cu titlul {title}.",
+  "@calendarPermissionAdd": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPermissionUpdate": "Le mutăm când muți o zi și le ștergem dacă oprești sincronizarea. Nu atingem alte evenimente.",
+  "calendarPermissionRead": "Nu citim titlurile altor evenimente. Doar dacă vrei, folosim orele ocupate ca să-ți sugerăm zile libere.",
+  "calendarPermissionNote": "Telefonul îți va cere acces la calendar. Îl poți retrage oricând din Setări.",
+  "calendarPermissionLater": "Nu acum"
 }

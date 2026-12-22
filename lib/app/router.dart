@@ -37,6 +37,11 @@ import '../features/today/presentation/today_screen.dart';
 import '../features/workout/domain/workout_launch.dart';
 import '../features/workout/presentation/workout_history_controller.dart';
 import '../features/workout/presentation/workout_screen.dart';
+import '../features/workout/presentation/extra_workout_providers.dart';
+import '../features/workout/presentation/extra_workout_screen.dart';
+import '../features/plan/presentation/move_day_screen.dart';
+import '../features/calendar/presentation/calendar_settings_screen.dart';
+import '../features/calendar/presentation/calendar_permission_screen.dart';
 import '../features/workout/presentation/workout_summary_screen.dart';
 import 'tab_shell.dart';
 
@@ -87,6 +92,21 @@ abstract final class AppRoutes {
   /// deschis din calendarul Progres (revine acolo).
   static const String workoutSummary = '/workout-summary';
 
+  /// Ghidat pentru antrenamentul în plus ales în AntrenamentInPlus (`pendingExtraWorkoutProvider`).
+  static const String extraWorkoutStart = '$workout?extra=1';
+
+  // ── Programul flexibil (din Azi și Plan, fără bara de taburi) ─────────
+  /// MutaZi: `?day=2026-12-18` e ziua din plan a sesiunii (cheia mutărilor).
+  static const String moveDay = '/schedule/move';
+
+  /// AntrenamentInPlus.
+  static const String extraWorkout = '/schedule/extra';
+
+  static String moveDayOf(DateTime plannedOn) => '$moveDay?day=${_isoDate(plannedOn)}';
+
+  static String _isoDate(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
   /// [start]: exercițiul de la care pornește (index în sesiune), din „Începe seria”.
   static String startWorkout(Weekday day, {int? start}) =>
       '$workout?day=${day.name}${start == null ? '' : '&start=$start'}';
@@ -104,6 +124,10 @@ abstract final class AppRoutes {
       path == comparator ||
       path == photoCapture ||
       path == workout ||
+      path == moveDay ||
+      path == extraWorkout ||
+      path == profileCalendar ||
+      path == calendarAccess ||
       path.startsWith('$exercise/') ||
       path.startsWith('$workoutSummary/');
 
@@ -130,6 +154,12 @@ abstract final class AppRoutes {
   static const String profileAvatar = '/profile/avatar';
   static const String profilePersonal = '/profile/personal';
   static const String profileConsents = '/profile/consents';
+
+  /// SetariCalendar (doar pe telefon, fără cont).
+  static const String profileCalendar = '/profile/calendar';
+
+  /// PermisiuneCalendar, înaintea dialogului sistemului; întoarce `true` la „Continuă”.
+  static const String calendarAccess = '/profile/calendar/access';
 
   static bool needsAccount(String path) => path == profileAvatar || path == profilePersonal || path == profileConsents;
 
@@ -192,12 +222,25 @@ final routerProvider = Provider<GoRouter>((ref) {
             history: ref.read(workoutHistoryProvider),
             now: ref.read(clockProvider)(),
             day: _dayParam(state),
+            extra: _extraParam(state) ? ref.read(pendingExtraWorkoutProvider) : null,
           );
           return launch is NoWorkout ? AppRoutes.today : null;
         },
-        builder: (context, state) =>
-            WorkoutScreen(day: _dayParam(state), start: int.tryParse(state.uri.queryParameters['start'] ?? '')),
+        builder: (context, state) => WorkoutScreen(
+          day: _dayParam(state),
+          extra: _extraParam(state),
+          start: int.tryParse(state.uri.queryParameters['start'] ?? ''),
+        ),
       ),
+      GoRoute(
+        path: AppRoutes.moveDay,
+        // Fără zi validă (link vechi): Azi. Ecranul însuși revine la Azi dacă ziua nu se mai poate muta.
+        redirect: (context, state) => _dateParam(state) == null ? AppRoutes.today : null,
+        builder: (context, state) => MoveDayScreen(plannedOn: _dateParam(state)!),
+      ),
+      GoRoute(path: AppRoutes.extraWorkout, builder: (context, state) => const ExtraWorkoutScreen()),
+      GoRoute(path: AppRoutes.profileCalendar, builder: (context, state) => const CalendarSettingsScreen()),
+      GoRoute(path: AppRoutes.calendarAccess, builder: (context, state) => const CalendarPermissionScreen()),
       GoRoute(
         path: '${AppRoutes.exercise}/:id',
         // Un exercițiu necunoscut (link vechi) duce la Azi.
@@ -252,6 +295,16 @@ final routerProvider = Provider<GoRouter>((ref) {
 });
 
 Weekday? _dayParam(GoRouterState state) => Weekday.values.asNameMap()[state.uri.queryParameters['day']];
+
+bool _extraParam(GoRouterState state) => state.uri.queryParameters['extra'] == '1';
+
+/// `?day=2026-12-18` din MutaZi.
+DateTime? _dateParam(GoRouterState state) {
+  final match = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(state.uri.queryParameters['day'] ?? '');
+  if (match == null) return null;
+  final date = DateTime(int.parse(match[1]!), int.parse(match[2]!), int.parse(match[3]!));
+  return date.month == int.parse(match[2]!) ? date : null;
+}
 
 /// `?angle=` din captura pozelor; implicit față.
 PhotoAngle _angleParam(GoRouterState state) =>

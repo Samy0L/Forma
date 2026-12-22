@@ -58,7 +58,7 @@ void main() {
       AppIcons.bookmark, AppIcons.swap, AppIcons.play, AppIcons.pause, AppIcons.loop, AppIcons.more,
       AppIcons.info, AppIcons.alert, AppIcons.lock, AppIcons.shield, AppIcons.bell, AppIcons.mapPin,
       AppIcons.flame, AppIcons.cooldown, AppIcons.trendingUp, AppIcons.volume, AppIcons.camera,
-      AppIcons.flash, AppIcons.image, AppIcons.compare, AppIcons.home, AppIcons.calendar,
+      AppIcons.flash, AppIcons.image, AppIcons.compare, AppIcons.home, AppIcons.calendar, AppIcons.calendarMove, AppIcons.skip, AppIcons.star,
       AppIcons.message, AppIcons.user, AppIcons.chestPress, AppIcons.cableMachine, AppIcons.bench,
       AppIcons.dumbbell, AppIcons.legPress, AppIcons.barbell,
     ];

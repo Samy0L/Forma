@@ -109,7 +109,7 @@ class ChoiceCard extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 1),
-            child: _RadioDot(selected: selected),
+            child: RadioDot(selected: selected),
           ),
           const SizedBox(width: AppSpacing.s12),
           Expanded(
@@ -161,9 +161,9 @@ class _CheckDot extends StatelessWidget {
   }
 }
 
-/// Bulina inel (Înlocuire): 22; selectată = contur 7 px `ink` peste `volt`.
-class _RadioDot extends StatelessWidget {
-  const _RadioDot({required this.selected});
+/// Bulina inel (Înlocuire, MutaZi, SetariCalendar): 22; selectată = contur 7 px `ink` peste `volt`.
+class RadioDot extends StatelessWidget {
+  const RadioDot({super.key, required this.selected});
 
   final bool selected;
 

@@ -175,6 +175,7 @@ class ExtraWorkout {
     required this.session,
     this.cardio,
     this.warnings = const {},
+    this.trainedYesterday = false,
   });
 
   final ExtraWorkoutKind kind;
@@ -191,6 +192,9 @@ class ExtraWorkout {
   /// Doar la recuperare.
   final EasyCardio? cardio;
   final Set<ExtraWorkoutWarning> warnings;
+
+  /// Ieri a fost un antrenament („E a doua zi la rând de antrenament”).
+  final bool trainedYesterday;
 }
 
 /// „Antrenament în plus”: o sesiune construită din catalog după cât s-a lucrat recent.
@@ -230,11 +234,7 @@ abstract final class ExtraWorkoutPlanner {
       SessionTemplates.quads,
       SessionTemplates.calves,
     ],
-    MuscleGroup.back: [
-      SessionTemplates.horizontalPull,
-      SessionTemplates.verticalPull,
-      SessionTemplates.rearShoulders,
-    ],
+    MuscleGroup.back: [SessionTemplates.horizontalPull, SessionTemplates.verticalPull, SessionTemplates.rearShoulders],
     MuscleGroup.chest: [
       SessionTemplates.horizontalPush,
       SessionTemplates.inclinePush,
@@ -258,28 +258,40 @@ abstract final class ExtraWorkoutPlanner {
 
   /// [plan] dă profilul (echipament, dureri, obiectiv, Forță, sex, accent); [length] e durata
   /// aleasă pentru antrenamentul în plus.
+  ///
+  /// [variant] („Altă variantă”): aceleași grupe și locuri, dar alte exerciții acolo unde locul
+  /// are alternative (prin rotație; după toate alternativele revine la prima variantă).
   static ExtraWorkout plan({
     required WeeklyPlan plan,
     required WorkoutHistory history,
     required DateTime now,
     required SessionLength length,
+    int variant = 0,
   }) {
     final input = plan.input;
     final fatigue = MuscleFatigue.of(history, now);
     final count = length.exerciseCount;
-    final intense = {for (final g in MuscleGroup.values) if (fatigue.isIntense(g)) g};
+    final intense = {
+      for (final g in MuscleGroup.values)
+        if (fatigue.isIntense(g)) g,
+    };
     final warnings = _warnings(history, now);
     final recent = fatigue.recentWork;
+    final today = dateOnly(now);
+    final trainedYesterday = history.doneDays.contains(DateTime(today.year, today.month, today.day - 1));
 
     ExtraWorkout build(ExtraWorkoutKind kind, List<Exercise> exercises, {List<MuscleGroup> focus = const []}) =>
         ExtraWorkout(
           kind: kind,
           focus: focus,
           recent: recent,
-          session: _session(input, now, PlanGenerator.applyFocus([
-            for (final e in exercises) PlanGenerator.planExercise(e, input),
-          ], input.focus)),
+          session: _session(
+            input,
+            now,
+            PlanGenerator.applyFocus([for (final e in exercises) PlanGenerator.planExercise(e, input)], input.focus),
+          ),
           warnings: warnings,
+          trainedYesterday: trainedYesterday,
         );
 
     if (fatigue.nothingRecent) {
@@ -288,26 +300,24 @@ abstract final class ExtraWorkoutPlanner {
         count: count,
         input: input,
         intense: intense,
+        variant: variant,
       );
       if (exercises.isNotEmpty) return build(ExtraWorkoutKind.fullBody, exercises);
     }
 
-    final rested = [for (final g in majorGroups) if (!fatigue.isTired(g)) g]
-      ..sort((a, b) => _compareRest(a, b, fatigue, input.focus));
+    final rested = [
+      for (final g in majorGroups)
+        if (!fatigue.isTired(g)) g,
+    ]..sort((a, b) => _compareRest(a, b, fatigue, input.focus));
     if (rested.isNotEmpty) {
       final focus = rested.take(focusGroups).toList();
       final allowed = {...focus, MuscleGroup.abs};
-      final slots = <({Slot slot, MuscleGroup? group})>[
-        ..._interleave(focus),
-      ];
+      final slots = <({Slot slot, MuscleGroup? group})>[..._interleave(focus)];
       if (!focus.contains(MuscleGroup.abs) && !fatigue.isTired(MuscleGroup.abs)) {
         // Abdomenul la final, dar înainte să se umple sesiunea cu grupele alese.
-        slots.insert(
-          (count - 1).clamp(0, slots.length),
-          (slot: SessionTemplates.core, group: MuscleGroup.abs),
-        );
+        slots.insert((count - 1).clamp(0, slots.length), (slot: SessionTemplates.core, group: MuscleGroup.abs));
       }
-      var exercises = _pick(slots, count: count, input: input, intense: intense, allowed: allowed);
+      var exercises = _pick(slots, count: count, input: input, intense: intense, allowed: allowed, variant: variant);
       if (exercises.length < count) {
         // Prea puține variante (aparate, dureri): completăm cu celelalte grupe odihnite.
         final others = rested.skip(focusGroups).toList();
@@ -317,6 +327,7 @@ abstract final class ExtraWorkoutPlanner {
           input: input,
           intense: intense,
           allowed: {...allowed, ...others},
+          variant: variant,
         );
       }
       if (exercises.isNotEmpty) return build(ExtraWorkoutKind.focused, exercises, focus: focus);
@@ -334,6 +345,7 @@ abstract final class ExtraWorkoutPlanner {
       session: _session(input, now, [for (final e in mobility) PlanGenerator.planExercise(e, input)]),
       cardio: EasyCardio(minutes: _cardioMinutes(length), onBike: onBike),
       warnings: warnings,
+      trainedYesterday: trainedYesterday,
     );
   }
 
@@ -400,29 +412,49 @@ abstract final class ExtraWorkoutPlanner {
   /// - posibilă cu echipamentul și fără zonele cu durere;
   /// - fără greutăți dacă solicită (ca mușchi principal sau secundar) o grupă lucrată intens;
   /// - cu [allowed]: toți mușchii principali în grupele permise, iar unul în grupa locului;
-  /// - nu de două ori.
+  /// - nu de două ori;
+  /// - cu [variant], alternativele locurilor alese, prin rotație.
   static List<Exercise> _pick(
     List<({Slot slot, MuscleGroup? group})> slots, {
     required int count,
     required PlanInput input,
     required Set<MuscleGroup> intense,
     Set<MuscleGroup>? allowed,
+    int variant = 0,
   }) {
+    bool suits(Exercise e, MuscleGroup? group) {
+      if (!_fits(e, input) || e.isMobility) return false;
+      final groups = {for (final m in e.primaryMuscles) MuscleGroup.of(m)};
+      final involved = {...groups, for (final m in e.secondaryMuscles) MuscleGroup.of(m)};
+      if (e.load.isWeighted && involved.any(intense.contains)) return false;
+      return allowed == null || (allowed.containsAll(groups) && (group == null || groups.contains(group)));
+    }
+
+    final candidates = [
+      for (final (:slot, :group) in slots)
+        [
+          for (final id in slot)
+            if (suits(ExerciseCatalog.byId(id), group)) ExerciseCatalog.byId(id),
+        ],
+    ];
     final picked = <Exercise>[];
-    for (final (:slot, :group) in slots) {
-      if (picked.length == count) break;
-      for (final id in slot) {
-        final e = ExerciseCatalog.byId(id);
-        if (picked.contains(e) || !_fits(e, input) || e.isMobility) continue;
-        final groups = {for (final m in e.primaryMuscles) MuscleGroup.of(m)};
-        final involved = {...groups, for (final m in e.secondaryMuscles) MuscleGroup.of(m)};
-        if (e.load.isWeighted && involved.any(intense.contains)) continue;
-        if (allowed != null && (!allowed.containsAll(groups) || (group != null && !groups.contains(group)))) {
-          continue;
-        }
-        picked.add(e);
-        break;
-      }
+    final pickedSlot = <int>[];
+    for (var i = 0; i < slots.length && picked.length < count; i++) {
+      final free = candidates[i].where((e) => !picked.contains(e));
+      if (free.isEmpty) continue;
+      picked.add(free.first);
+      pickedSlot.add(i);
+    }
+    if (variant == 0) return picked;
+    // „Altă variantă”: fiecare exercițiu trece, prin rotație, prin alternativele locului lui
+    // (și înapoi la el); aceleași locuri, deci același număr de exerciții și aceleași grupe.
+    final used = {...picked};
+    for (var k = 0; k < picked.length; k++) {
+      final alternatives = candidates[pickedSlot[k]].where((e) => !used.contains(e)).toList();
+      final choice = (variant.abs() - 1) % (alternatives.length + 1);
+      if (choice == alternatives.length) continue;
+      used.add(alternatives[choice]);
+      picked[k] = alternatives[choice];
     }
     return picked;
   }

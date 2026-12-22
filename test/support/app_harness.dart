@@ -17,6 +17,7 @@ import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/debug_tools.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/features/calendar/data/calendar_gateway.dart';
 import 'package:forma/core/device/keep_screen_on.dart';
 import 'package:forma/core/device/notification_permission.dart';
 import 'package:forma/core/device/secure_screen.dart';
@@ -322,6 +323,9 @@ Future<ProviderContainer> pumpForma(
   AccountRepository? accountRepository,
   EmailApp? emailApp,
   LinkOpener? linkOpener,
+
+  /// `null`: calendarul din memorie implicit (acces necerut, un calendar „Personal”).
+  CalendarGateway? calendarGateway,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -368,6 +372,7 @@ Future<ProviderContainer> pumpForma(
       accountRepositoryProvider.overrideWithValue(accountRepository),
       if (emailApp != null) emailAppProvider.overrideWithValue(emailApp),
       if (linkOpener != null) linkOpenerProvider.overrideWithValue(linkOpener),
+      if (calendarGateway != null) calendarGatewayProvider.overrideWithValue(calendarGateway),
     ],
   );
   addTearDown(container.dispose);

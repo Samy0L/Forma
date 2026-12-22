@@ -117,7 +117,8 @@ class ProfileScreen extends ConsumerWidget {
       _ProfileRow(
         label: l10n.profileCalendar,
         value: calendar.enabled ? l10n.profileCalendarOn(_time(calendar.startMinutes)) : l10n.profileCalendarOff,
-        // „Setări calendar” vine la pasul 7.
+        trailing: chevron,
+        onTap: () => context.push(AppRoutes.profileCalendar),
       ),
       if (plan != null && photoDay != null)
         _ProfileRow(

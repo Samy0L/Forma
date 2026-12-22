@@ -31,6 +31,7 @@ Future<ReplacementChoice?> showReplacementSheet(
   required PlanInput input,
   required String onceLabel,
   ReplacementReason initialReason = ReplacementReason.busy,
+  bool allowPermanent = true,
 }) {
   return showAppBottomSheet<ReplacementChoice>(
     context: context,
@@ -40,6 +41,7 @@ Future<ReplacementChoice?> showReplacementSheet(
       input: input,
       onceLabel: onceLabel,
       initialReason: initialReason,
+      allowPermanent: allowPermanent,
     ),
   );
 }
@@ -51,6 +53,7 @@ class _ReplacementSheet extends StatefulWidget {
     required this.input,
     required this.onceLabel,
     required this.initialReason,
+    required this.allowPermanent,
   });
 
   final ExerciseId current;
@@ -58,6 +61,9 @@ class _ReplacementSheet extends StatefulWidget {
   final PlanInput input;
   final String onceLabel;
   final ReplacementReason initialReason;
+
+  /// `false` la antrenamentul în plus: nu e în plan, deci „Permanent în plan” n-are sens.
+  final bool allowPermanent;
 
   @override
   State<_ReplacementSheet> createState() => _ReplacementSheetState();
@@ -151,6 +157,7 @@ class _ReplacementSheetState extends State<_ReplacementSheet> {
                         ],
                       ),
                     ),
+                  if (widget.allowPermanent) ...[
                   const SizedBox(height: AppSpacing.s14),
                   SegmentedControl<ReplacementScope>(
                     semanticLabel: l10n.replaceScopeLabel,
@@ -161,6 +168,7 @@ class _ReplacementSheetState extends State<_ReplacementSheet> {
                     value: _scope,
                     onChanged: (scope) => setState(() => _scope = scope),
                   ),
+                  ],
                 ],
               );
             },

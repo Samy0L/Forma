@@ -20,6 +20,7 @@ import '../../progress/presentation/progress_providers.dart';
 import '../../workout/domain/workout_log.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 import '../domain/today_summary.dart';
+import 'session_options_sheet.dart';
 import 'today_l10n.dart';
 import 'today_providers.dart';
 
@@ -54,6 +55,10 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         _Header(summary: summary),
         const SizedBox(height: AppSpacing.s18),
         _WeekStrip(week: summary.week),
+        if (summary.nextPauseFrom case final nextPause?) ...[
+          const SizedBox(height: AppSpacing.s10),
+          InlineNote(icon: AppIcons.flame, text: l10n.todayPauseUsed(dayAndMonth(l10n, nextPause))),
+        ],
         if (_showDataLoss) ...[
           const SizedBox(height: AppSpacing.s16),
           Semantics(
@@ -117,6 +122,8 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       onLink: next.session.exercises.isEmpty
           ? null
           : () => context.push(AppRoutes.exerciseOf(next.session.exercises.first.exercise.id, day: next.session.day)),
+      optionsLink: l10n.todayOptionsLink,
+      onOptions: () => showSessionOptions(context, session: next.session, on: next.on),
     );
   }
 
@@ -203,12 +210,14 @@ class _DayCell extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final day = mark.day.label(l10n);
-    final semantics = switch ((mark.isToday, mark.done)) {
+    final base = switch ((mark.isToday, mark.done)) {
       (true, true) => l10n.todayDayTodayDone(day),
       (true, false) => l10n.todayDayToday(day),
       (false, true) => l10n.todayDayDone(day),
       (false, false) => day,
     };
+    final skipped = mark.skipped && !mark.done;
+    final semantics = skipped ? l10n.todayDaySkipped(base) : base;
     final dot = mark.done ? p.text : (mark.isToday ? AppColors.volt : p.track);
     return Semantics(
       container: true,
@@ -237,7 +246,12 @@ class _DayCell extends StatelessWidget {
               height: 20,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
-              child: mark.done ? AppIcon(AppIcons.check, size: 11, color: p.background, strokeWidth: 4) : null,
+              child: mark.done
+                  ? AppIcon(AppIcons.check, size: 11, color: p.background, strokeWidth: 4)
+                  // „Sari peste”: semnul din OptiuniSesiune, ca ziua să nu pară ratată.
+                  : skipped
+                  ? AppIcon(AppIcons.skip, size: 11, color: p.text2, strokeWidth: 2.4)
+                  : null,
             ),
           ],
         ),
@@ -258,6 +272,8 @@ class _WorkoutCard extends ConsumerWidget {
     required this.onAction,
     required this.link,
     required this.onLink,
+    this.optionsLink,
+    this.onOptions,
   });
 
   final String eyebrow;
@@ -271,6 +287,10 @@ class _WorkoutCard extends ConsumerWidget {
   final VoidCallback onAction;
   final String link;
   final VoidCallback? onLink;
+
+  /// „Mută sau sari peste” (OptiuniSesiune); lipsește la antrenamentul deschis.
+  final String? optionsLink;
+  final VoidCallback? onOptions;
 
   /// Harta corpului: 88 ca în design; 72 pe ecranele înguste, ca titlul să aibă loc.
   static const double _bodyWidth = 88;
@@ -363,7 +383,16 @@ class _WorkoutCard extends ConsumerWidget {
                     onPressed: onAction,
                   ),
                   const SizedBox(height: AppSpacing.s4),
-                  GhostLink(label: link, compact: true, onPressed: onLink),
+                  if (optionsLink == null)
+                    GhostLink(label: link, compact: true, onPressed: onLink)
+                  else
+                    Row(
+                      children: [
+                        Expanded(child: GhostLink(label: link, compact: true, onPressed: onLink)),
+                        const SizedBox(width: AppSpacing.s8),
+                        Expanded(child: GhostLink(label: optionsLink!, compact: true, onPressed: onOptions)),
+                      ],
+                    ),
                 ],
               );
             },

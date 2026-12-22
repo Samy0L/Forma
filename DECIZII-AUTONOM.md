@@ -43,6 +43,47 @@
 11. **Avatarele** au id-urile `silhouette-1…9` și `initials-1…3`, verificate și de baza de date (migrarea `20261222150000`, care înlocuiește regula veche). Avatarul implicit al unui cont nou e `initials-1`. Desenul e decupat în cerc (în design, umerii ies puțin din cerc în unele fișiere).
 12. **Butoanele de jos**: „Deconectează-te” și „Șterge contul” sunt butoane secundare de 48, unul lângă altul, cu textul al doilea în culoarea danger, ca în design. Butoanele de test (notificare, resetare) au rămas sub ele, doar în modul debug.
 
+### Pasul 7 (programul flexibil și calendarul)
+
+1. **Intrarea spre „Opțiuni sesiune”** (designul nu arată de unde se deschide): pe cardul de pe Azi, linkul „Mută sau sari peste” lângă „Vezi exercițiile”; în tabul Plan, sub zile, pentru ziua aleasă, cât timp se mai poate schimba. Plan arată și „Săptămâna asta: mutat pe sâmbătă” / „Săptămâna asta: sărit”.
+2. **Foaia „Opțiuni sesiune”**: „Mută” și „Sari peste” apar doar dacă ziua se mai poate schimba (săptămâna curentă, de azi încolo, nefăcută); altfel rămân nota despre serie și „Antrenament în plus”. Efectul lui „Sari peste” e calculat din program: „… trece pe luni” sau „… nu mai încape săptămâna asta”. Designul scrie „trece pe luni” pentru vineri, dar regula aprobată la pasul 3 e alta: săptămâna nouă începe din nou cu prima sesiune.
+3. **„Sari peste” se aplică pe loc**, fără confirmare (ca în design). Nu se poate anula, pentru că logica din pasul 3 nu are „anulează”; am trecut asta în TODO.md. O mutare se poate schimba din nou din MutaZi.
+4. **Nota despre serie** are trei variante: cu serie („Seria ta: 4 săpt. la rând. O săptămână fără antrenament…”), fără serie (doar regula) și cu pauza folosită („Pauza e folosită; următoarea e disponibilă din …”).
+5. **MutaZi**:
+   - Ziua aleasă implicit e cea RECOMANDATĂ, ca în design; fără recomandare, ziua de acum.
+   - Fără citirea orelor ocupate, stările sunt „Ziua planificată” / „Zi fără antrenament” și nu se recomandă nimic.
+   - Cu orele ocupate: „liber toată ziua”, „liber toată după-amiaza” (partea zilei cu ora antrenamentului), „liber la 18:00”, „Ocupat 17:30–19:00 · liber dimineața”.
+   - Previzualizarea spune ce sesiune ajunge în ziua aleasă (ordinea sesiunilor se păstrează). Pomenește calendarul doar dacă sincronizarea e pornită.
+   - Nota „Din calendarul tău citim doar orele ocupate…” apare doar când se citesc.
+   - După „Mută” / „Rămâne”, aplicația revine de unde a venit (Azi sau Plan).
+6. **Azi**:
+   - Ziua sărită are în bulină semnul „Sari peste” (gri), iar cititorul de ecran spune „sărit”.
+   - „Pauză folosită · următoarea disponibilă din 11 ianuarie” apare sub banda săptămânii, doar cât pauza e folosită.
+7. **Antrenament în plus**:
+   - Durata e cea din plan. Designul arată 40 min, care nu există în plan; n-am adăugat o alegere de durată (e în TODO.md).
+   - Titlul vine din grupele alese: logica aprobată alege 2 grupe plus un exercițiu de abdomen, deci „Spate și umeri”, nu trei grupe ca în design.
+   - Motivul vine din ce s-a lucrat în ultimele 3 zile („Ai lucrat picioarele ieri și pieptul alaltăieri. Azi: spate și umeri.”).
+   - Grupele sunt „odihnit” (nimic în 72 h), „parțial” (sub pragul de oboseală) sau „obosit · ieri” (peste prag), cu text, nu doar culoare.
+   - Nota arată avertismentul: a 2-a zi la rând (textul din design), a 3-a zi la rând sau peste 5 antrenamente pe săptămână. Se termină mereu cu „Programul planificat nu se schimbă.”
+   - La recuperare, primul rând din listă e cardio ușor.
+   - Rândurile au 56 px, nu 52: pe 320 px cu text mărit, 52 tăia textul.
+8. **„Altă variantă”**: aceleași grupe și locuri, dar alte exerciții acolo unde un loc are alternative (prin rotație; după toate alternativele revine la prima). Logica e în `ExtraWorkoutPlanner` (`variant`) și are test. Butonul din antet și cel de jos fac același lucru, ca în design.
+9. **Pornirea antrenamentului în plus**:
+   - Deschide Ghidat (`/workout?extra=1`). Dacă a fost lăsat deschis azi, „Începe” îl continuă.
+   - La „Aparat ocupat?” lipsește „Permanent în plan”, pentru că sesiunea nu e în plan.
+   - Exercițiile din listă deschid ecranul Exercițiu fără „Începe seria”.
+10. **Setări calendar**:
+    - −/+ au 44×44 (36 în design), ca zonele de atingere.
+    - Calendarele sunt cele de pe telefon în care se poate scrie, cu numele, contul și culoarea date de telefon, nu o listă fixă Google / iCloud / Outlook. Lista apare doar cu sincronizarea pornită și cu acces; implicit se alege calendarul principal.
+    - Pornirea unui switch deschide întâi „Permisiune calendar” (doar cât accesul n-a fost cerut), apoi dialogul sistemului. La refuz apare nota „Forma nu are acces…” cu „Deschide Setările”.
+    - Oprirea switch-ului face același lucru ca „Oprește și șterge evenimentele Forma”: șterge evenimentele, cum cere planul.
+    - Sub butonul de oprire stă nota despre dezinstalare din TODO.md.
+    - Ora și durata se văd și cu sincronizarea oprită, pentru că ora contează și la „Sugerează zile libere”.
+    - Previzualizarea folosește următoarea zi de antrenament.
+11. **„Sugerează zile libere”** cere același acces complet la calendar: pachetul ales la pasul 4 nu are un acces separat doar pentru citire.
+12. **„Permisiune calendar”**: cardul de sus arată săptămâna reală (zilele de antrenament, numărul săptămânii, următorul eveniment), nu datele fixe din design.
+13. **Profil › Calendar** deschide „Setări calendar”.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.

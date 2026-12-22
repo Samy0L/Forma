@@ -29,6 +29,7 @@ import '../domain/rest_alert.dart';
 import '../domain/workout_hint.dart';
 import '../domain/workout_launch.dart';
 import '../domain/workout_log.dart';
+import 'extra_workout_providers.dart';
 import 'workout_history_controller.dart';
 import 'replacement_sheet.dart';
 import 'workout_l10n.dart';
@@ -40,10 +41,13 @@ import 'workout_l10n.dart';
 /// și lasă antrenamentul deschis: Azi arată „Continuă antrenamentul”. Ecranul rămâne aprins
 /// cât timp e deschis.
 class WorkoutScreen extends ConsumerStatefulWidget {
-  const WorkoutScreen({super.key, this.day, this.start});
+  const WorkoutScreen({super.key, this.day, this.extra = false, this.start});
 
   /// Sesiunea din ziua respectivă; `null` = antrenamentul rămas deschis.
   final Weekday? day;
+
+  /// Antrenamentul în plus ales în AntrenamentInPlus (`pendingExtraWorkoutProvider`).
+  final bool extra;
 
   /// Exercițiul de la care pornește („Începe seria” din Exercițiu).
   final int? start;
@@ -90,6 +94,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
         history: history,
         now: now,
         day: widget.day,
+        extra: widget.extra ? ref.read(pendingExtraWorkoutProvider) : null,
         start: widget.start,
       );
       switch (launch) {
@@ -279,6 +284,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
       input: saved.input,
       onceLabel: l10n.replaceScopeToday,
       initialReason: w.exercise.gear == null ? ReplacementReason.dislike : ReplacementReason.busy,
+      allowPermanent: !w.log.isExtra,
     );
     final current = _workout;
     if (choice == null || current == null || !mounted) return;

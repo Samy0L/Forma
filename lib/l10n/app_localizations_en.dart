@@ -3796,4 +3796,399 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get consentsHealthOffNote =>
       'Without consent, health data stays only on this phone.';
+
+  @override
+  String sessionOptionsMeta(String day, String length) {
+    return '$day · $length';
+  }
+
+  @override
+  String get sessionMoveTitle => 'Move to another day';
+
+  @override
+  String get sessionMoveSubtitle => 'Pick a free day this week.';
+
+  @override
+  String get sessionSkipTitle => 'Skip';
+
+  @override
+  String sessionSkipMovesTo(String session, String day) {
+    return '$session moves to $day. Your streak and progress are kept.';
+  }
+
+  @override
+  String sessionSkipDropped(String session) {
+    return 'There\'s no room left for $session this week. Your streak and progress are kept.';
+  }
+
+  @override
+  String sessionStreakNote(String streak) {
+    return 'Your streak: $streak. Once every 4 weeks, a week without training can be a “pause” without losing your streak.';
+  }
+
+  @override
+  String get sessionPauseNote =>
+      'Once every 4 weeks, a week without training can be a “pause” without losing your streak.';
+
+  @override
+  String sessionPauseUsedNote(String streak, String date) {
+    return 'Your streak: $streak. Your pause is used; the next one is available from $date.';
+  }
+
+  @override
+  String get sessionExtraPrompt => 'Up for one more session on a free day?';
+
+  @override
+  String get todayOptionsLink => 'Move or skip';
+
+  @override
+  String todayPauseUsed(String date) {
+    return 'Pause used · next one available from $date';
+  }
+
+  @override
+  String todayDaySkipped(String day) {
+    return '$day, skipped';
+  }
+
+  @override
+  String planWeekMoved(String day) {
+    return 'This week: moved to $day';
+  }
+
+  @override
+  String get planWeekSkipped => 'This week: skipped';
+
+  @override
+  String get moveHeader => 'Move workout';
+
+  @override
+  String get moveTitle => 'When will you do it?';
+
+  @override
+  String moveSubtitleToday(String session, String length) {
+    return '$session, $length. Pick today or a free day until Sunday.';
+  }
+
+  @override
+  String moveSubtitle(String session, String length) {
+    return '$session, $length. Pick a free day from today until Sunday.';
+  }
+
+  @override
+  String get moveDaysLabel => 'Available days';
+
+  @override
+  String get moveRecommended => 'Recommended';
+
+  @override
+  String moveDayToday(String date) {
+    return 'Today, $date';
+  }
+
+  @override
+  String get movePlannedDay => 'Planned day';
+
+  @override
+  String get moveNoWorkoutDay => 'No workout that day';
+
+  @override
+  String moveFreeAt(String time) {
+    return 'free at $time';
+  }
+
+  @override
+  String get moveFreeAllDay => 'free all day';
+
+  @override
+  String get moveFreeWholeMorning => 'free all morning';
+
+  @override
+  String get moveFreeWholeAfternoon => 'free all afternoon';
+
+  @override
+  String get moveFreeWholeEvening => 'free all evening';
+
+  @override
+  String get moveFreeMorning => 'free in the morning';
+
+  @override
+  String get moveFreeAfternoon => 'free in the afternoon';
+
+  @override
+  String get moveFreeEvening => 'free in the evening';
+
+  @override
+  String moveBusy(String range) {
+    return 'busy $range';
+  }
+
+  @override
+  String moveStatusPair(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get moveCalendarNote =>
+      'We only read busy times from your calendar, without titles. Nothing leaves your phone.';
+
+  @override
+  String get moveStaysToday => 'Keep it today';
+
+  @override
+  String moveStaysOn(String day) {
+    return 'Keep it on $day';
+  }
+
+  @override
+  String moveTo(String day) {
+    return 'Move to $day';
+  }
+
+  @override
+  String get moveUnchanged => 'Your schedule stays the same.';
+
+  @override
+  String movePreview(String session, String day, String next, String nextDay) {
+    return 'After the move: $session on $day, then $next on $nextDay.';
+  }
+
+  @override
+  String movePreviewLast(String session, String day) {
+    return 'After the move: $session on $day.';
+  }
+
+  @override
+  String get moveCalendarUpdates => 'The calendar event is updated too.';
+
+  @override
+  String extraMeta(String date, String length, String profile) {
+    return '$date · $length · $profile';
+  }
+
+  @override
+  String get extraTitleFullBody => 'Full body';
+
+  @override
+  String get extraTitleRecovery => 'Mobility and easy cardio';
+
+  @override
+  String listAnd(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String get extraWhyTitle => 'Why this workout';
+
+  @override
+  String get extraWhyFullBody =>
+      'You haven\'t trained in the last 3 days, so today you\'ll work your whole body.';
+
+  @override
+  String get extraWhyRecovery =>
+      'All your major muscle groups have worked hard in the last few days. Mobility and some easy cardio will help you more today.';
+
+  @override
+  String extraWhyRecent(String worked, String focus) {
+    return 'You trained $worked. Today: $focus.';
+  }
+
+  @override
+  String extraWhyRested(String focus) {
+    return 'Today you\'ll work your most rested muscle groups: $focus.';
+  }
+
+  @override
+  String extraWorkedOn(String groups, String when) {
+    return '$groups $when';
+  }
+
+  @override
+  String get extraWhenToday => 'today';
+
+  @override
+  String get extraWhenYesterday => 'yesterday';
+
+  @override
+  String get extraWhenTwoDaysAgo => 'the day before yesterday';
+
+  @override
+  String get muscleGroupTheLegs => 'legs';
+
+  @override
+  String get muscleGroupTheBack => 'back';
+
+  @override
+  String get muscleGroupTheChest => 'chest';
+
+  @override
+  String get muscleGroupTheShoulders => 'shoulders';
+
+  @override
+  String get muscleGroupTheArms => 'arms';
+
+  @override
+  String get muscleGroupTheAbs => 'abs';
+
+  @override
+  String get extraMusclesTitle => 'Your muscles, last 3 days';
+
+  @override
+  String get extraRested => 'rested';
+
+  @override
+  String get extraPartial => 'partly worked';
+
+  @override
+  String get extraTired => 'tired';
+
+  @override
+  String extraTiredWhen(String when) {
+    return 'tired · $when';
+  }
+
+  @override
+  String extraMuscleLabel(String group, String state) {
+    return '$group: $state';
+  }
+
+  @override
+  String extraCardio(String minutes) {
+    return 'Easy cardio · $minutes';
+  }
+
+  @override
+  String get extraCardioBike => 'On the bike, at a conversational pace';
+
+  @override
+  String get extraCardioWalk => 'Brisk walk, at a conversational pace';
+
+  @override
+  String get extraSecondDay =>
+      'It\'s your second training day in a row. If you want another one tomorrow, we recommend a rest day first.';
+
+  @override
+  String get extraThirdDay =>
+      'It\'s your third training day in a row. We recommend a rest day; if you still want to train, take it easy.';
+
+  @override
+  String extraOverWeekly(String count) {
+    return 'You\'ve already done $count workouts this week. Your body recovers and grows on rest days.';
+  }
+
+  @override
+  String get extraScheduleUnchanged => 'Your planned schedule doesn\'t change.';
+
+  @override
+  String get extraOtherVariant => 'Another option';
+
+  @override
+  String get extraStart => 'Start';
+
+  @override
+  String get calendarSettingsTitle => 'Calendar';
+
+  @override
+  String get calendarSyncTitle => 'Workouts in your calendar';
+
+  @override
+  String get calendarSyncSubtitle => 'The next 4 weeks, updated automatically';
+
+  @override
+  String get calendarWhich => 'Which calendar';
+
+  @override
+  String get calendarOnThisPhone => 'On this phone';
+
+  @override
+  String get calendarTime => 'Workout time';
+
+  @override
+  String get calendarEarlier => 'Earlier';
+
+  @override
+  String get calendarLater => 'Later';
+
+  @override
+  String get calendarDuration => 'Duration';
+
+  @override
+  String get calendarFromPlan => 'from your plan';
+
+  @override
+  String get calendarSuggestTitle => 'Suggest free days';
+
+  @override
+  String get calendarSuggestSubtitle =>
+      'We only read busy times, not titles, to suggest days when you move a workout.';
+
+  @override
+  String get calendarPreviewTitle => 'How it looks in your calendar';
+
+  @override
+  String calendarPreviewWhen(String date, String start, String end) {
+    return '$date · $start–$end';
+  }
+
+  @override
+  String get calendarPreviewNote =>
+      'No exercises, weights or other health details in the title. Nothing from your calendar leaves your phone.';
+
+  @override
+  String get calendarStop => 'Stop and delete Forma events';
+
+  @override
+  String get calendarNoAccess =>
+      'Forma doesn\'t have access to your calendar. Events already added stay as they were.';
+
+  @override
+  String get calendarWriteOnly =>
+      'Forma can only add events. To move and delete them too, give it full calendar access in Settings.';
+
+  @override
+  String get calendarOpenSettings => 'Open Settings';
+
+  @override
+  String get calendarMissing =>
+      'The chosen calendar is no longer on this phone. Pick another one.';
+
+  @override
+  String get calendarReadOnly =>
+      'The chosen calendar can\'t be edited. Pick another one.';
+
+  @override
+  String get calendarFailed =>
+      'The calendar couldn\'t be updated. We\'ll try again at the next change.';
+
+  @override
+  String get calendarNoCalendars =>
+      'There\'s no calendar on this phone we can add events to.';
+
+  @override
+  String calendarPermissionWeek(String week) {
+    return 'Week $week';
+  }
+
+  @override
+  String get calendarPermissionTitle => 'Your workouts, in your calendar';
+
+  @override
+  String calendarPermissionAdd(String title) {
+    return 'We only add your planned workouts, titled $title.';
+  }
+
+  @override
+  String get calendarPermissionUpdate =>
+      'We move them when you move a day and delete them if you stop syncing. We don\'t touch other events.';
+
+  @override
+  String get calendarPermissionRead =>
+      'We don\'t read the titles of other events. Only if you want, we use busy times to suggest free days.';
+
+  @override
+  String get calendarPermissionNote =>
+      'Your phone will ask for calendar access. You can withdraw it anytime in Settings.';
+
+  @override
+  String get calendarPermissionLater => 'Not now';
 }

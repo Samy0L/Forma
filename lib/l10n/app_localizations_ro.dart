@@ -3824,4 +3824,401 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get consentsHealthOffNote =>
       'Fără acord, datele de sănătate rămân doar pe acest telefon.';
+
+  @override
+  String sessionOptionsMeta(String day, String length) {
+    return '$day · $length';
+  }
+
+  @override
+  String get sessionMoveTitle => 'Mută pe altă zi';
+
+  @override
+  String get sessionMoveSubtitle => 'Alegi o zi liberă din săptămâna asta.';
+
+  @override
+  String get sessionSkipTitle => 'Sari peste';
+
+  @override
+  String sessionSkipMovesTo(String session, String day) {
+    return '$session trece pe $day. Seria și progresia nu se pierd.';
+  }
+
+  @override
+  String sessionSkipDropped(String session) {
+    return '$session nu mai încape săptămâna asta. Seria și progresia nu se pierd.';
+  }
+
+  @override
+  String sessionStreakNote(String streak) {
+    return 'Seria ta: $streak. O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.';
+  }
+
+  @override
+  String get sessionPauseNote =>
+      'O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.';
+
+  @override
+  String sessionPauseUsedNote(String streak, String date) {
+    return 'Seria ta: $streak. Pauza e folosită; următoarea e disponibilă din $date.';
+  }
+
+  @override
+  String get sessionExtraPrompt =>
+      'Ai chef de încă o sesiune într-o zi liberă?';
+
+  @override
+  String get todayOptionsLink => 'Mută sau sari peste';
+
+  @override
+  String todayPauseUsed(String date) {
+    return 'Pauză folosită · următoarea disponibilă din $date';
+  }
+
+  @override
+  String todayDaySkipped(String day) {
+    return '$day, sărit';
+  }
+
+  @override
+  String planWeekMoved(String day) {
+    return 'Săptămâna asta: mutat pe $day';
+  }
+
+  @override
+  String get planWeekSkipped => 'Săptămâna asta: sărit';
+
+  @override
+  String get moveHeader => 'Mută antrenamentul';
+
+  @override
+  String get moveTitle => 'Când îl faci?';
+
+  @override
+  String moveSubtitleToday(String session, String length) {
+    return '$session, $length. Poți alege azi sau o zi liberă de până duminică.';
+  }
+
+  @override
+  String moveSubtitle(String session, String length) {
+    return '$session, $length. Poți alege o zi liberă de azi până duminică.';
+  }
+
+  @override
+  String get moveDaysLabel => 'Zile disponibile';
+
+  @override
+  String get moveRecommended => 'Recomandat';
+
+  @override
+  String moveDayToday(String date) {
+    return 'Azi, $date';
+  }
+
+  @override
+  String get movePlannedDay => 'Ziua planificată';
+
+  @override
+  String get moveNoWorkoutDay => 'Zi fără antrenament';
+
+  @override
+  String moveFreeAt(String time) {
+    return 'liber la $time';
+  }
+
+  @override
+  String get moveFreeAllDay => 'liber toată ziua';
+
+  @override
+  String get moveFreeWholeMorning => 'liber toată dimineața';
+
+  @override
+  String get moveFreeWholeAfternoon => 'liber toată după-amiaza';
+
+  @override
+  String get moveFreeWholeEvening => 'liber toată seara';
+
+  @override
+  String get moveFreeMorning => 'liber dimineața';
+
+  @override
+  String get moveFreeAfternoon => 'liber după-amiaza';
+
+  @override
+  String get moveFreeEvening => 'liber seara';
+
+  @override
+  String moveBusy(String range) {
+    return 'ocupat $range';
+  }
+
+  @override
+  String moveStatusPair(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get moveCalendarNote =>
+      'Din calendarul tău citim doar orele ocupate, fără titluri. Nimic nu pleacă de pe telefon.';
+
+  @override
+  String get moveStaysToday => 'Rămâne azi';
+
+  @override
+  String moveStaysOn(String day) {
+    return 'Rămâne $day';
+  }
+
+  @override
+  String moveTo(String day) {
+    return 'Mută pe $day';
+  }
+
+  @override
+  String get moveUnchanged => 'Programul rămâne neschimbat.';
+
+  @override
+  String movePreview(String session, String day, String next, String nextDay) {
+    return 'După mutare: $session $day, apoi $next $nextDay.';
+  }
+
+  @override
+  String movePreviewLast(String session, String day) {
+    return 'După mutare: $session $day.';
+  }
+
+  @override
+  String get moveCalendarUpdates => 'Evenimentul din calendar se actualizează.';
+
+  @override
+  String extraMeta(String date, String length, String profile) {
+    return '$date · $length · $profile';
+  }
+
+  @override
+  String get extraTitleFullBody => 'Corp întreg';
+
+  @override
+  String get extraTitleRecovery => 'Mobilitate și cardio ușor';
+
+  @override
+  String listAnd(String first, String second) {
+    return '$first și $second';
+  }
+
+  @override
+  String get extraWhyTitle => 'De ce acest antrenament';
+
+  @override
+  String get extraWhyFullBody =>
+      'N-ai lucrat în ultimele 3 zile, așa că azi lucrezi tot corpul.';
+
+  @override
+  String get extraWhyRecovery =>
+      'Toate grupele mari au lucrat mult în ultimele zile. Azi te ajută mai mult mobilitatea și puțin cardio ușor.';
+
+  @override
+  String extraWhyRecent(String worked, String focus) {
+    return 'Ai lucrat $worked. Azi: $focus.';
+  }
+
+  @override
+  String extraWhyRested(String focus) {
+    return 'Azi lucrezi grupele cele mai odihnite: $focus.';
+  }
+
+  @override
+  String extraWorkedOn(String groups, String when) {
+    return '$groups $when';
+  }
+
+  @override
+  String get extraWhenToday => 'azi';
+
+  @override
+  String get extraWhenYesterday => 'ieri';
+
+  @override
+  String get extraWhenTwoDaysAgo => 'alaltăieri';
+
+  @override
+  String get muscleGroupTheLegs => 'picioarele';
+
+  @override
+  String get muscleGroupTheBack => 'spatele';
+
+  @override
+  String get muscleGroupTheChest => 'pieptul';
+
+  @override
+  String get muscleGroupTheShoulders => 'umerii';
+
+  @override
+  String get muscleGroupTheArms => 'brațele';
+
+  @override
+  String get muscleGroupTheAbs => 'abdomenul';
+
+  @override
+  String get extraMusclesTitle => 'Mușchii tăi, din ultimele 3 zile';
+
+  @override
+  String get extraRested => 'odihnit';
+
+  @override
+  String get extraPartial => 'parțial';
+
+  @override
+  String get extraTired => 'obosit';
+
+  @override
+  String extraTiredWhen(String when) {
+    return 'obosit · $when';
+  }
+
+  @override
+  String extraMuscleLabel(String group, String state) {
+    return '$group: $state';
+  }
+
+  @override
+  String extraCardio(String minutes) {
+    return 'Cardio ușor · $minutes';
+  }
+
+  @override
+  String get extraCardioBike => 'Pe bicicletă, în ritm de conversație';
+
+  @override
+  String get extraCardioWalk => 'Mers alert, în ritm de conversație';
+
+  @override
+  String get extraSecondDay =>
+      'E a doua zi la rând de antrenament. Dacă mâine vrei încă una, îți recomandăm o zi de pauză.';
+
+  @override
+  String get extraThirdDay =>
+      'E a treia zi la rând de antrenament. Îți recomandăm o zi de pauză; dacă totuși vrei, mergi mai ușor.';
+
+  @override
+  String extraOverWeekly(String count) {
+    return 'Ai deja $count antrenamente săptămâna asta. Corpul se reface și crește în zilele de pauză.';
+  }
+
+  @override
+  String get extraScheduleUnchanged => 'Programul planificat nu se schimbă.';
+
+  @override
+  String get extraOtherVariant => 'Altă variantă';
+
+  @override
+  String get extraStart => 'Începe';
+
+  @override
+  String get calendarSettingsTitle => 'Calendar';
+
+  @override
+  String get calendarSyncTitle => 'Antrenamentele în calendar';
+
+  @override
+  String get calendarSyncSubtitle =>
+      'Următoarele 4 săptămâni, actualizate automat';
+
+  @override
+  String get calendarWhich => 'În ce calendar';
+
+  @override
+  String get calendarOnThisPhone => 'Pe acest telefon';
+
+  @override
+  String get calendarTime => 'Ora antrenamentului';
+
+  @override
+  String get calendarEarlier => 'Mai devreme';
+
+  @override
+  String get calendarLater => 'Mai târziu';
+
+  @override
+  String get calendarDuration => 'Durata';
+
+  @override
+  String get calendarFromPlan => 'din planul tău';
+
+  @override
+  String get calendarSuggestTitle => 'Sugerează zile libere';
+
+  @override
+  String get calendarSuggestSubtitle =>
+      'Citim doar orele ocupate, fără titluri, ca să-ți propunem zile la „Mută”.';
+
+  @override
+  String get calendarPreviewTitle => 'Așa apare în calendar';
+
+  @override
+  String calendarPreviewWhen(String date, String start, String end) {
+    return '$date · $start–$end';
+  }
+
+  @override
+  String get calendarPreviewNote =>
+      'Fără exerciții, greutăți sau alte detalii de sănătate în titlu. Nimic din calendar nu pleacă de pe telefon.';
+
+  @override
+  String get calendarStop => 'Oprește și șterge evenimentele Forma';
+
+  @override
+  String get calendarNoAccess =>
+      'Forma nu are acces la calendar. Evenimentele puse deja rămân cum erau.';
+
+  @override
+  String get calendarWriteOnly =>
+      'Forma poate doar să adauge evenimente. Ca să le poată muta și șterge, dă-i acces complet la calendar din Setări.';
+
+  @override
+  String get calendarOpenSettings => 'Deschide Setările';
+
+  @override
+  String get calendarMissing =>
+      'Calendarul ales nu mai există pe telefon. Alege altul.';
+
+  @override
+  String get calendarReadOnly =>
+      'În calendarul ales nu se poate scrie. Alege altul.';
+
+  @override
+  String get calendarFailed =>
+      'Calendarul nu a putut fi actualizat. Încercăm din nou la următoarea schimbare.';
+
+  @override
+  String get calendarNoCalendars =>
+      'Pe telefon nu e niciun calendar în care să putem adăuga evenimente.';
+
+  @override
+  String calendarPermissionWeek(String week) {
+    return 'Săpt. $week';
+  }
+
+  @override
+  String get calendarPermissionTitle => 'Antrenamentele, în calendarul tău';
+
+  @override
+  String calendarPermissionAdd(String title) {
+    return 'Adăugăm doar antrenamentele planificate, cu titlul $title.';
+  }
+
+  @override
+  String get calendarPermissionUpdate =>
+      'Le mutăm când muți o zi și le ștergem dacă oprești sincronizarea. Nu atingem alte evenimente.';
+
+  @override
+  String get calendarPermissionRead =>
+      'Nu citim titlurile altor evenimente. Doar dacă vrei, folosim orele ocupate ca să-ți sugerăm zile libere.';
+
+  @override
+  String get calendarPermissionNote =>
+      'Telefonul îți va cere acces la calendar. Îl poți retrage oricând din Setări.';
+
+  @override
+  String get calendarPermissionLater => 'Nu acum';
 }

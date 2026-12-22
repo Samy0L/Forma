@@ -1170,5 +1170,375 @@
   "personalSave": "Save",
   "consentsManageSave": "Save agreements",
   "consentsTermsAccepted": "Accepted when you created your account. You can only withdraw them by deleting your account.",
-  "consentsHealthOffNote": "Without consent, health data stays only on this phone."
+  "consentsHealthOffNote": "Without consent, health data stays only on this phone.",
+  "sessionOptionsMeta": "{day} · {length}",
+  "@sessionOptionsMeta": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionMoveTitle": "Move to another day",
+  "sessionMoveSubtitle": "Pick a free day this week.",
+  "sessionSkipTitle": "Skip",
+  "sessionSkipMovesTo": "{session} moves to {day}. Your streak and progress are kept.",
+  "@sessionSkipMovesTo": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSkipDropped": "There's no room left for {session} this week. Your streak and progress are kept.",
+  "@sessionSkipDropped": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStreakNote": "Your streak: {streak}. Once every 4 weeks, a week without training can be a “pause” without losing your streak.",
+  "@sessionStreakNote": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPauseNote": "Once every 4 weeks, a week without training can be a “pause” without losing your streak.",
+  "sessionPauseUsedNote": "Your streak: {streak}. Your pause is used; the next one is available from {date}.",
+  "@sessionPauseUsedNote": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionExtraPrompt": "Up for one more session on a free day?",
+  "todayOptionsLink": "Move or skip",
+  "todayPauseUsed": "Pause used · next one available from {date}",
+  "@todayPauseUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "todayDaySkipped": "{day}, skipped",
+  "@todayDaySkipped": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekMoved": "This week: moved to {day}",
+  "@planWeekMoved": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekSkipped": "This week: skipped",
+  "moveHeader": "Move workout",
+  "moveTitle": "When will you do it?",
+  "moveSubtitleToday": "{session}, {length}. Pick today or a free day until Sunday.",
+  "@moveSubtitleToday": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "moveSubtitle": "{session}, {length}. Pick a free day from today until Sunday.",
+  "@moveSubtitle": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "moveDaysLabel": "Available days",
+  "moveRecommended": "Recommended",
+  "moveDayToday": "Today, {date}",
+  "@moveDayToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePlannedDay": "Planned day",
+  "moveNoWorkoutDay": "No workout that day",
+  "moveFreeAt": "free at {time}",
+  "@moveFreeAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moveFreeAllDay": "free all day",
+  "moveFreeWholeMorning": "free all morning",
+  "moveFreeWholeAfternoon": "free all afternoon",
+  "moveFreeWholeEvening": "free all evening",
+  "moveFreeMorning": "free in the morning",
+  "moveFreeAfternoon": "free in the afternoon",
+  "moveFreeEvening": "free in the evening",
+  "moveBusy": "busy {range}",
+  "@moveBusy": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "moveStatusPair": "{first} · {second}",
+  "@moveStatusPair": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "moveCalendarNote": "We only read busy times from your calendar, without titles. Nothing leaves your phone.",
+  "moveStaysToday": "Keep it today",
+  "moveStaysOn": "Keep it on {day}",
+  "@moveStaysOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveTo": "Move to {day}",
+  "@moveTo": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveUnchanged": "Your schedule stays the same.",
+  "movePreview": "After the move: {session} on {day}, then {next} on {nextDay}.",
+  "@movePreview": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      },
+      "nextDay": {
+        "type": "String"
+      }
+    }
+  },
+  "movePreviewLast": "After the move: {session} on {day}.",
+  "@movePreviewLast": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveCalendarUpdates": "The calendar event is updated too.",
+  "extraMeta": "{date} · {length} · {profile}",
+  "@extraMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      },
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "extraTitleFullBody": "Full body",
+  "extraTitleRecovery": "Mobility and easy cardio",
+  "listAnd": "{first} and {second}",
+  "@listAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhyTitle": "Why this workout",
+  "extraWhyFullBody": "You haven't trained in the last 3 days, so today you'll work your whole body.",
+  "extraWhyRecovery": "All your major muscle groups have worked hard in the last few days. Mobility and some easy cardio will help you more today.",
+  "extraWhyRecent": "You trained {worked}. Today: {focus}.",
+  "@extraWhyRecent": {
+    "placeholders": {
+      "worked": {
+        "type": "String"
+      },
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhyRested": "Today you'll work your most rested muscle groups: {focus}.",
+  "@extraWhyRested": {
+    "placeholders": {
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWorkedOn": "{groups} {when}",
+  "@extraWorkedOn": {
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhenToday": "today",
+  "extraWhenYesterday": "yesterday",
+  "extraWhenTwoDaysAgo": "the day before yesterday",
+  "muscleGroupTheLegs": "legs",
+  "muscleGroupTheBack": "back",
+  "muscleGroupTheChest": "chest",
+  "muscleGroupTheShoulders": "shoulders",
+  "muscleGroupTheArms": "arms",
+  "muscleGroupTheAbs": "abs",
+  "extraMusclesTitle": "Your muscles, last 3 days",
+  "extraRested": "rested",
+  "extraPartial": "partly worked",
+  "extraTired": "tired",
+  "extraTiredWhen": "tired · {when}",
+  "@extraTiredWhen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "extraMuscleLabel": "{group}: {state}",
+  "@extraMuscleLabel": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "extraCardio": "Easy cardio · {minutes}",
+  "@extraCardio": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "extraCardioBike": "On the bike, at a conversational pace",
+  "extraCardioWalk": "Brisk walk, at a conversational pace",
+  "extraSecondDay": "It's your second training day in a row. If you want another one tomorrow, we recommend a rest day first.",
+  "extraThirdDay": "It's your third training day in a row. We recommend a rest day; if you still want to train, take it easy.",
+  "extraOverWeekly": "You've already done {count} workouts this week. Your body recovers and grows on rest days.",
+  "@extraOverWeekly": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "extraScheduleUnchanged": "Your planned schedule doesn't change.",
+  "extraOtherVariant": "Another option",
+  "extraStart": "Start",
+  "calendarSettingsTitle": "Calendar",
+  "calendarSyncTitle": "Workouts in your calendar",
+  "calendarSyncSubtitle": "The next 4 weeks, updated automatically",
+  "calendarWhich": "Which calendar",
+  "calendarOnThisPhone": "On this phone",
+  "calendarTime": "Workout time",
+  "calendarEarlier": "Earlier",
+  "calendarLater": "Later",
+  "calendarDuration": "Duration",
+  "calendarFromPlan": "from your plan",
+  "calendarSuggestTitle": "Suggest free days",
+  "calendarSuggestSubtitle": "We only read busy times, not titles, to suggest days when you move a workout.",
+  "calendarPreviewTitle": "How it looks in your calendar",
+  "calendarPreviewWhen": "{date} · {start}–{end}",
+  "@calendarPreviewWhen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPreviewNote": "No exercises, weights or other health details in the title. Nothing from your calendar leaves your phone.",
+  "calendarStop": "Stop and delete Forma events",
+  "calendarNoAccess": "Forma doesn't have access to your calendar. Events already added stay as they were.",
+  "calendarWriteOnly": "Forma can only add events. To move and delete them too, give it full calendar access in Settings.",
+  "calendarOpenSettings": "Open Settings",
+  "calendarMissing": "The chosen calendar is no longer on this phone. Pick another one.",
+  "calendarReadOnly": "The chosen calendar can't be edited. Pick another one.",
+  "calendarFailed": "The calendar couldn't be updated. We'll try again at the next change.",
+  "calendarNoCalendars": "There's no calendar on this phone we can add events to.",
+  "calendarPermissionWeek": "Week {week}",
+  "@calendarPermissionWeek": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPermissionTitle": "Your workouts, in your calendar",
+  "calendarPermissionAdd": "We only add your planned workouts, titled {title}.",
+  "@calendarPermissionAdd": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPermissionUpdate": "We move them when you move a day and delete them if you stop syncing. We don't touch other events.",
+  "calendarPermissionRead": "We don't read the titles of other events. Only if you want, we use busy times to suggest free days.",
+  "calendarPermissionNote": "Your phone will ask for calendar access. You can withdraw it anytime in Settings.",
+  "calendarPermissionLater": "Not now"
 }

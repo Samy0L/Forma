@@ -26,7 +26,14 @@ void main() {
     WeeklyPlan? on,
     DateTime? at,
     SessionLength length = SessionLength.min45,
-  }) => ExtraWorkoutPlanner.plan(plan: on ?? gym, history: WorkoutHistory(workouts), now: at ?? now, length: length);
+    int variant = 0,
+  }) => ExtraWorkoutPlanner.plan(
+    plan: on ?? gym,
+    history: WorkoutHistory(workouts),
+    now: at ?? now,
+    length: length,
+    variant: variant,
+  );
 
   Set<MuscleGroup> primaryGroups(Exercise e) => {for (final m in e.primaryMuscles) MuscleGroup.of(m)};
   Set<MuscleGroup> involvedGroups(Exercise e) => {
@@ -216,5 +223,27 @@ void main() {
     final w = plan(const []);
     expect(w.session.day.index, now.weekday - 1);
     expect(w.session.warmup, WarmupKind.bikeAndMobility);
+  });
+
+  test('„Altă variantă”: aceleași grupe, alte exerciții unde există alternative', () {
+    final history = [
+      workout(twoDaysAgo, {ExerciseId.machineChestPress: 3}),
+      workout(yesterday, {ExerciseId.legPress: 6}),
+    ];
+    final first = plan(history);
+    final second = plan(history, variant: 1);
+    expect(second.focus, first.focus);
+    expect(second.session.exercises, hasLength(first.session.exercises.length));
+    expect(exercises(second), isNot(exercises(first)));
+    for (final e in exercises(second)) {
+      expect({...first.focus, MuscleGroup.abs}.containsAll(primaryGroups(e)), isTrue, reason: e.id.name);
+    }
+    expect(exercises(second).toSet(), hasLength(exercises(second).length), reason: 'fără dubluri');
+    expect(exercises(plan(history, variant: 2)), isNotEmpty);
+  });
+
+  test('ziua de ieri: „E a doua zi la rând”', () {
+    expect(plan([workout(yesterday, {ExerciseId.machineChestPress: 3})]).trainedYesterday, isTrue);
+    expect(plan([workout(twoDaysAgo, {ExerciseId.machineChestPress: 3})]).trainedYesterday, isFalse);
   });
 }

@@ -216,6 +216,20 @@ abstract final class AppIcons {
     IconRect(4, 5, 16, 15, 2),
     IconPath('M4 10h16M9 3v4M15 3v4'),
   ], strokeWidth: 1.9);
+
+  /// „Mută pe altă zi” (OptiuniSesiune).
+  static const calendarMove = AppIconData([
+    IconRect(4, 5, 16, 15, 2),
+    IconPath('M4 10h16M9 3v4M15 3v4M10 15h6M14 13l2 2-2 2'),
+  ], strokeWidth: 1.9);
+
+  /// „Sari peste” (OptiuniSesiune).
+  static const skip = AppIconData([IconPath('M5 5l9 7-9 7z'), IconPath('M18 5v14')], strokeWidth: 1.9);
+
+  /// „De ce acest antrenament” (AntrenamentInPlus).
+  static const star = AppIconData([
+    IconPath('M12 2l2.4 6.2L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.6-.8z'),
+  ], strokeWidth: 2.2);
   static const message = AppIconData([
     IconPath('M4 5h16v11H9l-5 4z'),
     IconPath('M8 9h8M8 12h5'),

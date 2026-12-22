@@ -6340,6 +6340,642 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Fără acord, datele de sănătate rămân doar pe acest telefon.'**
   String get consentsHealthOffNote;
+
+  /// No description provided for @sessionOptionsMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'{day} · {length}'**
+  String sessionOptionsMeta(String day, String length);
+
+  /// No description provided for @sessionMoveTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mută pe altă zi'**
+  String get sessionMoveTitle;
+
+  /// No description provided for @sessionMoveSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alegi o zi liberă din săptămâna asta.'**
+  String get sessionMoveSubtitle;
+
+  /// No description provided for @sessionSkipTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sari peste'**
+  String get sessionSkipTitle;
+
+  /// No description provided for @sessionSkipMovesTo.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session} trece pe {day}. Seria și progresia nu se pierd.'**
+  String sessionSkipMovesTo(String session, String day);
+
+  /// No description provided for @sessionSkipDropped.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session} nu mai încape săptămâna asta. Seria și progresia nu se pierd.'**
+  String sessionSkipDropped(String session);
+
+  /// No description provided for @sessionStreakNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Seria ta: {streak}. O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.'**
+  String sessionStreakNote(String streak);
+
+  /// No description provided for @sessionPauseNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.'**
+  String get sessionPauseNote;
+
+  /// No description provided for @sessionPauseUsedNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Seria ta: {streak}. Pauza e folosită; următoarea e disponibilă din {date}.'**
+  String sessionPauseUsedNote(String streak, String date);
+
+  /// No description provided for @sessionExtraPrompt.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai chef de încă o sesiune într-o zi liberă?'**
+  String get sessionExtraPrompt;
+
+  /// No description provided for @todayOptionsLink.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mută sau sari peste'**
+  String get todayOptionsLink;
+
+  /// No description provided for @todayPauseUsed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pauză folosită · următoarea disponibilă din {date}'**
+  String todayPauseUsed(String date);
+
+  /// No description provided for @todayDaySkipped.
+  ///
+  /// In ro, this message translates to:
+  /// **'{day}, sărit'**
+  String todayDaySkipped(String day);
+
+  /// No description provided for @planWeekMoved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Săptămâna asta: mutat pe {day}'**
+  String planWeekMoved(String day);
+
+  /// No description provided for @planWeekSkipped.
+  ///
+  /// In ro, this message translates to:
+  /// **'Săptămâna asta: sărit'**
+  String get planWeekSkipped;
+
+  /// No description provided for @moveHeader.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mută antrenamentul'**
+  String get moveHeader;
+
+  /// No description provided for @moveTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Când îl faci?'**
+  String get moveTitle;
+
+  /// No description provided for @moveSubtitleToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session}, {length}. Poți alege azi sau o zi liberă de până duminică.'**
+  String moveSubtitleToday(String session, String length);
+
+  /// No description provided for @moveSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session}, {length}. Poți alege o zi liberă de azi până duminică.'**
+  String moveSubtitle(String session, String length);
+
+  /// No description provided for @moveDaysLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zile disponibile'**
+  String get moveDaysLabel;
+
+  /// No description provided for @moveRecommended.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recomandat'**
+  String get moveRecommended;
+
+  /// No description provided for @moveDayToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Azi, {date}'**
+  String moveDayToday(String date);
+
+  /// No description provided for @movePlannedDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ziua planificată'**
+  String get movePlannedDay;
+
+  /// No description provided for @moveNoWorkoutDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zi fără antrenament'**
+  String get moveNoWorkoutDay;
+
+  /// No description provided for @moveFreeAt.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber la {time}'**
+  String moveFreeAt(String time);
+
+  /// No description provided for @moveFreeAllDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber toată ziua'**
+  String get moveFreeAllDay;
+
+  /// No description provided for @moveFreeWholeMorning.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber toată dimineața'**
+  String get moveFreeWholeMorning;
+
+  /// No description provided for @moveFreeWholeAfternoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber toată după-amiaza'**
+  String get moveFreeWholeAfternoon;
+
+  /// No description provided for @moveFreeWholeEvening.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber toată seara'**
+  String get moveFreeWholeEvening;
+
+  /// No description provided for @moveFreeMorning.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber dimineața'**
+  String get moveFreeMorning;
+
+  /// No description provided for @moveFreeAfternoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber după-amiaza'**
+  String get moveFreeAfternoon;
+
+  /// No description provided for @moveFreeEvening.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber seara'**
+  String get moveFreeEvening;
+
+  /// No description provided for @moveBusy.
+  ///
+  /// In ro, this message translates to:
+  /// **'ocupat {range}'**
+  String moveBusy(String range);
+
+  /// No description provided for @moveStatusPair.
+  ///
+  /// In ro, this message translates to:
+  /// **'{first} · {second}'**
+  String moveStatusPair(String first, String second);
+
+  /// No description provided for @moveCalendarNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din calendarul tău citim doar orele ocupate, fără titluri. Nimic nu pleacă de pe telefon.'**
+  String get moveCalendarNote;
+
+  /// No description provided for @moveStaysToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămâne azi'**
+  String get moveStaysToday;
+
+  /// No description provided for @moveStaysOn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămâne {day}'**
+  String moveStaysOn(String day);
+
+  /// No description provided for @moveTo.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mută pe {day}'**
+  String moveTo(String day);
+
+  /// No description provided for @moveUnchanged.
+  ///
+  /// In ro, this message translates to:
+  /// **'Programul rămâne neschimbat.'**
+  String get moveUnchanged;
+
+  /// No description provided for @movePreview.
+  ///
+  /// In ro, this message translates to:
+  /// **'După mutare: {session} {day}, apoi {next} {nextDay}.'**
+  String movePreview(String session, String day, String next, String nextDay);
+
+  /// No description provided for @movePreviewLast.
+  ///
+  /// In ro, this message translates to:
+  /// **'După mutare: {session} {day}.'**
+  String movePreviewLast(String session, String day);
+
+  /// No description provided for @moveCalendarUpdates.
+  ///
+  /// In ro, this message translates to:
+  /// **'Evenimentul din calendar se actualizează.'**
+  String get moveCalendarUpdates;
+
+  /// No description provided for @extraMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date} · {length} · {profile}'**
+  String extraMeta(String date, String length, String profile);
+
+  /// No description provided for @extraTitleFullBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Corp întreg'**
+  String get extraTitleFullBody;
+
+  /// No description provided for @extraTitleRecovery.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mobilitate și cardio ușor'**
+  String get extraTitleRecovery;
+
+  /// No description provided for @listAnd.
+  ///
+  /// In ro, this message translates to:
+  /// **'{first} și {second}'**
+  String listAnd(String first, String second);
+
+  /// No description provided for @extraWhyTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'De ce acest antrenament'**
+  String get extraWhyTitle;
+
+  /// No description provided for @extraWhyFullBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'N-ai lucrat în ultimele 3 zile, așa că azi lucrezi tot corpul.'**
+  String get extraWhyFullBody;
+
+  /// No description provided for @extraWhyRecovery.
+  ///
+  /// In ro, this message translates to:
+  /// **'Toate grupele mari au lucrat mult în ultimele zile. Azi te ajută mai mult mobilitatea și puțin cardio ușor.'**
+  String get extraWhyRecovery;
+
+  /// No description provided for @extraWhyRecent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai lucrat {worked}. Azi: {focus}.'**
+  String extraWhyRecent(String worked, String focus);
+
+  /// No description provided for @extraWhyRested.
+  ///
+  /// In ro, this message translates to:
+  /// **'Azi lucrezi grupele cele mai odihnite: {focus}.'**
+  String extraWhyRested(String focus);
+
+  /// No description provided for @extraWorkedOn.
+  ///
+  /// In ro, this message translates to:
+  /// **'{groups} {when}'**
+  String extraWorkedOn(String groups, String when);
+
+  /// No description provided for @extraWhenToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'azi'**
+  String get extraWhenToday;
+
+  /// No description provided for @extraWhenYesterday.
+  ///
+  /// In ro, this message translates to:
+  /// **'ieri'**
+  String get extraWhenYesterday;
+
+  /// No description provided for @extraWhenTwoDaysAgo.
+  ///
+  /// In ro, this message translates to:
+  /// **'alaltăieri'**
+  String get extraWhenTwoDaysAgo;
+
+  /// No description provided for @muscleGroupTheLegs.
+  ///
+  /// In ro, this message translates to:
+  /// **'picioarele'**
+  String get muscleGroupTheLegs;
+
+  /// No description provided for @muscleGroupTheBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'spatele'**
+  String get muscleGroupTheBack;
+
+  /// No description provided for @muscleGroupTheChest.
+  ///
+  /// In ro, this message translates to:
+  /// **'pieptul'**
+  String get muscleGroupTheChest;
+
+  /// No description provided for @muscleGroupTheShoulders.
+  ///
+  /// In ro, this message translates to:
+  /// **'umerii'**
+  String get muscleGroupTheShoulders;
+
+  /// No description provided for @muscleGroupTheArms.
+  ///
+  /// In ro, this message translates to:
+  /// **'brațele'**
+  String get muscleGroupTheArms;
+
+  /// No description provided for @muscleGroupTheAbs.
+  ///
+  /// In ro, this message translates to:
+  /// **'abdomenul'**
+  String get muscleGroupTheAbs;
+
+  /// No description provided for @extraMusclesTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mușchii tăi, din ultimele 3 zile'**
+  String get extraMusclesTitle;
+
+  /// No description provided for @extraRested.
+  ///
+  /// In ro, this message translates to:
+  /// **'odihnit'**
+  String get extraRested;
+
+  /// No description provided for @extraPartial.
+  ///
+  /// In ro, this message translates to:
+  /// **'parțial'**
+  String get extraPartial;
+
+  /// No description provided for @extraTired.
+  ///
+  /// In ro, this message translates to:
+  /// **'obosit'**
+  String get extraTired;
+
+  /// No description provided for @extraTiredWhen.
+  ///
+  /// In ro, this message translates to:
+  /// **'obosit · {when}'**
+  String extraTiredWhen(String when);
+
+  /// No description provided for @extraMuscleLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'{group}: {state}'**
+  String extraMuscleLabel(String group, String state);
+
+  /// No description provided for @extraCardio.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cardio ușor · {minutes}'**
+  String extraCardio(String minutes);
+
+  /// No description provided for @extraCardioBike.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe bicicletă, în ritm de conversație'**
+  String get extraCardioBike;
+
+  /// No description provided for @extraCardioWalk.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mers alert, în ritm de conversație'**
+  String get extraCardioWalk;
+
+  /// No description provided for @extraSecondDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'E a doua zi la rând de antrenament. Dacă mâine vrei încă una, îți recomandăm o zi de pauză.'**
+  String get extraSecondDay;
+
+  /// No description provided for @extraThirdDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'E a treia zi la rând de antrenament. Îți recomandăm o zi de pauză; dacă totuși vrei, mergi mai ușor.'**
+  String get extraThirdDay;
+
+  /// No description provided for @extraOverWeekly.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai deja {count} antrenamente săptămâna asta. Corpul se reface și crește în zilele de pauză.'**
+  String extraOverWeekly(String count);
+
+  /// No description provided for @extraScheduleUnchanged.
+  ///
+  /// In ro, this message translates to:
+  /// **'Programul planificat nu se schimbă.'**
+  String get extraScheduleUnchanged;
+
+  /// No description provided for @extraOtherVariant.
+  ///
+  /// In ro, this message translates to:
+  /// **'Altă variantă'**
+  String get extraOtherVariant;
+
+  /// No description provided for @extraStart.
+  ///
+  /// In ro, this message translates to:
+  /// **'Începe'**
+  String get extraStart;
+
+  /// No description provided for @calendarSettingsTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calendar'**
+  String get calendarSettingsTitle;
+
+  /// No description provided for @calendarSyncTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenamentele în calendar'**
+  String get calendarSyncTitle;
+
+  /// No description provided for @calendarSyncSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Următoarele 4 săptămâni, actualizate automat'**
+  String get calendarSyncSubtitle;
+
+  /// No description provided for @calendarWhich.
+  ///
+  /// In ro, this message translates to:
+  /// **'În ce calendar'**
+  String get calendarWhich;
+
+  /// No description provided for @calendarOnThisPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe acest telefon'**
+  String get calendarOnThisPhone;
+
+  /// No description provided for @calendarTime.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ora antrenamentului'**
+  String get calendarTime;
+
+  /// No description provided for @calendarEarlier.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai devreme'**
+  String get calendarEarlier;
+
+  /// No description provided for @calendarLater.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai târziu'**
+  String get calendarLater;
+
+  /// No description provided for @calendarDuration.
+  ///
+  /// In ro, this message translates to:
+  /// **'Durata'**
+  String get calendarDuration;
+
+  /// No description provided for @calendarFromPlan.
+  ///
+  /// In ro, this message translates to:
+  /// **'din planul tău'**
+  String get calendarFromPlan;
+
+  /// No description provided for @calendarSuggestTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sugerează zile libere'**
+  String get calendarSuggestTitle;
+
+  /// No description provided for @calendarSuggestSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Citim doar orele ocupate, fără titluri, ca să-ți propunem zile la „Mută”.'**
+  String get calendarSuggestSubtitle;
+
+  /// No description provided for @calendarPreviewTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Așa apare în calendar'**
+  String get calendarPreviewTitle;
+
+  /// No description provided for @calendarPreviewWhen.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date} · {start}–{end}'**
+  String calendarPreviewWhen(String date, String start, String end);
+
+  /// No description provided for @calendarPreviewNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără exerciții, greutăți sau alte detalii de sănătate în titlu. Nimic din calendar nu pleacă de pe telefon.'**
+  String get calendarPreviewNote;
+
+  /// No description provided for @calendarStop.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprește și șterge evenimentele Forma'**
+  String get calendarStop;
+
+  /// No description provided for @calendarNoAccess.
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma nu are acces la calendar. Evenimentele puse deja rămân cum erau.'**
+  String get calendarNoAccess;
+
+  /// No description provided for @calendarWriteOnly.
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma poate doar să adauge evenimente. Ca să le poată muta și șterge, dă-i acces complet la calendar din Setări.'**
+  String get calendarWriteOnly;
+
+  /// No description provided for @calendarOpenSettings.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide Setările'**
+  String get calendarOpenSettings;
+
+  /// No description provided for @calendarMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calendarul ales nu mai există pe telefon. Alege altul.'**
+  String get calendarMissing;
+
+  /// No description provided for @calendarReadOnly.
+  ///
+  /// In ro, this message translates to:
+  /// **'În calendarul ales nu se poate scrie. Alege altul.'**
+  String get calendarReadOnly;
+
+  /// No description provided for @calendarFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calendarul nu a putut fi actualizat. Încercăm din nou la următoarea schimbare.'**
+  String get calendarFailed;
+
+  /// No description provided for @calendarNoCalendars.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe telefon nu e niciun calendar în care să putem adăuga evenimente.'**
+  String get calendarNoCalendars;
+
+  /// No description provided for @calendarPermissionWeek.
+  ///
+  /// In ro, this message translates to:
+  /// **'Săpt. {week}'**
+  String calendarPermissionWeek(String week);
+
+  /// No description provided for @calendarPermissionTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenamentele, în calendarul tău'**
+  String get calendarPermissionTitle;
+
+  /// No description provided for @calendarPermissionAdd.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adăugăm doar antrenamentele planificate, cu titlul {title}.'**
+  String calendarPermissionAdd(String title);
+
+  /// No description provided for @calendarPermissionUpdate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Le mutăm când muți o zi și le ștergem dacă oprești sincronizarea. Nu atingem alte evenimente.'**
+  String get calendarPermissionUpdate;
+
+  /// No description provided for @calendarPermissionRead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu citim titlurile altor evenimente. Doar dacă vrei, folosim orele ocupate ca să-ți sugerăm zile libere.'**
+  String get calendarPermissionRead;
+
+  /// No description provided for @calendarPermissionNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Telefonul îți va cere acces la calendar. Îl poți retrage oricând din Setări.'**
+  String get calendarPermissionNote;
+
+  /// No description provided for @calendarPermissionLater.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu acum'**
+  String get calendarPermissionLater;
 }
 
 class _AppLocalizationsDelegate
