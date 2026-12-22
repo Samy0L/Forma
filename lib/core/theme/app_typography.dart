@@ -79,6 +79,9 @@ abstract final class AppTypography {
   /// Antrenament ghidat: 40, wdth 66, lh 0.94.
   static final TextStyle displayWorkout = archivo(size: 40, weight: 850, width: 66, height: 0.94);
 
+  /// Numele din Profil și Avatar („ANDREI P.”): 30, wdth 70, lh 1.
+  static final TextStyle displayProfile = archivo(size: 30, weight: 850, width: 70, height: 1);
+
   /// Autentificare „Bine ai revenit”: 44, wdth 68, lh 0.95.
   static final TextStyle displaySignIn = archivo(size: 44, weight: 850, width: 68, height: 0.95);
 

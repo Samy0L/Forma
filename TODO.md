@@ -109,7 +109,11 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
   - Forma ține minte id-urile evenimentelor în `calendar.json`: după o reinstalare (sau un `calendar.json` stricat), evenimentele vechi rămân în calendar și trebuie șterse de mână (Forma nu caută evenimente după titlu, ca să nu citească titlurile altor evenimente);
   - ora e locală: la o călătorie în alt fus orar, evenimentele rămân la ora locului unde au fost puse.
 - [ ] **Programul flexibil e doar pe telefon** (`schedule.json`): la sincronizarea din pasul 8 de hotărât dacă mutările și săriturile merg pe server (seria le folosește pentru pauze).
-- [ ] **Profil**: ecranul nu are design; acum e temporar (în build-urile de test are „Resetează datele”).
+- [x] **Profil** (Etapa 5, pasul 6): ecranul din design, cu Avatar, Date personale, Localitate, Acorduri, „Deconectează-te” și „Șterge contul” (cu nota despre calendar). Butoanele de test rămân doar în build-urile debug.
+- [ ] **„Exportă datele mele”** (GDPR, rândul din designul Profil): un fișier JSON cu profilul, acordurile și, cu acordul pentru sănătate, planul și istoricul. Lipsește din Profil până se face (probabil o funcție de server).
+- [ ] **Schimbarea emailului** din „Date personale” (acum doar de citit): cere confirmarea noii adrese prin email (`updateUser(email:)` + șablonul „Change email” în română).
+- [ ] **Schimbarea echipamentului din Profil** (rândul „Profil echipament” arată doar valoarea): ar cere și refacerea planului.
+- [ ] **Migrările de aplicat în cloud** (după aprobarea ta, toate odată): `20261222130000_minimal_token.sql`, `20261222140000_signup_fields_and_locality_search.sql` (crearea contului: profil, acorduri, căutarea localităților), `20261222150000_avatars_and_account_deletion.sql` (id-urile avatarelor, `delete_my_account()`), plus cele mai vechi care nu sunt încă în cloud.
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”).
 
 ## Idei pentru versiuni viitoare

@@ -362,7 +362,7 @@ void main() {
     expect(currentPath(container), AppRoutes.today);
   });
 
-  testWidgets('Profil (temporar): intrările spre cont și deconectarea', (tester) async {
+  testWidgets('Profil fără cont: intrările spre cont', (tester) async {
     final container = await pumpForma(
       tester,
       savedPlan: designSavedPlan(),
@@ -372,13 +372,5 @@ void main() {
     expect(find.text('Creează-ți contul'), findsOneWidget);
     await tapVisible(tester, find.text('Intră în cont'));
     expect(currentPath(container), AppRoutes.accountSignIn);
-
-    container.read(routerProvider).go(AppRoutes.profile);
-    account.emitUser(const AccountUser(id: 'u1', email: 'andrei@exemplu.ro', emailConfirmed: true));
-    await tester.pumpAndSettle();
-    expect(find.text('Cont: andrei@exemplu.ro'), findsOneWidget);
-    await tapVisible(tester, find.text('Deconectează-te'));
-    expect(account.calls, contains('signOut'));
-    expect(find.text('Creează-ți contul'), findsOneWidget);
   });
 }

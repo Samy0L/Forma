@@ -28,6 +28,23 @@
 20. **Deep linking-ul Flutter e oprit** (`flutter_deeplinking_enabled` / `FlutterDeepLinkingEnabled` = false): altfel linkul `forma://auth-callback` ar ajunge și la router și ar deschide o rută inexistentă. Linkul îl preia doar supabase_flutter.
 21. **Erorile serverului la crearea contului**: un refuz din regulile bazei de date (ex. acordurile obligatorii lipsă) apare ca „Serverul n-a acceptat datele. Verifică formularul și încearcă din nou.”; verificat capăt la capăt pe serverul local (contul creat, profilul cu nume, telefon și localitate, acordurile cu versiunea `test-1`, metadatele contului curățate, autentificarea refuzată până la confirmare, linkul din email cu `forma://auth-callback`).
 
+### Pasul 6 (Profil, Avatar)
+
+1. **Profil fără cont** (designul arată doar varianta cu cont): avatarul `silhouette-6`, titlul „PROFIL”, sub el „Fără cont · totul rămâne pe acest telefon”. Grupul Cont are „Creează-ți contul” și „Intră în cont”, apoi aceleași grupuri Antrenament și Confidențialitate (fără Acorduri, care țin de cont). Fără server, rândurile spre cont lipsesc.
+2. **„Profil echipament”** arată doar valoarea (Sală / Acasă…), fără săgeată și fără acțiune: schimbarea echipamentului din Profil nu e în plan (o trec în TODO.md).
+3. **„Calendar”** arată „Pornit · 18:00” sau „Oprit” (ora reală a mementoului, nu „Google · 18:00”: aplicația nu știe ce cont are calendarul ales). Rândul se leagă de „Setări calendar” la pasul 7.
+4. **„Exportă datele mele” lipsește**: exportul (GDPR) nu e în planul pașilor 5–8. Nu am pus un rând care nu face nimic; l-am trecut în TODO.md.
+5. **„Am greșit anul nașterii”** apare doar cât corectura e încă posibilă (o singură dată, ca în Etapa 4), cu valoarea „o singură dată”.
+6. **„Date personale”** (ecranul nu e în design): prenume, nume, telefon, cu aceleași reguli ca ContNou, și emailul doar de citit. Schimbarea emailului cere o confirmare nouă prin email; o trec în TODO.md. Valoarea rândului e emailul, ca în design, scurtat cu „…” dacă nu încape.
+7. **„Localitate”** deschide aceeași căutare din lista oficială ca în ContNou și salvează pe loc.
+8. **„Acorduri”** deschide „Acordurile tale” în modul de gestionare: buton Înapoi în locul pașilor, Termenii și Politica rămân bifați și blocați, cu nota „Acceptate la crearea contului. Le retragi doar ștergând contul.” Celelalte trei se pot schimba. „Salvează acordurile” e activ doar dacă s-a schimbat ceva și trimite doar ce s-a schimbat (rânduri noi în istoricul acordurilor, cu versiunea documentului).
+9. **„Șterge contul”** cere confirmare într-o foaie modală („ȘTERGI CONTUL?”, ce se șterge, nota despre calendar din TODO: „Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar…”, „Șterge definitiv” / „Renunță”). Ștergerea trece prin funcția de server `delete_my_account()`, care șterge doar contul celui autentificat (profilul și acordurile se șterg în cascadă; testată în pgTAP). Datele de pe telefon rămân: aplicația merge în continuare fără cont.
+10. **„Deconectează-te” fără confirmare**: nu se pierde nimic, iar planul rămâne pe telefon.
+11. **Avatarele** au id-urile `silhouette-1…9` și `initials-1…3`, verificate și de baza de date (migrarea `20261222150000`, care înlocuiește regula veche). Avatarul implicit al unui cont nou e `initials-1`. Desenul e decupat în cerc (în design, umerii ies puțin din cerc în unele fișiere).
+12. **Butoanele de jos**: „Deconectează-te” și „Șterge contul” sunt butoane secundare de 48, unul lângă altul, cu textul al doilea în culoarea danger, ca în design. Butoanele de test (notificare, resetare) au rămas sub ele, doar în modul debug.
+
 ## Întrebări
+
+- **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.
 
 ## Rezumat

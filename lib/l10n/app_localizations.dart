@@ -5998,6 +5998,348 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Deconectează-te'**
   String get profileSignOut;
+
+  /// No description provided for @profileChangeAvatar.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă avatarul'**
+  String get profileChangeAvatar;
+
+  /// No description provided for @profileSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'{locality} · membru din {month}'**
+  String profileSubtitle(String locality, String month);
+
+  /// No description provided for @profileCommunityNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'În comunitate se văd doar avatarul, prenumele și inițiala.'**
+  String get profileCommunityNote;
+
+  /// No description provided for @profileGuestTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profil'**
+  String get profileGuestTitle;
+
+  /// No description provided for @profileGuestSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără cont · totul rămâne pe acest telefon'**
+  String get profileGuestSubtitle;
+
+  /// No description provided for @profileGroupAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cont'**
+  String get profileGroupAccount;
+
+  /// No description provided for @profileGroupTraining.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenament'**
+  String get profileGroupTraining;
+
+  /// No description provided for @profileGroupPrivacy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confidențialitate'**
+  String get profileGroupPrivacy;
+
+  /// No description provided for @profilePersonalData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Date personale'**
+  String get profilePersonalData;
+
+  /// No description provided for @profileLocality.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitate'**
+  String get profileLocality;
+
+  /// No description provided for @profileAvatar.
+  ///
+  /// In ro, this message translates to:
+  /// **'Avatar'**
+  String get profileAvatar;
+
+  /// No description provided for @profileEquipment.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profil echipament'**
+  String get profileEquipment;
+
+  /// No description provided for @profileCalendar.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calendar'**
+  String get profileCalendar;
+
+  /// No description provided for @profileCalendarOn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pornit · {time}'**
+  String profileCalendarOn(String time);
+
+  /// No description provided for @profileCalendarOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprit'**
+  String get profileCalendarOff;
+
+  /// No description provided for @profilePhotos.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de progres'**
+  String get profilePhotos;
+
+  /// No description provided for @profilePhotosValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'{day}, la {weeks} săpt.'**
+  String profilePhotosValue(String day, String weeks);
+
+  /// No description provided for @profilePhotosOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Reminder oprit'**
+  String get profilePhotosOff;
+
+  /// No description provided for @profileConsents.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acorduri'**
+  String get profileConsents;
+
+  /// No description provided for @profileConsentsValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'{active} din {total} active'**
+  String profileConsentsValue(String active, String total);
+
+  /// No description provided for @profileCorrectAgeValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'o singură dată'**
+  String get profileCorrectAgeValue;
+
+  /// No description provided for @profileLoadFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profilul nu s-a încărcat. Verifică internetul și încearcă din nou.'**
+  String get profileLoadFailed;
+
+  /// No description provided for @profileDeleteAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge contul'**
+  String get profileDeleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ștergi contul?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul, profilul și acordurile se șterg de pe server. Planul, istoricul și pozele rămân pe acest telefon.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountCalendarNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar, ca să ștergem evenimentele Forma.'**
+  String get deleteAccountCalendarNote;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge definitiv'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountCancel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Renunță'**
+  String get deleteAccountCancel;
+
+  /// No description provided for @avatarTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Avatarul tău'**
+  String get avatarTitle;
+
+  /// No description provided for @avatarPreviewLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Avatarul ales'**
+  String get avatarPreviewLabel;
+
+  /// No description provided for @avatarLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Așa apari în comunitate, lângă mesajele tale.'**
+  String get avatarLead;
+
+  /// No description provided for @avatarPick.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege unul'**
+  String get avatarPick;
+
+  /// No description provided for @avatarGroupLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Avatare'**
+  String get avatarGroupLabel;
+
+  /// No description provided for @avatarNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poza reală de profil va veni într-o versiune viitoare. Pozele de progres nu pot fi folosite ca avatar.'**
+  String get avatarNote;
+
+  /// No description provided for @avatarSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează avatarul'**
+  String get avatarSave;
+
+  /// No description provided for @avatarSilhouette.
+  ///
+  /// In ro, this message translates to:
+  /// **'Siluetă, {hair}, fundal {background}'**
+  String avatarSilhouette(String hair, String background);
+
+  /// No description provided for @avatarInitials.
+  ///
+  /// In ro, this message translates to:
+  /// **'Inițiale pe fundal {background}'**
+  String avatarInitials(String background);
+
+  /// No description provided for @avatarHairShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'păr scurt'**
+  String get avatarHairShort;
+
+  /// No description provided for @avatarHairLong.
+  ///
+  /// In ro, this message translates to:
+  /// **'păr lung'**
+  String get avatarHairLong;
+
+  /// No description provided for @avatarHairBun.
+  ///
+  /// In ro, this message translates to:
+  /// **'coc'**
+  String get avatarHairBun;
+
+  /// No description provided for @avatarHairCurly.
+  ///
+  /// In ro, this message translates to:
+  /// **'păr creț'**
+  String get avatarHairCurly;
+
+  /// No description provided for @avatarHairSidePart.
+  ///
+  /// In ro, this message translates to:
+  /// **'cărare laterală'**
+  String get avatarHairSidePart;
+
+  /// No description provided for @avatarHairNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'fără păr'**
+  String get avatarHairNone;
+
+  /// No description provided for @avatarBgLime.
+  ///
+  /// In ro, this message translates to:
+  /// **'lime'**
+  String get avatarBgLime;
+
+  /// No description provided for @avatarBgInk.
+  ///
+  /// In ro, this message translates to:
+  /// **'negru'**
+  String get avatarBgInk;
+
+  /// No description provided for @avatarBgViolet.
+  ///
+  /// In ro, this message translates to:
+  /// **'mov'**
+  String get avatarBgViolet;
+
+  /// No description provided for @avatarBgBlue.
+  ///
+  /// In ro, this message translates to:
+  /// **'albastru'**
+  String get avatarBgBlue;
+
+  /// No description provided for @avatarBgCoral.
+  ///
+  /// In ro, this message translates to:
+  /// **'coral'**
+  String get avatarBgCoral;
+
+  /// No description provided for @avatarBgGrey.
+  ///
+  /// In ro, this message translates to:
+  /// **'gri'**
+  String get avatarBgGrey;
+
+  /// No description provided for @avatarBgPink.
+  ///
+  /// In ro, this message translates to:
+  /// **'roz'**
+  String get avatarBgPink;
+
+  /// No description provided for @personalTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Date personale'**
+  String get personalTitle;
+
+  /// No description provided for @personalLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Numele apar în comunitate ca prenume și inițială. Telefonul e doar pentru recuperarea contului.'**
+  String get personalLead;
+
+  /// No description provided for @personalEmailNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Emailul contului nu se poate schimba încă din aplicație.'**
+  String get personalEmailNote;
+
+  /// No description provided for @personalSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează'**
+  String get personalSave;
+
+  /// No description provided for @consentsManageSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează acordurile'**
+  String get consentsManageSave;
+
+  /// No description provided for @consentsTermsAccepted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acceptate la crearea contului. Le retragi doar ștergând contul.'**
+  String get consentsTermsAccepted;
+
+  /// No description provided for @consentsHealthOffNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acord, datele de sănătate rămân doar pe acest telefon.'**
+  String get consentsHealthOffNote;
 }
 
 class _AppLocalizationsDelegate

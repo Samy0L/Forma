@@ -3631,4 +3631,197 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get profileSignOut => 'Deconectează-te';
+
+  @override
+  String get profileChangeAvatar => 'Schimbă avatarul';
+
+  @override
+  String profileSubtitle(String locality, String month) {
+    return '$locality · membru din $month';
+  }
+
+  @override
+  String get profileCommunityNote =>
+      'În comunitate se văd doar avatarul, prenumele și inițiala.';
+
+  @override
+  String get profileGuestTitle => 'Profil';
+
+  @override
+  String get profileGuestSubtitle =>
+      'Fără cont · totul rămâne pe acest telefon';
+
+  @override
+  String get profileGroupAccount => 'Cont';
+
+  @override
+  String get profileGroupTraining => 'Antrenament';
+
+  @override
+  String get profileGroupPrivacy => 'Confidențialitate';
+
+  @override
+  String get profilePersonalData => 'Date personale';
+
+  @override
+  String get profileLocality => 'Localitate';
+
+  @override
+  String get profileAvatar => 'Avatar';
+
+  @override
+  String get profileEquipment => 'Profil echipament';
+
+  @override
+  String get profileCalendar => 'Calendar';
+
+  @override
+  String profileCalendarOn(String time) {
+    return 'Pornit · $time';
+  }
+
+  @override
+  String get profileCalendarOff => 'Oprit';
+
+  @override
+  String get profilePhotos => 'Pozele de progres';
+
+  @override
+  String profilePhotosValue(String day, String weeks) {
+    return '$day, la $weeks săpt.';
+  }
+
+  @override
+  String get profilePhotosOff => 'Reminder oprit';
+
+  @override
+  String get profileConsents => 'Acorduri';
+
+  @override
+  String profileConsentsValue(String active, String total) {
+    return '$active din $total active';
+  }
+
+  @override
+  String get profileCorrectAgeValue => 'o singură dată';
+
+  @override
+  String get profileLoadFailed =>
+      'Profilul nu s-a încărcat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get profileDeleteAccount => 'Șterge contul';
+
+  @override
+  String get deleteAccountTitle => 'Ștergi contul?';
+
+  @override
+  String get deleteAccountBody =>
+      'Contul, profilul și acordurile se șterg de pe server. Planul, istoricul și pozele rămân pe acest telefon.';
+
+  @override
+  String get deleteAccountCalendarNote =>
+      'Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar, ca să ștergem evenimentele Forma.';
+
+  @override
+  String get deleteAccountConfirm => 'Șterge definitiv';
+
+  @override
+  String get deleteAccountCancel => 'Renunță';
+
+  @override
+  String get avatarTitle => 'Avatarul tău';
+
+  @override
+  String get avatarPreviewLabel => 'Avatarul ales';
+
+  @override
+  String get avatarLead => 'Așa apari în comunitate, lângă mesajele tale.';
+
+  @override
+  String get avatarPick => 'Alege unul';
+
+  @override
+  String get avatarGroupLabel => 'Avatare';
+
+  @override
+  String get avatarNote =>
+      'Poza reală de profil va veni într-o versiune viitoare. Pozele de progres nu pot fi folosite ca avatar.';
+
+  @override
+  String get avatarSave => 'Salvează avatarul';
+
+  @override
+  String avatarSilhouette(String hair, String background) {
+    return 'Siluetă, $hair, fundal $background';
+  }
+
+  @override
+  String avatarInitials(String background) {
+    return 'Inițiale pe fundal $background';
+  }
+
+  @override
+  String get avatarHairShort => 'păr scurt';
+
+  @override
+  String get avatarHairLong => 'păr lung';
+
+  @override
+  String get avatarHairBun => 'coc';
+
+  @override
+  String get avatarHairCurly => 'păr creț';
+
+  @override
+  String get avatarHairSidePart => 'cărare laterală';
+
+  @override
+  String get avatarHairNone => 'fără păr';
+
+  @override
+  String get avatarBgLime => 'lime';
+
+  @override
+  String get avatarBgInk => 'negru';
+
+  @override
+  String get avatarBgViolet => 'mov';
+
+  @override
+  String get avatarBgBlue => 'albastru';
+
+  @override
+  String get avatarBgCoral => 'coral';
+
+  @override
+  String get avatarBgGrey => 'gri';
+
+  @override
+  String get avatarBgPink => 'roz';
+
+  @override
+  String get personalTitle => 'Date personale';
+
+  @override
+  String get personalLead =>
+      'Numele apar în comunitate ca prenume și inițială. Telefonul e doar pentru recuperarea contului.';
+
+  @override
+  String get personalEmailNote =>
+      'Emailul contului nu se poate schimba încă din aplicație.';
+
+  @override
+  String get personalSave => 'Salvează';
+
+  @override
+  String get consentsManageSave => 'Salvează acordurile';
+
+  @override
+  String get consentsTermsAccepted =>
+      'Acceptate la crearea contului. Le retragi doar ștergând contul.';
+
+  @override
+  String get consentsHealthOffNote =>
+      'Fără acord, datele de sănătate rămân doar pe acest telefon.';
 }

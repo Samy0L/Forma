@@ -134,6 +134,76 @@ class FakeAccountRepository implements AccountRepository {
     calls.add('signOut');
     emitUser(null);
   }
+
+  /// Profilul contului (pentru Profil).
+  AccountProfile profile = AccountProfile(
+    firstName: 'Andrei',
+    lastName: 'Popescu',
+    phone: '+40722123456',
+    email: 'andrei@exemplu.ro',
+    locality: defaultLocalities.first,
+    avatar: 'silhouette-1',
+    memberSince: DateTime(2026, 12, 1),
+  );
+
+  ConsentState consents = const ConsentState({
+    ConsentKind.terms: true,
+    ConsentKind.privacy: true,
+    ConsentKind.healthData: false,
+    ConsentKind.analytics: true,
+  });
+
+  final List<Map<ConsentKind, bool>> recorded = [];
+
+  @override
+  Future<AccountProfile> fetchProfile() async {
+    calls.add('fetchProfile');
+    _maybeFail();
+    return profile;
+  }
+
+  @override
+  Future<void> updateProfile({
+    String? firstName,
+    String? lastName,
+    String? phone,
+    int? localitySiruta,
+    String? avatar,
+  }) async {
+    calls.add('updateProfile');
+    _maybeFail();
+    profile = AccountProfile(
+      firstName: firstName ?? profile.firstName,
+      lastName: lastName == null ? profile.lastName : (lastName.isEmpty ? null : lastName),
+      phone: phone == null ? profile.phone : (phone.isEmpty ? null : phone),
+      email: profile.email,
+      locality: localitySiruta == null ? profile.locality : localities.firstWhere((l) => l.siruta == localitySiruta),
+      avatar: avatar ?? profile.avatar,
+      memberSince: profile.memberSince,
+    );
+  }
+
+  @override
+  Future<ConsentState> fetchConsents() async {
+    calls.add('fetchConsents');
+    _maybeFail();
+    return consents;
+  }
+
+  @override
+  Future<void> recordConsents(Map<ConsentKind, bool> changes, List<LegalDocument> documents) async {
+    calls.add('recordConsents');
+    _maybeFail();
+    recorded.add(changes);
+    consents = ConsentState({...consents.granted, ...changes});
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    calls.add('deleteAccount');
+    _maybeFail();
+    emitUser(null);
+  }
 }
 
 class FakeEmailApp implements EmailApp {

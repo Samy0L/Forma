@@ -186,3 +186,68 @@ class AccountException implements Exception {
   @override
   String toString() => 'AccountException(${failure.name}${cause == null ? '' : ': $cause'})';
 }
+
+/// Profilul contului (tabelul `profiles`), cu localitatea și emailul contului.
+class AccountProfile {
+  const AccountProfile({
+    required this.firstName,
+    required this.lastName,
+    required this.phone,
+    required this.email,
+    required this.locality,
+    required this.avatar,
+    required this.memberSince,
+  });
+
+  final String firstName;
+  final String? lastName;
+
+  /// Format internațional (+40…).
+  final String? phone;
+  final String email;
+  final Locality locality;
+  final String avatar;
+  final DateTime memberSince;
+
+  AccountProfile copyWith({String? avatar, Locality? locality}) => AccountProfile(
+    firstName: firstName,
+    lastName: lastName,
+    phone: phone,
+    email: email,
+    locality: locality ?? this.locality,
+    avatar: avatar ?? this.avatar,
+    memberSince: memberSince,
+  );
+}
+
+/// Acordurile date acum (ultimul răspuns pentru fiecare), ca în „Acordurile tale”.
+class ConsentState {
+  const ConsentState(this.granted);
+
+  final Map<ConsentKind, bool> granted;
+
+  bool isGranted(ConsentKind kind) => granted[kind] ?? false;
+
+  ConsentChoices get choices => ConsentChoices(
+    termsAndPrivacy: isGranted(ConsentKind.terms) && isGranted(ConsentKind.privacy),
+    healthData: isGranted(ConsentKind.healthData),
+    analytics: isGranted(ConsentKind.analytics),
+    marketing: isGranted(ConsentKind.marketing),
+  );
+
+  /// Câte din cele 4 acorduri din „Acordurile tale” sunt date (Termenii și Politica: unul).
+  int get activeCount {
+    final c = choices;
+    return [c.termsAndPrivacy, c.healthData, c.analytics, c.marketing].where((on) => on).length;
+  }
+
+  static const int total = 4;
+
+  /// Ce s-a schimbat între [before] și [after], dintre acordurile care se pot schimba din Profil
+  /// (Termenii și Politica se retrag doar ștergând contul).
+  static Map<ConsentKind, bool> changes(ConsentChoices before, ConsentChoices after) => {
+    if (before.healthData != after.healthData) ConsentKind.healthData: after.healthData,
+    if (before.analytics != after.analytics) ConsentKind.analytics: after.analytics,
+    if (before.marketing != after.marketing) ConsentKind.marketing: after.marketing,
+  };
+}

@@ -1059,5 +1059,116 @@
       }
     }
   },
-  "profileSignOut": "Sign out"
+  "profileSignOut": "Sign out",
+  "profileChangeAvatar": "Change avatar",
+  "profileSubtitle": "{locality} · member since {month}",
+  "@profileSubtitle": {
+    "placeholders": {
+      "locality": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCommunityNote": "In the community, only your avatar, first name and initial are shown.",
+  "profileGuestTitle": "Profile",
+  "profileGuestSubtitle": "No account · everything stays on this phone",
+  "profileGroupAccount": "Account",
+  "profileGroupTraining": "Training",
+  "profileGroupPrivacy": "Privacy",
+  "profilePersonalData": "Personal details",
+  "profileLocality": "Town",
+  "profileAvatar": "Avatar",
+  "profileEquipment": "Equipment profile",
+  "profileCalendar": "Calendar",
+  "profileCalendarOn": "On · {time}",
+  "@profileCalendarOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCalendarOff": "Off",
+  "profilePhotos": "Progress photos",
+  "profilePhotosValue": "{day}, every {weeks} wk",
+  "@profilePhotosValue": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePhotosOff": "Reminder off",
+  "profileConsents": "Agreements",
+  "profileConsentsValue": "{active} of {total} on",
+  "@profileConsentsValue": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCorrectAgeValue": "once only",
+  "profileLoadFailed": "Your profile didn't load. Check your connection and try again.",
+  "profileDeleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "Your account, profile and agreements are deleted from the server. Your plan, history and photos stay on this phone.",
+  "deleteAccountCalendarNote": "Before you uninstall the app, turn off sync in Profile › Calendar so we can delete the Forma events.",
+  "deleteAccountConfirm": "Delete permanently",
+  "deleteAccountCancel": "Cancel",
+  "avatarTitle": "Your avatar",
+  "avatarPreviewLabel": "Chosen avatar",
+  "avatarLead": "This is how you appear in the community, next to your messages.",
+  "avatarPick": "Pick one",
+  "avatarGroupLabel": "Avatars",
+  "avatarNote": "A real profile photo will come in a future version. Progress photos can't be used as an avatar.",
+  "avatarSave": "Save avatar",
+  "avatarSilhouette": "Silhouette, {hair}, {background} background",
+  "@avatarSilhouette": {
+    "placeholders": {
+      "hair": {
+        "type": "String"
+      },
+      "background": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarInitials": "Initials on a {background} background",
+  "@avatarInitials": {
+    "placeholders": {
+      "background": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarHairShort": "short hair",
+  "avatarHairLong": "long hair",
+  "avatarHairBun": "bun",
+  "avatarHairCurly": "curly hair",
+  "avatarHairSidePart": "side part",
+  "avatarHairNone": "no hair",
+  "avatarBgLime": "lime",
+  "avatarBgInk": "black",
+  "avatarBgViolet": "purple",
+  "avatarBgBlue": "blue",
+  "avatarBgCoral": "coral",
+  "avatarBgGrey": "grey",
+  "avatarBgPink": "pink",
+  "personalTitle": "Personal details",
+  "personalLead": "Names appear in the community as first name and initial. Your phone is only for account recovery.",
+  "personalEmailNote": "The account email can't be changed in the app yet.",
+  "personalSave": "Save",
+  "consentsManageSave": "Save agreements",
+  "consentsTermsAccepted": "Accepted when you created your account. You can only withdraw them by deleting your account.",
+  "consentsHealthOffNote": "Without consent, health data stays only on this phone."
 }

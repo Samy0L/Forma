@@ -46,6 +46,21 @@ abstract interface class AccountRepository {
   Future<void> updatePassword(String password);
 
   Future<void> signOut();
+
+  /// Profilul contului autentificat.
+  Future<AccountProfile> fetchProfile();
+
+  /// Schimbă doar câmpurile date. [lastName] / [phone] gol șterg valoarea.
+  Future<void> updateProfile({String? firstName, String? lastName, String? phone, int? localitySiruta, String? avatar});
+
+  /// Ultimul răspuns pentru fiecare acord.
+  Future<ConsentState> fetchConsents();
+
+  /// Salvează acordurile schimbate, fiecare cu versiunea în vigoare a documentului lui.
+  Future<void> recordConsents(Map<ConsentKind, bool> changes, List<LegalDocument> documents);
+
+  /// Șterge contul de pe server (cu profilul și acordurile), apoi închide sesiunea.
+  Future<void> deleteAccount();
 }
 
 /// Adresa la care trimit linkurile din emailuri (vezi AndroidManifest.xml și Info.plist).
@@ -154,6 +169,96 @@ class SupabaseAccountRepository implements AccountRepository {
 
   @override
   Future<void> signOut() => _guard(() => _auth.signOut());
+
+  String get _userId {
+    final id = _auth.currentUser?.id;
+    if (id == null) throw const AccountException(AccountFailure.invalidCredentials);
+    return id;
+  }
+
+  static UatKind _uatKind(String value) => switch (value) {
+    'municipiu' => UatKind.municipality,
+    'oras' => UatKind.town,
+    _ => UatKind.commune,
+  };
+
+  @override
+  Future<AccountProfile> fetchProfile() => _guard(() async {
+    final row = await _client
+        .from('profiles')
+        .select(
+          'first_name, last_name, phone, avatar, created_at, '
+          'locality:localities(siruta, name, uat:uats(name, kind, county:counties(name)))',
+        )
+        .eq('id', _userId)
+        .single();
+    final locality = row['locality'] as Map<String, dynamic>;
+    final uat = locality['uat'] as Map<String, dynamic>;
+    return AccountProfile(
+      firstName: row['first_name'] as String,
+      lastName: row['last_name'] as String?,
+      phone: row['phone'] as String?,
+      email: _auth.currentUser?.email ?? '',
+      avatar: row['avatar'] as String,
+      memberSince: DateTime.parse(row['created_at'] as String).toLocal(),
+      locality: Locality(
+        siruta: locality['siruta'] as int,
+        name: locality['name'] as String,
+        uatName: uat['name'] as String,
+        uatKind: _uatKind(uat['kind'] as String),
+        countyName: (uat['county'] as Map<String, dynamic>)['name'] as String,
+      ),
+    );
+  });
+
+  @override
+  Future<void> updateProfile({
+    String? firstName,
+    String? lastName,
+    String? phone,
+    int? localitySiruta,
+    String? avatar,
+  }) => _guard(() async {
+    final values = <String, Object?>{
+      'first_name': ?firstName,
+      if (lastName != null) 'last_name': lastName.isEmpty ? null : lastName,
+      if (phone != null) 'phone': phone.isEmpty ? null : phone,
+      'locality_siruta': ?localitySiruta,
+      'avatar': ?avatar,
+    };
+    if (values.isEmpty) return;
+    await _client.from('profiles').update(values).eq('id', _userId);
+  });
+
+  @override
+  Future<ConsentState> fetchConsents() => _guard(() async {
+    final rows = await _client.from('my_consents').select('kind, granted');
+    return ConsentState({for (final row in rows) ?ConsentKind.fromWire(row['kind'] as String): row['granted'] as bool});
+  });
+
+  @override
+  Future<void> recordConsents(Map<ConsentKind, bool> changes, List<LegalDocument> documents) => _guard(() async {
+    if (changes.isEmpty) return;
+    final versions = {for (final d in documents) d.kind: d.version};
+    final userId = _userId;
+    final rows = [
+      for (final MapEntry(key: kind, value: granted) in changes.entries)
+        {
+          'user_id': userId,
+          'kind': kind.wire,
+          'version': versions[kind] ?? (throw const AccountException(AccountFailure.rejected)),
+          'granted': granted,
+        },
+    ];
+    await _client.from('consents').insert(rows);
+  });
+
+  @override
+  Future<void> deleteAccount() => _guard(() async {
+    await _client.rpc<void>('delete_my_account');
+    // Contul nu mai există pe server: sesiunea se închide doar pe telefon.
+    await _auth.signOut(scope: SignOutScope.local);
+  });
 
   /// Erorile serverului, traduse în [AccountFailure].
   static Future<T> _guard<T>(Future<T> Function() call, {AccountFailure serverError = AccountFailure.unknown}) async {

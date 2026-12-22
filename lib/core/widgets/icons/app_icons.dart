@@ -152,6 +152,9 @@ abstract final class AppIcons {
   ], strokeWidth: 1.9);
   static const search = AppIconData([IconCircle(11, 11, 7), IconPath('M20 20l-4-4')]);
 
+  /// Insigna „Schimbă avatarul” din Profil.
+  static const pencil = AppIconData([IconPath('M4 20h4L19 9l-4-4L4 16z')], strokeWidth: 2.4);
+
   /// Plicul mare din ConfirmaEmail (viewBox 48).
   static const mail = AppIconData([
     IconRect(6, 11, 36, 26, 4),

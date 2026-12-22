@@ -108,7 +108,7 @@ void main() {
     await pumpForma(tester, savedPlan: designSavedPlan(), debugTools: false);
     await tester.tap(tab('Profil'));
     await tester.pumpAndSettle();
-    expect(find.text('Ecranul vine într-o etapă următoare.'), findsOneWidget);
+    expect(find.text('Fără cont · totul rămâne pe acest telefon'), findsOneWidget);
     expect(find.text('Resetează datele (versiunea de test)'), findsNothing);
     expect(find.text('Trimite notificarea pozelor acum'), findsNothing);
   });

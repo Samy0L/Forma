@@ -25,12 +25,14 @@ import '../features/onboarding/presentation/strength_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/photos/presentation/comparator_screen.dart';
 import '../features/plan/presentation/plan_screen.dart';
+import '../features/profile/presentation/avatar_screen.dart';
+import '../features/profile/presentation/personal_data_screen.dart';
+import '../features/profile/presentation/profile_screen.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
 import '../features/plan/domain/exercise.dart';
 import '../features/plan/domain/weekday.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/progress/presentation/records_screen.dart';
-import '../features/shell/presentation/tab_placeholder_screen.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../features/workout/domain/workout_launch.dart';
 import '../features/workout/presentation/workout_history_controller.dart';
@@ -124,6 +126,13 @@ abstract final class AppRoutes {
 
   static bool isAccount(String path) => path.startsWith('/account/');
 
+  // ── Din Profil (fără bara de taburi; au nevoie de cont) ───────────────
+  static const String profileAvatar = '/profile/avatar';
+  static const String profilePersonal = '/profile/personal';
+  static const String profileConsents = '/profile/consents';
+
+  static bool needsAccount(String path) => path == profileAvatar || path == profilePersonal || path == profileConsents;
+
   /// Temporar: galeria de componente.
   static const String gallery = '/gallery';
 
@@ -146,6 +155,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (ref.read(savedPlanProvider) == null && AppRoutes.needsPlan(path)) return AppRoutes.welcome;
       // Fără server nu există conturi (ecranele lor n-ar avea ce face).
       if (AppRoutes.isAccount(path) && ref.read(accountRepositoryProvider) == null) return AppRoutes.welcome;
+      // Ecranele contului din Profil, fără cont (ex. după deconectare): Profil.
+      if (AppRoutes.needsAccount(path) && ref.read(accountUserProvider).value == null) return AppRoutes.profile;
       return null;
     },
     routes: [
@@ -230,6 +241,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => SignInScreen(linkExpired: state.uri.queryParameters['link'] == 'expired'),
       ),
       GoRoute(path: AppRoutes.accountNewPassword, builder: (context, state) => const NewPasswordScreen()),
+      GoRoute(path: AppRoutes.profileAvatar, builder: (context, state) => const AvatarScreen()),
+      GoRoute(path: AppRoutes.profilePersonal, builder: (context, state) => const PersonalDataScreen()),
+      GoRoute(path: AppRoutes.profileConsents, builder: (context, state) => const ConsentsScreen(manage: true)),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
   );
@@ -250,5 +264,5 @@ Widget _tabScreen(AppTab tab) => switch (tab) {
   AppTab.plan => const PlanScreen(mode: PlanScreenMode.tab),
   AppTab.progress => const ProgressScreen(),
   AppTab.community => const CommunityScreen(),
-  AppTab.profile => TabPlaceholderScreen(tab: tab),
+  AppTab.profile => const ProfileScreen(),
 };

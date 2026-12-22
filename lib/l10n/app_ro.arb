@@ -2028,5 +2028,116 @@
       }
     }
   },
-  "profileSignOut": "Deconectează-te"
+  "profileSignOut": "Deconectează-te",
+  "profileChangeAvatar": "Schimbă avatarul",
+  "profileSubtitle": "{locality} · membru din {month}",
+  "@profileSubtitle": {
+    "placeholders": {
+      "locality": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCommunityNote": "În comunitate se văd doar avatarul, prenumele și inițiala.",
+  "profileGuestTitle": "Profil",
+  "profileGuestSubtitle": "Fără cont · totul rămâne pe acest telefon",
+  "profileGroupAccount": "Cont",
+  "profileGroupTraining": "Antrenament",
+  "profileGroupPrivacy": "Confidențialitate",
+  "profilePersonalData": "Date personale",
+  "profileLocality": "Localitate",
+  "profileAvatar": "Avatar",
+  "profileEquipment": "Profil echipament",
+  "profileCalendar": "Calendar",
+  "profileCalendarOn": "Pornit · {time}",
+  "@profileCalendarOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCalendarOff": "Oprit",
+  "profilePhotos": "Pozele de progres",
+  "profilePhotosValue": "{day}, la {weeks} săpt.",
+  "@profilePhotosValue": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePhotosOff": "Reminder oprit",
+  "profileConsents": "Acorduri",
+  "profileConsentsValue": "{active} din {total} active",
+  "@profileConsentsValue": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCorrectAgeValue": "o singură dată",
+  "profileLoadFailed": "Profilul nu s-a încărcat. Verifică internetul și încearcă din nou.",
+  "profileDeleteAccount": "Șterge contul",
+  "deleteAccountTitle": "Ștergi contul?",
+  "deleteAccountBody": "Contul, profilul și acordurile se șterg de pe server. Planul, istoricul și pozele rămân pe acest telefon.",
+  "deleteAccountCalendarNote": "Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar, ca să ștergem evenimentele Forma.",
+  "deleteAccountConfirm": "Șterge definitiv",
+  "deleteAccountCancel": "Renunță",
+  "avatarTitle": "Avatarul tău",
+  "avatarPreviewLabel": "Avatarul ales",
+  "avatarLead": "Așa apari în comunitate, lângă mesajele tale.",
+  "avatarPick": "Alege unul",
+  "avatarGroupLabel": "Avatare",
+  "avatarNote": "Poza reală de profil va veni într-o versiune viitoare. Pozele de progres nu pot fi folosite ca avatar.",
+  "avatarSave": "Salvează avatarul",
+  "avatarSilhouette": "Siluetă, {hair}, fundal {background}",
+  "@avatarSilhouette": {
+    "placeholders": {
+      "hair": {
+        "type": "String"
+      },
+      "background": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarInitials": "Inițiale pe fundal {background}",
+  "@avatarInitials": {
+    "placeholders": {
+      "background": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarHairShort": "păr scurt",
+  "avatarHairLong": "păr lung",
+  "avatarHairBun": "coc",
+  "avatarHairCurly": "păr creț",
+  "avatarHairSidePart": "cărare laterală",
+  "avatarHairNone": "fără păr",
+  "avatarBgLime": "lime",
+  "avatarBgInk": "negru",
+  "avatarBgViolet": "mov",
+  "avatarBgBlue": "albastru",
+  "avatarBgCoral": "coral",
+  "avatarBgGrey": "gri",
+  "avatarBgPink": "roz",
+  "personalTitle": "Date personale",
+  "personalLead": "Numele apar în comunitate ca prenume și inițială. Telefonul e doar pentru recuperarea contului.",
+  "personalEmailNote": "Emailul contului nu se poate schimba încă din aplicație.",
+  "personalSave": "Salvează",
+  "consentsManageSave": "Salvează acordurile",
+  "consentsTermsAccepted": "Acceptate la crearea contului. Le retragi doar ștergând contul.",
+  "consentsHealthOffNote": "Fără acord, datele de sănătate rămân doar pe acest telefon."
 }

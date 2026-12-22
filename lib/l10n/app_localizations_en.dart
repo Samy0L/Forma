@@ -3602,4 +3602,198 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileSignOut => 'Sign out';
+
+  @override
+  String get profileChangeAvatar => 'Change avatar';
+
+  @override
+  String profileSubtitle(String locality, String month) {
+    return '$locality · member since $month';
+  }
+
+  @override
+  String get profileCommunityNote =>
+      'In the community, only your avatar, first name and initial are shown.';
+
+  @override
+  String get profileGuestTitle => 'Profile';
+
+  @override
+  String get profileGuestSubtitle =>
+      'No account · everything stays on this phone';
+
+  @override
+  String get profileGroupAccount => 'Account';
+
+  @override
+  String get profileGroupTraining => 'Training';
+
+  @override
+  String get profileGroupPrivacy => 'Privacy';
+
+  @override
+  String get profilePersonalData => 'Personal details';
+
+  @override
+  String get profileLocality => 'Town';
+
+  @override
+  String get profileAvatar => 'Avatar';
+
+  @override
+  String get profileEquipment => 'Equipment profile';
+
+  @override
+  String get profileCalendar => 'Calendar';
+
+  @override
+  String profileCalendarOn(String time) {
+    return 'On · $time';
+  }
+
+  @override
+  String get profileCalendarOff => 'Off';
+
+  @override
+  String get profilePhotos => 'Progress photos';
+
+  @override
+  String profilePhotosValue(String day, String weeks) {
+    return '$day, every $weeks wk';
+  }
+
+  @override
+  String get profilePhotosOff => 'Reminder off';
+
+  @override
+  String get profileConsents => 'Agreements';
+
+  @override
+  String profileConsentsValue(String active, String total) {
+    return '$active of $total on';
+  }
+
+  @override
+  String get profileCorrectAgeValue => 'once only';
+
+  @override
+  String get profileLoadFailed =>
+      'Your profile didn\'t load. Check your connection and try again.';
+
+  @override
+  String get profileDeleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'Your account, profile and agreements are deleted from the server. Your plan, history and photos stay on this phone.';
+
+  @override
+  String get deleteAccountCalendarNote =>
+      'Before you uninstall the app, turn off sync in Profile › Calendar so we can delete the Forma events.';
+
+  @override
+  String get deleteAccountConfirm => 'Delete permanently';
+
+  @override
+  String get deleteAccountCancel => 'Cancel';
+
+  @override
+  String get avatarTitle => 'Your avatar';
+
+  @override
+  String get avatarPreviewLabel => 'Chosen avatar';
+
+  @override
+  String get avatarLead =>
+      'This is how you appear in the community, next to your messages.';
+
+  @override
+  String get avatarPick => 'Pick one';
+
+  @override
+  String get avatarGroupLabel => 'Avatars';
+
+  @override
+  String get avatarNote =>
+      'A real profile photo will come in a future version. Progress photos can\'t be used as an avatar.';
+
+  @override
+  String get avatarSave => 'Save avatar';
+
+  @override
+  String avatarSilhouette(String hair, String background) {
+    return 'Silhouette, $hair, $background background';
+  }
+
+  @override
+  String avatarInitials(String background) {
+    return 'Initials on a $background background';
+  }
+
+  @override
+  String get avatarHairShort => 'short hair';
+
+  @override
+  String get avatarHairLong => 'long hair';
+
+  @override
+  String get avatarHairBun => 'bun';
+
+  @override
+  String get avatarHairCurly => 'curly hair';
+
+  @override
+  String get avatarHairSidePart => 'side part';
+
+  @override
+  String get avatarHairNone => 'no hair';
+
+  @override
+  String get avatarBgLime => 'lime';
+
+  @override
+  String get avatarBgInk => 'black';
+
+  @override
+  String get avatarBgViolet => 'purple';
+
+  @override
+  String get avatarBgBlue => 'blue';
+
+  @override
+  String get avatarBgCoral => 'coral';
+
+  @override
+  String get avatarBgGrey => 'grey';
+
+  @override
+  String get avatarBgPink => 'pink';
+
+  @override
+  String get personalTitle => 'Personal details';
+
+  @override
+  String get personalLead =>
+      'Names appear in the community as first name and initial. Your phone is only for account recovery.';
+
+  @override
+  String get personalEmailNote =>
+      'The account email can\'t be changed in the app yet.';
+
+  @override
+  String get personalSave => 'Save';
+
+  @override
+  String get consentsManageSave => 'Save agreements';
+
+  @override
+  String get consentsTermsAccepted =>
+      'Accepted when you created your account. You can only withdraw them by deleting your account.';
+
+  @override
+  String get consentsHealthOffNote =>
+      'Without consent, health data stays only on this phone.';
 }

@@ -18,6 +18,22 @@ final accountUserProvider = StreamProvider<AccountUser?>((ref) async* {
   yield* repository.changes;
 });
 
+/// Profilul contului autentificat (`null` fără cont). Se reîncarcă după fiecare schimbare.
+final accountProfileProvider = FutureProvider<AccountProfile?>((ref) async {
+  final userId = ref.watch(accountUserProvider.select((user) => user.value?.id));
+  final repository = ref.watch(accountRepositoryProvider);
+  if (userId == null || repository == null) return null;
+  return repository.fetchProfile();
+});
+
+/// Acordurile date acum (`null` fără cont).
+final accountConsentsProvider = FutureProvider<ConsentState?>((ref) async {
+  final userId = ref.watch(accountUserProvider.select((user) => user.value?.id));
+  final repository = ref.watch(accountRepositoryProvider);
+  if (userId == null || repository == null) return null;
+  return repository.fetchConsents();
+});
+
 /// Versiunile în vigoare ale documentelor (Termeni, Politică, acorduri).
 final legalDocumentsProvider = FutureProvider.autoDispose<List<LegalDocument>>((ref) async {
   final repository = ref.watch(accountRepositoryProvider);

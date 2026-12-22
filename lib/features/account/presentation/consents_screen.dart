@@ -18,8 +18,13 @@ import 'account_widgets.dart';
 
 /// Consimtaminte (2/3): Termenii (obligatoriu), datele de sănătate (separat, explicit) și cele
 /// opționale. „Creează contul” trimite formularul și acordurile, cu versiunea fiecăruia.
+///
+/// Cu [manage] (Profil › Acorduri): aceleași carduri, cu Termenii deja acceptați (se retrag doar
+/// ștergând contul) și „Salvează acordurile”, care trimite doar ce s-a schimbat.
 class ConsentsScreen extends ConsumerStatefulWidget {
-  const ConsentsScreen({super.key});
+  const ConsentsScreen({super.key, this.manage = false});
+
+  final bool manage;
 
   @override
   ConsumerState<ConsentsScreen> createState() => _ConsentsScreenState();
@@ -27,6 +32,9 @@ class ConsentsScreen extends ConsumerStatefulWidget {
 
 class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
   ConsentChoices _choices = const ConsentChoices();
+
+  /// Acordurile de pe server, la deschiderea ecranului (doar cu [ConsentsScreen.manage]).
+  ConsentChoices? _saved;
   bool _busy = false;
   String? _error;
   late final TapGestureRecognizer _termsTap = TapGestureRecognizer();
@@ -76,25 +84,55 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
     }
   }
 
+  Future<void> _saveChanges(AccountRepository repository, List<LegalDocument> current, ConsentChoices saved) async {
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await repository.recordConsents(ConsentState.changes(saved, _choices), current);
+      ref.invalidate(accountConsentsProvider);
+      if (mounted) context.canPop() ? context.pop() : context.go(AppRoutes.profile);
+    } on Object catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _error = accountErrorText(l10n, error);
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final repository = ref.watch(accountRepositoryProvider);
+    final manage = widget.manage;
+    if (manage && _saved == null) {
+      final state = ref.watch(accountConsentsProvider).value;
+      if (state != null) {
+        _saved = state.choices;
+        _choices = state.choices;
+      }
+    }
+    final saved = _saved;
     final documentsState = ref.watch(legalDocumentsProvider);
     final documents = documentsState.value;
     final documentsFailed = documentsState.hasError && documents == null;
     _termsTap.onTap = () => _openDocument(documents, ConsentKind.terms);
     _privacyTap.onTap = () => _openDocument(documents, ConsentKind.privacy);
     final canCreate = _choices.canCreateAccount && documents != null && repository != null && !_busy;
+    final changed = saved != null && ConsentState.changes(saved, _choices).isNotEmpty;
+    final canSave = manage && changed && documents != null && repository != null && !_busy;
 
     final terms = _ConsentCard(
       color: p.surface,
       border: p.line,
       checkbox: AccountCheckbox(
-        value: _choices.termsAndPrivacy,
+        value: manage || _choices.termsAndPrivacy,
         semanticLabel: l10n.consentsTermsSemantic,
-        onChanged: (value) => setState(() => _choices = _choices.copyWith(termsAndPrivacy: value)),
+        onChanged: manage ? null : (value) => setState(() => _choices = _choices.copyWith(termsAndPrivacy: value)),
       ),
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,6 +167,10 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
             ),
             style: AppTypography.inter(size: 14, lineHeight: 20).withColor(p.text2),
           ),
+          if (manage) ...[
+            const SizedBox(height: AppSpacing.s6),
+            Text(l10n.consentsTermsAccepted, style: AppTypography.inter(size: 12, lineHeight: 16).withColor(p.text3)),
+          ],
         ],
       ),
     );
@@ -185,20 +227,32 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
             ),
             const SizedBox(height: AppSpacing.s8),
           ],
-          PrimaryButton.centered(
-            label: l10n.consentsCreate,
-            onPressed: canCreate ? () => _create(repository, documents) : null,
-          ),
+          if (manage)
+            PrimaryButton.centered(
+              label: l10n.consentsManageSave,
+              onPressed: canSave ? () => _saveChanges(repository, documents, saved) : null,
+            )
+          else
+            PrimaryButton.centered(
+              label: l10n.consentsCreate,
+              onPressed: canCreate ? () => _create(repository, documents) : null,
+            ),
           const SizedBox(height: AppSpacing.s8),
           Text(
-            _choices.canCreateAccount ? l10n.consentsHintSaved : l10n.consentsHintRequired,
+            manage || _choices.canCreateAccount ? l10n.consentsHintSaved : l10n.consentsHintRequired,
             textAlign: TextAlign.center,
             style: AppTypography.inter(size: 12, lineHeight: 17).withColor(p.text2),
           ),
         ],
       ),
       children: [
-        const OnboardingProgress(step: 2, total: 3),
+        if (manage)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AppBackButton(onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.profile)),
+          )
+        else
+          const OnboardingProgress(step: 2, total: 3),
         const SizedBox(height: 22),
         ScreenTitle(title: l10n.consentsTitle, lead: l10n.consentsLead),
         const SizedBox(height: AppSpacing.s16),
