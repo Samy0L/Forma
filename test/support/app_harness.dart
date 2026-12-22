@@ -32,6 +32,7 @@ import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/photos/data/reminder_notifications.dart';
+import 'package:forma/features/sync/data/health_sync_owner_repository.dart';
 import 'package:forma/features/sync/data/health_sync_repository.dart';
 import 'package:forma/features/workout/data/rest_notifications.dart';
 import 'package:forma/features/photos/presentation/photo_reminder_sync.dart';
@@ -330,6 +331,9 @@ Future<ProviderContainer> pumpForma(
 
   /// `null`: fără copie în cont.
   HealthSyncRepository? healthSyncRepository,
+
+  /// Contul de care sunt legate datele de pe telefon (`null`: de niciunul).
+  String? healthSyncOwner,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -378,6 +382,7 @@ Future<ProviderContainer> pumpForma(
       if (linkOpener != null) linkOpenerProvider.overrideWithValue(linkOpener),
       if (calendarGateway != null) calendarGatewayProvider.overrideWithValue(calendarGateway),
       healthSyncRepositoryProvider.overrideWithValue(healthSyncRepository),
+      healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner)),
     ],
   );
   addTearDown(container.dispose);

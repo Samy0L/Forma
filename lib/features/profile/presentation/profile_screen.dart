@@ -24,16 +24,14 @@ import '../../calendar/presentation/calendar_controller.dart';
 import '../../community/presentation/community_providers.dart';
 import '../../community/presentation/community_sheets.dart';
 import '../../onboarding/domain/equipment.dart';
-import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../photos/domain/photo_schedule.dart';
-import '../../photos/presentation/photo_providers.dart';
 import '../../photos/presentation/photo_reminder_sync.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
-import '../../plan/presentation/schedule_controller.dart';
 import '../../sync/data/health_sync_owner_repository.dart';
+import '../../sync/presentation/account_binding.dart';
 import '../../sync/presentation/health_sync_controller.dart';
-import '../../workout/presentation/workout_history_controller.dart';
+import '../../sync/presentation/local_data_sheet.dart';
 
 /// Tabul Profil (Profil.dc.html). Cu cont: avatarul, „Andrei P.”, localitatea și grupurile Cont,
 /// Antrenament, Confidențialitate, apoi „Deconectează-te” / „Șterge contul”. Fără cont (designul
@@ -182,7 +180,7 @@ class ProfileScreen extends ConsumerWidget {
                           label: l10n.profileSignOut,
                           variant: SecondaryButtonVariant.subtle,
                           height: 48,
-                          onPressed: () => unawaited(_signOut(ref)),
+                          onPressed: () => unawaited(_signOut(context, ref)),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.s8),
@@ -428,12 +426,36 @@ void _showError(BuildContext context, Object error) {
   );
 }
 
-Future<void> _signOut(WidgetRef ref) async {
+/// „Deconectează-te”: întâi întrebarea „Ștergi datele de antrenament de pe acest telefon?”
+/// (implicit „Păstrează”; închisă fără alegere, nu se întâmplă nimic). La „Șterge”, ultimele
+/// schimbări pleacă întâi în cont (doar cu acordul pentru sănătate).
+Future<void> _signOut(BuildContext context, WidgetRef ref) async {
+  final binding = ref.read(accountBindingProvider.notifier);
+  final data = await binding.localData();
+  var choice = LocalDataChoice.keep;
+  if (!data.isEmpty) {
+    if (!context.mounted) return;
+    final health = ref.read(accountConsentsProvider).value?.granted[ConsentKind.healthData] == true;
+    final picked = await showAppBottomSheet<LocalDataChoice>(
+      context: context,
+      builder: (context) => LocalDataSheet(mode: LocalDataSheetMode.signOut, data: data, accountCopy: health),
+    );
+    if (picked == null) return;
+    choice = picked;
+  }
+  if (choice == LocalDataChoice.delete) {
+    await ref
+        .read(healthSyncProvider.notifier)
+        .syncNow()
+        .timeout(const Duration(seconds: 10), onTimeout: () => HealthSyncState.failed);
+    await binding.wipeLocalData();
+  }
   try {
     await ref.read(accountRepositoryProvider)?.signOut();
   } on Object {
     // Fără internet, sesiunea se închide oricum pe telefon (supabase_flutter).
   }
+  if (choice == LocalDataChoice.delete && context.mounted) context.go(AppRoutes.welcome);
 }
 
 Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
@@ -508,14 +530,7 @@ Future<void> sendPhotoNotificationNow(WidgetRef ref, AppLocalizations l10n) asyn
 /// săptămânii, istoricul, pozele (și cheia lor), setările Comunității și răspunsurile din
 /// onboarding, apoi revine la Bun venit.
 Future<void> resetAppData(BuildContext context, WidgetRef ref) async {
-  await ref.read(calendarProvider.notifier).reset();
-  await ref.read(savedPlanProvider.notifier).clear();
-  await ref.read(scheduleChangesProvider.notifier).clear();
-  await ref.read(workoutHistoryProvider.notifier).clear();
-  await ref.read(photoLibraryProvider.notifier).deleteAll();
-  await ref.read(communitySettingsProvider.notifier).reset();
-  await ref.read(healthSyncOwnerRepositoryProvider).clear();
-  ref.invalidate(onboardingProvider);
+  await ref.read(accountBindingProvider.notifier).wipeLocalData();
   if (context.mounted) context.go(AppRoutes.welcome);
 }
 

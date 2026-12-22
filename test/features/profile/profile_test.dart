@@ -202,6 +202,8 @@ void main() {
     account.emitUser(signedIn);
     await tester.pumpAndSettle();
     await tapVisible(tester, find.text('Deconectează-te'));
+    expect(find.text('ȘTERGI DATELE DE ANTRENAMENT DE PE ACEST TELEFON?'), findsOneWidget);
+    await tapVisible(tester, find.text('Păstrează'));
     expect(account.calls, contains('signOut'));
     expect(find.text('Creează-ți contul'), findsOneWidget);
   });

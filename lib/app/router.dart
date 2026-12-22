@@ -33,6 +33,8 @@ import '../features/plan/domain/exercise.dart';
 import '../features/plan/domain/weekday.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/progress/presentation/records_screen.dart';
+import '../features/sync/presentation/account_binding.dart';
+import '../features/sync/presentation/account_switch_screen.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../features/workout/domain/workout_launch.dart';
 import '../features/workout/presentation/workout_history_controller.dart';
@@ -148,6 +150,9 @@ abstract final class AppRoutes {
   /// „Parolă nouă”, după linkul de resetare.
   static const String accountNewPassword = '/account/new-password';
 
+  /// „Alt cont pe acest telefon”: datele de pe telefon sunt ale altui cont.
+  static const String accountSwitch = '/account/switch';
+
   static bool isAccount(String path) => path.startsWith('/account/');
 
   // ── Din Profil (fără bara de taburi; au nevoie de cont) ───────────────
@@ -187,6 +192,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (AppRoutes.isAccount(path) && ref.read(accountRepositoryProvider) == null) return AppRoutes.welcome;
       // Ecranele contului din Profil, fără cont (ex. după deconectare): Profil.
       if (AppRoutes.needsAccount(path) && ref.read(accountUserProvider).value == null) return AppRoutes.profile;
+      // Datele a două conturi nu se amestecă: până la o alegere, rămâne ecranul de alegere.
+      final conflict = ref.read(accountBindingProvider) == AccountBinding.conflict;
+      if (conflict && path != AppRoutes.accountSwitch) return AppRoutes.accountSwitch;
+      if (!conflict && path == AppRoutes.accountSwitch) return AppRoutes.today;
       return null;
     },
     routes: [
@@ -284,6 +293,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => SignInScreen(linkExpired: state.uri.queryParameters['link'] == 'expired'),
       ),
       GoRoute(path: AppRoutes.accountNewPassword, builder: (context, state) => const NewPasswordScreen()),
+      GoRoute(path: AppRoutes.accountSwitch, builder: (context, state) => const AccountSwitchScreen()),
       GoRoute(path: AppRoutes.profileAvatar, builder: (context, state) => const AvatarScreen()),
       GoRoute(path: AppRoutes.profilePersonal, builder: (context, state) => const PersonalDataScreen()),
       GoRoute(path: AppRoutes.profileConsents, builder: (context, state) => const ConsentsScreen(manage: true)),

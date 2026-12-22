@@ -11,9 +11,9 @@ import '../../plan/presentation/saved_plan_controller.dart';
 import '../../plan/presentation/schedule_controller.dart';
 import '../../workout/domain/workout_log.dart';
 import '../../workout/presentation/workout_history_controller.dart';
-import '../data/health_sync_owner_repository.dart';
 import '../data/health_sync_repository.dart';
 import '../domain/health_sync.dart';
+import 'account_binding.dart';
 
 /// Starea copiei din cont.
 enum HealthSyncState {
@@ -73,19 +73,25 @@ class HealthSyncController extends Notifier<HealthSyncStatus> {
       return _set(HealthSyncState.failed);
     }
     if (consents.granted[ConsentKind.healthData] != true) return _set(HealthSyncState.localOnly);
-    final owners = ref.read(healthSyncOwnerRepositoryProvider);
-    final String? owner;
+    // Datele de pe telefon trebuie să fie ale acestui cont (vezi AccountBindingController).
+    final AccountBinding binding;
     try {
-      owner = await owners.load();
+      binding = await ref.read(accountBindingProvider.notifier).check();
     } on Object catch (error) {
-      debugPrint('Forma: sync.json nu s-a citit ($error)');
+      debugPrint('Forma: legătura cu contul nu s-a verificat ($error)');
       return _set(HealthSyncState.failed);
     }
-    if (owner != null && owner != user.id) return _set(HealthSyncState.otherAccount);
+    switch (binding) {
+      case AccountBinding.none:
+        return _set(HealthSyncState.signedOut);
+      case AccountBinding.conflict:
+        return _set(HealthSyncState.otherAccount);
+      case AccountBinding.ok:
+        break;
+    }
 
     _set(HealthSyncState.syncing);
     try {
-      if (owner == null) await owners.save(user.id);
       const codecs = AppHealthCodecs();
       final remote = await repository.fetch();
       final actions = HealthSyncPlanner.plan(

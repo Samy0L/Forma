@@ -10,6 +10,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../sync/presentation/account_binding.dart';
 import '../../sync/presentation/health_sync_controller.dart';
 import '../data/account_repository.dart';
 import '../domain/account_rules.dart';
@@ -64,6 +65,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     try {
       await repository.signIn(email: AccountRules.cleanEmail(_email.text), password: _password.text);
       TextInput.finishAutofillContext();
+      // Pe telefon sunt datele altui cont: întâi alegerea (datele nu se amestecă).
+      final binding = await ref.read(accountBindingProvider.notifier).check();
+      if (binding == AccountBinding.conflict) {
+        if (mounted) context.go(AppRoutes.accountSwitch);
+        return;
+      }
       // Telefon nou: planul și istoricul vin din cont (doar cu acordul pentru sănătate).
       if (ref.read(savedPlanProvider) == null) {
         await ref

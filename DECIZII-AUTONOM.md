@@ -126,16 +126,37 @@
     - pgTAP: 16 teste noi în `health_sync.test.sql`;
     - un test REST cu un utilizator de test, creat și șters de mine: fără acord scrierea e refuzată, upsert-ul merge peste același id, iar după retragerea acordului copia din cont e ștearsă.
 
+### Pasul 8, completare: alt cont pe același telefon (decizia ta din 22.12.2026)
+
+Varianta cea mai apropiată dintre cele trei: **(b)**, ecranul de la intrarea altui cont, care șterge datele de pe telefon și le aduce pe ale contului nou. Peste ea vine întrebarea de la deconectare, care e varianta **(a)**. Datele nu se îmbină niciodată.
+
+1. **Legătura cu contul se face la prima intrare în cont**, nu la prima sincronizare, și indiferent de acordul pentru sănătate. Altfel datele unui cont fără acord ar fi putut trece în alt cont. Excepție: pe un telefon fără date (fără plan, antrenamente sau poze), orice cont le ia fără întrebări.
+2. **Verificarea rulează la orice intrare**: „Intră”, ContNou, linkul de confirmare și pornirea aplicației cu o sesiune deschisă. Până la o alegere, ecranul „Alt cont pe acest telefon” nu se poate părăsi și nu se sincronizează nimic.
+3. **„Renunță”** iese din contul nou și duce la Profil. Datele rămân, legate de contul vechi.
+4. **„Folosește contul nou”** deschide întâi avertismentul:
+   - câte antrenamente și câte poze se șterg;
+   - „Pozele de progres nu sunt în cont: după ștergere nu mai pot fi recuperate.”;
+   - „Ce era sincronizat rămâne în contul vechi.”
+
+   După confirmare se șterg de pe telefon planul, programul, istoricul, pozele (și cheia lor), evenimentele Forma din calendar, setările Comunității și răspunsurile din onboarding. Apoi vin datele contului nou (doar cu acordul lui pentru sănătate; cel mult 15 secunde). Ce rămâne după ștergere e la fel ca după „Resetează datele”, ca să nu rămână nimic din contul vechi.
+5. **La „Deconectează-te”**:
+   - întrebarea „Ștergi datele de antrenament de pe acest telefon?” arată numărul de antrenamente și de poze;
+   - „Păstrează” e butonul principal, sus;
+   - „Șterge de pe telefon” șterge tot ce e la punctul 4, inclusiv pozele. Altfel pozele unui cont ar rămâne lângă datele altuia. Nota despre poze apare și aici;
+   - nota de jos spune ce rămâne în cont: „Ce e sincronizat rămâne în cont…” cu acord, sau „…nimic nu e în cont: ștergerea e definitivă” fără acord;
+   - înainte de ștergere, ultimele schimbări pleacă în cont (doar cu acord; cel mult 10 secunde);
+   - foaia închisă fără alegere nu face nimic: nici deconectare, nici ștergere;
+   - fără date pe telefon, deconectarea se face direct, fără întrebare.
+6. **Rândurile cu numere se citesc dintr-o bucată** de cititorul de ecran („Antrenamente, 2”). Dacă pozele nu se pot număra, apare „—” și telefonul e tratat ca având date.
+7. Valoarea **„Legate de alt cont”** din Profil rămâne doar ca rezervă: în mod normal se vede ecranul de alegere.
+8. **Designul** nu are aceste ecrane. Am folosit componentele existente: titlu cu eticheta de secțiune, card de listă, note, butonul principal plus cel secundar, și foaia ca la „Șterge contul”.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.
 
-- **Pasul 8: ce facem când pe același telefon intră alt cont?** Acum (cea mai prudentă variantă) datele rămân legate de primul cont cu care s-au sincronizat. Cu alt cont nu se sincronizează nimic, iar Profil arată „Legate de alt cont”. Variante pentru mai târziu:
-  - (a) la „Deconectează-te”, întrebăm dacă ștergem datele de pe telefon;
-  - (b) la intrarea altui cont, oferim „Resetează datele de pe telefon și adu-le pe ale tale”;
-  - (c) lăsăm cum e.
-
-  Planul aprobat nu acoperă cazul, iar e vorba de date de sănătate, așa că n-am ales în locul tău.
+- ~~**Pasul 8: ce facem când pe același telefon intră alt cont?**~~ Ai răspuns pe 22.12.2026; vezi „Pasul 8, completare”.
+- ~~**Pasul 6: pot șterge `tab_placeholder_screen.dart`?**~~ Da; șters (și textul `tabPlaceholderBody`).
 
 ## Rezumat
 

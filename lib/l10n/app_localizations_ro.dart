@@ -1240,9 +1240,6 @@ class AppLocalizationsRo extends AppLocalizations {
       'Pozele de start nu au putut fi salvate pe telefon.';
 
   @override
-  String get tabPlaceholderBody => 'Ecranul vine într-o etapă următoare.';
-
-  @override
   String get debugResetData => 'Resetează datele (versiunea de test)';
 
   @override
@@ -4243,4 +4240,88 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get profileHealthOtherAccount => 'Legate de alt cont';
+
+  @override
+  String get localDataSignOutTitle =>
+      'Ștergi datele de antrenament de pe acest telefon?';
+
+  @override
+  String get localDataSignOutBody =>
+      'Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.';
+
+  @override
+  String get localDataSwitchTitle => 'Ștergi datele de pe acest telefon?';
+
+  @override
+  String get localDataSwitchBody =>
+      'Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.';
+
+  @override
+  String get localDataWorkouts => 'Antrenamente';
+
+  @override
+  String get localDataPhotos => 'Poze de progres';
+
+  @override
+  String get localDataUnknownCount => '—';
+
+  @override
+  String get localDataPhotosNote =>
+      'Pozele de progres nu sunt în cont: după ștergere nu mai pot fi recuperate.';
+
+  @override
+  String get localDataAccountCopyNote =>
+      'Ce e sincronizat rămâne în cont și revine când intri din nou.';
+
+  @override
+  String get localDataNoCopyNote =>
+      'Fără acordul pentru datele de sănătate, nimic nu e în cont: ștergerea e definitivă.';
+
+  @override
+  String get localDataOldAccountNote =>
+      'Ce era sincronizat rămâne în contul vechi.';
+
+  @override
+  String get localDataKeep => 'Păstrează';
+
+  @override
+  String get localDataDelete => 'Șterge de pe telefon';
+
+  @override
+  String get localDataSwitchConfirm => 'Șterge și folosește contul nou';
+
+  @override
+  String get localDataBack => 'Înapoi';
+
+  @override
+  String get accountSwitchEyebrow => 'ALT CONT PE ACEST TELEFON';
+
+  @override
+  String get accountSwitchTitle => 'Datele de aici sunt ale altui cont';
+
+  @override
+  String accountSwitchLead(String email) {
+    return 'Ai intrat ca $email. Planul, antrenamentele și pozele de pe acest telefon sunt ale altui cont Forma, iar datele a două conturi nu se amestecă.';
+  }
+
+  @override
+  String get accountSwitchOnPhone => 'Pe acest telefon';
+
+  @override
+  String get accountSwitchUseNew => 'Folosește contul nou';
+
+  @override
+  String get accountSwitchUseNewNote =>
+      'Datele de pe telefon se șterg, apoi vin cele ale contului nou.';
+
+  @override
+  String get accountSwitchCancel => 'Renunță';
+
+  @override
+  String get accountSwitchCancelNote =>
+      'Ieși din contul nou. Datele de pe telefon rămân cum sunt.';
+
+  @override
+  String get accountSwitchFailed =>
+      'Nu am putut șterge toate datele. Încearcă din nou.';
 }

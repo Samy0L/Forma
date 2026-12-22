@@ -119,7 +119,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(healthSyncProvider).state, HealthSyncState.otherAccount);
     expect(remote.calls, isEmpty);
-    expect(find.text('Legate de alt cont'), findsOneWidget);
+    expect(currentPath(container), AppRoutes.accountSwitch);
   });
 
   testWidgets('serverul nu răspunde: datele rămân pe telefon, Profil arată „Nesincronizate încă”', (tester) async {

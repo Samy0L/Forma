@@ -763,7 +763,6 @@
     "description": "Butonul „Salvează și începe” / „Folosește poza” cât timp pozele se micșorează și se criptează."
   },
   "photosSaveFailedNotice": "Pozele de start nu au putut fi salvate pe telefon.",
-  "tabPlaceholderBody": "Ecranul vine într-o etapă următoare.",
   "debugResetData": "Resetează datele (versiunea de test)",
   "debugSendPhotoNotification": "Trimite notificarea pozelor acum",
   "dataLossNotice": "Nu am putut citi datele salvate, așa că am pornit de la zero.",
@@ -2516,5 +2515,36 @@
   "profileHealthSyncing": "Se sincronizează…",
   "profileHealthFailed": "Nesincronizate încă",
   "consentsHealthWithdrawNote": "Când salvezi, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.",
-  "profileHealthOtherAccount": "Legate de alt cont"
+  "profileHealthOtherAccount": "Legate de alt cont",
+  "localDataSignOutTitle": "Ștergi datele de antrenament de pe acest telefon?",
+  "localDataSignOutBody": "Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.",
+  "localDataSwitchTitle": "Ștergi datele de pe acest telefon?",
+  "localDataSwitchBody": "Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.",
+  "localDataWorkouts": "Antrenamente",
+  "localDataPhotos": "Poze de progres",
+  "localDataUnknownCount": "—",
+  "localDataPhotosNote": "Pozele de progres nu sunt în cont: după ștergere nu mai pot fi recuperate.",
+  "localDataAccountCopyNote": "Ce e sincronizat rămâne în cont și revine când intri din nou.",
+  "localDataNoCopyNote": "Fără acordul pentru datele de sănătate, nimic nu e în cont: ștergerea e definitivă.",
+  "localDataOldAccountNote": "Ce era sincronizat rămâne în contul vechi.",
+  "localDataKeep": "Păstrează",
+  "localDataDelete": "Șterge de pe telefon",
+  "localDataSwitchConfirm": "Șterge și folosește contul nou",
+  "localDataBack": "Înapoi",
+  "accountSwitchEyebrow": "ALT CONT PE ACEST TELEFON",
+  "accountSwitchTitle": "Datele de aici sunt ale altui cont",
+  "accountSwitchLead": "Ai intrat ca {email}. Planul, antrenamentele și pozele de pe acest telefon sunt ale altui cont Forma, iar datele a două conturi nu se amestecă.",
+  "@accountSwitchLead": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSwitchOnPhone": "Pe acest telefon",
+  "accountSwitchUseNew": "Folosește contul nou",
+  "accountSwitchUseNewNote": "Datele de pe telefon se șterg, apoi vin cele ale contului nou.",
+  "accountSwitchCancel": "Renunță",
+  "accountSwitchCancelNote": "Ieși din contul nou. Datele de pe telefon rămân cum sunt.",
+  "accountSwitchFailed": "Nu am putut șterge toate datele. Încearcă din nou."
 }

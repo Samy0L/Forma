@@ -340,7 +340,6 @@
   "planSaveAndStart": "Save and start",
   "photosSavingSecurely": "Saving securely…",
   "photosSaveFailedNotice": "Your starting photos couldn't be saved on your phone.",
-  "tabPlaceholderBody": "This screen comes in a later stage.",
   "debugResetData": "Reset data (test build)",
   "debugSendPhotoNotification": "Send the photo notification now",
   "dataLossNotice": "We couldn't read your saved data, so we started from scratch.",
@@ -1547,5 +1546,36 @@
   "profileHealthSyncing": "Syncing…",
   "profileHealthFailed": "Not synced yet",
   "consentsHealthWithdrawNote": "When you save, the copy of your health data in your account is deleted. Everything stays on this phone.",
-  "profileHealthOtherAccount": "Linked to another account"
+  "profileHealthOtherAccount": "Linked to another account",
+  "localDataSignOutTitle": "Delete your training data from this phone?",
+  "localDataSignOutBody": "Your plan, schedule, workouts and progress photos. If you keep them, they'll be here when you sign in again.",
+  "localDataSwitchTitle": "Delete the data on this phone?",
+  "localDataSwitchBody": "The old account's plan, schedule, workouts and progress photos are deleted from this phone. Then we bring in the new account's data.",
+  "localDataWorkouts": "Workouts",
+  "localDataPhotos": "Progress photos",
+  "localDataUnknownCount": "—",
+  "localDataPhotosNote": "Progress photos aren't in your account: once deleted, they can't be recovered.",
+  "localDataAccountCopyNote": "Whatever is synced stays in your account and comes back when you sign in again.",
+  "localDataNoCopyNote": "Without consent for health data, nothing is in your account: deleting is permanent.",
+  "localDataOldAccountNote": "Whatever was synced stays in the old account.",
+  "localDataKeep": "Keep",
+  "localDataDelete": "Delete from this phone",
+  "localDataSwitchConfirm": "Delete and use the new account",
+  "localDataBack": "Back",
+  "accountSwitchEyebrow": "ANOTHER ACCOUNT ON THIS PHONE",
+  "accountSwitchTitle": "The data here belongs to another account",
+  "accountSwitchLead": "You signed in as {email}. The plan, workouts and photos on this phone belong to another Forma account, and two accounts' data never mix.",
+  "@accountSwitchLead": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSwitchOnPhone": "On this phone",
+  "accountSwitchUseNew": "Use the new account",
+  "accountSwitchUseNewNote": "The data on this phone is deleted, then the new account's data comes in.",
+  "accountSwitchCancel": "Cancel",
+  "accountSwitchCancelNote": "Signs you out of the new account. The data on this phone stays as it is.",
+  "accountSwitchFailed": "We couldn't delete all the data. Try again."
 }

@@ -108,7 +108,8 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
   - Forma ține minte id-urile evenimentelor în `calendar.json`: după o reinstalare (sau un `calendar.json` stricat), evenimentele vechi rămân în calendar și trebuie șterse de mână (Forma nu caută evenimente după titlu, ca să nu citească titlurile altor evenimente);
   - ora e locală: la o călătorie în alt fus orar, evenimentele rămân la ora locului unde au fost puse.
 - [x] **Etapa 5, pasul 8: sincronizarea** planului, programului flexibil (mutări, sărituri) și antrenamentelor terminate (și cele în plus), doar cu acordul pentru sănătate; la retragere copia din cont se șterge. Vezi DECIZII-AUTONOM.md, pasul 8.
-- [ ] **Sincronizarea: alt cont pe același telefon** (întrebarea din DECIZII-AUTONOM.md): acum datele rămân legate de primul cont, iar cu alt cont nu se sincronizează nimic.
+- [x] **Sincronizarea: alt cont pe același telefon** (decizia din 22.12.2026): întrebarea de la deconectare și ecranul „Alt cont pe acest telefon”, fără îmbinare.
+- [ ] **Alt cont pe telefon, de testat pe telefon**: deconectare cu „Păstrează” → intră alt cont → „Renunță” / „Folosește contul nou” (pozele și evenimentele din calendar dispar); deconectare cu „Șterge de pe telefon”.
 - [ ] **Sincronizarea: două telefoane cu același cont, ambele cu plan**: fiecare își trimite planul („telefonul e sursa principală”), deci câștigă ultimul care sincronizează. Antrenamentele se unesc corect. Poate un „Adu planul din cont” în Profil.
 - [ ] **Sincronizarea: ștergeri.** Un antrenament nu se poate șterge acum din aplicație; când va putea, ștergerea trebuie trimisă și în cont (acum unirea după id l-ar aduce înapoi).
 - [ ] **Sincronizarea pe telefon**: cont nou cu acord, antrenament terminat, apoi aplicația reinstalată și „Intră” (planul și istoricul revin); acordul retras din „Acordurile tale” (copia din cont dispare: verifică în tabelele `health_documents` / `workouts`).

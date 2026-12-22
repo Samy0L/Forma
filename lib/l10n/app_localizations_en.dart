@@ -1234,9 +1234,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your starting photos couldn\'t be saved on your phone.';
 
   @override
-  String get tabPlaceholderBody => 'This screen comes in a later stage.';
-
-  @override
   String get debugResetData => 'Reset data (test build)';
 
   @override
@@ -4213,4 +4210,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileHealthOtherAccount => 'Linked to another account';
+
+  @override
+  String get localDataSignOutTitle =>
+      'Delete your training data from this phone?';
+
+  @override
+  String get localDataSignOutBody =>
+      'Your plan, schedule, workouts and progress photos. If you keep them, they\'ll be here when you sign in again.';
+
+  @override
+  String get localDataSwitchTitle => 'Delete the data on this phone?';
+
+  @override
+  String get localDataSwitchBody =>
+      'The old account\'s plan, schedule, workouts and progress photos are deleted from this phone. Then we bring in the new account\'s data.';
+
+  @override
+  String get localDataWorkouts => 'Workouts';
+
+  @override
+  String get localDataPhotos => 'Progress photos';
+
+  @override
+  String get localDataUnknownCount => '—';
+
+  @override
+  String get localDataPhotosNote =>
+      'Progress photos aren\'t in your account: once deleted, they can\'t be recovered.';
+
+  @override
+  String get localDataAccountCopyNote =>
+      'Whatever is synced stays in your account and comes back when you sign in again.';
+
+  @override
+  String get localDataNoCopyNote =>
+      'Without consent for health data, nothing is in your account: deleting is permanent.';
+
+  @override
+  String get localDataOldAccountNote =>
+      'Whatever was synced stays in the old account.';
+
+  @override
+  String get localDataKeep => 'Keep';
+
+  @override
+  String get localDataDelete => 'Delete from this phone';
+
+  @override
+  String get localDataSwitchConfirm => 'Delete and use the new account';
+
+  @override
+  String get localDataBack => 'Back';
+
+  @override
+  String get accountSwitchEyebrow => 'ANOTHER ACCOUNT ON THIS PHONE';
+
+  @override
+  String get accountSwitchTitle => 'The data here belongs to another account';
+
+  @override
+  String accountSwitchLead(String email) {
+    return 'You signed in as $email. The plan, workouts and photos on this phone belong to another Forma account, and two accounts\' data never mix.';
+  }
+
+  @override
+  String get accountSwitchOnPhone => 'On this phone';
+
+  @override
+  String get accountSwitchUseNew => 'Use the new account';
+
+  @override
+  String get accountSwitchUseNewNote =>
+      'The data on this phone is deleted, then the new account\'s data comes in.';
+
+  @override
+  String get accountSwitchCancel => 'Cancel';
+
+  @override
+  String get accountSwitchCancelNote =>
+      'Signs you out of the new account. The data on this phone stays as it is.';
+
+  @override
+  String get accountSwitchFailed =>
+      'We couldn\'t delete all the data. Try again.';
 }

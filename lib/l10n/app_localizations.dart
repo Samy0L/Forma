@@ -2135,12 +2135,6 @@ abstract class AppLocalizations {
   /// **'Pozele de start nu au putut fi salvate pe telefon.'**
   String get photosSaveFailedNotice;
 
-  /// No description provided for @tabPlaceholderBody.
-  ///
-  /// In ro, this message translates to:
-  /// **'Ecranul vine într-o etapă următoare.'**
-  String get tabPlaceholderBody;
-
   /// No description provided for @debugResetData.
   ///
   /// In ro, this message translates to:
@@ -7018,6 +7012,150 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Legate de alt cont'**
   String get profileHealthOtherAccount;
+
+  /// No description provided for @localDataSignOutTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ștergi datele de antrenament de pe acest telefon?'**
+  String get localDataSignOutTitle;
+
+  /// No description provided for @localDataSignOutBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.'**
+  String get localDataSignOutBody;
+
+  /// No description provided for @localDataSwitchTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ștergi datele de pe acest telefon?'**
+  String get localDataSwitchTitle;
+
+  /// No description provided for @localDataSwitchBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.'**
+  String get localDataSwitchBody;
+
+  /// No description provided for @localDataWorkouts.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenamente'**
+  String get localDataWorkouts;
+
+  /// No description provided for @localDataPhotos.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poze de progres'**
+  String get localDataPhotos;
+
+  /// No description provided for @localDataUnknownCount.
+  ///
+  /// In ro, this message translates to:
+  /// **'—'**
+  String get localDataUnknownCount;
+
+  /// No description provided for @localDataPhotosNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de progres nu sunt în cont: după ștergere nu mai pot fi recuperate.'**
+  String get localDataPhotosNote;
+
+  /// No description provided for @localDataAccountCopyNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce e sincronizat rămâne în cont și revine când intri din nou.'**
+  String get localDataAccountCopyNote;
+
+  /// No description provided for @localDataNoCopyNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acordul pentru datele de sănătate, nimic nu e în cont: ștergerea e definitivă.'**
+  String get localDataNoCopyNote;
+
+  /// No description provided for @localDataOldAccountNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce era sincronizat rămâne în contul vechi.'**
+  String get localDataOldAccountNote;
+
+  /// No description provided for @localDataKeep.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrează'**
+  String get localDataKeep;
+
+  /// No description provided for @localDataDelete.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge de pe telefon'**
+  String get localDataDelete;
+
+  /// No description provided for @localDataSwitchConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge și folosește contul nou'**
+  String get localDataSwitchConfirm;
+
+  /// No description provided for @localDataBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înapoi'**
+  String get localDataBack;
+
+  /// No description provided for @accountSwitchEyebrow.
+  ///
+  /// In ro, this message translates to:
+  /// **'ALT CONT PE ACEST TELEFON'**
+  String get accountSwitchEyebrow;
+
+  /// No description provided for @accountSwitchTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele de aici sunt ale altui cont'**
+  String get accountSwitchTitle;
+
+  /// No description provided for @accountSwitchLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai intrat ca {email}. Planul, antrenamentele și pozele de pe acest telefon sunt ale altui cont Forma, iar datele a două conturi nu se amestecă.'**
+  String accountSwitchLead(String email);
+
+  /// No description provided for @accountSwitchOnPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe acest telefon'**
+  String get accountSwitchOnPhone;
+
+  /// No description provided for @accountSwitchUseNew.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosește contul nou'**
+  String get accountSwitchUseNew;
+
+  /// No description provided for @accountSwitchUseNewNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele de pe telefon se șterg, apoi vin cele ale contului nou.'**
+  String get accountSwitchUseNewNote;
+
+  /// No description provided for @accountSwitchCancel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Renunță'**
+  String get accountSwitchCancel;
+
+  /// No description provided for @accountSwitchCancelNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ieși din contul nou. Datele de pe telefon rămân cum sunt.'**
+  String get accountSwitchCancelNote;
+
+  /// No description provided for @accountSwitchFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut șterge toate datele. Încearcă din nou.'**
+  String get accountSwitchFailed;
 }
 
 class _AppLocalizationsDelegate
