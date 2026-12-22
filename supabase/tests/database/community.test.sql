@@ -3,7 +3,7 @@
 -- profilului (categoria de vârstă, localitatea o dată la 30 de zile).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(117);
+select plan(118);
 
 insert into public.legal_documents (kind, version, url) values
   ('terms', 't1', 'https://forma.invalid/t'),
@@ -415,6 +415,22 @@ reset role;
 select is((select count(*)::int from pg_publication_tables
            where pubname = 'supabase_realtime' and schemaname = 'public' and tablename in ('messages', 'message_reactions')),
   2, 'mesajele și reacțiile ajung pe loc (Realtime)');
+
+-- Un trigger rulează cu drepturile celui care scrie. Dacă folosește `private`, are nevoie de
+-- `security definer`. Testele de mai sus nu prind lipsa lui: PL/pgSQL păstrează planul verificat
+-- la primul apel, făcut ca postgres.
+select is(
+  (select coalesce(string_agg(distinct p.proname, ', '), '')
+   from pg_trigger t
+   join pg_proc p on p.oid = t.tgfoid
+   join pg_class c on c.oid = t.tgrelid
+   where not t.tgisinternal
+     and c.relnamespace = 'public'::regnamespace
+     and p.prosrc ~ 'private\.'
+     and not p.prosecdef),
+  '',
+  'triggerele care folosesc private au security definer'
+);
 
 select * from finish();
 rollback;

@@ -501,6 +501,36 @@ Se poate inversa ușor, dacă vrei varianta mai largă.
     - pe ecran: punctul apare și dispare, mărimea și culorile, mesajele proprii nu contează, nu apare înainte de chat;
     - cererea către server se verifică cap-coadă în sub-pasul E.
 
+#### E. Verificarea completă (23.12.2026)
+
+1. **O greșeală găsită și reparată: vârsta nu se putea salva în profil prin API.**
+   - Funcția trigger `private.check_profile_change` rula cu drepturile utilizatorului. Ea apelează `private.age_rank`, iar rolul `authenticated` nu are acces la schema `private`. Prin REST, orice `update` al vârstei dădea „permission denied for schema private”. Pe telefon, „Continuă” de la anul nașterii ar fi arătat o eroare.
+   - Reparația: funcția are acum `security definer`, ca celelalte triggere care folosesc `private`. Migrarea `20261222180000` e doar locală, așa că s-a corectat pe loc, fără migrare nouă.
+   - De ce n-a prins-o pgTAP: testul face întâi un `update` ca `postgres`. PL/pgSQL păstrează planul deja verificat, iar `update`-ul următor, ca `authenticated`, nu mai verifică drepturile.
+   - Test nou în `community.test.sql`: verifică din catalog că orice trigger care folosește `private.` are `security definer`. Testul a picat înainte de reparație și trece după.
+2. **pgTAP:** 9 fișiere, 295 de teste, toate trec după `db reset` local.
+3. **Testul cap-coadă pe serverul local (REST + Realtime), cu aceleași apeluri ca aplicația:** 61 de verificări, toate trec.
+   - Zona și grupurile din `my_community`. Sub 16 ani nu se vede nimic; zona fără grupuri apare goală; grupul altei zone nu se poate citi.
+   - Un mesaj nou ajunge prin Realtime la membrii zonei, nu și la cei din altă zonă sau sub 16 ani. Cererea „cel mai nou mesaj de la alții” (punctul de pe tab) dă ora corectă și ignoră mesajele proprii.
+   - Mesajul ascuns de filtrul de cuvinte: îl vede doar autorul (`hidden`); nu ajunge prin Realtime și nu pune punctul.
+   - Refuzurile: repetarea (fără majuscule și spații), linkurile din conturile noi, al 11-lea mesaj în oră (cu ora în `detail`).
+   - „Bravo”: se dă, ajunge prin Realtime, se retrage. Nu ți-l poți da singur.
+   - Blocarea: mesajele celui blocat nu mai ajung, nici prin Realtime, nici ca „cel mai nou”. Deblocarea le aduce înapoi.
+   - Raportarea: mesajul raportat dispare pentru cel care l-a raportat.
+   - Localitatea se schimbă liber în primele 24 de ore. După aceea, refuzul vine cu data, la 30 de zile de la ultima schimbare.
+   - Vârsta: corectura de la „sub 16” în sus merge o dată; în jos, oricând; a doua corectură e refuzată.
+   - Cheile locale au fost citite dintr-un fișier temporar, șters după rulare. Conturile de test se șterg la final.
+4. **Flutter:**
+   - `test/features/stage5_layout_test.dart` (nou, 24 de teste) verifică stările noi din pasul 10 în ro și en, la 320×568, la 390×844 cu text 1,3× și la 320×568 cu text 1,3×. Stările sunt: grupul localității cu cont, căutarea localității, ⓘ cu localitatea, localitatea blocată, mesajul ascuns și foaia lui, refuzul serverului, erorile de încărcare și punctul de pe tab;
+   - o problemă găsită aici: pe 320×568, cu text 1,3×, în engleză, eroarea „mesajele nu se încarcă” depășea zona cu 6 px. Acum zona se derulează;
+   - `flutter analyze` e curat și toate cele 1029 de teste trec;
+   - verificarea vizuală (randare temporară, ștearsă): grupul localității, mesajul ascuns, „Mesaj ascuns”, ⓘ, „Localitatea ta”, punctul de pe tab.
+5. **De aplicat pe forma-dev, doar după aprobare.** forma-dev are migrările până la `20261222170000`. Mai lipsesc:
+   - `20261222180000_community.sql`: Comunitatea pe server (zone, grupuri, mesaje, „Bravo”, raportări, blocări, filtrul de cuvinte, regulile profilului, Realtime);
+   - `20261222190000_community_deletion_retention.sql`: ștergerea contului în Comunitate, cele 90 de zile și exportul. Pornește `pg_cron`, cu un job zilnic la 03:17 UTC.
+
+   După migrări, grupurile se creează din SQL Editor, de exemplu pentru Cluj-Napoca: `select * from private.create_groups_for(54984);`. Lista de cuvinte pornește goală; se completează cu `private.add_blocked_term('…')`.
+
 ## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
 
 În planul aprobat, pasul 10 e „Comunitatea pe server”, inclusiv ștergerea automată, după cel mult 90 de zile, a mesajelor raportate aflate în moderare. Nu e nevoie de design nou: ecranele Comunității există din Etapa 4. Excepție poate face sugestia de localitate, vezi întrebarea 1.

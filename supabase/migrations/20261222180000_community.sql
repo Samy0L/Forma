@@ -55,9 +55,12 @@ as $$
   end
 $$;
 
+-- Cu drepturile proprietarului: apelează funcții din `private`, pe care rolul `authenticated` nu le
+-- poate folosi.
 create function private.check_profile_change()
 returns trigger
 language plpgsql
+security definer
 set search_path = ''
 as $$
 declare

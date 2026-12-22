@@ -197,8 +197,9 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
                         ),
                       ),
                       AsyncData(value: final list) => _ChatList(items: list, onReport: _report),
+                      // Pe ecranul mic cu text mare, locul dintre bara de sus și cea de scris e mic: derulează.
                       AsyncError() => Center(
-                        child: Padding(
+                        child: SingleChildScrollView(
                           padding: const EdgeInsets.all(AppSpacing.pageTabs),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
