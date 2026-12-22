@@ -10,6 +10,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../plan/presentation/schedule_controller.dart';
 import '../../today/presentation/today_l10n.dart';
 import '../domain/workout_summary.dart';
 import 'record_row.dart';
@@ -39,7 +40,13 @@ class WorkoutSummaryScreen extends ConsumerWidget {
     if (log == null || log.isOpen || saved == null || plan == null) return const SizedBox.shrink();
 
     final today = dateOnly(ref.read(clockProvider)());
-    final summary = WorkoutSummary.of(log: log, history: history, plan: plan, today: today);
+    final summary = WorkoutSummary.of(
+      log: log,
+      history: history,
+      plan: plan,
+      today: today,
+      changes: ref.watch(scheduleChangesProvider),
+    );
     final p = context.palette;
     final next = fromProgress ? null : summary.next;
     void done() => fromProgress ? context.pop() : context.go(AppRoutes.today);

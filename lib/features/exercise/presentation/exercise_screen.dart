@@ -15,7 +15,6 @@ import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
-import '../../today/domain/today_summary.dart' show MuscleGroup;
 import '../../today/presentation/today_l10n.dart';
 import '../../workout/domain/guided_workout.dart';
 import '../../workout/domain/replacement_finder.dart';

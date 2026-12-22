@@ -707,6 +707,7 @@
   "sessionPush": "Împins",
   "sessionPull": "Tras",
   "sessionMobility": "Mobilitate",
+  "sessionExtra": "Antrenament în plus",
   "planTitle": "Planul tău",
   "planHeroTitle": "{split} · {count, plural, one{1 zi} few{{count} zile} other{{count} de zile}}",
   "@planHeroTitle": {

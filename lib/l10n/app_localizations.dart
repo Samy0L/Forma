@@ -1997,6 +1997,12 @@ abstract class AppLocalizations {
   /// **'Mobilitate'**
   String get sessionMobility;
 
+  /// No description provided for @sessionExtra.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenament în plus'**
+  String get sessionExtra;
+
   /// No description provided for @planTitle.
   ///
   /// In ro, this message translates to:

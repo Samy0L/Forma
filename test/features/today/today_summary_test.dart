@@ -1,3 +1,4 @@
+import 'package:forma/features/plan/domain/week_schedule.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/domain/muscle.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
@@ -49,9 +50,24 @@ void main() {
 
     test('banda săptămânii: luni și miercuri bifate, vineri azi', () {
       expect(summary.week.map((d) => d.day), Weekday.values);
-      expect([for (final d in summary.week) if (d.done) d.day], [Weekday.monday, Weekday.wednesday]);
-      expect([for (final d in summary.week) if (d.isToday) d.day], [Weekday.friday]);
-      expect([for (final d in summary.week) if (d.isTraining) d.day], designDays.toList());
+      expect(
+        [
+          for (final d in summary.week)
+            if (d.done) d.day,
+        ],
+        [Weekday.monday, Weekday.wednesday],
+      );
+      expect(
+        [
+          for (final d in summary.week)
+            if (d.isToday) d.day,
+        ],
+        [Weekday.friday],
+      );
+      expect([
+        for (final d in summary.week)
+          if (d.isTraining) d.day,
+      ], designDays.toList());
     });
 
     test('„4 săpt. la rând”', () => expect(summary.streakWeeks, 4));
@@ -90,14 +106,18 @@ void main() {
 
   group('sesiunea din card', () {
     test('azi făcut → următoarea zi de antrenament (luni)', () {
-      final history = designHistory().upsert(workoutOn(DateTime(2026, 12, 18), [exerciseLog(ExerciseId.legPress, weightKg: 65)]));
+      final history = designHistory().upsert(
+        workoutOn(DateTime(2026, 12, 18), [exerciseLog(ExerciseId.legPress, weightKg: 65)]),
+      );
       final next = compute(history: history).next!;
       expect(next.on, DateTime(2026, 12, 21));
       expect(next.session.day, Weekday.monday);
     });
 
     test('zi de pauză → următoarea sesiune', () {
-      final next = compute(at: DateTime(2026, 12, 15, 12)).next!;
+      // Marți, 15: istoricul se oprește la luni (miercuri încă nu s-a întâmplat).
+      final untilMonday = WorkoutHistory(designHistory().workouts.where((w) => w.startedAt.day != 16).toList());
+      final next = compute(history: untilMonday, at: DateTime(2026, 12, 15, 12)).next!;
       expect((next.on, next.session.key), (DateTime(2026, 12, 16), fullBodyB));
     });
 
@@ -128,5 +148,62 @@ void main() {
     final summary = compute(savedPlan: off);
     expect(summary.photoReminder, isNull);
     expect(summary.daysToPhotos, isNull);
+  });
+
+  group('programul schimbat (Mută, Sari peste)', () {
+    // Marți, 15: luni făcut, miercuri încă nu.
+    final tuesday = DateTime(2026, 12, 15, 9);
+    WorkoutHistory untilMonday() =>
+        WorkoutHistory(designHistory().workouts.where((w) => w.startedAt.day != 16).toList());
+
+    TodaySummary withChanges(ScheduleChanges changes, {DateTime? at, WorkoutHistory? history}) => TodaySummary.compute(
+      saved: saved,
+      plan: saved.generate(),
+      history: history ?? untilMonday(),
+      now: at ?? tuesday,
+      changes: changes,
+    );
+
+    test('miercuri sărită: în bandă e sărită, iar vineri vine sesiunea de miercuri', () {
+      final summary = withChanges(ScheduleChanges(skips: {DateTime(2026, 12, 16)}));
+      final wednesday = summary.week[Weekday.wednesday.index];
+      expect((wednesday.skipped, wednesday.isTraining), (true, false));
+      expect((summary.next!.on, summary.next!.session.day), (DateTime(2026, 12, 18), Weekday.wednesday));
+    });
+
+    test('miercuri mutată pe marți: azi e zi de antrenament', () {
+      final summary = withChanges(ScheduleChanges(moves: {DateTime(2026, 12, 16): DateTime(2026, 12, 15)}));
+      expect(
+        [
+          for (final d in summary.week)
+            if (d.isTraining) d.day,
+        ],
+        [Weekday.monday, Weekday.tuesday, Weekday.friday],
+      );
+      expect((summary.next!.on, summary.next!.session.day), (DateTime(2026, 12, 15), Weekday.wednesday));
+    });
+
+    test('toată săptămâna sărită: următoarea sesiune e lunea viitoare, iar pauza e folosită', () {
+      final history = WorkoutHistory(
+        designHistory().workouts.where((w) => w.startedAt.isBefore(DateTime(2026, 12, 14))).toList(),
+      );
+      final summary = withChanges(
+        ScheduleChanges(skips: {DateTime(2026, 12, 14), DateTime(2026, 12, 16), DateTime(2026, 12, 18)}),
+        history: history,
+      );
+      expect(summary.next!.on, DateTime(2026, 12, 21));
+      expect(summary.streakWeeks, 3);
+      expect(summary.streak.lastPause, DateTime(2026, 12, 14));
+      expect(summary.nextPauseFrom, DateTime(2027, 1, 11));
+    });
+
+    test('o singură zi sărită, cu sesiuni rămase: pauza nu e încă folosită', () {
+      final history = WorkoutHistory(
+        designHistory().workouts.where((w) => w.startedAt.isBefore(DateTime(2026, 12, 14))).toList(),
+      );
+      final summary = withChanges(ScheduleChanges(skips: {DateTime(2026, 12, 14)}), history: history);
+      expect(summary.nextPauseFrom, isNull);
+      expect(summary.streakWeeks, 3);
+    });
   });
 }

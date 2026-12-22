@@ -204,5 +204,7 @@ abstract final class SessionTemplates {
     SessionKind.push => push,
     SessionKind.pull => pull,
     SessionKind.mobility => mobility,
+    // Fără șablon: exercițiile vin din ExtraWorkoutPlanner.
+    SessionKind.extra => const [],
   };
 }

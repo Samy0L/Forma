@@ -52,6 +52,7 @@ extension SessionKeyL10n on SessionKey {
     (SessionKind.push, _) => l.sessionPush,
     (SessionKind.pull, _) => l.sessionPull,
     (SessionKind.mobility, _) => l.sessionMobility,
+    (SessionKind.extra, _) => l.sessionExtra,
   };
 }
 

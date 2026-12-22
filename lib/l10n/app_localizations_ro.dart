@@ -1156,6 +1156,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get sessionMobility => 'Mobilitate';
 
   @override
+  String get sessionExtra => 'Antrenament în plus';
+
+  @override
   String get planTitle => 'Planul tău';
 
   @override

@@ -17,6 +17,7 @@ import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../photos/presentation/photo_providers.dart';
 import '../../photos/presentation/photo_reminder_sync.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../plan/presentation/schedule_controller.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 
 /// Temporar: Profil nu are încă design. Are deja „Am greșit anul nașterii” (Comunitate).
@@ -102,10 +103,11 @@ Future<void> sendPhotoNotificationNow(WidgetRef ref, AppLocalizations l10n) asyn
   }
 }
 
-/// Șterge planul salvat, istoricul, pozele (și cheia lor), setările Comunității și răspunsurile din onboarding,
+/// Șterge planul salvat, programul săptămânii, istoricul, pozele (și cheia lor), setările Comunității și răspunsurile din onboarding,
 /// apoi revine la Bun venit.
 Future<void> resetAppData(BuildContext context, WidgetRef ref) async {
   await ref.read(savedPlanProvider.notifier).clear();
+  await ref.read(scheduleChangesProvider.notifier).clear();
   await ref.read(workoutHistoryProvider.notifier).clear();
   await ref.read(photoLibraryProvider.notifier).deleteAll();
   await ref.read(communitySettingsProvider.notifier).reset();

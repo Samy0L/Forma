@@ -1151,6 +1151,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionMobility => 'Mobility';
 
   @override
+  String get sessionExtra => 'Extra workout';
+
+  @override
   String get planTitle => 'Your plan';
 
   @override

@@ -14,7 +14,10 @@ import '../features/photos/data/photo_repository.dart';
 import '../features/photos/presentation/photo_providers.dart';
 import '../features/plan/data/plan_repository.dart';
 import '../features/plan/data/saved_plan_codec.dart';
+import '../features/plan/data/schedule_changes_codec.dart';
+import '../features/plan/data/schedule_changes_repository.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
+import '../features/plan/presentation/schedule_controller.dart';
 import '../features/workout/data/workout_history_codec.dart';
 import '../features/workout/data/workout_history_repository.dart';
 import '../features/workout/domain/workout_log.dart';
@@ -58,6 +61,15 @@ class AppStorage {
   );
   bool _communityReset = false;
 
+  /// Mutările și săriturile din săptămâna curentă. Un `schedule.json` stricat nu e anunțat
+  /// ca „date pierdute”: săptămâna revine la plan (copia stricată rămâne).
+  late final JsonDocumentStore schedule = JsonDocumentStore(
+    directory: directory,
+    name: 'schedule',
+    schemaVersion: ScheduleChangesCodec.schemaVersion,
+    onIssue: (issue) => debugPrint('Forma: $issue'),
+  );
+
   JsonDocumentStore _store(String name, int schemaVersion, [Map<int, JsonMigration> migrations = const {}]) =>
       JsonDocumentStore(
         directory: directory,
@@ -85,6 +97,8 @@ class AppStorage {
     final historyRepository = JsonWorkoutHistoryRepository(history);
     final savedPlan = await planRepository.load();
     final savedHistory = await historyRepository.load();
+    final scheduleRepository = JsonScheduleChangesRepository(schedule);
+    final savedSchedule = await scheduleRepository.load();
     final communityRepository = JsonCommunitySettingsRepository(community);
     var savedCommunity = await communityRepository.load();
     if (_communityReset) {
@@ -101,6 +115,8 @@ class AppStorage {
       initialSavedPlanProvider.overrideWithValue(savedPlan),
       workoutHistoryRepositoryProvider.overrideWithValue(historyRepository),
       initialWorkoutHistoryProvider.overrideWithValue(savedHistory ?? WorkoutHistory.empty),
+      scheduleChangesRepositoryProvider.overrideWithValue(scheduleRepository),
+      initialScheduleChangesProvider.overrideWithValue(savedSchedule),
       photoRepositoryProvider.overrideWithValue(photos),
       communitySettingsRepositoryProvider.overrideWithValue(communityRepository),
       initialCommunitySettingsProvider.overrideWithValue(savedCommunity ?? CommunitySettings.initial),

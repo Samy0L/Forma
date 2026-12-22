@@ -2,43 +2,36 @@ import '../../../core/domain/muscle.dart';
 import '../../../core/time/clock.dart';
 import '../../plan/domain/exercise.dart';
 import '../../plan/domain/saved_plan.dart';
+import '../../plan/domain/week_schedule.dart';
 import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
 import '../../workout/domain/personal_records.dart';
 import '../../workout/domain/week_streak.dart';
 import '../../workout/domain/workout_log.dart';
 
-/// Grupele din cardul de azi („Picioare, spate”).
-enum MuscleGroup {
-  legs,
-  back,
-  chest,
-  shoulders,
-  arms,
-  abs;
-
-  static MuscleGroup of(Muscle muscle) => switch (muscle) {
-    Muscle.glutes || Muscle.hips || Muscle.quads || Muscle.hamstrings || Muscle.calves => legs,
-    Muscle.upperBack || Muscle.lowerBack => back,
-    Muscle.chest => chest,
-    Muscle.shoulders => shoulders,
-    Muscle.biceps || Muscle.triceps || Muscle.forearms => arms,
-    Muscle.abs => abs,
-  };
-}
+export '../../../core/domain/muscle.dart' show MuscleGroup;
 
 /// O zi din banda săptămânii (Lu … Du).
 class WeekDayMark {
-  const WeekDayMark({required this.day, required this.isToday, required this.done, required this.isTraining});
+  const WeekDayMark({
+    required this.day,
+    required this.isToday,
+    required this.done,
+    required this.isTraining,
+    this.skipped = false,
+  });
 
   final Weekday day;
   final bool isToday;
 
-  /// Un antrenament terminat în ziua respectivă.
+  /// Un antrenament terminat în ziua respectivă (și unul în plus).
   final bool done;
 
-  /// Zi de antrenament în plan.
+  /// Zi de antrenament în program (după „Mută pe altă zi”; fără zilele sărite).
   final bool isTraining;
+
+  /// „Sari peste”.
+  final bool skipped;
 }
 
 /// Mușchii lucrați într-o sesiune: cardul de pe Azi („Picioare, spate” / „Umeri, abdomen”)
@@ -100,7 +93,7 @@ class TodaySummary {
   const TodaySummary({
     required this.today,
     required this.week,
-    required this.streakWeeks,
+    required this.streak,
     required this.recordsThisMonth,
     required this.lastRecord,
     required this.workoutsLast4Weeks,
@@ -116,20 +109,32 @@ class TodaySummary {
     required WorkoutHistory history,
     required DateTime now,
     DateTime? nextPhotos,
+    ScheduleChanges? changes,
   }) {
     final today = dateOnly(now);
     final done = history.counted.toList();
     final doneDays = history.doneDays;
+    final schedule = WeekSchedule.of(
+      plan: plan,
+      changes: changes ?? ScheduleChanges.none,
+      week: today,
+      today: today,
+      plannedDoneDays: history.plannedDoneDays,
+    );
 
-    final monday = today.subtract(Duration(days: today.weekday - DateTime.monday));
     final week = [
       for (final day in Weekday.values)
-        WeekDayMark(
-          day: day,
-          isToday: day == Weekday.of(today),
-          done: doneDays.contains(_addDays(monday, day.index)),
-          isTraining: plan.input.days.contains(day),
-        ),
+        () {
+          final date = _addDays(schedule.monday, day.index);
+          final slot = schedule.slotOn(date);
+          return WeekDayMark(
+            day: day,
+            isToday: day == Weekday.of(today),
+            done: doneDays.contains(date),
+            isTraining: slot != null && slot.status != SlotStatus.skipped,
+            skipped: slot?.status == SlotStatus.skipped,
+          );
+        }(),
     ];
 
     final records = PersonalRecords.of(history);
@@ -144,12 +149,17 @@ class TodaySummary {
     return TodaySummary(
       today: today,
       week: week,
-      streakWeeks: WeekStreak.of(doneDays, today),
+      streak: StreakStatus.of(
+        doneDays: doneDays,
+        skippedDays: (changes ?? ScheduleChanges.none).skips,
+        today: today,
+        sessionsLeftThisWeek: schedule.nextPlanned() != null,
+      ),
       recordsThisMonth: thisMonth.length,
       lastRecord: thisMonth.isEmpty ? null : thisMonth.last,
       workoutsLast4Weeks: recent,
       plannedLast4Weeks: plan.input.days.length * 4,
-      next: nextSession(plan, today: today, doneToday: doneDays.contains(today)),
+      next: nextSession(plan, today: today, changes: changes, plannedDoneDays: history.plannedDoneDays),
       open: history.open,
       photoReminder: saved.photoReminder ? nextPhotos : null,
     );
@@ -162,8 +172,13 @@ class TodaySummary {
   /// Lu … Du, săptămâna curentă.
   final List<WeekDayMark> week;
 
-  /// „4 săpt. la rând”.
-  final int streakWeeks;
+  /// „4 săpt. la rând” și pauza („Pauză folosită · următoarea disponibilă din …”).
+  final StreakStatus streak;
+
+  int get streakWeeks => streak.weeks;
+
+  /// Lunea de la care se poate folosi din nou o pauză; `null` dacă pauza e disponibilă.
+  DateTime? get nextPauseFrom => streak.nextPauseFrom(today);
 
   /// „Recorduri în decembrie” și „ultimul: presă piept 20 kg”.
   final int recordsThisMonth;
@@ -185,14 +200,28 @@ class TodaySummary {
 
   int? get daysToPhotos => photoReminder == null ? null : daysBetween(today, photoReminder!);
 
-  /// Sesiunea de azi dacă azi e zi de antrenament și nu e făcută; altfel următoarea.
-  static NextSession? nextSession(WeeklyPlan plan, {required DateTime today, required bool doneToday}) {
+  /// Sesiunea de azi dacă azi are una nefăcută; altfel următoarea, din programul săptămânii
+  /// (cu mutările și săriturile) sau din săptămâna următoare. [fromTomorrow]: după antrenamentul
+  /// de azi (rezumatul de la final).
+  static NextSession? nextSession(
+    WeeklyPlan plan, {
+    required DateTime today,
+    ScheduleChanges? changes,
+    Set<DateTime> plannedDoneDays = const {},
+    bool fromTomorrow = false,
+  }) {
     if (plan.sessions.isEmpty) return null;
-    final byDay = {for (final s in plan.sessions) s.day: s};
-    for (var offset = doneToday ? 1 : 0; offset <= 7; offset++) {
-      final date = _addDays(today, offset);
-      final session = byDay[Weekday.of(date)];
-      if (session != null) return NextSession(session: session, on: date);
+    final day = dateOnly(today);
+    final from = fromTomorrow ? _addDays(day, 1) : day;
+    for (final week in [day, _addDays(day, 7)]) {
+      final slot = WeekSchedule.of(
+        plan: plan,
+        changes: changes ?? ScheduleChanges.none,
+        week: week,
+        today: day,
+        plannedDoneDays: plannedDoneDays,
+      ).nextPlanned(from: from);
+      if (slot != null) return NextSession(session: slot.session!, on: slot.date);
     }
     return null;
   }
