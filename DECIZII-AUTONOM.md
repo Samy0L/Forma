@@ -268,6 +268,80 @@ Plan aprobat, cu variantele recomandate:
    - jurnalul are un rând `account.deleted`, cu `null`/`null`/`{}` și fără email;
    - o a doua ștergere cu tokenul vechi dă eroare.
 
+## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
+
+În planul aprobat, pasul 10 e „Comunitatea pe server”, inclusiv ștergerea automată, după cel mult 90 de zile, a mesajelor raportate aflate în moderare. Nu e nevoie de design nou: ecranele Comunității există din Etapa 4. Excepție poate face sugestia de localitate, vezi întrebarea 1.
+
+### 1. Localitatea sugerată din locația aproximativă
+
+- **Datele noastre SIRUTA nu au coordonate.** Tabela `localities` are doar `siruta`, `uat_siruta`, `name`, `tip` și `group_area_id`. Nici fișierul INS (CC BY 4.0) nu are coordonate.
+- **Sursa propusă: Wikidata**, proprietatea P843 „SIRUTA code”, cu coordonatele din P625.
+  - Licența datelor structurate e **CC0** (domeniu public): fără atribuire obligatorie și fără „share-alike”.
+  - Am verificat pe 22.12.2026, cu o interogare SPARQL publică:
+    - Wikidata are 16 976 de coduri SIRUTA (sate, orașe, UAT-uri, județe), din care 16 975 au coordonate;
+    - din cele 13 755 de localități ale noastre, **13 753 au coordonate (99,99 %)**;
+    - lipsesc două sate, Calea Mare (29840) și Pătroaia-Vale (67210): primesc punctul UAT-ului lor sau rămân fără sugestie (se aleg manual);
+    - 18 coduri au mai multe puncte: luăm primul sau media;
+    - niciun punct nu cade în afara României.
+- **Alternative**, dacă nu vrei Wikidata:
+  - **OpenStreetMap** are eticheta `ref:siruta`, dar licența ODbL cere atribuire și „share-alike” pentru baza derivată;
+  - **GeoNames** e sub CC BY 4.0, dar n-are coduri SIRUTA, deci potrivirea s-ar face după nume și județ, nesigur.
+- **Cum ar arăta în aplicație:**
+  - un script, `tool/siruta/add_coordinates.py`, descarcă lista CC0 și scrie o migrare care adaugă coordonatele la `localities` (lat/lon cu 4 zecimale, adică vreo 10 m);
+  - în ContNou și în Profil › Localitate apare butonul „Folosește locația aproximativă”;
+  - locația se cere doar la apăsare, „aproximativă”, cu `geolocator` și `permission_handler`, pe care le avem deja;
+  - **căutarea manuală merge oricum**: la refuz sau fără locație se întâmplă doar că sugestia nu apare.
+- **Confidențialitatea, două variante:**
+  - **A (recomandată):** telefonul trimite doar codul de zonă (geohash cu 5 caractere, vreo 5 × 5 km), ca în regula deja aprobată pentru Comunitate. Funcția `suggest_localities(zone)` întoarce cele mai apropiate 3–5 localități. Merge și fără cont, la înregistrare, și nu păstrează nimic.
+  - **B:** nimic nu pleacă de pe telefon. Aplicația conține o listă siruta → coordonate (vreo 160 KB) și caută local. Costul: lista se actualizează doar odată cu aplicația.
+
+### 2. Serverul Comunității
+
+Tabelele noi, toate cu RLS:
+- **`groups`**: cele 3 grupuri pe zonă (General, Începători, Antrenament acasă), legate de `group_areas`. Le creează doar o funcție de admin, iar pasul 11 vine cu cererile de grup. Pentru teste, un grup de test în `seed.sql`.
+- **Membrii**: un utilizator citește și scrie doar în grupurile zonei localității lui din profil, plus regula 16+ (întrebarea 4). Fără tabelă separată, cât timp regula rămâne „zona din profil”.
+- **`messages`**: text, distribuirea unui antrenament (`workout_share`), autorul, ora, `hidden_at`. Numele afișat („Andrei P.”) și avatarul vin dintr-o funcție, niciodată emailul sau telefonul.
+- **`message_reactions`**: „Bravo”, câte una pe om și mesaj.
+- **`message_reports`**: mesajul, cine a raportat, motivul, ora, starea (deschisă / mesaj șters / respinsă). **Un mesaj se ascunde automat** la 3 raportări de la oameni diferiți; pragul e o constantă de server, ușor de schimbat.
+- **`blocks`**: cine pe cine. Mesajele celor blocați nu mai ajung la cel care a blocat, acum și de pe server; azi blocarea se aplică doar local.
+- **Anti-spam, într-un trigger la scriere:**
+  - conturile mai noi de 24 h: cel mult 5 mesaje pe oră; celelalte, 30 pe oră;
+  - un mesaj cu un cuvânt din lista de filtrare intră ascuns, la moderare, nu dispare. Lista stă într-o tabelă `private`, editabilă doar din funcțiile de admin.
+- **Mesajele noi** vin prin Supabase Realtime, cu RLS, plus o reîncărcare la deschidere. Local va trebui pornit și containerul `realtime`, oprit acum.
+- **În aplicație:**
+  - `SupabaseChatRepository` și directorul de grupuri de pe server înlocuiesc `InMemoryChatRepository`, `TestCommunityDirectory` și `CommunityTestData`, care rămân doar pentru teste;
+  - raportările și blocările merg la server;
+  - zona și numele ei vin din localitatea profilului (UAT sau sector), cum ai confirmat.
+
+### 3. Ștergerea contului și cele 90 de zile
+
+1. **La ștergerea contului**, un trigger pe `auth.users` șterge toate mesajele, reacțiile și blocările utilizatorului. **Excepție: mesajele cu o raportare deschisă** rămân doar pentru moderare, cu autorul anonimizat (`author_id` = null, „cont șters”) și cu `retain_until` = cel mult 90 de zile.
+2. **Raportările făcute de cel șters** rămân valabile, dar fără numele lui (`reporter_id` = null).
+3. **Un job `pg_cron` zilnic** șterge mesajele din moderare mai vechi de 90 de zile și raportările lor. Extensia `pg_cron` 1.6.4 e disponibilă și local, și în Supabase.
+   - Mesajele cu raportarea respinsă revin vizibile.
+   - Dacă autorul nu mai are cont, mesajul se șterge pe loc.
+4. **Exportul** (`export_my_data`) primește și mesajele utilizatorului, cu reacțiile, raportările și blocările lui: dreptul de acces se aplică și acestor date.
+5. **Testele pgTAP:**
+   - doar membrii zonei citesc și scriu, nimeni nu scrie în numele altuia;
+   - blocările;
+   - limita de mesaje și filtrul de cuvinte;
+   - ascunderea la 3 raportări;
+   - ștergerea contului păstrează doar mesajele raportate, anonimizate, iar jobul le șterge după 90 de zile (testat cu date în trecut);
+   - exportul conține mesajele.
+
+   Plus teste Flutter cu un depozit fals, un test cap-coadă prin REST pe serverul local și Realtime cu RLS.
+
+### Întrebări pentru pasul 10, de hotărât înainte de cod
+
+1. **Sugestia de localitate**:
+   - Wikidata (CC0) e în regulă?
+   - Varianta A (trimite doar codul de zonă) sau B (nimic nu pleacă de pe telefon)?
+   - Butonul „Folosește locația aproximativă” are nevoie de design în ContNou și în Localitate, sau îl pun în foaia de căutare cu componentele existente?
+2. **Cele 90 de zile**: de la prima raportare (propunerea mea, varianta mai scurtă) sau de la ștergerea contului? Textul de pe ecranul „Șterge contul” se potrivește cu ambele.
+3. **Pragurile**: ascundere la 3 raportări; 5 mesaje pe oră în primele 24 h, apoi 30. Rămân așa?
+4. **Vârsta 16+ pe server**: acum doar telefonul știe rezultatul (`community.json`). Îl trimitem în profil, ca serverul să refuze mesajele celor sub 16? E deja întrebare deschisă în TODO.
+5. **Notificările** (mesaje noi, mesaj ascuns): în pasul 10 sau mai târziu? Push e deja în TODO.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.
@@ -275,7 +349,57 @@ Plan aprobat, cu variantele recomandate:
 - ~~**Pasul 8: ce facem când pe același telefon intră alt cont?**~~ Ai răspuns pe 22.12.2026; vezi „Pasul 8, completare”.
 - ~~**Pasul 6: pot șterge `tab_placeholder_screen.dart`?**~~ Da; șters (și textul `tabPlaceholderBody`).
 
-## Rezumat
+## Rezumat pasul 9 (22.12.2026, lucru autonom)
+
+**Terminat** (fiecare parte: `flutter analyze` curat, teste Flutter și SQL verzi, commit și push pe `etapa-5`; **nimic în cloud**, nimic pe `main`):
+
+- **A** (`40a62b9`), serverul:
+  - `delete_my_account()` scrie în jurnal doar „cont șters” și ora, fără id și fără email;
+  - `export_my_data()` întoarce doar datele celui care o apelează;
+  - 24 de teste pgTAP noi.
+- **B** (`3e68812`), ecranul „Șterge contul”:
+  - ce se șterge și ce rămâne;
+  - bifa „Șterge și datele de pe acest telefon”, nebifată implicit, cu numărul de antrenamente și de poze și avertismentul despre poze;
+  - nota despre calendar;
+  - confirmarea cu „ȘTERGE” sau cu parola;
+  - întâi serverul, abia apoi calendarul și telefonul.
+- **C** (`a25d095`), „Exportă datele mele”:
+  - Profil › Confidențialitate, plus linkul de pe „Șterge contul”;
+  - fișierul `forma-export-AAAA-LL-ZZ.json`, cu secțiunile „din cont” și „de pe telefon”, fără poze;
+  - salvarea prin „Salvează ca” al sistemului (`file_picker`).
+- **D** (`2d389ee`), verificarea: 963 de teste Flutter, 142 de teste pgTAP și 23 de verificări REST pe serverul local, toate verzi.
+- **„Plan pas 10”** e mai sus. Nu l-am implementat.
+- Serverul local e oprit.
+
+**De testat pe telefon** (Android, cu serverul local sau după migrare):
+
+1. **„Șterge contul” fără bifă**:
+   - contul dispare;
+   - ajungi în Profil fără cont;
+   - planul, istoricul și pozele rămân;
+   - evenimentele Forma dispar din calendar, dacă sincronizarea era pornită.
+2. **„Șterge contul” cu bifă**: ajungi la Bun venit, iar planul, istoricul, pozele și evenimentele din calendar dispar.
+3. **„Confirm cu parola”**: cu parola greșită nu se șterge nimic.
+4. **Fără internet**: apare eroarea și pe telefon nu se schimbă nimic, nici calendarul.
+5. **„Exportă datele mele”**:
+   - se deschide dialogul de salvare de pe Android;
+   - fișierul ajunge unde alegi și se deschide într-un editor de text;
+   - diacriticele se văd corect;
+   - nu conține poze.
+6. **Calendarul fără acces** (accesul retras din Setări înainte de ștergere): contul se șterge, apoi apare mesajul „Șterge-le din aplicația Calendar”.
+
+**De aprobat:**
+
+1. **Migrarea `20261222170000_account_deletion_log_and_export.sql` pe forma-dev.** Nu am aplicat-o. Comanda, după aprobare: `npx supabase db push --remote --dry-run`, apoi `npx supabase db push --remote`. Altfel, ștergerea și exportul din aplicație nu merg pe forma-dev: exportul dă eroare, iar ștergerea merge doar fără rândul din jurnal.
+2. **Ordinea la ștergere: întâi serverul, apoi calendarul** (în plan era invers). Motivul: dacă serverul refuză, pe telefon nu se schimbă nimic.
+3. **Pachetul `file_picker` 13.6.3**: pe Android nu adaugă permisiuni, doar `<queries>`; pe iOS e de verificat pe Mac (în TODO).
+4. **Politica de confidențialitate**:
+   - jurnalul de administrare păstrează doar faptul că un cont a fost șters și când;
+   - intrările mai vechi „rol dat / luat” ale moderatorilor rămân cu un id fără nume;
+   - mesajele raportate: cel mult 90 de zile.
+5. **Întrebările pentru pasul 10** (secțiunea „Plan pas 10”).
+
+## Rezumat pașii 5–8
 
 **Terminat** (fiecare pas cu `flutter analyze` curat, toate testele Flutter și SQL verzi, commit și push pe `etapa-5`; nimic pe `main`, nimic în cloud):
 
