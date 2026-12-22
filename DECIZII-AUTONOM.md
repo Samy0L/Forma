@@ -729,6 +729,54 @@ Gata, pe `etapa-5`, în 4 commituri (11A–11D). Analiza e curată, cele 1054 de
   - Foaia cu răspunsul așteaptă încărcarea zonei, ca să scrie numele ei („București · Sectorul 3”). Fără zonă, scrie numele localității din profil.
   - Textul vechi `communityNoGroupHere` a fost scos din ARB.
 
+## Plan pas 12 (moderatorii locali), lucru autonom, 23.12.2026
+
+Nu există design pentru partea din aplicație: secțiunea se compune din componentele existente (ListCard, AppTag, AppBottomSheet, butoanele). Migrarea nouă rămâne doar locală.
+
+**12A. Serverul** (migrarea `20261223110000_local_moderators.sql`, cu teste pgTAP):
+- **cine moderează o zonă:**
+  - un admin cu sesiune `aal2`, în orice zonă;
+  - un moderator local, doar dacă are rândul în `private.local_moderators` pentru zonă, locuiește încă acolo (zona din profil e aceeași) și are 18+. Dacă se mută, drepturile se opresc singure; rândul rămâne, iar adminul îl vede „inactiv”;
+- **`my_moderation()`**: `null` pentru cine nu moderează; altfel zonele lui și câte cazuri deschise are;
+- **`moderation_cases(area_filter, view, max_results)`**: mesajele cu raportări deschise (`view = 'open'`) sau cele ascunse de moderare (`view = 'hidden'`), doar din zonele pe care le moderează cel care cere. Pentru fiecare: textul, grupul, numele scurt al autorului („Andrei P.”), ora, câte raportări, motivele și starea (ascuns automat / în verificare / ascuns de moderare);
+  - **fără emailuri, telefoane și fără cine a raportat**;
+  - `author_id` vine doar pentru admini (îl folosește suspendarea, la pasul 13);
+- **`moderate_hide_message(message_id)`**: raportările deschise se închid ca „removed”, iar mesajul rămâne sau devine ascuns, cu motivul nou `moderator`. Mesajul unui cont șters se șterge (regula de la pasul 10);
+- **`moderate_restore_message(message_id)`**: raportările deschise se închid ca „dismissed”, iar mesajul devine din nou vizibil. Pentru un mesaj vizibil aflat în verificare, asta înseamnă „Respinge raportul”. Mesajul unui cont șters nu se poate restabili (`message_author_deleted`);
+- **fiecare acțiune scrie în jurnal** (`moderation.hidden` / `moderation.restored`), cu mesajul, zona, rolul (admin sau moderator local), câte raportări erau deschise și starea de dinainte;
+- **adminul dă și ia rolul:** `admin_local_moderators(area_filter)`, `admin_grant_local_moderator(user, area)` și `admin_revoke_local_moderator(user, area)`, cu `local_moderator.granted` / `local_moderator.revoked` în jurnal. Rolul se dă doar unui cont 18+ care locuiește în zonă, într-o zonă care are grupuri;
+- **un moderator local nu poate suspenda** (suspendările vin la pasul 13, doar pentru admini) și nu vede jurnalul.
+
+**12B. Aplicația, datele:** modelul cazului de moderare, `ModerationRepository` (pe server și în memorie), providerele, apoi teste.
+
+**12C. Aplicația, ecranele:**
+- în foaia ⓘ a grupului apare rândul „Moderare · N de verificat”, **doar pentru moderatori**;
+- ecranul „Moderare” are două secțiuni:
+  - „De verificat”: lista cazurilor, cu textul mesajului, autorul, ora, grupul, motivele și eticheta stării;
+  - „Ascunse de moderare”;
+- atingerea unui caz deschide o foaie cu mesajul, motivele și numărul de raportări, cu „Ascunde mesajul” sau „Restabilește”, după stare;
+- nota de sub listă: „Nu vezi cine a raportat. Fiecare decizie se scrie în jurnal.”;
+- teste de ecran și de așezare (320×568, text 1,3×, ro și en).
+
+**12D. Verificarea:**
+- test cap-coadă pe serverul local:
+  - moderatorul din zona A vede și moderează doar zona A;
+  - un membru obișnuit primește refuz;
+  - adminul cu `aal2` dă și ia rolul;
+  - jurnalul;
+- rezumatul în DECIZII.
+
+**Decizii mici, cu varianta prudentă:**
+- **moderatorii locali trebuie să aibă 18+.**
+  - bifa „Vreau să fiu moderator local” nu apare pentru 16–17 ani, iar serverul o refuză (`moderator_requires_adult`);
+  - la aprobare, rolul se dă doar dacă autorul are încă 18+;
+  - motivul: raportările pot conține hărțuire sau conținut nepotrivit de la adulți;
+- **cine a raportat nu se arată nimănui** (nici adminilor), ca să nu existe răzbunări; se văd doar numărul raportărilor și motivele;
+- **„Ascunde” nu cere motiv**, ca în design (doar „Respinge…” și „Suspendă autorul…” au dialog cu motiv); jurnalul păstrează motivele raportărilor;
+- autorul vede în continuare „Ascuns până la verificare” la mesajul ascuns de moderare (alt text ar cere design); notat în TODO;
+- moderatorii nu primesc notificări pentru raportări noi (doar numărul din foaia ⓘ); notat în TODO;
+- rolul global `moderator` din `private.app_role` (pasul 9) rămâne nefolosit: panoul e doar pentru admini.
+
 ## Întrebări
 
 - **Pasul 11: legătura „Între timp, vezi grupul Cluj-Napoca · 8 km” din `CerereGrup` și „Vezi grupul Cluj-Napoca între timp” din `CerereTrimisa`.** Ca să meargă, cine n-are grup ar trebui să poată citi (sau și scrie în) grupul celei mai apropiate zone cu grupuri. Asta schimbă regulile de acces de pe server: acum fiecare vede doar grupurile zonei din profil. Variante:
