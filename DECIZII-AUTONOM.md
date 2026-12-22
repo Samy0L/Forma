@@ -177,6 +177,35 @@ Varianta cea mai apropiată dintre cele trei: **(b)**, ecranul de la intrarea al
 7. **„Am deja cont”**: planul vine din cont doar dacă acordul pentru sănătate e dat (fără acord, contul n-are plan), apoi Azi. Altfel urmează chestionarul. „Înapoi” de acolo duce la Bun venit.
 8. **„Creează-ți contul” din Profil** leagă datele de pe telefon de contul nou după regula de la pasul 8: datele fără cont le ia primul cont care intră.
 
+### Pasul 9 (ștergerea contului și exportul), început pe 22.12.2026
+
+Plan aprobat, cu variantele recomandate:
+- exportul are două secțiuni, „din cont” și „de pe telefon”;
+- jurnalul de acorduri se șterge odată cu contul;
+- dacă evenimentele din calendar nu se pot șterge, contul se șterge oricum și apare un mesaj;
+- pentru salvarea fișierului se folosește `file_picker`;
+- pagina web vine după pașii 10–11.
+
+**A. Serverul** (migrarea `20261222170000_account_deletion_log_and_export.sql`, aplicată doar local)
+
+1. **`delete_my_account()`**:
+   - ia identitatea doar din tokenul sesiunii și nu primește niciun id, deci cererea pentru alt cont nici nu există ca apel;
+   - în `private.audit_log` scrie `account.deleted`, cu ora în `at`, fără id, fără email și fără detalii;
+   - cu tokenul unui cont deja șters răspunde „contul nu există” (P0002), ca aplicația să nu raporteze o a doua ștergere ca reușită.
+2. **Intrările mai vechi din jurnal** rămân, iar jurnalul nu se poate modifica. Doar „rol dat / luat” poate conține id-ul unui cont, și doar pentru moderatori și admini. După ștergere, id-ul nu mai e legat de niciun nume, email sau profil. ⚠️ De verificat la Politica de confidențialitate: jurnalul de administrare păstrează id-ul fără nume.
+3. **`export_my_data()`** întoarce doar datele celui care o apelează:
+   - profilul, cu emailul din cont și localitatea cu numele ei, comuna sau orașul, județul;
+   - tot jurnalul de acorduri, cu versiunea și data fiecăruia;
+   - planul, programul și antrenamentele, cu `schema_version`.
+
+   Dacă acordul pentru sănătate a fost retras, aceste date nu mai sunt pe server, deci nici în export.
+4. **Mesajele din Comunitate** nu există încă pe server. Textul de pe ecran descrie regula, iar codul vine odată cu tabelele lor (în TODO).
+5. **Testele pgTAP** (24 noi):
+   - exportul conține doar datele proprii, iar B nu vede nimic de la A;
+   - ștergerea șterge tot ce ține de A și nimic de la B sau C;
+   - jurnalul nu are id sau email și nu se citește și nu se scrie prin API;
+   - fără cont, nici ștergerea, nici exportul nu se pot apela.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.
