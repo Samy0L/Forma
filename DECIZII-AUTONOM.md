@@ -656,6 +656,54 @@ Toate cele patru au primit răspuns; nu mai e nicio întrebare deschisă pentru 
 
 **Pasul 10 începe abia după testul tău pe telefon pentru pasul 9.**
 
+## Plan pas 11 (cererile de grup), lucru autonom, 23.12.2026
+
+Ecranele: `CerereGrup` și `CerereTrimisa` (design/screens), cu notele din DESIGN-etapa5.md. Migrarea nouă rămâne doar locală.
+
+**11A. Serverul** (migrarea `20261223100000_group_requests.sql`, cu teste pgTAP):
+- tabelul `public.group_requests`: zona, autorul (`on delete set null`), bifa „Vreau să fiu moderator local”, starea (`pending` / `approved` / `rejected` / `withdrawn`), data, decizia (cine, când, motivul) și `seen_at`, când autorul a văzut răspunsul;
+- **o singură cerere în așteptare pe zonă**, păzită de un index unic parțial;
+- `request_group(wants_moderator)`. Merge doar cu acces la Comunitate (16+) și doar pentru zona din profil, dacă zona nu are grupuri și nu are deja o cerere în așteptare;
+  - refuzuri cu cod: `group_request_pending`, `group_exists`, `group_request_too_soon` (după o respingere, același om mai cere pentru aceeași zonă abia după 7 zile), `group_request_limit` (cel mult 3 cereri în 24 de ore, ca retragerile repetate să nu încarce adminii);
+- `withdraw_group_request()`: doar cererea proprie aflată în așteptare;
+- `my_group_request()`: pentru zona din profil, cererea mea cea mai nouă (fără cele retrase) și dacă altcineva are o cerere în așteptare. Autorul acelei cereri nu se vede niciodată;
+- `mark_group_request_seen()`;
+- **funcțiile de admin** `admin_group_requests`, `admin_group_request_counts`, `admin_approve_group_request` și `admin_reject_group_request` (motiv obligatoriu, cel mult 300 de caractere):
+  - toate cer rolul `admin` din tabel și sesiune cu doi pași (`aal2` în token), pentru că panoul de la pasul 13 cere TOTP;
+  - fiecare decizie scrie în jurnal;
+  - la aprobare se creează cele 3 grupuri. Dacă autorul a bifat și contul încă există, devine moderator local al zonei (tabelul `private.local_moderators`, creat acum și folosit la pasul 12);
+- **ștergerea contului** șterge cererile lui în așteptare. Cele decise rămân fără autor, pentru istoricul adminilor;
+- exportul datelor primește cererile la pasul 13, într-o singură rescriere a funcției `export_my_data`, odată cu moderarea și suspendările.
+
+**11B. Aplicația, datele:**
+- modelul cererii și starea zonei;
+- `GroupRequestRepository`, cu varianta pe server (Supabase) și una în memorie pentru teste;
+- providerele și maparea refuzurilor;
+- teste.
+
+**11C. Aplicația, ecranele** (din componentele existente, după design):
+- **zona fără grupuri → `CerereGrup`.**
+  - Sus: titlul și pastila cu localitatea, „Florești, jud. Cluj”.
+  - Cardul închis, cu cele 3 subgrupuri, apoi bifa de moderator local și cele două note.
+  - Butonul „Cere grupul X”.
+- **cererea mea în așteptare → `CerereTrimisa`**: pașii, „Retrage cererea” (cu confirmare) și „Cum arată răspunsul”;
+- **cererea altcuiva în așteptare → „În curs de aprobare”**: același card închis, fără bifă și fără buton;
+- **răspunsul:**
+  - punctul de pe tab, cu textul „Comunitate, răspuns la cererea de grup”;
+  - la deschiderea Comunității, o foaie „Grupul X a fost aprobat” sau „Cererea nu a fost aprobată · Motiv: …”, apoi răspunsul se marchează văzut;
+  - după o respingere, cardul cu motivul rămâne deasupra lui `CerereGrup` timp de 30 de zile;
+- **emailul**: nu se poate trimite fără SMTP propriu. Serverul de email inclus în Supabase trimite doar emailurile de autentificare, așa că emailul merge în TODO. Textul din design, „Te anunțăm în aplicație și pe email”, devine „Te anunțăm în aplicație”;
+- teste de ecran, teste de așezare la 320×568 și text 1,3×, ro și en.
+
+**11D. Verificarea:**
+- test cap-coadă prin REST pe serverul local, inclusiv aprobarea ca admin cu TOTP (factorul se înregistrează prin API-ul de autentificare, iar codul se calculează în script);
+- rezumatul în DECIZII.
+
+**Decizii mici, cu varianta prudentă:**
+- **Linkul „Între timp, vezi grupul Cluj-Napoca · 8 km” nu se face acum.** Ar însemna ca cineva să citească grupul altei zone, deci o schimbare a regulilor de acces. Întrebarea e la „Întrebări”;
+- motivul din exemplul de respingere al designului, „Te-am adăugat acolo”, nu se poate face: un admin nu poate muta un om în grupul altei zone;
+- „Cum arată răspunsul” rămâne pe ecranul cererii trimise, cu texte generale, fără motivul din exemplu.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.

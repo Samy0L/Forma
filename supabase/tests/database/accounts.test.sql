@@ -194,7 +194,8 @@ select set_config('request.jwt.claims', '', true);
 
 select lives_ok($$select private.set_role('ALICE@test.ro', 'admin')$$, 'din consolă, Alice devine admin');
 select results_eq(
-  $$select action, target_user_id, details ->> 'role', actor_id from private.audit_log$$,
+  -- Doar rândurile scrise în tranzacția testului (jurnalul nu se golește).
+  $$select action, target_user_id, details ->> 'role', actor_id from private.audit_log where at >= now()$$,
   $$select 'role.set', (select id from ids where name = 'alice'), 'admin', null::uuid$$,
   'schimbarea rolului e în jurnal, făcută din consolă'
 );

@@ -360,7 +360,7 @@ select lives_ok($$select pg_temp.post('a_dublu', '  salut   TUTUROR! ')$$, 'dup�
 reset role;
 select private.add_blocked_term('  CuvântRău ');
 select is((select term from private.blocked_terms), 'cuvantrau', 'cuvântul se păstrează fără diacritice și majuscule');
-select is((select count(*)::int from private.audit_log where action = 'filter.term_added'), 1,
+select is((select count(*)::int from private.audit_log where action = 'filter.term_added' and at >= now()), 1,
   'adăugarea se scrie în jurnal');
 set local role authenticated;
 select throws_ok($$select private.add_blocked_term('altceva')$$, '42501', null, 'lista nu se schimbă prin API');
