@@ -4,11 +4,16 @@ import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/account/presentation/locality_search_sheet.dart';
+import 'package:forma/features/account/presentation/account_widgets.dart';
 import 'package:forma/features/community/data/chat_repository.dart';
 import 'package:forma/features/community/data/community_directory.dart';
 import 'package:forma/features/community/data/community_test_data.dart';
+import 'package:forma/features/community/data/group_request_repository.dart';
 import 'package:forma/features/community/domain/community.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
+import 'package:forma/features/community/domain/group_request.dart';
+import 'package:forma/features/community/presentation/group_request_view.dart';
+import 'package:forma/core/widgets/widgets.dart';
 
 import '../support/app_harness.dart';
 import '../support/fake_account_repository.dart';
@@ -73,6 +78,7 @@ void main() {
         FakeAccountRepository? account,
         ChatRepository? chat,
         CommunityDirectory? directory,
+        GroupRequestRepository? requests,
       }) => pumpForma(
         tester,
         route: route,
@@ -84,6 +90,7 @@ void main() {
         accountRepository: account,
         chatRepository: chat,
         communityDirectory: directory,
+        groupRequestRepository: requests,
       );
 
       testWidgets('grupul localității și schimbarea localității · $tag', (tester) async {
@@ -143,6 +150,78 @@ void main() {
         await open(tester, chat: _FailingChat(now: () => designNow));
         expect(find.text(ro ? 'Încearcă din nou' : 'Try again'), findsOneWidget);
         await _scrollAndCheck(tester, 'mesajele nu se încarcă');
+      });
+
+      testWidgets('cererea de grup · $tag', (tester) async {
+        const empty = CommunityZone(id: 'f', city: 'Florești', members: 0, groups: []);
+        final requests = InMemoryGroupRequestRepository(
+          now: () => designNow,
+          state: GroupRequestState(
+            hasGroups: false,
+            pendingByOther: false,
+            mine: GroupRequest(
+              id: 'r0',
+              status: GroupRequestStatus.rejected,
+              wantsModerator: false,
+              createdAt: designNow,
+              decidedAt: DateTime.now(),
+              reason: 'Localitatea are deja un grup apropiat, la mai puțin de 5 km.',
+              seen: true,
+            ),
+          ),
+        );
+        await open(
+          tester,
+          community: adult,
+          account: signedIn(),
+          directory: TestCommunityDirectory(empty),
+          requests: requests,
+        );
+        expect(find.byType(GroupAnswerCard), findsOneWidget);
+        await _scrollAndCheck(tester, 'CerereGrup, cu respingerea de dinainte');
+
+        final checkbox = find.byType(AccountCheckbox);
+        await tester.ensureVisible(checkbox);
+        await tester.pumpAndSettle();
+        await tester.tap(checkbox);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(ro ? 'Cere grupul Florești' : 'Request the Florești group'));
+        await tester.pumpAndSettle();
+        expect(requests.calls, ['request:true']);
+        await _scrollAndCheck(tester, 'CerereTrimisa');
+
+        final withdraw = find.text(ro ? 'Retrage cererea' : 'Withdraw request');
+        await tester.ensureVisible(withdraw);
+        await tester.pumpAndSettle();
+        await tester.tap(withdraw);
+        await tester.pumpAndSettle();
+        await _scrollAndCheck(tester, 'confirmarea retragerii');
+        await _closeSheet(tester);
+
+        requests.state = const GroupRequestState(hasGroups: false, pendingByOther: true);
+        await open(
+          tester,
+          community: adult,
+          account: signedIn(),
+          directory: TestCommunityDirectory(empty),
+          requests: requests,
+        );
+        await _scrollAndCheck(tester, 'În curs de aprobare');
+
+        requests.state = GroupRequestState(
+          hasGroups: true,
+          pendingByOther: false,
+          mine: GroupRequest(
+            id: 'r1',
+            status: GroupRequestStatus.approved,
+            wantsModerator: true,
+            createdAt: designNow,
+            decidedAt: designNow,
+          ),
+        );
+        await open(tester, account: signedIn(), requests: requests);
+        expect(find.byType(AppBottomSheet), findsOneWidget);
+        await _scrollAndCheck(tester, 'foaia cu aprobarea');
       });
 
       testWidgets('punctul de pe tab · $tag', (tester) async {

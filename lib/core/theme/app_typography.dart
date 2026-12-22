@@ -103,6 +103,12 @@ abstract final class AppTypography {
   /// Titlu bottom sheet: 32, wdth 68, lh 1.
   static final TextStyle displaySheet = archivo(size: 32, weight: 850, width: 68, height: 1);
 
+  /// Titlul cardului închis din CerereGrup („Încă nu există un grup în Florești”): 28, wdth 70, lh 1.
+  static final TextStyle displayCard = archivo(size: 28, weight: 850, width: 70, height: 1);
+
+  /// Titlul cardului din CerereTrimisa („Grupul Florești”): 26, wdth 72, lh 1.
+  static final TextStyle displayCardSmall = archivo(size: 26, weight: 850, width: 72, height: 1);
+
   /// Logo „FORMA”: 22, 900, wdth 72, ls 0.06em.
   static final TextStyle logo = archivo(size: 22, weight: 900, width: 72, letterSpacingEm: 0.06);
 

@@ -5021,6 +5021,216 @@ abstract class AppLocalizations {
   /// **'Un moderator verifică mesajul. Dacă respectă regulile, devine vizibil pentru toți.'**
   String get communityHiddenBody;
 
+  /// No description provided for @groupRequestNoGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încă nu există un grup în {area}'**
+  String groupRequestNoGroup(String area);
+
+  /// No description provided for @groupRequestLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți cere crearea lui. După aprobare, grupul primește automat trei subgrupuri:'**
+  String get groupRequestLead;
+
+  /// No description provided for @groupRequestGeneral.
+  ///
+  /// In ro, this message translates to:
+  /// **'General'**
+  String get groupRequestGeneral;
+
+  /// No description provided for @groupRequestModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vreau să fiu moderator local'**
+  String get groupRequestModerator;
+
+  /// No description provided for @groupRequestModeratorBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vezi raportările din grup și poți ascunde mesaje care încalcă regulile. Poți renunța oricând.'**
+  String get groupRequestModeratorBody;
+
+  /// No description provided for @groupRequestReview.
+  ///
+  /// In ro, this message translates to:
+  /// **'Un admin verifică cererea, de obicei în 1–2 zile. Te anunțăm în aplicație.'**
+  String get groupRequestReview;
+
+  /// No description provided for @groupRequestOnePending.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru o localitate poate exista o singură cerere în așteptare.'**
+  String get groupRequestOnePending;
+
+  /// No description provided for @groupRequestSend.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cere grupul {area}'**
+  String groupRequestSend(String area);
+
+  /// No description provided for @groupRequestLocality.
+  ///
+  /// In ro, this message translates to:
+  /// **'{locality}, jud. {county}'**
+  String groupRequestLocality(String locality, String county);
+
+  /// No description provided for @groupRequestOtherTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul {area} e în curs de aprobare'**
+  String groupRequestOtherTitle(String area);
+
+  /// No description provided for @groupRequestOtherLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cineva din localitate l-a cerut deja. După aprobare, apare aici, cu trei subgrupuri:'**
+  String get groupRequestOtherLead;
+
+  /// No description provided for @groupRequestSentTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul {area}'**
+  String groupRequestSentTitle(String area);
+
+  /// No description provided for @groupRequestInReview.
+  ///
+  /// In ro, this message translates to:
+  /// **'În verificare'**
+  String get groupRequestInReview;
+
+  /// No description provided for @groupRequestStepSent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cerere trimisă'**
+  String get groupRequestStepSent;
+
+  /// No description provided for @groupRequestStepSentModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date} · cu tine ca moderator local'**
+  String groupRequestStepSentModerator(String date);
+
+  /// No description provided for @groupRequestStepReview.
+  ///
+  /// In ro, this message translates to:
+  /// **'Verificare de către un admin'**
+  String get groupRequestStepReview;
+
+  /// No description provided for @groupRequestStepReviewTime.
+  ///
+  /// In ro, this message translates to:
+  /// **'De obicei 1–2 zile'**
+  String get groupRequestStepReviewTime;
+
+  /// No description provided for @groupRequestStepGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul apare în aplicație'**
+  String get groupRequestStepGroup;
+
+  /// No description provided for @groupRequestWithdraw.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retrage cererea'**
+  String get groupRequestWithdraw;
+
+  /// No description provided for @groupRequestAnswerLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cum arată răspunsul'**
+  String get groupRequestAnswerLabel;
+
+  /// No description provided for @groupRequestApproved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul {area} a fost aprobat'**
+  String groupRequestApproved(String area);
+
+  /// No description provided for @groupRequestApprovedModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ești moderatorul local. Primul mesaj îl poți scrie tu.'**
+  String get groupRequestApprovedModerator;
+
+  /// No description provided for @groupRequestApprovedBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Primul mesaj îl poți scrie tu.'**
+  String get groupRequestApprovedBody;
+
+  /// No description provided for @groupRequestRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cererea nu a fost aprobată'**
+  String get groupRequestRejected;
+
+  /// No description provided for @groupRequestRejectedReason.
+  ///
+  /// In ro, this message translates to:
+  /// **'Motiv: {reason}'**
+  String groupRequestRejectedReason(String reason);
+
+  /// No description provided for @groupRequestRejectedExample.
+  ///
+  /// In ro, this message translates to:
+  /// **'Motivul îl scrie adminul care a verificat cererea.'**
+  String get groupRequestRejectedExample;
+
+  /// No description provided for @groupRequestWithdrawTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retragi cererea?'**
+  String get groupRequestWithdrawTitle;
+
+  /// No description provided for @groupRequestWithdrawBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul {area} nu mai e cerut. Oricine din localitate îl poate cere din nou, inclusiv tu.'**
+  String groupRequestWithdrawBody(String area);
+
+  /// No description provided for @groupRequestFailurePending.
+  ///
+  /// In ro, this message translates to:
+  /// **'Între timp, altcineva a cerut grupul.'**
+  String get groupRequestFailurePending;
+
+  /// No description provided for @groupRequestFailureExists.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul există deja.'**
+  String get groupRequestFailureExists;
+
+  /// No description provided for @groupRequestFailureTooSoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți cere din nou grupul de pe {date}.'**
+  String groupRequestFailureTooSoon(String date);
+
+  /// No description provided for @groupRequestFailureLimit.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai trimis mai multe cereri azi. Încearcă din nou mâine.'**
+  String get groupRequestFailureLimit;
+
+  /// No description provided for @groupRequestFailureNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cererea n-a plecat. Verifică internetul și încearcă din nou.'**
+  String get groupRequestFailureNetwork;
+
+  /// No description provided for @groupRequestFailureRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cererea n-a putut fi trimisă. Încearcă din nou mai târziu.'**
+  String get groupRequestFailureRejected;
+
+  /// No description provided for @groupRequestWithdrawFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cererea n-a putut fi retrasă. Verifică internetul și încearcă din nou.'**
+  String get groupRequestWithdrawFailed;
+
   /// No description provided for @communityReportedAnnounce.
   ///
   /// In ro, this message translates to:
@@ -5134,12 +5344,6 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Pozele tale de progres nu apar niciodată în comunitate.'**
   String get communityPrivacyPhotos;
-
-  /// No description provided for @communityNoGroupHere.
-  ///
-  /// In ro, this message translates to:
-  /// **'Încă nu există un grup pentru localitatea ta.'**
-  String get communityNoGroupHere;
 
   /// No description provided for @communityIntroGroup.
   ///

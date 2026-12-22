@@ -3035,6 +3035,143 @@ class AppLocalizationsEn extends AppLocalizations {
       'A moderator is reviewing the message. If it follows the rules, it becomes visible to everyone.';
 
   @override
+  String groupRequestNoGroup(String area) {
+    return 'There\'s no group in $area yet';
+  }
+
+  @override
+  String get groupRequestLead =>
+      'You can ask for one. Once approved, the group automatically gets three subgroups:';
+
+  @override
+  String get groupRequestGeneral => 'General';
+
+  @override
+  String get groupRequestModerator => 'I want to be a local moderator';
+
+  @override
+  String get groupRequestModeratorBody =>
+      'You see the group\'s reports and can hide messages that break the rules. You can stop at any time.';
+
+  @override
+  String get groupRequestReview =>
+      'An admin reviews the request, usually within 1–2 days. We\'ll let you know in the app.';
+
+  @override
+  String get groupRequestOnePending =>
+      'A town can have only one pending request.';
+
+  @override
+  String groupRequestSend(String area) {
+    return 'Request the $area group';
+  }
+
+  @override
+  String groupRequestLocality(String locality, String county) {
+    return '$locality, $county County';
+  }
+
+  @override
+  String groupRequestOtherTitle(String area) {
+    return 'The $area group is awaiting approval';
+  }
+
+  @override
+  String get groupRequestOtherLead =>
+      'Someone in your town has already asked for it. Once approved, it appears here with three subgroups:';
+
+  @override
+  String groupRequestSentTitle(String area) {
+    return '$area group';
+  }
+
+  @override
+  String get groupRequestInReview => 'In review';
+
+  @override
+  String get groupRequestStepSent => 'Request sent';
+
+  @override
+  String groupRequestStepSentModerator(String date) {
+    return '$date · with you as local moderator';
+  }
+
+  @override
+  String get groupRequestStepReview => 'Review by an admin';
+
+  @override
+  String get groupRequestStepReviewTime => 'Usually 1–2 days';
+
+  @override
+  String get groupRequestStepGroup => 'The group appears in the app';
+
+  @override
+  String get groupRequestWithdraw => 'Withdraw request';
+
+  @override
+  String get groupRequestAnswerLabel => 'What the answer looks like';
+
+  @override
+  String groupRequestApproved(String area) {
+    return 'The $area group was approved';
+  }
+
+  @override
+  String get groupRequestApprovedModerator =>
+      'You\'re the local moderator. You can write the first message.';
+
+  @override
+  String get groupRequestApprovedBody => 'You can write the first message.';
+
+  @override
+  String get groupRequestRejected => 'The request wasn\'t approved';
+
+  @override
+  String groupRequestRejectedReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get groupRequestRejectedExample =>
+      'The admin who reviewed the request writes the reason.';
+
+  @override
+  String get groupRequestWithdrawTitle => 'Withdraw your request?';
+
+  @override
+  String groupRequestWithdrawBody(String area) {
+    return 'The $area group is no longer requested. Anyone in your town can request it again, including you.';
+  }
+
+  @override
+  String get groupRequestFailurePending =>
+      'Someone else requested the group in the meantime.';
+
+  @override
+  String get groupRequestFailureExists => 'The group already exists.';
+
+  @override
+  String groupRequestFailureTooSoon(String date) {
+    return 'You can request the group again from $date.';
+  }
+
+  @override
+  String get groupRequestFailureLimit =>
+      'You\'ve sent several requests today. Try again tomorrow.';
+
+  @override
+  String get groupRequestFailureNetwork =>
+      'The request didn\'t go through. Check your internet connection and try again.';
+
+  @override
+  String get groupRequestFailureRejected =>
+      'The request couldn\'t be sent. Try again later.';
+
+  @override
+  String get groupRequestWithdrawFailed =>
+      'The request couldn\'t be withdrawn. Check your internet connection and try again.';
+
+  @override
   String get communityReportedAnnounce =>
       'The message was reported and is hidden for you.';
 
@@ -3104,9 +3241,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get communityPrivacyPhotos =>
       'Your progress photos never appear in the community.';
-
-  @override
-  String get communityNoGroupHere => 'There\'s no group for your town yet.';
 
   @override
   String get communityIntroGroup => 'Your town\'s group';

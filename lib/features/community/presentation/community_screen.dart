@@ -21,6 +21,7 @@ import 'community_chat_view.dart';
 import 'community_l10n.dart';
 import 'community_providers.dart';
 import 'community_sheets.dart';
+import 'group_request_view.dart';
 
 /// Tabul Comunitate: anul nașterii, apoi grupul localității din profil (cu explicația și regulile,
 /// o singură dată), apoi chatul. Cu răspunsul „sub 16”, tabul rămâne închis; restul aplicației
@@ -33,6 +34,9 @@ class CommunityScreen extends ConsumerStatefulWidget {
 }
 
 class _CommunityScreenState extends ConsumerState<CommunityScreen> {
+  /// O singură foaie deodată: anunțul resetării sau răspunsul la cererea de grup.
+  bool _sheetOpen = false;
+
   @override
   void initState() {
     super.initState();
@@ -40,14 +44,61 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_showResetNotice()));
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // `TickerMode` se schimbă când tabul devine vizibil: atunci se arată un răspuns nevăzut.
+    if (TickerMode.valuesOf(context).enabled) _scheduleGroupAnswer();
+  }
+
   Future<void> _showResetNotice() async {
-    if (!mounted || !ref.read(communitySettingsProvider).resetNotice) return;
-    await showCommunityResetNotice(context);
-    await ref.read(communitySettingsProvider.notifier).dismissResetNotice();
+    if (!mounted || _sheetOpen || !ref.read(communitySettingsProvider).resetNotice) return;
+    _sheetOpen = true;
+    try {
+      await showCommunityResetNotice(context);
+      await ref.read(communitySettingsProvider.notifier).dismissResetNotice();
+    } finally {
+      _sheetOpen = false;
+    }
+    _scheduleGroupAnswer();
+  }
+
+  void _scheduleGroupAnswer() => WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_showGroupAnswer()));
+
+  /// Răspunsul adminului la cererea de grup, o dată, cât timp tabul e vizibil; după închidere,
+  /// serverul îl ține minte ca văzut (și dispare punctul de pe tab).
+  Future<void> _showGroupAnswer() async {
+    if (!mounted || _sheetOpen || !TickerMode.valuesOf(context).enabled) return;
+    final answer = ref.read(groupRequestProvider).value?.unseenAnswer;
+    if (answer == null) return;
+    _sheetOpen = true;
+    var shown = false;
+    try {
+      // Numele zonei (cu sectorul) vine cu zona; dacă ea nu se încarcă, numele localității din profil.
+      CommunityZone? zone;
+      try {
+        zone = await ref.read(communityZoneProvider.future);
+      } on Object {
+        zone = null;
+      }
+      if (!mounted || !TickerMode.valuesOf(context).enabled) return;
+      final area = zone != null
+          ? zoneName(AppLocalizations.of(context), zone)
+          : ref.read(accountProfileProvider).value?.locality.name;
+      if (area == null) return;
+      shown = true;
+      await showGroupAnswer(context, area: area, answer: answer);
+    } finally {
+      _sheetOpen = false;
+    }
+    if (shown) await ref.read(groupRequestActionsProvider).markSeen();
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(groupRequestProvider.select((state) => state.value?.unseenAnswer), (_, answer) {
+      if (answer != null) _scheduleGroupAnswer();
+    });
     // Cu server, comunitatea cere un cont confirmat (planul și antrenamentele merg și fără).
     final confirmed = ref.watch(accountUserProvider.select((user) => user.value?.emailConfirmed ?? false));
     if (ref.watch(accountsAvailableProvider) && !confirmed) return const CommunityAccountView();
@@ -102,8 +153,7 @@ class CommunityAccountView extends ConsumerWidget {
   }
 }
 
-/// Chatul grupurilor zonei; dacă zona nu (mai) are grupuri, ecranul „Grupul localității tale”, cu
-/// mesajul și „Schimbă localitatea”.
+/// Chatul grupurilor zonei; dacă zona nu (mai) are grupuri, cererea de grup.
 class _ChatOrIntro extends ConsumerWidget {
   const _ChatOrIntro();
 
@@ -246,13 +296,16 @@ class CommunityClosedView extends ConsumerWidget {
 
 /// O singură dată, după vârstă: ce e comunitatea, grupul localității din profil, ce văd ceilalți,
 /// regulile, apoi „Intră în grup”. Zona vine de pe server, din localitatea profilului; locația
-/// telefonului nu se folosește. Fără grupuri în zonă: mesajul și „Schimbă localitatea”.
+/// telefonului nu se folosește. Fără grupuri în zonă: cererea de grup (`CerereGrup`).
 class CommunityIntroView extends ConsumerWidget {
   const CommunityIntroView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      _zoneView(context, ref.watch(communityZoneProvider), (zone) => _CommunityIntro(zone: zone));
+  Widget build(BuildContext context, WidgetRef ref) => _zoneView(
+    context,
+    ref.watch(communityZoneProvider),
+    (zone) => zone.groups.isEmpty ? GroupRequestView(zone: zone) : _CommunityIntro(zone: zone),
+  );
 }
 
 class _CommunityIntro extends ConsumerWidget {
@@ -264,7 +317,6 @@ class _CommunityIntro extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
-    final noGroups = zone.groups.isEmpty;
     // Localitatea se schimbă doar în profilul de pe server.
     final canChange = ref.watch(accountsAvailableProvider);
     return ScreenLayout(
@@ -272,19 +324,12 @@ class _CommunityIntro extends ConsumerWidget {
       footer: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (noGroups) ...[
-            Semantics(
-              liveRegion: true,
-              child: InlineNote(icon: AppIcons.alert, style: InlineNoteStyle.body, text: l10n.communityNoGroupHere),
-            ),
-            const SizedBox(height: AppSpacing.s16),
-          ] else
-            PrimaryButton(
-              label: l10n.communityJoin,
-              onPressed: () => unawaited(ref.read(communitySettingsProvider.notifier).join()),
-            ),
+          PrimaryButton(
+            label: l10n.communityJoin,
+            onPressed: () => unawaited(ref.read(communitySettingsProvider.notifier).join()),
+          ),
           if (canChange) ...[
-            if (!noGroups) const SizedBox(height: AppSpacing.s8),
+            const SizedBox(height: AppSpacing.s8),
             SecondaryButton(
               label: l10n.communityChangeLocality,
               onPressed: () => unawaited(changeProfileLocality(context, ref)),

@@ -70,6 +70,9 @@ abstract final class AppColors {
   static const Color darkLine = Color(0xFF2A2C31);
   static const Color darkLineMid = Color(0xFF2E3035);
   static const Color darkLineStrong = Color(0xFF33353B);
+
+  /// Conturul pastilelor de pe cardul închis (CerereGrup: „Începători”, „Antrenament acasă”).
+  static const Color darkChipLine = Color(0xFF3A3C42);
   static const Color onDark = Color(0xFFF3F1EC);
   static const Color onDark2 = Color(0xFFC9CBD0);
   static const Color onDark3 = Color(0xFFA3A6AD);

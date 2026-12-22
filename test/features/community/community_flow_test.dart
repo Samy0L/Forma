@@ -165,7 +165,7 @@ void main() {
       expect(find.textContaining('Grup moderat.', findRichText: true), findsOneWidget);
     });
 
-    testWidgets('fără grupuri în zonă: mesajul sincer, fără „Intră în grup”', (tester) async {
+    testWidgets('fără grupuri în zonă: cererea de grup, fără „Intră în grup”', (tester) async {
       final directory = TestCommunityDirectory(
         const CommunityZone(id: 'x', city: 'București', district: 'Sectorul 3', members: 4, groups: []),
       );
@@ -176,8 +176,8 @@ void main() {
         community: inChat,
         communityDirectory: directory,
       );
-      expect(find.text('București · Sectorul 3'), findsOneWidget);
-      expect(find.text('Încă nu există un grup pentru localitatea ta.'), findsOneWidget);
+      expect(find.text('ÎNCĂ NU EXISTĂ UN GRUP ÎN BUCUREȘTI · SECTORUL 3'), findsOneWidget);
+      expect(find.text('Cere grupul București · Sectorul 3'), findsOneWidget);
       expect(find.text('Intră în grup'), findsNothing);
     });
 

@@ -1755,6 +1755,114 @@
   "communityHiddenWhat": "Ce înseamnă?",
   "communityHiddenTitle": "Mesaj ascuns",
   "communityHiddenBody": "Un moderator verifică mesajul. Dacă respectă regulile, devine vizibil pentru toți.",
+  "groupRequestNoGroup": "Încă nu există un grup în {area}",
+  "@groupRequestNoGroup": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestLead": "Poți cere crearea lui. După aprobare, grupul primește automat trei subgrupuri:",
+  "groupRequestGeneral": "General",
+  "groupRequestModerator": "Vreau să fiu moderator local",
+  "groupRequestModeratorBody": "Vezi raportările din grup și poți ascunde mesaje care încalcă regulile. Poți renunța oricând.",
+  "groupRequestReview": "Un admin verifică cererea, de obicei în 1–2 zile. Te anunțăm în aplicație.",
+  "groupRequestOnePending": "Pentru o localitate poate exista o singură cerere în așteptare.",
+  "groupRequestSend": "Cere grupul {area}",
+  "@groupRequestSend": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestLocality": "{locality}, jud. {county}",
+  "@groupRequestLocality": {
+    "placeholders": {
+      "locality": {
+        "type": "String"
+      },
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestOtherTitle": "Grupul {area} e în curs de aprobare",
+  "@groupRequestOtherTitle": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestOtherLead": "Cineva din localitate l-a cerut deja. După aprobare, apare aici, cu trei subgrupuri:",
+  "groupRequestSentTitle": "Grupul {area}",
+  "@groupRequestSentTitle": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestInReview": "În verificare",
+  "groupRequestStepSent": "Cerere trimisă",
+  "groupRequestStepSentModerator": "{date} · cu tine ca moderator local",
+  "@groupRequestStepSentModerator": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestStepReview": "Verificare de către un admin",
+  "groupRequestStepReviewTime": "De obicei 1–2 zile",
+  "groupRequestStepGroup": "Grupul apare în aplicație",
+  "groupRequestWithdraw": "Retrage cererea",
+  "groupRequestAnswerLabel": "Cum arată răspunsul",
+  "groupRequestApproved": "Grupul {area} a fost aprobat",
+  "@groupRequestApproved": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestApprovedModerator": "Ești moderatorul local. Primul mesaj îl poți scrie tu.",
+  "groupRequestApprovedBody": "Primul mesaj îl poți scrie tu.",
+  "groupRequestRejected": "Cererea nu a fost aprobată",
+  "groupRequestRejectedReason": "Motiv: {reason}",
+  "@groupRequestRejectedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestRejectedExample": "Motivul îl scrie adminul care a verificat cererea.",
+  "groupRequestWithdrawTitle": "Retragi cererea?",
+  "groupRequestWithdrawBody": "Grupul {area} nu mai e cerut. Oricine din localitate îl poate cere din nou, inclusiv tu.",
+  "@groupRequestWithdrawBody": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestFailurePending": "Între timp, altcineva a cerut grupul.",
+  "groupRequestFailureExists": "Grupul există deja.",
+  "groupRequestFailureTooSoon": "Poți cere din nou grupul de pe {date}.",
+  "@groupRequestFailureTooSoon": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestFailureLimit": "Ai trimis mai multe cereri azi. Încearcă din nou mâine.",
+  "groupRequestFailureNetwork": "Cererea n-a plecat. Verifică internetul și încearcă din nou.",
+  "groupRequestFailureRejected": "Cererea n-a putut fi trimisă. Încearcă din nou mai târziu.",
+  "groupRequestWithdrawFailed": "Cererea n-a putut fi retrasă. Verifică internetul și încearcă din nou.",
   "communityReportedAnnounce": "Mesajul a fost raportat și nu-ți mai apare.",
   "communityBlockedAnnounce": "L-ai blocat pe {name}.",
   "@communityBlockedAnnounce": {
@@ -1788,7 +1896,6 @@
   "communityPrivacyArea": "Grupul e al localității din profil: comuna, orașul sau sectorul. Nu folosim locația telefonului.",
   "communityPrivacyCode": "Ceilalți văd doar numele tău scurt și avatarul, niciodată emailul sau telefonul.",
   "communityPrivacyPhotos": "Pozele tale de progres nu apar niciodată în comunitate.",
-  "communityNoGroupHere": "Încă nu există un grup pentru localitatea ta.",
   "communityIntroGroup": "Grupul localității tale",
   "communityMemberCount": "{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
   "@communityMemberCount": {

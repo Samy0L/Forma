@@ -3059,6 +3059,143 @@ class AppLocalizationsRo extends AppLocalizations {
       'Un moderator verifică mesajul. Dacă respectă regulile, devine vizibil pentru toți.';
 
   @override
+  String groupRequestNoGroup(String area) {
+    return 'Încă nu există un grup în $area';
+  }
+
+  @override
+  String get groupRequestLead =>
+      'Poți cere crearea lui. După aprobare, grupul primește automat trei subgrupuri:';
+
+  @override
+  String get groupRequestGeneral => 'General';
+
+  @override
+  String get groupRequestModerator => 'Vreau să fiu moderator local';
+
+  @override
+  String get groupRequestModeratorBody =>
+      'Vezi raportările din grup și poți ascunde mesaje care încalcă regulile. Poți renunța oricând.';
+
+  @override
+  String get groupRequestReview =>
+      'Un admin verifică cererea, de obicei în 1–2 zile. Te anunțăm în aplicație.';
+
+  @override
+  String get groupRequestOnePending =>
+      'Pentru o localitate poate exista o singură cerere în așteptare.';
+
+  @override
+  String groupRequestSend(String area) {
+    return 'Cere grupul $area';
+  }
+
+  @override
+  String groupRequestLocality(String locality, String county) {
+    return '$locality, jud. $county';
+  }
+
+  @override
+  String groupRequestOtherTitle(String area) {
+    return 'Grupul $area e în curs de aprobare';
+  }
+
+  @override
+  String get groupRequestOtherLead =>
+      'Cineva din localitate l-a cerut deja. După aprobare, apare aici, cu trei subgrupuri:';
+
+  @override
+  String groupRequestSentTitle(String area) {
+    return 'Grupul $area';
+  }
+
+  @override
+  String get groupRequestInReview => 'În verificare';
+
+  @override
+  String get groupRequestStepSent => 'Cerere trimisă';
+
+  @override
+  String groupRequestStepSentModerator(String date) {
+    return '$date · cu tine ca moderator local';
+  }
+
+  @override
+  String get groupRequestStepReview => 'Verificare de către un admin';
+
+  @override
+  String get groupRequestStepReviewTime => 'De obicei 1–2 zile';
+
+  @override
+  String get groupRequestStepGroup => 'Grupul apare în aplicație';
+
+  @override
+  String get groupRequestWithdraw => 'Retrage cererea';
+
+  @override
+  String get groupRequestAnswerLabel => 'Cum arată răspunsul';
+
+  @override
+  String groupRequestApproved(String area) {
+    return 'Grupul $area a fost aprobat';
+  }
+
+  @override
+  String get groupRequestApprovedModerator =>
+      'Ești moderatorul local. Primul mesaj îl poți scrie tu.';
+
+  @override
+  String get groupRequestApprovedBody => 'Primul mesaj îl poți scrie tu.';
+
+  @override
+  String get groupRequestRejected => 'Cererea nu a fost aprobată';
+
+  @override
+  String groupRequestRejectedReason(String reason) {
+    return 'Motiv: $reason';
+  }
+
+  @override
+  String get groupRequestRejectedExample =>
+      'Motivul îl scrie adminul care a verificat cererea.';
+
+  @override
+  String get groupRequestWithdrawTitle => 'Retragi cererea?';
+
+  @override
+  String groupRequestWithdrawBody(String area) {
+    return 'Grupul $area nu mai e cerut. Oricine din localitate îl poate cere din nou, inclusiv tu.';
+  }
+
+  @override
+  String get groupRequestFailurePending =>
+      'Între timp, altcineva a cerut grupul.';
+
+  @override
+  String get groupRequestFailureExists => 'Grupul există deja.';
+
+  @override
+  String groupRequestFailureTooSoon(String date) {
+    return 'Poți cere din nou grupul de pe $date.';
+  }
+
+  @override
+  String get groupRequestFailureLimit =>
+      'Ai trimis mai multe cereri azi. Încearcă din nou mâine.';
+
+  @override
+  String get groupRequestFailureNetwork =>
+      'Cererea n-a plecat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get groupRequestFailureRejected =>
+      'Cererea n-a putut fi trimisă. Încearcă din nou mai târziu.';
+
+  @override
+  String get groupRequestWithdrawFailed =>
+      'Cererea n-a putut fi retrasă. Verifică internetul și încearcă din nou.';
+
+  @override
   String get communityReportedAnnounce =>
       'Mesajul a fost raportat și nu-ți mai apare.';
 
@@ -3128,10 +3265,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get communityPrivacyPhotos =>
       'Pozele tale de progres nu apar niciodată în comunitate.';
-
-  @override
-  String get communityNoGroupHere =>
-      'Încă nu există un grup pentru localitatea ta.';
 
   @override
   String get communityIntroGroup => 'Grupul localității tale';
