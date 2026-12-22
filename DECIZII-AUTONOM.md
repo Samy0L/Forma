@@ -253,6 +253,21 @@ Plan aprobat, cu variantele recomandate:
    - 320×568 la text 1.3, în ro și en.
 7. **Două teste mai vechi din Profil** căutau antetul după derulare. Lista e acum mai lungă, deci antetul iese din ecran: le-am pus `skipOffstage: false`. Comportamentul nu s-a schimbat.
 
+**D. Testele**
+
+1. **Testele Flutter** au intrat odată cu ecranele, în commiturile B și C. Toată suita: 963 de teste, verde.
+   - `delete_account_test.dart`: ștergerea completă, ștergerea cu datele păstrate, refuzul (fără cuvânt sau cu alt cuvânt, parola greșită, eroare de server), eșecul calendarului, 320×568 la text 1.3 în ro și en;
+   - `export_data_test.dart` și `data_export_test.dart`: secțiunile JSON, fără poze, salvarea, anularea, erorile, ecranul mic în ro și en;
+   - regula „ȘTERGE” în `account_rules_test.dart`.
+2. **Testele pgTAP**: 7 fișiere, 142 de teste, verde (24 noi, din partea A).
+3. **Testul cap-coadă pe serverul local**, prin REST, ca aplicația: 23 de verificări OK.
+   - exportul conține doar datele proprii, cu emailul, localitatea și cele 3 acorduri, fără id-uri interne;
+   - fără cont, nici exportul, nici ștergerea nu se pot apela; `delete_my_account` cu un id nu există;
+   - „Confirm cu parola”: parola greșită dă `invalid_credentials`, iar cea bună, același cont;
+   - după ștergere, A și datele lui au dispărut, iar B e neatins;
+   - jurnalul are un rând `account.deleted`, cu `null`/`null`/`{}` și fără email;
+   - o a doua ștergere cu tokenul vechi dă eroare.
+
 ## Întrebări
 
 - **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.
