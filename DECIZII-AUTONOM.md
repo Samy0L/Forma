@@ -1384,6 +1384,20 @@ Reguli: lucru pe `etapa-5`, câte un commit pe sub-pas, push pe origin; nimic pe
 3. **Termenii de test promit „ștergerea” contului la încălcări grave.** Panoul n-are încă ștergerea unui cont de către administratori, iar nota pentru avocat spune asta.
 4. **Ieșirea automată acoperă doar panoul deschis** (după codul TOTP). Între parolă și cod, sesiunea nu are drepturi de admin.
 
+## Plan pas 6, completări (după aprobare), 23.12.2026
+
+Hotărârile tale: fără ștergerea contului de către admin în prima versiune; Termenii `test-2` pe forma-dev printr-un fișier SQL pe care îl rulezi tu; migrarea de la 6C pe forma-dev, cu dry-run; apoi unirea în `main` cu tag `v0.6.0`.
+
+- **6F, Termenii și suspendarea permanentă:**
+  - panoul are deja suspendarea fără dată de sfârșit (pasul 13: „Definitiv” în fereastra de suspendare, motiv obligatoriu, `user.suspended` în jurnal cu `until` gol, ridicare cu motiv și `user.unsuspended`). Nu e nevoie de migrare nouă;
+  - adaug teste pgTAP explicite pentru varianta permanentă (fără motiv refuzată, jurnalul fără final, ridicarea redă accesul și rolul de moderator);
+  - Termenii de test: „Ștergere” iese, „Suspendare permanentă” intră; nota pentru avocat rămâne, rescrisă; versiunea devine `test-2`.
+- **6G, `tool/legal/forma_dev_terms_test2.sql`:** ca la clipul de probă, adaugă `terms` / `test-2` cu adresa fixată pe tag-ul `v0.6.0` (textul nu se mai schimbă sub aceeași versiune). Se rulează după ce tag-ul e pe GitHub.
+- **Mici decizii:**
+  1. Panoul și aplicația păstrează cuvântul „definitiv” (deja în teste și pe ecrane); Termenii spun „suspendare permanentă”, ca în cererea ta.
+  2. O versiune nouă a Termenilor **nu** cere azi o nouă acceptare: aplicația citește doar dacă acordul e dat, nu și versiunea. Trec în LANSARE.md hotărârea pentru versiunile reale.
+  3. `seed.sql` (serverul local) rămâne cu `test-1`: testele pgTAP și cap-coadă folosesc versiunea lui.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
