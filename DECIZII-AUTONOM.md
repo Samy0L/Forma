@@ -777,6 +777,27 @@ Nu există design pentru partea din aplicație: secțiunea se compune din compon
 - moderatorii nu primesc notificări pentru raportări noi (doar numărul din foaia ⓘ); notat în TODO;
 - rolul global `moderator` din `private.app_role` (pasul 9) rămâne nefolosit: panoul e doar pentru admini.
 
+### Rezumat pasul 12 (23.12.2026, lucru autonom)
+
+Gata, pe `etapa-5`, în 4 commituri (12A–12D). Analiza e curată, cele 1078 de teste Flutter și cele 412 teste pgTAP trec.
+
+- **Serverul** (doar local): migrarea `20261223110000_local_moderators.sql`, descrisă mai sus la 12A; 63 de teste pgTAP noi.
+- **Aplicația:**
+  - rândul „Moderare · N mesaje de verificat” din foaia ⓘ, doar pentru moderatorii locali;
+  - ecranul „Moderare”, cu cele două liste și foaia cazului;
+  - bifa de moderator din `CerereGrup` apare doar cu 18+.
+- **Verificarea cap-coadă**, pe serverul local: 57 de verificări, toate trecute (scriptul `moderation_e2e.mjs` din scratchpad). A verificat:
+  - adminul cu TOTP dă rolul; fără `aal2` și pentru un membru obișnuit, refuz; rolul nu se dă în altă zonă;
+  - moderatoarea vede doar zona ei, fără emailuri, fără id-ul autorului și fără cine a raportat; nu poate modera altă zonă, nu dă roluri, nu citește jurnalul și nici profilul altcuiva;
+  - ascunderea și restabilirea se văd imediat în grup, pentru ceilalți;
+  - adminul vede toate zonele, cu id-ul autorului;
+  - după mutarea în altă localitate, moderatoarea nu mai moderează, iar adminul o vede „inactivă” și îi ia rolul;
+  - jurnalul are toate cele 4 acțiuni.
+- **Decizii mici, luate pe parcurs:**
+  - un moderator poate ascunde și un mesaj neraportat din zona lui; aplicația arată doar mesajele raportate;
+  - ora din listă folosește ceasul aplicației; în altă zi, apare și data („18 dec., 09:30”);
+  - numărul din rândul „Moderare” se încarcă odată cu chatul și se reîmprospătează la fiecare deschidere a foii ⓘ.
+
 ## Întrebări
 
 - **Pasul 11: legătura „Între timp, vezi grupul Cluj-Napoca · 8 km” din `CerereGrup` și „Vezi grupul Cluj-Napoca între timp” din `CerereTrimisa`.** Ca să meargă, cine n-are grup ar trebui să poată citi (sau și scrie în) grupul celei mai apropiate zone cu grupuri. Asta schimbă regulile de acces de pe server: acum fiecare vede doar grupurile zonei din profil. Variante:
