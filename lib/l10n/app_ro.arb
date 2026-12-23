@@ -3043,7 +3043,18 @@
   "adminSignIn": "Intră",
   "adminSignInMissing": "Scrie emailul și parola.",
   "adminSignInFailed": "Emailul sau parola nu sunt corecte.",
-  "adminSignInNote": "Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.",
+  "adminSignInNote": "Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul. După 30 de minute fără activitate, panoul te deconectează.",
+  "adminIdleWarning": "Nicio activitate de aproape 30 de minute. Te deconectăm în {seconds} s.",
+  "@adminIdleWarning": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "adminIdleAnnounce": "Nicio activitate de aproape 30 de minute. Te deconectăm într-un minut.",
+  "adminIdleStay": "Rămân conectat",
+  "adminIdleSignedOut": "Te-am deconectat după 30 de minute fără activitate. Intră din nou, cu codul.",
   "adminRateLimited": "Prea multe încercări. Așteaptă câteva minute.",
   "adminVerifyTitle": "Codul de verificare",
   "adminVerifyLead": "Scrie codul de 6 cifre din aplicația de autentificare.",

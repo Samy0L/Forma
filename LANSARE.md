@@ -32,7 +32,7 @@ Reguli care rămân valabile și aici:
 - [x] **Ocolirea suspendării cu un cont nou: acceptată pentru prima versiune**, fără identificarea telefonului.
   - Ștergerea contului șterge și suspendările lui, deci cine e suspendat definitiv își poate face alt cont.
   - **Opțional, mai târziu:** la înscriere, emailul unui cont suspendat e refuzat. Asta ar cere păstrarea unei amprente a emailului după ștergere (de exemplu un hash), trecută în Politica de confidențialitate, cu temei și durată.
-- [ ] **Eu (Etapa 6, pasul 6D):** **ieșirea automată din panoul de administrare** după 30 de minute fără activitate, cu avertizare cu un minut înainte. Până acum sesiunea stătea doar în memoria paginii și se pierdea abia la reîncărcare sau la închidere.
+- [x] **Eu (Etapa 6, pasul 6D, făcut):** **ieșirea automată din panoul de administrare** după 30 de minute fără activitate (clic, tastă, derulare), cu avertizare cu un minut înainte și „Rămân conectat”.
 
 ### Comunitatea: ce cere Apple pentru conținutul scris de utilizatori
 

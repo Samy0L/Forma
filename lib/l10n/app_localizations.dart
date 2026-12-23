@@ -8756,8 +8756,32 @@ abstract class AppLocalizations {
   /// No description provided for @adminSignInNote.
   ///
   /// In ro, this message translates to:
-  /// **'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.'**
+  /// **'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul. După 30 de minute fără activitate, panoul te deconectează.'**
   String get adminSignInNote;
+
+  /// No description provided for @adminIdleWarning.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio activitate de aproape 30 de minute. Te deconectăm în {seconds} s.'**
+  String adminIdleWarning(int seconds);
+
+  /// No description provided for @adminIdleAnnounce.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio activitate de aproape 30 de minute. Te deconectăm într-un minut.'**
+  String get adminIdleAnnounce;
+
+  /// No description provided for @adminIdleStay.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămân conectat'**
+  String get adminIdleStay;
+
+  /// No description provided for @adminIdleSignedOut.
+  ///
+  /// In ro, this message translates to:
+  /// **'Te-am deconectat după 30 de minute fără activitate. Intră din nou, cu codul.'**
+  String get adminIdleSignedOut;
 
   /// No description provided for @adminRateLimited.
   ///

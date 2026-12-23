@@ -5306,7 +5306,23 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get adminSignInNote =>
-      'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.';
+      'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul. După 30 de minute fără activitate, panoul te deconectează.';
+
+  @override
+  String adminIdleWarning(int seconds) {
+    return 'Nicio activitate de aproape 30 de minute. Te deconectăm în $seconds s.';
+  }
+
+  @override
+  String get adminIdleAnnounce =>
+      'Nicio activitate de aproape 30 de minute. Te deconectăm într-un minut.';
+
+  @override
+  String get adminIdleStay => 'Rămân conectat';
+
+  @override
+  String get adminIdleSignedOut =>
+      'Te-am deconectat după 30 de minute fără activitate. Intră din nou, cu codul.';
 
   @override
   String get adminRateLimited =>

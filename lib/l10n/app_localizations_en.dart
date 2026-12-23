@@ -5270,7 +5270,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminSignInNote =>
-      'The session isn\'t kept in the browser: after reloading the page you sign in again, with the code.';
+      'The session isn\'t kept in the browser: after reloading the page you sign in again, with the code. After 30 minutes without activity, the panel signs you out.';
+
+  @override
+  String adminIdleWarning(int seconds) {
+    return 'No activity for almost 30 minutes. Signing you out in $seconds s.';
+  }
+
+  @override
+  String get adminIdleAnnounce =>
+      'No activity for almost 30 minutes. Signing you out in a minute.';
+
+  @override
+  String get adminIdleStay => 'Stay signed in';
+
+  @override
+  String get adminIdleSignedOut =>
+      'We signed you out after 30 minutes without activity. Sign in again, with the code.';
 
   @override
   String get adminRateLimited => 'Too many attempts. Wait a few minutes.';

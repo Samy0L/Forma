@@ -117,7 +117,9 @@ Securitate:
 - toate acțiunile trec prin funcțiile de pe server (`admin_*`, `moderation_cases`, `moderate_*`),
   care verifică rolul de admin și autentificarea în doi pași (`aal2`) și scriu în jurnal;
 - sesiunea stă doar în memoria paginii: la reîncărcare sau la închiderea paginii intri din nou,
-  cu codul.
+  cu codul;
+- după 30 de minute fără activitate (clic, tastă, derulare), panoul închide singur sesiunea; cu un
+  minut înainte apare o bandă cu numărătoarea inversă și „Rămân conectat”.
 
 Pe serverul local, autentificarea în doi pași (TOTP) e pornită din `supabase/config.jsonc`
 (`auth.mfa.totp`). Pe un proiect Supabase din cloud, verifică în Authentication → Multi-Factor
