@@ -1268,7 +1268,9 @@ Reguli: lucru pe `etapa-5`, câte un commit pe sub-pas, push pe origin; nimic pe
 5. **Fișierul `account.json`** primește `pendingSince`. Un fișier vechi, fără dată, o primește la prima pornire (data pornirii), deci cele 8 zile se numără de atunci.
 6. **Jurnalul de administrare rămâne „doar adăugare”.** Ștergerea e permisă doar funcției de curățare (un semnal setat de ea, doar în tranzacția ei) și doar pentru intrările mai vechi de 2 ani. Curățarea scrie în jurnal o singură intrare, cu numerele (câte intrări, suspendări și conturi), fără id-uri sau emailuri, și doar dacă a șters ceva.
 7. **Jobul** rulează la 03:47 UTC, după cel al mesajelor raportate (03:17).
-8. **Scripturile cap-coadă lasă date în baza locală**, ca și până acum (conturi cu adrese `@forma.invalid` și `@exemplu.ro`); `npx supabase db reset` le șterge.
+8. **Scripturile cap-coadă** își șterg conturile la final; dacă unul se oprește la jumătate, conturile lui rămân în baza locală, iar `npx supabase db reset` le șterge.
+9. **`clips.mjs` folosește cheia de serviciu a serverului local** (cea de demonstrație din Supabase CLI), doar ca să urce clipul de probă cum ar face consola; Storage nu primește fișiere altfel. Cheia e citită la rulare, ținută în memorie și folosită doar după ce garda a verificat că adresa e `127.0.0.1` / `localhost`. Niciun script nu primește și nu folosește cheile unui proiect din cloud.
+10. **Scripturile scrise în Python** (sincronizarea, ștergerea, primele probe ale conturilor) sunt rescrise în Node, ca să ajungă Node, care e oricum cerut de Supabase CLI. Probele conturilor sunt unite într-un singur `accounts.mjs`. Rescrierea a scos și versiunile scrise de mână (`test-1`, `0-local`): scripturile iau versiunile documentelor în vigoare de la server.
 
 ## Întrebări
 

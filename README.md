@@ -52,6 +52,27 @@ Le poți rula și de mână pe serverul local: `select private.purge_retention()
 `npx supabase status` arată URL-ul și cheile locale (doar pentru calculatorul tău). Lista
 localităților se regenerează cu `tool/siruta/build_siruta.py` (instrucțiunile sunt în fișier).
 
+### Verificările cap-coadă (`tool/e2e/`)
+
+Scripturi Node care fac aceleași apeluri ca aplicația și panoul (REST, Realtime, Storage, TOTP) pe
+**serverul local**: conturile, sincronizarea, ștergerea și exportul, Comunitatea, cererile de grup,
+moderarea, panoul, clipurile și curățarea zilnică. Nu intră în `flutter test`, pentru că cer Docker.
+
+```
+npx supabase start -x imgproxy,studio,edge-runtime,logflare,vector,supavisor,postgres-meta
+node tool/e2e/run_all.mjs            # toate, cu rezumatul la final
+node tool/e2e/run_all.mjs community  # doar cele care conțin „community” în nume
+```
+
+- **Rulează doar pe serverul local.** `tool/e2e/lib.mjs` refuză orice adresă care nu e
+  `http://127.0.0.1` sau `http://localhost` și se oprește.
+- **Cheile nu stau în niciun fișier.** Se citesc la fiecare rulare din `npx supabase status`, se țin
+  doar în memorie și nu se afișează. `clips.mjs` folosește cheia de serviciu a serverului local (cea
+  de demonstrație din Supabase CLI) doar ca să urce clipul de probă, cum ar face consola.
+- Serverul trebuie pornit cu Realtime și Storage (comanda de mai sus, nu cea scurtă de la început).
+- Fiecare script își șterge conturile la final. Dacă unul se oprește la jumătate, conturile lui
+  (`…@forma.invalid`, `…@example.com`) rămân; `npx supabase db reset` le șterge.
+
 ## Panoul de administrare, local
 
 Panoul (`lib/admin/`, după `design/screens/Admin.dc.html`) e o aplicație Flutter web din același
