@@ -1429,6 +1429,21 @@ Ramura `etapa-7`, pornită din `main` (`v0.6.0`). Nimic pe `main`, pe forma-dev 
   - `.gitignore` în `tool/vision_eval/` pentru poze, CSV și rapoarte;
   - README cu pașii pentru Google Cloud: proiectul, facturarea, Vertex AI, modelele din Model Garden, alerta de buget, gcloud și ADC.
 
+**Rezumat pas 7 (23.12.2026):**
+- **7.1** (`ea40a55`): „suspendare definitivă” peste tot; testele panoului și ale Comunității, actualizate.
+- **7.2** (`6f2e6fd`): `forma_dev_terms_test2.sql` cu linkul `blob/ea40a55…/legal/test/termeni.md`; verificat că pagina are „Suspendare definitivă”.
+- **7A:** `tool/vision_eval/`:
+  - 32 de teste cu client fals;
+  - o probă fără rețea cu SDK-urile reale (`anthropic` 2.25.0, `google-genai` 3.12.0, într-un mediu separat din scratchpad): ambele cereri merg la `aiplatform.eu.rep.googleapis.com` (`…/locations/eu/…`), cu poza, schema și efortul „low”; răspunsurile (inclusiv tokenii de gândire și un răspuns blocat) se citesc corect.
+- **Prețuri:**
+  - Claude pe „eu”: global + 10% (Haiku 5.5: $0,11 / $0,55; Sonnet 5.5: $2,20 / $11), din pagina de prețuri Vertex;
+  - Gemini 3.8 Flash: $0,82 / $4,13, dintr-o sursă terță, de verificat înainte de rulare;
+  - pe pagina Vertex apar deja și Claude Sonnet 5.6 și Opus 5.6; măsurătoarea rămâne pe modelele cerute de tine.
+- **Verificări:**
+  - `flutter analyze` fără probleme;
+  - 1330 de teste Flutter;
+  - testele Python ale unealtei.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

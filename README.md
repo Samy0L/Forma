@@ -82,6 +82,14 @@ node tool/e2e/run_all.mjs community  # doar cele care conțin „community” î
 - Fiecare script își șterge conturile la final. Dacă unul se oprește la jumătate, conturile lui
   (`…@forma.invalid`, `…@example.com`) rămân; `npx supabase db reset` le șterge.
 
+### Măsurătoarea recunoașterii aparatelor (`tool/vision_eval/`)
+
+Script Python care compară Claude Haiku 5.5, Claude Sonnet 5.5 și Gemini 3.8 Flash pe poze reale cu
+aparate, pe Vertex AI, doar pe endpoint-ul „eu” și doar cu autentificarea gcloud. Pozele stau în afara
+repo-ului. Pașii (proiectul Google Cloud, modelele, alerta de buget, rularea) sunt în
+`tool/vision_eval/README.md`. Testele, cu un client fals:
+`python -m unittest discover -s tool/vision_eval/tests`.
+
 ## Panoul de administrare, local
 
 Panoul (`lib/admin/`, după `design/screens/Admin.dc.html`) e o aplicație Flutter web din același
