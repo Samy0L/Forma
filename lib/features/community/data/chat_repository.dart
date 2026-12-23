@@ -32,6 +32,10 @@ abstract interface class ChatRepository {
 
   Future<void> report(String itemId, ReportReason reason);
 
+  /// „Blochează pe …” dintr-un mesaj: mesajul ajunge la moderare (motivul „blocat”), apoi autorul e
+  /// blocat. O persoană contează o singură dată pentru același mesaj.
+  Future<void> blockAuthor(String itemId, String memberId);
+
   Future<void> block(String memberId);
 
   Future<void> unblock(String memberId);
@@ -66,6 +70,9 @@ class InMemoryChatRepository implements ChatRepository {
 
   /// Ce s-ar trimite la moderare.
   final List<({String itemId, ReportReason reason})> reports = [];
+
+  /// Mesajele trimise la moderare prin „Blochează” (motivul „blocat”).
+  final List<String> blockReports = [];
   final Set<String> blocked = {};
 
   List<ChatItem> _items(String groupId) => _groups.putIfAbsent(groupId, () => CommunityTestData.seed(groupId, _now()));
@@ -149,6 +156,12 @@ class InMemoryChatRepository implements ChatRepository {
 
   @override
   Future<void> report(String itemId, ReportReason reason) async => reports.add((itemId: itemId, reason: reason));
+
+  @override
+  Future<void> blockAuthor(String itemId, String memberId) async {
+    if (!reports.any((r) => r.itemId == itemId) && !blockReports.contains(itemId)) blockReports.add(itemId);
+    blocked.add(memberId);
+  }
 
   @override
   Future<void> block(String memberId) async => blocked.add(memberId);
@@ -394,6 +407,24 @@ class SupabaseChatRepository implements ChatRepository {
   @override
   Future<void> report(String itemId, ReportReason reason) async {
     await _client.from('message_reports').insert({'message_id': itemId, 'reason': reasonWire(reason)});
+    _refresh();
+  }
+
+  /// Erorile după care „Blochează” se face fără raportare.
+  static bool blockFallsBack(PostgrestException e) =>
+      e.code == 'P0002' || e.code == 'PGRST202' || e.message == 'message_author_deleted';
+
+  @override
+  Future<void> blockAuthor(String itemId, String memberId) async {
+    try {
+      await _client.rpc<void>('block_message_author', params: {'message_id': itemId});
+    } on PostgrestException catch (e) {
+      // Rămâne blocarea simplă dacă mesajul nu mai poate fi raportat (nu mai e vizibil, autorul și-a
+      // șters contul) sau dacă serverul nu are încă funcția (migrarea din Etapa 6, `PGRST202`).
+      if (!blockFallsBack(e)) rethrow;
+      await block(memberId);
+      return;
+    }
     _refresh();
   }
 

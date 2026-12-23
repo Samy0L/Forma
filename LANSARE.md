@@ -49,7 +49,7 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
   - **Tu:** o adresă de suport pe domeniul aplicației (poate fi același domeniu ca la SMTP) și o pagină de suport. Pagina de suport e cerută oricum de App Store Connect.
   - **Avocatul:** adresa intră și în Termeni, și în Politică.
 - [ ] **Blocarea anunță moderatorii.**
-  - **Eu (Etapa 6, pasul 6C):** blocarea pornită dintr-un mesaj trimite și o raportare a mesajului, cu motivul „blocat”. Se numără la pragul de 3, dar o persoană contează o singură dată pentru același mesaj (raportare + blocare = 1). Motivul apare în panou și în moderarea locală.
+  - **Eu (Etapa 6, pasul 6C, făcut):** blocarea pornită dintr-un mesaj trimite și o raportare a mesajului, cu motivul „blocat”. Se numără la pragul de 3, dar o persoană contează o singură dată pentru același mesaj (raportare + blocare = 1). Motivul apare în panou și în moderarea locală.
   - **Împreună:** migrarea pe forma-dev, doar cu aprobarea ta, după dry-run; în producție, odată cu celelalte.
 - [ ] **Toleranța zero în Termeni.**
   - **Eu (Etapa 6, pasul 6E):** secțiunea „Conținut interzis și urmări” (ascundere, suspendare, ștergere) în Termenii de test, marcată pentru avocat; regula „Fii respectuos” din aplicație trimite la ea.

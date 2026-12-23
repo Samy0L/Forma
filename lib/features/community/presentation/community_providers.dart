@@ -117,10 +117,12 @@ class CommunitySettingsController extends Notifier<CommunitySettings> {
 
   Future<void> acceptRules() => _set(state.acceptRules());
 
-  /// Mesajele lui [member] dispar imediat; blocarea se transmite apoi la server.
-  Future<void> block(CommunityMember member) async {
+  /// Mesajele lui [member] dispar imediat; blocarea se transmite apoi la server. Pornită din mesajul
+  /// [messageId], îl trimite și la moderare (motivul „blocat”).
+  Future<void> block(CommunityMember member, {String? messageId}) async {
     await _set(state.block(member));
-    await _guard('blocarea', () => ref.read(chatRepositoryProvider).block(member.id));
+    final chat = ref.read(chatRepositoryProvider);
+    await _guard('blocarea', () => messageId == null ? chat.block(member.id) : chat.blockAuthor(messageId, member.id));
   }
 
   Future<void> unblock(String memberId) async {

@@ -109,7 +109,7 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
         if (mounted) announce(context, l10n.communityReportedAnnounce);
       case BlockAuthor():
         if (!await showBlockConfirm(context, member: item.author)) return;
-        await settings.block(item.author);
+        await settings.block(item.author, messageId: item.id);
         if (mounted) announce(context, l10n.communityBlockedAnnounce(item.author.name));
       case null:
         return;

@@ -223,6 +223,27 @@ void main() {
       await repo.unblock('radu');
       expect(repo.blocked, isEmpty);
     });
+
+    test('„Blochează” dintr-un mesaj: mesajul la moderare o singură dată, apoi blocarea', () async {
+      await repo.blockAuthor('$group-3', 'mara');
+      await repo.blockAuthor('$group-3', 'mara');
+      expect(repo.blockReports, ['$group-3']);
+      expect(repo.blocked, {'mara'});
+      await repo.report('$group-2', ReportReason.spam);
+      await repo.blockAuthor('$group-2', 'radu');
+      expect(repo.blockReports, ['$group-3'], reason: 'raportat deja de aceeași persoană');
+      expect(repo.blocked, {'mara', 'radu'});
+    });
+  });
+
+  test('SupabaseChatRepository: după ce erori „Blochează” se face fără raportare', () {
+    bool falls(String code, String message) =>
+        SupabaseChatRepository.blockFallsBack(PostgrestException(message: message, code: code));
+    expect(falls('P0002', 'message_not_found'), isTrue, reason: 'mesajul nu mai e vizibil');
+    expect(falls('23514', 'message_author_deleted'), isTrue, reason: 'autorul și-a șters contul');
+    expect(falls('PGRST202', 'Could not find the function'), isTrue, reason: 'serverul fără migrarea din Etapa 6');
+    expect(falls('23514', 'block_own_message'), isFalse);
+    expect(falls('42501', 'permission denied'), isFalse);
   });
 
   group('CommunitySettingsCodec', () {

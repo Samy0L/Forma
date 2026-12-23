@@ -3572,6 +3572,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get moderationFiltered => 'cuvânt din listă';
 
   @override
+  String get moderationBlocked => 'autor blocat';
+
+  @override
   String get moderationAuthorDeleted => 'Cont șters';
 
   @override
@@ -3846,7 +3849,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get communityBlockBody =>
-      'Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului.';
+      'Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului. Mesajul ajunge și la moderatori.';
 
   @override
   String get communityBlockConfirm => 'Blochează';

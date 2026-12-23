@@ -5825,6 +5825,12 @@ abstract class AppLocalizations {
   /// **'cuvânt din listă'**
   String get moderationFiltered;
 
+  /// No description provided for @moderationBlocked.
+  ///
+  /// In ro, this message translates to:
+  /// **'autor blocat'**
+  String get moderationBlocked;
+
   /// No description provided for @moderationAuthorDeleted.
   ///
   /// In ro, this message translates to:
@@ -6278,7 +6284,7 @@ abstract class AppLocalizations {
   /// No description provided for @communityBlockBody.
   ///
   /// In ro, this message translates to:
-  /// **'Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului.'**
+  /// **'Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului. Mesajul ajunge și la moderatori.'**
   String get communityBlockBody;
 
   /// No description provided for @communityBlockConfirm.

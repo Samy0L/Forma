@@ -429,10 +429,15 @@ void main() {
       await tester.tap(find.text('Blochează pe Ioana M.'));
       await tester.pumpAndSettle();
       expect(find.text('BLOCHEZI PE IOANA M.?'), findsOneWidget);
+      expect(find.textContaining('Mesajul ajunge și la moderatori.'), findsOneWidget);
       await tester.tap(find.text('Blochează'));
       await tester.pumpAndSettle();
       expect(find.text('Ioana M.'), findsNothing);
       expect(settings(c).blockedIds, {'ioana'});
+      final chat = c.read(chatRepositoryProvider) as InMemoryChatRepository;
+      expect(chat.blocked, {'ioana'});
+      expect(chat.blockReports, hasLength(1), reason: 'mesajul din care a pornit blocarea ajunge la moderare');
+      expect(chat.reports, isEmpty, reason: 'nu ca raportare obișnuită');
 
       await tester.tap(find.bySemanticsLabel('Detalii grup'));
       await tester.pumpAndSettle();

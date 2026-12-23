@@ -123,6 +123,7 @@ InMemoryAdminRepository designAdminData() => InMemoryAdminRepository(
       authorId: 'u-cosmin',
       openReports: 2,
       reasons: const [ReportReason.harassment],
+      blocked: true,
     ),
     ModerationCase(
       messageId: 'm3',

@@ -86,6 +86,7 @@ class InMemoryModerationRepository implements ModerationRepository {
         authorId: item.authorId,
         reasons: item.reasons,
         filtered: item.filtered,
+        blocked: item.blocked,
         lastReportedAt: item.lastReportedAt,
       ),
     );
@@ -195,6 +196,7 @@ class SupabaseModerationRepository implements ModerationRepository {
       openReports: (row['open_reports'] as num?)?.toInt() ?? 0,
       reasons: [for (final r in reasons) ?_reasons[r]],
       filtered: reasons.contains('word_filter'),
+      blocked: reasons.contains('blocked'),
       lastReportedAt: switch (row['last_reported_at']) {
         final String at => DateTime.parse(at).toLocal(),
         _ => null,

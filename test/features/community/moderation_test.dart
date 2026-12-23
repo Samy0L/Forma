@@ -54,13 +54,14 @@ void main() {
         'created_at': '2026-12-18T07:00:00Z',
         'status': 'auto_hidden',
         'open_reports': 3,
-        'reasons': ['harassment', 'word_filter'],
+        'reasons': ['blocked', 'harassment', 'word_filter'],
         'last_reported_at': '2026-12-18T08:00:00Z',
       });
       expect(parsed?.groupKind, GroupKind.beginners);
       expect(parsed?.status, ModerationStatus.autoHidden);
       expect(parsed?.reasons, [ReportReason.harassment]);
       expect(parsed?.filtered, isTrue);
+      expect(parsed?.blocked, isTrue, reason: 'raportat și prin „Blochează”');
       expect(parsed?.openReports, 3);
       expect(parsed?.createdAt.toUtc(), DateTime.utc(2026, 12, 18, 7));
       expect(parsed?.lastReportedAt?.toUtc(), DateTime.utc(2026, 12, 18, 8));

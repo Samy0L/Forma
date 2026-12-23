@@ -129,6 +129,7 @@ class _AdminReportsTableState extends ConsumerState<AdminReportsTable> {
   String _reasons(AppLocalizations l10n, ModerationCase item) => [
     for (final reason in item.reasons) reportReasonLabel(l10n, reason),
     if (item.filtered) l10n.moderationFiltered,
+    if (item.blocked) l10n.moderationBlocked,
   ].join(', ');
 
   (String, AdminTagVariant) _status(AppLocalizations l10n, ModerationCase item) => switch (item.status) {

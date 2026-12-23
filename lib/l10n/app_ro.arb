@@ -2036,6 +2036,7 @@
     }
   },
   "moderationFiltered": "cuvânt din listă",
+  "moderationBlocked": "autor blocat",
   "moderationAuthorDeleted": "Cont șters",
   "moderationMeta": "{author} · {time} · {group}",
   "@moderationMeta": {
@@ -2180,7 +2181,7 @@
       }
     }
   },
-  "communityBlockBody": "Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului.",
+  "communityBlockBody": "Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului. Mesajul ajunge și la moderatori.",
   "communityBlockConfirm": "Blochează",
   "communityShareTitle": "Partajează ultimul antrenament",
   "communityShareLead": "Grupul vede doar numele antrenamentului, câte exerciții ai făcut și recordurile noi. Fără poze, fără locație.",

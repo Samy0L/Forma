@@ -29,6 +29,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 
 ## Amânate
 
+- [ ] **Migrarea `20261225100000_block_reports` pe forma-dev** (Etapa 6, pasul 6C: „Blochează” dintr-un mesaj îl trimite și la moderare, cu motivul `blocked`): doar cu aprobarea ta, după o rulare de probă (`db push --dry-run`) care arată doar această migrare. Până atunci, pe forma-dev „Blochează” face doar blocarea simplă (aplicația vede că funcția lipsește, `PGRST202`), fără raportare.
 - [ ] **Text mărit peste 1,3×** (ex. 2× din Accesibilitate): netestat. La 1,3× totul încape; la valori mai mari, rândurile cu înălțime fixă din design (ex. butoanele de 44) pot tăia textul.
 - [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
 - [ ] **Design pentru ecranul de final** („Antrenament terminat”): nu există în `design/`; acum e compus din elementele existente (banda de statistici și lista de recorduri din Progres, rândul de program din Zile). De revăzut cu designerul. Volumul numără ambele mâini la gantere și ambele părți la exercițiile pe o parte; plank-ul și setul de test nu intră.

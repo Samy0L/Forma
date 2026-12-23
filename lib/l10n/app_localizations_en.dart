@@ -3544,6 +3544,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moderationFiltered => 'word from the list';
 
   @override
+  String get moderationBlocked => 'author blocked';
+
+  @override
   String get moderationAuthorDeleted => 'Deleted account';
 
   @override
@@ -3818,7 +3821,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityBlockBody =>
-      'You won\'t see their messages or workouts anymore. You can unblock them anytime from the group details.';
+      'You won\'t see their messages or workouts anymore. You can unblock them anytime from the group details. The message also goes to the moderators.';
 
   @override
   String get communityBlockConfirm => 'Block';

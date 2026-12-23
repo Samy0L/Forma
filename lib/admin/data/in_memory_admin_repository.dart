@@ -146,6 +146,8 @@ class InMemoryAdminRepository implements AdminRepository {
         authorName: item.authorName,
         authorId: item.authorId,
         reasons: item.reasons,
+        filtered: item.filtered,
+        blocked: item.blocked,
       ),
     );
   }

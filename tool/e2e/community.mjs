@@ -169,6 +169,20 @@ check('B nu mai vede mesajul raportat', !bm4.some((r) => r.id === m4.body.id));
 l = await latest(B);
 check('B: mesajul raportat nu mai e „cel mai nou”', !sameInstant(l[0]?.created_at, m4.body.created_at), l);
 
+// „Blochează” dintr-un mesaj (Etapa 6): raportarea „blocked”, apoi blocarea ----------------------
+const m5 = await insert('messages', { group_id: general, kind: 'text', body: 'Vine cineva sâmbătă?' }, A.token, 'id');
+const direct = await insert('message_reports', { message_id: m5.body.id, reason: 'blocked' }, B.token);
+check('motivul „blocked” nu se pune direct: report_reason_reserved', direct.status >= 400 && direct.body?.message === 'report_reason_reserved', direct);
+const own = await rpc('block_message_author', { message_id: m5.body.id }, A.token);
+check('A nu se poate bloca din propriul mesaj: block_own_message', own.status >= 400 && own.body?.message === 'block_own_message', own);
+const bb = await rpc('block_message_author', { message_id: m5.body.id }, B.token);
+check('B îl blochează pe A din mesaj', bb.status === 200 || bb.status === 204, bb);
+check('mesajul ajunge la moderare, cu motivul „blocked”', psql(`select reason from public.message_reports where message_id = '${m5.body.id}' and reporter_id = '${B.id}'`) === 'blocked');
+check('și A e blocat de B', psql(`select count(*) from public.blocks where blocker_id = '${B.id}' and blocked_id = '${A.id}'`) === '1');
+const again = await rpc('block_message_author', { message_id: m5.body.id }, B.token);
+check('a doua oară: mesajul nu mai e vizibil (message_not_found), fără a doua raportare', again.status >= 400 && again.body?.message === 'message_not_found' && psql(`select count(*) from public.message_reports where message_id = '${m5.body.id}'`) === '1', again);
+await req('DELETE', `/rest/v1/blocks?blocked_id=eq.${A.id}`, undefined, B.token);
+
 // Limita pe oră (cont nou: 10) -------------------------------------------------------------------
 let sent = Number(psql(`select count(*) from public.messages where author_id = '${A.id}' and created_at > now() - interval '1 hour'`));
 while (sent < 10) {
