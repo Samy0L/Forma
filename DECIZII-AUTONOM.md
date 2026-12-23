@@ -11,12 +11,12 @@
 - **Pasul 13, panoul web și ce vede telefonul:** panoul cu TOTP obligatoriu și cele 7 secțiuni, rulat doar local (README, „Panoul de administrare, local”); pe telefon, suspendarea, anunțurile pe zone și „Actualizează aplicația”. Detalii la „Rezumat pasul 13”.
 
 **De aprobat** (nimic nu e aplicat):
-1. **Cele trei migrări noi pe forma-dev, în ordine:**
-   - `20261223100000_group_requests.sql` (pasul 11);
-   - `20261223110000_local_moderators.sql` (pasul 12);
-   - `20261223120000_admin_panel.sql` (pasul 13).
-
-   Cum am făcut data trecută, după acordul tău: întâi `npx supabase db push --remote --dry-run` (trebuie să arate exact aceste trei), apoi `npx supabase db push`. Parola bazei de date o scrii tu în terminal, nu în chat.
+1. ~~Cele trei migrări noi pe forma-dev~~: **aplicate pe 23.12.2026, cu aprobarea ta** (`group_requests`, `local_moderators`, `admin_panel`). Rularea de probă a arătat exact aceste trei, fără seed și fără roluri; aplicate cu `db push --remote --yes`. Verificări după aplicare, doar cu citire (`db query --remote --read-only`):
+   - istoricul forma-dev se termină cu cele trei migrări;
+   - RLS e pornit pe tabelele noi din `public` (`group_requests`, `announcements`), fără politici și fără drepturi directe pentru `anon` și `authenticated`: le citesc doar funcțiile. Niciun tabel din `public` nu e fără RLS;
+   - tabelele noi din `private` (`suspensions`, `local_moderators`, `app_config`) nu au RLS, ca `audit_log` și `user_roles`: `anon` și `authenticated` nu au acces la schema `private`;
+   - cele 22 de funcții de admin și de moderare sunt `security definer`, `anon` nu le poate apela, și toate verifică rolul înaintea oricărei scrieri;
+   - pe forma-dev, rolul folosit de `--read-only` nu poate lua identitatea unui utilizator, deci apelurile ca membru obișnuit nu se pot face acolo fără scriere. În schimb, codul celor 29 de funcții implicate (md5) e identic pe forma-dev și pe serverul local, iar pe serverul local, într-o tranzacție doar de citire, toate cele 22 de funcții au refuzat un membru obișnuit (cu `aal1` și cu `aal2`: `admin_required` sau `moderator_required`) și un vizitator fără cont (`permission denied`).
 2. **TOTP pe forma-dev:** verifică în consolă, la Authentication → Multi-Factor, că TOTP e activ. Panoul nu arată nimic fără el.
 3. **Rolul de admin pentru contul tău**, din SQL Editor: `select private.set_role('emailul@tau.ro', 'admin');`. Nu există niciun cont de admin în cod.
 4. ~~Întrebarea de la pasul 11~~ (legătura spre grupul cel mai apropiat): ai hotărât pe 23.12.2026 că nu există legătura.
