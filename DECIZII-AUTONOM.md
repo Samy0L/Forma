@@ -1164,6 +1164,66 @@ Răspunsurile tale: ca recomandarea mea la întrebările 1–11, cu completăril
 21. **`community_message_sent`** pleacă doar pentru mesajele scrise, după ce serverul le-a primit. Partajarea antrenamentului nu se numără. **`community_message_reported`** pleacă cu motivul (categoria din listă). **`group_requested`** pleacă după ce serverul a primit cererea. **`calendar_sync_changed`** pleacă la pornirea și la oprirea sincronizării. **`data_exported`** pleacă doar dacă fișierul s-a salvat.
 22. **Textul acordului** „Statistici anonime”: „Statistici de folosire și rapoarte de erori, fără date personale. Ne ajută să vedem ce funcționează și ce se strică.” Designul are textul vechi; diferența e notată aici.
 
+## Rezumat pasul 15 (23.12.2026, lucru autonom)
+
+**Terminat** (fiecare sub-pas: `flutter analyze` curat, `flutter test` verde, commit și push pe `etapa-5`; **nimic în cloud, nicio consolă, nicio migrare**, nimic pe `main`):
+
+- **15A** (`9bed5f4`), domeniul: verificarea cheilor (doar UE), poarta, cele 17 evenimente cu proprietăți tipizate, filtrul și curățarea textelor.
+- **15B** (`9efe179`), clienții:
+  - PostHog și Sentry pornite manual, doar cu acord;
+  - id-uri noi și fișierele șterse la orice oprire;
+  - auto-init oprit;
+  - filtrele Sentry.
+- **15C** (`fefb500`):
+  - evenimentele legate în ecrane;
+  - `account_created` și `update_required_shown` așteaptă pornirea statisticilor;
+  - textul acordului cu rapoartele de erori.
+- **15D**:
+  - README (variabilele, evenimentele, ce pleacă la Sentry) și `env/example.json` cu cheile noi, goale;
+  - TODO: ce ai tu de făcut, plus verificarea pe iPhone;
+  - manifestul fără `SentryPerformanceProvider`;
+  - id-urile telemetriei excluse din backup și din transferul pe alt telefon (decizia 23);
+  - build APK debug.
+
+**Verificări:**
+- `flutter analyze` fără probleme;
+- 1277 de teste verzi;
+- `flutter build apk --debug` reușit;
+- permisiunile din manifestul final sunt aceleași ca înainte: PostHog cere `ACCESS_NETWORK_STATE`, pe care media3 o aducea deja; Sentry nu adaugă nimic.
+
+23. **Backup:** `files/INSTALLATION` (id-ul Sentry) și `files/telemetry_state.json` nu intră în backup și nu trec pe alt telefon. Id-ul PostHog e în SharedPreferences, deja excluse. Așa, un telefon restaurat nu primește id-ul celui vechi.
+
+**Fără chei, nimic nu pornește:** `env/dev.json` nu are `FORMA_POSTHOG_KEY` și `FORMA_SENTRY_DSN`, deci telemetria e oprită, iar aplicația merge ca înainte (verificat în testul „fără chei în env”).
+
+**Ce ai tu de făcut:** lista din `TODO.md`, „De făcut de tine: PostHog și Sentry (pasul 15)”.
+
+## Întrebări pasul 16 (teste de flux și LANSARE.md), cu varianta recomandată
+
+Scrise la finalul pasului 15. Pasul 16 nu e început.
+
+1. **Ce fluxuri intră în testele de flux?** Recomand câte un test de widget pe fiecare drum mare, prin ecrane (atingeri reale, depozitele din memorie, fără rețea):
+   - cont nou → acorduri → confirmare → chestionar → plan → primul antrenament → rezumat;
+   - telefon nou: intrare în cont → planul și istoricul aduse din cont;
+   - Comunitate: vârstă → localitate → grup → mesaj → raportare; cererea de grup;
+   - Profil: acordurile retrase (sincronizarea și telemetria se opresc), export, ștergerea contului;
+   - actualizarea obligatorie.
+   La fel, testele de așezare (320 px și text 1,3×) pentru ecranele Etapei 5 care nu le au încă.
+2. **Verificările cap-coadă de pe serverul local** (acum în scratchpad: sincronizare, ștergere, Comunitate, cereri de grup, moderare, panou, clipuri) intră în repo, în `tool/e2e/`? Recomand **da**: fără chei în fișiere (le iau la rulare din `npx supabase status`), cu garda „doar `127.0.0.1` / `localhost`” care refuză orice alt server și cu un singur script care le rulează pe toate. Nu intră în `flutter test`, pentru că cer Docker.
+3. **Cât se păstrează jurnalul de administrare** (`private.audit_log`)? Acum, la nesfârșit. Recomand **2 ani**, cu ștergere automată de un job `pg_cron` zilnic, ca cel al mesajelor raportate (migrare nouă, testată local; pe forma-dev doar cu aprobarea ta).
+4. **Cât se păstrează suspendările ridicate sau încheiate?** Recomand tot **2 ani** de la final, în același job. Suspendările active nu se ating.
+5. **Conturile neconfirmate** (din TODO): le curățăm tot la pasul 16, cu același job? Recomand **da**: conturile neconfirmate mai vechi de **7 zile** se șterg, cu profilul și acordurile lor. Un cont confirmat nu e atins niciodată.
+6. **Structura `LANSARE.md`.** Recomand o singură listă, pe secțiuni, cu cine face fiecare punct (tu / eu):
+   - proiectul `forma-prod` (UE, Pro, PITR, SMTP propriu), migrările și cheile;
+   - adminii, cu TOTP;
+   - textele legale reale (cu PostHog și Sentry, cele 90 de zile, calendarul, jurnalul și suspendările);
+   - magazinele: Data safety, etichetele Apple, pagina de ștergere a contului;
+   - semnarea build-urilor (keystore Android, certificatele iOS);
+   - versiunea minimă și linkurile spre magazine.
+   Lista pentru lansare din TODO se mută acolo.
+7. **PostHog și Sentry pentru lansare:** proiecte separate pentru `prod`? Recomand un **proiect PostHog separat** pentru producție, ca datele de test să nu se amestece cu cele reale, și **același proiect Sentry**, cu eticheta `environment` (`dev` / `prod`), care există deja. Ambele în UE, create de tine.
+8. **Google Play Data safety și etichetele Apple:** scriu eu în `LANSARE.md` un răspuns propus la fiecare întrebare, din ce face codul (ce date, de ce, cu ce acord), pe care îl verifici și îl completezi tu în consolă? Recomand **da**.
+9. **Curățarea TODO:** punctele bifate se mută într-o secțiune „Făcute” la final sau se șterg (rămân în git)? Recomand **„Făcute”, la final, pe scurt**, ca să se vadă ce s-a verificat pe telefon.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

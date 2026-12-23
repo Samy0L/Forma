@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Backup în cloud și transferul pe un telefon nou (Android 12+): aceleași reguli ca în
-     backup_rules.xml. Pozele private și cheia lor rămân doar pe acest telefon. -->
+     backup_rules.xml. Pozele private și cheia lor rămân doar pe acest telefon, la fel id-urile
+     telemetriei. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="photos/" />
         <exclude domain="sharedpref" path="." />
+        <exclude domain="file" path="INSTALLATION" />
+        <exclude domain="file" path="telemetry_state.json" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="photos/" />
         <exclude domain="sharedpref" path="." />
+        <exclude domain="file" path="INSTALLATION" />
+        <exclude domain="file" path="telemetry_state.json" />
     </device-transfer>
 </data-extraction-rules>

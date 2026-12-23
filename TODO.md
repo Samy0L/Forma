@@ -2,6 +2,32 @@
 
 Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se trece aici.
 
+## De făcut de tine: PostHog și Sentry (pasul 15)
+
+Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația merge ca înainte. Ce fac eu nu atinge conturile tale; cheile le pui tu.
+
+- [ ] **PostHog Cloud EU**: un proiect nou pe `eu.posthog.com` (nu `us.`). Din Project settings copiezi **Project API key** (`phc_…`) în `env/dev.json`, la `FORMA_POSTHOG_KEY`. `FORMA_POSTHOG_HOST` rămâne gol (înseamnă UE). Cheia personală (`phx_…`) nu se pune nicăieri: aplicația o refuză.
+- [ ] **Setările PostHog** (Project settings):
+  - „Discard client IP data” pornit;
+  - autocapture, heatmaps, session replay, surveys și web analytics oprite (aplicația oricum nu le trimite, dar așa nici nu pot fi pornite din greșeală);
+  - păstrarea datelor la cea mai scurtă perioadă din planul tău;
+  - fără integrări sau destinații care trimit datele mai departe.
+- [ ] **Sentry în UE**: organizația se creează cu regiunea de date **EU (Germania)**; regiunea nu se mai poate schimba după aceea. Un proiect Flutter, apoi **DSN-ul** (`https://…@o….ingest.de.sentry.io/…`) în `env/dev.json`, la `FORMA_SENTRY_DSN`. Un DSN fără `.de.` e refuzat. Token-urile Sentry (auth tokens) nu se pun nicăieri.
+- [ ] **Setările Sentry** (Settings › Security & Privacy, la organizație și la proiect):
+  - „Data Scrubber” și „Use Default Scrubbers” pornite;
+  - „Prevent Storing of IP Addresses” pornit;
+  - o regulă „Advanced Data Scrubbing”: metoda **Remove**, pe câmpurile `contexts.device.name`, `contexts.device.id`, `contexts.device.timezone`, `contexts.culture.timezone`, `contexts.device.connection_type` și `contexts.device.carrier`. E pentru crash-urile native, care nu trec prin filtrul din aplicație. Verifică selectorii cu „Preview” pe primul eveniment primit;
+  - Session Replay și Performance oprite.
+- [ ] **Mediul**: `FORMA_ENVIRONMENT` = `dev` pentru forma-dev; `prod` doar în build-ul de lansare.
+- [ ] **Testul pe telefon**, cu `"FORMA_TELEMETRY_IN_DEBUG": "true"` în `env/dev.json` (doar pentru test) și `flutter run --dart-define-from-file=env/dev.json`:
+  - fără bifa „Statistici anonime”: în PostHog și în Sentry nu apare nimic;
+  - cu bifa (cont confirmat): apare `app_opened`, apoi evenimentele din README la fiecare acțiune (plan, antrenament, înlocuire, Progres, Comunitate, calendar, export). În PostHog, la un eveniment, verifici că nu există `$ip`, persoană sau proprietăți în afara listei;
+  - prima eroare ajunsă în Sentry (aplicația nu are încă un buton de eroare de probă; dacă vrei unul în build-ul de test, spune-mi): fără utilizator, IP, numele telefonului sau fus orar; modelul și versiunea Android rămân;
+  - retragi bifa din Profil › Confidențialitate: nu mai pleacă nimic; după repornirea aplicației, cu bifa pusă din nou, PostHog arată un id anonim nou;
+  - deconectarea și ștergerea contului: la fel, nu mai pleacă nimic;
+  - la final scoți `FORMA_TELEMETRY_IN_DEBUG` (sau îl lași gol).
+- [ ] **Documentele legale**: PostHog (statistici) și Sentry (rapoarte de erori) ca împuterniciți, cu regiunea UE, ce date primesc (lista din README), temeiul (consimțământ, bifa „Statistici anonime”) și cum se retrage acordul. De trecut și în `LANSARE.md` la pasul 16.
+
 ## De făcut pe Mac
 
 - [ ] **Textele permisiunilor iOS în engleză și română.** Acum `ios/Runner/Info.plist` are doar textele în română pentru `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSFaceIDUsageDescription` și `NSLocationWhenInUseUsageDescription` (ultimele două din Etapa 4), plus `NSCalendarsUsageDescription` și `NSCalendarsFullAccessUsageDescription` (Etapa 5, pasul 4). De adăugat din Xcode:
@@ -29,6 +55,7 @@ Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se 
   - notificarea apare la 09:00 în ziua din „Următoarele poze” (de probat cu data telefonului mutată); după o sesiune nouă de poze, data se mută;
   - în Setări → Notificări → Forma apare doar după ce s-a cerut permisiunea (nu la pornire).
 
+- [ ] **Telemetria pe iPhone** (Etapa 5, pasul 15): căile fișierelor PostHog și Sentry pe iOS nu sunt verificate (`DeviceTelemetryFiles` șterge căile de pe Android și `INSTALLATION`). Pe un iPhone, după retragerea acordului: în containerul aplicației (Xcode › Devices › Download Container) nu mai rămâne id-ul Sentry (`Library/Caches/io.sentry/…`, fișierul `installation`) și nici coada PostHog (`Library/Application Support/…posthog…`). Ce găsești se adaugă în `device_telemetry_files.dart`. Tot atunci: notificările push nu ajung în PostHog (`CAPTURE_PUSH_NOTIFICATION_OPENED` e oprit în `Info.plist`).
 - [ ] **Calendarul pe iPhone** (Etapa 5, pasul 4; după ecranele de la pasul 7): dialogul cere accesul complet (iOS 17+: „Full Access”); evenimentele „Forma · Antrenament” apar în calendarul ales (iCloud, Google adăugat în iOS), se mută la „Mută pe altă zi” și dispar la „Sari peste” și la „Oprește și șterge”; cu accesul retras din Setări, nimic nu se strică (starea „fără acces”).
 
 ## Prioritate mare

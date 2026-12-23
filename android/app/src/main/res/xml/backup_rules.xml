@@ -6,4 +6,7 @@
     <exclude domain="file" path="photos/" />
     <!-- flutter_secure_storage (cheia pozelor) și notificările programate (se refac la pornire). -->
     <exclude domain="sharedpref" path="." />
+    <!-- Id-ul de instalare Sentry și starea telemetriei (pasul 15): un telefon restaurat primește id nou. -->
+    <exclude domain="file" path="INSTALLATION" />
+    <exclude domain="file" path="telemetry_state.json" />
 </full-backup-content>

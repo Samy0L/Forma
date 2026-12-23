@@ -115,6 +115,66 @@ Linkul trebuie să fie `https`, pe `apps.apple.com` sau pe `play.google.com`. Al
 refuză, iar telefonul îl ignoră. Butonul „Deschide magazinul” apare pe „Actualizează aplicația”
 doar când există un link valid.
 
+## Statistici și rapoarte de erori (PostHog, Sentry)
+
+Ambele merg **doar cu găzduire în UE** și **doar cu bifa „Statistici anonime”**, citită de pe
+server la fiecare pornire. Fără cont, fără server, fără internet la pornire sau fără chei, nu
+pornește nimic, iar aplicația merge normal. Codul e în `lib/features/telemetry/`, iar deciziile
+în `DECIZII-AUTONOM.md`, „Plan pas 15”.
+
+Cheile se pun în `env/dev.json` (ignorat de git), lângă cele Supabase:
+
+| Variabila | Ce e | Implicit |
+|---|---|---|
+| `FORMA_POSTHOG_KEY` | cheia **de proiect** PostHog (`phc_…`), publică. Cheia personală (`phx_…`) e refuzată | gol = fără statistici |
+| `FORMA_POSTHOG_HOST` | doar `https://eu.i.posthog.com` | gol = UE |
+| `FORMA_SENTRY_DSN` | DSN-ul proiectului Sentry din UE: `https://<cheie>@o<nr>.ingest.de.sentry.io/<proiect>` | gol = fără rapoarte de erori |
+| `FORMA_TELEMETRY_IN_DEBUG` | `true` pornește telemetria și într-un build de debug (pentru testul pe telefon) | oprită în debug |
+| `FORMA_ENVIRONMENT` | `prod` sau `dev`, eticheta din Sentry | `dev` |
+
+O valoare greșită (altă regiune, cheie personală, DSN fără `.de.`) oprește doar serviciul ei; în
+debug, consola spune de ce. Nu se pune niciodată în aplicație o cheie personală PostHog sau un
+token Sentry.
+
+**Ce pleacă la PostHog.** Doar evenimentele de mai jos, fiecare cu `app_language` (`ro` / `en`),
+plus sistemul, versiunea aplicației și tipul dispozitivului. Fără profil de persoană, fără IP
+(GeoIP oprit), fără capturi automate (ecrane, atingeri, replay, sondaje, erori) și fără niciun
+text scris de utilizator. Un filtru din aplicație aruncă orice alt eveniment sau proprietate.
+
+| Eveniment | Proprietăți |
+|---|---|
+| `app_opened` | `has_plan` |
+| `account_created` | (niciuna) |
+| `plan_created` | `first_plan`, `goal`, `level`, `session_length` (minute), `days_per_week`, `split`, `profile`, `equipment_count`, `focus` (grupa musculară preferată) |
+| `workout_started` | `session_kind`, `exercise_count`, `rescheduled` |
+| `workout_completed` | `session_kind`, `duration_bucket` (`under_20` / `20_40` / `40_60` / `60_plus`), `exercises_done`, `exercises_planned`, `sets_done`, `replacements_count`, `warmup` |
+| `exercise_replaced` | `from_exercise`, `to_exercise` (cheile catalogului), `option_rank` (fără motiv) |
+| `session_rescheduled` | `action` (`skip` / `move`), `session_kind` |
+| `extra_workout_started` | `kind`, `warning_shown` |
+| `exercise_guide_opened` | `exercise`, `media` (`clip` / `mannequin` / `silhouette`) |
+| `progress_opened` | `section` (`overview` / `records` / `comparator`) |
+| `calendar_sync_changed` | `enabled` |
+| `community_opened` | `has_group` |
+| `community_message_sent` | (niciuna; fără text) |
+| `community_message_reported` | `reason` (categoria) |
+| `group_requested` | (niciuna) |
+| `data_exported` | (niciuna) |
+| `update_required_shown` | `store_link` |
+
+Nu există evenimente despre pozele corporale, sex, vârstă, greutăți, accidentări, localitate sau
+email.
+
+**Ce pleacă la Sentry.** Erorile din aplicație, cu modelul telefonului și versiunea sistemului.
+Fără utilizator, IP, numele dispozitivului, fusul orar, capturi de ecran sau măsurători de
+performanță. Erorile Supabase rămân doar cu tipul și codul. Emailurile, telefoanele, id-urile și
+tokenurile din mesaje se înlocuiesc, iar adresele din urme rămân fără parametri. Crash-urile
+native (Java, Kotlin, Swift) nu trec prin filtrul din Dart: pentru ele există regula din consola
+Sentry (vezi `TODO.md`).
+
+**La retragerea acordului, la deconectare și la ștergerea contului** se opresc amândouă, iar
+fișierele lor de pe telefon (id-ul de instalare, cozile) se șterg. Telemetria nu mai pornește
+până la următoarea pornire a aplicației, iar atunci are id-uri noi.
+
 ## Verificări
 
 ```
