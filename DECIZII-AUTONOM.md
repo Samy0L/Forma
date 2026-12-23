@@ -1026,6 +1026,50 @@ Din planul Etapei 5 aprobat: 14 = catalogul de pe server și actualizarea forța
 1. Cât se păstrează jurnalul acțiunilor (`private.audit_log`)? Acum, la nesfârșit. Pentru GDPR propun un termen, de exemplu 2 ani, cu ștergere automată.
 2. Cât se păstrează suspendările ridicate sau încheiate? Propun tot 2 ani.
 
+## Plan pas 14 (catalogul și clipurile de pe server), 23.12.2026
+
+**Răspunsurile tale (23.12.2026):** ca recomandarea la toate cele 10 puncte: doar corecturi la exercițiile cunoscute; câmpurile: ghidurile ro/en, greutatea de start, seriile și repetările, clipul, „scos din planurile noi”; conținutul prin migrări; MP4 cu `video_player`; tot drumul acum, cu un clip de probă; clipurile le urci tu din consolă; descărcare la nevoie, pe orice rețea, cache de 100 MB; catalogul și clipurile fără cont; linkurile spre magazine din server; un singur pachet nou. Cu două completări:
+1. Datele clipului vin de pe server odată cu clipul: durata buclei, numărul de repetări, tempo-ul (sus/jos) și momentele indicațiilor. Textele rămân în ARB; de pe server vin doar cheia și intervalul. Telefonul validează (intervale în durată, chei existente); dacă ceva nu e valid, folosește datele din cod.
+2. Specificațiile clipurilor: MP4 H.264, 8 s, 2 repetări, buclă fără tăietură vizibilă, fundal #0B0C0E, fără sunet, 720p, cel mult 2 MB, fără watermark vizibil. Numele fișierului = id-ul exercițiului, cu o listă de corespondență față de fișierul de prompturi.
+
+### Sub-pași
+
+- **14A. Serverul** (migrarea `20261224100000_exercise_catalog`, rămâne locală până la aprobarea ta):
+  - `public.exercise_catalog`: un rând pe exercițiu corectat (id-ul, ghidul ro/en, greutatea de start, seriile, repetările sau secundele, `retired`, datele clipului, o notă). RLS pornit, fără politici: se citește doar prin funcție. Limitele sunt verificate și pe server (de exemplu 1–6 serii, 1–30 repetări, greutate 0–200 kg, clip cu toate câmpurile sau cu niciunul);
+  - versiunea catalogului crește singură la orice schimbare (un trigger); `public.exercise_catalog(known_version)` întoarce versiunea și rândurile, sau doar versiunea dacă telefonul o are deja. O pot apela și cei fără cont;
+  - bucket-ul Storage `exercise-clips`: citire publică, cel mult 2 MB pe fișier, doar `video/mp4`, fără nicio regulă de scriere (urcă doar consola);
+  - linkurile spre magazine: `private.store_links`, completate de tine din consola SQL; `app_requirements()` le întoarce lângă versiunea minimă;
+  - teste pgTAP: limitele, versiunea, accesul anonim doar la funcție, nimic scris de `anon` sau `authenticated`.
+- **14B. Catalogul în aplicație:**
+  - `ExerciseKey`: id-ul de pe server și numele fișierului, scrise cu `_` din `ExerciseId` (`dumbbellShoulderPress` → `dumbbell_shoulder_press`, fișierul `dumbbell_shoulder_press.mp4`);
+  - `CatalogCorrections` (clasă pură, cu teste) citește răspunsul și validează fiecare grup separat: ghidul pe fiecare limbă, greutatea, schema de serii, clipul. Un grup nevalid se ignoră, restul se aplică. Id-urile necunoscute se ignoră;
+  - `ExerciseCatalog` ține catalogul din cod ca rezervă și aplică peste el corecturile;
+  - corecturile descărcate se salvează pe telefon (scriere atomică, ca în Etapa 3) și se aplică **la următoarea pornire**, nu în mijlocul folosirii;
+  - „scos din planurile noi”: planul salvat ține lista exercițiilor scoase din ziua creării lui (`SavedPlan`, schema 6). Planurile existente rămân la fel; planurile noi, înlocuirile și antrenamentele în plus nu mai propun exercițiul. Istoricul nu se schimbă;
+  - ghidurile de pe server înlocuiesc textele din ARB doar pentru limba primită.
+- **14C. Clipurile:**
+  - pachetul `video_player` (oficial, de la echipa Flutter);
+  - `ClipCache`: descărcare la nevoie cu `HttpClient` din Dart (fără pachet nou), refuzat peste 2 MB, scris atomic, cache de cel mult 100 MB (cele mai vechi folosite se șterg întâi; regula e o clasă pură, cu teste). Un clip nou cu același nume se descarcă din nou (revizia lui face parte din cheie);
+  - `ClipTiming` (clasă pură, cu teste) validează datele clipului. Dacă nu sunt valide, exercițiul folosește media din cod (silueta sau manechinul);
+  - playerul, în modul clip: bucla durează cât clipul, indicațiile apar în intervalele de pe server, inelul de tempo urmează repetările, clipul rulează fără sunet și fără să oprească muzica. Cu „Reduce Motion”, clipul stă pe primul cadru, cu butonul de redare;
+  - până se descarcă clipul (sau fără internet), apare silueta; când clipul e gata, playerul trece pe el.
+- **14D. Magazinele, clipul de probă, documentația:**
+  - „Deschide magazinul” pe ecranul de actualizare, doar când serverul dă un link valid (`https`, `apps.apple.com` sau `play.google.com`);
+  - clipul de probă, făcut cu ffmpeg după specificații, și un script SQL pentru forma-dev (rândul de probă nu intră în migrări: nu e conținut real);
+  - `design/animatii/CLIPURI.md`: specificațiile și lista de corespondență;
+  - test cap-coadă pe serverul local, README, TODO.
+
+### Decizii mici (varianta prudentă)
+
+1. **Corecturile se aplică la pornirea următoare.** Planul se reface din răspunsuri la fiecare afișare; dacă s-ar aplica imediat, aceeași sesiune ar putea arăta altfel în minute diferite.
+2. **Lista exercițiilor scoase se păstrează în planul salvat.** Altfel, un plan refăcut fără internet ar diferi de unul refăcut cu internet, iar un plan existent s-ar schimba singur.
+3. **Un câmp în plus la clip: faza cu care începe repetarea** (`first_phase`: `up` sau `down`). În prompturi, genuflexiunile încep cu coborârea și ramatul cu tragerea; fără acest câmp, inelul SUS/JOS ar arăta faza greșită. Repetările se consideră egal distanțate în buclă (8 s, 2 repetări = câte 4 s). Mișcarea de 3 s (1 + 2) lasă o pauză, în care inelul rămâne la sfârșitul repetării. Regula: repetările × (sus + jos) ≤ durata buclei.
+4. **Clipul și datele lui merg împreună.** Dacă datele de pe server nu sunt valide, nu se arată nici clipul: indicațiile din cod sunt pentru silueta sau manechinul din cod, nu ar fi sincronizate cu clipul.
+5. **Indicațiile de pe server apar doar ca text**, în stânga sus, fără linie spre corp: punctele de pe corp depind de clip și nu vin de pe server.
+6. **Numele fișierului urmează id-ul din cod**, scris cu `_` (`dumbbell_shoulder_press.mp4`), nu prescurtările din prompturi (`db_shoulder_press.mp4`). Lista de corespondență arată, pentru fiecare prompt, numele de fișier de urcat sau „nu e în catalog”.
+7. **Fișierul de prompturi** e acum în `d:\Proiecte personale\Prompturi animatii exercitii.md`, nu în `design/animatii/`. Nu l-am mutat. Lista de corespondență merge în `design/animatii/CLIPURI.md`.
+8. **Exercițiile din prompturi care lipsesc din catalog** (genuflexiuni cu bara, împins la piept cu bara, hiperextensii etc.) cer o versiune nouă a aplicației, deci rămân în afara pasului 14. Le trec în TODO.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
