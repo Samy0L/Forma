@@ -52,8 +52,8 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
   - **Eu (Etapa 6, pasul 6C, făcut):** blocarea pornită dintr-un mesaj trimite și o raportare a mesajului, cu motivul „blocat”. Se numără la pragul de 3, dar o persoană contează o singură dată pentru același mesaj (raportare + blocare = 1). Motivul apare în panou și în moderarea locală.
   - **Împreună:** migrarea e pe forma-dev (23.12.2026, după dry-run); în producție, odată cu celelalte.
 - [ ] **Toleranța zero în Termeni.**
-  - **Eu (Etapa 6, pasul 6E, făcut):** secțiunea „Conținut interzis și urmări” (ascundere, suspendare temporară sau permanentă) în Termenii de test, marcată pentru avocat; regula „Fii respectuos” din aplicație trimite la ea.
-  - **Hotărârea ta (23.12.2026):** în prima versiune administratorii nu șterg conturi; cea mai aspră urmare e suspendarea permanentă din Comunitate (motiv obligatoriu, în jurnal, se poate ridica). Termenii de test sunt la versiunea `test-2`.
+  - **Eu (Etapa 6, pasul 6E, făcut):** secțiunea „Conținut interzis și urmări” (ascundere, suspendare temporară sau definitivă) în Termenii de test, marcată pentru avocat; regula „Fii respectuos” din aplicație trimite la ea.
+  - **Hotărârea ta (23.12.2026):** în prima versiune administratorii nu șterg conturi; cea mai aspră urmare e suspendarea definitivă din Comunitate (motiv obligatoriu, în jurnal, se poate ridica). Termenii de test sunt la versiunea `test-2`.
   - **Avocatul:** forma finală a secțiunii, în Termenii reali (secțiunea 3).
 
 ## 2. Conținutul
@@ -96,7 +96,7 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
 - [ ] **Tu:** **Termenii și Politica de confidențialitate, verificate de un avocat GDPR.**
   - Acum sunt texte de test: `legal/test/termeni.md` și `confidentialitate.md`, marcate „TEST · nu pentru publicare”, cu linkuri spre GitHub. Local, versiunea e `test-1` din `supabase/seed.sql`; pe forma-dev, Termenii trec la `test-2` cu `tool/legal/forma_dev_terms_test2.sql`.
   - Consimțămintele din aplicație se leagă de versiunea documentelor.
-  - Termenii au nevoie de secțiunea „Conținut interzis și urmări” (toleranță zero, cu ascundere și suspendare temporară sau permanentă) și de adresa de contact (secțiunea 1).
+  - Termenii au nevoie de secțiunea „Conținut interzis și urmări” (toleranță zero, cu ascundere și suspendare temporară sau definitivă) și de adresa de contact (secțiunea 1).
   - [ ] **Tu, cu avocatul:** **o versiune nouă cere din nou acceptarea?** Azi, nu: fiecare acord se salvează cu versiunea în vigoare atunci, dar aplicația verifică doar dacă acordul e dat, nu și versiunea. Conturile vechi rămân pe versiunea acceptată, iar cele noi acceptă versiunea nouă. Dacă avocatul cere reacceptarea la schimbări importante, construiesc un ecran care apare la pornire până la acceptare (eu, după hotărâre).
   - Ce trebuie să conțină Politica, din deciziile Etapei 5:
     - **Unde stau datele.** Toate datele sunt în UE:

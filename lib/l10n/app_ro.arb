@@ -2118,7 +2118,7 @@
       }
     }
   },
-  "communitySuspendedPermanentLead": "Contul tău e suspendat definitiv în Comunitate.",
+  "communitySuspendedPermanentLead": "Contul tău are o suspendare definitivă în Comunitate.",
   "communitySuspendedReason": "Motivul",
   "communitySuspendedRest": "Planul, antrenamentele și progresul merg ca de obicei.",
   "communityAnnouncementLabel": "Anunț de la echipa Forma",
@@ -3239,7 +3239,7 @@
   "adminSuspendDay": "O zi",
   "adminSuspendWeek": "7 zile",
   "adminSuspendMonth": "30 de zile",
-  "adminSuspendPermanent": "Definitiv",
+  "adminSuspendPermanent": "Definitivă",
   "adminSuspendReason": "Motivul",
   "adminSuspendReasonHint": "Îl vede omul suspendat, în aplicație. Cel mult 300 de caractere.",
   "adminSuspend": "Suspendă",
@@ -3315,7 +3315,7 @@
       }
     }
   },
-  "adminSuspendedPermanent": "definitiv",
+  "adminSuspendedPermanent": "suspendare definitivă",
   "adminModeratorIn": "moderator în {areas}",
   "@adminModeratorIn": {
     "placeholders": {

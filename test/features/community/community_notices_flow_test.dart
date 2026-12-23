@@ -60,7 +60,7 @@ void main() {
       community: const CommunitySettings(age: AgeAnswer.atLeast18),
       communityDirectory: directory,
     );
-    expect(find.text('Contul tău e suspendat definitiv în Comunitate.'), findsOneWidget);
+    expect(find.text('Contul tău are o suspendare definitivă în Comunitate.'), findsOneWidget);
     expect(find.text('Spam'), findsOneWidget);
     expect(find.text('Intră în grup'), findsNothing);
   });
@@ -75,14 +75,14 @@ void main() {
       community: inChat,
       communityDirectory: directory,
     );
-    expect(find.text('Contul tău e suspendat definitiv în Comunitate.'), findsOneWidget);
+    expect(find.text('Contul tău are o suspendare definitivă în Comunitate.'), findsOneWidget);
 
     directory.activeSuspension = null;
     await tester.tap(find.text('Azi'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Comunitate'));
     await tester.pumpAndSettle();
-    expect(find.text('Contul tău e suspendat definitiv în Comunitate.'), findsNothing);
+    expect(find.text('Contul tău are o suspendare definitivă în Comunitate.'), findsNothing);
     expect(find.bySemanticsLabel('Detalii grup'), findsOneWidget);
   });
 

@@ -30,7 +30,7 @@ enum SuspensionLength {
   };
 }
 
-/// „Suspendă …”: durata (o zi, 7 zile, 30 de zile sau definitiv) și motivul (obligatoriu, îl vede
+/// „Suspendă …”: durata (o zi, 7 zile, 30 de zile sau definitivă) și motivul (obligatoriu, îl vede
 /// omul suspendat). `true` dacă suspendarea s-a făcut.
 Future<bool> showSuspendDialog(
   BuildContext context,

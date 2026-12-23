@@ -6074,7 +6074,7 @@ abstract class AppLocalizations {
   /// No description provided for @communitySuspendedPermanentLead.
   ///
   /// In ro, this message translates to:
-  /// **'Contul tău e suspendat definitiv în Comunitate.'**
+  /// **'Contul tău are o suspendare definitivă în Comunitate.'**
   String get communitySuspendedPermanentLead;
 
   /// No description provided for @communitySuspendedReason.
@@ -9290,7 +9290,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSuspendPermanent.
   ///
   /// In ro, this message translates to:
-  /// **'Definitiv'**
+  /// **'Definitivă'**
   String get adminSuspendPermanent;
 
   /// No description provided for @adminSuspendReason.
@@ -9644,7 +9644,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSuspendedPermanent.
   ///
   /// In ro, this message translates to:
-  /// **'definitiv'**
+  /// **'suspendare definitivă'**
   String get adminSuspendedPermanent;
 
   /// No description provided for @adminModeratorIn.

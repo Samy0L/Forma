@@ -5774,7 +5774,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adminSuspendedPermanent => 'permanently';
+  String get adminSuspendedPermanent => 'permanent suspension';
 
   @override
   String adminModeratorIn(String areas) {

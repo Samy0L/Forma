@@ -196,7 +196,7 @@ class _AdminUsersSectionState extends ConsumerState<AdminUsersSection> {
   }
 }
 
-/// „ACTIV” sau „SUSPENDAT” (cu „până la …” / „definitiv”), plus „ADMIN” și „MODERATOR LOCAL”.
+/// „ACTIV” sau „SUSPENDAT” (cu „până la …” / „suspendare definitivă”), plus „ADMIN” și „MODERATOR LOCAL”.
 class _UserStatus extends StatelessWidget {
   const _UserStatus({required this.user});
 

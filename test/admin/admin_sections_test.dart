@@ -68,12 +68,12 @@ void main() {
       await searchFromHeader(tester, 'Radu');
 
       await tapAdmin(tester, find.bySemanticsLabel('Suspendă: Radu V.'));
-      await tester.tap(find.text('Definitiv'));
+      await tester.tap(find.text('Definitivă'));
       await tester.enterText(dialogField(), 'Spam repetat');
       await tester.tap(find.text('Suspendă'));
       await tester.pumpAndSettle();
       expect(find.text('SUSPENDAT'), findsOneWidget);
-      expect(find.text('definitiv'), findsOneWidget);
+      expect(find.text('suspendare definitivă'), findsOneWidget);
 
       await tapAdmin(tester, find.bySemanticsLabel('Ridică suspendarea: Radu V.'));
       expect(find.text('RIDICĂ SUSPENDAREA PENTRU RADU V.'), findsOneWidget);
@@ -241,7 +241,7 @@ void main() {
       await signInAdmin(tester);
       await openSection(tester, 'Jurnalul acțiunilor');
       expect(find.text('Cont suspendat'), findsOneWidget);
-      expect(find.text('motiv: Spam repetat · definitiv'), findsOneWidget);
+      expect(find.text('motiv: Spam repetat · suspendare definitivă'), findsOneWidget);
       expect(find.text('Versiune minimă schimbată'), findsOneWidget);
       expect(find.text('Android: 1.2.0'), findsOneWidget);
       expect(find.text('Grupuri create'), findsOneWidget);

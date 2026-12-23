@@ -2020,7 +2020,7 @@
   "adminTagSuspended": "Suspended",
   "adminTagActive": "Active",
   "adminSuspendedUntil": "until {date}",
-  "adminSuspendedPermanent": "permanently",
+  "adminSuspendedPermanent": "permanent suspension",
   "adminModeratorIn": "moderator in {areas}",
   "adminHistory": "History",
   "adminSuspendEllipsis": "Suspend…",

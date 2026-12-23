@@ -3729,7 +3729,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get communitySuspendedPermanentLead =>
-      'Contul tău e suspendat definitiv în Comunitate.';
+      'Contul tău are o suspendare definitivă în Comunitate.';
 
   @override
   String get communitySuspendedReason => 'Motivul';
@@ -5615,7 +5615,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get adminSuspendMonth => '30 de zile';
 
   @override
-  String get adminSuspendPermanent => 'Definitiv';
+  String get adminSuspendPermanent => 'Definitivă';
 
   @override
   String get adminSuspendReason => 'Motivul';
@@ -5809,7 +5809,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get adminSuspendedPermanent => 'definitiv';
+  String get adminSuspendedPermanent => 'suspendare definitivă';
 
   @override
   String adminModeratorIn(String areas) {
