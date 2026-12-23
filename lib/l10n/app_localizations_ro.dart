@@ -4057,6 +4057,23 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profileDataSourcesValue => 'SIRUTA, Wikidata';
 
   @override
+  String get profileGroupHelp => 'Ajutor și contact';
+
+  @override
+  String get profileSupportEmail => 'Scrie-ne';
+
+  @override
+  String get profileSupportPage => 'Pagina de suport';
+
+  @override
+  String get profileSupportSubject => 'Forma: ajutor';
+
+  @override
+  String profileSupportCopied(String email) {
+    return 'Nu am găsit o aplicație de email. Am copiat adresa: $email';
+  }
+
+  @override
   String get dataSourcesTitle => 'Surse de date';
 
   @override

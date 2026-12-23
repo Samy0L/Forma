@@ -2263,6 +2263,18 @@
   "localityLocationFailed": "Nu am putut afla locația. Încearcă din nou sau caută după nume.",
   "profileDataSources": "Surse de date",
   "profileDataSourcesValue": "SIRUTA, Wikidata",
+  "profileGroupHelp": "Ajutor și contact",
+  "profileSupportEmail": "Scrie-ne",
+  "profileSupportPage": "Pagina de suport",
+  "profileSupportSubject": "Forma: ajutor",
+  "profileSupportCopied": "Nu am găsit o aplicație de email. Am copiat adresa: {email}",
+  "@profileSupportCopied": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "dataSourcesTitle": "Surse de date",
   "dataSourcesLead": "Forma folosește aceste date publice. Mulțumim celor care le întrețin.",
   "dataSourcesLocalitiesLabel": "Lista localităților",

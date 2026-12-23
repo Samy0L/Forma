@@ -6647,6 +6647,36 @@ abstract class AppLocalizations {
   /// **'SIRUTA, Wikidata'**
   String get profileDataSourcesValue;
 
+  /// No description provided for @profileGroupHelp.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ajutor și contact'**
+  String get profileGroupHelp;
+
+  /// No description provided for @profileSupportEmail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie-ne'**
+  String get profileSupportEmail;
+
+  /// No description provided for @profileSupportPage.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pagina de suport'**
+  String get profileSupportPage;
+
+  /// No description provided for @profileSupportSubject.
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma: ajutor'**
+  String get profileSupportSubject;
+
+  /// No description provided for @profileSupportCopied.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am găsit o aplicație de email. Am copiat adresa: {email}'**
+  String profileSupportCopied(String email);
+
   /// No description provided for @dataSourcesTitle.
   ///
   /// In ro, this message translates to:

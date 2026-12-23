@@ -45,7 +45,7 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
 
 **Ce lipsea:**
 - [ ] **Contactul publicat.**
-  - **Eu (Etapa 6, pasul 6B):** „Ajutor și contact” în Profil, cu emailul și pagina de suport, din `FORMA_SUPPORT_EMAIL` și `FORMA_SUPPORT_URL` (în `env/*.json` și ca variabile de mediu în Codemagic). Fără valori, rândurile nu apar.
+  - **Eu (Etapa 6, pasul 6B, făcut):** „Ajutor și contact” în Profil, cu emailul și pagina de suport, din `FORMA_SUPPORT_EMAIL` și `FORMA_SUPPORT_URL` (în `env/*.json` și ca variabile de mediu în Codemagic). Fără valori, rândurile nu apar.
   - **Tu:** o adresă de suport pe domeniul aplicației (poate fi același domeniu ca la SMTP) și o pagină de suport. Pagina de suport e cerută oricum de App Store Connect.
   - **Avocatul:** adresa intră și în Termeni, și în Politică.
 - [ ] **Blocarea anunță moderatorii.**

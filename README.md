@@ -31,6 +31,14 @@ Pentru serverul local din Docker (Supabase CLI), URL-ul poate fi `http://127.0.0
 (`http://10.0.2.2:54321` din emulatorul Android, adresa calculatorului din rețea de pe un
 telefon). Adresele `http` sunt acceptate doar în debug și doar pentru servere locale.
 
+**„Ajutor și contact” din Profil** (Etapa 6), tot din `env/<mediu>.json`. Fiecare rând apare doar
+cu valoarea lui validă; fără niciuna, grupul lipsește:
+
+| Variabila | Ce e | Implicit |
+|---|---|---|
+| `FORMA_SUPPORT_EMAIL` | adresa de suport, de forma `nume@domeniu.tld` („Scrie-ne” deschide aplicația de email) | gol = fără rând |
+| `FORMA_SUPPORT_URL` | pagina de suport, doar `https://` („Pagina de suport” deschide browserul) | gol = fără rând |
+
 ## Serverul local (Docker)
 
 Schema bazei de date stă în `supabase/migrations/`, iar testele regulilor de acces în

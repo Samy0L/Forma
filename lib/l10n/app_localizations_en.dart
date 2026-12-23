@@ -4028,6 +4028,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileDataSourcesValue => 'SIRUTA, Wikidata';
 
   @override
+  String get profileGroupHelp => 'Help and contact';
+
+  @override
+  String get profileSupportEmail => 'Email us';
+
+  @override
+  String get profileSupportPage => 'Support page';
+
+  @override
+  String get profileSupportSubject => 'Forma: help';
+
+  @override
+  String profileSupportCopied(String email) {
+    return 'We couldn\'t find an email app. We copied the address: $email';
+  }
+
+  @override
   String get dataSourcesTitle => 'Data sources';
 
   @override
