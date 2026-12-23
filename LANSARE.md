@@ -136,7 +136,7 @@ Reguli care rămân valabile și aici:
   - `FORMA_ENVIRONMENT` = `prod`.
 
   Cheia secretă nu se pune nicăieri: aplicația o refuză.
-- [ ] **Împreună:** **migrarea de curățare** (`20261224110000_retention`). E testată doar local; pe forma-dev intră doar cu aprobarea ta, după dry-run (în TODO). În producție intră odată cu celelalte.
+- [ ] **Împreună:** **migrarea de curățare** (`20261224110000_retention`). E aplicată pe forma-dev (23.12.2026, după dry-run). În producție intră odată cu celelalte.
 
 ## 5. Pagina web pentru ștergerea contului (cerută de Google Play)
 

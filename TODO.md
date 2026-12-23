@@ -84,7 +84,6 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **Schimbarea emailului** din „Date personale” (acum doar de citit): cere confirmarea noii adrese prin email (`updateUser(email:)` + șablonul „Change email” în română).
 - [ ] **Schimbarea echipamentului din Profil** (rândul „Profil echipament” arată doar valoarea): ar cere și refacerea planului.
 - [ ] **Hook-ul pentru rol pe forma-dev**: Authentication › Hooks › Custom Access Token → `private.custom_access_token_hook` (de activat de utilizator în consolă).
-- [ ] **Migrarea `20261224110000_retention` pe forma-dev** (pasul 16, curățarea zilnică: jurnalul > 2 ani, suspendările încheiate de > 2 ani, conturile neconfirmate > 7 zile): doar cu aprobarea ta, după o rulare de probă (`db push --dry-run`) care arată doar această migrare.
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”).
 
 ## Idei pentru versiuni viitoare
@@ -110,3 +109,4 @@ Pe scurt; detaliile sunt în `DECIZII-AUTONOM.md` și în istoricul git.
 - [x] Etapa 5, pașii 11–12: cererea de grup și moderarea, testate de tine pe telefon (23.12.2026).
 - [x] Migrările pe forma-dev, aprobate: primele 7 cu documentele de test (22.12.2026), `20261222170000` (22.12.2026), `20261224100000_exercise_catalog` (23.12.2026); grupul pentru Baia de Criș.
 - [x] Pasul 16: conturile neconfirmate șterse după 7 zile (jobul `forma-retention`), cu „Linkul a expirat” și „Creează contul din nou” pe telefon; punctele de lansare mutate în `LANSARE.md` (inclusiv PostHog și Sentry în textele legale).
+- [x] Migrarea `20261224110000_retention` pe forma-dev (23.12.2026, aprobată, după o rulare de probă care a arătat doar această migrare): `forma-retention` la 03:47 UTC, lângă `forma-purge-moderation` (03:17), ambele active; funcțiile nu pot fi apelate de `anon` / `authenticated`; jurnalul rămâne „doar adăugare”.
