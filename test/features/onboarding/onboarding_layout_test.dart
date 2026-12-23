@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/features/onboarding/data/simulated_scan_camera.dart';
+import 'package:forma/features/onboarding/domain/cloud_answer.dart';
 import 'package:forma/features/onboarding/domain/equipment.dart';
 import 'package:forma/features/onboarding/domain/equipment_recognizer.dart';
 import 'package:forma/features/onboarding/domain/onboarding_answers.dart';
@@ -11,6 +12,7 @@ import 'package:forma/features/onboarding/presentation/onboarding_controller.dar
 
 import '../../support/app_harness.dart';
 import '../../support/plan_fixtures.dart';
+import '../../support/scripted_recognizer.dart';
 
 /// Starea din design: sala cu 6 aparate (bara nesigură), forța din Forta.dc.html,
 /// o poză și durere de genunchi (ca să apară și nota din Plan).
@@ -96,6 +98,25 @@ void main() {
 
         await pumpForma(tester, route: AppRoutes.scan, size: size, locale: locale);
         await tapVisible(tester, find.text(ro ? 'Profil: Sală' : 'Profile: Gym'));
+        expect(tester.takeException(), isNull);
+
+        // Alegerea manuală ajutată de poză (rezultat nesigur: cu variante).
+        final unsure = TestServices(
+          recognizer: ScriptedRecognizer([
+            const RecognitionUnsure(
+              Detection(
+                type: EquipmentType.barbell,
+                confidence: 0.4,
+                box: CloudAnswer.wholePhoto,
+                alternatives: [EquipmentType.barbell, EquipmentType.ezBar, EquipmentType.powerRack],
+              ),
+            ),
+          ]),
+        );
+        await pumpForma(tester, route: AppRoutes.scan, size: size, locale: locale, services: unsure);
+        await tester.tap(find.bySemanticsLabel(ro ? 'Fotografiază' : 'Take photo'));
+        await tester.pumpAndSettle();
+        expect(find.text(ro ? 'CE APARAT E?' : 'WHICH MACHINE IS IT?'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

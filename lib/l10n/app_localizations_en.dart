@@ -963,6 +963,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'Recognition didn\'t work right now. Pick the machine from the list.';
 
   @override
+  String get recognitionPickerUnsure =>
+      'I\'m not sure which machine this is. Pick the right option or search the list.';
+
+  @override
+  String get recognitionPickerPhoto => 'Photo of the machine';
+
+  @override
+  String get recognitionPickerSearch => 'Search for the machine';
+
+  @override
+  String get recognitionPickerSearchPlaceholder =>
+      'e.g. bench, cable, dumbbells';
+
+  @override
+  String get recognitionPickerVariants => 'Options';
+
+  @override
+  String get recognitionPickerAll => 'All machines';
+
+  @override
+  String get recognitionPickerEmpty => 'No machine matches. Try another word.';
+
+  @override
   String get equipmentTitle => 'Your equipment';
 
   @override

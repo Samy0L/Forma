@@ -13,6 +13,7 @@ import '../data/scan_camera.dart';
 import '../domain/equipment.dart';
 import '../domain/equipment_recognizer.dart';
 import 'camera_session.dart';
+import 'manual_equipment_picker.dart';
 import 'onboarding_controller.dart';
 import 'onboarding_l10n.dart';
 import 'onboarding_services.dart';
@@ -63,12 +64,14 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       _hints = const [];
     });
     var status = _Status.idle;
+    CapturedPhoto? photo;
+    Recognition? recognition;
     try {
-      final photo = await source();
+      photo = await source();
       if (photo == null || !mounted) return;
       final profile = ref.read(onboardingProvider).activeProfile;
       final recognizer = await ref.read(equipmentRecognizerProvider.future);
-      final recognition = await recognizer.recognize(photo, profile: profile);
+      recognition = await recognizer.recognize(photo, profile: profile);
       if (!mounted) return;
       switch (recognition) {
         case RecognitionFound(:final result):
@@ -77,9 +80,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
           _detected = primary;
           _hints = result.hints;
           if (primary == null) status = _Status.nothingFound;
-        case RecognitionUnsure(:final detection):
-          // Intră în listă cu „Confirmă”, ca aparatele nesigure de până acum.
-          ref.read(onboardingProvider.notifier).addDetection(detection);
+        case RecognitionUnsure():
           _detected = null;
           status = _Status.unsure;
         case RecognitionManual(:final reason):
@@ -92,6 +93,46 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     } finally {
       if (mounted) setState(() => _status = status);
     }
+    // Nesigur sau fără recunoaștere automată: utilizatorul alege aparatul, cu poza deasupra.
+    if (!mounted || photo == null) return;
+    switch (recognition) {
+      case RecognitionUnsure(:final detection):
+        await _chooseUnsure(photo, detection);
+      case RecognitionManual(:final reason):
+        await _chooseManually(photo, manualReasonText(AppLocalizations.of(context), reason));
+      case RecognitionFound() || null:
+        break;
+    }
+  }
+
+  Set<EquipmentType> get _owned => {for (final i in ref.read(onboardingProvider).items) ...[i.type, ...i.alternatives]};
+
+  /// Variantele modelului primele. Închisă fără alegere: aparatul intră în listă cu „Confirmă”.
+  Future<void> _chooseUnsure(CapturedPhoto photo, Detection detection) async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await showManualEquipmentPicker(
+      context,
+      photo: photo.bytes,
+      lead: l10n.recognitionPickerUnsure,
+      variants: detection.alternatives,
+      owned: _owned,
+    );
+    if (!mounted) return;
+    final notifier = ref.read(onboardingProvider.notifier);
+    if (picked != null) {
+      notifier.addEquipment(picked);
+      setState(() => _status = _Status.idle);
+    } else {
+      notifier.addDetection(detection);
+    }
+  }
+
+  /// Fără recunoaștere automată. Închisă fără alegere: rămâne motivul pe ecran, nimic nu se adaugă.
+  Future<void> _chooseManually(CapturedPhoto photo, String lead) async {
+    final picked = await showManualEquipmentPicker(context, photo: photo.bytes, lead: lead, owned: _owned);
+    if (!mounted || picked == null) return;
+    ref.read(onboardingProvider.notifier).addEquipment(picked);
+    setState(() => _status = _Status.idle);
   }
 
   void _capture() {

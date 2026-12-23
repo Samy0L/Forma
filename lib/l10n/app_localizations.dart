@@ -1691,6 +1691,48 @@ abstract class AppLocalizations {
   /// **'Recunoașterea n-a mers acum. Alege aparatul din listă.'**
   String get recognitionManualFailed;
 
+  /// No description provided for @recognitionPickerUnsure.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu sunt sigur ce aparat e. Alege varianta potrivită sau caută-l în listă.'**
+  String get recognitionPickerUnsure;
+
+  /// No description provided for @recognitionPickerPhoto.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poza aparatului'**
+  String get recognitionPickerPhoto;
+
+  /// No description provided for @recognitionPickerSearch.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută aparatul'**
+  String get recognitionPickerSearch;
+
+  /// No description provided for @recognitionPickerSearchPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'ex. bancă, scripete, gantere'**
+  String get recognitionPickerSearchPlaceholder;
+
+  /// No description provided for @recognitionPickerVariants.
+  ///
+  /// In ro, this message translates to:
+  /// **'Variante'**
+  String get recognitionPickerVariants;
+
+  /// No description provided for @recognitionPickerAll.
+  ///
+  /// In ro, this message translates to:
+  /// **'Toate aparatele'**
+  String get recognitionPickerAll;
+
+  /// No description provided for @recognitionPickerEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun aparat nu se potrivește. Încearcă alt cuvânt.'**
+  String get recognitionPickerEmpty;
+
   /// No description provided for @equipmentTitle.
   ///
   /// In ro, this message translates to:

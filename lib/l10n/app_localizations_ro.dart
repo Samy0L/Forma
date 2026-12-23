@@ -964,6 +964,30 @@ class AppLocalizationsRo extends AppLocalizations {
       'Recunoașterea n-a mers acum. Alege aparatul din listă.';
 
   @override
+  String get recognitionPickerUnsure =>
+      'Nu sunt sigur ce aparat e. Alege varianta potrivită sau caută-l în listă.';
+
+  @override
+  String get recognitionPickerPhoto => 'Poza aparatului';
+
+  @override
+  String get recognitionPickerSearch => 'Caută aparatul';
+
+  @override
+  String get recognitionPickerSearchPlaceholder =>
+      'ex. bancă, scripete, gantere';
+
+  @override
+  String get recognitionPickerVariants => 'Variante';
+
+  @override
+  String get recognitionPickerAll => 'Toate aparatele';
+
+  @override
+  String get recognitionPickerEmpty =>
+      'Niciun aparat nu se potrivește. Încearcă alt cuvânt.';
+
+  @override
   String get equipmentTitle => 'Echipamentul tău';
 
   @override
