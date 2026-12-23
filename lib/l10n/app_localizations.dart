@@ -6140,8 +6140,14 @@ abstract class AppLocalizations {
   /// No description provided for @communityRuleRespect.
   ///
   /// In ro, this message translates to:
-  /// **'Fii respectuos: fără insulte, hărțuire sau discriminare.'**
+  /// **'Fii respectuos: fără insulte, hărțuire sau discriminare. Detalii în Termeni, la „Conținut interzis și urmări”.'**
   String get communityRuleRespect;
+
+  /// No description provided for @communityRulesTerms.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide Termenii'**
+  String get communityRulesTerms;
 
   /// No description provided for @communityRuleNoSpam.
   ///

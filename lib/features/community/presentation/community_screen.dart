@@ -440,6 +440,7 @@ class _CommunityIntro extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.s4),
         StepList(steps: communityRules(l10n)),
+        const CommunityTermsLink(),
       ],
     );
   }

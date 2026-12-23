@@ -3737,7 +3737,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityRuleRespect =>
-      'Be respectful: no insults, harassment or discrimination.';
+      'Be respectful: no insults, harassment or discrimination. Details in the Terms, under “Prohibited content and consequences”.';
+
+  @override
+  String get communityRulesTerms => 'Open the Terms';
 
   @override
   String get communityRuleNoSpam => 'No ads, spam or selling.';

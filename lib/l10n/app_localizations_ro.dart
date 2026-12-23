@@ -3766,7 +3766,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get communityRuleRespect =>
-      'Fii respectuos: fără insulte, hărțuire sau discriminare.';
+      'Fii respectuos: fără insulte, hărțuire sau discriminare. Detalii în Termeni, la „Conținut interzis și urmări”.';
+
+  @override
+  String get communityRulesTerms => 'Deschide Termenii';
 
   @override
   String get communityRuleNoSpam => 'Fără reclame, spam sau vânzări.';
