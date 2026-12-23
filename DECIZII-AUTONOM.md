@@ -1272,6 +1272,41 @@ Reguli: lucru pe `etapa-5`, câte un commit pe sub-pas, push pe origin; nimic pe
 9. **`clips.mjs` folosește cheia de serviciu a serverului local** (cea de demonstrație din Supabase CLI), doar ca să urce clipul de probă cum ar face consola; Storage nu primește fișiere altfel. Cheia e citită la rulare, ținută în memorie și folosită doar după ce garda a verificat că adresa e `127.0.0.1` / `localhost`. Niciun script nu primește și nu folosește cheile unui proiect din cloud.
 10. **Scripturile scrise în Python** (sincronizarea, ștergerea, primele probe ale conturilor) sunt rescrise în Node, ca să ajungă Node, care e oricum cerut de Supabase CLI. Probele conturilor sunt unite într-un singur `accounts.mjs`. Rescrierea a scos și versiunile scrise de mână (`test-1`, `0-local`): scripturile iau versiunile documentelor în vigoare de la server.
 
+## Rezumat pasul 16 (23.12.2026, lucru autonom)
+
+**Terminat.** Fiecare sub-pas are `flutter analyze` curat, testele verzi, commit și push pe `etapa-5`. **Nimic pe forma-dev sau în altă consolă, nicio migrare în cloud**, nimic pe `main`. Serverul local a fost pornit doar pentru 16A–16B, apoi oprit.
+
+- **Planul** (`a01d7e3`).
+- **16A** (`ede745b`), curățarea pe server, migrarea `20261224110000_retention`, doar local:
+  - jobul `forma-retention` (03:47 UTC) șterge jurnalul > 2 ani, suspendările încheiate de > 2 ani și conturile neconfirmate > 7 zile;
+  - jurnalul primește o intrare „Curățare automată” cu numerele, afișată în panou;
+  - 28 de teste pgTAP noi.
+- **16B** (`c102e2c`, `3ac2e3e`), verificările cap-coadă în `tool/e2e/`:
+  - 9 scripturi Node și `run_all.mjs`;
+  - garda „doar `127.0.0.1` / `localhost`”, cheile citite la rulare, doar în memorie;
+  - versiunile documentelor luate de la server.
+- **16C** (`1cea6d0`), contul neconfirmat șters de pe server:
+  - după 8 zile, bannerul de pe Azi, ConfirmaEmail și Comunitatea spun că linkul a expirat și oferă „Creează contul din nou”, cu emailul completat;
+  - planul și istoricul rămân;
+  - 14 teste.
+- **16D** (`9620b8a`), cele 7 teste de flux, prin ecrane (`test/features/stage5_flow_test.dart`).
+- **16E** (`93c82fb`), testele de așezare pentru ecranele contului și ale Profilului (`stage5_account_layout_test.dart`, 12 teste).
+- **16F**:
+  - **`LANSARE.md`**: 11 secțiuni, cu cine face fiecare punct și răspunsurile propuse pentru Google Play Data safety și Apple App Privacy;
+  - **`TODO.md`**: punctele de lansare mutate în `LANSARE.md`, cele bifate pe scurt în „Făcute”;
+  - **README**: trimite la `LANSARE.md`.
+
+**Verificări:**
+- `flutter analyze` fără probleme;
+- 1312 teste Flutter verzi;
+- 561 de teste pgTAP (14 fișiere), după `db reset`;
+- toate cele 9 scripturi din `tool/e2e/` trec pe serverul local;
+- `flutter build apk --debug` reușit.
+
+**Rămâne la tine:**
+- **migrarea `20261224110000_retention` pe forma-dev**: doar cu aprobarea ta, după un `db push --dry-run` care arată doar această migrare;
+- **restul**, în `LANSARE.md`.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

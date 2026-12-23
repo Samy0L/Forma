@@ -1,7 +1,8 @@
 # Forma
 
 Aplicație de fitness pentru începători (Flutter, iOS și Android). Designul e în `design/`,
-regulile proiectului în `CLAUDE.md`, sarcinile amânate în `TODO.md`.
+regulile proiectului în `CLAUDE.md`, sarcinile amânate în `TODO.md`, lista pentru lansare
+în `LANSARE.md`.
 
 ## Rulare
 

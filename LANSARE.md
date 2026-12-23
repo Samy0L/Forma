@@ -1,0 +1,351 @@
+# Lista pentru lansare
+
+Tot ce trebuie făcut înainte ca Forma să ajungă în Google Play și App Store, pe secțiuni. Punctele
+de lansare din `TODO.md` au fost mutate aici la pasul 16, cu tot cu detalii. `TODO.md` păstrează
+doar ce ține de dezvoltare.
+
+Fiecare punct spune cine îl face:
+- **Tu**: conturi, console, chei, decizii, texte legale, teste pe telefon;
+- **Eu**: cod, migrări, documente;
+- **Împreună**: eu pregătesc, tu verifici și aprobi.
+
+Reguli care rămân valabile și aici:
+- Proiectele și conturile (Supabase, PostHog, Sentry, Google Play, Apple, Codemagic) le creezi tu. Eu nu creez nimic în conturile tale.
+- Cheile secrete nu trec prin mine și nu intră în repo: cheia `service_role`, parola bazei de date, tokenurile, cheia App Store Connect, keystore-ul Android.
+- Orice schimbare în cloud se face doar cu aprobarea ta, de fiecare dată, cu o rulare de probă (`--dry-run`) înainte.
+
+## 1. Hotărâri de luat înainte
+
+- [ ] **Tu:** **id-ul aplicației.**
+  - Acum e `ro.numeletau.forma`, provizoriu, în `android/app/build.gradle.kts` și în proiectul iOS.
+  - După prima publicare nu se mai poate schimba.
+  - Alege-l (de exemplu `ro.<domeniul-tău>.forma`) și eu îl schimb peste tot, inclusiv în linkul spre Google Play.
+- [ ] **Tu:** **verificarea reală a vârstei și clasificarea aplicației.** Cum e acum:
+  - Comunitatea cere anul nașterii, fără să arate pragul, și calculează pe telefon cu vârsta cea mai mică posibilă;
+  - pe telefon rămâne doar rezultatul (16+ / sub 16), în `community.json`;
+  - corectura „Am greșit anul nașterii” din Profil se poate folosi o singură dată;
+  - în profil ajunge doar categoria (sub 16 / 16–17 / 18+), iar regulile serverului permit scrierea în Comunitate doar cu 16+.
+
+  Asta nu e o verificare reală. De aflat ce cer Apple și Google și ce clasificare de vârstă primește aplicația din cauza chatului.
+- [ ] **Tu:** **ocolirea suspendării cu un cont nou.** Ștergerea contului șterge și suspendările lui, deci cine e suspendat definitiv își poate face alt cont. O apărare ar cere păstrarea unei amprente după ștergere (de exemplu hash-ul emailului sau al telefonului). Asta trebuie trecut în Politica de confidențialitate, cu temei și durată.
+- [ ] **Eu:** **ieșirea automată din panoul de administrare** după un timp fără activitate (de exemplu 30 de minute). Acum sesiunea stă doar în memoria paginii și se pierde abia la reîncărcare sau la închidere.
+
+## 2. Conținutul
+
+- [ ] **Tu:** **clipurile reale ale exercițiilor.** Drumul e gata de la pasul 14: bucket-ul `exercise-clips`, descărcarea, cache-ul, redarea, silueta fără internet.
+  - **Specificațiile**, din `design/animatii/CLIPURI.md`:
+    - MP4 H.264, 8 s, 2 repetări, în buclă fără tăietură vizibilă;
+    - fundal `#0B0C0E`, fără sunet, 720p, cel mult 2 MB, fără watermark vizibil;
+    - numele fișierului = id-ul exercițiului, cu `_` (`dumbbell_shoulder_press.mp4`).
+  - Tabelul cu corespondența dintre prompturi și exerciții e tot acolo.
+  - **Eu:** câte o migrare pentru fiecare clip (bucla, repetările, tempo-ul, faza de început, indicațiile).
+  - **Tu:** urci clipurile în bucket-ul `exercise-clips` din consolă și aprobi migrarea.
+- [ ] **Tu (cu un antrenor):** **verificarea conținutului de antrenament.** Corecturile intră prin migrări (eu).
+  - **Ghidurile celor 41 de exerciții din Etapa 3** (ro și en), scrise fără verificare de specialitate. Le găsești în `lib/l10n/app_*.arb`:
+    - pașii și greșelile frecvente: cheile `guide…`;
+    - indicațiile scurte din player: cheile `cue…`;
+    - pașii încălzirii din Ghidat: cheile `warmup…`.
+  - **Cele 13 exerciții noi din pasul 14E** (sala de acasă din prompturi):
+    - **lista:** genuflexiuni, împins la piept, împins deasupra capului și ridicări de bazin cu bara, tracțiuni asistate cu bandă, extensii triceps culcat cu bara EZ, tras și abdomene la scripete din genunchi, extensii fesieri la scripete, hiperextensii la 45°, extensii și flexii la atașamentul de bancă, roata din genunchi;
+    - **de verificat:**
+      - ghidurile ro/en (marcate în `app_ro.arb`);
+      - seriile, repetările și greutățile de start din `ExerciseCatalog`: bara goală de 20 kg la exercițiile mari cu bara, 10 kg la bara EZ și la atașament;
+      - zonele solicitate și locul în sesiuni (`SessionTemplates`, cu locul nou `glutes`);
+    - **echipamentul cerut:**
+      - genuflexiunile și împinsul la piept cu bara cer rackul;
+      - împinsul și fluturările la scripete cer scripetele de sală, cu mânere din ambele părți, nu cel de perete.
+  - **Greutățile implicite după sex** (`DefaultLoad` în `plan/domain/start_weight.dart`): la „Femeie” și „Prefer să nu spun”, valorile din catalog × 0,6 la partea de sus și × 0,8 la partea de jos, rotunjite la pas.
+  - **Accentul** pe „Picioare și fesieri” / „Partea de sus” (`PlanGenerator.applyFocus`): mută o serie de la un exercițiu din cealaltă zonă; cel mult 4 serii pe exercițiu, cel puțin 2 la cel care cedează.
+  - **Pragurile „Antrenamentului în plus”** (`MuscleFatigue`, `ExtraWorkoutPlanner` în `workout/domain/extra_workout.dart`):
+    - fiecare serie de lucru din ultimele 72 de ore contează × 1 până la 24 h, × 0,6 între 24 și 48 h, × 0,3 între 48 și 72 h; mușchii secundari primesc jumătate;
+    - o grupă cu scorul ≥ 6 pe 72 h e obosită și nu se alege;
+    - o grupă cu scorul ≥ 6 pe 48 h a lucrat intens: niciun exercițiu cu greutăți care o solicită, nici ca mușchi secundar;
+    - se aleg cele mai odihnite 2 grupe mari, plus un exercițiu de abdomen;
+    - „a 3-a zi la rând” și peste 5 antrenamente pe săptămână dau avertisment;
+    - la recuperare: 4 exerciții de mobilitate și cardio ușor de 10 / 15 / 20 de minute (la planuri de 30 / 45 / 60).
+  - **Clipurile generate cu AI**, împreună cu ghidurile.
+
+## 3. Textele legale
+
+- [ ] **Tu:** **Termenii și Politica de confidențialitate, verificate de un avocat GDPR.**
+  - Acum sunt texte de test: `legal/test/termeni.md` și `confidentialitate.md`, marcate „TEST · nu pentru publicare”, cu versiunea `test-1` din `supabase/seed.sql` și linkuri spre GitHub.
+  - Consimțămintele din aplicație se leagă de versiunea documentelor.
+  - Ce trebuie să conțină Politica, din deciziile Etapei 5:
+    - **Unde stau datele.** Toate datele sunt în UE:
+      - Supabase, în Frankfurt;
+      - PostHog (statistici) și Sentry (rapoarte de erori), ca împuterniciți, în regiunea UE;
+      - pentru PostHog și Sentry: temeiul (consimțământul, bifa „Statistici anonime”), lista datelor din README („Statistici și rapoarte de erori”) și cum se retrage acordul.
+    - **Datele de sănătate.** Planul, istoricul, accidentările și sexul ajung pe server doar cu acordul separat pentru datele de sănătate; fără el rămân pe telefon. La retragere, copia din cont se șterge.
+    - **Comunitatea:**
+      - pe server ajunge doar codul localității alese, niciodată coordonatele (localitatea cea mai apropiată se calculează pe telefon);
+      - pentru vârstă, doar categoria (sub 16 / 16–17 / 18+), nu anul nașterii.
+    - **Mesajele la ștergerea contului.** Mesajele din Comunitate se șterg odată cu contul.
+      - Excepție: cele raportate și aflate în moderare se păstrează cel mult 90 de zile de la prima raportare, doar pentru moderare, apoi se șterg automat.
+      - Dacă moderarea se închide mai devreme și autorul și-a șters contul, mesajul se șterge la închiderea cazului.
+    - **Jurnalul de administrare:**
+      - ștergerea unui cont lasă în jurnal doar faptul că un cont a fost șters și ora, fără id, email sau alte date;
+      - intrările mai vechi „rol dat / luat” rămân, cu un id care după ștergere nu mai e legat de niciun nume, email sau profil.
+    - **Cât păstrăm** (pasul 16, jobul zilnic `forma-retention`):
+      - jurnalul de administrare: 2 ani;
+      - suspendările încheiate: 2 ani de la final;
+      - conturile neconfirmate: 7 zile de la ultimul email de confirmare, cu profilul și acordurile lor.
+    - **Dreptul de acces.** „Exportă datele mele” din Profil dă un fișier JSON cu datele din cont și de pe telefon. Pozele de progres nu sunt incluse, pentru că stau doar pe telefon (criptate; sincronizarea lor vine abia în Etapa 6).
+    - **Ștergerea contului**, din aplicație și de pe pagina web (secțiunea 5).
+    - **Calendarul:**
+      - evenimentele au titlul neutru „Forma · Antrenament”, fără greutăți, exerciții sau accidentări;
+      - intervalele ocupate (fără titluri) se citesc doar cu bifa separată și doar pe telefon;
+      - nimic din calendar nu pleacă de pe telefon.
+- [ ] **Tu:** **textele reale pe o pagină publică a aplicației**, cu un URL stabil (pentru magazine și pentru `legal_documents`). Tot atunci, textele emailurilor din `supabase/templates/`.
+- [ ] **Împreună:** **versiunea reală în `legal_documents`** pe serverul de producție. Eu pregătesc comanda SQL, tu o rulezi în consolă. Fără ea nu se pot crea conturi.
+
+## 4. Serverul de producție „forma” (Supabase)
+
+- [ ] **Tu:** **proiectul `forma`**:
+  - în regiunea **Frankfurt (eu-central-1)**, pe planul **Pro**;
+  - cu backup și **PITR** pornite;
+  - parola bazei de date o păstrezi tu.
+- [ ] **Împreună:** **migrările**, toate din `supabase/migrations/`, doar după aprobarea ta:
+  1. tu faci `npx supabase login` și `link` pe proiectul `forma`;
+  2. eu rulez `db push --dry-run` și îți arăt lista;
+  3. aplicăm doar după ce aprobi.
+
+  Fără `seed.sql`: documentele de test și grupurile de test nu ajung în producție.
+- [ ] **Tu:** **setările din consolă** (aceleași ca pe forma-dev, din `supabase/config.jsonc`):
+  - **Hooks:** Authentication › Hooks › Custom Access Token → `private.custom_access_token_hook` (rolul `app_role` în token);
+  - **Email:** în Authentication › Sign In / Providers › Email:
+    - „Confirm email” pornit;
+    - „Secure password change” pornit;
+    - parola de minimum 8 caractere;
+    - 60 s între emailuri;
+    - linkurile valabile o oră (3600 s);
+  - **Redirect:** Authentication › URL Configuration › Redirect URLs: `forma://auth-callback` (fără el, linkurile din emailuri nu deschid aplicația);
+  - **MFA:** Authentication › Multi-Factor › „Authenticator app (TOTP)” pornit (fără el, adminii nu ajung la `aal2`, iar funcțiile de admin refuză).
+- [ ] **Tu:** **SMTP propriu și șabloanele de email în română.** Serverul de email inclus în Supabase trimite doar câteva emailuri pe oră și doar către membrii echipei.
+  - **Tu:** un furnizor (de exemplu Resend, Postmark sau Brevo), cu domeniul aplicației (SPF, DKIM); datele lui intră în Authentication › Emails › SMTP Settings.
+  - **Împreună:** șabloanele din `supabase/templates/` (confirmare, parolă uitată), cu subiectele din `supabase/config.jsonc`. Eu revizuiesc textele, tu le pui în Authentication › Emails.
+  - **După aceea, opțional:** emailul cu răspunsul la cererea de grup (o funcție pe server; în TODO).
+- [ ] **Tu:** **adminii de producție.** Pentru fiecare:
+  1. își face cont din aplicație;
+  2. primește rolul din SQL Editor: `select private.set_role('email', 'admin');`;
+  3. își activează TOTP la prima intrare în panou.
+
+  Panoul rulează doar local (README, „Panoul de administrare, local”).
+- [ ] **Tu:** **`env/prod.json`**, după `env/example.json` (nu intră în git):
+  - URL-ul proiectului și cheia publică (`sb_publishable_…`);
+  - cheile PostHog și Sentry de producție;
+  - `FORMA_ENVIRONMENT` = `prod`.
+
+  Cheia secretă nu se pune nicăieri: aplicația o refuză.
+- [ ] **Împreună:** **migrarea de curățare** (`20261224110000_retention`). E testată doar local; pe forma-dev intră doar cu aprobarea ta, după dry-run (în TODO). În producție intră odată cu celelalte.
+
+## 5. Pagina web pentru ștergerea contului (cerută de Google Play)
+
+- [ ] **Eu (pas separat):** o pagină statică pentru Cloudflare Pages:
+  - verificarea se face prin linkul din email (Supabase Auth, `shouldCreateUser: false`), cu un răspuns neutru care nu spune dacă adresa are cont;
+  - pagina de confirmare apelează `delete_my_account()`;
+  - textele sunt în română și engleză.
+- [ ] **Tu:** contul Cloudflare, publicarea paginii și domeniul ei. Linkul îl treci în Play Console (secțiunea 7).
+
+## 6. Statistici și rapoarte de erori (PostHog, Sentry)
+
+- [ ] **Tu:** pentru forma-dev, lista din TODO („De făcut de tine: PostHog și Sentry”): proiectul PostHog EU, organizația Sentry EU, setările, testul pe telefon.
+- [ ] **Tu:** **un proiect PostHog separat pentru producție**, tot pe `eu.posthog.com`, ca datele de test să nu se amestece cu cele reale. Aceleași setări ca la dev:
+  - „Discard client IP data” pornit;
+  - capturile automate, session replay și surveys oprite;
+  - păstrarea datelor cea mai scurtă din plan;
+  - fără destinații care trimit datele mai departe.
+- [ ] **Tu:** **același proiect Sentry**, deosebit prin `environment` (`dev` / `prod`, din `FORMA_ENVIRONMENT`).
+- [ ] **Tu:** **regula Sentry pentru crash-urile native** (Java, Kotlin, Swift), care nu trec prin filtrul din aplicație. În Settings › Security & Privacy › Advanced Data Scrubbing, o regulă cu metoda **Remove** pe:
+  - `contexts.device.name`, `contexts.device.id`, `contexts.device.timezone`;
+  - `contexts.culture.timezone`;
+  - `contexts.device.connection_type`, `contexts.device.carrier`.
+
+  Verifică selectorii cu „Preview” pe primul eveniment primit.
+- [ ] **Împreună:** **fișierele PostHog și Sentry pe iOS.** `DeviceTelemetryFiles` șterge doar căile de pe Android și `INSTALLATION`; pe iOS căile nu sunt verificate.
+  - **De verificat:** după retragerea acordului, în containerul aplicației nu mai rămâne:
+    - id-ul Sentry (`Library/Caches/io.sentry/…`, fișierul `installation`);
+    - coada PostHog (`Library/Application Support/…posthog…`).
+  - **Fără Mac (Xcode › Download Container):** eu adaug un ecran de depanare, doar în build-ul de test, care listează fișierele din containerul aplicației înainte și după retragere. Tu faci testul pe iPhone, din TestFlight.
+  - Căile găsite le adaug în `device_telemetry_files.dart`.
+  - **Tot atunci:** notificările push nu ajung în PostHog (`CAPTURE_PUSH_NOTIFICATION_OPENED` e oprit în `Info.plist`).
+
+## 7. Android și Google Play
+
+- [ ] **Tu:** **cheia de încărcare** (upload keystore):
+  - o generezi la tine cu `keytool`;
+  - o păstrezi în afara repo-ului, cu o copie de rezervă;
+  - cheia finală o păstrează Google Play App Signing.
+- [ ] **Eu:** **build-ul de lansare semnat** cu această cheie. Acum `release` folosește cheia de debug. Datele vin din `android/key.properties`, ignorat de git, pe care îl completezi tu.
+- [ ] **Tu:** **contul de dezvoltator Google Play** și aplicația în Play Console:
+  - fișa magazinului, în română și engleză, cu capturile de ecran;
+  - chestionarul de clasificare a conținutului (aplicația are chat între utilizatori, cu raportare și blocare);
+  - publicul țintă: 16+;
+  - **Data safety**, cu răspunsurile propuse în secțiunea 10;
+  - linkul Politicii de confidențialitate și linkul paginii de ștergere a contului (secțiunea 5);
+  - accesul pentru recenzori: un cont de test confirmat, cu instrucțiuni.
+- [ ] **Tu:** **testarea internă** în Play Console înainte de producție, cu un AAB din `flutter build appbundle --dart-define-from-file=env/prod.json`.
+
+## 8. iOS fără Mac (Apple Developer, Codemagic, TestFlight)
+
+- [ ] **Tu:** **Apple Developer Program** (99 USD pe an; ca organizație cere un număr D-U-N-S). Apoi App ID-ul, cu id-ul ales la secțiunea 1, și aplicația în App Store Connect.
+- [ ] **Tu:** **cheia App Store Connect API** (Issuer ID, Key ID, fișierul `.p8`):
+  - o creezi în App Store Connect › Users and Access › Integrations;
+  - o pui **doar tu** în Codemagic (Team settings › Integrations › Developer Portal);
+  - nu mi-o trimiți și nu intră în repo.
+- [ ] **Tu:** **contul Codemagic**, legat de repo. Valorile din `env/dev.json` și `env/prod.json` intră ca **variabile de mediu** în Codemagic: un grup pentru dev, unul pentru prod, cu cele secrete marcate „Secure”. Build-ul le transformă în `--dart-define`.
+- [ ] **Eu (pas separat):** **`codemagic.yaml`**: build-ul iOS, semnarea automată prin integrarea de mai sus și trimiterea în TestFlight. În același pas, ce s-ar fi făcut pe Mac:
+  - **Permisiunile din `ios/Podfile`** (fișierul apare la primul build). `permission_handler` cere permisiunile folosite în `GCC_PREPROCESSOR_DEFINITIONS`; fără ele, pe iOS dialogul nu apare și starea e mereu „refuzată”. Se adaugă:
+    - `PERMISSION_CAMERA=1`;
+    - `PERMISSION_NOTIFICATIONS=1`;
+    - `PERMISSION_LOCATION_WHENINUSE=1` (pentru Comunitate).
+  - **Textele permisiunilor în engleză și română.** Acum `ios/Runner/Info.plist` are doar textele în română. Fără Xcode, se scriu direct în fișiere:
+    - `InfoPlist.strings` pentru `en` și `ro`, cu cele șase chei: `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSFaceIDUsageDescription`, `NSLocationWhenInUseUsageDescription`, `NSCalendarsUsageDescription`, `NSCalendarsFullAccessUsageDescription`;
+    - `ro` în lista de localizări a proiectului.
+  - **Folderul `Application Support/photos/` exclus din backup-ul iCloud** (`isExcludedFromBackup`, cod nativ mic). Copiile din backup oricum nu pot fi deschise, pentru că cheia e `first_unlock_this_device` și nu trece pe alt telefon. Dar ocupă loc și ar reveni ca fișiere ilizibile după o restaurare.
+  - **Criptarea, pentru export compliance:** `ITSAppUsesNonExemptEncryption` = false. Aplicația folosește doar criptare standard: HTTPS, plus AES-256-GCM pentru pozele de pe telefon. Tu confirmi în App Store Connect.
+- [ ] **Tu:** **TestFlight pe iPhone**: testerii interni, apoi testele de la secțiunea 9.
+- [ ] **Tu:** **App Store Connect:**
+  - fișa aplicației și capturile de ecran;
+  - clasificarea de vârstă (conținut generat de utilizatori);
+  - **App Privacy**, cu răspunsurile propuse în secțiunea 10;
+  - linkul Politicii;
+  - contul de test pentru recenzie.
+
+  Apple cere ca o aplicație cu chat să aibă raportare, blocare, moderare și un contact. Primele trei există; contactul trebuie trecut în fișă și în Termeni.
+
+## 9. Testele rămase pe telefon
+
+- [ ] **Tu:** **testul cu două dispozitive simultan** (cu emulatorul sau cu un al doilea telefon), cu două conturi din aceeași zonă:
+  - mesajele în timp real, în ambele sensuri, și punctul de pe tabul Comunitate la un mesaj de pe celălalt dispozitiv;
+  - „Bravo”, blocarea, raportarea și mesajul ascuns (automat sau de moderator), văzut pe celălalt dispozitiv;
+  - cererea de grup: „În curs de aprobare” pe al doilea cont din aceeași localitate;
+  - suspendarea din panou văzută pe telefon („Contul tău e suspendat…”, cu motivul, temporară și definitivă), apoi ridicarea ei: grupul revine la următoarea deschidere a tabului.
+- [ ] **Tu:** **testele rămase din panou.** Ai testat deja pe forma-dev (23.12.2026) intrarea cu TOTP, aprobarea cererii de grup, raportările și moderatorul local.
+  - **Pregătirea:**
+    - rolul de admin pentru contul tău, din SQL Editor;
+    - TOTP activ (secțiunea 4);
+    - panoul pornit cu `flutter run -d chrome -t lib/admin/main.dart --dart-define-from-file=env/dev.json`.
+  - **Testele rămase:**
+    - **respingerea** unei cereri de grup, cu motiv;
+    - **suspendarea și ridicarea**;
+    - **anunțurile:**
+      - creat pentru zona ta, apare deasupra chatului;
+      - „×” îl ascunde doar pe telefonul tău;
+      - „Oprește” din panou îl scoate pentru toți;
+    - **jurnalul**, inclusiv o intrare „Curățare automată” după prima rulare a jobului de curățare;
+    - **versiunea minimă:**
+      - o versiune mai mare decât cea instalată blochează aplicația cu „Actualizează aplicația”;
+      - după „Fără minim” în panou, „Verifică din nou” o deblochează;
+    - **contul fără rol:** „Contul nu are acces”.
+- [ ] **Tu:** **testele de pe Android încă nebifate.** Lista e în `TODO.md`, cu detaliile, la punctele cu același nume:
+  - reminderul programat pentru poze;
+  - notificarea pauzei;
+  - pozele corpului din galerie;
+  - Comunitatea pe un telefon Android;
+  - calendarul pe un telefon Android;
+  - ștergerea contului cu calendarul fără acces;
+  - contul întâi pe o instalare curată;
+  - alt cont pe același telefon;
+  - sincronizarea după reinstalare;
+  - clipul de probă.
+- [ ] **Tu:** **pe iPhone, prin TestFlight** (lista de la „De făcut pe Mac”, mutată aici):
+  - **Camera și pozele de start:**
+    - dialogul de permisiune apare abia după ecranul cu explicația;
+    - după refuz, „Deschide Setările” duce în Setări, iar la revenire camera pornește singură;
+    - camera frontală e implicită; merg comutarea pe cea din spate, temporizatorul de 10 s, „Refă” și „Folosește poza”;
+    - pozele nu apar în aplicația Poze și nici în alt album;
+    - Scanare: blițul (doar camera din spate), „Alege din galerie”, profilul Sală / Acasă;
+    - camera se închide când aplicația trece în fundal și se redeschide la revenire;
+    - gestul de întoarcere (glisare din stânga) și „Reduce Motion”.
+  - **Pozele private:**
+    - cheia rămâne în Keychain după repornirea telefonului și după o actualizare a aplicației; pozele se deschid;
+    - Comparatorul:
+      - Face ID apare singur la deschidere;
+      - „Renunță” lasă pozele blocate;
+      - codul telefonului merge ca alternativă;
+      - pe un iPhone cu Touch ID, textele spun „Touch ID”;
+    - în comutatorul de aplicații pozele sunt acoperite de siluete, iar după revenirea din fundal Face ID apare din nou;
+    - pe un iPhone fără cod pozele se deschid, cu nota „Pune o blocare pe telefon…”;
+    - pozele din galerie: selectorul sistemului fără acces la toate pozele, poza în portret apare dreaptă.
+  - **„Exportă datele mele”:** „Descarcă fișierul” deschide „Salvează în Fișiere”; fișierul ajunge acolo și se deschide.
+  - **Reminderul pentru poze:**
+    - explicația apare după „Salvează și începe”, apoi dialogul sistemului;
+    - după „Nu acum”, Comparatorul arată „Notificări oprite”, iar „Pornește notificările” cere dialogul;
+    - după refuz, „Deschide Setările” duce în Setări; la revenire, cu notificările pornite, cardul arată „Îți amintim dimineața, la 4 săptămâni”;
+    - notificarea arată bine (titlu, text), cu aplicația deschisă și închisă: Profil › „Trimite notificarea pozelor acum”, în build-ul de test;
+    - notificarea apare la 09:00 în ziua din „Următoarele poze” (de probat cu data telefonului mutată); după o sesiune nouă de poze, data se mută;
+    - Forma apare în Setări › Notificări abia după ce s-a cerut permisiunea, nu la pornire.
+  - **Notificarea pauzei:** apare la final când ieși din aplicație în timpul pauzei și dispare la revenire.
+  - **Calendarul:**
+    - dialogul cere accesul complet (iOS 17+: „Full Access”);
+    - evenimentele „Forma · Antrenament” apar în calendarul ales (iCloud, Google adăugat în iOS);
+    - se mută la „Mută pe altă zi” și dispar la „Sari peste” și la „Oprește și șterge”;
+    - cu accesul retras din Setări nu se strică nimic (starea „fără acces”).
+  - **Telemetria:** fișierele PostHog și Sentry (secțiunea 6).
+
+## 10. Formularele magazinelor: răspunsurile propuse
+
+Scrise din ce face codul acum. **Tu** le verifici, și cu avocatul, odată cu Politica, apoi le completezi în consolă. Dacă se schimbă ceva în aplicație până la lansare, le actualizez.
+
+### Google Play: Data safety
+
+- **Se colectează date?** Da.
+- **Se partajează cu terți?** Nu. Supabase, PostHog și Sentry sunt furnizori de servicii (împuterniciți), ceea ce Google nu socotește partajare.
+- **Criptate în tranzit?** Da (HTTPS).
+- **Utilizatorii pot cere ștergerea datelor?** Da, din aplicație (Profil › Șterge contul) și de pe pagina web.
+
+| Categorie Google | Ce anume | Obligatoriu? | De ce |
+|---|---|---|---|
+| Personal info › Name | prenumele; numele, opțional | doar pentru cont (aplicația merge și fără cont) | contul, Comunitatea (prenumele și inițiala) |
+| Personal info › Email address | emailul contului | doar pentru cont | contul, autentificarea |
+| Personal info › Phone number | telefonul, opțional | opțional | recuperarea contului |
+| Personal info › Address | localitatea aleasă (codul SIRUTA) | doar pentru cont | grupul Comunității din zonă |
+| Personal info › Other info | categoria de vârstă (sub 16 / 16–17 / 18+); sexul, doar în planul sincronizat | opțional | accesul la Comunitate; greutățile de start |
+| Location › Approximate location | doar la „Localitatea din apropiere”: telefonul calculează localitatea, serverul primește doar codul ei | opțional | sugestia localității |
+| Health and fitness › Health info | accidentările și zonele cu dureri din plan | opțional, doar cu acordul pentru datele de sănătate | sincronizarea planului |
+| Health and fitness › Fitness info | planul, programul, antrenamentele | opțional, doar cu acordul pentru datele de sănătate | sincronizarea între telefoane |
+| Messages › Other in-app messages | mesajele din grupurile Comunității | opțional | Comunitatea, moderarea |
+| App activity › App interactions | evenimentele din README, fără date personale | opțional, doar cu „Statistici anonime” | statistici |
+| App info and performance › Crash logs, Diagnostics | rapoartele de erori, fără date personale | opțional, doar cu „Statistici anonime” | stabilitatea aplicației |
+| Device or other IDs | id-ul anonim de instalare (PostHog, Sentry), șters la retragerea acordului | opțional, doar cu „Statistici anonime” | statistici, rapoarte de erori |
+
+**Nu se colectează** (rămân doar pe telefon):
+- pozele de progres și cele din scanarea aparatelor;
+- calendarul;
+- coordonatele;
+- anul nașterii;
+- contactele.
+
+### Apple: App Privacy
+
+- **Tracking:** nu. Aplicația nu leagă datele de date de la alte firme și nu are reclame.
+- **Data Linked to You**, cu scopul App Functionality:
+  - Contact Info: Name, Email Address, Phone Number;
+  - Location: Coarse Location (doar codul localității, la „Localitatea din apropiere”);
+  - Health & Fitness: Health, Fitness (doar cu acordul pentru datele de sănătate);
+  - User Content: Other User Content (mesajele din Comunitate);
+  - Identifiers: User ID (id-ul contului).
+- **Data Not Linked to You**, doar cu „Statistici anonime”, fără cont asociat și fără profil de persoană, cu scopurile Analytics și App Functionality:
+  - Usage Data: Product Interaction;
+  - Diagnostics: Crash Data;
+  - Identifiers: Device ID (id-ul anonim de instalare).
+
+## 11. În ziua lansării
+
+- [ ] **Eu:** versiunea în `pubspec.yaml` (acum `1.0.0+1`) și notele versiunii.
+- [ ] **Tu:** build-urile de producție cu `env/prod.json` (`FORMA_ENVIRONMENT` = `prod`).
+- [ ] **Tu:** după publicare, **linkurile spre magazine** în `private.store_links` (comanda SQL e în README), ca „Actualizează aplicația” să arate „Deschide magazinul”. Codul e gata de la pasul 14.
+- [ ] **Tu:** versiunea minimă rămâne goală la prima lansare. Se pune din panou doar când o versiune veche trebuie oprită.
+- [ ] **Tu:** în primele zile, urmărești Sentry (`environment: prod`) și jurnalul din panou.
+
+## După lansare (nu blochează lansarea)
+
+Rămân în `TODO.md`:
+- notificările push;
+- emailul cu răspunsul la cererea de grup;
+- mesajele private;
+- sincronizarea pozelor (Etapa 6);
+- editorul de catalog din panou;
+- indicațiile vocale;
+- favoritele;
+- textul despre dezinstalare în viitoarele Întrebări frecvente.
