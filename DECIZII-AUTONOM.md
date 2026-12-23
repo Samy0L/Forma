@@ -1405,7 +1405,29 @@ Hotărârile tale: fără ștergerea contului de către admin în prima versiune
   - motivul `blocked` există;
   - funcția e „security invoker” și o pot apela doar conturile autentificate;
   - motivul e rezervat funcției.
-- **Neverificat pe forma-dev:** blocarea propriu-zisă. CLI-ul cere o confirmare separată (`--yes`) chiar și pentru testele pgTAP anulate la final, așa că nu le-am rulat. Notele 1 și 3 din rezumatul pasului 6 nu mai sunt de actualitate.
+- **Neverificat pe forma-dev:** blocarea propriu-zisă (o verifici tu din aplicație, cu al doilea cont; hotărârea ta din 23.12.2026). CLI-ul cere o confirmare separată (`--yes`) chiar și pentru testele pgTAP anulate la final, așa că nu le-am rulat. Notele 1 și 3 din rezumatul pasului 6 nu mai sunt de actualitate.
+
+## Plan pas 7 (Etapa 7: „definitivă” peste tot, Termenii test-2, măsurătoarea recunoașterii), 23.12.2026
+
+Ramura `etapa-7`, pornită din `main` (`v0.6.0`). Nimic pe `main`, pe forma-dev sau în vreo consolă.
+
+- **7.1, „definitivă” peste tot** (doar în română; engleza rămâne „permanent”):
+  - panoul: durata „Definitivă”; în lista utilizatorilor și în jurnal, „suspendare definitivă” (după „SUSPENDAT” sau „Cont suspendat”, „definitivă” singur n-ar fi acordat); istoricul rămâne „definitivă”;
+  - aplicația: „Contul tău are o suspendare definitivă în Comunitate.”;
+  - Termenii de test, LANSARE.md: „permanentă” devine „definitivă”.
+- **7.2, `tool/legal/forma_dev_terms_test2.sql`:** linkul fixat pe commit-ul de la 7.1 (`blob/<sha>/…`), nu pe tag; fișierul SQL intră în commit-ul următor, pentru că un commit nu-și poate conține propriul hash.
+- **7A, `tool/vision_eval/`** (Python, ca `tool/siruta`; nimic în aplicație):
+  - pozele și `etichete.csv` (`fisier,tip[,profil]`) stau într-un folder din afara repo-ului; scriptul refuză un folder sau un dosar de rezultate din repo. Raportul și rezultatele brute se scriu tot acolo;
+  - autentificare doar prin ADC de la gcloud: refuză variabilele cu chei (`GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`) și credențialele de cont de serviciu dintr-un fișier; refuză orice regiune în afară de „eu”, inclusiv din `CLOUD_ML_REGION` / `GOOGLE_CLOUD_LOCATION`;
+  - modele: `claude-haiku-5-5`, `claude-sonnet-5-5` (Vertex, `region="eu"`) și `gemini-3.8-flash` (GA, disponibil pe „eu”); același prompt de sistem și același text pentru toate; efort „low” la toate (se poate schimba din linie de comandă), ca să fie comparabile și apropiate de ce ar rula în aplicație;
+  - poza se pregătește ca în aplicație: orientarea din EXIF aplicată, apoi micșorată la 1024 px pe latura lungă, JPEG fără EXIF;
+  - răspunsul: JSON cu schemă (`confident` / `unsure` cu 2–3 variante / `none`), cerut prin schema fiecărui furnizor **și** validat de script (un răspuns care nu respectă regulile e numărat „invalid”). La refuz nu trecem la alt model, ca măsurătoarea să rămână curată;
+  - raportul (Markdown, în română): pe fiecare tip, sigur-corect, nesigur (și dacă varianta bună era printre ele), nimic, greșit; precizia fiecărui tip prezis; confuziile cele mai dese; costul mediu pe poză (tokenii raportați × prețurile UE din `pricing.py`, cu sursa și data); timpul de răspuns (medie, mediană, p90);
+  - `--dry-run` verifică pozele și etichetele fără niciun apel; fără `--yes`, scriptul arată numărul de apeluri și o estimare de cost și cere confirmare;
+  - teste `unittest` cu un client fals; SDK-urile se importă doar la rularea reală, deci testele merg fără ele;
+  - pachete (doar pentru unealtă, nu pentru aplicație): `anthropic[vertex]` și `google-genai` (SDK-urile oficiale pentru Claude și Gemini pe Vertex), `pillow` (micșorarea și scoaterea EXIF), în `requirements.txt`, fixate pe versiunile cu care am verificat;
+  - `.gitignore` în `tool/vision_eval/` pentru poze, CSV și rapoarte;
+  - README cu pașii pentru Google Cloud: proiectul, facturarea, Vertex AI, modelele din Model Garden, alerta de buget, gcloud și ADC.
 
 ## Întrebări
 
