@@ -1,6 +1,39 @@
-# Decizii luate în lucrul autonom (Etapa 5, pașii 5–8)
+# Decizii luate în lucrul autonom (Etapa 5)
 
-Început pe 22.12.2026. Fiecare decizie are pasul și motivul. Întrebările la care m-am oprit sunt la secțiunea „Întrebări”, iar rezumatul la final.
+Început pe 22.12.2026. Fiecare decizie are pasul și motivul. Întrebările la care m-am oprit sunt la secțiunea „Întrebări”. Rezumatele pașilor stau după planul fiecărui pas, iar rezumatul ultimei sesiuni e chiar mai jos.
+
+## Rezumatul sesiunii 23.12.2026 (pașii 11–13, lucru autonom)
+
+**Gata**, pe `etapa-5`, cu push după fiecare sub-pas (13 commituri: 11A–11D, 12A–12D, 13A–13E). Analiza e curată, cele 1140 de teste Flutter și cele 485 de teste pgTAP trec. Cele trei verificări cap-coadă pe serverul local au trecut toate: cererile de grup (53 de verificări), moderatorii locali (57) și panoul (73). Nimic nu s-a aplicat pe forma-dev sau în cloud. Serverul local e oprit.
+
+- **Pasul 11, cererile de grup:** `CerereGrup` și `CerereTrimisa`, cererea și retragerea ei, aprobarea care creează cele 3 grupuri și răspunsul (cu motiv) în aplicație. Detalii la „Rezumat pasul 11”.
+- **Pasul 12, moderatorii locali:** rolul pe zonă, dat de admin cu TOTP; ecranul „Moderare” din foaia ⓘ, cu „De verificat” și „Ascunse”. Detalii la „Rezumat pasul 12”.
+- **Pasul 13, panoul web și ce vede telefonul:** panoul cu TOTP obligatoriu și cele 7 secțiuni, rulat doar local (README, „Panoul de administrare, local”); pe telefon, suspendarea, anunțurile pe zone și „Actualizează aplicația”. Detalii la „Rezumat pasul 13”.
+
+**De aprobat** (nimic nu e aplicat):
+1. **Cele trei migrări noi pe forma-dev, în ordine:**
+   - `20261223100000_group_requests.sql` (pasul 11);
+   - `20261223110000_local_moderators.sql` (pasul 12);
+   - `20261223120000_admin_panel.sql` (pasul 13).
+
+   Cum am făcut data trecută, după acordul tău: întâi `npx supabase db push --remote --dry-run` (trebuie să arate exact aceste trei), apoi `npx supabase db push`. Parola bazei de date o scrii tu în terminal, nu în chat.
+2. **TOTP pe forma-dev:** verifică în consolă, la Authentication → Multi-Factor, că TOTP e activ. Panoul nu arată nimic fără el.
+3. **Rolul de admin pentru contul tău**, din SQL Editor: `select private.set_role('emailul@tau.ro', 'admin');`. Nu există niciun cont de admin în cod.
+4. **Întrebarea de la pasul 11** (legătura spre grupul cel mai apropiat, la „Întrebări”). Am rămas la varianta cea mai prudentă: fără legătură.
+
+**De testat, după migrări** (pașii detaliați sunt în `TODO.md`, la „Amânate”):
+- **pe telefon:**
+  - cererea de grup, inclusiv testul cu două conturi din aceeași localitate („În curs de aprobare”) și răspunsul adminului;
+  - moderarea: un al doilea cont raportează, moderatorul ascunde, apoi restabilește;
+  - suspendarea (temporară și definitivă) și ridicarea ei;
+  - anunțul zonei, cu „×”;
+  - versiunea minimă pusă mai sus decât cea instalată, apoi scoasă;
+- **în panou** (`flutter run -d chrome -t lib/admin/main.dart --dart-define-from-file=env/dev.json`):
+  - intrarea și înregistrarea TOTP cu aplicația ta de autentificare, apoi un cod greșit;
+  - fiecare secțiune: aprobă și respinge o cerere, ascunde și restabilește o raportare, suspendă și ridică suspendarea, creează și oprește un anunț, dă și ia rolul de moderator, citește jurnalul, pune și scoate versiunea minimă;
+  - cu un cont fără rol: „Contul nu are acces”.
+
+**Pasul 14 nu e început.** Planul pașilor 14–16 e la „Plan pașii 14–16”, doar planul, fără cod.
 
 ## Decizii
 
@@ -907,6 +940,91 @@ Gata, pe `etapa-5`, în 5 commituri (13A–13E). Analiza e curată, cele 1140 de
   - `web/index.html` are `noindex` și `no-referrer`. Iconițele web sunt cele implicite din Flutter; notat în TODO;
   - `flutter create --platforms=web` voia să actualizeze pachetele din `pubspec.lock`. Am păstrat versiunile existente;
   - câmpul de text are acum și varianta pe mai multe rânduri (`lines`), folosită la textul anunțului.
+
+## Plan pașii 14–16, doar planul (fără cod), 23.12.2026
+
+Din planul Etapei 5 aprobat: 14 = catalogul de pe server și actualizarea forțată, 15 = PostHog și Sentry doar cu consimțământ, 16 = teste de flux, TODO și lista pentru lansare. Cerința de la început: „catalogul și clipurile servite de pe server; actualizare forțată”. Fiecare pas începe după acordul tău pe plan, iar migrările lui merg pe forma-dev tot doar cu aprobarea ta.
+
+### Pasul 14: catalogul și clipurile de pe server, actualizarea forțată
+
+**Starea de acum:**
+- catalogul e în cod (`ExerciseCatalog`, 41 de exerciții) și se leagă de `enum ExerciseId`. Planurile salvate și istoricul folosesc aceste id-uri;
+- media: siluete cu mușchii evidențiați și un singur manechin animat (`ExerciseMedia`);
+- actualizarea forțată există deja de la 13B (`app_requirements`, ecranul „Actualizează aplicația”, secțiunea din panou).
+
+**Propunerea, varianta prudentă:** serverul poate **corecta** exercițiile pe care aplicația le cunoaște (textele ro/en, sfaturile, greutatea de start, schema de serii, clipul) și poate **scoate temporar** un exercițiu din planurile noi. Exercițiile **noi** cer în continuare o versiune nouă a aplicației, iar versiunea minimă o impune. Altfel `ExerciseId` ar trebui să devină text peste tot (planuri, istoric, sincronizare, generatorul de plan), o schimbare mare și riscantă.
+
+- **14A. Serverul:**
+  - tabelul `exercise_catalog` (id-ul exercițiului ca text, câmpurile care se pot corecta, `retired`, `min_app_version`) și versiunea catalogului (`catalog_versions`: numărul, data, cine a publicat);
+  - funcția `exercise_catalog(since_version)`: o pot citi și cei fără cont, pentru că aplicația merge fără cont;
+  - clipurile într-un bucket Storage `exercise-clips`, care se poate citi public. Le urci tu din consolă; panoul nu primește drept de scriere în Storage, fiindcă ar cere reguli noi pentru admin, iar varianta prudentă e fără;
+  - modificările de conținut intră prin migrări, deci se văd în git. Fără editor de catalog în panou la acest pas;
+  - teste pgTAP.
+- **14B. Aplicația:**
+  - `CatalogRepository`: catalogul din cod e versiunea 0 și rămâne rezerva;
+  - la pornire, cu internet, cere versiunea nouă și o salvează atomic pe telefon (ca salvarea din Etapa 3: versiune, fișier corupt ignorat);
+  - o clasă pură `CatalogMerge` aplică doar câmpurile permise, peste exercițiile cunoscute, și ignoră id-urile necunoscute și valorile în afara limitelor (de exemplu o greutate de start negativă). Are teste unitare;
+  - planurile existente nu se schimbă singure: corecturile se văd la sesiunile următoare, iar un exercițiu scos rămâne în istoric.
+- **14C. Clipurile:**
+  - descărcate la nevoie și ținute în cache pe telefon, cu o limită de spațiu. Fără internet: silueta de acum;
+  - pachet nou: `video_player` (oficial, de la echipa Flutter), pentru clipuri MP4 scurte, în buclă, fără sunet;
+  - respectă `disableAnimations`: fără redare automată, cu buton.
+- **14D. Actualizarea forțată, completată:**
+  - linkurile spre App Store și Google Play, din configurarea serverului, cu „Deschide magazinul” (`url_launcher` există deja). Până la publicare, ecranul rămâne cum e;
+  - test cap-coadă pe serverul local; README.
+
+**De hotărât de tine, înainte de cod:**
+1. Varianta prudentă de mai sus (doar corecturi la exercițiile cunoscute) sau exerciții noi direct de pe server (refactorizarea lui `ExerciseId`)?
+2. Formatul clipurilor: MP4 (simplu, `video_player`) sau Rive (manechinul de acum e desenat în cod; Rive ar cere pachetul `rive`)? Cine face clipurile?
+3. Clipurile se descarcă și pe date mobile sau doar pe Wi-Fi?
+
+### Pasul 15: PostHog și Sentry, în UE, doar cu consimțământ
+
+- **Pachete noi:** `posthog_flutter` (oficial, de la PostHog) și `sentry_flutter` (oficial, de la Sentry). Le cere cerința ta; amândouă sunt întreținute de firmele lor.
+- **Conturile:** proiectul PostHog Cloud EU și organizația Sentry cu datele în UE le creezi tu. Eu nu creez nimic în contul tău.
+- **Configurarea:**
+  - cheile intră în `env/dev.json`, lângă cea a Supabase. Cheia de proiect PostHog și DSN-ul Sentry sunt publice prin natura lor, dar tot nu intră în git;
+  - o clasă pură verifică adresele: acceptă doar gazdele din UE (`eu.i.posthog.com`, DSN Sentry din regiunea UE) și refuză restul, ca `BackendSetup` cu cheile secrete. Are teste.
+- **Consimțământul:**
+  - nimic nu pornește fără acordul `analytics`. Cine folosește aplicația fără cont nu are acordul, deci nu trimite nimic;
+  - la retragerea acordului din „Acordurile tale”, ambele se opresc imediat, iar coada locală se șterge;
+  - o clasă pură `TelemetryGate` decide, cu teste. În teste nu pleacă nimic în rețea.
+- **Ce se trimite:**
+  - PostHog:
+    - fără autocapture și fără înregistrarea sesiunii;
+    - un id anonim, aleator, nu id-ul contului, emailul sau numele;
+    - o listă scurtă de evenimente, scrisă în README (de exemplu plan creat, antrenament început sau terminat, Comunitate deschisă), fără texte libere;
+    - în consolă, opțiunea „Discard client IP data” pornită (o pornești tu);
+  - Sentry:
+    - `sendDefaultPii` oprit, fără capturi de ecran și fără arborele ecranului;
+    - textele din câmpuri scoase din breadcrumbs;
+    - fără tracing la început.
+- **Teste:** unitare pentru poartă și pentru gazde; un test de widget care arată că fără acord nu se inițializează nimic.
+
+**De hotărât de tine, înainte de cod:**
+1. Rapoartele de erori (Sentry) intră sub același acord „statistici” sau primesc un comutator separat, „Rapoarte de erori”? Comutatorul separat schimbă ecranul `Consimtaminte`, care are design, și cere o versiune nouă a Politicii.
+2. Evenimentele PostHog: lista de mai sus îți ajunge sau vrei altele?
+
+### Pasul 16: teste de flux, TODO, lista pentru lansare
+
+- **Teste de flux** pentru toată Etapa 5, cu depozitele din memorie: cont nou → acorduri → plan → antrenament → sincronizare → Comunitate → cerere de grup → ștergerea contului. Plus testele de așezare (320 px, text 1,3×) pentru ecranele noi care nu le au încă.
+- **Verificările cap-coadă** intră în repo (de exemplu `tool/e2e/`), fără chei, cu garda „doar serverul local” și cu un singur script care le rulează pe toate. Acum stau în scratchpad.
+- **TODO:** curățat, cu ce a rămas pe Mac și pe telefon.
+- **`LANSARE.md`, lista pentru lansare:**
+  - **proiectul de producție** (`forma-prod`, UE, plan Pro), pe care îl creezi tu: toate migrările, backup cu PITR, SMTP propriu pentru emailuri, cheile noi;
+  - **adminii** de producție, cu TOTP, cu rolul dat din consolă;
+  - **textele legale reale** în locul celor `test-1`. Politica de confidențialitate trebuie să acopere:
+    - cele 90 de zile pentru mesajele raportate;
+    - calendarul (nimic nu pleacă de pe telefon);
+    - PostHog și Sentry, ca operatori din UE;
+    - suspendările și jurnalul (cât timp se păstrează);
+    - ștergerea contului;
+  - **magazinele:** Google Play Data safety și pagina web pentru ștergerea contului (de la pasul 9), etichetele de confidențialitate Apple, textele permisiunilor iOS și în engleză (deja în TODO);
+  - **push-ul** rămâne în TODO.
+
+**De hotărât de tine, înainte de cod:**
+1. Cât se păstrează jurnalul acțiunilor (`private.audit_log`)? Acum, la nesfârșit. Pentru GDPR propun un termen, de exemplu 2 ani, cu ștergere automată.
+2. Cât se păstrează suspendările ridicate sau încheiate? Propun tot 2 ani.
 
 ## Întrebări
 
