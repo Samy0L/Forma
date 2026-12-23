@@ -38,6 +38,9 @@ class TelemetryService {
   TelemetryDecision _current = TelemetryDecision.off;
   bool _stoppedThisRun = false;
   bool _checkedLastRun = false;
+
+  /// Evenimentele care așteaptă pornirea statisticilor (doar în memorie, doar în rularea curentă).
+  final List<(TelemetryEvent, String)> _waiting = [];
   Future<void> _queue = Future.value();
 
   TelemetryDecision get current => _current;
@@ -75,6 +78,17 @@ class TelemetryService {
     });
   }
 
+  /// Ca [track], dar dacă statisticile încă nu au pornit (contul tocmai confirmat, acordul încă se
+  /// citește), evenimentul așteaptă în memorie. Pleacă doar dacă statisticile pornesc în rularea
+  /// asta; la o oprire se aruncă.
+  void trackWhenOn(TelemetryEvent event, {required String language}) {
+    if (_current.analytics) return track(event, language: language);
+    if (_stoppedThisRun || _waiting.length >= maxWaiting) return;
+    _waiting.add((event, language));
+  }
+
+  static const int maxWaiting = 5;
+
   Future<bool> _apply(TelemetryDecision requested) async {
     final next = _stoppedThisRun ? TelemetryDecision.off : requested;
     var saved = await memory.read();
@@ -94,6 +108,7 @@ class TelemetryService {
       if (_current.crashReports) await crashes.stop();
       _current = TelemetryDecision.off;
       _stoppedThisRun = true;
+      _waiting.clear();
       await files.wipe();
       await memory.write(const TelemetryMemory(resetPending: true));
       return false;
@@ -116,6 +131,14 @@ class TelemetryService {
       crashReports: _current.crashReports || startCrashes,
     );
     await memory.write(const TelemetryMemory(wasOn: true));
+    if (startAnalytics) {
+      // După `apply` din coadă: capturile se pun la rând după pornire.
+      final waiting = [..._waiting];
+      _waiting.clear();
+      for (final (event, language) in waiting) {
+        track(event, language: language);
+      }
+    }
     return startAnalytics;
   }
 }

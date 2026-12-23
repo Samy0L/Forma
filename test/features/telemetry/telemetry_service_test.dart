@@ -57,6 +57,38 @@ void main() {
       expect(r.files.wipes, 0);
     });
 
+    test('trackWhenOn: așteaptă în memorie și pleacă după pornire', () async {
+      final r = _Rig();
+      r.service.trackWhenOn(TelemetryEvent.accountCreated(), language: 'ro');
+      expect(r.analytics.events, isEmpty);
+      await r.service.apply(_on);
+      await r.service.apply(_on);
+      expect(r.analytics.events.map((e) => e.$1), ['account_created']);
+    });
+
+    test('trackWhenOn: aruncat la oprire, cel mult câteva în așteptare', () async {
+      final r = _Rig();
+      for (var i = 0; i < TelemetryService.maxWaiting + 3; i++) {
+        r.service.trackWhenOn(TelemetryEvent.dataExported(), language: 'ro');
+      }
+      await r.service.apply(_on);
+      await r.service.apply(_on);
+      expect(r.analytics.events, hasLength(TelemetryService.maxWaiting));
+
+      await r.service.apply(TelemetryDecision.off);
+      r.service.trackWhenOn(TelemetryEvent.accountCreated(), language: 'ro');
+      await r.service.apply(_on);
+      expect(r.analytics.events, hasLength(TelemetryService.maxWaiting));
+    });
+
+    test('trackWhenOn fără pornire în rularea asta: nu pleacă nimic', () async {
+      final r = _Rig();
+      r.service.trackWhenOn(TelemetryEvent.accountCreated(), language: 'ro');
+      await r.service.apply(TelemetryDecision.off);
+      expect(r.analytics.calls, isEmpty);
+      expect(r.analytics.events, isEmpty);
+    });
+
     test('retragerea: se opresc, fișierele se șterg, id-uri noi data viitoare, nimic până la repornire', () async {
       final r = _Rig();
       await r.service.apply(_on);

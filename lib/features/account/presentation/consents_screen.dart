@@ -11,6 +11,8 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../data/account_repository.dart';
 import '../domain/account_models.dart';
 import '../domain/account_rules.dart';
@@ -77,6 +79,7 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
           if (mounted) context.go(AppRoutes.accountConfirm);
         case SignUpOutcome.signedIn:
           ref.read(signUpDraftProvider.notifier).clear();
+          ref.read(telemetryProvider).trackWhenOn(TelemetryEvent.accountCreated());
           // Contul e nou: fără plan, urmează chestionarul.
           context.go(ref.read(savedPlanProvider) == null ? AppRoutes.goal : AppRoutes.today);
       }

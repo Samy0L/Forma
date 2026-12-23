@@ -1185,7 +1185,7 @@
   "consentsHealthSemantic": "I agree to keep my health data in my account",
   "consentsOptional": "Optional",
   "consentsAnalyticsTitle": "Anonymous statistics",
-  "consentsAnalyticsBody": "Helps us see what works in the app.",
+  "consentsAnalyticsBody": "Usage statistics and crash reports, with no personal data. Helps us see what works and what breaks.",
   "consentsMarketingTitle": "News by notification",
   "consentsMarketingBody": "New features and community challenges.",
   "consentsCreate": "Create account",

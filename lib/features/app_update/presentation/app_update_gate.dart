@@ -9,6 +9,8 @@ import '../../../core/domain/app_version.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/track_when_visible.dart';
 import '../data/app_requirements_repository.dart';
 
 /// Cu server, versiunea minimă de pe server; fără server, nicio verificare.
@@ -92,7 +94,13 @@ class _AppUpdateGateState extends ConsumerState<AppUpdateGate> {
           offstage: blocked,
           child: TickerMode(enabled: !blocked, child: widget.child),
         ),
-        if (blocked) const AppUpdateScreen(),
+        if (blocked)
+          TrackWhenVisible(
+            waitForStart: true,
+            event: (ref) =>
+                TelemetryEvent.updateRequiredShown(storeLink: ref.read(updateRequiredProvider).value?.store != null),
+            child: const AppUpdateScreen(),
+          ),
       ],
     );
   }

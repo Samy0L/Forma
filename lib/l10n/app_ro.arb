@@ -2335,7 +2335,7 @@
   "consentsHealthSemantic": "Sunt de acord ca datele de sănătate să fie salvate în cont",
   "consentsOptional": "Opționale",
   "consentsAnalyticsTitle": "Statistici anonime",
-  "consentsAnalyticsBody": "Ne ajută să vedem ce funcționează în aplicație.",
+  "consentsAnalyticsBody": "Statistici de folosire și rapoarte de erori, fără date personale. Ne ajută să vedem ce funcționează și ce se strică.",
   "consentsMarketingTitle": "Noutăți prin notificări",
   "consentsMarketingBody": "Funcții noi și provocări din comunitate.",
   "consentsCreate": "Creează contul",

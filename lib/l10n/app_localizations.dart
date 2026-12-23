@@ -6836,7 +6836,7 @@ abstract class AppLocalizations {
   /// No description provided for @consentsAnalyticsBody.
   ///
   /// In ro, this message translates to:
-  /// **'Ne ajută să vedem ce funcționează în aplicație.'**
+  /// **'Statistici de folosire și rapoarte de erori, fără date personale. Ne ajută să vedem ce funcționează și ce se strică.'**
   String get consentsAnalyticsBody;
 
   /// No description provided for @consentsMarketingTitle.

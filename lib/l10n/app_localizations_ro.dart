@@ -4169,7 +4169,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get consentsAnalyticsBody =>
-      'Ne ajută să vedem ce funcționează în aplicație.';
+      'Statistici de folosire și rapoarte de erori, fără date personale. Ne ajută să vedem ce funcționează și ce se strică.';
 
   @override
   String get consentsMarketingTitle => 'Noutăți prin notificări';

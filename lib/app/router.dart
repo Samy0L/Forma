@@ -12,6 +12,7 @@ import '../features/account/presentation/new_password_screen.dart';
 import '../features/account/presentation/pending_confirmation.dart';
 import '../features/account/presentation/sign_in_screen.dart';
 import '../features/account/presentation/sign_up_screen.dart';
+import '../features/community/presentation/community_providers.dart';
 import '../features/community/presentation/community_screen.dart';
 import '../features/community/presentation/moderation_screen.dart';
 import '../features/exercise/presentation/exercise_screen.dart';
@@ -40,6 +41,8 @@ import '../features/progress/presentation/progress_screen.dart';
 import '../features/progress/presentation/records_screen.dart';
 import '../features/sync/presentation/account_binding.dart';
 import '../features/sync/presentation/account_switch_screen.dart';
+import '../features/telemetry/domain/telemetry_event.dart';
+import '../features/telemetry/presentation/track_when_visible.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../features/workout/domain/workout_launch.dart';
 import '../features/workout/presentation/workout_history_controller.dart';
@@ -291,8 +294,20 @@ final routerProvider = Provider<GoRouter>((ref) {
           fromProgress: state.uri.queryParameters['from'] == 'progress',
         ),
       ),
-      GoRoute(path: AppRoutes.progressRecords, builder: (context, state) => const RecordsScreen()),
-      GoRoute(path: AppRoutes.comparator, builder: (context, state) => const ComparatorScreen()),
+      GoRoute(
+        path: AppRoutes.progressRecords,
+        builder: (context, state) => TrackWhenVisible(
+          event: (_) => TelemetryEvent.progressOpened(section: ProgressSection.records),
+          child: const RecordsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.comparator,
+        builder: (context, state) => TrackWhenVisible(
+          event: (_) => TelemetryEvent.progressOpened(section: ProgressSection.comparator),
+          child: const ComparatorScreen(),
+        ),
+      ),
       GoRoute(
         path: AppRoutes.photoCapture,
         builder: (context, state) =>
@@ -353,7 +368,14 @@ ExerciseId? _exerciseId(GoRouterState state) => ExerciseId.values.asNameMap()[st
 Widget _tabScreen(AppTab tab) => switch (tab) {
   AppTab.today => const TodayScreen(),
   AppTab.plan => const PlanScreen(mode: PlanScreenMode.tab),
-  AppTab.progress => const ProgressScreen(),
-  AppTab.community => const CommunityScreen(),
+  AppTab.progress => TrackWhenVisible(
+    event: (_) => TelemetryEvent.progressOpened(section: ProgressSection.overview),
+    child: const ProgressScreen(),
+  ),
+  AppTab.community => TrackWhenVisible(
+    event: (ref) =>
+        TelemetryEvent.communityOpened(hasGroup: ref.read(communityZoneProvider).value?.groups.isNotEmpty ?? false),
+    child: const CommunityScreen(),
+  ),
   AppTab.profile => const ProfileScreen(),
 };

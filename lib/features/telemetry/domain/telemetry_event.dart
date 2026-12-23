@@ -7,6 +7,17 @@ import '../../plan/domain/split_planner.dart';
 import '../../workout/domain/extra_workout.dart';
 import '../../workout/domain/workout_log.dart';
 
+/// `workout_completed` dintr-un antrenament încheiat (terminat în Ghidat sau „Încheie” pe Azi).
+TelemetryEvent workoutCompletedEvent(WorkoutLog log) => TelemetryEvent.workoutCompleted(
+  sessionKind: log.session.kind,
+  duration: log.activeTime,
+  exercisesDone: log.exercises.where((e) => e.isDone).length,
+  exercisesPlanned: log.exercises.length,
+  setsDone: log.allLogs.fold(0, (sum, e) => sum + e.workSetCount),
+  replacementsCount: log.exercises.where((e) => e.replacedFrom != null).length,
+  warmup: log.warmup,
+);
+
 /// Ce media a arătat ecranul exercițiului.
 enum GuideMedia { clip, mannequin, silhouette }
 

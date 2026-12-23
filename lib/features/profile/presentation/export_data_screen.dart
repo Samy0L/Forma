@@ -15,6 +15,8 @@ import '../../account/presentation/account_widgets.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../plan/presentation/schedule_controller.dart';
 import '../../sync/data/health_sync_repository.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../../sync/domain/data_export.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 
@@ -67,6 +69,7 @@ class _ExportDataScreenState extends ConsumerState<ExportDataScreen> {
       final saved = await ref
           .read(fileSaverProvider)
           .save(fileName: fileName, bytes: bytes, mimeType: DataExport.mimeType);
+      if (saved) ref.read(telemetryProvider).track(TelemetryEvent.dataExported());
       _finish(saved: saved ? fileName : null);
     } on Object catch (error) {
       debugPrint('Forma: exportul nu s-a salvat ($error)');

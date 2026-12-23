@@ -15,6 +15,8 @@ import '../../onboarding/presentation/onboarding_l10n.dart';
 import '../../photos/domain/photo_schedule.dart';
 import '../../photos/presentation/photo_providers.dart';
 import '../../photos/presentation/reminder_widgets.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../../today/presentation/session_options_sheet.dart';
 import '../domain/exercise.dart';
 import '../domain/exercise_catalog.dart';
@@ -62,6 +64,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       _savingPhotos = answers.photos.isNotEmpty;
     });
     final now = ref.read(clockProvider)();
+    final firstPlan = ref.read(savedPlanProvider) == null;
     if (answers.photos.isNotEmpty) {
       // Micșorate, fără EXIF și criptate pe disc; din memorie dispar.
       final saved = await ref.read(photoLibraryProvider.notifier).importAll(answers.photos, now);
@@ -81,10 +84,34 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             retired: ExerciseCatalog.retired,
           ),
         );
+    _trackPlanCreated(firstPlan: firstPlan);
     if (answers.photoReminder) await _askForNotifications();
     if (!mounted) return;
     setState(() => _saving = _savingPhotos = false);
     context.go(AppRoutes.today);
+  }
+
+  /// Doar cu acordul „Statistici anonime” (altfel nu pleacă nimic). Fără sex, vârstă, greutăți sau zone cu dureri.
+  void _trackPlanCreated({required bool firstPlan}) {
+    final plan = ref.read(generatedPlanProvider);
+    final split = plan.split;
+    if (split == null) return;
+    final input = plan.input;
+    ref
+        .read(telemetryProvider)
+        .track(
+          TelemetryEvent.planCreated(
+            firstPlan: firstPlan,
+            goal: input.goal,
+            level: input.level,
+            sessionLength: input.sessionLength,
+            daysPerWeek: input.days.length,
+            split: split,
+            profile: input.profile,
+            equipmentCount: input.equipment.length,
+            focus: input.focus,
+          ),
+        );
   }
 
   /// Reminderul pentru poze e pornit: întâi explicația, apoi (dacă vrea) dialogul sistemului. O singură

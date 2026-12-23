@@ -1153,6 +1153,17 @@ Răspunsurile tale: ca recomandarea mea la întrebările 1–11, cu completăril
 12. **Fișierele șterse la oprire (Android, verificat în codul SDK-urilor):** `INSTALLATION` (în `files` și `cache`), `cache/sentry` și `cache/io.sentry` (rapoartele nesalvate), cozile PostHog `cache/posthog-disk-queue`, `posthog-disk-replay-queue` și `posthog-disk-logs-queue`. Căile pe iOS rămân de verificat pe Mac (în TODO).
 13. **Semnul local** (`telemetry_state.json`: „a fost pornită”, „reset în așteptare”) și ștergerea merg și în build-urile fără chei. Un fișier stricat înseamnă „reset în așteptare”.
 
+**Decizii din 15C (unde pleacă fiecare eveniment):**
+14. **`plan_created`** pleacă din „Salvează și începe”. `first_plan` = pe telefon nu era niciun plan salvat. După schimbarea contului (planul se șterge), următorul plan e tot „primul”.
+15. **`account_created`** pleacă când se încheie așteptarea confirmării pentru contul creat pe acest telefon. Fără confirmare de email (`signedIn` direct), pleacă imediat după creare. Pentru că statisticile pornesc abia după ce acordul se citește de pe server, evenimentul așteaptă în memorie (cel mult 5 evenimente, doar în rularea curentă, aruncate la oprire): `trackWhenOn`. La fel și `update_required_shown`, care apare de obicei la pornire. Limită cunoscută: dacă cineva creează un cont, nu-l confirmă și intră apoi în alt cont deja confirmat, evenimentul se trimite o dată în plus (fără nicio dată despre cont).
+16. **`workout_started`** pleacă la începutul unei sesiuni din plan (nu la reluare). `rescheduled` = făcută în altă zi a săptămânii decât cea din plan (mutată sau pornită din tabul Plan). Antrenamentul în plus are doar `extra_workout_started`, la alegerea lui.
+17. **`workout_completed`** pleacă la „Încheie antrenamentul” din Ghidat și la „Încheie” de pe Azi, doar dacă are măcar o serie (fără serii, antrenamentul dispare). `exercises_done` față de `exercises_planned` arată un final mai devreme.
+18. **`exercise_replaced`** pleacă din Ghidat și din ecranul exercițiului. `option_rank` = poziția variantei alese în listă (1–3), fără motiv.
+19. **`exercise_guide_opened`** pleacă o dată pe exercițiu la fiecare deschidere a ecranului exercițiului (și la glisarea pe altul). `media` = ce se vede în acel moment: `clip` dacă clipul e deja pe telefon, altfel `mannequin` sau `silhouette`. Un clip care încă se descarcă apare ca media din cod.
+20. **`progress_opened`** și **`community_opened`** pleacă la fiecare intrare pe tab sau pe ecran (`TrackWhenVisible`, după `TickerMode`). `has_group` = zona are deja grupuri.
+21. **`community_message_sent`** pleacă doar pentru mesajele scrise, după ce serverul le-a primit. Partajarea antrenamentului nu se numără. **`community_message_reported`** pleacă cu motivul (categoria din listă). **`group_requested`** pleacă după ce serverul a primit cererea. **`calendar_sync_changed`** pleacă la pornirea și la oprirea sincronizării. **`data_exported`** pleacă doar dacă fișierul s-a salvat.
+22. **Textul acordului** „Statistici anonime”: „Statistici de folosire și rapoarte de erori, fără date personale. Ne ajută să vedem ce funcționează și ce se strică.” Designul are textul vechi; diferența e notată aici.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

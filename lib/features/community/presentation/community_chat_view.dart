@@ -11,6 +11,8 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../account/presentation/account_providers.dart';
 import '../../account/presentation/locality_change.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../domain/community.dart';
@@ -70,6 +72,8 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
       if (mounted) setState(() => _sendFailure = e);
       return;
     }
+    // Fără textul mesajului și fără grup: doar că a plecat un mesaj.
+    ref.read(telemetryProvider).track(TelemetryEvent.communityMessageSent());
     _text.clear();
   }
 

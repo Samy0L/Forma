@@ -4138,7 +4138,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentsAnalyticsTitle => 'Anonymous statistics';
 
   @override
-  String get consentsAnalyticsBody => 'Helps us see what works in the app.';
+  String get consentsAnalyticsBody =>
+      'Usage statistics and crash reports, with no personal data. Helps us see what works and what breaks.';
 
   @override
   String get consentsMarketingTitle => 'News by notification';

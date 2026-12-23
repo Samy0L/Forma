@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/locale_provider.dart';
 import '../../account/domain/account_models.dart';
 import '../../account/presentation/account_providers.dart';
+import '../../account/presentation/pending_confirmation.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../data/telemetry_clients.dart';
 import '../data/telemetry_service.dart';
@@ -65,6 +66,10 @@ final telemetryRunnerProvider = Provider<void>((ref) {
       }, onError: (Object _) {}),
     );
   }, fireImmediately: true);
+  // Contul creat pe acest telefon tocmai a fost confirmat (așteptarea se încheie doar la confirmare).
+  ref.listen<String?>(pendingConfirmationProvider, (previous, next) {
+    if (previous != null && next == null) ref.read(telemetryProvider).trackWhenOn(TelemetryEvent.accountCreated());
+  });
 });
 
 /// Ce folosesc ecranele: `ref.read(telemetryProvider).track(TelemetryEvent.…)`. Nu face nimic
@@ -79,8 +84,10 @@ class Telemetry {
   final TelemetryService _service;
   final String Function() _language;
 
-  void track(TelemetryEvent event) {
-    final language = _language();
-    _service.track(event, language: language == 'en' ? 'en' : 'ro');
-  }
+  void track(TelemetryEvent event) => _service.track(event, language: _languageKey());
+
+  /// Pentru evenimentele de dinaintea pornirii statisticilor ([TelemetryService.trackWhenOn]).
+  void trackWhenOn(TelemetryEvent event) => _service.trackWhenOn(event, language: _languageKey());
+
+  String _languageKey() => _language() == 'en' ? 'en' : 'ro';
 }

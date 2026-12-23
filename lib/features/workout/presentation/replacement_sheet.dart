@@ -14,10 +14,13 @@ import '../domain/replacement_finder.dart';
 
 /// Ce s-a ales în Înlocuire.
 class ReplacementChoice {
-  const ReplacementChoice(this.exercise, this.scope);
+  const ReplacementChoice(this.exercise, this.scope, {this.rank = 1});
 
   final ExerciseId exercise;
   final ReplacementScope scope;
+
+  /// A câta variantă din listă (1 = prima propusă), pentru statistici.
+  final int rank;
 }
 
 /// Înlocuire (Inlocuire.dc.html): motivul, cel mult 3 variante cu echipamentul profilului activ
@@ -100,7 +103,9 @@ class _ReplacementSheetState extends State<_ReplacementSheet> {
         label: chosen == null ? l10n.replaceAction : l10n.replaceWith(decapitalize(chosen.id.shortName(l10n))),
         // Numele lungi nu încap: butonul spune doar „Înlocuiește” (varianta aleasă e bifată mai sus).
         compactLabel: l10n.replaceAction,
-        onPressed: chosen == null ? null : () => Navigator.of(context).pop(ReplacementChoice(chosen.id, _scope)),
+        onPressed: chosen == null
+            ? null
+            : () => Navigator.of(context).pop(ReplacementChoice(chosen.id, _scope, rank: _selected + 1)),
       ),
       // Pe ecranele mici, variantele se derulează între titlu și buton.
       child: Flexible(

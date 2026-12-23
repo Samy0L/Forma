@@ -16,6 +16,8 @@ import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../../today/presentation/today_l10n.dart';
 import '../../workout/domain/guided_workout.dart';
 import '../../workout/domain/replacement_finder.dart';
@@ -47,6 +49,16 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
   /// după o înlocuire, sesiunea rămâne aceeași, cu alt exercițiu pe același loc).
   bool _inSession = false;
 
+  /// Exercițiile deja raportate în această deschidere (`exercise_guide_opened`, o dată pe exercițiu).
+  final Set<ExerciseId> _reported = {};
+
+  void _reportShown(ExerciseId id) {
+    if (!_reported.add(id)) return;
+    ref
+        .read(telemetryProvider)
+        .track(TelemetryEvent.exerciseGuideOpened(exercise: id, media: shownGuideMedia(ref, id)));
+  }
+
   @override
   void dispose() {
     _pages?.dispose();
@@ -68,6 +80,10 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
     final pages = _pages ??= () {
       _inSession = session != null;
       _index = session == null ? 0 : items.indexWhere((e) => e.exercise.id == widget.exercise);
+      final first = items[_index].exercise.id;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _reportShown(first);
+      });
       return PageController(initialPage: _index);
     }();
 
@@ -103,7 +119,10 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
                 child: PageView.builder(
                   controller: pages,
                   itemCount: items.length,
-                  onPageChanged: (i) => setState(() => _index = i),
+                  onPageChanged: (i) {
+                    setState(() => _index = i);
+                    _reportShown(items[i].exercise.id);
+                  },
                   itemBuilder: (context, i) => _ExercisePage(
                     key: ValueKey(items[i].exercise.id),
                     planned: items[i],
@@ -153,6 +172,11 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
       initialReason: planned.exercise.gear == null ? ReplacementReason.dislike : ReplacementReason.busy,
     );
     if (choice == null || !mounted) return;
+    ref
+        .read(telemetryProvider)
+        .track(
+          TelemetryEvent.exerciseReplaced(from: planned.exercise.id, to: choice.exercise, optionRank: choice.rank),
+        );
     final latest = ref.read(savedPlanProvider) ?? saved;
     await ref
         .read(savedPlanProvider.notifier)

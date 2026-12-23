@@ -21,6 +21,8 @@ import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../domain/guided_workout.dart';
 import '../data/rest_notifications.dart';
 import '../domain/progression.dart';
@@ -163,6 +165,19 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     final started = _started;
     if (started == null) return;
     await ref.read(workoutHistoryProvider.notifier).begin(workout.log);
+    // Antrenamentul în plus are evenimentul lui (`extra_workout_started`, din ecranul de alegere).
+    if (!workout.log.isExtra) {
+      ref
+          .read(telemetryProvider)
+          .track(
+            TelemetryEvent.workoutStarted(
+              sessionKind: started.kind,
+              exerciseCount: workout.log.exercises.length,
+              // Făcută în altă zi decât cea din plan (mutată sau începută din tabul Plan).
+              rescheduled: started.day != Weekday.of(workout.log.startedAt),
+            ),
+          );
+    }
     // „Doar data viitoare” (din tabul Plan) se consumă când pornește sesiunea.
     final saved = ref.read(savedPlanProvider);
     if (saved != null && saved.replacements.nextTime.containsKey(started.key)) {
@@ -255,6 +270,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     setState(() => _workout = finished);
     _syncRestAlert();
     await ref.read(workoutHistoryProvider.notifier).save(finished.log);
+    ref.read(telemetryProvider).track(workoutCompletedEvent(finished.log));
     if (mounted) context.go(AppRoutes.workoutSummaryOf(finished.log.id));
   }
 
@@ -296,6 +312,15 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     );
     _targets[choice.exercise] = target;
     _apply((w) => w.replaceCurrent(choice.exercise, target), save: true);
+    ref
+        .read(telemetryProvider)
+        .track(
+          TelemetryEvent.exerciseReplaced(
+            from: current.exerciseLog.exercise,
+            to: choice.exercise,
+            optionRank: choice.rank,
+          ),
+        );
     if (choice.scope == ReplacementScope.permanent) {
       final latest = ref.read(savedPlanProvider) ?? saved;
       await ref

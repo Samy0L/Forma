@@ -9,6 +9,8 @@ import '../../../l10n/app_localizations.dart';
 import '../../plan/domain/week_schedule.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../plan/presentation/schedule_controller.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../data/calendar_gateway.dart';
 import '../data/calendar_store_repository.dart';
 import '../data/calendar_syncer.dart';
@@ -64,6 +66,7 @@ class CalendarController extends Notifier<CalendarState> {
   /// Pornește sincronizarea în [calendarId] (după ce accesul a fost dat).
   Future<CalendarSyncStatus> enable(String calendarId) async {
     await _saveSettings(state.settings.copyWith(enabled: true, calendarId: calendarId));
+    ref.read(telemetryProvider).track(TelemetryEvent.calendarSyncChanged(enabled: true));
     return sync();
   }
 
@@ -113,6 +116,7 @@ class CalendarController extends Notifier<CalendarState> {
   Future<CalendarSyncStatus> stop() => _enqueue(() async {
     final (next, status) = await CalendarSyncer(_gateway).stop(state.store);
     await _persist(next, status);
+    ref.read(telemetryProvider).track(TelemetryEvent.calendarSyncChanged(enabled: false));
     return status;
   });
 

@@ -7,11 +7,23 @@ import '../../plan/domain/exercise.dart';
 import '../../plan/presentation/body_figure_provider.dart';
 import '../../catalog/presentation/catalog_providers.dart';
 import '../../plan/presentation/plan_l10n.dart';
+import '../../telemetry/domain/telemetry_event.dart';
 import '../domain/clip_timing.dart';
 import '../domain/exercise_media.dart';
 import '../domain/exercise_media_catalog.dart';
 import 'clip_providers.dart';
 import 'exercise_l10n.dart';
+
+/// Ce arată acum [ExercisePlayerView] pentru [id] (pentru statistici): clipul, dacă e pe telefon
+/// și are date valide, altfel media din cod.
+GuideMedia shownGuideMedia(WidgetRef ref, ExerciseId id) {
+  final timing = ref.read(catalogCorrectionsProvider).clips[id];
+  if (timing != null && ref.read(exerciseClipProvider(id)).value != null) return GuideMedia.clip;
+  return switch (ExerciseMediaCatalog.of(id).animation) {
+    MannequinSource() => GuideMedia.mannequin,
+    SilhouetteSource() => GuideMedia.silhouette,
+  };
+}
 
 /// Playerul pentru un exercițiu, construit din [ExerciseMedia]: animația, indicațiile și
 /// tempo-ul vin din date, nu sunt scrise în ecran.

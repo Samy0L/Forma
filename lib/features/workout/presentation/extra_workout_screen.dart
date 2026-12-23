@@ -10,6 +10,8 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../../today/presentation/today_l10n.dart';
 import '../domain/extra_workout.dart';
 import 'extra_workout_providers.dart';
@@ -143,6 +145,9 @@ class _ExtraWorkoutScreenState extends ConsumerState<ExtraWorkoutScreen> {
 
   void _start(ExtraWorkout workout) {
     ref.read(pendingExtraWorkoutProvider.notifier).choose(workout.session);
+    ref
+        .read(telemetryProvider)
+        .track(TelemetryEvent.extraWorkoutStarted(kind: workout.kind, warningShown: workout.warnings.isNotEmpty));
     context.push(AppRoutes.extraWorkoutStart);
   }
 

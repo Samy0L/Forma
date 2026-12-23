@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/clock.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../../workout/domain/workout_log.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 import '../data/schedule_changes_repository.dart';
@@ -24,6 +26,7 @@ class ScheduleController extends Notifier<ScheduleChanges> {
     final week = _week();
     if (week == null || !week.moveTargets(slot).contains(dateOnly(to))) return false;
     await _set(state.withMove(slot.plannedOn, to));
+    _track(RescheduleAction.move, slot);
     return true;
   }
 
@@ -32,7 +35,14 @@ class ScheduleController extends Notifier<ScheduleChanges> {
     final week = _week();
     if (week == null || !week.canChange(slot)) return false;
     await _set(state.withSkip(slot.plannedOn));
+    _track(RescheduleAction.skip, slot);
     return true;
+  }
+
+  void _track(RescheduleAction action, ScheduleSlot slot) {
+    final kind = slot.session?.kind;
+    if (kind == null) return;
+    ref.read(telemetryProvider).track(TelemetryEvent.sessionRescheduled(action: action, sessionKind: kind));
   }
 
   /// Programul de acum, din [state] (nu din [currentWeekScheduleProvider], care depinde de acest

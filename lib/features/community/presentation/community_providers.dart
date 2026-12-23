@@ -8,6 +8,8 @@ import '../../../core/time/clock.dart';
 import '../../account/data/account_repository.dart';
 import '../../account/domain/account_models.dart';
 import '../../account/presentation/account_providers.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../data/chat_repository.dart';
 import '../data/community_directory.dart';
 import '../data/community_settings_repository.dart';
@@ -140,6 +142,7 @@ class CommunitySettingsController extends Notifier<CommunitySettings> {
     if (item.mine) return;
     await _set(state.report(item.id));
     await _guard('raportarea', () => ref.read(chatRepositoryProvider).report(item.id, reason));
+    ref.read(telemetryProvider).track(TelemetryEvent.communityMessageReported(reason: reason));
   }
 }
 
@@ -225,6 +228,7 @@ class GroupRequestActions {
   Future<void> request({required bool wantsModerator}) async {
     try {
       await _repository.request(wantsModerator: wantsModerator);
+      _ref.read(telemetryProvider).track(TelemetryEvent.groupRequested());
     } finally {
       _ref.invalidate(groupRequestProvider);
     }

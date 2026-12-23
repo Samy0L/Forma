@@ -18,6 +18,8 @@ import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../photos/presentation/photo_providers.dart';
 import '../../progress/presentation/progress_providers.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../../workout/domain/workout_log.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 import '../domain/today_summary.dart';
@@ -144,7 +146,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     );
   }
 
-  void _end(WorkoutLog open) => ref.read(workoutHistoryProvider.notifier).end(open.id);
+  Future<void> _end(WorkoutLog open) async {
+    await ref.read(workoutHistoryProvider.notifier).end(open.id);
+    // Încheiat cu măcar o serie de lucru (fără serii, antrenamentul dispare).
+    final ended = ref.read(workoutHistoryProvider).byId(open.id);
+    if (ended != null && ended.counts) ref.read(telemetryProvider).track(workoutCompletedEvent(ended));
+  }
 
   /// Progres pe luna curentă, chiar dacă acolo era deschisă altă lună („Recorduri în decembrie”).
   void _openProgress() {
