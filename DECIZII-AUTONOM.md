@@ -1463,6 +1463,68 @@ Ramura `etapa-7`, pornită din `main` (`v0.6.0`). Nimic pe `main`, pe forma-dev 
   - sursa terță (modelavailability.com, $0,82 / $4,13) nu se mai folosește; ea arăta doar prețul introductiv, rotunjit.
 - **Teste:** 41, cu client fals.
 
+## Plan pas 7 (noapte): recunoașterea reală a aparatelor, fără alegerea modelului, 24.12.2026
+
+Pe `etapa-7`. Nimic pe `main`, pe forma-dev, în Google Cloud sau în vreo consolă; niciun deploy și niciun apel real spre un model. Supabase doar local. Un commit pe sub-pas, cu push pe `origin/etapa-7`. Modelul rămâne o setare (secretul funcției), completată după măsurătoare.
+
+- **7B, interfața** (`lib/features/onboarding/domain/equipment_recognizer.dart`):
+  - `recognize` întoarce un rezultat închis (`sealed`):
+    - `RecognitionFound`: sigur, sau „N-am recunoscut” (listă goală), ca acum;
+    - `RecognitionUnsure`: nesigur, cu 2–3 variante;
+    - `RecognitionManual(motiv)`: fără cont, fără acord, fără internet, limita zilnică, eroare sau timp depășit.
+  - Trei implementări:
+    - `CloudEquipmentRecognizer`: pregătește poza pe telefon (1024 px, JPEG, fără EXIF, cu `preparePhoto` existent), apelează funcția prin `RecognitionGateway` și verifică răspunsul încă o dată pe telefon;
+    - `ManualEquipmentRecognizer(motiv)`;
+    - `MockEquipmentRecognizer`: rămâne pentru teste și pentru build-urile fără `env/<mediu>.json`.
+  - Providerul alege după starea contului:
+    - fără server, simulatul;
+    - fără cont, manual;
+    - acordurile necitite din lipsă de rețea, manual cu motivul „fără internet”;
+    - fără acord, manual;
+    - cu acord, cloud.
+  - Sigur: aparatul intră în listă cu eticheta volt, ca acum. „Sigur” de la model cu încredere sub prag e afișat la prag, ca să nu dispară.
+  - Nesigur: se deschide alegerea manuală (7C) cu variantele primele. Dacă e închisă fără alegere, aparatul intră în listă ca nesigur, cu „Confirmă”, ca acum.
+- **7C, alegerea manuală:**
+  - foaie (`AppBottomSheet`) cu poza deasupra, câmpul de căutare (`AppTextField`) și lista celor 21 de tipuri (`ListCard`, `ListRow`, `ListRowIcon`);
+  - căutarea nu ține cont de diacritice și caută în nume și în detaliu;
+  - deasupra apare o linie cu motivul (fără internet, limită atinsă etc.); la nesigur, „Variante” vin primele;
+  - totul local, fără rețea.
+  - Notată în TODO pentru verificarea ta de design.
+- **7D, acordul „Recunoaștere aparate în cloud”:**
+  - tip nou de acord pe server: `equipment_recognition`. Migrarea doar locală; documentul în seed trimite la secțiunea nouă din Politica de test;
+  - foaia de acord apare la prima scanare, doar cu cont: ce pleacă (poza micșorată, fără locație, fără nume), unde (Google Vertex AI, UE) și faptul că poza nu se păstrează la noi;
+  - „Accept” scrie acordul pe server. „Aleg manual” deschide alegerea manuală și ține minte pe telefon refuzul, ca foaia să nu revină la fiecare poză; acordul se poate da oricând din „Acordurile tale”;
+  - pe ecranul camerei, sub indicație: „Fotografiază doar aparatul, fără oameni.”;
+  - în „Acordurile tale” (doar în Profil, nu la crearea contului): un rând opțional nou. Retragerea invalidează acordurile, iar providerul trece imediat la manual; serverul refuză și el.
+  - `ConsentState.total` crește la 5.
+- **7E, Edge Function `recognize-equipment`** (`supabase/functions/`, Deno/TypeScript):
+  - fără dependențe externe, doar `fetch` și WebCrypto. Motivul: se testează complet fără rețea, iar autentificarea Google (JWT RS256 din cheia contului de serviciu) are câteva zeci de rânduri;
+  - ordinea:
+    1. sesiunea (`/auth/v1/user` cu tokenul utilizatorului);
+    2. configurarea (modelul, proiectul, cheia; regiunea doar „eu”, altfel 503);
+    3. poza: doar JPEG, cel mult 1024 px, fără segmente EXIF/XMP, cel mult 1,5 MB; verificată din octeți, fără bibliotecă;
+    4. RPC-ul `begin_equipment_recognition()` cu tokenul utilizatorului: verifică acordul și numără scanarea, atomic;
+    5. modelul (Claude prin `rawPredict` sau Gemini prin `generateContent`, pe `aiplatform.eu.rep.googleapis.com`, `locations/eu`);
+    6. validarea JSON-ului.
+  - Funcția nu folosește cheia `service_role`: RPC-ul e `security definer` și citește `auth.uid()` din tokenul utilizatorului.
+  - Limita: 30 de scanări pe zi și pe cont (ziua după ora României), numărate la începerea apelului spre model. O eroare a modelului nu dă scanarea înapoi, ca să nu se poată ocoli limita. Tabelul păstrează doar ziua de azi și de ieri; restul se șterge la scrierea următoare.
+  - Poza nu se scrie nicăieri. Jurnalul primește doar coduri (`consent_required`, `model_error` etc.), fără corpul cererii sau al răspunsului; erorile spre aplicație sunt coduri fixe. Un test cu un model fals care aruncă o eroare cu poza în mesaj verifică că poza nu apare nici în răspuns, nici în jurnal.
+  - **O singură sursă pentru prompt și validare:** `supabase/functions/_shared/equipment_recognition.json` are cele 21 de tipuri (cu descrierile din prompt), promptul de sistem, textele pe profil, schema JSON și regulile (stări, 2–3 variante). `tool/vision_eval` îl citește de acolo, în loc de `catalog.py` / `answer.py` cu texte proprii. Validarea e scrisă în Python și în TypeScript, dar amândouă trec același set de cazuri din `equipment_recognition_cases.json`. Testul Dart verifică lista de tipuri față de enum.
+  - Teste Deno cu un model fals și un `fetch` fals. Deno lipsește pe calculator; îl adaug ca unealtă de dezvoltare în `package.json` (pachetul npm `deno`, ca `supabase`), doar pentru teste.
+- **7F, iconițele:**
+  - 6 iconițe noi în `AppIcons`, în stilul aparatelor: `viewBox` 32, linie 1,8, capete și colțuri rotunjite, dreptunghiuri cu `rx` 1–2, coordonate întregi;
+  - previzualizarea: `design/png/iconite-noi.png`, cu cele 7 existente lângă cele 6 noi, la 64 și la 24 px, pe fond deschis și închis.
+- **7G, documentele:**
+  - Politica de test: secțiunea „Recunoașterea aparatelor”, cu operatorul (Google Vertex AI, UE) și păstrarea de verificat la Google;
+  - Termenii de test: o propoziție despre funcția opțională;
+  - LANSARE.md: contul Google Cloud de producție, cheia contului de serviciu doar în secretele funcției, alerta de buget, condițiile de păstrare la Google, documentul nou pe forma-dev și în producție.
+- **Hotărâri după varianta mai sigură pentru date:**
+  - fără cont nu există scanare în cloud;
+  - acordurile necitite înseamnă manual;
+  - orice răspuns neverificat înseamnă manual;
+  - poza pleacă doar după acord și doar pregătită pe telefon;
+  - telefonul nu păstrează poza după alegere.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
