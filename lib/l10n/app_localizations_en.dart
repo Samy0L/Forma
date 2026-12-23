@@ -4897,9 +4897,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminLoading => 'Loading…';
 
   @override
-  String get adminComingSoon => 'This section comes in the next step.';
-
-  @override
   String get adminSignInTitle => 'Sign in to the panel';
 
   @override
@@ -5307,4 +5304,443 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adminFailureNetwork =>
       'The server isn\'t responding. Check your internet connection and try again.';
+
+  @override
+  String get adminNone => '—';
+
+  @override
+  String get adminSearchAction => 'Search';
+
+  @override
+  String get adminSearchEmpty => 'No results.';
+
+  @override
+  String get adminChange => 'Change';
+
+  @override
+  String get adminClose => 'Close';
+
+  @override
+  String get adminColName => 'Name';
+
+  @override
+  String get adminColArea => 'Area';
+
+  @override
+  String get adminColAge => 'Age';
+
+  @override
+  String get adminColStart => 'Start';
+
+  @override
+  String get adminColEnd => 'End';
+
+  @override
+  String get adminColBy => 'By';
+
+  @override
+  String get adminColAnnouncement => 'Announcement';
+
+  @override
+  String get adminColPeriod => 'Period';
+
+  @override
+  String get adminColSince => 'Since';
+
+  @override
+  String get adminColWhen => 'When';
+
+  @override
+  String get adminColWho => 'Who';
+
+  @override
+  String get adminColAction => 'Action';
+
+  @override
+  String get adminColTarget => 'Target';
+
+  @override
+  String get adminColDetails => 'Details';
+
+  @override
+  String adminPlace(String locality, String county) {
+    return '$locality, $county';
+  }
+
+  @override
+  String get adminUsersLead =>
+      'Search by first name (“Andrei”, “Andrei P”) or by the exact email. Results never show the email or phone.';
+
+  @override
+  String get adminUsersPrompt =>
+      'Enter a first name or an email and press “Search”.';
+
+  @override
+  String get adminUsersEmpty => 'No accounts found.';
+
+  @override
+  String get adminAgeUnder16 => 'under 16';
+
+  @override
+  String get adminAgeTeen => '16–17';
+
+  @override
+  String get adminAgeAdult => '18+';
+
+  @override
+  String get adminTagAdmin => 'Admin';
+
+  @override
+  String get adminTagModerator => 'Local moderator';
+
+  @override
+  String get adminTagSuspended => 'Suspended';
+
+  @override
+  String get adminTagActive => 'Active';
+
+  @override
+  String adminSuspendedUntil(String date) {
+    return 'until $date';
+  }
+
+  @override
+  String get adminSuspendedPermanent => 'permanently';
+
+  @override
+  String adminModeratorIn(String areas) {
+    return 'moderator in $areas';
+  }
+
+  @override
+  String get adminHistory => 'History';
+
+  @override
+  String get adminSuspendEllipsis => 'Suspend…';
+
+  @override
+  String get adminLiftEllipsis => 'Lift suspension…';
+
+  @override
+  String get adminLift => 'Lift suspension';
+
+  @override
+  String adminLiftTitle(String name) {
+    return 'Lift the suspension for $name';
+  }
+
+  @override
+  String get adminLiftLead =>
+      'The account gets Community access back. The reason stays in the log.';
+
+  @override
+  String get adminGrantEllipsis => 'Local moderator…';
+
+  @override
+  String adminHistoryTitle(String name) {
+    return 'Suspensions · $name';
+  }
+
+  @override
+  String get adminHistoryEmpty => 'No suspensions.';
+
+  @override
+  String get adminSuspensionPermanent => 'permanent';
+
+  @override
+  String get adminSuspensionActive => 'Active';
+
+  @override
+  String get adminSuspensionLifted => 'Lifted';
+
+  @override
+  String get adminSuspensionEnded => 'Ended';
+
+  @override
+  String adminSuspensionLiftedDetail(String date, String reason) {
+    return 'on $date: $reason';
+  }
+
+  @override
+  String get adminAnnouncementsLead =>
+      'They appear at the top of the Community chat for the area’s members, until they end or you stop them. Each person can close the announcement for themselves.';
+
+  @override
+  String get adminNewAnnouncement => 'New announcement…';
+
+  @override
+  String get adminAnnouncementsEmpty => 'No announcements.';
+
+  @override
+  String get adminAllAreas => 'All areas';
+
+  @override
+  String adminPeriodRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String adminPeriodOpen(String start) {
+    return 'from $start, until stopped';
+  }
+
+  @override
+  String get adminStatusActive => 'Active';
+
+  @override
+  String get adminStatusEnded => 'Stopped';
+
+  @override
+  String get adminEnd => 'Stop';
+
+  @override
+  String adminEndTitle(String title) {
+    return 'Stop the announcement “$title”?';
+  }
+
+  @override
+  String get adminEndLead =>
+      'It disappears from the chat for all members of the area. It stays in the list and in the log.';
+
+  @override
+  String get adminAnnouncementDialogTitle => 'New announcement';
+
+  @override
+  String get adminAnnouncementArea => 'Area';
+
+  @override
+  String get adminAnnouncementOneArea => 'One area';
+
+  @override
+  String get adminAnnouncementTitleLabel => 'Title';
+
+  @override
+  String get adminAnnouncementBodyLabel => 'Text';
+
+  @override
+  String get adminAnnouncementBodyHint =>
+      'At most 500 characters. Shown in full when the person taps the announcement.';
+
+  @override
+  String get adminAnnouncementLength => 'How long';
+
+  @override
+  String get adminAnnouncementOpen => 'Until stopped';
+
+  @override
+  String get adminPublish => 'Publish';
+
+  @override
+  String get adminAreaSearchLabel => 'Search the locality or sector';
+
+  @override
+  String get adminAreaRequired => 'Choose the area.';
+
+  @override
+  String get adminAreaNoGroups => 'no groups yet';
+
+  @override
+  String adminAreaOption(String name, String county) {
+    return '$name, $county';
+  }
+
+  @override
+  String get adminModeratorsLead =>
+      'They moderate only their area’s groups: they hide and restore reported messages. They are adults and live in the area; if that stops being true, the role no longer applies.';
+
+  @override
+  String get adminAddModerator => 'Add moderator…';
+
+  @override
+  String get adminModeratorsEmpty => 'No local moderators.';
+
+  @override
+  String get adminModeratorInactive => 'Inactive';
+
+  @override
+  String get adminModeratorInactiveNote => 'no longer meets the conditions';
+
+  @override
+  String get adminRevoke => 'Remove role';
+
+  @override
+  String adminRevokeTitle(String name, String area) {
+    return 'Remove $name’s role in $area?';
+  }
+
+  @override
+  String get adminRevokeLead =>
+      'They can no longer hide or restore messages in this area. They remain a member of the groups.';
+
+  @override
+  String get adminGrantTitle => 'New local moderator';
+
+  @override
+  String adminGrantTitleFor(String name) {
+    return '$name: local moderator';
+  }
+
+  @override
+  String get adminGrantLead =>
+      'They must be at least 18 and live in the area; the area must already have groups.';
+
+  @override
+  String get adminUserSearchLabel =>
+      'Search the account (first name or exact email)';
+
+  @override
+  String get adminUserRequired => 'Choose the account.';
+
+  @override
+  String get adminGrant => 'Grant role';
+
+  @override
+  String get adminAuditLead =>
+      'Read-only: who, what, to whom and when. The log can’t be deleted, not even by admins.';
+
+  @override
+  String get adminAuditEmpty => 'The log is empty.';
+
+  @override
+  String get adminAuditSystem => 'System';
+
+  @override
+  String get adminAuditOlder => 'Older';
+
+  @override
+  String get adminAuditReload => 'Reload';
+
+  @override
+  String get adminAuditStart => 'Start of the log.';
+
+  @override
+  String get adminAuditRoleSet => 'Role changed';
+
+  @override
+  String get adminAuditAccountDeleted => 'Account deleted';
+
+  @override
+  String get adminAuditGroupsCreated => 'Groups created';
+
+  @override
+  String get adminAuditTermAdded => 'Filter word added';
+
+  @override
+  String get adminAuditTermRemoved => 'Filter word removed';
+
+  @override
+  String get adminAuditRequestApproved => 'Group request approved';
+
+  @override
+  String get adminAuditRequestRejected => 'Group request rejected';
+
+  @override
+  String get adminAuditModeratorGranted => 'Local moderator granted';
+
+  @override
+  String get adminAuditModeratorRevoked => 'Local moderator removed';
+
+  @override
+  String get adminAuditMessageHidden => 'Message hidden';
+
+  @override
+  String get adminAuditMessageRestored => 'Message restored';
+
+  @override
+  String get adminAuditUserSuspended => 'Account suspended';
+
+  @override
+  String get adminAuditUserUnsuspended => 'Suspension lifted';
+
+  @override
+  String get adminAuditAnnouncementCreated => 'Announcement published';
+
+  @override
+  String get adminAuditAnnouncementEnded => 'Announcement stopped';
+
+  @override
+  String get adminAuditMinVersion => 'Minimum version changed';
+
+  @override
+  String adminDetailReason(String reason) {
+    return 'reason: $reason';
+  }
+
+  @override
+  String adminDetailUntil(String date) {
+    return 'until $date';
+  }
+
+  @override
+  String adminDetailQuoted(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String adminDetailRole(String role) {
+    return 'role: $role';
+  }
+
+  @override
+  String adminDetailVersion(String platform, String version) {
+    return '$platform: $version';
+  }
+
+  @override
+  String get adminVersionLead =>
+      'Phones with an older version see “Update the app” and can’t use the app until they update. With no minimum, nothing is required.';
+
+  @override
+  String get adminVersionAndroid => 'Android';
+
+  @override
+  String get adminVersionIos => 'iOS';
+
+  @override
+  String adminVersionCurrent(String version) {
+    return 'Now: $version';
+  }
+
+  @override
+  String get adminVersionNone => 'no minimum';
+
+  @override
+  String adminVersionLabel(String platform) {
+    return 'Minimum $platform version';
+  }
+
+  @override
+  String get adminVersionSave => 'Save…';
+
+  @override
+  String get adminVersionClear => 'No minimum…';
+
+  @override
+  String adminVersionConfirmTitle(String platform, String version) {
+    return '$platform: minimum $version';
+  }
+
+  @override
+  String adminVersionConfirmLead(String platform, String version) {
+    return 'Anyone with an older version on $platform can’t use the app until they update. First check that version $version is published in the store.';
+  }
+
+  @override
+  String get adminVersionSet => 'Set';
+
+  @override
+  String adminVersionClearTitle(String platform) {
+    return '$platform: no minimum?';
+  }
+
+  @override
+  String adminVersionClearLead(String platform) {
+    return 'No version is blocked on $platform anymore.';
+  }
+
+  @override
+  String get adminVersionRemove => 'Remove minimum';
+
+  @override
+  String get adminVersionSaved => 'Saved.';
 }

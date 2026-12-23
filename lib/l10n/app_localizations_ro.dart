@@ -4932,9 +4932,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get adminLoading => 'Se încarcă…';
 
   @override
-  String get adminComingSoon => 'Secțiunea vine în pasul următor.';
-
-  @override
   String get adminSignInTitle => 'Intră în panou';
 
   @override
@@ -5341,4 +5338,442 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get adminFailureNetwork =>
       'Serverul nu răspunde. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get adminNone => '—';
+
+  @override
+  String get adminSearchAction => 'Caută';
+
+  @override
+  String get adminSearchEmpty => 'Niciun rezultat.';
+
+  @override
+  String get adminChange => 'Schimbă';
+
+  @override
+  String get adminClose => 'Închide';
+
+  @override
+  String get adminColName => 'Nume';
+
+  @override
+  String get adminColArea => 'Zona';
+
+  @override
+  String get adminColAge => 'Vârsta';
+
+  @override
+  String get adminColStart => 'Început';
+
+  @override
+  String get adminColEnd => 'Sfârșit';
+
+  @override
+  String get adminColBy => 'Dată de';
+
+  @override
+  String get adminColAnnouncement => 'Anunț';
+
+  @override
+  String get adminColPeriod => 'Perioada';
+
+  @override
+  String get adminColSince => 'Din';
+
+  @override
+  String get adminColWhen => 'Când';
+
+  @override
+  String get adminColWho => 'Cine';
+
+  @override
+  String get adminColAction => 'Acțiunea';
+
+  @override
+  String get adminColTarget => 'Cui';
+
+  @override
+  String get adminColDetails => 'Detalii';
+
+  @override
+  String adminPlace(String locality, String county) {
+    return '$locality, $county';
+  }
+
+  @override
+  String get adminUsersLead =>
+      'Caută după prenume („Andrei”, „Andrei P”) sau după emailul scris exact. Rezultatele nu arată emailul sau telefonul.';
+
+  @override
+  String get adminUsersPrompt =>
+      'Scrie un prenume sau un email și apasă „Caută”.';
+
+  @override
+  String get adminUsersEmpty => 'Niciun cont găsit.';
+
+  @override
+  String get adminAgeUnder16 => 'sub 16';
+
+  @override
+  String get adminAgeTeen => '16–17';
+
+  @override
+  String get adminAgeAdult => '18+';
+
+  @override
+  String get adminTagAdmin => 'Admin';
+
+  @override
+  String get adminTagModerator => 'Moderator local';
+
+  @override
+  String get adminTagSuspended => 'Suspendat';
+
+  @override
+  String get adminTagActive => 'Activ';
+
+  @override
+  String adminSuspendedUntil(String date) {
+    return 'până la $date';
+  }
+
+  @override
+  String get adminSuspendedPermanent => 'definitiv';
+
+  @override
+  String adminModeratorIn(String areas) {
+    return 'moderator în $areas';
+  }
+
+  @override
+  String get adminHistory => 'Istoric';
+
+  @override
+  String get adminSuspendEllipsis => 'Suspendă…';
+
+  @override
+  String get adminLiftEllipsis => 'Ridică suspendarea…';
+
+  @override
+  String get adminLift => 'Ridică suspendarea';
+
+  @override
+  String adminLiftTitle(String name) {
+    return 'Ridică suspendarea pentru $name';
+  }
+
+  @override
+  String get adminLiftLead =>
+      'Contul primește înapoi accesul la Comunitate. Motivul rămâne în jurnal.';
+
+  @override
+  String get adminGrantEllipsis => 'Moderator local…';
+
+  @override
+  String adminHistoryTitle(String name) {
+    return 'Suspendările lui $name';
+  }
+
+  @override
+  String get adminHistoryEmpty => 'Nicio suspendare.';
+
+  @override
+  String get adminSuspensionPermanent => 'definitivă';
+
+  @override
+  String get adminSuspensionActive => 'Activă';
+
+  @override
+  String get adminSuspensionLifted => 'Ridicată';
+
+  @override
+  String get adminSuspensionEnded => 'Încheiată';
+
+  @override
+  String adminSuspensionLiftedDetail(String date, String reason) {
+    return 'pe $date: $reason';
+  }
+
+  @override
+  String get adminAnnouncementsLead =>
+      'Apar sus în chatul Comunității, pentru membrii zonei, până la final sau până le oprești. Fiecare om poate închide anunțul la el.';
+
+  @override
+  String get adminNewAnnouncement => 'Anunț nou…';
+
+  @override
+  String get adminAnnouncementsEmpty => 'Niciun anunț.';
+
+  @override
+  String get adminAllAreas => 'Toate zonele';
+
+  @override
+  String adminPeriodRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String adminPeriodOpen(String start) {
+    return 'din $start, până la oprire';
+  }
+
+  @override
+  String get adminStatusActive => 'Activ';
+
+  @override
+  String get adminStatusEnded => 'Oprit';
+
+  @override
+  String get adminEnd => 'Oprește';
+
+  @override
+  String adminEndTitle(String title) {
+    return 'Oprești anunțul „$title”?';
+  }
+
+  @override
+  String get adminEndLead =>
+      'Dispare din chat pentru toți membrii zonei. Rămâne în listă și în jurnal.';
+
+  @override
+  String get adminAnnouncementDialogTitle => 'Anunț nou';
+
+  @override
+  String get adminAnnouncementArea => 'Zona';
+
+  @override
+  String get adminAnnouncementOneArea => 'O zonă';
+
+  @override
+  String get adminAnnouncementTitleLabel => 'Titlul';
+
+  @override
+  String get adminAnnouncementBodyLabel => 'Textul';
+
+  @override
+  String get adminAnnouncementBodyHint =>
+      'Cel mult 500 de caractere. Apare întreg când omul apasă pe anunț.';
+
+  @override
+  String get adminAnnouncementLength => 'Cât timp';
+
+  @override
+  String get adminAnnouncementOpen => 'Până la oprire';
+
+  @override
+  String get adminPublish => 'Publică';
+
+  @override
+  String get adminAreaSearchLabel => 'Caută localitatea sau sectorul';
+
+  @override
+  String get adminAreaRequired => 'Alege zona.';
+
+  @override
+  String get adminAreaNoGroups => 'fără grupuri încă';
+
+  @override
+  String adminAreaOption(String name, String county) {
+    return '$name, $county';
+  }
+
+  @override
+  String get adminModeratorsLead =>
+      'Moderează doar grupurile din zona lor: ascund și restabilesc mesajele raportate. Sunt adulți și locuiesc în zonă; dacă nu mai e așa, rolul nu se mai aplică.';
+
+  @override
+  String get adminAddModerator => 'Adaugă moderator…';
+
+  @override
+  String get adminModeratorsEmpty => 'Niciun moderator local.';
+
+  @override
+  String get adminModeratorInactive => 'Inactiv';
+
+  @override
+  String get adminModeratorInactiveNote => 'nu mai îndeplinește condițiile';
+
+  @override
+  String get adminRevoke => 'Retrage rolul';
+
+  @override
+  String adminRevokeTitle(String name, String area) {
+    return 'Retragi rolul lui $name în $area?';
+  }
+
+  @override
+  String get adminRevokeLead =>
+      'Nu mai poate ascunde sau restabili mesaje în zona aceasta. Rămâne membru al grupurilor.';
+
+  @override
+  String get adminGrantTitle => 'Moderator local nou';
+
+  @override
+  String adminGrantTitleFor(String name) {
+    return '$name: moderator local';
+  }
+
+  @override
+  String get adminGrantLead =>
+      'Trebuie să aibă cel puțin 18 ani și să locuiască în zonă; zona trebuie să aibă deja grupuri.';
+
+  @override
+  String get adminUserSearchLabel => 'Caută contul (prenume sau email exact)';
+
+  @override
+  String get adminUserRequired => 'Alege contul.';
+
+  @override
+  String get adminGrant => 'Dă rolul';
+
+  @override
+  String get adminAuditLead =>
+      'Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini.';
+
+  @override
+  String get adminAuditEmpty => 'Jurnalul e gol.';
+
+  @override
+  String get adminAuditSystem => 'Sistemul';
+
+  @override
+  String get adminAuditOlder => 'Mai vechi';
+
+  @override
+  String get adminAuditReload => 'Reîncarcă';
+
+  @override
+  String get adminAuditStart => 'Începutul jurnalului.';
+
+  @override
+  String get adminAuditRoleSet => 'Rol schimbat';
+
+  @override
+  String get adminAuditAccountDeleted => 'Cont șters';
+
+  @override
+  String get adminAuditGroupsCreated => 'Grupuri create';
+
+  @override
+  String get adminAuditTermAdded => 'Cuvânt adăugat în filtru';
+
+  @override
+  String get adminAuditTermRemoved => 'Cuvânt scos din filtru';
+
+  @override
+  String get adminAuditRequestApproved => 'Cerere de grup aprobată';
+
+  @override
+  String get adminAuditRequestRejected => 'Cerere de grup respinsă';
+
+  @override
+  String get adminAuditModeratorGranted => 'Moderator local numit';
+
+  @override
+  String get adminAuditModeratorRevoked => 'Rol de moderator retras';
+
+  @override
+  String get adminAuditMessageHidden => 'Mesaj ascuns';
+
+  @override
+  String get adminAuditMessageRestored => 'Mesaj restabilit';
+
+  @override
+  String get adminAuditUserSuspended => 'Cont suspendat';
+
+  @override
+  String get adminAuditUserUnsuspended => 'Suspendare ridicată';
+
+  @override
+  String get adminAuditAnnouncementCreated => 'Anunț publicat';
+
+  @override
+  String get adminAuditAnnouncementEnded => 'Anunț oprit';
+
+  @override
+  String get adminAuditMinVersion => 'Versiune minimă schimbată';
+
+  @override
+  String adminDetailReason(String reason) {
+    return 'motiv: $reason';
+  }
+
+  @override
+  String adminDetailUntil(String date) {
+    return 'până la $date';
+  }
+
+  @override
+  String adminDetailQuoted(String text) {
+    return '„$text”';
+  }
+
+  @override
+  String adminDetailRole(String role) {
+    return 'rol: $role';
+  }
+
+  @override
+  String adminDetailVersion(String platform, String version) {
+    return '$platform: $version';
+  }
+
+  @override
+  String get adminVersionLead =>
+      'Telefoanele cu o versiune mai veche văd „Actualizează aplicația” și nu pot folosi aplicația până la actualizare. Fără minim, nu se cere nimic.';
+
+  @override
+  String get adminVersionAndroid => 'Android';
+
+  @override
+  String get adminVersionIos => 'iOS';
+
+  @override
+  String adminVersionCurrent(String version) {
+    return 'Acum: $version';
+  }
+
+  @override
+  String get adminVersionNone => 'fără minim';
+
+  @override
+  String adminVersionLabel(String platform) {
+    return 'Versiunea minimă $platform';
+  }
+
+  @override
+  String get adminVersionSave => 'Salvează…';
+
+  @override
+  String get adminVersionClear => 'Fără minim…';
+
+  @override
+  String adminVersionConfirmTitle(String platform, String version) {
+    return '$platform: minim $version';
+  }
+
+  @override
+  String adminVersionConfirmLead(String platform, String version) {
+    return 'Cine are o versiune mai veche pe $platform nu mai poate folosi aplicația până actualizează. Verifică întâi că versiunea $version e publicată în magazin.';
+  }
+
+  @override
+  String get adminVersionSet => 'Setează';
+
+  @override
+  String adminVersionClearTitle(String platform) {
+    return '$platform: fără minim?';
+  }
+
+  @override
+  String adminVersionClearLead(String platform) {
+    return 'Nicio versiune nu mai e blocată pe $platform.';
+  }
+
+  @override
+  String get adminVersionRemove => 'Scoate minimul';
+
+  @override
+  String get adminVersionSaved => 'Salvat.';
 }

@@ -155,6 +155,16 @@ final adminReportsProvider = FutureProvider.family<List<ModerationCase>, Moderat
   (ref, view) => ref.watch(adminRepositoryProvider).reports(view),
 );
 
+/// Căutarea din „Utilizatori și suspendări” (cel puțin 2 litere, altfel serverul refuză).
+final adminUserSearchProvider = FutureProvider.autoDispose.family<List<AdminUser>, String>(
+  (ref, query) => ref.watch(adminRepositoryProvider).searchUsers(query),
+);
+
+/// Istoricul suspendărilor unui cont.
+final adminSuspensionsProvider = FutureProvider.autoDispose.family<List<AdminSuspension>, String>(
+  (ref, userId) => ref.watch(adminRepositoryProvider).suspensions(userId),
+);
+
 final adminAnnouncementsProvider = FutureProvider<List<AdminAnnouncement>>(
   (ref) => ref.watch(adminRepositoryProvider).announcements(),
 );
@@ -167,7 +177,7 @@ final adminMinVersionsProvider = FutureProvider<AdminMinVersions>(
   (ref) => ref.watch(adminRepositoryProvider).minVersions(),
 );
 
-/// Rulează o acțiune din panou și reîncarcă tot ce se poate fi schimbat. Un refuz pentru rol sau
+/// Rulează o acțiune din panou și reîncarcă tot ce s-ar fi putut schimba. Un refuz pentru rol sau
 /// pentru al doilea pas trimite panoul înapoi la verificare. Aruncă [AdminException] mai departe,
 /// pentru mesajul de sub acțiune.
 Future<void> runAdminAction(WidgetRef ref, Future<void> Function(AdminRepository repository) action) async {
@@ -184,6 +194,8 @@ Future<void> runAdminAction(WidgetRef ref, Future<void> Function(AdminRepository
       ..invalidate(adminRequestsProvider)
       ..invalidate(adminRequestCountsProvider)
       ..invalidate(adminReportsProvider)
+      ..invalidate(adminUserSearchProvider)
+      ..invalidate(adminSuspensionsProvider)
       ..invalidate(adminAnnouncementsProvider)
       ..invalidate(adminModeratorsProvider)
       ..invalidate(adminMinVersionsProvider);

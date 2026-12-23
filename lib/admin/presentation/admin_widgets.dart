@@ -638,3 +638,86 @@ class _ReasonDialogState extends State<_ReasonDialog> {
     ],
   );
 }
+
+/// Un dialog de confirmare, fără câmpuri („Oprești anunțul?”, „Retragi rolul?”). `true` după ce
+/// [action] a mers; eroarea serverului rămâne în dialog.
+Future<bool> showActionDialog(
+  BuildContext context, {
+  required String title,
+  String? subtitle,
+  required String confirmLabel,
+  required Future<void> Function() action,
+  bool danger = false,
+}) async =>
+    await showAdminDialog<bool>(
+      context,
+      builder: (context) =>
+          _ActionDialog(title: title, subtitle: subtitle, confirmLabel: confirmLabel, action: action, danger: danger),
+    ) ??
+    false;
+
+class _ActionDialog extends StatefulWidget {
+  const _ActionDialog({
+    required this.title,
+    required this.subtitle,
+    required this.confirmLabel,
+    required this.action,
+    required this.danger,
+  });
+
+  final String title;
+  final String? subtitle;
+  final String confirmLabel;
+  final Future<void> Function() action;
+  final bool danger;
+
+  @override
+  State<_ActionDialog> createState() => _ActionDialogState();
+}
+
+class _ActionDialogState extends State<_ActionDialog> {
+  bool _busy = false;
+  String? _error;
+
+  Future<void> _confirm() async {
+    final l10n = AppLocalizations.of(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await widget.action();
+      if (mounted) Navigator.of(context).pop(true);
+    } on AdminException catch (e) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = adminFailureText(l10n, e.failure);
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AdminDialog(
+    title: widget.title,
+    subtitle: widget.subtitle,
+    confirmLabel: widget.confirmLabel,
+    danger: widget.danger,
+    error: _error,
+    onConfirm: _busy ? null : () => unawaited(_confirm()),
+  );
+}
+
+/// Eticheta unui câmp din panou (13/600), ca la [AppTextField].
+class AdminFieldLabel extends StatelessWidget {
+  const AdminFieldLabel(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.s8),
+    child: Text(text, style: AppTypography.inter(size: 13, weight: 600).withColor(AppColors.ink)),
+  );
+}

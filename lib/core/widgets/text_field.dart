@@ -38,6 +38,7 @@ class AppTextField extends StatefulWidget {
     this.onSubmitted,
     this.labelVisible = true,
     this.compact = false,
+    this.lines = 1,
   }) : assert(!obscure || (showPasswordLabel != null && hidePasswordLabel != null));
 
   final String label;
@@ -81,6 +82,10 @@ class AppTextField extends StatefulWidget {
   /// Câmpul mic din bara de sus a panoului (Admin.dc.html): rază 10, fundal `surfaceSubtle`, text 14,
   /// 44 înălțime (designul are 40, dar zona de atingere nu coboară sub 44). Fără [leadingIcon].
   final bool compact;
+
+  /// Peste 1: un text mai lung (anunțurile din panou), cu atâtea rânduri vizibile; câmpul crește
+  /// cu încă 4 rânduri, apoi derulează. Enter trece pe rândul următor.
+  final int lines;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -143,6 +148,8 @@ class _AppTextFieldState extends State<AppTextField> implements TextSelectionGes
     final borderColor = error != null ? AppColors.danger : (_focus.hasFocus ? p.text : p.lineStrong);
     final empty = widget.controller.text.isEmpty;
     final placeholder = widget.placeholder;
+    final multiline = widget.lines > 1;
+    final textAlignment = multiline ? AlignmentDirectional.topStart : AlignmentDirectional.centerStart;
 
     final field = Semantics(
       label: widget.label,
@@ -150,24 +157,26 @@ class _AppTextFieldState extends State<AppTextField> implements TextSelectionGes
       child: _gestures.buildGestureDetector(
         behavior: HitTestBehavior.translucent,
         child: Container(
-          height: widget.compact ? AppSizes.minTouchTarget : 48,
+          height: multiline ? null : (widget.compact ? AppSizes.minTouchTarget : 48),
           padding: EdgeInsetsDirectional.only(
             start: widget.leadingIcon != null ? 42 : AppSpacing.s14,
             end: widget.obscure ? 52 : AppSpacing.s14,
+            top: multiline ? AppSpacing.s14 : 0,
+            bottom: multiline ? AppSpacing.s14 : 0,
           ),
           decoration: BoxDecoration(
             color: widget.compact ? p.surfaceSubtle : p.surface,
             border: Border.all(color: borderColor),
             borderRadius: AppRadii.circular(widget.compact ? AppRadii.innerLarge : AppRadii.control),
           ),
-          alignment: AlignmentDirectional.centerStart,
+          alignment: textAlignment,
           child: Stack(
-            alignment: AlignmentDirectional.centerStart,
+            alignment: textAlignment,
             children: [
               if (empty && placeholder != null)
                 Positioned.fill(
                   child: Align(
-                    alignment: AlignmentDirectional.centerStart,
+                    alignment: textAlignment,
                     child: ExcludeSemantics(
                       child: Text(
                         placeholder,
@@ -187,14 +196,17 @@ class _AppTextFieldState extends State<AppTextField> implements TextSelectionGes
                 backgroundCursorColor: p.text3,
                 selectionColor: AppColors.volt,
                 selectionControls: emptyTextSelectionControls,
-                keyboardType: widget.obscure && _visible ? TextInputType.visiblePassword : widget.keyboardType,
-                textInputAction: widget.textInputAction,
+                keyboardType: multiline
+                    ? TextInputType.multiline
+                    : (widget.obscure && _visible ? TextInputType.visiblePassword : widget.keyboardType),
+                textInputAction: multiline ? TextInputAction.newline : widget.textInputAction,
                 textCapitalization: widget.textCapitalization,
                 autofillHints: widget.autofillHints,
                 obscureText: widget.obscure && !_visible,
                 autocorrect: !widget.obscure && widget.keyboardType != TextInputType.emailAddress,
                 enableSuggestions: !widget.obscure,
-                maxLines: 1,
+                minLines: multiline ? widget.lines : null,
+                maxLines: multiline ? widget.lines + 4 : 1,
                 inputFormatters: [
                   if (widget.maxLength != null) LengthLimitingTextInputFormatter(widget.maxLength),
                   ...?widget.inputFormatters,

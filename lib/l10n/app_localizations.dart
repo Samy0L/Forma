@@ -8135,12 +8135,6 @@ abstract class AppLocalizations {
   /// **'Se încarcă…'**
   String get adminLoading;
 
-  /// No description provided for @adminComingSoon.
-  ///
-  /// In ro, this message translates to:
-  /// **'Secțiunea vine în pasul următor.'**
-  String get adminComingSoon;
-
   /// No description provided for @adminSignInTitle.
   ///
   /// In ro, this message translates to:
@@ -8854,6 +8848,768 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Serverul nu răspunde. Verifică internetul și încearcă din nou.'**
   String get adminFailureNetwork;
+
+  /// No description provided for @adminNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'—'**
+  String get adminNone;
+
+  /// No description provided for @adminSearchAction.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută'**
+  String get adminSearchAction;
+
+  /// No description provided for @adminSearchEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun rezultat.'**
+  String get adminSearchEmpty;
+
+  /// No description provided for @adminChange.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă'**
+  String get adminChange;
+
+  /// No description provided for @adminClose.
+  ///
+  /// In ro, this message translates to:
+  /// **'Închide'**
+  String get adminClose;
+
+  /// No description provided for @adminColName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nume'**
+  String get adminColName;
+
+  /// No description provided for @adminColArea.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zona'**
+  String get adminColArea;
+
+  /// No description provided for @adminColAge.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vârsta'**
+  String get adminColAge;
+
+  /// No description provided for @adminColStart.
+  ///
+  /// In ro, this message translates to:
+  /// **'Început'**
+  String get adminColStart;
+
+  /// No description provided for @adminColEnd.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sfârșit'**
+  String get adminColEnd;
+
+  /// No description provided for @adminColBy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dată de'**
+  String get adminColBy;
+
+  /// No description provided for @adminColAnnouncement.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț'**
+  String get adminColAnnouncement;
+
+  /// No description provided for @adminColPeriod.
+  ///
+  /// In ro, this message translates to:
+  /// **'Perioada'**
+  String get adminColPeriod;
+
+  /// No description provided for @adminColSince.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din'**
+  String get adminColSince;
+
+  /// No description provided for @adminColWhen.
+  ///
+  /// In ro, this message translates to:
+  /// **'Când'**
+  String get adminColWhen;
+
+  /// No description provided for @adminColWho.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cine'**
+  String get adminColWho;
+
+  /// No description provided for @adminColAction.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acțiunea'**
+  String get adminColAction;
+
+  /// No description provided for @adminColTarget.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cui'**
+  String get adminColTarget;
+
+  /// No description provided for @adminColDetails.
+  ///
+  /// In ro, this message translates to:
+  /// **'Detalii'**
+  String get adminColDetails;
+
+  /// No description provided for @adminPlace.
+  ///
+  /// In ro, this message translates to:
+  /// **'{locality}, {county}'**
+  String adminPlace(String locality, String county);
+
+  /// No description provided for @adminUsersLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută după prenume („Andrei”, „Andrei P”) sau după emailul scris exact. Rezultatele nu arată emailul sau telefonul.'**
+  String get adminUsersLead;
+
+  /// No description provided for @adminUsersPrompt.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie un prenume sau un email și apasă „Caută”.'**
+  String get adminUsersPrompt;
+
+  /// No description provided for @adminUsersEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun cont găsit.'**
+  String get adminUsersEmpty;
+
+  /// No description provided for @adminAgeUnder16.
+  ///
+  /// In ro, this message translates to:
+  /// **'sub 16'**
+  String get adminAgeUnder16;
+
+  /// No description provided for @adminAgeTeen.
+  ///
+  /// In ro, this message translates to:
+  /// **'16–17'**
+  String get adminAgeTeen;
+
+  /// No description provided for @adminAgeAdult.
+  ///
+  /// In ro, this message translates to:
+  /// **'18+'**
+  String get adminAgeAdult;
+
+  /// No description provided for @adminTagAdmin.
+  ///
+  /// In ro, this message translates to:
+  /// **'Admin'**
+  String get adminTagAdmin;
+
+  /// No description provided for @adminTagModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderator local'**
+  String get adminTagModerator;
+
+  /// No description provided for @adminTagSuspended.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendat'**
+  String get adminTagSuspended;
+
+  /// No description provided for @adminTagActive.
+  ///
+  /// In ro, this message translates to:
+  /// **'Activ'**
+  String get adminTagActive;
+
+  /// No description provided for @adminSuspendedUntil.
+  ///
+  /// In ro, this message translates to:
+  /// **'până la {date}'**
+  String adminSuspendedUntil(String date);
+
+  /// No description provided for @adminSuspendedPermanent.
+  ///
+  /// In ro, this message translates to:
+  /// **'definitiv'**
+  String get adminSuspendedPermanent;
+
+  /// No description provided for @adminModeratorIn.
+  ///
+  /// In ro, this message translates to:
+  /// **'moderator în {areas}'**
+  String adminModeratorIn(String areas);
+
+  /// No description provided for @adminHistory.
+  ///
+  /// In ro, this message translates to:
+  /// **'Istoric'**
+  String get adminHistory;
+
+  /// No description provided for @adminSuspendEllipsis.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendă…'**
+  String get adminSuspendEllipsis;
+
+  /// No description provided for @adminLiftEllipsis.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică suspendarea…'**
+  String get adminLiftEllipsis;
+
+  /// No description provided for @adminLift.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică suspendarea'**
+  String get adminLift;
+
+  /// No description provided for @adminLiftTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică suspendarea pentru {name}'**
+  String adminLiftTitle(String name);
+
+  /// No description provided for @adminLiftLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul primește înapoi accesul la Comunitate. Motivul rămâne în jurnal.'**
+  String get adminLiftLead;
+
+  /// No description provided for @adminGrantEllipsis.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderator local…'**
+  String get adminGrantEllipsis;
+
+  /// No description provided for @adminHistoryTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendările lui {name}'**
+  String adminHistoryTitle(String name);
+
+  /// No description provided for @adminHistoryEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio suspendare.'**
+  String get adminHistoryEmpty;
+
+  /// No description provided for @adminSuspensionPermanent.
+  ///
+  /// In ro, this message translates to:
+  /// **'definitivă'**
+  String get adminSuspensionPermanent;
+
+  /// No description provided for @adminSuspensionActive.
+  ///
+  /// In ro, this message translates to:
+  /// **'Activă'**
+  String get adminSuspensionActive;
+
+  /// No description provided for @adminSuspensionLifted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicată'**
+  String get adminSuspensionLifted;
+
+  /// No description provided for @adminSuspensionEnded.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încheiată'**
+  String get adminSuspensionEnded;
+
+  /// No description provided for @adminSuspensionLiftedDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'pe {date}: {reason}'**
+  String adminSuspensionLiftedDetail(String date, String reason);
+
+  /// No description provided for @adminAnnouncementsLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Apar sus în chatul Comunității, pentru membrii zonei, până la final sau până le oprești. Fiecare om poate închide anunțul la el.'**
+  String get adminAnnouncementsLead;
+
+  /// No description provided for @adminNewAnnouncement.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț nou…'**
+  String get adminNewAnnouncement;
+
+  /// No description provided for @adminAnnouncementsEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun anunț.'**
+  String get adminAnnouncementsEmpty;
+
+  /// No description provided for @adminAllAreas.
+  ///
+  /// In ro, this message translates to:
+  /// **'Toate zonele'**
+  String get adminAllAreas;
+
+  /// No description provided for @adminPeriodRange.
+  ///
+  /// In ro, this message translates to:
+  /// **'{start} – {end}'**
+  String adminPeriodRange(String start, String end);
+
+  /// No description provided for @adminPeriodOpen.
+  ///
+  /// In ro, this message translates to:
+  /// **'din {start}, până la oprire'**
+  String adminPeriodOpen(String start);
+
+  /// No description provided for @adminStatusActive.
+  ///
+  /// In ro, this message translates to:
+  /// **'Activ'**
+  String get adminStatusActive;
+
+  /// No description provided for @adminStatusEnded.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprit'**
+  String get adminStatusEnded;
+
+  /// No description provided for @adminEnd.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprește'**
+  String get adminEnd;
+
+  /// No description provided for @adminEndTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprești anunțul „{title}”?'**
+  String adminEndTitle(String title);
+
+  /// No description provided for @adminEndLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dispare din chat pentru toți membrii zonei. Rămâne în listă și în jurnal.'**
+  String get adminEndLead;
+
+  /// No description provided for @adminAnnouncementDialogTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț nou'**
+  String get adminAnnouncementDialogTitle;
+
+  /// No description provided for @adminAnnouncementArea.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zona'**
+  String get adminAnnouncementArea;
+
+  /// No description provided for @adminAnnouncementOneArea.
+  ///
+  /// In ro, this message translates to:
+  /// **'O zonă'**
+  String get adminAnnouncementOneArea;
+
+  /// No description provided for @adminAnnouncementTitleLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Titlul'**
+  String get adminAnnouncementTitleLabel;
+
+  /// No description provided for @adminAnnouncementBodyLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Textul'**
+  String get adminAnnouncementBodyLabel;
+
+  /// No description provided for @adminAnnouncementBodyHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cel mult 500 de caractere. Apare întreg când omul apasă pe anunț.'**
+  String get adminAnnouncementBodyHint;
+
+  /// No description provided for @adminAnnouncementLength.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cât timp'**
+  String get adminAnnouncementLength;
+
+  /// No description provided for @adminAnnouncementOpen.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până la oprire'**
+  String get adminAnnouncementOpen;
+
+  /// No description provided for @adminPublish.
+  ///
+  /// In ro, this message translates to:
+  /// **'Publică'**
+  String get adminPublish;
+
+  /// No description provided for @adminAreaSearchLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută localitatea sau sectorul'**
+  String get adminAreaSearchLabel;
+
+  /// No description provided for @adminAreaRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege zona.'**
+  String get adminAreaRequired;
+
+  /// No description provided for @adminAreaNoGroups.
+  ///
+  /// In ro, this message translates to:
+  /// **'fără grupuri încă'**
+  String get adminAreaNoGroups;
+
+  /// No description provided for @adminAreaOption.
+  ///
+  /// In ro, this message translates to:
+  /// **'{name}, {county}'**
+  String adminAreaOption(String name, String county);
+
+  /// No description provided for @adminModeratorsLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderează doar grupurile din zona lor: ascund și restabilesc mesajele raportate. Sunt adulți și locuiesc în zonă; dacă nu mai e așa, rolul nu se mai aplică.'**
+  String get adminModeratorsLead;
+
+  /// No description provided for @adminAddModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adaugă moderator…'**
+  String get adminAddModerator;
+
+  /// No description provided for @adminModeratorsEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun moderator local.'**
+  String get adminModeratorsEmpty;
+
+  /// No description provided for @adminModeratorInactive.
+  ///
+  /// In ro, this message translates to:
+  /// **'Inactiv'**
+  String get adminModeratorInactive;
+
+  /// No description provided for @adminModeratorInactiveNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'nu mai îndeplinește condițiile'**
+  String get adminModeratorInactiveNote;
+
+  /// No description provided for @adminRevoke.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retrage rolul'**
+  String get adminRevoke;
+
+  /// No description provided for @adminRevokeTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retragi rolul lui {name} în {area}?'**
+  String adminRevokeTitle(String name, String area);
+
+  /// No description provided for @adminRevokeLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu mai poate ascunde sau restabili mesaje în zona aceasta. Rămâne membru al grupurilor.'**
+  String get adminRevokeLead;
+
+  /// No description provided for @adminGrantTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderator local nou'**
+  String get adminGrantTitle;
+
+  /// No description provided for @adminGrantTitleFor.
+  ///
+  /// In ro, this message translates to:
+  /// **'{name}: moderator local'**
+  String adminGrantTitleFor(String name);
+
+  /// No description provided for @adminGrantLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trebuie să aibă cel puțin 18 ani și să locuiască în zonă; zona trebuie să aibă deja grupuri.'**
+  String get adminGrantLead;
+
+  /// No description provided for @adminUserSearchLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută contul (prenume sau email exact)'**
+  String get adminUserSearchLabel;
+
+  /// No description provided for @adminUserRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege contul.'**
+  String get adminUserRequired;
+
+  /// No description provided for @adminGrant.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dă rolul'**
+  String get adminGrant;
+
+  /// No description provided for @adminAuditLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini.'**
+  String get adminAuditLead;
+
+  /// No description provided for @adminAuditEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Jurnalul e gol.'**
+  String get adminAuditEmpty;
+
+  /// No description provided for @adminAuditSystem.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sistemul'**
+  String get adminAuditSystem;
+
+  /// No description provided for @adminAuditOlder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai vechi'**
+  String get adminAuditOlder;
+
+  /// No description provided for @adminAuditReload.
+  ///
+  /// In ro, this message translates to:
+  /// **'Reîncarcă'**
+  String get adminAuditReload;
+
+  /// No description provided for @adminAuditStart.
+  ///
+  /// In ro, this message translates to:
+  /// **'Începutul jurnalului.'**
+  String get adminAuditStart;
+
+  /// No description provided for @adminAuditRoleSet.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rol schimbat'**
+  String get adminAuditRoleSet;
+
+  /// No description provided for @adminAuditAccountDeleted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cont șters'**
+  String get adminAuditAccountDeleted;
+
+  /// No description provided for @adminAuditGroupsCreated.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupuri create'**
+  String get adminAuditGroupsCreated;
+
+  /// No description provided for @adminAuditTermAdded.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cuvânt adăugat în filtru'**
+  String get adminAuditTermAdded;
+
+  /// No description provided for @adminAuditTermRemoved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cuvânt scos din filtru'**
+  String get adminAuditTermRemoved;
+
+  /// No description provided for @adminAuditRequestApproved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cerere de grup aprobată'**
+  String get adminAuditRequestApproved;
+
+  /// No description provided for @adminAuditRequestRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cerere de grup respinsă'**
+  String get adminAuditRequestRejected;
+
+  /// No description provided for @adminAuditModeratorGranted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderator local numit'**
+  String get adminAuditModeratorGranted;
+
+  /// No description provided for @adminAuditModeratorRevoked.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rol de moderator retras'**
+  String get adminAuditModeratorRevoked;
+
+  /// No description provided for @adminAuditMessageHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj ascuns'**
+  String get adminAuditMessageHidden;
+
+  /// No description provided for @adminAuditMessageRestored.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj restabilit'**
+  String get adminAuditMessageRestored;
+
+  /// No description provided for @adminAuditUserSuspended.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cont suspendat'**
+  String get adminAuditUserSuspended;
+
+  /// No description provided for @adminAuditUserUnsuspended.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendare ridicată'**
+  String get adminAuditUserUnsuspended;
+
+  /// No description provided for @adminAuditAnnouncementCreated.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț publicat'**
+  String get adminAuditAnnouncementCreated;
+
+  /// No description provided for @adminAuditAnnouncementEnded.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț oprit'**
+  String get adminAuditAnnouncementEnded;
+
+  /// No description provided for @adminAuditMinVersion.
+  ///
+  /// In ro, this message translates to:
+  /// **'Versiune minimă schimbată'**
+  String get adminAuditMinVersion;
+
+  /// No description provided for @adminDetailReason.
+  ///
+  /// In ro, this message translates to:
+  /// **'motiv: {reason}'**
+  String adminDetailReason(String reason);
+
+  /// No description provided for @adminDetailUntil.
+  ///
+  /// In ro, this message translates to:
+  /// **'până la {date}'**
+  String adminDetailUntil(String date);
+
+  /// No description provided for @adminDetailQuoted.
+  ///
+  /// In ro, this message translates to:
+  /// **'„{text}”'**
+  String adminDetailQuoted(String text);
+
+  /// No description provided for @adminDetailRole.
+  ///
+  /// In ro, this message translates to:
+  /// **'rol: {role}'**
+  String adminDetailRole(String role);
+
+  /// No description provided for @adminDetailVersion.
+  ///
+  /// In ro, this message translates to:
+  /// **'{platform}: {version}'**
+  String adminDetailVersion(String platform, String version);
+
+  /// No description provided for @adminVersionLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Telefoanele cu o versiune mai veche văd „Actualizează aplicația” și nu pot folosi aplicația până la actualizare. Fără minim, nu se cere nimic.'**
+  String get adminVersionLead;
+
+  /// No description provided for @adminVersionAndroid.
+  ///
+  /// In ro, this message translates to:
+  /// **'Android'**
+  String get adminVersionAndroid;
+
+  /// No description provided for @adminVersionIos.
+  ///
+  /// In ro, this message translates to:
+  /// **'iOS'**
+  String get adminVersionIos;
+
+  /// No description provided for @adminVersionCurrent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acum: {version}'**
+  String adminVersionCurrent(String version);
+
+  /// No description provided for @adminVersionNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'fără minim'**
+  String get adminVersionNone;
+
+  /// No description provided for @adminVersionLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Versiunea minimă {platform}'**
+  String adminVersionLabel(String platform);
+
+  /// No description provided for @adminVersionSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează…'**
+  String get adminVersionSave;
+
+  /// No description provided for @adminVersionClear.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără minim…'**
+  String get adminVersionClear;
+
+  /// No description provided for @adminVersionConfirmTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'{platform}: minim {version}'**
+  String adminVersionConfirmTitle(String platform, String version);
+
+  /// No description provided for @adminVersionConfirmLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cine are o versiune mai veche pe {platform} nu mai poate folosi aplicația până actualizează. Verifică întâi că versiunea {version} e publicată în magazin.'**
+  String adminVersionConfirmLead(String platform, String version);
+
+  /// No description provided for @adminVersionSet.
+  ///
+  /// In ro, this message translates to:
+  /// **'Setează'**
+  String get adminVersionSet;
+
+  /// No description provided for @adminVersionClearTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'{platform}: fără minim?'**
+  String adminVersionClearTitle(String platform);
+
+  /// No description provided for @adminVersionClearLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio versiune nu mai e blocată pe {platform}.'**
+  String adminVersionClearLead(String platform);
+
+  /// No description provided for @adminVersionRemove.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scoate minimul'**
+  String get adminVersionRemove;
+
+  /// No description provided for @adminVersionSaved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvat.'**
+  String get adminVersionSaved;
 }
 
 class _AppLocalizationsDelegate

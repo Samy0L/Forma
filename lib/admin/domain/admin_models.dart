@@ -288,3 +288,67 @@ abstract final class AdminVersionInput {
 
   static bool isValid(String text) => _pattern.hasMatch(text.trim());
 }
+
+/// Acțiunile din jurnal (`private.audit_log.action`). Una necunoscută (o migrare nouă) rămâne
+/// [other], cu numele de pe server.
+enum AuditAction {
+  roleSet('role.set'),
+  accountDeleted('account.deleted'),
+  groupsCreated('groups.created'),
+  termAdded('filter.term_added'),
+  termRemoved('filter.term_removed'),
+  requestApproved('group_request.approved'),
+  requestRejected('group_request.rejected'),
+  moderatorGranted('local_moderator.granted'),
+  moderatorRevoked('local_moderator.revoked'),
+  messageHidden('moderation.hidden'),
+  messageRestored('moderation.restored'),
+  userSuspended('user.suspended'),
+  userUnsuspended('user.unsuspended'),
+  announcementCreated('announcement.created'),
+  announcementEnded('announcement.ended'),
+  minVersion('app.min_version'),
+  other('');
+
+  const AuditAction(this.serverName);
+
+  final String serverName;
+
+  static AuditAction fromServer(String name) =>
+      values.firstWhere((a) => a != other && a.serverName == name, orElse: () => other);
+}
+
+/// Cât stă un anunț: 7 sau 30 de zile, ori până îl oprește un admin.
+enum AnnouncementLength {
+  week(7),
+  month(30),
+  open(null);
+
+  const AnnouncementLength(this.days);
+
+  final int? days;
+
+  /// Finalul anunțului, de la [now]; `null` = până la oprire.
+  DateTime? until(DateTime now) => switch (days) {
+    final days? => now.add(Duration(days: days)),
+    null => null,
+  };
+}
+
+/// Ce se scrie în formularul unui anunț, verificat ca pe server (titlul 1–80, textul 1–500).
+abstract final class AnnouncementInput {
+  static const int titleMax = 80;
+  static const int bodyMax = 500;
+
+  /// Prima problemă, în ordinea câmpurilor, sau `null` dacă se poate trimite.
+  static AdminFailure? check({required String title, required String body}) {
+    final t = title.trim();
+    final b = body.trim();
+    if (t.isEmpty) return AdminFailure.titleRequired;
+    // `runes`: ca `char_length` pe server (un emoji = un caracter).
+    if (t.runes.length > titleMax) return AdminFailure.titleTooLong;
+    if (b.isEmpty) return AdminFailure.bodyRequired;
+    if (b.runes.length > bodyMax) return AdminFailure.bodyTooLong;
+    return null;
+  }
+}

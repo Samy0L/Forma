@@ -2873,7 +2873,6 @@
   "adminTitle": "Administrare",
   "adminNotConfigured": "Panoul nu are configurarea serverului. Pornește-l cu --dart-define-from-file=env/dev.json (vezi README, „Panoul de administrare, local”).",
   "adminLoading": "Se încarcă…",
-  "adminComingSoon": "Secțiunea vine în pasul următor.",
   "adminSignInTitle": "Intră în panou",
   "adminSignInLead": "Doar pentru administratori. După parolă, panoul cere codul din aplicația de autentificare.",
   "adminEmail": "Email",
@@ -3092,5 +3091,317 @@
   "adminFailureModeratorArea": "Moderatorul local trebuie să locuiască în zona lui.",
   "adminFailureGroupMissing": "Zona nu are încă grupuri.",
   "adminFailureAlreadyModerator": "E deja moderator local în această zonă.",
-  "adminFailureNetwork": "Serverul nu răspunde. Verifică internetul și încearcă din nou."
+  "adminFailureNetwork": "Serverul nu răspunde. Verifică internetul și încearcă din nou.",
+  "adminNone": "—",
+  "adminSearchAction": "Caută",
+  "adminSearchEmpty": "Niciun rezultat.",
+  "adminChange": "Schimbă",
+  "adminClose": "Închide",
+  "adminColName": "Nume",
+  "adminColArea": "Zona",
+  "adminColAge": "Vârsta",
+  "adminColStart": "Început",
+  "adminColEnd": "Sfârșit",
+  "adminColBy": "Dată de",
+  "adminColAnnouncement": "Anunț",
+  "adminColPeriod": "Perioada",
+  "adminColSince": "Din",
+  "adminColWhen": "Când",
+  "adminColWho": "Cine",
+  "adminColAction": "Acțiunea",
+  "adminColTarget": "Cui",
+  "adminColDetails": "Detalii",
+  "adminPlace": "{locality}, {county}",
+  "@adminPlace": {
+    "placeholders": {
+      "locality": {
+        "type": "String"
+      },
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUsersLead": "Caută după prenume („Andrei”, „Andrei P”) sau după emailul scris exact. Rezultatele nu arată emailul sau telefonul.",
+  "adminUsersPrompt": "Scrie un prenume sau un email și apasă „Caută”.",
+  "adminUsersEmpty": "Niciun cont găsit.",
+  "adminAgeUnder16": "sub 16",
+  "adminAgeTeen": "16–17",
+  "adminAgeAdult": "18+",
+  "adminTagAdmin": "Admin",
+  "adminTagModerator": "Moderator local",
+  "adminTagSuspended": "Suspendat",
+  "adminTagActive": "Activ",
+  "adminSuspendedUntil": "până la {date}",
+  "@adminSuspendedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuspendedPermanent": "definitiv",
+  "adminModeratorIn": "moderator în {areas}",
+  "@adminModeratorIn": {
+    "placeholders": {
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistory": "Istoric",
+  "adminSuspendEllipsis": "Suspendă…",
+  "adminLiftEllipsis": "Ridică suspendarea…",
+  "adminLift": "Ridică suspendarea",
+  "adminLiftTitle": "Ridică suspendarea pentru {name}",
+  "@adminLiftTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLiftLead": "Contul primește înapoi accesul la Comunitate. Motivul rămâne în jurnal.",
+  "adminGrantEllipsis": "Moderator local…",
+  "adminHistoryTitle": "Suspendările lui {name}",
+  "@adminHistoryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryEmpty": "Nicio suspendare.",
+  "adminSuspensionPermanent": "definitivă",
+  "adminSuspensionActive": "Activă",
+  "adminSuspensionLifted": "Ridicată",
+  "adminSuspensionEnded": "Încheiată",
+  "adminSuspensionLiftedDetail": "pe {date}: {reason}",
+  "@adminSuspensionLiftedDetail": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminAnnouncementsLead": "Apar sus în chatul Comunității, pentru membrii zonei, până la final sau până le oprești. Fiecare om poate închide anunțul la el.",
+  "adminNewAnnouncement": "Anunț nou…",
+  "adminAnnouncementsEmpty": "Niciun anunț.",
+  "adminAllAreas": "Toate zonele",
+  "adminPeriodRange": "{start} – {end}",
+  "@adminPeriodRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPeriodOpen": "din {start}, până la oprire",
+  "@adminPeriodOpen": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatusActive": "Activ",
+  "adminStatusEnded": "Oprit",
+  "adminEnd": "Oprește",
+  "adminEndTitle": "Oprești anunțul „{title}”?",
+  "@adminEndTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEndLead": "Dispare din chat pentru toți membrii zonei. Rămâne în listă și în jurnal.",
+  "adminAnnouncementDialogTitle": "Anunț nou",
+  "adminAnnouncementArea": "Zona",
+  "adminAnnouncementOneArea": "O zonă",
+  "adminAnnouncementTitleLabel": "Titlul",
+  "adminAnnouncementBodyLabel": "Textul",
+  "adminAnnouncementBodyHint": "Cel mult 500 de caractere. Apare întreg când omul apasă pe anunț.",
+  "adminAnnouncementLength": "Cât timp",
+  "adminAnnouncementOpen": "Până la oprire",
+  "adminPublish": "Publică",
+  "adminAreaSearchLabel": "Caută localitatea sau sectorul",
+  "adminAreaRequired": "Alege zona.",
+  "adminAreaNoGroups": "fără grupuri încă",
+  "adminAreaOption": "{name}, {county}",
+  "@adminAreaOption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "adminModeratorsLead": "Moderează doar grupurile din zona lor: ascund și restabilesc mesajele raportate. Sunt adulți și locuiesc în zonă; dacă nu mai e așa, rolul nu se mai aplică.",
+  "adminAddModerator": "Adaugă moderator…",
+  "adminModeratorsEmpty": "Niciun moderator local.",
+  "adminModeratorInactive": "Inactiv",
+  "adminModeratorInactiveNote": "nu mai îndeplinește condițiile",
+  "adminRevoke": "Retrage rolul",
+  "adminRevokeTitle": "Retragi rolul lui {name} în {area}?",
+  "@adminRevokeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRevokeLead": "Nu mai poate ascunde sau restabili mesaje în zona aceasta. Rămâne membru al grupurilor.",
+  "adminGrantTitle": "Moderator local nou",
+  "adminGrantTitleFor": "{name}: moderator local",
+  "@adminGrantTitleFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminGrantLead": "Trebuie să aibă cel puțin 18 ani și să locuiască în zonă; zona trebuie să aibă deja grupuri.",
+  "adminUserSearchLabel": "Caută contul (prenume sau email exact)",
+  "adminUserRequired": "Alege contul.",
+  "adminGrant": "Dă rolul",
+  "adminAuditLead": "Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini.",
+  "adminAuditEmpty": "Jurnalul e gol.",
+  "adminAuditSystem": "Sistemul",
+  "adminAuditOlder": "Mai vechi",
+  "adminAuditReload": "Reîncarcă",
+  "adminAuditStart": "Începutul jurnalului.",
+  "adminAuditRoleSet": "Rol schimbat",
+  "adminAuditAccountDeleted": "Cont șters",
+  "adminAuditGroupsCreated": "Grupuri create",
+  "adminAuditTermAdded": "Cuvânt adăugat în filtru",
+  "adminAuditTermRemoved": "Cuvânt scos din filtru",
+  "adminAuditRequestApproved": "Cerere de grup aprobată",
+  "adminAuditRequestRejected": "Cerere de grup respinsă",
+  "adminAuditModeratorGranted": "Moderator local numit",
+  "adminAuditModeratorRevoked": "Rol de moderator retras",
+  "adminAuditMessageHidden": "Mesaj ascuns",
+  "adminAuditMessageRestored": "Mesaj restabilit",
+  "adminAuditUserSuspended": "Cont suspendat",
+  "adminAuditUserUnsuspended": "Suspendare ridicată",
+  "adminAuditAnnouncementCreated": "Anunț publicat",
+  "adminAuditAnnouncementEnded": "Anunț oprit",
+  "adminAuditMinVersion": "Versiune minimă schimbată",
+  "adminDetailReason": "motiv: {reason}",
+  "@adminDetailReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDetailUntil": "până la {date}",
+  "@adminDetailUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDetailQuoted": "„{text}”",
+  "@adminDetailQuoted": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDetailRole": "rol: {role}",
+  "@adminDetailRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDetailVersion": "{platform}: {version}",
+  "@adminDetailVersion": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionLead": "Telefoanele cu o versiune mai veche văd „Actualizează aplicația” și nu pot folosi aplicația până la actualizare. Fără minim, nu se cere nimic.",
+  "adminVersionAndroid": "Android",
+  "adminVersionIos": "iOS",
+  "adminVersionCurrent": "Acum: {version}",
+  "@adminVersionCurrent": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionNone": "fără minim",
+  "adminVersionLabel": "Versiunea minimă {platform}",
+  "@adminVersionLabel": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionSave": "Salvează…",
+  "adminVersionClear": "Fără minim…",
+  "adminVersionConfirmTitle": "{platform}: minim {version}",
+  "@adminVersionConfirmTitle": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionConfirmLead": "Cine are o versiune mai veche pe {platform} nu mai poate folosi aplicația până actualizează. Verifică întâi că versiunea {version} e publicată în magazin.",
+  "@adminVersionConfirmLead": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionSet": "Setează",
+  "adminVersionClearTitle": "{platform}: fără minim?",
+  "@adminVersionClearTitle": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionClearLead": "Nicio versiune nu mai e blocată pe {platform}.",
+  "@adminVersionClearLead": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionRemove": "Scoate minimul",
+  "adminVersionSaved": "Salvat."
 }
