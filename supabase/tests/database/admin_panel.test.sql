@@ -201,7 +201,8 @@ select results_eq($$select title from public.my_announcements()$$, $$values ('Re
 
 select pg_temp.as_anon();
 set local role anon;
-select is(public.app_requirements(), '{"ios": null, "android": null}'::jsonb, 'fără cont: nicio versiune minimă');
+select is(public.app_requirements(), '{"ios": null, "android": null, "ios_store": null, "android_store": null}'::jsonb,
+  'fără cont: nicio versiune minimă și niciun link spre magazin');
 set local role authenticated;
 select pg_temp.as_user('10000000-0000-0000-0000-000000000005', 'aal2');
 select throws_ok($$select public.admin_set_min_version('web', '1.0.0')$$, '23514', 'invalid_platform', 'platformă necunoscută');
