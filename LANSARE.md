@@ -14,21 +14,46 @@ Reguli care rămân valabile și aici:
 - Cheile secrete nu trec prin mine și nu intră în repo: cheia `service_role`, parola bazei de date, tokenurile, cheia App Store Connect, keystore-ul Android.
 - Orice schimbare în cloud se face doar cu aprobarea ta, de fiecare dată, cu o rulare de probă (`--dry-run`) înainte.
 
-## 1. Hotărâri de luat înainte
+## 1. Hotărâri și cerințe înainte de lansare
 
-- [ ] **Tu:** **id-ul aplicației.**
+### Hotărârile tale (23.12.2026)
+
+- [ ] **Tu:** **id-ul aplicației**, încă nehotărât; îl alegi tu.
   - Acum e `ro.numeletau.forma`, provizoriu, în `android/app/build.gradle.kts` și în proiectul iOS.
   - După prima publicare nu se mai poate schimba.
-  - Alege-l (de exemplu `ro.<domeniul-tău>.forma`) și eu îl schimb peste tot, inclusiv în linkul spre Google Play.
-- [ ] **Tu:** **verificarea reală a vârstei și clasificarea aplicației.** Cum e acum:
+  - După ce îl alegi, eu îl schimb peste tot, inclusiv în linkul spre Google Play.
+- [x] **Vârsta: rămâne declarația de 16+, fără verificare cu acte.** Cum e acum:
   - Comunitatea cere anul nașterii, fără să arate pragul, și calculează pe telefon cu vârsta cea mai mică posibilă;
   - pe telefon rămâne doar rezultatul (16+ / sub 16), în `community.json`;
   - corectura „Am greșit anul nașterii” din Profil se poate folosi o singură dată;
   - în profil ajunge doar categoria (sub 16 / 16–17 / 18+), iar regulile serverului permit scrierea în Comunitate doar cu 16+.
 
-  Asta nu e o verificare reală. De aflat ce cer Apple și Google și ce clasificare de vârstă primește aplicația din cauza chatului.
-- [ ] **Tu:** **ocolirea suspendării cu un cont nou.** Ștergerea contului șterge și suspendările lui, deci cine e suspendat definitiv își poate face alt cont. O apărare ar cere păstrarea unei amprente după ștergere (de exemplu hash-ul emailului sau al telefonului). Asta trebuie trecut în Politica de confidențialitate, cu temei și durată.
-- [ ] **Eu:** **ieșirea automată din panoul de administrare** după un timp fără activitate (de exemplu 30 de minute). Acum sesiunea stă doar în memoria paginii și se pierde abia la reîncărcare sau la închidere.
+  **La chestionarele de clasificare** (Google Play, Apple) se răspunde că utilizatorii pot comunica între ei (secțiunile 7 și 8).
+- [x] **Ocolirea suspendării cu un cont nou: acceptată pentru prima versiune**, fără identificarea telefonului.
+  - Ștergerea contului șterge și suspendările lui, deci cine e suspendat definitiv își poate face alt cont.
+  - **Opțional, mai târziu:** la înscriere, emailul unui cont suspendat e refuzat. Asta ar cere păstrarea unei amprente a emailului după ștergere (de exemplu un hash), trecută în Politica de confidențialitate, cu temei și durată.
+- [ ] **Eu (Etapa 6, pasul 6D):** **ieșirea automată din panoul de administrare** după 30 de minute fără activitate, cu avertizare cu un minut înainte. Până acum sesiunea stătea doar în memoria paginii și se pierdea abia la reîncărcare sau la închidere.
+
+### Comunitatea: ce cere Apple pentru conținutul scris de utilizatori
+
+Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact publicat. În motivele de respingere mai apar două lucruri: blocarea trebuie să anunțe și moderatorii, iar Termenii trebuie să spună clar că nu se tolerează conținutul ofensator.
+
+**Ce avem deja:**
+- **Filtrarea:** lista de cuvinte e pe server și o editează adminul. Un mesaj cu un cuvânt din listă e ascuns automat („Ascuns până la verificare”) și ajunge la moderare.
+- **Raportarea:** apăsare lungă pe mesaj, apoi motivul; după 3 raportări mesajul se ascunde automat; moderatorii locali și panoul închid cazurile. Termenul de răspuns ține de organizare: Apple vrea o reacție rapidă, de obicei sub 24 de ore.
+- **Blocarea:** „Blochează pe {nume}”, cu confirmare; ținută pe server (rămâne și pe un telefon nou); mesajele celui blocat dispar imediat; deblocarea din „Persoane blocate”.
+
+**Ce lipsea:**
+- [ ] **Contactul publicat.**
+  - **Eu (Etapa 6, pasul 6B):** „Ajutor și contact” în Profil, cu emailul și pagina de suport, din `FORMA_SUPPORT_EMAIL` și `FORMA_SUPPORT_URL` (în `env/*.json` și ca variabile de mediu în Codemagic). Fără valori, rândurile nu apar.
+  - **Tu:** o adresă de suport pe domeniul aplicației (poate fi același domeniu ca la SMTP) și o pagină de suport. Pagina de suport e cerută oricum de App Store Connect.
+  - **Avocatul:** adresa intră și în Termeni, și în Politică.
+- [ ] **Blocarea anunță moderatorii.**
+  - **Eu (Etapa 6, pasul 6C):** blocarea pornită dintr-un mesaj trimite și o raportare a mesajului, cu motivul „blocat”. Se numără la pragul de 3, dar o persoană contează o singură dată pentru același mesaj (raportare + blocare = 1). Motivul apare în panou și în moderarea locală.
+  - **Împreună:** migrarea pe forma-dev, doar cu aprobarea ta, după dry-run; în producție, odată cu celelalte.
+- [ ] **Toleranța zero în Termeni.**
+  - **Eu (Etapa 6, pasul 6E):** secțiunea „Conținut interzis și urmări” (ascundere, suspendare, ștergere) în Termenii de test, marcată pentru avocat; regula „Fii respectuos” din aplicație trimite la ea.
+  - **Avocatul:** forma finală a secțiunii, în Termenii reali (secțiunea 3).
 
 ## 2. Conținutul
 
@@ -70,6 +95,7 @@ Reguli care rămân valabile și aici:
 - [ ] **Tu:** **Termenii și Politica de confidențialitate, verificate de un avocat GDPR.**
   - Acum sunt texte de test: `legal/test/termeni.md` și `confidentialitate.md`, marcate „TEST · nu pentru publicare”, cu versiunea `test-1` din `supabase/seed.sql` și linkuri spre GitHub.
   - Consimțămintele din aplicație se leagă de versiunea documentelor.
+  - Termenii au nevoie de secțiunea „Conținut interzis și urmări” (toleranță zero, cu ascundere, suspendare și ștergere) și de adresa de contact (secțiunea 1).
   - Ce trebuie să conțină Politica, din deciziile Etapei 5:
     - **Unde stau datele.** Toate datele sunt în UE:
       - Supabase, în Frankfurt;
@@ -178,7 +204,7 @@ Reguli care rămân valabile și aici:
 - [ ] **Eu:** **build-ul de lansare semnat** cu această cheie. Acum `release` folosește cheia de debug. Datele vin din `android/key.properties`, ignorat de git, pe care îl completezi tu.
 - [ ] **Tu:** **contul de dezvoltator Google Play** și aplicația în Play Console:
   - fișa magazinului, în română și engleză, cu capturile de ecran;
-  - chestionarul de clasificare a conținutului (aplicația are chat între utilizatori, cu raportare și blocare);
+  - chestionarul de clasificare a conținutului: utilizatorii pot comunica între ei (chat în grupuri, cu filtrare, raportare și blocare); vârsta e declarată (16+), fără verificare cu acte (secțiunea 1);
   - publicul țintă: 16+;
   - **Data safety**, cu răspunsurile propuse în secțiunea 10;
   - linkul Politicii de confidențialitate și linkul paginii de ștergere a contului (secțiunea 5);
@@ -206,12 +232,12 @@ Reguli care rămân valabile și aici:
 - [ ] **Tu:** **TestFlight pe iPhone**: testerii interni, apoi testele de la secțiunea 9.
 - [ ] **Tu:** **App Store Connect:**
   - fișa aplicației și capturile de ecran;
-  - clasificarea de vârstă (conținut generat de utilizatori);
+  - clasificarea de vârstă: utilizatorii pot comunica între ei (conținut generat de utilizatori), cu vârsta declarată de 16+ (secțiunea 1);
   - **App Privacy**, cu răspunsurile propuse în secțiunea 10;
   - linkul Politicii;
   - contul de test pentru recenzie.
 
-  Apple cere ca o aplicație cu chat să aibă raportare, blocare, moderare și un contact. Primele trei există; contactul trebuie trecut în fișă și în Termeni.
+  Cerințele Apple pentru aplicațiile cu chat (filtrare, raportare, blocare, contact publicat) sunt în secțiunea 1.
 
 ## 9. Testele rămase pe telefon
 
