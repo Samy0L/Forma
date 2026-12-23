@@ -98,6 +98,15 @@ void main() {
     expect(created.$2, {'app_language': 'ro'});
   });
 
+  testWidgets('contul expirat, uitat („Creează contul din nou”), apoi alt cont: fără account_created', (tester) async {
+    final t = await start(tester, signedIn: false);
+    await container.read(pendingConfirmationProvider.notifier).set('andrei@exemplu.ro');
+    await container.read(pendingConfirmationProvider.notifier).clear();
+    account.emitUser(_user);
+    await _settle(tester);
+    expect(t.eventNames, ['app_opened']);
+  });
+
   testWidgets('contul confirmat fără acord: account_created nu pleacă', (tester) async {
     final t = await start(tester, signedIn: false, analytics: false);
     await container.read(pendingConfirmationProvider.notifier).set('andrei@exemplu.ro');

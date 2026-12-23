@@ -18,8 +18,14 @@ import 'pending_confirmation.dart';
 
 /// ConfirmaEmail (3/3). Contul e deja creat: când linkul din email deschide aplicația și contul
 /// e confirmat, ecranul trece singur la Azi.
+///
+/// După [PendingConfirmation.lifetime] fără confirmare, contul nu mai există pe server: ecranul spune
+/// că linkul a expirat și oferă „Creează contul din nou” (planul și istoricul rămân pe telefon).
 class ConfirmEmailScreen extends ConsumerStatefulWidget {
-  const ConfirmEmailScreen({super.key});
+  const ConfirmEmailScreen({super.key, this.linkFailed = false});
+
+  /// Am ajuns aici dintr-un link de confirmare expirat sau deja folosit.
+  final bool linkFailed;
 
   /// Cât trebuie așteptat între două emailuri (ca `max_frequency` din config.jsonc).
   static const Duration resendDelay = Duration(seconds: 60);
@@ -35,10 +41,18 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
   String? _message;
   bool _messageIsError = false;
 
+  /// Nota despre linkul eșuat rămâne până la primul „Retrimite emailul”.
+  late bool _showLinkFailed = widget.linkFailed;
+
   @override
   void initState() {
     super.initState();
-    _startCountdown();
+    // După un link eșuat, „Retrimite emailul” e disponibil imediat.
+    if (widget.linkFailed) {
+      _secondsLeft = 0;
+    } else {
+      _startCountdown();
+    }
   }
 
   @override
@@ -62,9 +76,12 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
     setState(() {
       _sending = true;
       _message = null;
+      _showLinkFailed = false;
     });
     try {
       await repository.resendConfirmation(email);
+      if (!mounted) return;
+      await ref.read(pendingConfirmationProvider.notifier).resent();
       if (!mounted) return;
       setState(() {
         _message = l10n.confirmResent;
@@ -93,6 +110,77 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
     }
   }
 
+  void _back(bool hasPlan) {
+    if (!hasPlan) {
+      context.go(AppRoutes.welcome);
+    } else if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(AppRoutes.profile);
+    }
+  }
+
+  /// Contul vechi e uitat, ContNou se deschide cu emailul lui; „Înapoi” de acolo nu mai trece pe aici.
+  void _recreate() {
+    final forgetting = forgetExpiredAccount(ref);
+    context.pushReplacement(AppRoutes.accountSignUp);
+    unawaited(forgetting);
+  }
+
+  /// „Linkul a expirat”: contul neconfirmat a fost șters de pe server.
+  Widget _expired(BuildContext context, String email, bool hasPlan) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    return ScreenLayout(
+      footerGap: AppSpacing.s20,
+      footer: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PrimaryButton.centered(label: l10n.confirmExpiredRecreate, onPressed: _recreate),
+          const SizedBox(height: AppSpacing.s8),
+          SecondaryButton(
+            label: l10n.confirmExpiredLater,
+            variant: SecondaryButtonVariant.subtle,
+            height: 48,
+            onPressed: () => _back(hasPlan),
+          ),
+        ],
+      ),
+      children: [
+        OnboardingProgress(step: 3, total: 3, onBack: () => _back(hasPlan)),
+        const SizedBox(height: 56),
+        const Align(alignment: AlignmentDirectional.centerStart, child: _MailTile(expired: true)),
+        const SizedBox(height: 28),
+        Semantics(
+          header: true,
+          child: Text(l10n.confirmExpiredTitle.toUpperCase(), style: AppTypography.displayConfirm.withColor(p.text)),
+        ),
+        const SizedBox(height: AppSpacing.s10),
+        Text.rich(
+          TextSpan(
+            children: templateSpans(l10n.confirmExpiredBody('{email}'), {
+              'email': TextSpan(text: email, style: AppTypography.inter(size: 16, weight: 600).withColor(p.text)),
+            }),
+          ),
+          style: AppTypography.inter(size: 16, lineHeight: 23).withColor(p.text2),
+        ),
+        const SizedBox(height: AppSpacing.s14),
+        Row(
+          children: [
+            AppIcon(AppIcons.info, size: 16, color: p.text2),
+            const SizedBox(width: AppSpacing.s10),
+            Expanded(
+              child: Text(
+                l10n.confirmExpiredNote,
+                style: AppTypography.inter(size: 13, lineHeight: 18).withColor(p.text2),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -100,7 +188,7 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
     final repository = ref.watch(accountRepositoryProvider);
     final draftEmail = ref.watch(signUpDraftProvider.select((d) => d.email.trim().toLowerCase()));
     // După o repornire (sau din bannerul de pe Azi) ciorna nu mai există: emailul salvat.
-    final email = draftEmail.isNotEmpty ? draftEmail : (ref.watch(pendingConfirmationProvider) ?? '');
+    final email = draftEmail.isNotEmpty ? draftEmail : (ref.watch(pendingConfirmationProvider)?.email ?? '');
     // Prima pornire: contul vine înaintea planului, care se face fără să aștepte confirmarea.
     final hasPlan = ref.watch(savedPlanProvider) != null;
     ref.listen<AsyncValue<AccountUser?>>(accountUserProvider, (_, next) {
@@ -109,9 +197,13 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
         context.go(ref.read(savedPlanProvider) == null ? AppRoutes.goal : AppRoutes.today);
       }
     });
+    if (pendingConfirmationExpired(ref)) {
+      return _expired(context, ref.watch(pendingConfirmationProvider)!.email, hasPlan);
+    }
     final waiting = _secondsLeft > 0;
     final time = '${_secondsLeft ~/ 60}:${(_secondsLeft % 60).toString().padLeft(2, '0')}';
-    final message = _message;
+    final message = _message ?? (_showLinkFailed ? l10n.confirmLinkFailed : null);
+    final messageIsError = _message == null ? _showLinkFailed : _messageIsError;
 
     return ScreenLayout(
       footerGap: AppSpacing.s20,
@@ -129,7 +221,7 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
                   style: AppTypography.inter(
                     size: 13,
                     lineHeight: 18,
-                  ).withColor(_messageIsError ? AppColors.danger : p.text2),
+                  ).withColor(messageIsError ? AppColors.danger : p.text2),
                 ),
               ),
             ),
@@ -160,19 +252,7 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
       children: [
         // Contul e creat: „Înapoi” nu mai duce la acorduri, ci acolo de unde a pornit (Bun venit
         // la prima pornire, altfel Profil sau Azi).
-        OnboardingProgress(
-          step: 3,
-          total: 3,
-          onBack: () {
-            if (!hasPlan) {
-              context.go(AppRoutes.welcome);
-            } else if (context.canPop()) {
-              context.pop();
-            } else {
-              context.go(AppRoutes.profile);
-            }
-          },
-        ),
+        OnboardingProgress(step: 3, total: 3, onBack: () => _back(hasPlan)),
         const SizedBox(height: 56),
         const Align(alignment: AlignmentDirectional.centerStart, child: _MailTile()),
         const SizedBox(height: 28),
@@ -231,7 +311,10 @@ class _ConfirmEmailScreenState extends ConsumerState<ConfirmEmailScreen> {
 
 /// Plicul din ConfirmaEmail: 112 px, rază 28, `ink`, cu bifa `volt` în colț (32 px, contur 3 `bg`).
 class _MailTile extends StatelessWidget {
-  const _MailTile();
+  const _MailTile({this.expired = false});
+
+  /// Linkul a expirat: plicul fără bifă.
+  final bool expired;
 
   @override
   Widget build(BuildContext context) {
@@ -247,21 +330,22 @@ class _MailTile extends StatelessWidget {
               alignment: Alignment.center,
               child: const AppIcon(AppIcons.mail, size: 60, color: AppColors.onDark),
             ),
-            Positioned(
-              right: -8,
-              top: -8,
-              child: Container(
-                width: 32,
-                height: 32,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppColors.volt,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: p.background, width: 3),
+            if (!expired)
+              Positioned(
+                right: -8,
+                top: -8,
+                child: Container(
+                  width: 32,
+                  height: 32,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.volt,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: p.background, width: 3),
+                  ),
+                  child: const AppIcon(AppIcons.check, size: 14, color: AppColors.ink, strokeWidth: 3.4),
                 ),
-                child: const AppIcon(AppIcons.check, size: 14, color: AppColors.ink, strokeWidth: 3.4),
               ),
-            ),
           ],
         ),
       ),

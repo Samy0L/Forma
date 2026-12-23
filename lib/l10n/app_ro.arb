@@ -2942,6 +2942,29 @@
       }
     }
   },
+  "confirmExpiredBanner": "Linkul de confirmare a expirat",
+  "confirmExpiredBannerDetail": "Creează contul din nou. Planul rămâne pe telefon.",
+  "confirmExpiredTitle": "Linkul a expirat",
+  "confirmExpiredBody": "Contul pentru {email} nu a fost confirmat în 7 zile, așa că l-am șters. Planul și antrenamentele de pe acest telefon rămân.",
+  "@confirmExpiredBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmExpiredNote": "Creează contul din nou, cu aceeași adresă sau cu alta.",
+  "confirmExpiredRecreate": "Creează contul din nou",
+  "confirmExpiredLater": "Nu acum",
+  "confirmLinkFailed": "Linkul a expirat sau a fost deja folosit. Cere altul cu „Retrimite emailul”.",
+  "communityAccountExpiredLead": "Linkul de confirmare trimis la {email} a expirat, iar contul a fost șters. Creează-l din nou ca să intri în comunitate.",
+  "@communityAccountExpiredLead": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "deleteAccountScreenTitle": "Șterge contul",
   "deleteAccountLead": "Ștergerea e definitivă: contul nu mai poate fi recuperat.",
   "deleteAccountDeletedLabel": "Se șterge",

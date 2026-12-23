@@ -62,14 +62,17 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           const SizedBox(height: AppSpacing.s10),
           InlineNote(icon: AppIcons.flame, text: l10n.todayPauseUsed(dayAndMonth(l10n, nextPause))),
         ],
-        // Contul creat la prima pornire așteaptă confirmarea; sincronizarea pornește după.
+        // Contul creat la prima pornire așteaptă confirmarea; sincronizarea pornește după. După
+        // 8 zile fără confirmare, contul nu mai există pe server: bannerul spune că linkul a expirat.
         if (ref.watch(awaitingConfirmationProvider)) ...[
           const SizedBox(height: AppSpacing.s16),
           ListCard(
             children: [
               ListRow(
-                title: l10n.confirmEmailBanner,
-                subtitle: l10n.confirmEmailBannerDetail,
+                title: pendingConfirmationExpired(ref) ? l10n.confirmExpiredBanner : l10n.confirmEmailBanner,
+                subtitle: pendingConfirmationExpired(ref)
+                    ? l10n.confirmExpiredBannerDetail
+                    : l10n.confirmEmailBannerDetail,
                 subtitleSize: 12,
                 leading: AppIcon(AppIcons.mail, size: 20, color: context.palette.text),
                 trailing: AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3),

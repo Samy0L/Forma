@@ -1792,6 +1792,15 @@
       }
     }
   },
+  "confirmExpiredBanner": "Your confirmation link has expired",
+  "confirmExpiredBannerDetail": "Create your account again. Your plan stays on this phone.",
+  "confirmExpiredTitle": "The link has expired",
+  "confirmExpiredBody": "The account for {email} wasn't confirmed within 7 days, so we deleted it. Your plan and workouts on this phone stay.",
+  "confirmExpiredNote": "Create your account again, with the same address or a different one.",
+  "confirmExpiredRecreate": "Create your account again",
+  "confirmExpiredLater": "Not now",
+  "confirmLinkFailed": "The link has expired or was already used. Ask for a new one with “Resend email”.",
+  "communityAccountExpiredLead": "The confirmation link sent to {email} has expired and the account was deleted. Create it again to join the community.",
   "deleteAccountScreenTitle": "Delete account",
   "deleteAccountLead": "Deletion is permanent: the account can't be recovered.",
   "deleteAccountDeletedLabel": "What gets deleted",

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/locale_provider.dart';
 import '../../account/domain/account_models.dart';
+import '../../account/domain/pending_confirmation.dart';
 import '../../account/presentation/account_providers.dart';
 import '../../account/presentation/pending_confirmation.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
@@ -66,9 +67,13 @@ final telemetryRunnerProvider = Provider<void>((ref) {
       }, onError: (Object _) {}),
     );
   }, fireImmediately: true);
-  // Contul creat pe acest telefon tocmai a fost confirmat (așteptarea se încheie doar la confirmare).
-  ref.listen<String?>(pendingConfirmationProvider, (previous, next) {
-    if (previous != null && next == null) ref.read(telemetryProvider).trackWhenOn(TelemetryEvent.accountCreated());
+  // Contul creat pe acest telefon tocmai a fost confirmat. Renunțarea la un cont expirat
+  // („Creează contul din nou”) încheie și ea așteptarea, dar fără un cont confirmat: nu contează.
+  ref.listen<PendingConfirmation?>(pendingConfirmationProvider, (previous, next) {
+    final confirmed = ref.read(accountUserProvider).value?.emailConfirmed ?? false;
+    if (previous != null && next == null && confirmed) {
+      ref.read(telemetryProvider).trackWhenOn(TelemetryEvent.accountCreated());
+    }
   });
 });
 

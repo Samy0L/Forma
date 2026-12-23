@@ -5018,6 +5018,40 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get confirmExpiredBanner => 'Your confirmation link has expired';
+
+  @override
+  String get confirmExpiredBannerDetail =>
+      'Create your account again. Your plan stays on this phone.';
+
+  @override
+  String get confirmExpiredTitle => 'The link has expired';
+
+  @override
+  String confirmExpiredBody(String email) {
+    return 'The account for $email wasn\'t confirmed within 7 days, so we deleted it. Your plan and workouts on this phone stay.';
+  }
+
+  @override
+  String get confirmExpiredNote =>
+      'Create your account again, with the same address or a different one.';
+
+  @override
+  String get confirmExpiredRecreate => 'Create your account again';
+
+  @override
+  String get confirmExpiredLater => 'Not now';
+
+  @override
+  String get confirmLinkFailed =>
+      'The link has expired or was already used. Ask for a new one with “Resend email”.';
+
+  @override
+  String communityAccountExpiredLead(String email) {
+    return 'The confirmation link sent to $email has expired and the account was deleted. Create it again to join the community.';
+  }
+
+  @override
   String get deleteAccountScreenTitle => 'Delete account';
 
   @override

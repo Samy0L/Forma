@@ -136,7 +136,10 @@ void main() {
       tester.getTopLeft(find.text('Continuă cu planul')).dy,
       lessThan(tester.getTopLeft(find.text('Deschide aplicația de email')).dy),
     );
-    expect(await container.read(pendingConfirmationRepositoryProvider).load(), 'andrei@exemplu.ro');
+    expect(
+      (await container.read(pendingConfirmationRepositoryProvider).load(now: designNow))?.email,
+      'andrei@exemplu.ro',
+    );
 
     await tapVisible(tester, find.text('Continuă cu planul'));
     expect(currentPath(container), AppRoutes.goal);
@@ -165,7 +168,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Confirmă-ți emailul'), findsNothing);
     expect(container.read(pendingConfirmationProvider), isNull);
-    expect(await container.read(pendingConfirmationRepositoryProvider).load(), isNull);
+    expect(await container.read(pendingConfirmationRepositoryProvider).load(now: designNow), isNull);
     expect(await container.read(healthSyncOwnerRepositoryProvider).load(), 'u1');
     expect(remote.documents.keys, contains(HealthDocumentKind.plan));
   });

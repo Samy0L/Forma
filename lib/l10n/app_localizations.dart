@@ -8315,6 +8315,60 @@ abstract class AppLocalizations {
   /// **'Confirmă-ți emailul ca să intri în comunitate. Linkul e în emailul trimis la {email}.'**
   String communityAccountPendingLead(String email);
 
+  /// No description provided for @confirmExpiredBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Linkul de confirmare a expirat'**
+  String get confirmExpiredBanner;
+
+  /// No description provided for @confirmExpiredBannerDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează contul din nou. Planul rămâne pe telefon.'**
+  String get confirmExpiredBannerDetail;
+
+  /// No description provided for @confirmExpiredTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Linkul a expirat'**
+  String get confirmExpiredTitle;
+
+  /// No description provided for @confirmExpiredBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul pentru {email} nu a fost confirmat în 7 zile, așa că l-am șters. Planul și antrenamentele de pe acest telefon rămân.'**
+  String confirmExpiredBody(String email);
+
+  /// No description provided for @confirmExpiredNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează contul din nou, cu aceeași adresă sau cu alta.'**
+  String get confirmExpiredNote;
+
+  /// No description provided for @confirmExpiredRecreate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează contul din nou'**
+  String get confirmExpiredRecreate;
+
+  /// No description provided for @confirmExpiredLater.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu acum'**
+  String get confirmExpiredLater;
+
+  /// No description provided for @confirmLinkFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Linkul a expirat sau a fost deja folosit. Cere altul cu „Retrimite emailul”.'**
+  String get confirmLinkFailed;
+
+  /// No description provided for @communityAccountExpiredLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Linkul de confirmare trimis la {email} a expirat, iar contul a fost șters. Creează-l din nou ca să intri în comunitate.'**
+  String communityAccountExpiredLead(String email);
+
   /// No description provided for @deleteAccountScreenTitle.
   ///
   /// In ro, this message translates to:

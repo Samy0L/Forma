@@ -15,6 +15,8 @@ import 'package:forma/core/device/email_app.dart';
 import 'package:forma/core/device/file_saver.dart';
 import 'package:forma/features/account/data/account_repository.dart';
 import 'package:forma/features/account/data/locality_atlas_source.dart';
+import 'package:forma/features/account/data/pending_confirmation_repository.dart';
+import 'package:forma/features/account/domain/pending_confirmation.dart';
 import 'package:forma/features/community/data/chat_repository.dart';
 import 'package:forma/features/community/data/group_request_repository.dart';
 import 'package:forma/features/community/data/moderation_repository.dart';
@@ -368,6 +370,9 @@ Future<ProviderContainer> pumpForma(
   EmailApp? emailApp,
   LinkOpener? linkOpener,
 
+  /// Un cont creat pe telefon, încă neconfirmat, salvat de la o pornire anterioară.
+  PendingConfirmation? pendingConfirmation,
+
   /// `null`: calendarul din memorie implicit (acces necerut, un calendar „Personal”).
   CalendarGateway? calendarGateway,
 
@@ -457,6 +462,10 @@ Future<ProviderContainer> pumpForma(
         communityRepository ?? InMemoryCommunitySettingsRepository(community),
       ),
       accountRepositoryProvider.overrideWithValue(accountRepository),
+      initialPendingConfirmationProvider.overrideWithValue(pendingConfirmation),
+      pendingConfirmationRepositoryProvider.overrideWithValue(
+        InMemoryPendingConfirmationRepository(pendingConfirmation),
+      ),
       if (emailApp != null) emailAppProvider.overrideWithValue(emailApp),
       if (linkOpener != null) linkOpenerProvider.overrideWithValue(linkOpener),
       if (calendarGateway != null) calendarGatewayProvider.overrideWithValue(calendarGateway),

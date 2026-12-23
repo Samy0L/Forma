@@ -5052,6 +5052,40 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get confirmExpiredBanner => 'Linkul de confirmare a expirat';
+
+  @override
+  String get confirmExpiredBannerDetail =>
+      'Creează contul din nou. Planul rămâne pe telefon.';
+
+  @override
+  String get confirmExpiredTitle => 'Linkul a expirat';
+
+  @override
+  String confirmExpiredBody(String email) {
+    return 'Contul pentru $email nu a fost confirmat în 7 zile, așa că l-am șters. Planul și antrenamentele de pe acest telefon rămân.';
+  }
+
+  @override
+  String get confirmExpiredNote =>
+      'Creează contul din nou, cu aceeași adresă sau cu alta.';
+
+  @override
+  String get confirmExpiredRecreate => 'Creează contul din nou';
+
+  @override
+  String get confirmExpiredLater => 'Nu acum';
+
+  @override
+  String get confirmLinkFailed =>
+      'Linkul a expirat sau a fost deja folosit. Cere altul cu „Retrimite emailul”.';
+
+  @override
+  String communityAccountExpiredLead(String email) {
+    return 'Linkul de confirmare trimis la $email a expirat, iar contul a fost șters. Creează-l din nou ca să intri în comunitate.';
+  }
+
+  @override
   String get deleteAccountScreenTitle => 'Șterge contul';
 
   @override

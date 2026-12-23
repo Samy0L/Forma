@@ -161,7 +161,7 @@ class AppStorage {
     final calendarRepository = JsonCalendarStoreRepository(calendar);
     final savedCalendar = await calendarRepository.load();
     final pendingRepository = JsonPendingConfirmationRepository(account);
-    final pendingEmail = await pendingRepository.load();
+    final pendingConfirmation = await pendingRepository.load(now: DateTime.now());
     final communityRepository = JsonCommunitySettingsRepository(community);
     var savedCommunity = await communityRepository.load();
     if (_communityReset) {
@@ -188,7 +188,7 @@ class AppStorage {
       photoRepositoryProvider.overrideWithValue(photos),
       healthSyncOwnerRepositoryProvider.overrideWithValue(JsonHealthSyncOwnerRepository(syncOwner)),
       pendingConfirmationRepositoryProvider.overrideWithValue(pendingRepository),
-      initialPendingConfirmationProvider.overrideWithValue(pendingEmail),
+      initialPendingConfirmationProvider.overrideWithValue(pendingConfirmation),
       communitySettingsRepositoryProvider.overrideWithValue(communityRepository),
       initialCommunitySettingsProvider.overrideWithValue(savedCommunity ?? CommunitySettings.initial),
       // Un document era stricat: mesajul despre datele pierdute apare o dată (pe Bun venit

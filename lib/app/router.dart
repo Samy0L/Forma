@@ -148,8 +148,9 @@ abstract final class AppRoutes {
   /// „Acordurile tale” (2/3).
   static const String accountConsents = '/account/consents';
 
-  /// ConfirmaEmail (3/3).
+  /// ConfirmaEmail (3/3); cu `?link=expired` după un link de confirmare expirat sau deja folosit.
   static const String accountConfirm = '/account/confirm-email';
+  static const String accountConfirmLinkExpired = '$accountConfirm?link=expired';
 
   /// Autentificare; cu `?link=expired` după un link din email expirat.
   static const String accountSignIn = '/account/sign-in';
@@ -326,7 +327,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             ref.read(signUpDraftProvider).email.trim().isEmpty && ref.read(pendingConfirmationProvider) == null
             ? AppRoutes.accountSignIn
             : null,
-        builder: (context, state) => const ConfirmEmailScreen(),
+        builder: (context, state) => ConfirmEmailScreen(linkFailed: state.uri.queryParameters['link'] == 'expired'),
       ),
       GoRoute(
         path: AppRoutes.accountSignIn,

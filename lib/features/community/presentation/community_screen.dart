@@ -136,13 +136,22 @@ class CommunityAccountView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final pending = ref.watch(awaitingConfirmationProvider) ? ref.watch(pendingConfirmationProvider) : null;
+    final pending = ref.watch(awaitingConfirmationProvider) ? ref.watch(pendingConfirmationProvider)?.email : null;
+    final expired = pendingConfirmationExpired(ref);
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
       footer: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (pending != null)
+          if (pending != null && expired)
+            PrimaryButton.centered(
+              label: l10n.confirmExpiredRecreate,
+              onPressed: () async {
+                await forgetExpiredAccount(ref);
+                if (context.mounted) unawaited(context.push(AppRoutes.accountSignUp));
+              },
+            )
+          else if (pending != null)
             PrimaryButton.centered(
               label: l10n.confirmEmailBanner,
               onPressed: () => context.push(AppRoutes.accountConfirm),
@@ -163,7 +172,11 @@ class CommunityAccountView extends ConsumerWidget {
       children: [
         ScreenTitle(
           title: l10n.tabCommunity,
-          lead: pending != null ? l10n.communityAccountPendingLead(pending) : l10n.communityAccountLead,
+          lead: switch (pending) {
+            final email? when expired => l10n.communityAccountExpiredLead(email),
+            final email? => l10n.communityAccountPendingLead(email),
+            null => l10n.communityAccountLead,
+          },
         ),
       ],
     );
