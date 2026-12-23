@@ -14,6 +14,7 @@ import '../l10n/app_localizations.dart';
 import 'account_links.dart';
 import 'app_theme.dart';
 import 'locale_provider.dart';
+import '../features/telemetry/presentation/telemetry_providers.dart';
 import 'router.dart';
 
 class FormaApp extends ConsumerWidget {
@@ -34,6 +35,8 @@ class FormaApp extends ConsumerWidget {
     ref.watch(catalogRefreshProvider);
     // Linkurile din emailurile contului (parolă uitată, linkuri expirate).
     ref.watch(accountLinkNavigationProvider);
+    // Statistici anonime și rapoarte de erori, doar cu acord (pasul 15).
+    ref.watch(telemetryRunnerProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,

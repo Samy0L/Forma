@@ -44,6 +44,9 @@ import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/photos/data/reminder_notifications.dart';
 import 'package:forma/features/sync/data/health_sync_owner_repository.dart';
 import 'package:forma/features/sync/data/health_sync_repository.dart';
+import 'package:forma/features/telemetry/data/telemetry_clients.dart';
+import 'package:forma/features/telemetry/domain/telemetry_setup.dart';
+import 'package:forma/features/telemetry/presentation/telemetry_providers.dart';
 import 'package:forma/features/workout/data/rest_notifications.dart';
 import 'package:forma/features/photos/presentation/photo_reminder_sync.dart';
 import 'package:forma/features/photos/presentation/photo_providers.dart';
@@ -292,6 +295,28 @@ class FakeApproximateLocation implements ApproximateLocation {
   }
 }
 
+/// Telemetria într-un test: cheile (valide, din UE) și clienții care doar înregistrează apelurile.
+class TestTelemetry {
+  TestTelemetry({TelemetrySetup? setup, this.debugBuild = false, TelemetryMemory memory = const TelemetryMemory()})
+    : setup = setup ?? validTelemetrySetup,
+      memory = InMemoryTelemetryMemoryStore(memory);
+
+  static final TelemetrySetup validTelemetrySetup = TelemetrySetup.parse(
+    posthogKey: 'phc_abcdefghijklmnopqrstuvwxyz0123',
+    posthogHost: '',
+    sentryDsn: 'https://0123456789abcdef0123456789abcdef@o4508000000000000.ingest.de.sentry.io/4508000000000001',
+  );
+
+  final TelemetrySetup setup;
+  final bool debugBuild;
+  final analytics = RecordingAnalyticsClient();
+  final crashes = RecordingCrashReporter();
+  final files = RecordingTelemetryFiles();
+  final InMemoryTelemetryMemoryStore memory;
+
+  List<String> get eventNames => [for (final (name, _) in analytics.events) name];
+}
+
 class TestServices {
   TestServices({SimulatedScanCamera? camera, FakeCameraPermission? permission, FakePhotoPicker? picker})
     : camera = camera ?? SimulatedScanCamera(),
@@ -378,6 +403,9 @@ Future<ProviderContainer> pumpForma(
 
   /// Cum se „redă” un clip în test (fără video); `null`: animația adevărată.
   ExerciseAnimation Function(File file, ExerciseAnimation fallback)? clipAnimation,
+
+  /// `null`: fără chei, deci telemetria nu pornește (ca într-un build fără `env`).
+  TestTelemetry? telemetry,
 }) async {
   final s = services ?? TestServices();
   if (catalog != CatalogCorrections.none) {
@@ -442,6 +470,14 @@ Future<ProviderContainer> pumpForma(
       if (moderationRepository != null) moderationRepositoryProvider.overrideWithValue(moderationRepository),
       if (appRequirements != null) appRequirementsRepositoryProvider.overrideWithValue(appRequirements),
       if (installedVersion != null) installedVersionProvider.overrideWithValue(installedVersion),
+      if (telemetry != null) ...[
+        telemetrySetupProvider.overrideWithValue(telemetry.setup),
+        telemetryDebugBuildProvider.overrideWithValue(telemetry.debugBuild),
+        analyticsClientProvider.overrideWithValue(telemetry.analytics),
+        crashReporterProvider.overrideWithValue(telemetry.crashes),
+        telemetryFilesProvider.overrideWithValue(telemetry.files),
+        telemetryMemoryStoreProvider.overrideWithValue(telemetry.memory),
+      ],
     ],
   );
   addTearDown(container.dispose);

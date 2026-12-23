@@ -98,6 +98,14 @@ void main() {
       expect(_parse(inDebug: 'true').allowInDebug, isTrue);
       expect(_parse(inDebug: 'yes').allowInDebug, isFalse);
     });
+
+    test('mediul e „dev” dacă nu e exact „prod”', () {
+      TelemetrySetup env(String value) =>
+          TelemetrySetup.parse(posthogKey: '', posthogHost: '', sentryDsn: '', environment: value);
+      expect(env('prod').environment, 'prod');
+      expect(env('').environment, 'dev');
+      expect(env('production').environment, 'dev');
+    });
   });
 
   group('TelemetryGate', () {

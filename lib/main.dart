@@ -8,6 +8,11 @@ import 'core/backend/backend.dart';
 import 'core/device/installed_version.dart';
 import 'features/calendar/data/calendar_gateway.dart';
 import 'features/calendar/data/device_calendar_plus_gateway.dart';
+import 'features/telemetry/data/device_telemetry_files.dart';
+import 'features/telemetry/data/posthog_analytics_client.dart';
+import 'features/telemetry/data/sentry_crash_reporter.dart';
+import 'features/telemetry/domain/telemetry_setup.dart';
+import 'features/telemetry/presentation/telemetry_providers.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +21,11 @@ Future<void> main() async {
   // Serverul e opțional: fără `--dart-define-from-file=env/<mediu>.json`, totul rămâne pe telefon.
   final backend = await Backend.start(BackendSetup.fromEnvironment(allowLocal: kDebugMode));
   final version = await InstalledVersion.read();
+  // Statistici și rapoarte de erori: doar cu chei din UE și doar după acord (pornesc din FormaApp).
+  final telemetry = TelemetrySetup.fromEnvironment();
+  if (kDebugMode && telemetry.problems.isNotEmpty) {
+    debugPrint('Telemetria e oprită: ${telemetry.problems.map((p) => p.name).join(', ')}');
+  }
   runApp(
     ProviderScope(
       overrides: [
@@ -24,6 +34,14 @@ Future<void> main() async {
         installedVersionProvider.overrideWithValue(version),
         // Calendarul telefonului; accesul se cere doar când utilizatorul pornește sincronizarea.
         calendarGatewayProvider.overrideWithValue(DeviceCalendarPlusGateway()),
+        telemetrySetupProvider.overrideWithValue(telemetry),
+        // Ștergerea id-urilor rămase merge și fără chei (fără rețea), de exemplu după un build cu chei.
+        telemetryFilesProvider.overrideWithValue(DeviceTelemetryFiles()),
+        telemetryMemoryStoreProvider.overrideWithValue(FileTelemetryMemoryStore()),
+        if (telemetry.isConfigured) ...[
+          analyticsClientProvider.overrideWithValue(PostHogAnalyticsClient()),
+          crashReporterProvider.overrideWithValue(SentryCrashReporter()),
+        ],
       ],
       child: const FormaApp(),
     ),

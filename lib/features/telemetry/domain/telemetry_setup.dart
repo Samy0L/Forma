@@ -4,7 +4,13 @@
 /// Fără chei, telemetria nu pornește, iar aplicația merge normal. Se acceptă doar găzduirea din UE:
 /// PostHog Cloud EU (`https://eu.i.posthog.com`) și Sentry cu datele în UE (`*.ingest.de.sentry.io`).
 class TelemetrySetup {
-  const TelemetrySetup({this.posthog, this.sentry, this.problems = const {}, this.allowInDebug = false});
+  const TelemetrySetup({
+    this.posthog,
+    this.sentry,
+    this.problems = const {},
+    this.allowInDebug = false,
+    this.environment = 'dev',
+  });
 
   static const String posthogKeyVariable = 'FORMA_POSTHOG_KEY';
   static const String posthogHostVariable = 'FORMA_POSTHOG_HOST';
@@ -13,6 +19,9 @@ class TelemetrySetup {
   /// `true` pornește telemetria și într-un build de debug (pentru testul pe telefon).
   static const String inDebugVariable = 'FORMA_TELEMETRY_IN_DEBUG';
 
+  /// `dev` (implicit) sau `prod`: eticheta mediului în Sentry.
+  static const String environmentVariable = 'FORMA_ENVIRONMENT';
+
   static const String euPosthogHost = 'https://eu.i.posthog.com';
 
   factory TelemetrySetup.fromEnvironment() => TelemetrySetup.parse(
@@ -20,6 +29,7 @@ class TelemetrySetup {
     posthogHost: const String.fromEnvironment(posthogHostVariable),
     sentryDsn: const String.fromEnvironment(sentryDsnVariable),
     inDebug: const String.fromEnvironment(inDebugVariable),
+    environment: const String.fromEnvironment(environmentVariable),
   );
 
   /// Verifică valorile. O valoare greșită oprește doar serviciul ei; celălalt merge mai departe.
@@ -28,6 +38,7 @@ class TelemetrySetup {
     required String posthogHost,
     required String sentryDsn,
     String inDebug = '',
+    String environment = '',
   }) {
     final problems = <TelemetryProblem>{};
     PostHogTarget? posthog;
@@ -61,6 +72,7 @@ class TelemetrySetup {
       sentry: sentry,
       problems: problems,
       allowInDebug: inDebug.trim().toLowerCase() == 'true',
+      environment: environment.trim() == 'prod' ? 'prod' : 'dev',
     );
   }
 
@@ -70,6 +82,7 @@ class TelemetrySetup {
   /// Ce s-a refuzat (gol dacă totul e în regulă sau dacă nu s-a dat nimic).
   final Set<TelemetryProblem> problems;
   final bool allowInDebug;
+  final String environment;
 
   bool get isConfigured => posthog != null || sentry != null;
 

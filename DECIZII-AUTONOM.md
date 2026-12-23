@@ -1146,6 +1146,13 @@ Răspunsurile tale: ca recomandarea mea la întrebările 1–11, cu completăril
 7. **`plan_created.focus`** (D): `TrainingFocus` are doar `balanced`, `lowerBody`, `upperBody` (preferința de grupă musculară), nu zone cu durere; rămâne.
 8. **Nimic în panoul web.** Telemetria e doar în aplicația de pe telefon.
 
+**Decizii din 15B:**
+9. **Fără observator de navigare Sentry** (`SentryNavigatorObserver`) deocamdată: rutele ar intra în firul de urme (breadcrumbs), iar unele au id-uri. Firul de urme păstrează doar navigarea pe care o raportează Flutter, cu rutele curățate de parametri, și cererile HTTP (metodă, cod, adresă fără query).
+10. **PostHog pornește manual** (`AUTO_INIT` oprit în manifest și în `Info.plist`, plus notificările push neurmărite pe iOS). Toate capturile automate sunt oprite: ciclul de viață, ecranele, replay, sondaje, „rage click”, erori, feature flags. `personProfiles: never`, fără GeoIP. Filtrul `beforeSend` lasă să treacă doar evenimentele din listă și proprietățile lor (plus lista albă a celor de sistem), iar `$set` e golit. După `setup` se apelează `optIn()`, pentru că starea `optOut` de data trecută rămâne salvată nativ.
+11. **Sentry:** fără `sendDefaultPii`, capturi de ecran, ierarhia de view-uri, măsurători de performanță, urme native automate și lista pachetelor. Release health (sesiunile) rămâne pornit, cu id-ul de instalare resetat la orice oprire (C). Mediul vine din `FORMA_ENVIRONMENT` (`prod` sau, implicit, `dev`).
+12. **Fișierele șterse la oprire (Android, verificat în codul SDK-urilor):** `INSTALLATION` (în `files` și `cache`), `cache/sentry` și `cache/io.sentry` (rapoartele nesalvate), cozile PostHog `cache/posthog-disk-queue`, `posthog-disk-replay-queue` și `posthog-disk-logs-queue`. Căile pe iOS rămân de verificat pe Mac (în TODO).
+13. **Semnul local** (`telemetry_state.json`: „a fost pornită”, „reset în așteptare”) și ștergerea merg și în build-urile fără chei. Un fișier stricat înseamnă „reset în așteptare”.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

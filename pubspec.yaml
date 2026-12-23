@@ -69,6 +69,13 @@ dependencies:
   # Clipurile exercițiilor (Etapa 5, pasul 14): MP4 scurte, în buclă, fără sunet, descărcate de pe
   # server. Pachet oficial (flutter.dev). Folosit doar în VideoClipAnimation.
   video_player: ^2.14.1
+  # Statistici anonime (Etapa 5, pasul 15): PostHog Cloud UE, pachetul oficial al firmei PostHog.
+  # Pornește doar cu acordul „Statistici anonime”; fără captură automată, profiluri sau GeoIP.
+  # Folosit doar prin AnalyticsClient (lib/features/telemetry/data/).
+  posthog_flutter: ^6.7.0
+  # Rapoartele de erori (pasul 15): Sentry cu datele în UE, pachetul oficial al firmei Sentry.
+  # Sub același acord; fără date personale (filtrele din lib/features/telemetry/).
+  sentry_flutter: ^10.9.0
 
 dev_dependencies:
   flutter_test:
