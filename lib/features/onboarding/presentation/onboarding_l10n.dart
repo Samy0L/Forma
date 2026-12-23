@@ -1,6 +1,7 @@
 import '../../../core/widgets/icons/app_icons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/equipment.dart';
+import '../domain/equipment_recognizer.dart';
 import '../domain/onboarding_answers.dart';
 
 /// Textele pentru enum-urile din onboarding.
@@ -213,3 +214,12 @@ String unsureDetail(AppLocalizations l, List<EquipmentType> alternatives) {
     alternatives[1].variantName(l).toLowerCase(),
   );
 }
+
+/// De ce aparatul se alege din listă (Scanare și alegerea manuală).
+String manualReasonText(AppLocalizations l, ManualReason reason) => switch (reason) {
+  ManualReason.noAccount => l.recognitionManualNoAccount,
+  ManualReason.noConsent => l.recognitionManualNoConsent,
+  ManualReason.offline => l.recognitionManualOffline,
+  ManualReason.dailyLimit => l.recognitionManualDailyLimit,
+  ManualReason.failed => l.recognitionManualFailed,
+};

@@ -939,6 +939,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanAddManually => 'Add machines manually';
 
   @override
+  String get scanUnsure =>
+      'I\'m not sure which machine this is. I added it to the list with “Confirm”.';
+
+  @override
+  String get recognitionManualNoAccount =>
+      'Automatic recognition needs an account. Pick the machine from the list.';
+
+  @override
+  String get recognitionManualNoConsent =>
+      'Without consent for cloud recognition, you pick the machine from the list.';
+
+  @override
+  String get recognitionManualOffline =>
+      'No internet. Pick the machine from the list.';
+
+  @override
+  String get recognitionManualDailyLimit =>
+      'You\'ve used all of today\'s scans. Pick the machine from the list.';
+
+  @override
+  String get recognitionManualFailed =>
+      'Recognition didn\'t work right now. Pick the machine from the list.';
+
+  @override
   String get equipmentTitle => 'Your equipment';
 
   @override

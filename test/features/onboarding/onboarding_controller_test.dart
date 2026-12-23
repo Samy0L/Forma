@@ -26,9 +26,10 @@ void main() {
   Future<void> scanAll() async {
     final recognizer = MockEquipmentRecognizer(latency: Duration.zero);
     while (true) {
-      final result = await recognizer.recognize(photo, profile: state().activeProfile);
-      if (result.primary == null) break;
-      notifier().addDetection(result.primary!);
+      final recognition = await recognizer.recognize(photo, profile: state().activeProfile);
+      final primary = (recognition as RecognitionFound).result.primary;
+      if (primary == null) break;
+      notifier().addDetection(primary);
     }
   }
 

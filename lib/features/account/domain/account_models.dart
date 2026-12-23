@@ -4,7 +4,10 @@ enum ConsentKind {
   privacy('privacy'),
   healthData('health_data'),
   analytics('analytics'),
-  marketing('marketing');
+  marketing('marketing'),
+
+  /// „Recunoaștere aparate în cloud”: cerut la prima scanare, separat de celelalte.
+  equipmentRecognition('equipment_recognition');
 
   const ConsentKind(this.wire);
 

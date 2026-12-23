@@ -2,6 +2,7 @@ import '../domain/equipment.dart';
 import '../domain/equipment_recognizer.dart';
 
 /// Recunoaștere simulată: la fiecare poză întoarce următorul aparat din listă, ignorând poza.
+/// Doar pentru teste și pentru build-urile fără configurarea serverului (`env/<mediu>.json`).
 ///
 /// Sala urmează lista din Echipament.dc.html (presă piept, scripete, bancă, gantere,
 /// presă picioare, bară nesigură dreaptă/EZ). Prima poză aduce și sugestia „Gantere?”
@@ -55,15 +56,17 @@ class MockEquipmentRecognizer implements EquipmentRecognizer {
   final Map<EquipmentProfileKind, int> _next = {};
 
   @override
-  Future<RecognitionResult> recognize(CapturedPhoto photo, {required EquipmentProfileKind profile}) async {
+  Future<Recognition> recognize(CapturedPhoto photo, {required EquipmentProfileKind profile}) async {
     if (latency > Duration.zero) await Future<void>.delayed(latency);
     final sequence = profile == EquipmentProfileKind.gym ? gymSequence : homeSequence;
     final index = _next[profile] ?? 0;
-    if (index >= sequence.length) return RecognitionResult.empty;
+    if (index >= sequence.length) return RecognitionFound.nothing;
     _next[profile] = index + 1;
-    return RecognitionResult([
-      sequence[index],
-      if (profile == EquipmentProfileKind.gym && index == 0) _dumbbellHint,
-    ]);
+    return RecognitionFound(
+      RecognitionResult([
+        sequence[index],
+        if (profile == EquipmentProfileKind.gym && index == 0) _dumbbellHint,
+      ]),
+    );
   }
 }

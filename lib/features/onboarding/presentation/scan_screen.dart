@@ -26,7 +26,7 @@ class ScanScreen extends ConsumerStatefulWidget {
   ConsumerState<ScanScreen> createState() => _ScanScreenState();
 }
 
-enum _Status { idle, analyzing, nothingFound }
+enum _Status { idle, analyzing, nothingFound, unsure, manual }
 
 class _ScanScreenState extends ConsumerState<ScanScreen> {
   late final CameraSession _session = CameraSession(
@@ -36,6 +36,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   );
 
   _Status _status = _Status.idle;
+  ManualReason _manualReason = ManualReason.failed;
   Detection? _detected;
   List<Detection> _hints = const [];
 
@@ -66,13 +67,26 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       final photo = await source();
       if (photo == null || !mounted) return;
       final profile = ref.read(onboardingProvider).activeProfile;
-      final result = await ref.read(equipmentRecognizerProvider).recognize(photo, profile: profile);
+      final recognizer = await ref.read(equipmentRecognizerProvider.future);
+      final recognition = await recognizer.recognize(photo, profile: profile);
       if (!mounted) return;
-      final primary = result.primary;
-      if (primary != null) ref.read(onboardingProvider.notifier).addDetection(primary);
-      _detected = primary;
-      _hints = result.hints;
-      if (primary == null) status = _Status.nothingFound;
+      switch (recognition) {
+        case RecognitionFound(:final result):
+          final primary = result.primary;
+          if (primary != null) ref.read(onboardingProvider.notifier).addDetection(primary);
+          _detected = primary;
+          _hints = result.hints;
+          if (primary == null) status = _Status.nothingFound;
+        case RecognitionUnsure(:final detection):
+          // Intră în listă cu „Confirmă”, ca aparatele nesigure de până acum.
+          ref.read(onboardingProvider.notifier).addDetection(detection);
+          _detected = null;
+          status = _Status.unsure;
+        case RecognitionManual(:final reason):
+          _detected = null;
+          _manualReason = reason;
+          status = _Status.manual;
+      }
     } on Exception {
       status = _Status.nothingFound;
     } finally {
@@ -95,6 +109,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(onboardingProvider);
+    // Ascultat cât e deschisă Scanarea: alegerea recunoașterii e gata la prima poză și urmează
+    // contul și acordul (fără ascultători, Riverpod ar pune providerul pe pauză).
+    ref.watch(equipmentRecognizerProvider);
     final items = state.items;
     final padding = MediaQuery.paddingOf(context);
     final trayBottom = math.max(padding.bottom, AppSpacing.s16) + 9;
@@ -140,6 +157,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                                       _Status.idle => l10n.scanHint,
                                       _Status.analyzing => l10n.scanAnalyzing,
                                       _Status.nothingFound => l10n.scanNothingFound,
+                                      _Status.unsure => l10n.scanUnsure,
+                                      _Status.manual => manualReasonText(l10n, _manualReason),
                                     },
                                     textAlign: TextAlign.center,
                                     style: AppTypography.inter(size: 15, lineHeight: 21).withColor(AppColors.scanHint),

@@ -940,6 +940,30 @@ class AppLocalizationsRo extends AppLocalizations {
   String get scanAddManually => 'Adaugă aparatele manual';
 
   @override
+  String get scanUnsure =>
+      'Nu sunt sigur ce aparat e. L-am pus în listă, cu „Confirmă”.';
+
+  @override
+  String get recognitionManualNoAccount =>
+      'Recunoașterea automată merge doar cu un cont. Alege aparatul din listă.';
+
+  @override
+  String get recognitionManualNoConsent =>
+      'Fără acordul pentru recunoașterea în cloud, alegi tu aparatul din listă.';
+
+  @override
+  String get recognitionManualOffline =>
+      'Fără internet. Alege aparatul din listă.';
+
+  @override
+  String get recognitionManualDailyLimit =>
+      'Ai folosit toate scanările de azi. Alege aparatul din listă.';
+
+  @override
+  String get recognitionManualFailed =>
+      'Recunoașterea n-a mers acum. Alege aparatul din listă.';
+
+  @override
   String get equipmentTitle => 'Echipamentul tău';
 
   @override

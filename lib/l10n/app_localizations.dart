@@ -1655,6 +1655,42 @@ abstract class AppLocalizations {
   /// **'Adaugă aparatele manual'**
   String get scanAddManually;
 
+  /// No description provided for @scanUnsure.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu sunt sigur ce aparat e. L-am pus în listă, cu „Confirmă”.'**
+  String get scanUnsure;
+
+  /// No description provided for @recognitionManualNoAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoașterea automată merge doar cu un cont. Alege aparatul din listă.'**
+  String get recognitionManualNoAccount;
+
+  /// No description provided for @recognitionManualNoConsent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acordul pentru recunoașterea în cloud, alegi tu aparatul din listă.'**
+  String get recognitionManualNoConsent;
+
+  /// No description provided for @recognitionManualOffline.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără internet. Alege aparatul din listă.'**
+  String get recognitionManualOffline;
+
+  /// No description provided for @recognitionManualDailyLimit.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai folosit toate scanările de azi. Alege aparatul din listă.'**
+  String get recognitionManualDailyLimit;
+
+  /// No description provided for @recognitionManualFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoașterea n-a mers acum. Alege aparatul din listă.'**
+  String get recognitionManualFailed;
+
   /// No description provided for @equipmentTitle.
   ///
   /// In ro, this message translates to:

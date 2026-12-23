@@ -188,7 +188,14 @@ void main() {
     });
 
     test('numele de pe server', () {
-      expect(ConsentKind.values.map((k) => k.wire), ['terms', 'privacy', 'health_data', 'analytics', 'marketing']);
+      expect(ConsentKind.values.map((k) => k.wire), [
+        'terms',
+        'privacy',
+        'health_data',
+        'analytics',
+        'marketing',
+        'equipment_recognition',
+      ]);
       expect(ConsentKind.fromWire('health_data'), ConsentKind.healthData);
       expect(ConsentKind.fromWire('altceva'), isNull);
     });
