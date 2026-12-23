@@ -29,7 +29,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 
 ## Amânate
 
-- [ ] **Tu: Termenii `test-2` pe forma-dev.** Rulezi `tool/legal/forma_dev_terms_test2.sql` în SQL Editor, după ce tag-ul `v0.6.0` e pe GitHub. Conturile existente nu trebuie să accepte din nou (LANSARE.md, secțiunea 3).
+- [ ] **Tu: Termenii `test-2` pe forma-dev.** Rulezi `tool/legal/forma_dev_terms_test2.sql` în SQL Editor (linkul e fixat pe commit-ul de la pasul 7.1, deja pe GitHub). Conturile existente nu trebuie să accepte din nou (LANSARE.md, secțiunea 3).
 - [ ] **Tu: verifică „Blochează” pe forma-dev, în aplicație.** Migrarea e aplicată, structura e verificată, dar n-am rulat nimic care scrie pe forma-dev. Doi membri din aceeași zonă: unul blochează autorul unui mesaj, iar în panou (Raportări) mesajul apare cu „autor blocat”. Sau, cu aprobarea ta, rulez pe forma-dev testul `block_reports.test.sql` (într-o tranzacție anulată la final; CLI-ul cere `--yes`).
 - [ ] **Text mărit peste 1,3×** (ex. 2× din Accesibilitate): netestat. La 1,3× totul încape; la valori mai mari, rândurile cu înălțime fixă din design (ex. butoanele de 44) pot tăia textul.
 - [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
