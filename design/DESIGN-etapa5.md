@@ -15,12 +15,13 @@ Aceleași reguli ca în DESIGN.md: valorile exacte sunt în fișierele din `desi
 | `AntrenamentInPlus` | 7 | Titlul vine din grupele alese, cardul „De ce acest antrenament”, starea celor 6 grupe din ultimele 3 zile (odihnit / parțial / obosit, cu text, nu doar culoare), lista exercițiilor, nota pentru zile la rând, „Altă variantă” și „Începe”. |
 | `SetariCalendar` | 7 | Switch sincronizare, alegerea calendarului (Google / iCloud / Outlook), ora (−/+ din 30 în 30 de min) și durata din plan, switch „Sugerează zile libere”, previzualizarea evenimentului („Forma · Antrenament”), „Oprește și șterge evenimentele Forma”. |
 | `PermisiuneCalendar` | 7 | Ecran închis înaintea dialogului de permisiune: ce adăugăm, ce actualizăm sau ștergem, ce nu citim. „Continuă” / „Nu acum”. |
-| `CerereGrup` | 11 | Comunitate fără grup în localitate: cardul cu cele 3 subgrupuri, bifa „Vreau să fiu moderator local”, cât durează verificarea, regula unei singure cereri, link către cel mai apropiat grup existent. |
-| `CerereTrimisa` | 11 | Starea cererii ca pași (trimisă → verificare → grupul apare), „Retrage cererea” și cele două notificări posibile (aprobat / respins cu motiv). |
+| `CerereGrup` | 11 | Comunitate fără grup în localitate: cardul cu cele 3 subgrupuri, bifa „Vreau să fiu moderator local”, cât durează verificarea, regula unei singure cereri. Linkul către cel mai apropiat grup existent e depășit (vezi notele). |
+| `CerereTrimisa` | 11 | Starea cererii ca pași (trimisă → verificare → grupul apare), „Retrage cererea” și cele două notificări posibile (aprobat / respins cu motiv). Butonul „Vezi grupul … între timp” e depășit (vezi notele). |
 | `Admin` | 13 | Panou web (pagină fluidă, se adaptează la lățime): bara de sus cu căutare și „2FA ACTIV”, meniul lateral, „Cereri de grupuri” (tabel cu Aprobă / Respinge…) și „Raportări recente” (tabel cu stare și acțiuni). Nota despre jurnalul care nu poate fi șters. „Respinge…” și „Suspendă autorul…” deschid un dialog cu motiv obligatoriu. |
 
 Note:
 - Zona de grup e comuna sau orașul (UAT), iar în București sectorul: Florești din `CerereGrup` e o comună.
 - Numele și datele din ecrane sunt exemple.
+- **Linkurile spre grupul cel mai apropiat sunt depășite** (decizia din 23.12.2026, pasul 11): „Între timp, vezi grupul Cluj-Napoca · 8 km” din `CerereGrup` și „Vezi grupul Cluj-Napoca între timp” din `CerereTrimisa` nu se implementează. Fiecare vede doar grupurile zonei lui, fără excepții: cine n-are grup în zonă nu citește și nu scrie în grupul altei zone.
 - Chatul de grup din `Comunitate` (Etapa 4) nu mai arată „Văzut” (decizia din 22.12.2026, pasul 10): sub mesajele proprii rămâne doar ora. Excepție: la un mesaj ascuns, rândul arată „Ascuns până la verificare” și linkul „Ce înseamnă?”.
 - Punctul pentru mesaje noi pe iconița Comunității din `TabBar` nu e în design (decizia din 22.12.2026): 8 px, culoarea #141518, cu un contur de 1,5 px #D6F84A, în colțul din dreapta sus al iconiței. Apare doar pe alt tab decât Comunitatea; cititorul de ecran spune „Comunitate, mesaje noi”.

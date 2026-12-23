@@ -19,7 +19,7 @@
    Cum am făcut data trecută, după acordul tău: întâi `npx supabase db push --remote --dry-run` (trebuie să arate exact aceste trei), apoi `npx supabase db push`. Parola bazei de date o scrii tu în terminal, nu în chat.
 2. **TOTP pe forma-dev:** verifică în consolă, la Authentication → Multi-Factor, că TOTP e activ. Panoul nu arată nimic fără el.
 3. **Rolul de admin pentru contul tău**, din SQL Editor: `select private.set_role('emailul@tau.ro', 'admin');`. Nu există niciun cont de admin în cod.
-4. **Întrebarea de la pasul 11** (legătura spre grupul cel mai apropiat, la „Întrebări”). Am rămas la varianta cea mai prudentă: fără legătură.
+4. ~~Întrebarea de la pasul 11~~ (legătura spre grupul cel mai apropiat): ai hotărât pe 23.12.2026 că nu există legătura.
 
 **De testat, după migrări** (pașii detaliați sunt în `TODO.md`, la „Amânate”):
 - **pe telefon:**
@@ -1028,13 +1028,7 @@ Din planul Etapei 5 aprobat: 14 = catalogul de pe server și actualizarea forța
 
 ## Întrebări
 
-- **Pasul 11: legătura „Între timp, vezi grupul Cluj-Napoca · 8 km” din `CerereGrup` și „Vezi grupul Cluj-Napoca între timp” din `CerereTrimisa`.** Ca să meargă, cine n-are grup ar trebui să poată citi (sau și scrie în) grupul celei mai apropiate zone cu grupuri. Asta schimbă regulile de acces de pe server: acum fiecare vede doar grupurile zonei din profil. Variante:
-  1. doar citire, în grupul cel mai apropiat (distanța după coordonatele localităților), până apare grupul propriu;
-  2. citire și scriere, ca membru „în vizită”;
-  3. fără legătură, ca acum.
-  Am rămas la varianta 3, cea mai prudentă. Spune-mi dacă vrei 1 sau 2.
-
-- **Pasul 6: pot șterge `lib/features/shell/presentation/tab_placeholder_screen.dart`?** Ecranul provizoriu al taburilor nu mai e folosit (Profil era ultimul tab care îl folosea), la fel textul `tabPlaceholderBody` din ARB. Nu l-am creat în această sesiune, așa că l-am lăsat.
+- ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
 
 - ~~**Pasul 8: ce facem când pe același telefon intră alt cont?**~~ Ai răspuns pe 22.12.2026; vezi „Pasul 8, completare”.
 - ~~**Pasul 6: pot șterge `tab_placeholder_screen.dart`?**~~ Da; șters (și textul `tabPlaceholderBody`).
