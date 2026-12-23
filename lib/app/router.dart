@@ -4,7 +4,17 @@ import 'package:go_router/go_router.dart';
 
 import '../core/time/clock.dart';
 import '../core/widgets/widgets.dart' show AppTab;
+import '../features/account/data/account_repository.dart';
+import '../features/account/presentation/account_providers.dart';
+import '../features/account/presentation/confirm_email_screen.dart';
+import '../features/account/presentation/consents_screen.dart';
+import '../features/account/presentation/new_password_screen.dart';
+import '../features/account/presentation/pending_confirmation.dart';
+import '../features/account/presentation/sign_in_screen.dart';
+import '../features/account/presentation/sign_up_screen.dart';
+import '../features/community/presentation/community_providers.dart';
 import '../features/community/presentation/community_screen.dart';
+import '../features/community/presentation/moderation_screen.dart';
 import '../features/exercise/presentation/exercise_screen.dart';
 import '../features/gallery/presentation/component_gallery_screen.dart';
 import '../features/onboarding/domain/onboarding_answers.dart';
@@ -18,16 +28,30 @@ import '../features/onboarding/presentation/strength_screen.dart';
 import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/photos/presentation/comparator_screen.dart';
 import '../features/plan/presentation/plan_screen.dart';
+import '../features/profile/presentation/avatar_screen.dart';
+import '../features/profile/presentation/delete_account_screen.dart';
+import '../features/profile/presentation/data_sources_screen.dart';
+import '../features/profile/presentation/export_data_screen.dart';
+import '../features/profile/presentation/personal_data_screen.dart';
+import '../features/profile/presentation/profile_screen.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
 import '../features/plan/domain/exercise.dart';
 import '../features/plan/domain/weekday.dart';
 import '../features/progress/presentation/progress_screen.dart';
 import '../features/progress/presentation/records_screen.dart';
-import '../features/shell/presentation/tab_placeholder_screen.dart';
+import '../features/sync/presentation/account_binding.dart';
+import '../features/sync/presentation/account_switch_screen.dart';
+import '../features/telemetry/domain/telemetry_event.dart';
+import '../features/telemetry/presentation/track_when_visible.dart';
 import '../features/today/presentation/today_screen.dart';
 import '../features/workout/domain/workout_launch.dart';
 import '../features/workout/presentation/workout_history_controller.dart';
 import '../features/workout/presentation/workout_screen.dart';
+import '../features/workout/presentation/extra_workout_providers.dart';
+import '../features/workout/presentation/extra_workout_screen.dart';
+import '../features/plan/presentation/move_day_screen.dart';
+import '../features/calendar/presentation/calendar_settings_screen.dart';
+import '../features/calendar/presentation/calendar_permission_screen.dart';
 import '../features/workout/presentation/workout_summary_screen.dart';
 import 'tab_shell.dart';
 
@@ -78,6 +102,21 @@ abstract final class AppRoutes {
   /// deschis din calendarul Progres (revine acolo).
   static const String workoutSummary = '/workout-summary';
 
+  /// Ghidat pentru antrenamentul în plus ales în AntrenamentInPlus (`pendingExtraWorkoutProvider`).
+  static const String extraWorkoutStart = '$workout?extra=1';
+
+  // ── Programul flexibil (din Azi și Plan, fără bara de taburi) ─────────
+  /// MutaZi: `?day=2026-12-18` e ziua din plan a sesiunii (cheia mutărilor).
+  static const String moveDay = '/schedule/move';
+
+  /// AntrenamentInPlus.
+  static const String extraWorkout = '/schedule/extra';
+
+  static String moveDayOf(DateTime plannedOn) => '$moveDay?day=${_isoDate(plannedOn)}';
+
+  static String _isoDate(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
   /// [start]: exercițiul de la care pornește (index în sesiune), din „Începe seria”.
   static String startWorkout(Weekday day, {int? start}) =>
       '$workout?day=${day.name}${start == null ? '' : '&start=$start'}';
@@ -95,8 +134,65 @@ abstract final class AppRoutes {
       path == comparator ||
       path == photoCapture ||
       path == workout ||
+      path == moveDay ||
+      path == extraWorkout ||
+      path == profileCalendar ||
+      path == calendarAccess ||
       path.startsWith('$exercise/') ||
       path.startsWith('$workoutSummary/');
+
+  // ── Contul (doar cu server) ───────────────────────────────────────────
+  /// ContNou (1/3).
+  static const String accountSignUp = '/account/sign-up';
+
+  /// „Acordurile tale” (2/3).
+  static const String accountConsents = '/account/consents';
+
+  /// ConfirmaEmail (3/3); cu `?link=expired` după un link de confirmare expirat sau deja folosit.
+  static const String accountConfirm = '/account/confirm-email';
+  static const String accountConfirmLinkExpired = '$accountConfirm?link=expired';
+
+  /// Autentificare; cu `?link=expired` după un link din email expirat.
+  static const String accountSignIn = '/account/sign-in';
+  static const String accountSignInLinkExpired = '$accountSignIn?link=expired';
+
+  /// „Parolă nouă”, după linkul de resetare.
+  static const String accountNewPassword = '/account/new-password';
+
+  /// „Alt cont pe acest telefon”: datele de pe telefon sunt ale altui cont.
+  static const String accountSwitch = '/account/switch';
+
+  static bool isAccount(String path) => path.startsWith('/account/');
+
+  // ── Din Profil (fără bara de taburi; au nevoie de cont) ───────────────
+  static const String profileAvatar = '/profile/avatar';
+  static const String profilePersonal = '/profile/personal';
+  static const String profileConsents = '/profile/consents';
+
+  /// SetariCalendar (doar pe telefon, fără cont).
+  static const String profileCalendar = '/profile/calendar';
+
+  /// PermisiuneCalendar, înaintea dialogului sistemului; întoarce `true` la „Continuă”.
+  static const String calendarAccess = '/profile/calendar/access';
+
+  /// „Moderare”, din foaia ⓘ a grupului; doar pentru moderatorii locali.
+  static const String communityModeration = '/community/moderation';
+
+  /// „Șterge contul” din Profil.
+  static const String profileDeleteAccount = '/profile/delete-account';
+
+  /// „Exportă datele mele” din Profil › Confidențialitate.
+  static const String profileExport = '/profile/export';
+
+  /// „Surse de date” din Profil › Confidențialitate (și fără cont).
+  static const String profileDataSources = '/profile/data-sources';
+
+  static bool needsAccount(String path) =>
+      path == profileAvatar ||
+      path == profilePersonal ||
+      path == profileConsents ||
+      path == profileDeleteAccount ||
+      path == profileExport;
 
   /// Temporar: galeria de componente.
   static const String gallery = '/gallery';
@@ -115,17 +211,26 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: ref.read(initialLocationProvider),
     // Fără plan salvat, taburile n-au ce arăta: începe onboarding-ul.
-    redirect: (context, state) =>
-        ref.read(savedPlanProvider) == null && AppRoutes.needsPlan(state.uri.path) ? AppRoutes.welcome : null,
+    redirect: (context, state) {
+      final path = state.uri.path;
+      if (ref.read(savedPlanProvider) == null && AppRoutes.needsPlan(path)) return AppRoutes.welcome;
+      // Fără server nu există conturi (ecranele lor n-ar avea ce face).
+      if (AppRoutes.isAccount(path) && ref.read(accountRepositoryProvider) == null) return AppRoutes.welcome;
+      // Ecranele contului din Profil, fără cont (ex. după deconectare): Profil.
+      if (AppRoutes.needsAccount(path) && ref.read(accountUserProvider).value == null) return AppRoutes.profile;
+      // Datele a două conturi nu se amestecă: până la o alegere, rămâne ecranul de alegere.
+      final conflict = ref.read(accountBindingProvider) == AccountBinding.conflict;
+      if (conflict && path != AppRoutes.accountSwitch) return AppRoutes.accountSwitch;
+      if (!conflict && path == AppRoutes.accountSwitch) return AppRoutes.today;
+      return null;
+    },
     routes: [
       GoRoute(path: AppRoutes.welcome, builder: (context, state) => const WelcomeScreen()),
       GoRoute(path: AppRoutes.goal, builder: (context, state) => const GoalScreen()),
       GoRoute(path: AppRoutes.photos, builder: (context, state) => const PhotosScreen()),
       GoRoute(
         path: AppRoutes.photosCapture,
-        builder: (context, state) => BodyPhotoCaptureScreen(
-          startAngle: _angleParam(state),
-        ),
+        builder: (context, state) => BodyPhotoCaptureScreen(startAngle: _angleParam(state)),
       ),
       GoRoute(path: AppRoutes.scan, builder: (context, state) => const ScanScreen()),
       GoRoute(path: AppRoutes.equipment, builder: (context, state) => const EquipmentScreen()),
@@ -152,20 +257,31 @@ final routerProvider = Provider<GoRouter>((ref) {
             history: ref.read(workoutHistoryProvider),
             now: ref.read(clockProvider)(),
             day: _dayParam(state),
+            extra: _extraParam(state) ? ref.read(pendingExtraWorkoutProvider) : null,
           );
           return launch is NoWorkout ? AppRoutes.today : null;
         },
-        builder: (context, state) =>
-            WorkoutScreen(day: _dayParam(state), start: int.tryParse(state.uri.queryParameters['start'] ?? '')),
+        builder: (context, state) => WorkoutScreen(
+          day: _dayParam(state),
+          extra: _extraParam(state),
+          start: int.tryParse(state.uri.queryParameters['start'] ?? ''),
+        ),
       ),
+      GoRoute(
+        path: AppRoutes.moveDay,
+        // Fără zi validă (link vechi): Azi. Ecranul însuși revine la Azi dacă ziua nu se mai poate muta.
+        redirect: (context, state) => _dateParam(state) == null ? AppRoutes.today : null,
+        builder: (context, state) => MoveDayScreen(plannedOn: _dateParam(state)!),
+      ),
+      GoRoute(path: AppRoutes.extraWorkout, builder: (context, state) => const ExtraWorkoutScreen()),
+      GoRoute(path: AppRoutes.profileCalendar, builder: (context, state) => const CalendarSettingsScreen()),
+      GoRoute(path: AppRoutes.calendarAccess, builder: (context, state) => const CalendarPermissionScreen()),
+      GoRoute(path: AppRoutes.communityModeration, builder: (context, state) => const ModerationScreen()),
       GoRoute(
         path: '${AppRoutes.exercise}/:id',
         // Un exercițiu necunoscut (link vechi) duce la Azi.
         redirect: (context, state) => _exerciseId(state) == null ? AppRoutes.today : null,
-        builder: (context, state) => ExerciseScreen(
-          exercise: _exerciseId(state)!,
-          day: _dayParam(state),
-        ),
+        builder: (context, state) => ExerciseScreen(exercise: _exerciseId(state)!, day: _dayParam(state)),
       ),
       GoRoute(
         path: '${AppRoutes.workoutSummary}/:id',
@@ -179,15 +295,52 @@ final routerProvider = Provider<GoRouter>((ref) {
           fromProgress: state.uri.queryParameters['from'] == 'progress',
         ),
       ),
-      GoRoute(path: AppRoutes.progressRecords, builder: (context, state) => const RecordsScreen()),
-      GoRoute(path: AppRoutes.comparator, builder: (context, state) => const ComparatorScreen()),
       GoRoute(
-        path: AppRoutes.photoCapture,
-        builder: (context, state) => BodyPhotoCaptureScreen(
-          startAngle: _angleParam(state),
-          purpose: CapturePurpose.session,
+        path: AppRoutes.progressRecords,
+        builder: (context, state) => TrackWhenVisible(
+          event: (_) => TelemetryEvent.progressOpened(section: ProgressSection.records),
+          child: const RecordsScreen(),
         ),
       ),
+      GoRoute(
+        path: AppRoutes.comparator,
+        builder: (context, state) => TrackWhenVisible(
+          event: (_) => TelemetryEvent.progressOpened(section: ProgressSection.comparator),
+          child: const ComparatorScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.photoCapture,
+        builder: (context, state) =>
+            BodyPhotoCaptureScreen(startAngle: _angleParam(state), purpose: CapturePurpose.session),
+      ),
+      GoRoute(path: AppRoutes.accountSignUp, builder: (context, state) => const SignUpScreen()),
+      GoRoute(
+        path: AppRoutes.accountConsents,
+        // Acordurile vin după un formular complet (ex. nu după repornirea aplicației).
+        redirect: (context, state) => ref.read(signUpDraftProvider).isValid ? null : AppRoutes.accountSignUp,
+        builder: (context, state) => const ConsentsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.accountConfirm,
+        redirect: (context, state) =>
+            ref.read(signUpDraftProvider).email.trim().isEmpty && ref.read(pendingConfirmationProvider) == null
+            ? AppRoutes.accountSignIn
+            : null,
+        builder: (context, state) => ConfirmEmailScreen(linkFailed: state.uri.queryParameters['link'] == 'expired'),
+      ),
+      GoRoute(
+        path: AppRoutes.accountSignIn,
+        builder: (context, state) => SignInScreen(linkExpired: state.uri.queryParameters['link'] == 'expired'),
+      ),
+      GoRoute(path: AppRoutes.accountNewPassword, builder: (context, state) => const NewPasswordScreen()),
+      GoRoute(path: AppRoutes.accountSwitch, builder: (context, state) => const AccountSwitchScreen()),
+      GoRoute(path: AppRoutes.profileAvatar, builder: (context, state) => const AvatarScreen()),
+      GoRoute(path: AppRoutes.profilePersonal, builder: (context, state) => const PersonalDataScreen()),
+      GoRoute(path: AppRoutes.profileConsents, builder: (context, state) => const ConsentsScreen(manage: true)),
+      GoRoute(path: AppRoutes.profileDeleteAccount, builder: (context, state) => const DeleteAccountScreen()),
+      GoRoute(path: AppRoutes.profileExport, builder: (context, state) => const ExportDataScreen()),
+      GoRoute(path: AppRoutes.profileDataSources, builder: (context, state) => const DataSourcesScreen()),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
   );
@@ -196,6 +349,16 @@ final routerProvider = Provider<GoRouter>((ref) {
 });
 
 Weekday? _dayParam(GoRouterState state) => Weekday.values.asNameMap()[state.uri.queryParameters['day']];
+
+bool _extraParam(GoRouterState state) => state.uri.queryParameters['extra'] == '1';
+
+/// `?day=2026-12-18` din MutaZi.
+DateTime? _dateParam(GoRouterState state) {
+  final match = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$').firstMatch(state.uri.queryParameters['day'] ?? '');
+  if (match == null) return null;
+  final date = DateTime(int.parse(match[1]!), int.parse(match[2]!), int.parse(match[3]!));
+  return date.month == int.parse(match[2]!) ? date : null;
+}
 
 /// `?angle=` din captura pozelor; implicit față.
 PhotoAngle _angleParam(GoRouterState state) =>
@@ -206,7 +369,14 @@ ExerciseId? _exerciseId(GoRouterState state) => ExerciseId.values.asNameMap()[st
 Widget _tabScreen(AppTab tab) => switch (tab) {
   AppTab.today => const TodayScreen(),
   AppTab.plan => const PlanScreen(mode: PlanScreenMode.tab),
-  AppTab.progress => const ProgressScreen(),
-  AppTab.community => const CommunityScreen(),
-  AppTab.profile => TabPlaceholderScreen(tab: tab),
+  AppTab.progress => TrackWhenVisible(
+    event: (_) => TelemetryEvent.progressOpened(section: ProgressSection.overview),
+    child: const ProgressScreen(),
+  ),
+  AppTab.community => TrackWhenVisible(
+    event: (ref) =>
+        TelemetryEvent.communityOpened(hasGroup: ref.read(communityZoneProvider).value?.groups.isNotEmpty ?? false),
+    child: const CommunityScreen(),
+  ),
+  AppTab.profile => const ProfileScreen(),
 };

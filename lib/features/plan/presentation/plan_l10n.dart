@@ -52,6 +52,7 @@ extension SessionKeyL10n on SessionKey {
     (SessionKind.push, _) => l.sessionPush,
     (SessionKind.pull, _) => l.sessionPull,
     (SessionKind.mobility, _) => l.sessionMobility,
+    (SessionKind.extra, _) => l.sessionExtra,
   };
 }
 
@@ -125,6 +126,19 @@ extension ExerciseIdL10n on ExerciseId {
     ExerciseId.hipFlexorStretch => l.exerciseHipFlexorStretch,
     ExerciseId.thoracicRotation => l.exerciseThoracicRotation,
     ExerciseId.hamstringStretch => l.exerciseHamstringStretch,
+    ExerciseId.barbellBenchPress => l.exerciseBarbellBenchPress,
+    ExerciseId.barbellOverheadPress => l.exerciseBarbellOverheadPress,
+    ExerciseId.cableKneelingPulldown => l.exerciseCableKneelingPulldown,
+    ExerciseId.bandAssistedPullUp => l.exerciseBandAssistedPullUp,
+    ExerciseId.barbellBackSquat => l.exerciseBarbellBackSquat,
+    ExerciseId.barbellHipThrust => l.exerciseBarbellHipThrust,
+    ExerciseId.backExtension45 => l.exerciseBackExtension45,
+    ExerciseId.legExtensionBench => l.exerciseLegExtensionBench,
+    ExerciseId.legCurlBenchLying => l.exerciseLegCurlBenchLying,
+    ExerciseId.cableGluteKickback => l.exerciseCableGluteKickback,
+    ExerciseId.ezBarSkullCrusher => l.exerciseEzBarSkullCrusher,
+    ExerciseId.cableKneelingCrunch => l.exerciseCableKneelingCrunch,
+    ExerciseId.abWheelRolloutKneeling => l.exerciseAbWheelRolloutKneeling,
   };
 
   /// Numele scurt din Forță („Presă piept”, „Ramat la scripete”, „Împins umeri”).

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/time/clock.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../plan/presentation/schedule_controller.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 import '../domain/progress_summary.dart';
 
@@ -32,5 +33,6 @@ final progressSummaryProvider = Provider<ProgressSummary?>((ref) {
     history: ref.watch(workoutHistoryProvider),
     month: ref.watch(progressMonthProvider) ?? now,
     now: now,
+    changes: ref.watch(scheduleChangesProvider),
   );
 });

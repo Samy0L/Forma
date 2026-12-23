@@ -1,17 +1,12 @@
 import 'package:flutter/foundation.dart';
 
-import 'zone_code.dart';
-
 /// Un membru al comunității (numele scurt din design: „Ioana M.”).
 @immutable
 class CommunityMember {
-  const CommunityMember({required this.id, required this.name, this.mentor = false});
+  const CommunityMember({required this.id, required this.name});
 
   final String id;
   final String name;
-
-  /// Insigna „MENTOR” (criteriile vin în Etapa 5, odată cu serverul).
-  final bool mentor;
 
   /// „Ioana M.” → „IM”; „Mara” → „M”.
   String get initials => name
@@ -25,46 +20,66 @@ class CommunityMember {
   String get firstName => name.split(RegExp(r'\s+')).firstWhere((part) => part.isNotEmpty, orElse: () => name);
 
   @override
-  bool operator ==(Object other) =>
-      other is CommunityMember && other.id == id && other.name == name && other.mentor == mentor;
-
-  @override
-  int get hashCode => Object.hash(id, name, mentor);
-}
-
-/// Un grup din zonă (pastilele din antet: „Mărăști”, „Începători Cluj”, „Antrenament acasă”).
-@immutable
-class CommunityGroup {
-  const CommunityGroup({required this.id, required this.name});
-
-  final String id;
-  final String name;
-
-  @override
-  bool operator ==(Object other) => other is CommunityGroup && other.id == id && other.name == name;
+  bool operator ==(Object other) => other is CommunityMember && other.id == id && other.name == name;
 
   @override
   int get hashCode => Object.hash(id, name);
 }
 
-/// Comunitatea unei zone: „Cluj-Napoca · Mărăști · 128 membri”, cu grupurile ei.
+/// Felul grupului: cele 3 grupuri ale fiecărei zone.
+enum GroupKind {
+  /// Grupul zonei, cu numele ei („Cluj-Napoca”, „Sectorul 3”). Deschis implicit.
+  general,
+
+  /// „Începători”.
+  beginners,
+
+  /// „Antrenament acasă”.
+  home,
+}
+
+/// Un grup din zonă (pastilele din antet).
+@immutable
+class CommunityGroup {
+  const CommunityGroup({required this.id, required this.kind});
+
+  final String id;
+  final GroupKind kind;
+
+  @override
+  bool operator ==(Object other) => other is CommunityGroup && other.id == id && other.kind == kind;
+
+  @override
+  int get hashCode => Object.hash(id, kind);
+}
+
+/// Comunitatea localității din profil: zona (comuna, orașul sau, în București, sectorul), câți
+/// membri are și grupurile ei.
 @immutable
 class CommunityZone {
   const CommunityZone({
-    required this.code,
+    required this.id,
     required this.city,
-    required this.district,
+    this.district,
     required this.members,
     required this.groups,
   });
 
-  final ZoneCode code;
+  final String id;
+
+  /// „Cluj-Napoca”; în București, „București”.
   final String city;
-  final String district;
+
+  /// Sectorul, doar în București („Sectorul 3”).
+  final String? district;
+
   final int members;
 
-  /// Primul e grupul zonei (cartierul), deschis implicit.
+  /// În ordinea [GroupKind]: primul e grupul zonei. Gol dacă zona nu are încă grupuri.
   final List<CommunityGroup> groups;
+
+  /// Numele scurt al zonei, pentru grupul ei: „Cluj-Napoca”, „Sectorul 3”.
+  String get name => district ?? city;
 }
 
 /// Un element din chat: mesaj text sau card de activitate.
@@ -76,6 +91,7 @@ sealed class ChatItem {
     required this.author,
     required this.sentAt,
     this.mine = false,
+    this.hidden = false,
   });
 
   final String id;
@@ -85,9 +101,13 @@ sealed class ChatItem {
 
   /// Trimis de utilizator (bula din dreapta, fără nume).
   final bool mine;
+
+  /// Ascuns până la verificarea unui moderator (filtrul de cuvinte sau 3 raportări). Doar autorul
+  /// își mai vede mesajul ascuns.
+  final bool hidden;
 }
 
-/// Un mesaj text. [seen] contează doar la mesajele proprii („08:24 · Văzut”).
+/// Un mesaj text.
 class ChatMessage extends ChatItem {
   const ChatMessage({
     required super.id,
@@ -95,12 +115,11 @@ class ChatMessage extends ChatItem {
     required super.author,
     required super.sentAt,
     super.mine,
+    super.hidden,
     required this.text,
-    this.seen = false,
   });
 
   final String text;
-  final bool seen;
 }
 
 /// Cardul „Mara a terminat Corp întreg A / 6 exerciții · 2 recorduri noi / Bravo · 12”.
@@ -111,6 +130,7 @@ class ActivityPost extends ChatItem {
     required super.author,
     required super.sentAt,
     super.mine,
+    super.hidden,
     required this.workoutTitle,
     required this.exerciseCount,
     required this.newRecords,
@@ -132,6 +152,7 @@ class ActivityPost extends ChatItem {
     author: author,
     sentAt: sentAt,
     mine: mine,
+    hidden: hidden,
     workoutTitle: workoutTitle,
     exerciseCount: exerciseCount,
     newRecords: newRecords,
@@ -142,6 +163,34 @@ class ActivityPost extends ChatItem {
 
 /// De ce raportează utilizatorul un mesaj (foaia de raportare).
 enum ReportReason { spam, harassment, inappropriate, dangerousAdvice, other }
+
+/// De ce n-a plecat un mesaj (regulile serverului împotriva spamului).
+enum ChatSendFailure {
+  /// Prea multe mesaje în ultima oră ([ChatSendException.retryAt] spune de când se poate scrie).
+  rateLimited,
+
+  /// Cont mai nou de 7 zile: fără linkuri.
+  linksNotAllowed,
+
+  /// Același text trimis deja în ultimele 24 de ore.
+  duplicate,
+
+  /// Fără internet sau serverul nu răspunde.
+  network,
+
+  /// Altă eroare a serverului.
+  rejected,
+}
+
+class ChatSendException implements Exception {
+  const ChatSendException(this.failure, [this.retryAt]);
+
+  final ChatSendFailure failure;
+  final DateTime? retryAt;
+
+  @override
+  String toString() => 'ChatSendException(${failure.name})';
+}
 
 /// Textul unui mesaj nou.
 abstract final class ChatText {

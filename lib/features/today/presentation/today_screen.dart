@@ -10,6 +10,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/presentation/pending_confirmation.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
 import '../../plan/presentation/body_figure_provider.dart';
@@ -17,9 +18,12 @@ import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../photos/presentation/photo_providers.dart';
 import '../../progress/presentation/progress_providers.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../../workout/domain/workout_log.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 import '../domain/today_summary.dart';
+import 'session_options_sheet.dart';
 import 'today_l10n.dart';
 import 'today_providers.dart';
 
@@ -54,6 +58,29 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         _Header(summary: summary),
         const SizedBox(height: AppSpacing.s18),
         _WeekStrip(week: summary.week),
+        if (summary.nextPauseFrom case final nextPause?) ...[
+          const SizedBox(height: AppSpacing.s10),
+          InlineNote(icon: AppIcons.flame, text: l10n.todayPauseUsed(dayAndMonth(l10n, nextPause))),
+        ],
+        // Contul creat la prima pornire așteaptă confirmarea; sincronizarea pornește după. După
+        // 8 zile fără confirmare, contul nu mai există pe server: bannerul spune că linkul a expirat.
+        if (ref.watch(awaitingConfirmationProvider)) ...[
+          const SizedBox(height: AppSpacing.s16),
+          ListCard(
+            children: [
+              ListRow(
+                title: pendingConfirmationExpired(ref) ? l10n.confirmExpiredBanner : l10n.confirmEmailBanner,
+                subtitle: pendingConfirmationExpired(ref)
+                    ? l10n.confirmExpiredBannerDetail
+                    : l10n.confirmEmailBannerDetail,
+                subtitleSize: 12,
+                leading: AppIcon(AppIcons.mail, size: 20, color: context.palette.text),
+                trailing: AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3),
+                onTap: () => context.push(AppRoutes.accountConfirm),
+              ),
+            ],
+          ),
+        ],
         if (_showDataLoss) ...[
           const SizedBox(height: AppSpacing.s16),
           Semantics(
@@ -117,10 +144,17 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       onLink: next.session.exercises.isEmpty
           ? null
           : () => context.push(AppRoutes.exerciseOf(next.session.exercises.first.exercise.id, day: next.session.day)),
+      optionsLink: l10n.todayOptionsLink,
+      onOptions: () => showSessionOptions(context, session: next.session, on: next.on),
     );
   }
 
-  void _end(WorkoutLog open) => ref.read(workoutHistoryProvider.notifier).end(open.id);
+  Future<void> _end(WorkoutLog open) async {
+    await ref.read(workoutHistoryProvider.notifier).end(open.id);
+    // Încheiat cu măcar o serie de lucru (fără serii, antrenamentul dispare).
+    final ended = ref.read(workoutHistoryProvider).byId(open.id);
+    if (ended != null && ended.counts) ref.read(telemetryProvider).track(workoutCompletedEvent(ended));
+  }
 
   /// Progres pe luna curentă, chiar dacă acolo era deschisă altă lună („Recorduri în decembrie”).
   void _openProgress() {
@@ -203,12 +237,14 @@ class _DayCell extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final day = mark.day.label(l10n);
-    final semantics = switch ((mark.isToday, mark.done)) {
+    final base = switch ((mark.isToday, mark.done)) {
       (true, true) => l10n.todayDayTodayDone(day),
       (true, false) => l10n.todayDayToday(day),
       (false, true) => l10n.todayDayDone(day),
       (false, false) => day,
     };
+    final skipped = mark.skipped && !mark.done;
+    final semantics = skipped ? l10n.todayDaySkipped(base) : base;
     final dot = mark.done ? p.text : (mark.isToday ? AppColors.volt : p.track);
     return Semantics(
       container: true,
@@ -237,7 +273,12 @@ class _DayCell extends StatelessWidget {
               height: 20,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
-              child: mark.done ? AppIcon(AppIcons.check, size: 11, color: p.background, strokeWidth: 4) : null,
+              child: mark.done
+                  ? AppIcon(AppIcons.check, size: 11, color: p.background, strokeWidth: 4)
+                  // „Sari peste”: semnul din OptiuniSesiune, ca ziua să nu pară ratată.
+                  : skipped
+                  ? AppIcon(AppIcons.skip, size: 11, color: p.text2, strokeWidth: 2.4)
+                  : null,
             ),
           ],
         ),
@@ -258,6 +299,8 @@ class _WorkoutCard extends ConsumerWidget {
     required this.onAction,
     required this.link,
     required this.onLink,
+    this.optionsLink,
+    this.onOptions,
   });
 
   final String eyebrow;
@@ -271,6 +314,10 @@ class _WorkoutCard extends ConsumerWidget {
   final VoidCallback onAction;
   final String link;
   final VoidCallback? onLink;
+
+  /// „Mută sau sari peste” (OptiuniSesiune); lipsește la antrenamentul deschis.
+  final String? optionsLink;
+  final VoidCallback? onOptions;
 
   /// Harta corpului: 88 ca în design; 72 pe ecranele înguste, ca titlul să aibă loc.
   static const double _bodyWidth = 88;
@@ -363,7 +410,16 @@ class _WorkoutCard extends ConsumerWidget {
                     onPressed: onAction,
                   ),
                   const SizedBox(height: AppSpacing.s4),
-                  GhostLink(label: link, compact: true, onPressed: onLink),
+                  if (optionsLink == null)
+                    GhostLink(label: link, compact: true, onPressed: onLink)
+                  else
+                    Row(
+                      children: [
+                        Expanded(child: GhostLink(label: link, compact: true, onPressed: onLink)),
+                        const SizedBox(width: AppSpacing.s8),
+                        Expanded(child: GhostLink(label: optionsLink!, compact: true, onPressed: onOptions)),
+                      ],
+                    ),
                 ],
               );
             },

@@ -1,3 +1,5 @@
+import 'package:forma/features/plan/domain/split_planner.dart';
+import 'package:forma/features/plan/domain/session_key.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/plan/domain/weekday.dart';
@@ -103,7 +105,20 @@ void main() {
   });
 
   test('cu aceeași greutate și mai multe repetări nu e record (ca pe Azi)', () {
-    final log = workoutOn(friday, [exerciseLog(ExerciseId.legPress, weightKg: 65, amounts: [12, 12, 12])]);
+    final log = workoutOn(friday, [
+      exerciseLog(ExerciseId.legPress, weightKg: 65, amounts: [12, 12, 12]),
+    ]);
     expect(summaryOf(log).records, isEmpty);
+  });
+
+  test('după un antrenament în plus, sesiunea de azi din plan rămâne următoarea', () {
+    final extra = workoutOn(
+      friday,
+      [exerciseLog(ExerciseId.plank)],
+      session: const SessionKey(SessionKind.extra),
+      id: 'extra',
+    );
+    final summary = summaryOf(extra);
+    expect((summary.next!.on, summary.next!.session.day), (DateTime(2026, 12, 18), Weekday.friday));
   });
 }

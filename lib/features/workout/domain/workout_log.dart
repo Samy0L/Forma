@@ -1,6 +1,7 @@
 import '../../../core/time/clock.dart';
 import '../../plan/domain/exercise.dart';
 import '../../plan/domain/session_key.dart';
+import '../../plan/domain/split_planner.dart';
 import '../../plan/domain/start_weight.dart';
 
 /// O serie de lucru sau setul de test („Nu știu încă”).
@@ -130,6 +131,10 @@ class WorkoutLog {
 
   bool get isOpen => finishedAt == null;
 
+  /// „Antrenament în plus”: contează la serie, recorduri și progresie, dar nu bifează o zi
+  /// din program.
+  bool get isExtra => session.kind == SessionKind.extra;
+
   /// Toate exercițiile au toate seriile.
   bool get isComplete => exercises.isNotEmpty && exercises.every((e) => e.isDone);
 
@@ -188,6 +193,12 @@ class WorkoutHistory {
 
   /// Zilele cu măcar un antrenament care contează (ziua în care a început).
   Set<DateTime> get doneDays => {for (final w in counted) dateOnly(w.startedAt)};
+
+  /// Ca [doneDays], fără antrenamentele în plus: zilele bifate în program.
+  Set<DateTime> get plannedDoneDays => {
+    for (final w in counted)
+      if (!w.isExtra) dateOnly(w.startedAt),
+  };
 
   WorkoutLog? byId(String id) {
     for (final w in workouts) {

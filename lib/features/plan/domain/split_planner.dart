@@ -2,7 +2,18 @@ import '../../onboarding/domain/onboarding_answers.dart';
 import 'weekday.dart';
 
 /// Tipul unei sesiuni din săptămână.
-enum SessionKind { fullBody, upper, legs, push, pull, mobility }
+enum SessionKind {
+  fullBody,
+  upper,
+  legs,
+  push,
+  pull,
+  mobility,
+
+  /// „Antrenament în plus”, construit pe loc din oboseala pe grupe (`ExtraWorkoutPlanner`).
+  /// Nu apare în împărțirea pe zile și nu schimbă programul.
+  extra,
+}
 
 /// Varianta unei sesiuni „Corp întreg” când se repetă (A/B). Celelalte tipuri nu au variante.
 enum SessionVariant { a, b }

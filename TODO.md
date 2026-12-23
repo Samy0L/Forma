@@ -1,84 +1,112 @@
 # TODO
 
-Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se trece aici.
+Sarcinile amânate ale proiectului. Orice sarcină amânată de acum încolo se trece aici. Ce trebuie făcut înainte de publicare (conturi, magazine, texte legale, antrenor, teste pe iPhone) e în `LANSARE.md`, mutat acolo la pasul 16.
 
-## De făcut pe Mac
+## De făcut de tine: PostHog și Sentry (pasul 15)
 
-- [ ] **Textele permisiunilor iOS în engleză și română.** Acum `ios/Runner/Info.plist` are doar textele în română pentru `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSFaceIDUsageDescription` și `NSLocationWhenInUseUsageDescription` (ultimele două din Etapa 4). De adăugat din Xcode:
-  - `InfoPlist.strings` localizat pentru `en` și `ro` (Runner → Info.plist strings → Localize), cu toate cele patru chei;
-  - `ro` în lista de localizări a proiectului (Project → Info → Localizations).
-- [ ] **Testarea fluxului pe iPhone**, cu camera reală:
-  - dialogul de permisiune apare abia după ecranul cu explicația; după refuz, „Deschide Setările” duce în Setări, iar la revenire camera pornește singură;
-  - pozele de start: camera frontală implicit, comutarea pe cea din spate, temporizatorul de 10 s, „Refă” și „Folosește poza”;
-  - pozele nu apar în aplicația Poze și nici în alt album;
-  - Scanare: blițul (doar camera din spate), „Alege din galerie”, profilul Sală / Acasă;
-  - camera se închide când aplicația trece în fundal și se redeschide la revenire;
-  - gestul de întoarcere (glisare din stânga) și „Reduce Motion”.
-- [ ] **Pozele private pe iPhone** (Etapa 4):
-  - cheia rămâne în Keychain după repornirea telefonului și după o actualizare a aplicației; pozele se deschid;
-  - Comparatorul: Face ID apare singur la deschidere, „Renunță” lasă pozele blocate, codul telefonului merge ca alternativă; pe un iPhone cu Touch ID textele spun „Touch ID”;
-  - în comutatorul de aplicații pozele sunt acoperite (siluetele), iar după revenirea din fundal Face ID apare din nou;
-  - un iPhone fără cod: pozele se deschid, cu nota „Pune o blocare pe telefon…”;
-  - folderul `Application Support/photos/` exclus din backup-ul iCloud (`isExcludedFromBackup`, cod nativ mic). Copiile din backup oricum nu pot fi deschise (cheia e `first_unlock_this_device`, nu trece pe alt telefon), dar ocupă loc și ar reveni ca fișiere ilizibile după o restaurare.
-- [ ] **Permisiunile din `ios/Podfile`** (fișierul apare la primul build pe Mac): `permission_handler` cere permisiunile folosite în `GCC_PREPROCESSOR_DEFINITIONS`, altfel pe iOS dialogul nu apare și starea e mereu „refuzată”. De adăugat `PERMISSION_CAMERA=1` și `PERMISSION_NOTIFICATIONS=1` (și `PERMISSION_LOCATION_WHENINUSE=1` pentru Comunitate). Vezi README-ul `permission_handler`, secțiunea iOS.
-- [ ] **Reminderul pentru poze pe iPhone** (Etapa 4, pasul 6):
-  - explicația apare după „Salvează și începe”, apoi dialogul sistemului; după „Nu acum”, Comparatorul arată „Notificări oprite”, iar „Pornește notificările” cere dialogul;
-  - după refuz, „Deschide Setările” duce în Setări, iar la revenire cu notificările pornite cardul arată din nou „Îți amintim dimineața, la 4 săptămâni”;
-  - notificarea arată bine (titlu, text, cu aplicația deschisă și închisă): în build-ul de test, Profil → „Trimite notificarea pozelor acum”;
-  - notificarea apare la 09:00 în ziua din „Următoarele poze” (de probat cu data telefonului mutată); după o sesiune nouă de poze, data se mută;
-  - în Setări → Notificări → Forma apare doar după ce s-a cerut permisiunea (nu la pornire).
+Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația merge ca înainte. Ce fac eu nu atinge conturile tale; cheile le pui tu.
 
-## Prioritate mare
-
-- [ ] **Verificarea ghidurilor de către un antrenor înainte de publicare**: pașii și greșelile frecvente ale celor 41 de exerciții (ro și en) au fost scrise în Etapa 3, fără verificare de specialitate. Textele sunt în `lib/l10n/app_*.arb` (cheile `guide…`); indicațiile scurte din player sunt cheile `cue…`, iar pașii încălzirii din Ghidat cheile `warmup…`.
-- [ ] **Greutățile implicite după sex, verificate de un antrenor** (Etapa 4, pasul 9): pentru „Femeie” și „Prefer să nu spun” sunt valorile din catalog × 0,6 la partea de sus și × 0,8 la partea de jos, rotunjite la pas (`DefaultLoad` în `plan/domain/start_weight.dart`). Accentul („Picioare și fesieri” / „Partea de sus”) mută o serie de la un exercițiu din cealaltă zonă, cel mult 4 serii pe exercițiu și cel puțin 2 la cel care cedează (`PlanGenerator.applyFocus`).
+- [ ] **PostHog Cloud EU**: un proiect nou pe `eu.posthog.com` (nu `us.`). Din Project settings copiezi **Project API key** (`phc_…`) în `env/dev.json`, la `FORMA_POSTHOG_KEY`. `FORMA_POSTHOG_HOST` rămâne gol (înseamnă UE). Cheia personală (`phx_…`) nu se pune nicăieri: aplicația o refuză.
+- [ ] **Setările PostHog** (Project settings):
+  - „Discard client IP data” pornit;
+  - autocapture, heatmaps, session replay, surveys și web analytics oprite (aplicația oricum nu le trimite, dar așa nici nu pot fi pornite din greșeală);
+  - păstrarea datelor la cea mai scurtă perioadă din planul tău;
+  - fără integrări sau destinații care trimit datele mai departe.
+- [ ] **Sentry în UE**: organizația se creează cu regiunea de date **EU (Germania)**; regiunea nu se mai poate schimba după aceea. Un proiect Flutter, apoi **DSN-ul** (`https://…@o….ingest.de.sentry.io/…`) în `env/dev.json`, la `FORMA_SENTRY_DSN`. Un DSN fără `.de.` e refuzat. Token-urile Sentry (auth tokens) nu se pun nicăieri.
+- [ ] **Setările Sentry** (Settings › Security & Privacy, la organizație și la proiect):
+  - „Data Scrubber” și „Use Default Scrubbers” pornite;
+  - „Prevent Storing of IP Addresses” pornit;
+  - o regulă „Advanced Data Scrubbing”: metoda **Remove**, pe câmpurile `contexts.device.name`, `contexts.device.id`, `contexts.device.timezone`, `contexts.culture.timezone`, `contexts.device.connection_type` și `contexts.device.carrier`. E pentru crash-urile native, care nu trec prin filtrul din aplicație. Verifică selectorii cu „Preview” pe primul eveniment primit;
+  - Session Replay și Performance oprite.
+- [ ] **Mediul**: `FORMA_ENVIRONMENT` = `dev` pentru forma-dev; `prod` doar în build-ul de lansare.
+- [ ] **Testul pe telefon**, cu `"FORMA_TELEMETRY_IN_DEBUG": "true"` în `env/dev.json` (doar pentru test) și `flutter run --dart-define-from-file=env/dev.json`:
+  - fără bifa „Statistici anonime”: în PostHog și în Sentry nu apare nimic;
+  - cu bifa (cont confirmat): apare `app_opened`, apoi evenimentele din README la fiecare acțiune (plan, antrenament, înlocuire, Progres, Comunitate, calendar, export). În PostHog, la un eveniment, verifici că nu există `$ip`, persoană sau proprietăți în afara listei;
+  - prima eroare ajunsă în Sentry (aplicația nu are încă un buton de eroare de probă; dacă vrei unul în build-ul de test, spune-mi): fără utilizator, IP, numele telefonului sau fus orar; modelul și versiunea Android rămân;
+  - retragi bifa din Profil › Confidențialitate: nu mai pleacă nimic; după repornirea aplicației, cu bifa pusă din nou, PostHog arată un id anonim nou;
+  - deconectarea și ștergerea contului: la fel, nu mai pleacă nimic;
+  - la final scoți `FORMA_TELEMETRY_IN_DEBUG` (sau îl lași gol).
 
 ## Amânate
 
-- [x] **Testarea pe un telefon Android** cu camera reală: fluxul Bun venit → Plan merge (testat pe 18.12.2026).
-- [x] **Testarea Etapelor 3–4 pe un telefon Android** (20.12.2026): antrenamentul complet (încălzire, pauze, înlocuire, ieșire la jumătate), Progres, pozele criptate.
-- [x] **Etapa 3: salvarea locală** a planului și a istoricului (fișiere JSON în folderul aplicației).
-- [x] **Etapa 3: ecranul Azi**, în locul ecranului temporar `/today`. Numărul de exerciții vine din plan (45 min → 6, nu „5” ca în design).
-- [x] **Etapa 4: cardul pozelor de pe Azi** duce la Comparator (pasul 5). Recordurile și antrenamentele duc la Progres, pe luna curentă.
-- [x] **Etapa 4, pasul 11 (text mărit 1,3×)**: bara de taburi, filele zilelor din Plan și cardurile numerotate din Chestionar cresc cu textul în loc să depășească. Etichetele de tab, filele zilelor și legendele cifrelor (Azi, Plan, Progres) au acum înălțimea „normală” a rândului din design (Inter Tight 1,21, Archivo 1,088), nu 22/15 moștenit: banda de statistici din Progres și cardul din Plan au înălțimea din design.
-- [x] **Etapa 4, pasul 11: testele de flux și de layout** (`test/features/stage4_flow_test.dart`, `stage4_layout_test.dart`): antrenamentul de vineri până la capăt → Progres → Comunitate (anul nașterii, locația, regulile, partajarea); Comunitatea pe 390×844, 360×640 și 320×568, în ro și en, cu foile ei și cu tastatura deschisă; ecranele principale cu text 1,3×. Cu tastatura deschisă pe ecranele mici, chatul ascunde titlul și nota de moderare (altfel conversația scădea la 67 px pe 360×640 și dispărea pe 320×568).
 - [ ] **Text mărit peste 1,3×** (ex. 2× din Accesibilitate): netestat. La 1,3× totul încape; la valori mai mari, rândurile cu înălțime fixă din design (ex. butoanele de 44) pot tăia textul.
 - [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
-- [x] **Etapa 3: ecranul Exercițiu** cu playerul construit din `ExerciseMedia` (mușchii principali/secundari și tempo-ul vin din `ExerciseCatalog`).
-- [x] **Etapa 3: antrenamentul ghidat**: încălzirea, seriile cu steppere, pauza de 90 s, setul de test, X care lasă antrenamentul deschis; ecranul rămâne aprins (`wakelock_plus`) doar cât e deschis.
-- [x] **Etapa 3: Înlocuire**: din Ghidat („Doar azi” doar în antrenamentul curent) și din Exercițiu („Doar azi” / „Doar data viitoare” pentru următorul antrenament cu sesiunea respectivă), plus „Permanent în plan”.
 - [ ] **Design pentru ecranul de final** („Antrenament terminat”): nu există în `design/`; acum e compus din elementele existente (banda de statistici și lista de recorduri din Progres, rândul de program din Zile). De revăzut cu designerul. Volumul numără ambele mâini la gantere și ambele părți la exercițiile pe o parte; plank-ul și setul de test nu intră.
 - [ ] **Nume scurte pentru toate exercițiile** (ro și en): acum doar 4 au, iar butonul din Înlocuire spune doar „Înlocuiește” când numele întreg nu încape.
-- [x] **Etapa 4: stocarea criptată a pozelor** (pasul 4): AES-256-GCM, cheia în Keychain / Keystore, micșorate și fără EXIF; pozele de start se salvează la „Salvează și începe”.
-- [x] **Etapa 4, pasul 5: deblocarea pozelor** cu Face ID sau amprentă (codul telefonului ca alternativă) și Comparatorul, cu sesiunile foto din „Fă pozele acum”.
-- [x] **Etapa 4: sesiunile foto**: pozele se grupează după zi; o sesiune nouă la mai puțin de 7 zile o înlocuiește pe precedenta. Comparatorul compară sesiunile după dată (implicit prima cu ultima).
-- [x] **Etapa 4, pasul 6: reminderul pentru poze** la 4 săptămâni de la ultima sesiune (sau la 2, din „Setări reminder”), în ziua săptămânii aleasă (implicit ziua ultimei sesiuni sau a startului), la 09:00 (ora nu se afișează): următoarele 12 notificări, refăcute la pornire, la o sesiune nouă și la orice schimbare; cardurile din Comparator și Azi („Următoarele poze: duminică, 3 ianuarie”); „Setări reminder” (pornit / oprit, „La fiecare 2 săptămâni”, ziua, „Doar pe acest telefon”, „Șterge toate pozele”); explicația dinaintea dialogului de notificări, o dată, după „Salvează și începe”. Planurile salvate trec la schema 4 (4 săptămâni și ziua de start).
 - [ ] **Pozele corpului din galerie, pe telefon (Android și iPhone)**: „Alege din galerie” deschide selectorul sistemului fără să ceară acces la toate pozele; o poză făcută în portret apare dreaptă și după salvare; „Alege alta” redeschide galeria; cu camera refuzată, linkul „Alege din galerie” merge.
-- [x] **Notificarea pozelor pe un telefon Android** (20.12.2026): din Profil → „Trimite notificarea pozelor acum” (build-ul de test).
 - [ ] **Reminderul programat pe un telefon Android**: notificarea apare la 09:00 în ziua din „Următoarele poze” (de probat cu data telefonului mutată), cu clopoțelul în bara de stare; rămâne programată după repornirea telefonului; fără alarme exacte poate întârzia câteva minute. În Setări → Aplicații → Forma → Notificări canalul se numește „Reminderul pentru poze”.
 - [ ] **Atingerea notificării deschide Comparatorul** (acum deschide aplicația pe ecranul de pornire, adică Azi, de unde cardul pozelor duce la Comparator).
-- [x] **Testarea deblocării pe un telefon Android** (20.12.2026): amprenta și codul (PIN, model); codul deschis peste aplicație nu trebuie s-o blocheze din nou; după prea multe încercări apare mesajul lor; un telefon fără blocare deschide pozele cu nota. Tot acolo: captura de ecran e refuzată în Comparator și în captura pozelor, dar merge pe Azi și în Progres; în lista aplicațiilor recente Comparatorul apare gol.
-- [x] **Capturile de ecran în Comparator și în captura pozelor corpului (Android)**: blocate cu `FLAG_SECURE` (și imaginea din lista aplicațiilor recente) doar cât e deschis unul dintre aceste ecrane; restul aplicației rămâne normal. Pe iOS capturile nu pot fi blocate; acolo pozele se acoperă cât aplicația nu e în prim-plan.
-- [ ] **Etapa 5: sincronizarea pozelor în cloud** (criptate, cu cheia rămasă pe telefon; nu pentru cine a ales „doar pe acest telefon”). Abia atunci textul de pe Poze poate spune din nou „Criptate pe telefon și în cloud”; acum spune „Criptate pe telefon”.
-- [x] **Etapa 4: permisiunea de locație** pentru Comunitate (pasul 8): `permission_handler` cere „cât folosești aplicația”, `geolocator` dă poziția cu precizie redusă, iar poziția devine pe loc cod de zonă (`core/device/approximate_location.dart`). Dialogul apare abia după „Folosește locația aproximativă”.
-- [ ] **Comunitatea pe un telefon Android**: dialogul de locație (doar „aproximativă”), refuzul și „Deschide Setările”, localizarea oprită; tastatura (bara de taburi se ascunde, câmpul rămâne deasupra); lipirea textului în câmp (meniul nostru, cu „Lipește”); apăsarea lungă pe mesaje.
+- [ ] **Etapa 6: sincronizarea pozelor în cloud** (mutată din Etapa 5, decizia din 22.12.2026) (criptate, cu cheia rămasă pe telefon; nu pentru cine a ales „doar pe acest telefon”). Abia atunci textul de pe Poze poate spune din nou „Criptate pe telefon și în cloud”; acum spune „Criptate pe telefon”.
+- [ ] **Comunitatea pe un telefon Android** (grupul de pe forma-dev merge, testat pe 23.12.2026; testul cu două dispozitive simultan e în `LANSARE.md`): tastatura (bara de taburi se ascunde, câmpul rămâne deasupra); lipirea textului în câmp (meniul nostru, cu „Lipește”); apăsarea lungă pe mesaje. Din pasul 10: dialogul de locație (doar „aproximativă”) apare în foaia localității, la „Localitatea din apropiere”, cu refuzul și „Deschide Setările”; „Ascuns până la verificare” la un mesaj cu un cuvânt din listă.
 - [ ] **Câmpul de mesaj: mânerele de selecție.** E construit pe `EditableText` (fără Material) și are meniul copiere / lipire, dar nu are mânerele care se trag pentru a mări selecția. Pe iOS meniul e cel al sistemului.
 - [ ] **Serviciul real de recunoaștere a aparatelor**, care înlocuiește `MockEquipmentRecognizer` prin `equipmentRecognizerProvider`.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
-- [ ] **Animații reale pentru toate exercițiile** (video cu fundal transparent sau Rive), prin `ExerciseAnimation`. Acum doar împinsul de umeri are manechin animat; celelalte 40 de exerciții au silueta cu mușchii evidențiați (`MuscleSilhouette`). Un clip nou se leagă în `animationFor` din `exercise_player_view.dart` și în `AnimationSource` din `ExerciseMediaCatalog`.
+- [ ] **Iconițele echipamentului nou** (pasul 14E): rackul, scripetele de perete, banca romană, atașamentul pentru picioare, roata pentru abdomen și benzile elastice folosesc acum iconițele apropiate din design (bara, scripetele, banca, ganterele). De desenat în stilul celorlalte și de pus în `onboarding_l10n.dart` (`EquipmentTypeL10n.icon`).
+- [ ] **Editor de catalog în panou**: acum corecturile intră doar prin migrări (se văd în git). Un editor ar cere funcții noi de admin cu jurnal, cu aceleași validări.
 - [ ] **Indicațiile vocale în Ghidat** (butonul din design e ascuns; ar cere un pachet text-to-speech, de ex. `flutter_tts`).
 - [ ] **Favoritele** („Salvează la favorite” pe ecranul Exercițiu e ascuns până există un loc unde se văd favoritele).
-- [x] **Etapa 4, pasul 10: notificarea la finalul pauzei** dintre serii: se programează doar când aplicația iese din prim-plan în timpul pauzei (sau se stinge ecranul) și se anulează la revenire, la „Sari peste” sau la ieșirea din antrenament. Cu aplicația deschisă, telefonul vibrează scurt la final. Fără permisiunea de alarme exacte; folosește permisiunea de notificări cerută după „Salvează și începe” (fără ea nu apare nimic).
 - [ ] **Notificarea pauzei pe telefon (Android și iPhone)**: ieși din aplicație în timpul pauzei → „Pauza s-a terminat · Urmează seria 2 din 3: …” apare la final (pe Android poate întârzia puțin, mai ales cu ecranul stins); revenind în aplicație, notificarea dispare; cu aplicația deschisă, vibrația se simte (pe Android depinde de setarea „Vibrații la atingere”). În Setări → Aplicații → Forma → Notificări canalul se numește „Pauza dintre serii”.
-- [ ] **Etapa 5: serverul Comunității**: mesajele, grupurile și zonele vin de pe server în locul datelor de test (`CommunityTestData`, `InMemoryChatRepository`, `TestCommunityDirectory`). Serverul primește doar codul de zonă (geohash cu 5 caractere), niciodată coordonatele; numele zonei („Cluj-Napoca · Mărăști”) vine tot de la el. Numele afișat al utilizatorului în grup (acum mesajele lui apar doar ca „ale tale”).
-- [ ] **Etapa 5: raportările la moderare**: acum un mesaj raportat dispare doar pe telefonul celui care l-a raportat (`ChatRepository.report` doar îl reține). De făcut: coada de moderare pe server, ascunderea automată a unui mesaj după mai multe raportări, blocările transmise serverului (acum se aplică doar local).
 - [ ] **Etapa 5: criteriile insignei „Mentor”** (acum vine din datele de test).
-- [ ] **Etapa 5: verificarea reală a vârstei la publicare** trebuie decisă. Acum Comunitatea cere anul nașterii (fără să arate pragul), calculează pe telefon și păstrează doar rezultatul (16+ / sub 16) în `community.json`; cu anul singur contează vârsta cea mai mică posibilă. Corectura „Am greșit anul nașterii” din Profil se poate folosi o dată. De verificat ce cer Apple / Google și ce clasificare de vârstă primește aplicația din cauza chatului.
-- [ ] **Etapa 5: „Am deja cont”** pe Bun venit (ascuns până există conturi și sincronizare).
-- [ ] **Profil**: ecranul nu are design; acum e temporar (în build-urile de test are „Resetează datele”).
+- [ ] **Comunitatea: Realtime la scară mare** (pasul 10). Mesajele noi vin prin `postgres_changes`, iar serverul verifică regula de acces pentru fiecare abonat și fiecare mesaj. Merge pentru grupuri mici; la mulți utilizatori activi, trecerea la Realtime Broadcast trimis din baza de date. Tot acolo: un mesaj ascuns dispare pentru ceilalți abia la următoarea reîncărcare, pentru că regula de acces oprește și evenimentul de ascundere.
+- [ ] **Comunitatea: mesajele mai vechi** (pasul 10). Chatul încarcă ultimele 100 de mesaje ale grupului (`group_messages` primește deja `older_than`); încărcarea celor mai vechi la derulare vine într-un pas următor.
+- [ ] **Etapa 5: proiectul din cloud (forma-dev)** (după pasul 0; pentru producție, `LANSARE.md`, secțiunea 4): `npx supabase link` și `npx supabase db push` (doar cu acordul tău, de fiecare dată); apoi, din consolă:
+  - Authentication → Hooks → Custom Access Token: funcția `private.custom_access_token_hook` (rolul `app_role` în token);
+  - versiunile reale ale Termenilor, Politicii și textelor de consimțământ în `legal_documents` (fără ele nu se pot crea conturi);
+  - contul tău de admin: `select private.set_role('emailul@tau.ro', 'admin');` în SQL Editor, după ce îți faci cont din aplicație;
+  - Authentication → Sign In / Providers → Email (ca în `supabase/config.jsonc`, pasul 5): „Confirm email” pornit, parola de minimum 8 caractere, „Secure password change” pornit, intervalul minim între emailuri 60 s, linkurile valabile o oră (3600 s);
+  - Authentication → URL Configuration → Redirect URLs: `forma://auth-callback` (fără el, linkurile din emailuri nu deschid aplicația);
+  - Authentication → Emails: șabloanele în română din `supabase/templates/` (confirmare și parolă uitată, cu subiectele din `config.jsonc`) și un SMTP propriu (serverul de email implicit al Supabase trimite doar câteva emailuri pe oră și doar către membrii echipei).
+- [ ] **Actualizarea listei de localități** când INS publică o versiune nouă: `tool/siruta/build_siruta.py` + o migrare nouă (localitățile noi primesc zona UAT-ului lor), apoi `tool/siruta/add_coordinates.py` cu un CSV Wikidata proaspăt, pentru `assets/data/localities.tsv`.
+- [ ] **Notificările push** (Firebase Cloud Messaging / APNs). În Etapa 5, răspunsul la o cerere de grup (aprobare sau respingere, cu motiv) se anunță doar în aplicație, fără push (decizia din 22.12.2026; emailul e amânat, vezi mai jos); notificările Comunității (mesaje noi, mesaj ascuns) sunt doar în aplicație. Push-ul ar cere `firebase_messaging` și configurarea Firebase și APNs.
+- [ ] **Emailul cu răspunsul la cererea de grup** (Etapa 5, pasul 11). Serverul de email inclus în Supabase trimite doar emailurile de autentificare (și doar câteva pe oră), deci un email propriu cere un SMTP propriu (ex. Resend, Postmark, Brevo, cu domeniul aplicației) și o funcție pe server care îl trimite la aprobare sau respingere. Până atunci, răspunsul apare doar în aplicație, iar nota din `CerereGrup` spune „Te anunțăm în aplicație” (designul spune „în aplicație și pe email”).
+- [ ] **Moderarea: textul pentru autor după decizie.** Autorul vede „Ascuns până la verificare” și după ce un moderator a confirmat ascunderea. Un text ca „Ascuns de moderare” ar cere design și un câmp nou în `group_messages`.
+- [ ] **Moderarea: notificări pentru raportări noi.** Moderatorii locali văd numărul doar în foaia ⓘ; un punct pe tab sau o notificare ar ajuta la grupurile mari.
+- [ ] **Codul QR la înregistrarea TOTP în panou.** Supabase îl dă ca SVG; desenarea lui ar cere `flutter_svg`. Până atunci, panoul arată cheia și linkul `otpauth://`.
+- [ ] **Textele panoului sunt în ARB-ul aplicației** (prefixul `admin`, cam 250 de texte), deci ajung și în aplicația de pe telefon. `flutter gen-l10n` folosește un singur `l10n.yaml`; separarea ar cere un pachet Dart separat pentru panou. Merită când panoul crește.
+- [ ] **Iconițele panoului web** (`web/favicon.png`, `web/icons/`) sunt cele implicite din Flutter; de înlocuit cu sigla Forma. Panoul rulează doar local, deci nu e urgent.
+- [ ] **Clipul de probă pe telefon**, după migrare: urci `tool/clips/dumbbell_shoulder_press.mp4` în bucket-ul `exercise-clips`, rulezi `tool/clips/forma_dev_test_clip.sql` în SQL Editor, apoi deschizi aplicația de două ori (prima pornire descarcă datele, a doua le aplică). Pe „Împins umeri cu gantere”: clipul în locul manechinului, indicațiile „Expiră când împingi” / „Coboară controlat” la momentele lor, inelul SUS/JOS sincron cu ganterele, fără sunet și fără să oprească muzica; cu „Reduce Motion” clipul stă pe primul cadru până la Play; fără internet, la prima deschidere, manechinul.
+- [ ] **TOTP pe forma-dev**: în consolă, Authentication › Multi-Factor › „Authenticator app (TOTP)” trebuie să fie pornit (local e pornit din `supabase/config.jsonc`). Fără el, adminii nu pot ajunge la `aal2`, iar funcțiile de admin refuză.
+- [ ] **„Anulează” la „Sari peste”**: acum săritura nu se poate anula (o mutare se poate schimba din nou din MutaZi).
+- [ ] **Durata antrenamentului în plus**: acum e durata planului; designul arată 40 min, deci poate o alegere 30 / 45 / 60 înainte de „Începe”.
+- [ ] **Zilele libere la alegerea zilelor** (planul B, „și la alegerea zilelor”): la Zile din chestionar nu există încă acces la calendar. De pus când zilele se pot schimba din Profil.
+- [ ] **Calendarul pe un telefon Android**: Google Calendar și calendarul local; evenimentele apar, se mută, dispar; ora schimbată mută toate evenimentele viitoare; „Resetează datele” le șterge; permisiunea retrasă din Setări.
+- [ ] **Textul despre dezinstalare** (Etapa 5, pasul 4, cerut pe 22.12.2026): „Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar, ca să ștergem evenimentele Forma.” Pus la ștergerea contului (pasul 6) și sub „Oprește și șterge evenimentele Forma” din Setări calendar (pasul 7); rămâne de pus în viitoarele Întrebări frecvente.
+- [ ] **Calendarul: limitele de acum.**
+  - evenimentele se refac la pornirea aplicației și la orice schimbare de plan sau program; dacă aplicația nu e deschisă câteva săptămâni, calendarul nu se mai prelungește (rămân evenimentele puse până atunci);
+  - Forma ține minte id-urile evenimentelor în `calendar.json`: după o reinstalare (sau un `calendar.json` stricat), evenimentele vechi rămân în calendar și trebuie șterse de mână (Forma nu caută evenimente după titlu, ca să nu citească titlurile altor evenimente);
+  - ora e locală: la o călătorie în alt fus orar, evenimentele rămân la ora locului unde au fost puse.
+- [ ] **Contul întâi, de testat pe telefon**: instalare curată → „Creează cont” → „Continuă cu planul” → linkul din email deschis pe telefon după ce planul e gata (bannerul dispare, datele ajung în cont); „Am deja cont” pe un telefon nou; „Continuă fără cont” → Comunitatea → „Creează cont”.
+- [ ] **Alt cont pe telefon, de testat pe telefon**: deconectare cu „Păstrează” → intră alt cont → „Renunță” / „Folosește contul nou” (pozele și evenimentele din calendar dispar); deconectare cu „Șterge de pe telefon”.
+- [ ] **Sincronizarea: două telefoane cu același cont, ambele cu plan**: fiecare își trimite planul („telefonul e sursa principală”), deci câștigă ultimul care sincronizează. Antrenamentele se unesc corect. Poate un „Adu planul din cont” în Profil.
+- [ ] **Sincronizarea: ștergeri.** Un antrenament nu se poate șterge acum din aplicație; când va putea, ștergerea trebuie trimisă și în cont (acum unirea după id l-ar aduce înapoi).
+- [ ] **Sincronizarea pe telefon**: cont nou cu acord, antrenament terminat, apoi aplicația reinstalată și „Intră” (planul și istoricul revin); acordul retras din „Acordurile tale” (copia din cont dispare: verifică în tabelele `health_documents` / `workouts`).
+- [ ] **Ștergerea contului cu calendarul fără acces** (testul 6 din lista pasului 9, `DECIZII-AUTONOM.md`, „Rezumat pasul 9”; încă netestat): accesul la calendar retras din Setări înainte de ștergere. Contul se șterge, apoi apare mesajul „Șterge-le din aplicația Calendar”.
+- [ ] **Schimbarea emailului** din „Date personale” (acum doar de citit): cere confirmarea noii adrese prin email (`updateUser(email:)` + șablonul „Change email” în română).
+- [ ] **Schimbarea echipamentului din Profil** (rândul „Profil echipament” arată doar valoarea): ar cere și refacerea planului.
+- [ ] **Hook-ul pentru rol pe forma-dev**: Authentication › Hooks › Custom Access Token → `private.custom_access_token_hook` (de activat de utilizator în consolă).
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”).
 
 ## Idei pentru versiuni viitoare
 
+- [ ] **Clipurile doar pe Wi-Fi**, ca setare (acum se descarcă la nevoie pe orice rețea; fiecare are cel mult 2 MB).
+- [ ] **Oglindirea clipului pentru partea stângă** la exercițiile pe o singură parte (prompturile le generează pentru partea dreaptă).
 - [ ] **Mesajele private** între membrii aceluiași grup (cu blocare, raportare și moderare ca în grupuri; doar între persoane de 16+).
 - [ ] **Poza reală de profil**: doar cu moderare automată a imaginilor și raportare; până atunci, avatarul se alege din setul predefinit. Pozele de progres nu pot fi folosite niciodată ca poză de profil.
+
+## Făcute
+
+Pe scurt; detaliile sunt în `DECIZII-AUTONOM.md` și în istoricul git.
+
+- [x] Etapa 3: salvarea locală (JSON), ecranul Azi, ecranul Exercițiu, antrenamentul ghidat, Înlocuire.
+- [x] Etapa 4: pozele criptate (AES-256-GCM), deblocarea cu Face ID / amprentă, sesiunile foto, Comparatorul, reminderul pentru poze, `FLAG_SECURE`, permisiunea de locație, notificarea pauzei.
+- [x] Etapa 4, pasul 11: textul mărit 1,3×, testele de flux și de așezare.
+- [x] Testele pe un telefon Android (18 și 20.12.2026): Bun venit → Plan, Etapele 3–4, notificarea pozelor, deblocarea.
+- [x] Prompturile pentru toate cele 54 de exerciții și cele 13 exerciții noi în catalog (pasul 14E).
+- [x] Etapa 5: „Am deja cont”, contul întâi la prima pornire, Profilul, alt cont pe același telefon, sincronizarea (pașii 5–8).
+- [x] Etapa 5, pasul 7: ecranele pentru programul flexibil și calendar.
+- [x] Etapa 5, pasul 9: „Exportă datele mele”; ștergerea contului și exportul testate pe telefon (22.12.2026).
+- [x] Etapa 5, pasul 10: serverul Comunității, raportările, ștergerea mesajelor la ștergerea contului (cu cele 90 de zile pentru moderare), atribuirea SIRUTA, tokenul minimal.
+- [x] Etapa 5, pașii 11–12: cererea de grup și moderarea, testate de tine pe telefon (23.12.2026).
+- [x] Migrările pe forma-dev, aprobate: primele 7 cu documentele de test (22.12.2026), `20261222170000` (22.12.2026), `20261224100000_exercise_catalog` (23.12.2026); grupul pentru Baia de Criș.
+- [x] Pasul 16: conturile neconfirmate șterse după 7 zile (jobul `forma-retention`), cu „Linkul a expirat” și „Creează contul din nou” pe telefon; punctele de lansare mutate în `LANSARE.md` (inclusiv PostHog și Sentry în textele legale).
+- [x] Migrarea `20261224110000_retention` pe forma-dev (23.12.2026, aprobată, după o rulare de probă care a arătat doar această migrare): `forma-retention` la 03:47 UTC, lângă `forma-purge-moderation` (03:17), ambele active; funcțiile nu pot fi apelate de `anon` / `authenticated`; jurnalul rămâne „doar adăugare”.

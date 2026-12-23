@@ -4,7 +4,6 @@ import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
-import 'package:forma/features/community/domain/zone_code.dart';
 
 import '../support/app_harness.dart';
 import '../support/plan_fixtures.dart';
@@ -31,12 +30,7 @@ Future<void> _closeSheet(WidgetTester tester) async {
 void main() {
   setUpAll(loadAppFonts);
 
-  final inChat = CommunitySettings(
-    age: AgeAnswer.atLeast16,
-    zone: ZoneCode.parse('u82f1'),
-    zoneSource: ZoneSource.location,
-    rulesAccepted: CommunityRules.version,
-  );
+  const inChat = CommunitySettings(age: AgeAnswer.atLeast18, joined: true, rulesAccepted: CommunityRules.version);
 
   group('Comunitatea încape', () {
     for (final locale in AppLocales.supported) {
@@ -48,7 +42,7 @@ void main() {
       ]) {
         final tag = '${locale.languageCode} · $sizeName';
 
-        testWidgets('vârsta, tabul închis, zona și foile lor · $tag', (tester) async {
+        testWidgets('vârsta, tabul închis, grupul localității și foile lor · $tag', (tester) async {
           Future<void> open(CommunitySettings community) => pumpForma(
             tester,
             route: AppRoutes.community,
@@ -66,10 +60,8 @@ void main() {
           await open(const CommunitySettings(age: AgeAnswer.under16));
           await _scrollAndCheck(tester, 'tabul închis');
 
-          await open(const CommunitySettings(age: AgeAnswer.atLeast16));
-          await _scrollAndCheck(tester, 'zona');
-          await tapVisible(tester, find.text(ro ? 'Aleg orașul' : "I'll choose the city"));
-          await _scrollAndCheck(tester, 'lista orașelor');
+          await open(const CommunitySettings(age: AgeAnswer.atLeast18));
+          await _scrollAndCheck(tester, 'grupul localității');
         });
 
         testWidgets('chatul, ⓘ, raportarea, partajarea, tastatura · $tag', (tester) async {
@@ -88,9 +80,7 @@ void main() {
           checkTouchTargets(tester, list, {});
           await _scrollAndCheck(tester, 'chatul');
 
-          await tester.tap(
-            find.bySemanticsLabel(ro ? 'Detalii grup și setări locație' : 'Group details and location settings'),
-          );
+          await tester.tap(find.bySemanticsLabel(ro ? 'Detalii grup' : 'Group details'));
           await tester.pumpAndSettle();
           await _scrollAndCheck(tester, 'ⓘ');
           await _closeSheet(tester);

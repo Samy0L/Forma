@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>com.posthog.posthog.AUTO_INIT</key>
+	<false/>
+	<key>com.posthog.posthog.CAPTURE_PUSH_NOTIFICATION_OPENED</key>
+	<false/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
@@ -74,6 +78,27 @@
 	<string>Forma folosește zona aproximativă (orașul și cartierul) ca să-ți arate grupul local. Locația exactă nu e folosită și nu pleacă de pe telefon.</string>
 	<key>NSLocationDefaultAccuracyReduced</key>
 	<true/>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Forma adaugă antrenamentele în calendarul tău, cu titlul „Forma · Antrenament”, și le mută sau le șterge când schimbi programul. Alte evenimente nu sunt atinse și nimic nu pleacă de pe telefon.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Forma adaugă antrenamentele în calendarul tău, cu titlul „Forma · Antrenament”, și le mută sau le șterge când schimbi programul. Dacă pornești „Sugerează zile libere”, citește doar orele ocupate, fără titluri. Nimic nu pleacă de pe telefon.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>ro.numeletau.forma.auth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>forma</string>
+			</array>
+		</dict>
+	</array>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>message</string>
+	</array>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Forma poate recunoaște un aparat dintr-o poză pe care o alegi din galerie.</string>
 </dict>

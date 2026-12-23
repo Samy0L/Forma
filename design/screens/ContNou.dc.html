@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Creare cont</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+button{cursor:pointer}
+input::placeholder{color:#6B6E75}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;padding:56px 24px 34px;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="Profil.dc.html" aria-label="Înapoi" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <div style="flex:1;display:flex;gap:4px">
+      <span style="flex:1;height:4px;border-radius:2px;background:#141518;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#D8D4CB;display:block"></span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#D8D4CB;display:block"></span>
+    </div>
+    <span style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;color:#5F6269">1/3</span>
+  </div>
+
+  <h1 style="margin:22px 0 0;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:38px;line-height:1;text-transform:uppercase">Creează-ți contul</h1>
+  <p style="margin:6px 0 0;font-size:15px;line-height:22px;color:#4A4D54">Îți păstrezi planul pe orice telefon și intri în comunitatea din zona ta.</p>
+
+  <div style="margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label for="prenume" style="font-size:13px;font-weight:600">Prenume</label>
+      <input id="prenume" type="text" autocomplete="given-name" placeholder="Andrei" style="height:48px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;padding:0 14px;font-size:15px;color:#141518;box-sizing:border-box;min-width:0">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label for="nume" style="font-size:13px;font-weight:600">Nume <span style="font-weight:500;color:#5F6269">· opțional</span></label>
+      <input id="nume" type="text" autocomplete="family-name" placeholder="Popescu" style="height:48px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;padding:0 14px;font-size:15px;color:#141518;box-sizing:border-box;min-width:0">
+    </div>
+  </div>
+  <div style="margin-top:4px;font-size:12px;color:#5F6269">În comunitate apari ca „Andrei P.”</div>
+
+  <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+    <label for="email" style="font-size:13px;font-weight:600">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="nume@exemplu.ro" style="height:48px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;padding:0 14px;font-size:15px;color:#141518;box-sizing:border-box">
+  </div>
+
+  <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+    <label for="parola" style="font-size:13px;font-weight:600">Parolă</label>
+    <div style="position:relative">
+      <input id="parola" type="password" autocomplete="new-password" placeholder="Minimum 8 caractere" style="width:100%;height:48px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;padding:0 52px 0 14px;font-size:15px;color:#141518;box-sizing:border-box">
+      <button aria-label="Arată parola" style="position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A4D54" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+    <label for="telefon" style="font-size:13px;font-weight:600">Telefon <span style="font-weight:500;color:#5F6269">· opțional, pentru recuperarea contului</span></label>
+    <div style="display:flex;gap:8px">
+      <span style="height:48px;padding:0 12px;border-radius:12px;border:1px solid #DCD8CF;background:#F8F7F3;display:flex;align-items:center;font-size:15px;font-weight:600;flex:none">+40</span>
+      <input id="telefon" type="tel" autocomplete="tel-national" placeholder="7xx xxx xxx" style="flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;padding:0 14px;font-size:15px;color:#141518;box-sizing:border-box">
+    </div>
+  </div>
+
+  <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+    <label for="localitate" style="font-size:13px;font-weight:600">Localitate</label>
+    <div style="position:relative">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A4D54" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:14px;top:15px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input id="localitate" type="text" placeholder="Caută, ex. Cluj-Napoca" style="width:100%;height:48px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;padding:0 14px 0 42px;font-size:15px;color:#141518;box-sizing:border-box">
+    </div>
+    <span style="font-size:12px;color:#5F6269">Din lista oficială a localităților. Stabilește grupul tău din comunitate.</span>
+  </div>
+
+  <a href="Consimtaminte.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;background:#141518;color:#F3F1EC;border-radius:14px;font-weight:600;font-size:16px">
+    Continuă
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+  </a>
+  <a href="Autentificare.dc.html" style="margin-top:4px;height:40px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#4A4D54">Ai deja cont?&nbsp;<b style="color:#141518;font-weight:600">Intră</b></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

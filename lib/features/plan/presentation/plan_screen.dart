@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
 import '../../../core/device/notification_permission.dart';
@@ -14,11 +15,18 @@ import '../../onboarding/presentation/onboarding_l10n.dart';
 import '../../photos/domain/photo_schedule.dart';
 import '../../photos/presentation/photo_providers.dart';
 import '../../photos/presentation/reminder_widgets.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
+import '../../today/presentation/session_options_sheet.dart';
 import '../domain/exercise.dart';
+import '../domain/exercise_catalog.dart';
 import '../domain/saved_plan.dart';
+import '../domain/week_schedule.dart';
+import '../domain/weekday.dart';
 import '../domain/weekly_plan.dart';
 import 'plan_l10n.dart';
 import 'saved_plan_controller.dart';
+import 'schedule_controller.dart';
 
 /// De unde e deschis Plan.
 enum PlanScreenMode {
@@ -56,6 +64,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       _savingPhotos = answers.photos.isNotEmpty;
     });
     final now = ref.read(clockProvider)();
+    final firstPlan = ref.read(savedPlanProvider) == null;
     if (answers.photos.isNotEmpty) {
       // Micșorate, fără EXIF și criptate pe disc; din memorie dispar.
       final saved = await ref.read(photoLibraryProvider.notifier).importAll(answers.photos, now);
@@ -71,12 +80,38 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             startedOn: dateOnly(now),
             photoReminder: answers.photoReminder,
             photosLocalOnly: answers.photosLocalOnly,
+            // Aceeași listă cu care s-a generat planul afișat.
+            retired: ExerciseCatalog.retired,
           ),
         );
+    _trackPlanCreated(firstPlan: firstPlan);
     if (answers.photoReminder) await _askForNotifications();
     if (!mounted) return;
     setState(() => _saving = _savingPhotos = false);
     context.go(AppRoutes.today);
+  }
+
+  /// Doar cu acordul „Statistici anonime” (altfel nu pleacă nimic). Fără sex, vârstă, greutăți sau zone cu dureri.
+  void _trackPlanCreated({required bool firstPlan}) {
+    final plan = ref.read(generatedPlanProvider);
+    final split = plan.split;
+    if (split == null) return;
+    final input = plan.input;
+    ref
+        .read(telemetryProvider)
+        .track(
+          TelemetryEvent.planCreated(
+            firstPlan: firstPlan,
+            goal: input.goal,
+            level: input.level,
+            sessionLength: input.sessionLength,
+            daysPerWeek: input.days.length,
+            split: split,
+            profile: input.profile,
+            equipmentCount: input.equipment.length,
+            focus: input.focus,
+          ),
+        );
   }
 
   /// Reminderul pentru poze e pornit: întâi explicația, apoi (dacă vrea) dialogul sistemului. O singură
@@ -132,10 +167,9 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             semanticLabel: l10n.planDaysLabel,
             selectedIndex: day,
             onSelected: (i) => setState(() => _day = i),
-            tabs: [
-              for (final s in sessions) DayTab(title: s.day.label(l10n), subtitle: s.schedule.label(l10n)),
-            ],
+            tabs: [for (final s in sessions) DayTab(title: s.day.label(l10n), subtitle: s.schedule.label(l10n))],
           ),
+          if (!_onboarding) _WeekChange(day: sessions[day].day),
           const SizedBox(height: AppSpacing.s12),
           _SessionList(
             session: sessions[day],
@@ -202,7 +236,9 @@ class _PlanHero extends StatelessWidget {
           const SizedBox(height: AppSpacing.s14),
           Container(
             padding: const EdgeInsets.only(top: AppSpacing.s12),
-            decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.darkLineMid))),
+            decoration: const BoxDecoration(
+              border: Border(top: BorderSide(color: AppColors.darkLineMid)),
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -280,6 +316,50 @@ class _SessionList extends StatelessWidget {
           trailingLabel: l10n.planAuto,
         ),
       ],
+    );
+  }
+}
+
+/// Sub zilele din Plan: ce s-a schimbat săptămâna asta la ziua aleasă („mutat pe sâmbătă”,
+/// „sărit”) și „Mută sau sari peste”, cât timp ziua se mai poate schimba.
+class _WeekChange extends ConsumerWidget {
+  const _WeekChange({required this.day});
+
+  final Weekday day;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final schedule = ref.watch(currentWeekScheduleProvider);
+    if (schedule == null) return const SizedBox.shrink();
+    final plannedOn = WeekSchedule.addDays(schedule.monday, day.index);
+    final slot = schedule.slots.where((s) => s.plannedOn == plannedOn).firstOrNull;
+    if (slot == null) return const SizedBox.shrink();
+    final status = slot.status == SlotStatus.skipped
+        ? l10n.planWeekSkipped
+        : slot.isMoved
+        ? l10n.planWeekMoved(DateFormat.EEEE(l10n.localeName).format(slot.date))
+        : null;
+    final changeable = slot.session != null && schedule.canChange(slot);
+    if (status == null && !changeable) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.s4),
+      child: Row(
+        children: [
+          Expanded(
+            child: status == null
+                ? const SizedBox.shrink()
+                : Text(status, style: AppTypography.inter(size: 13).withColor(p.text2)),
+          ),
+          if (changeable)
+            GhostLink(
+              label: l10n.todayOptionsLink,
+              compact: true,
+              onPressed: () => showSessionOptions(context, session: slot.session!, on: slot.date),
+            ),
+        ],
+      ),
     );
   }
 }

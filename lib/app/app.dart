@@ -3,10 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show MaterialApp;
 
 import '../core/theme/theme.dart';
+import '../features/account/presentation/pending_confirmation.dart';
+import '../features/app_update/presentation/app_update_gate.dart';
+import '../features/calendar/presentation/calendar_controller.dart';
+import '../features/catalog/presentation/catalog_providers.dart';
 import '../features/photos/presentation/photo_reminder_sync.dart';
+import '../features/sync/presentation/account_binding.dart';
+import '../features/sync/presentation/health_sync_controller.dart';
 import '../l10n/app_localizations.dart';
+import 'account_links.dart';
 import 'app_theme.dart';
 import 'locale_provider.dart';
+import '../features/telemetry/presentation/telemetry_providers.dart';
 import 'router.dart';
 
 class FormaApp extends ConsumerWidget {
@@ -18,6 +26,17 @@ class FormaApp extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     // Reminderele pentru poze se refac la pornire, la o sesiune nouă și la fiecare schimbare din plan.
     ref.watch(photoReminderSyncProvider);
+    // Antrenamentele din calendarul telefonului (doar dacă sincronizarea e pornită).
+    ref.watch(calendarAutoSyncProvider);
+    ref.watch(accountBindingWatchProvider);
+    ref.watch(pendingConfirmationWatchProvider);
+    ref.watch(healthAutoSyncProvider);
+    // Catalogul nou de pe server, pentru pornirea următoare.
+    ref.watch(catalogRefreshProvider);
+    // Linkurile din emailurile contului (parolă uitată, linkuri expirate).
+    ref.watch(accountLinkNavigationProvider);
+    // Statistici anonime și rapoarte de erori, doar cu acord (pasul 15).
+    ref.watch(telemetryRunnerProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
@@ -27,10 +46,11 @@ class FormaApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: router,
       // Stilul de text implicit și paleta deschisă pentru tot arborele (fără Scaffold/Material).
+      // Peste tot, „Actualizează aplicația” când versiunea e sub minimul de pe server.
       builder: (context, child) => AppPaletteScope.light(
         child: DefaultTextStyle(
           style: AppTypography.body.withColor(AppColors.ink),
-          child: child ?? const SizedBox.shrink(),
+          child: AppUpdateGate(child: child ?? const SizedBox.shrink()),
         ),
       ),
     );

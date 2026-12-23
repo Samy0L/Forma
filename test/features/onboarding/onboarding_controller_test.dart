@@ -100,6 +100,12 @@ void main() {
         EquipmentType.adjustableDumbbells,
         EquipmentType.adjustableBench,
         EquipmentType.exerciseBike,
+        EquipmentType.powerRack,
+        EquipmentType.wallCable,
+        EquipmentType.romanChair,
+        EquipmentType.benchLegAttachment,
+        EquipmentType.abWheel,
+        EquipmentType.resistanceBands,
       });
       notifier().setActiveProfile(EquipmentProfileKind.gym);
       expect(state().items, hasLength(6));

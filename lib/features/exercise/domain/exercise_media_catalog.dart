@@ -94,5 +94,19 @@ abstract final class ExerciseMediaCatalog {
     _simple(ExerciseId.hipFlexorStretch, ExercisePosition.kneeling, CueText.stretchNoPain, CueText.breatheSteady),
     _simple(ExerciseId.thoracicRotation, ExercisePosition.allFours, CueText.slowAndSmooth, CueText.breatheSteady),
     _simple(ExerciseId.hamstringStretch, ExercisePosition.seated, CueText.backStraight, CueText.stretchNoPain),
+    // Pasul 14E: exercițiile din prompturile pentru clipuri.
+    _simple(ExerciseId.barbellBenchPress, ExercisePosition.lying, CueText.exhaleOnPush, CueText.controlDown),
+    _simple(ExerciseId.barbellOverheadPress, ExercisePosition.standing, CueText.coreTight, CueText.controlDown),
+    _simple(ExerciseId.cableKneelingPulldown, ExercisePosition.onKnees, CueText.pullElbows, CueText.shouldersDown),
+    _simple(ExerciseId.bandAssistedPullUp, ExercisePosition.hanging, CueText.pullElbows, CueText.controlDown),
+    _simple(ExerciseId.barbellBackSquat, ExercisePosition.standing, CueText.chestUp, CueText.kneesOverToes),
+    _simple(ExerciseId.barbellHipThrust, ExercisePosition.benchSupported, CueText.squeezeGlutes, CueText.controlDown),
+    _simple(ExerciseId.backExtension45, ExercisePosition.benchSupported, CueText.squeezeGlutes, CueText.backStraight),
+    _simple(ExerciseId.legExtensionBench, ExercisePosition.seated, CueText.pauseAtTop, CueText.controlDown),
+    _simple(ExerciseId.legCurlBenchLying, ExercisePosition.faceDown, CueText.hipsLevel, CueText.controlDown),
+    _simple(ExerciseId.cableGluteKickback, ExercisePosition.standing, CueText.squeezeGlutes, CueText.backStraight),
+    _simple(ExerciseId.ezBarSkullCrusher, ExercisePosition.lying, CueText.elbowsStill, CueText.controlDown),
+    _simple(ExerciseId.cableKneelingCrunch, ExercisePosition.onKnees, CueText.coreTight, CueText.slowAndSmooth),
+    _simple(ExerciseId.abWheelRolloutKneeling, ExercisePosition.onKnees, CueText.coreTight, CueText.lowerBackDown),
   ];
 }

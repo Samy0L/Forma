@@ -61,23 +61,23 @@ void main() {
     await tapVisible(tester, find.text('Gata'));
     expect(_path(c), AppRoutes.progress);
 
-    // Comunitate: anul nașterii, locația aproximativă, apoi partajarea cere regulile.
+    // Comunitate: anul nașterii, grupul localității, apoi partajarea cere regulile.
     await _tab(tester, 'Comunitate');
     await _tap(tester, find.text('Alege anul'));
     await tester.scrollUntilVisible(find.text('1995'), 200, scrollable: find.byType(Scrollable).last);
     await _tap(tester, find.text('1995'));
     await _tap(tester, find.text('Continuă'));
-    await tapVisible(tester, find.text('Folosește locația aproximativă'));
-    expect(find.textContaining('Cluj-Napoca · Mărăști', findRichText: true), findsOneWidget);
+    await tapVisible(tester, find.text('Intră în grup'));
+    expect(find.textContaining('Cluj-Napoca  · 128 de membri', findRichText: true), findsOneWidget);
 
     await _tap(tester, find.bySemanticsLabel('Atașează'));
     expect(find.text('Ai terminat Corp întreg A'), findsOneWidget);
-    await _tap(tester, find.text('Partajează în Mărăști'));
+    await _tap(tester, find.text('Partajează în Cluj-Napoca'));
     expect(find.text('Înainte de primul mesaj, citește regulile și acceptă-le.'), findsOneWidget);
     await _tap(tester, find.text('Accept regulile'));
     expect(c.read(communitySettingsProvider).rulesAccepted, CommunityRules.version);
     expect(find.text('Ai terminat Corp întreg A'), findsOneWidget);
     expect(find.text('Bravo · 0'), findsOneWidget);
-    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast16);
+    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast18);
   });
 }

@@ -11,6 +11,8 @@ sealed class WorkoutLaunch {
   ///   aceeași sesiune a fost lăsată deschisă azi (butonul X), o continuă; altfel pornește una nouă
   ///   (cea rămasă deschisă se încheie la pornire).
   /// - Fără [day] („Continuă antrenamentul”): antrenamentul deschis.
+  /// - Cu [extra] (AntrenamentInPlus → „Începe”): sesiunea în plus; dacă a fost lăsată deschisă
+  ///   azi, o continuă.
   ///
   /// [start] e exercițiul arătat în Exercițiu (index în sesiune).
   static WorkoutLaunch resolve({
@@ -18,9 +20,15 @@ sealed class WorkoutLaunch {
     required WorkoutHistory history,
     required DateTime now,
     Weekday? day,
+    PlannedSession? extra,
     int? start,
   }) {
     final open = history.open;
+    if (extra != null) {
+      if (extra.exercises.isEmpty) return const NoWorkout();
+      if (open != null && open.isExtra && dateOnly(open.startedAt) == dateOnly(now)) return ResumeWorkout(open);
+      return StartWorkout(extra);
+    }
     if (day == null) return open == null ? const NoWorkout() : ResumeWorkout(open, goTo: start);
 
     PlannedSession? session;

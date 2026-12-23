@@ -4,8 +4,8 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/community.dart';
+import '../domain/community_notices.dart';
 import '../domain/community_settings.dart';
-import '../domain/zone_code.dart';
 import 'community_l10n.dart';
 
 const double _pickerRowHeight = 52;
@@ -40,35 +40,6 @@ Future<int?> showBirthYearPicker(BuildContext context, {required List<int> years
                       selected: year == current,
                       trailing: year == current ? _check(context) : null,
                       onTap: () => Navigator.of(context).pop(year),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-
-/// „Aleg orașul”: zonele care au comunitate.
-Future<CommunityZone?> showCityPicker(BuildContext context, {required List<CommunityZone> zones, ZoneCode? current}) =>
-    showAppBottomSheet<CommunityZone>(
-      context: context,
-      builder: (context) {
-        final l10n = AppLocalizations.of(context);
-        return AppBottomSheet(
-          title: l10n.communityCityPickerTitle,
-          child: Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.only(top: AppSpacing.s16),
-              child: ListCard(
-                children: [
-                  for (final zone in zones)
-                    ListRow(
-                      title: zoneName(l10n, zone),
-                      subtitle: l10n.communityMemberCount(zone.members),
-                      selected: zone.code == current,
-                      trailing: zone.code == current ? _check(context) : null,
-                      onTap: () => Navigator.of(context).pop(zone),
                     ),
                 ],
               ),
@@ -113,17 +84,21 @@ Future<bool> showRulesSheet(BuildContext context, {bool accept = false}) async =
     false;
 
 /// Ce s-a ales în foaia ⓘ.
-enum CommunityInfoAction { changeZone, rules, blocked, stopLocation }
+enum CommunityInfoAction { changeLocality, rules, blocked, moderation }
 
-/// ⓘ: zona (și schimbarea ei), regulile, persoanele blocate, „Oprește locația”.
+/// ⓘ: localitatea (cu „Schimbă”, doar cu cont), regulile, persoanele blocate și, doar pentru
+/// moderatorii locali, „Moderare” cu numărul mesajelor de verificat.
 Future<CommunityInfoAction?> showCommunityInfo(
   BuildContext context, {
   required CommunityZone zone,
   required CommunitySettings settings,
+  required bool canChangeLocality,
+  int? moderationOpen,
 }) => showAppBottomSheet<CommunityInfoAction>(
   context: context,
   builder: (context) {
     final l10n = AppLocalizations.of(context);
+    final p = context.palette;
     final blocked = settings.blocked;
     void pick(CommunityInfoAction action) => Navigator.of(context).pop(action);
     return AppBottomSheet(
@@ -131,50 +106,42 @@ Future<CommunityInfoAction?> showCommunityInfo(
       child: Flexible(
         child: SingleChildScrollView(
           padding: const EdgeInsets.only(top: AppSpacing.s16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: ListCard(
             children: [
-              ListCard(
-                children: [
-                  ListRow(
-                    leading: const ListRowIcon(AppIcons.mapPin),
-                    title: zoneName(l10n, zone),
-                    subtitle: settings.zoneSource == ZoneSource.location
-                        ? l10n.communityZoneFromLocation
-                        : l10n.communityZoneChosen,
-                  ),
-                  ListRow(
-                    title: l10n.communityChangeZone,
-                    trailing: _chevron(context),
-                    onTap: () => pick(CommunityInfoAction.changeZone),
-                  ),
-                  ListRow(
-                    title: l10n.communityRulesTitle,
-                    trailing: _chevron(context),
-                    onTap: () => pick(CommunityInfoAction.rules),
-                  ),
-                  ListRow(
-                    title: l10n.communityBlockedPeople,
-                    subtitle: blocked.isEmpty ? l10n.communityBlockedNone : blocked.map((b) => b.name).join(', '),
-                    trailing: _chevron(context),
-                    onTap: () => pick(CommunityInfoAction.blocked),
-                  ),
-                ],
+              ListRow(
+                leading: const ListRowIcon(AppIcons.mapPin),
+                title: l10n.communityLocalityRow(zoneName(l10n, zone)),
+                subtitle: l10n.communityMemberCount(zone.members),
+                trailing: canChangeLocality
+                    ? Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(l10n.communityChange, style: AppTypography.small.withColor(p.text2)),
+                          const SizedBox(width: AppSpacing.s4),
+                          _chevron(context),
+                        ],
+                      )
+                    : null,
+                onTap: canChangeLocality ? () => pick(CommunityInfoAction.changeLocality) : null,
               ),
-              if (settings.zoneSource == ZoneSource.location) ...[
-                const SizedBox(height: AppSpacing.s12),
-                ListCard(
-                  children: [
-                    ListRow(
-                      title: l10n.communityStopLocation,
-                      subtitle: l10n.communityStopLocationDetail,
-                      subtitleMaxLines: 2,
-                      height: 64,
-                      onTap: () => pick(CommunityInfoAction.stopLocation),
-                    ),
-                  ],
+              ListRow(
+                title: l10n.communityRulesTitle,
+                trailing: _chevron(context),
+                onTap: () => pick(CommunityInfoAction.rules),
+              ),
+              ListRow(
+                title: l10n.communityBlockedPeople,
+                subtitle: blocked.isEmpty ? l10n.communityBlockedNone : blocked.map((b) => b.name).join(', '),
+                trailing: _chevron(context),
+                onTap: () => pick(CommunityInfoAction.blocked),
+              ),
+              if (moderationOpen != null)
+                ListRow(
+                  title: l10n.moderationRow,
+                  subtitle: l10n.moderationRowCount(moderationOpen),
+                  trailing: _chevron(context),
+                  onTap: () => pick(CommunityInfoAction.moderation),
                 ),
-              ],
             ],
           ),
         ),
@@ -370,6 +337,21 @@ Future<bool> showShareWorkoutSheet(
     ) ??
     false;
 
+/// „Ce înseamnă?”, sub mesajul tău ascuns: un moderator îl verifică; dacă respectă regulile,
+/// devine vizibil pentru toți.
+Future<void> showHiddenExplained(BuildContext context) => showAppBottomSheet<void>(
+  context: context,
+  builder: (context) {
+    final l10n = AppLocalizations.of(context);
+    return AppBottomSheet(
+      title: l10n.communityHiddenTitle,
+      subtitle: l10n.communityHiddenBody,
+      footer: PrimaryButton.centered(label: l10n.communityResetOk, onPressed: () => Navigator.of(context).pop()),
+      child: const SizedBox.shrink(),
+    );
+  },
+);
+
 /// O dată, după ce `community.json` s-a resetat.
 Future<void> showCommunityResetNotice(BuildContext context) => showAppBottomSheet<void>(
   context: context,
@@ -379,6 +361,20 @@ Future<void> showCommunityResetNotice(BuildContext context) => showAppBottomShee
       title: l10n.communityResetTitle,
       subtitle: l10n.communityResetBody,
       footer: PrimaryButton.centered(label: l10n.communityResetOk, onPressed: () => Navigator.of(context).pop()),
+      child: const SizedBox.shrink(),
+    );
+  },
+);
+
+/// Anunțul întreg, de pe bannerul de deasupra chatului.
+Future<void> showAnnouncement(BuildContext context, CommunityAnnouncement announcement) => showAppBottomSheet<void>(
+  context: context,
+  builder: (context) {
+    final l10n = AppLocalizations.of(context);
+    return AppBottomSheet(
+      title: announcement.title,
+      subtitle: announcement.body,
+      footer: PrimaryButton.centered(label: l10n.communityAnnouncementOk, onPressed: () => Navigator.of(context).pop()),
       child: const SizedBox.shrink(),
     );
   },

@@ -52,6 +52,30 @@ dependencies:
   # Pozele private: micșorate (latura lungă ≤ 1600 px, JPEG ~85%) și fără EXIF (poate conține
   # locația GPS) înainte de criptare. Rulează într-un isolate.
   image: ^4.13.1
+  # Serverul (Etapa 5, Supabase în UE): conturi, Comunitate, catalog. Opțional: fără
+  # `env/<mediu>.json` aplicația merge doar pe telefon. Sesiunea stă în seif, nu în
+  # SharedPreferences (vezi lib/core/backend/).
+  supabase_flutter: ^2.18.5
+  # Versiunea instalată, comparată cu versiunea minimă de pe server (actualizarea forțată).
+  package_info_plus: ^10.2.2
+  # Antrenamentele în calendarul telefonului (Etapa 5): adaugă, mută și șterge doar evenimentele
+  # Forma; citește doar orele ocupate, cu bifa separată. Ales în locul lui device_calendar
+  # (neîntreținut din 2024). Folosit doar prin CalendarGateway (lib/features/calendar/data/).
+  device_calendar_plus: ^0.12.0
+  # Termenii și Politica în browser și aplicația Mail pe iPhone („Deschide aplicația de email”).
+  # Pachet oficial (flutter.dev); venea deja cu supabase_flutter.
+  url_launcher: ^6.3.3
+  file_picker: ^13.6.3
+  # Clipurile exercițiilor (Etapa 5, pasul 14): MP4 scurte, în buclă, fără sunet, descărcate de pe
+  # server. Pachet oficial (flutter.dev). Folosit doar în VideoClipAnimation.
+  video_player: ^2.14.1
+  # Statistici anonime (Etapa 5, pasul 15): PostHog Cloud UE, pachetul oficial al firmei PostHog.
+  # Pornește doar cu acordul „Statistici anonime”; fără captură automată, profiluri sau GeoIP.
+  # Folosit doar prin AnalyticsClient (lib/features/telemetry/data/).
+  posthog_flutter: ^6.7.0
+  # Rapoartele de erori (pasul 15): Sentry cu datele în UE, pachetul oficial al firmei Sentry.
+  # Sub același acord; fără date personale (filtrele din lib/features/telemetry/).
+  sentry_flutter: ^10.9.0
 
 dev_dependencies:
   flutter_test:
@@ -61,6 +85,11 @@ dev_dependencies:
 flutter:
   uses-material-design: false
   generate: true
+
+  # Localitățile cu coordonate, pentru „Folosește locația aproximativă” (doar pe telefon).
+  # Făcut de tool/siruta/add_coordinates.py: SIRUTA (INS, CC BY 4.0) și Wikidata (CC0).
+  assets:
+    - assets/data/localities.tsv
 
   # Fonturi variabile (Google Fonts, licență OFL — vezi assets/fonts/OFL-*.txt).
   # Greutatea și lățimea se setează prin FontVariation în AppTypography.

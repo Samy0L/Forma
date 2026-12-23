@@ -2,10 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/domain/community.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
-import 'package:forma/features/community/domain/zone_code.dart';
 
 void main() {
-  final marasti = ZoneCode.parse('u82f1');
   final designChat = CommunityTestData.seed(CommunityTestData.designGroupId, DateTime(2026, 12, 20, 10));
   List<String> ids(List<ChatItem> items) => [for (final i in items) i.id];
 
@@ -20,12 +18,28 @@ void main() {
     });
 
     test('doar cu anul contează vârsta cea mai mică posibilă', () {
-      expect(AgeCheck.fromBirthYear(2009, today), AgeAnswer.atLeast16);
-      expect(AgeCheck.fromBirthYear(1990, today), AgeAnswer.atLeast16);
+      expect(AgeCheck.fromBirthYear(2009, today), AgeAnswer.from16to17);
+      expect(AgeCheck.fromBirthYear(2008, today), AgeAnswer.from16to17);
+      // Născut în 2007: poate avea încă 18 ani abia împliniți, dar nu mai puțin.
+      expect(AgeCheck.fromBirthYear(2007, today), AgeAnswer.atLeast18);
+      expect(AgeCheck.fromBirthYear(1990, today), AgeAnswer.atLeast18);
       // Născut în 2010: poate avea încă 15 ani (dacă e născut pe 31 decembrie).
       expect(AgeCheck.fromBirthYear(2010, today), AgeAnswer.under16);
-      expect(AgeCheck.fromBirthYear(2010, DateTime(2027, 1, 1)), AgeAnswer.atLeast16);
+      expect(AgeCheck.fromBirthYear(2010, DateTime(2027, 1, 1)), AgeAnswer.from16to17);
+      expect(AgeCheck.fromBirthYear(2008, DateTime(2027, 1, 1)), AgeAnswer.atLeast18);
       expect(AgeCheck.fromBirthYear(2026, today), AgeAnswer.under16);
+    });
+
+    test('Comunitatea e deschisă de la 16 ani, în ambele categorii', () {
+      expect(AgeAnswer.unanswered.allowsCommunity, isFalse);
+      expect(AgeAnswer.under16.allowsCommunity, isFalse);
+      expect(AgeAnswer.from16to17.allowsCommunity, isTrue);
+      expect(AgeAnswer.atLeast18.allowsCommunity, isTrue);
+      for (final answer in AgeAnswer.values) {
+        expect(AgeAnswer.fromGroup(answer.group), answer);
+      }
+      expect(const CommunitySettings(age: AgeAnswer.from16to17).step, CommunityStep.intro);
+      expect(const CommunitySettings(age: AgeAnswer.from16to17).acceptRules().canPost, isTrue);
     });
   });
 
@@ -44,7 +58,7 @@ void main() {
 
     test('cu 16+ sau fără răspuns nu e nimic de corectat', () {
       expect(CommunitySettings.initial.canCorrectAge, isFalse);
-      expect(CommunitySettings.initial.withAge(AgeAnswer.atLeast16).canCorrectAge, isFalse);
+      expect(CommunitySettings.initial.withAge(AgeAnswer.atLeast18).canCorrectAge, isFalse);
     });
   });
 
@@ -62,49 +76,30 @@ void main() {
       expect(s.canPost, isFalse);
     });
 
-    test('sub 16 ani: tabul rămâne închis, chiar cu zonă și reguli acceptate', () {
-      final s = CommunitySettings.initial.withZone(marasti, ZoneSource.manual).acceptRules().withAge(AgeAnswer.under16);
+    test('sub 16 ani: tabul rămâne închis, chiar după „Intră în grup” și reguli acceptate', () {
+      final s = CommunitySettings.initial.join().acceptRules().withAge(AgeAnswer.under16);
       expect(s.step, CommunityStep.closed);
       expect(s.canPost, isFalse);
     });
 
-    test('16+: urmează zona, apoi chatul', () {
-      final adult = CommunitySettings.initial.withAge(AgeAnswer.atLeast16);
-      expect(adult.step, CommunityStep.zone);
-      expect(adult.withZone(marasti, ZoneSource.location).step, CommunityStep.chat);
+    test('16+: urmează o dată grupul localității, apoi chatul', () {
+      final adult = CommunitySettings.initial.withAge(AgeAnswer.atLeast18);
+      expect(adult.step, CommunityStep.intro);
+      expect(adult.join().step, CommunityStep.chat);
     });
   });
 
   group('regulile', () {
     test('se scrie doar după acceptarea regulilor', () {
-      final s = CommunitySettings.initial.withAge(AgeAnswer.atLeast16).withZone(marasti, ZoneSource.location);
+      final s = CommunitySettings.initial.withAge(AgeAnswer.atLeast18).join();
       expect(s.canPost, isFalse);
       expect(s.acceptRules().canPost, isTrue);
       expect(s.acceptRules().rulesAccepted, CommunityRules.version);
     });
 
     test('regulile acceptate într-o versiune mai veche trebuie acceptate din nou', () {
-      const s = CommunitySettings(age: AgeAnswer.atLeast16, rulesAccepted: CommunityRules.version - 1);
+      const s = CommunitySettings(age: AgeAnswer.atLeast18, rulesAccepted: CommunityRules.version - 1);
       expect(s.canPost, isFalse);
-    });
-  });
-
-  group('zona', () {
-    test('„Oprește locația” uită zona și sursa ei; vârsta și regulile rămân', () {
-      final s = CommunitySettings.initial
-          .withAge(AgeAnswer.atLeast16)
-          .withZone(marasti, ZoneSource.location)
-          .acceptRules()
-          .withoutZone();
-      expect(s.zone, isNull);
-      expect(s.zoneSource, isNull);
-      expect(s.step, CommunityStep.zone);
-      expect(s.canPost, isTrue);
-    });
-
-    test('zona aleasă manual își păstrează sursa', () {
-      final s = CommunitySettings.initial.withZone(marasti, ZoneSource.manual);
-      expect(s.zoneSource, ZoneSource.manual);
     });
   });
 
@@ -177,6 +172,36 @@ void main() {
 
     test('emoji-urile contează câte un caracter', () {
       expect(ChatText.normalize('💪' * ChatText.maxLength), isNotNull);
+    });
+  });
+
+  group('mesaje noi (punctul de pe tab)', () {
+    final noon = DateTime.utc(2026, 12, 18, 12);
+
+    test('fără mesaje de la alții nu e nimic nou; primul mesaj e nou', () {
+      expect(CommunitySettings.initial.hasUnread(null), isFalse);
+      expect(CommunitySettings.initial.hasUnread(noon), isTrue);
+    });
+
+    test('văzut până la o oră: doar unul mai nou e nou', () {
+      final seen = CommunitySettings.initial.markSeen(noon);
+      expect(seen.lastSeen, noon);
+      expect(seen.hasUnread(noon), isFalse);
+      expect(seen.hasUnread(noon.subtract(const Duration(minutes: 1))), isFalse);
+      expect(seen.hasUnread(noon.add(const Duration(seconds: 1))), isTrue);
+    });
+
+    test('ora văzută nu se dă înapoi și se ține în UTC', () {
+      final seen = CommunitySettings.initial.markSeen(noon);
+      expect(seen.markSeen(noon.subtract(const Duration(hours: 1))), same(seen));
+      final local = DateTime(2026, 12, 18, 15);
+      expect(seen.markSeen(local).lastSeen!.isUtc, isTrue);
+      expect(seen.markSeen(local).lastSeen, local.toUtc());
+    });
+
+    test('ora văzută contează la egalitate', () {
+      expect(CommunitySettings.initial.markSeen(noon), isNot(CommunitySettings.initial));
+      expect(CommunitySettings.initial.markSeen(noon), CommunitySettings.initial.markSeen(noon));
     });
   });
 

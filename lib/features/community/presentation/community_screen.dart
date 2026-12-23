@@ -3,20 +3,31 @@ import 'dart:async';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
-import '../../../core/device/approximate_location.dart';
+import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/domain/account_models.dart';
+import '../../account/presentation/account_providers.dart';
+import '../../account/presentation/account_widgets.dart';
+import '../../account/presentation/locality_change.dart';
+import '../../account/presentation/pending_confirmation.dart';
+import '../domain/community.dart';
+import '../domain/community_notices.dart';
 import '../domain/community_settings.dart';
 import 'community_chat_view.dart';
 import 'community_l10n.dart';
 import 'community_providers.dart';
 import 'community_sheets.dart';
+import 'group_request_view.dart';
 
-/// Tabul Comunitate: anul nașterii, apoi zona (cu explicația și regulile), apoi chatul grupului.
-/// Cu răspunsul „sub 16”, tabul rămâne închis; restul aplicației merge normal.
+/// Tabul Comunitate: anul nașterii, apoi grupul localității din profil (cu explicația și regulile,
+/// o singură dată), apoi chatul. Cu răspunsul „sub 16”, tabul rămâne închis; restul aplicației
+/// merge normal.
 class CommunityScreen extends ConsumerStatefulWidget {
   const CommunityScreen({super.key});
 
@@ -25,6 +36,9 @@ class CommunityScreen extends ConsumerStatefulWidget {
 }
 
 class _CommunityScreenState extends ConsumerState<CommunityScreen> {
+  /// O singură foaie deodată: anunțul resetării sau răspunsul la cererea de grup.
+  bool _sheetOpen = false;
+
   @override
   void initState() {
     super.initState();
@@ -32,36 +46,225 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_showResetNotice()));
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // `TickerMode` se schimbă când tabul devine vizibil: atunci se arată un răspuns nevăzut, iar o
+    // suspendare (care se poate termina sau poate fi ridicată) se verifică din nou.
+    if (TickerMode.valuesOf(context).enabled) {
+      _scheduleGroupAnswer();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && ref.read(communitySuspensionProvider).value != null) ref.invalidate(communitySuspensionProvider);
+      });
+    }
+  }
+
   Future<void> _showResetNotice() async {
-    if (!mounted || !ref.read(communitySettingsProvider).resetNotice) return;
-    await showCommunityResetNotice(context);
-    await ref.read(communitySettingsProvider.notifier).dismissResetNotice();
+    if (!mounted || _sheetOpen || !ref.read(communitySettingsProvider).resetNotice) return;
+    _sheetOpen = true;
+    try {
+      await showCommunityResetNotice(context);
+      await ref.read(communitySettingsProvider.notifier).dismissResetNotice();
+    } finally {
+      _sheetOpen = false;
+    }
+    _scheduleGroupAnswer();
+  }
+
+  void _scheduleGroupAnswer() => WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_showGroupAnswer()));
+
+  /// Răspunsul adminului la cererea de grup, o dată, cât timp tabul e vizibil; după închidere,
+  /// serverul îl ține minte ca văzut (și dispare punctul de pe tab).
+  Future<void> _showGroupAnswer() async {
+    if (!mounted || _sheetOpen || !TickerMode.valuesOf(context).enabled) return;
+    final answer = ref.read(groupRequestProvider).value?.unseenAnswer;
+    if (answer == null) return;
+    _sheetOpen = true;
+    var shown = false;
+    try {
+      // Numele zonei (cu sectorul) vine cu zona; dacă ea nu se încarcă, numele localității din profil.
+      CommunityZone? zone;
+      try {
+        zone = await ref.read(communityZoneProvider.future);
+      } on Object {
+        zone = null;
+      }
+      if (!mounted || !TickerMode.valuesOf(context).enabled) return;
+      final area = zone != null
+          ? zoneName(AppLocalizations.of(context), zone)
+          : ref.read(accountProfileProvider).value?.locality.name;
+      if (area == null) return;
+      shown = true;
+      await showGroupAnswer(context, area: area, answer: answer);
+    } finally {
+      _sheetOpen = false;
+    }
+    if (shown) await ref.read(groupRequestActionsProvider).markSeen();
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(groupRequestProvider.select((state) => state.value?.unseenAnswer), (_, answer) {
+      if (answer != null) _scheduleGroupAnswer();
+    });
+    // După suspendare, zona (până atunci goală) se ia din nou de pe server.
+    ref.listen(communitySuspensionProvider.select((state) => state.value != null), (was, suspended) {
+      if (was == true && !suspended) ref.invalidate(communityZoneProvider);
+    });
+    // Cu server, comunitatea cere un cont confirmat (planul și antrenamentele merg și fără).
+    final confirmed = ref.watch(accountUserProvider.select((user) => user.value?.emailConfirmed ?? false));
+    if (ref.watch(accountsAvailableProvider) && !confirmed) return const CommunityAccountView();
     final step = ref.watch(communitySettingsProvider.select((s) => s.step));
+    // Un cont suspendat de admin nu vede grupurile (serverul nu i le mai dă).
+    if (step == CommunityStep.intro || step == CommunityStep.chat) {
+      final suspension = ref.watch(communitySuspensionProvider).value;
+      if (suspension != null) return CommunitySuspendedView(suspension: suspension);
+    }
     return switch (step) {
       CommunityStep.age => const CommunityAgeView(),
       CommunityStep.closed => const CommunityClosedView(),
-      CommunityStep.zone => const CommunityZoneView(),
-      CommunityStep.chat => const _ChatOrZone(),
+      CommunityStep.intro => const CommunityIntroView(),
+      CommunityStep.chat => const _ChatOrIntro(),
     };
   }
 }
 
-/// Chatul zonei salvate; dacă zona nu mai are comunitate (ex. date de test schimbate), alegerea zonei.
-class _ChatOrZone extends ConsumerWidget {
-  const _ChatOrZone();
+/// Fără cont (sau cu emailul încă neconfirmat): de ce e nevoie de cont și drumul spre el.
+class CommunityAccountView extends ConsumerWidget {
+  const CommunityAccountView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final zone = ref.watch(communityZoneProvider);
-    return switch (zone) {
-      AsyncData(value: final zone?) => CommunityChatView(zone: zone),
-      AsyncData() || AsyncError() => const CommunityZoneView(noGroup: true),
-      _ => ColoredBox(color: context.palette.background),
-    };
+    final l10n = AppLocalizations.of(context);
+    final pending = ref.watch(awaitingConfirmationProvider) ? ref.watch(pendingConfirmationProvider)?.email : null;
+    final expired = pendingConfirmationExpired(ref);
+    return ScreenLayout(
+      horizontalPadding: AppSpacing.pageTabs,
+      footer: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (pending != null && expired)
+            PrimaryButton.centered(
+              label: l10n.confirmExpiredRecreate,
+              onPressed: () async {
+                await forgetExpiredAccount(ref);
+                if (context.mounted) unawaited(context.push(AppRoutes.accountSignUp));
+              },
+            )
+          else if (pending != null)
+            PrimaryButton.centered(
+              label: l10n.confirmEmailBanner,
+              onPressed: () => context.push(AppRoutes.accountConfirm),
+            )
+          else
+            PrimaryButton.centered(
+              label: l10n.welcomeCreateAccount,
+              onPressed: () => context.push(AppRoutes.accountSignUp),
+            ),
+          const SizedBox(height: AppSpacing.s8),
+          SecondaryButton(
+            label: l10n.welcomeHaveAccount,
+            variant: SecondaryButtonVariant.subtle,
+            onPressed: () => context.push(AppRoutes.accountSignIn),
+          ),
+        ],
+      ),
+      children: [
+        ScreenTitle(
+          title: l10n.tabCommunity,
+          lead: switch (pending) {
+            final email? when expired => l10n.communityAccountExpiredLead(email),
+            final email? => l10n.communityAccountPendingLead(email),
+            null => l10n.communityAccountLead,
+          },
+        ),
+      ],
+    );
+  }
+}
+
+/// Chatul grupurilor zonei; dacă zona nu (mai) are grupuri, cererea de grup.
+class _ChatOrIntro extends ConsumerWidget {
+  const _ChatOrIntro();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => _zoneView(
+    context,
+    ref.watch(communityZoneProvider),
+    (zone) => zone.groups.isEmpty ? const CommunityIntroView() : CommunityChatView(zone: zone),
+  );
+}
+
+/// Ce arată tabul după starea comunității: în timpul unei reîncărcări rămâne zona de dinainte; o
+/// eroare (și cât timp Riverpod reîncearcă singur) sau lipsa accesului dau „Încearcă din nou”.
+Widget _zoneView(BuildContext context, AsyncValue<CommunityZone?> zone, Widget Function(CommunityZone zone) view) {
+  if (zone.hasValue) {
+    final value = zone.value;
+    return value == null ? const _NoAccessView() : view(value);
+  }
+  if (zone.hasError) return const CommunityLoadFailedView();
+  return ColoredBox(color: context.palette.background);
+}
+
+/// Serverul nu dă zona: întâi se vede dacă e o suspendare, apoi „Încearcă din nou”.
+class _NoAccessView extends ConsumerWidget {
+  const _NoAccessView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final suspension = ref.watch(communitySuspensionProvider);
+    if (suspension.value case final value?) return CommunitySuspendedView(suspension: value);
+    if (suspension.isLoading && !suspension.hasValue) return ColoredBox(color: context.palette.background);
+    return const CommunityLoadFailedView();
+  }
+}
+
+/// Grupul nu s-a putut încărca (fără internet sau fără acces): mesajul și „Încearcă din nou”.
+class CommunityLoadFailedView extends ConsumerWidget {
+  const CommunityLoadFailedView({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return ScreenLayout(
+      horizontalPadding: AppSpacing.pageTabs,
+      footer: PrimaryButton(
+        label: l10n.accountRetry,
+        onPressed: () => ref
+          ..invalidate(communityZoneProvider)
+          ..invalidate(communitySuspensionProvider),
+      ),
+      children: [ScreenTitle(title: l10n.tabCommunity, lead: l10n.communityLoadFailed)],
+    );
+  }
+}
+
+/// Contul e suspendat în Comunitate (din panoul de administrare): până când (sau definitiv) și de
+/// ce. Fără design propriu: din componentele existente. Restul aplicației merge.
+class CommunitySuspendedView extends StatelessWidget {
+  const CommunitySuspendedView({super.key, required this.suspension});
+
+  final CommunitySuspension suspension;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final endsAt = suspension.endsAt?.toLocal();
+    final lead = endsAt == null
+        ? l10n.communitySuspendedPermanentLead
+        : l10n.communitySuspendedLead(
+            '${DateFormat.yMMMMd(l10n.localeName).format(endsAt)}, ${DateFormat.Hm(l10n.localeName).format(endsAt)}',
+          );
+    return ScreenLayout(
+      horizontalPadding: AppSpacing.pageTabs,
+      children: [
+        ScreenTitle(title: l10n.tabCommunity, lead: lead),
+        const SizedBox(height: AppSpacing.s20),
+        DarkInfoCard(icon: AppIcons.shield, title: l10n.communitySuspendedReason, lines: [suspension.reason]),
+        const SizedBox(height: AppSpacing.s16),
+        InlineNote(icon: AppIcons.info, style: InlineNoteStyle.body, text: l10n.communitySuspendedRest),
+      ],
+    );
   }
 }
 
@@ -75,6 +278,8 @@ class CommunityAgeView extends ConsumerStatefulWidget {
 
 class _CommunityAgeViewState extends ConsumerState<CommunityAgeView> {
   int? _year;
+  bool _saving = false;
+  AccountFailure? _failure;
 
   Future<void> _pick() async {
     final years = AgeCheck.birthYears(ref.read(clockProvider)());
@@ -82,18 +287,53 @@ class _CommunityAgeViewState extends ConsumerState<CommunityAgeView> {
     if (picked != null && mounted) setState(() => _year = picked);
   }
 
+  /// Cu cont, răspunsul se salvează în profil; fără internet rămâne pe ecran, cu eroarea.
+  Future<void> _continue(int year) async {
+    setState(() {
+      _saving = true;
+      _failure = null;
+    });
+    AccountFailure? failure;
+    try {
+      await ref.read(communitySettingsProvider.notifier).answerBirthYear(year);
+    } on AccountException catch (e) {
+      failure = e.failure;
+    }
+    if (mounted) {
+      setState(() {
+        _saving = false;
+        _failure = failure;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final year = _year;
+    final failure = _failure;
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
-      footer: PrimaryButton(
-        label: l10n.actionContinue,
-        onPressed: year == null
-            ? null
-            : () => unawaited(ref.read(communitySettingsProvider.notifier).answerBirthYear(year)),
+      footer: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (failure != null) ...[
+            Semantics(
+              liveRegion: true,
+              child: InlineNote(
+                icon: AppIcons.alert,
+                style: InlineNoteStyle.body,
+                text: accountFailureText(l10n, failure),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.s16),
+          ],
+          PrimaryButton(
+            label: l10n.actionContinue,
+            onPressed: year == null || _saving ? null : () => unawaited(_continue(year)),
+          ),
+        ],
       ),
       children: [
         ScreenTitle(title: l10n.tabCommunity, lead: l10n.communityAgeLead),
@@ -131,106 +371,62 @@ class CommunityClosedView extends ConsumerWidget {
   }
 }
 
-enum _ZoneStatus { idle, locating, denied, blocked, serviceOff, failed, noGroup }
-
-/// Prima deschidere (după vârstă): ce e comunitatea, ce se folosește din locație, regulile,
-/// apoi „Folosește locația aproximativă” (abia atunci dialogul sistemului) sau „Aleg orașul”.
-class CommunityZoneView extends ConsumerStatefulWidget {
-  const CommunityZoneView({super.key, this.noGroup = false});
-
-  /// Zona salvată nu are (încă) o comunitate.
-  final bool noGroup;
+/// O singură dată, după vârstă: ce e comunitatea, grupul localității din profil, ce văd ceilalți,
+/// regulile, apoi „Intră în grup”. Zona vine de pe server, din localitatea profilului; locația
+/// telefonului nu se folosește. Fără grupuri în zonă: cererea de grup (`CerereGrup`).
+class CommunityIntroView extends ConsumerWidget {
+  const CommunityIntroView({super.key});
 
   @override
-  ConsumerState<CommunityZoneView> createState() => _CommunityZoneViewState();
+  Widget build(BuildContext context, WidgetRef ref) => _zoneView(
+    context,
+    ref.watch(communityZoneProvider),
+    (zone) => zone.groups.isEmpty ? GroupRequestView(zone: zone) : _CommunityIntro(zone: zone),
+  );
 }
 
-class _CommunityZoneViewState extends ConsumerState<CommunityZoneView> {
-  late _ZoneStatus _status = widget.noGroup ? _ZoneStatus.noGroup : _ZoneStatus.idle;
+class _CommunityIntro extends ConsumerWidget {
+  const _CommunityIntro({required this.zone});
 
-  void _set(_ZoneStatus status) {
-    if (mounted) setState(() => _status = status);
-  }
-
-  Future<void> _useLocation() async {
-    final location = ref.read(approximateLocationProvider);
-    final directory = ref.read(communityDirectoryProvider);
-    final settings = ref.read(communitySettingsProvider.notifier);
-    _set(_ZoneStatus.locating);
-    try {
-      var access = await location.check();
-      if (access == LocationAccess.askable) access = await location.request();
-      switch (access) {
-        case LocationAccess.blocked:
-          return _set(_ZoneStatus.blocked);
-        case LocationAccess.askable:
-          return _set(_ZoneStatus.denied);
-        case LocationAccess.granted:
-          break;
-      }
-      final code = await location.currentZone();
-      if (await directory.zoneFor(code) == null) return _set(_ZoneStatus.noGroup);
-      await settings.setZone(code, ZoneSource.location);
-    } on ZoneLookupException catch (e) {
-      _set(e.failure == ZoneLookupFailure.serviceOff ? _ZoneStatus.serviceOff : _ZoneStatus.failed);
-    } on Object catch (error, stack) {
-      FlutterError.reportError(
-        FlutterErrorDetails(exception: error, stack: stack, library: 'forma', context: ErrorDescription('zona')),
-      );
-      _set(_ZoneStatus.failed);
-    }
-  }
-
-  Future<void> _chooseCity() async {
-    final zones = await ref.read(communityDirectoryProvider).choices();
-    if (!mounted) return;
-    final zone = await showCityPicker(context, zones: zones);
-    if (zone != null) await ref.read(communitySettingsProvider.notifier).setZone(zone.code, ZoneSource.manual);
-  }
+  final CommunityZone zone;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
-    final locating = _status == _ZoneStatus.locating;
-    final message = switch (_status) {
-      _ZoneStatus.idle || _ZoneStatus.locating => null,
-      _ZoneStatus.denied || _ZoneStatus.blocked => l10n.communityLocationBlocked,
-      _ZoneStatus.serviceOff => l10n.communityLocationServiceOff,
-      _ZoneStatus.failed => l10n.communityLocationFailed,
-      _ZoneStatus.noGroup => l10n.communityNoGroupHere,
-    };
+    // Localitatea se schimbă doar în profilul de pe server.
+    final canChange = ref.watch(accountsAvailableProvider);
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
       footer: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (message != null) ...[
-            Semantics(
-              liveRegion: true,
-              child: InlineNote(icon: AppIcons.alert, style: InlineNoteStyle.body, text: message),
-            ),
-            const SizedBox(height: AppSpacing.s16),
-          ],
-          if (_status == _ZoneStatus.blocked) ...[
-            SecondaryButton(
-              label: l10n.cameraOpenSettings,
-              variant: SecondaryButtonVariant.subtle,
-              onPressed: () => unawaited(ref.read(approximateLocationProvider).openSettings()),
-            ),
-            const SizedBox(height: AppSpacing.s8),
-          ],
           PrimaryButton(
-            label: locating ? l10n.communityLocating : l10n.communityUseLocation,
-            icon: AppIcons.mapPin,
-            onPressed: locating ? null : () => unawaited(_useLocation()),
+            label: l10n.communityJoin,
+            onPressed: () => unawaited(ref.read(communitySettingsProvider.notifier).join()),
           ),
-          const SizedBox(height: AppSpacing.s8),
-          SecondaryButton(label: l10n.communityChooseCity, onPressed: locating ? null : () => unawaited(_chooseCity())),
+          if (canChange) ...[
+            const SizedBox(height: AppSpacing.s8),
+            SecondaryButton(
+              label: l10n.communityChangeLocality,
+              onPressed: () => unawaited(changeProfileLocality(context, ref)),
+            ),
+          ],
         ],
       ),
       children: [
         ScreenTitle(title: l10n.tabCommunity, lead: l10n.communityIntroLead),
+        const SizedBox(height: AppSpacing.s20),
+        SectionLabel(l10n.communityIntroGroup),
+        ListCard(
+          children: [
+            ListRow(
+              leading: const ListRowIcon(AppIcons.mapPin),
+              title: zoneName(l10n, zone),
+              subtitle: l10n.communityMemberCount(zone.members),
+            ),
+          ],
+        ),
         const SizedBox(height: AppSpacing.s20),
         InlineNote(icon: AppIcons.mapPin, style: InlineNoteStyle.body, text: l10n.communityPrivacyArea),
         const SizedBox(height: AppSpacing.s10),

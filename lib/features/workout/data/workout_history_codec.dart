@@ -17,6 +17,11 @@ abstract final class WorkoutHistoryCodec {
   static WorkoutHistory decode(JsonMap json) =>
       WorkoutHistory([for (final w in json.list('workouts')) _decodeWorkout(asObject(w))]);
 
+  /// Un singur antrenament (copia din cont, pasul 8 al Etapei 5).
+  static JsonMap encodeWorkout(WorkoutLog w) => _encodeWorkout(w);
+
+  static WorkoutLog decodeWorkout(JsonMap json) => _decodeWorkout(json);
+
   static JsonMap _encodeWorkout(WorkoutLog w) => {
     'id': w.id,
     'session': SessionKeyCodec.encode(w.session),

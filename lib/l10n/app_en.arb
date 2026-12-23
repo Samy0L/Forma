@@ -1,6 +1,11 @@
 {
   "@@locale": "en",
   "appTitle": "Forma",
+  "appUpdateTitle": "Update the app",
+  "appUpdateLead": "Version {version} is no longer supported. Install the latest version from your app store to continue.",
+  "appUpdateData": "Your plan, workouts and photos stay on your phone.",
+  "appUpdateRetry": "Check again",
+  "appUpdateOpenStore": "Open the store",
   "actionBack": "Back",
   "actionClose": "Close",
   "actionContinue": "Continue",
@@ -160,6 +165,8 @@
   "bodyFront": "Front",
   "bodyBack": "Back",
   "tabBarLabel": "Main navigation",
+  "tabUnread": "{tab}, new messages",
+  "tabGroupAnswer": "{tab}, reply to your group request",
   "tabToday": "Today",
   "tabPlan": "Plan",
   "tabProgress": "Progress",
@@ -179,7 +186,6 @@
   "cueArmsNearlyVertical": "Arms nearly\nvertical",
   "communityMentor": "Mentor",
   "communityCheer": "Kudos · {count}",
-  "communitySentSeen": "{time} · Seen",
   "communityFinished": "{name} finished {workout}",
   "communityActivityDetail": "{exercises} exercises · {records} new records",
   "communityGroupsLabel": "Groups",
@@ -289,6 +295,18 @@
   "equipmentEzBar": "EZ bar",
   "equipmentBike": "Exercise bike",
   "equipmentBikeDetail": "For the warm-up",
+  "equipmentPowerRack": "Rack with pull-up bar",
+  "equipmentPowerRackDetail": "With J-hooks and safety arms",
+  "equipmentWallCable": "Wall cable pulley",
+  "equipmentWallCableDetail": "High and low cable, plate-loaded",
+  "equipmentRomanChair": "45° roman chair",
+  "equipmentRomanChairDetail": "For back extensions",
+  "equipmentLegAttachment": "Bench leg attachment",
+  "equipmentLegAttachmentDetail": "Extensions and curls, plate-loaded",
+  "equipmentAbWheel": "Ab wheel",
+  "equipmentAbWheelDetail": "For the core",
+  "equipmentBands": "Resistance bands",
+  "equipmentBandsDetail": "For assisted pull-ups",
   "strengthTitle": "What do you lift now?",
   "strengthLead": "The weight you already use and how many reps you do with it. That way you won't stall.",
   "strengthStart": "You start with {sets} × {reps} at {load}",
@@ -317,6 +335,8 @@
   "sessionPush": "Push",
   "sessionPull": "Pull",
   "sessionMobility": "Mobility",
+  "sessionExtra": "Extra workout",
+  "calendarEventTitle": "Forma · Workout",
   "planTitle": "Your plan",
   "planHeroTitle": "{split} · {count, plural, one{1 day} other{{count} days}}",
   "planGoalLose": "Fat loss",
@@ -338,7 +358,6 @@
   "planSaveAndStart": "Save and start",
   "photosSavingSecurely": "Saving securely…",
   "photosSaveFailedNotice": "Your starting photos couldn't be saved on your phone.",
-  "tabPlaceholderBody": "This screen comes in a later stage.",
   "debugResetData": "Reset data (test build)",
   "debugSendPhotoNotification": "Send the photo notification now",
   "dataLossNotice": "We couldn't read your saved data, so we started from scratch.",
@@ -380,6 +399,19 @@
   "exerciseHipFlexorStretch": "Hip flexor stretch",
   "exerciseThoracicRotation": "Thoracic rotations",
   "exerciseHamstringStretch": "Hamstring stretch",
+  "exerciseBarbellBenchPress": "Barbell bench press",
+  "exerciseBarbellOverheadPress": "Barbell overhead press",
+  "exerciseCableKneelingPulldown": "Kneeling cable pulldown",
+  "exerciseBandAssistedPullUp": "Band-assisted pull-up",
+  "exerciseBarbellBackSquat": "Barbell back squat",
+  "exerciseBarbellHipThrust": "Barbell hip thrust",
+  "exerciseBackExtension45": "45° back extension",
+  "exerciseLegExtensionBench": "Bench leg extension",
+  "exerciseLegCurlBenchLying": "Lying bench leg curl",
+  "exerciseCableGluteKickback": "Cable glute kickback",
+  "exerciseEzBarSkullCrusher": "EZ-bar skull crusher",
+  "exerciseCableKneelingCrunch": "Kneeling cable crunch",
+  "exerciseAbWheelRolloutKneeling": "Kneeling ab wheel rollout",
   "captureTimerShort": "{seconds} s",
   "captureTimerOffShort": "Off",
   "galleryTitle": "Component gallery",
@@ -467,6 +499,7 @@
   "exerciseStepsLabel": "Steps",
   "playerDoseCaptionHold": "Sets × seconds",
   "playerSilhouetteDescription": "Silhouette with the worked muscles highlighted: {muscles}.",
+  "playerClipDescription": "Looping clip showing the movement. Worked muscles: {muscles}.",
   "positionStanding": "standing",
   "positionSeated": "seated",
   "positionLying": "lying down",
@@ -477,6 +510,8 @@
   "positionKneeling": "kneeling",
   "positionBenchSupported": "supported on a bench",
   "positionBentOver": "bent over",
+  "positionOnKnees": "on your knees",
+  "positionHanging": "hanging",
   "muscleShoulders": "shoulders (deltoids)",
   "muscleChest": "chest",
   "muscleBiceps": "biceps",
@@ -673,6 +708,58 @@
   "guideHamstringStretchStep2": "Hinge at the hips toward your straight leg, keeping your back flat.",
   "guideHamstringStretchStep3": "Hold without forcing it, then switch legs.",
   "guideHamstringStretchMistake": "you round your back to reach your toes. Lean only as far as your back stays flat.",
+  "guideBarbellBenchPressStep1": "Lie on the bench with your eyes under the bar and your feet on the floor; grip the bar slightly wider than your shoulders.",
+  "guideBarbellBenchPressStep2": "Lower the bar with control until it lightly touches your chest, elbows slightly tucked.",
+  "guideBarbellBenchPressStep3": "Press the bar up as you breathe out, to straight arms.",
+  "guideBarbellBenchPressMistake": "you flare your elbows out in line with your shoulders. Keep them slightly tucked.",
+  "guideBarbellOverheadPressStep1": "Hold the bar on your shoulders, hands slightly wider than your shoulders, feet hip-width apart.",
+  "guideBarbellOverheadPressStep2": "Brace your core and glutes, then press the bar straight up, moving your head slightly back.",
+  "guideBarbellOverheadPressStep3": "Lower the bar with control back to your shoulders.",
+  "guideBarbellOverheadPressMistake": "you arch your back to press. Brace your core and glutes.",
+  "guideCableKneelingPulldownStep1": "Kneel facing the high pulley and hold the handles with straight arms.",
+  "guideCableKneelingPulldownStep2": "Pull your elbows down toward your ribs, chest up.",
+  "guideCableKneelingPulldownStep3": "Let the handles rise with control to straight arms.",
+  "guideCableKneelingPulldownMistake": "you pull with your whole body, leaning back. Keep your torso still.",
+  "guideBandAssistedPullUpStep1": "Loop the band over the bar and place one knee or foot in it; grip the bar slightly wider than your shoulders.",
+  "guideBandAssistedPullUpStep2": "Pull your elbows down until your chin is above the bar.",
+  "guideBandAssistedPullUpStep3": "Lower slowly to straight arms.",
+  "guideBandAssistedPullUpMistake": "you swing to get up. Start each rep from straight arms, without momentum.",
+  "guideBarbellBackSquatStep1": "Rest the bar on your upper back, step out of the hooks and set your feet shoulder-width apart.",
+  "guideBarbellBackSquatStep2": "Sit down and back with your chest up and your knees tracking over your toes.",
+  "guideBarbellBackSquatStep3": "Stand up by pushing through your feet until you are upright.",
+  "guideBarbellBackSquatMistake": "your lower back rounds. Go only as deep as your back stays flat.",
+  "guideBarbellHipThrustStep1": "Rest your upper back on the edge of the bench, with the bar across your hips and your feet on the floor.",
+  "guideBarbellHipThrustStep2": "Lift your hips by squeezing your glutes until your body is straight from shoulders to knees.",
+  "guideBarbellHipThrustStep3": "Lower with control.",
+  "guideBarbellHipThrustMistake": "you arch your lower back at the top. Look forward and lift with your glutes.",
+  "guideBackExtension45Step1": "Lock your ankles under the pads, with the edge of the cushion just below your hips.",
+  "guideBackExtension45Step2": "Lower your torso from the hips with a flat back.",
+  "guideBackExtension45Step3": "Rise by squeezing your glutes until your body is in a straight line.",
+  "guideBackExtension45Mistake": "you go past straight, arching your back. Stop when your body is in line.",
+  "guideLegExtensionBenchStep1": "Sit on the bench with your ankles under the lower roller of the attachment.",
+  "guideLegExtensionBenchStep2": "Straighten your legs, with a short pause at the top.",
+  "guideLegExtensionBenchStep3": "Lower with control.",
+  "guideLegExtensionBenchMistake": "you let the weight drop. Lower slowly, over 2 seconds.",
+  "guideLegCurlBenchLyingStep1": "Lie face down on the bench with the roller just above your heels.",
+  "guideLegCurlBenchLyingStep2": "Bend your knees and bring the roller toward your glutes, hips pressed into the bench.",
+  "guideLegCurlBenchLyingStep3": "Straighten your legs with control.",
+  "guideLegCurlBenchLyingMistake": "you lift your hips off the bench. Keep them down and use less weight.",
+  "guideCableGluteKickbackStep1": "Attach the ankle strap to the low cable and hold the frame with your hands.",
+  "guideCableGluteKickbackStep2": "Push your leg back by squeezing your glute, with a flat back.",
+  "guideCableGluteKickbackStep3": "Return with control, then switch legs.",
+  "guideCableGluteKickbackMistake": "you arch your back to lift the leg higher. Move only at the hip.",
+  "guideEzBarSkullCrusherStep1": "Lying on the bench, hold the EZ bar over your chest with straight arms.",
+  "guideEzBarSkullCrusherStep2": "Bend only your elbows and lower the bar toward your forehead.",
+  "guideEzBarSkullCrusherStep3": "Straighten your arms again, elbows still.",
+  "guideEzBarSkullCrusherMistake": "you let your elbows flare out. Keep them pointing up, shoulder-width apart.",
+  "guideCableKneelingCrunchStep1": "Kneel facing the high pulley and hold the rope beside your head.",
+  "guideCableKneelingCrunchStep2": "Curl your torso down, bringing your ribs toward your pelvis.",
+  "guideCableKneelingCrunchStep3": "Return slowly without letting the weight pull you up.",
+  "guideCableKneelingCrunchMistake": "you pull with your arms and sit back on your heels. Keep your hands by your head and curl only your spine.",
+  "guideAbWheelRolloutKneelingStep1": "Kneel and hold the wheel under your shoulders.",
+  "guideAbWheelRolloutKneelingStep2": "Roll the wheel forward only as far as you can keep your back flat and your core tight.",
+  "guideAbWheelRolloutKneelingStep3": "Pull the wheel back toward your knees using your core.",
+  "guideAbWheelRolloutKneelingMistake": "your lower back sags toward the floor. Roll out less far.",
   "workoutClose": "Close the workout",
   "workoutProgress": "{session} · exercise {index} of {total}",
   "workoutWarmupProgress": "{session} · warm-up",
@@ -795,10 +882,10 @@
   "reminderChannelName": "Photo reminder",
   "reminderChannelDescription": "In the morning, on your photo day",
   "comparatorTitle": "Before / after",
-  "communityInfo": "Group details and location settings",
+  "communityInfo": "Group details",
   "communityZoneName": "{city} · {district}",
   "communityMembers": "· {count, plural, one{1 member} other{{count} members}}",
-  "communityApproximateNote": "We only use your approximate area, never your exact location.",
+  "communityApproximateNote": "The group of the town in your profile.",
   "communityModeratedStrong": "Moderated group.",
   "communityModeratedText": "Press and hold a message to report it.",
   "communityMessagePlaceholder": "Write a message to the group…",
@@ -810,6 +897,79 @@
   "communityBravoGive": "Give {name} kudos. {count} so far.",
   "communityBravoTake": "Take back your kudos for {name}. {count} so far.",
   "communityTooLong": "The message is too long: {max} characters at most.",
+  "communitySendRateLimited": "You've sent a lot of messages in the last hour. You can write again from {time}.",
+  "communitySendLinks": "For the first 7 days after creating your account, messages can't contain links.",
+  "communitySendDuplicate": "You already sent the same message in the last 24 hours.",
+  "communitySendNetwork": "The message wasn't sent. Check your internet connection and try again.",
+  "communitySendRejected": "The message couldn't be sent. Try again.",
+  "communityHiddenPending": "Hidden until reviewed",
+  "communityHiddenWhat": "What does this mean?",
+  "communityHiddenTitle": "Hidden message",
+  "communityHiddenBody": "A moderator is reviewing the message. If it follows the rules, it becomes visible to everyone.",
+  "groupRequestNoGroup": "There's no group in {area} yet",
+  "groupRequestLead": "You can ask for one. Once approved, the group automatically gets three subgroups:",
+  "groupRequestGeneral": "General",
+  "groupRequestModerator": "I want to be a local moderator",
+  "groupRequestModeratorBody": "You see the group's reports and can hide messages that break the rules. You can stop at any time.",
+  "groupRequestReview": "An admin reviews the request, usually within 1–2 days. We'll let you know in the app.",
+  "groupRequestOnePending": "A town can have only one pending request.",
+  "groupRequestSend": "Request the {area} group",
+  "groupRequestLocality": "{locality}, {county} County",
+  "groupRequestOtherTitle": "The {area} group is awaiting approval",
+  "groupRequestOtherLead": "Someone in your town has already asked for it. Once approved, it appears here with three subgroups:",
+  "groupRequestSentTitle": "{area} group",
+  "groupRequestInReview": "In review",
+  "groupRequestStepSent": "Request sent",
+  "groupRequestStepSentModerator": "{date} · with you as local moderator",
+  "groupRequestStepReview": "Review by an admin",
+  "groupRequestStepReviewTime": "Usually 1–2 days",
+  "groupRequestStepGroup": "The group appears in the app",
+  "groupRequestWithdraw": "Withdraw request",
+  "groupRequestAnswerLabel": "What the answer looks like",
+  "groupRequestApproved": "The {area} group was approved",
+  "groupRequestApprovedModerator": "You're the local moderator. You can write the first message.",
+  "groupRequestApprovedBody": "You can write the first message.",
+  "groupRequestRejected": "The request wasn't approved",
+  "groupRequestRejectedReason": "Reason: {reason}",
+  "groupRequestRejectedExample": "The admin who reviewed the request writes the reason.",
+  "groupRequestWithdrawTitle": "Withdraw your request?",
+  "groupRequestWithdrawBody": "The {area} group is no longer requested. Anyone in your town can request it again, including you.",
+  "groupRequestFailurePending": "Someone else requested the group in the meantime.",
+  "groupRequestFailureExists": "The group already exists.",
+  "groupRequestFailureTooSoon": "You can request the group again from {date}.",
+  "groupRequestFailureLimit": "You've sent several requests today. Try again tomorrow.",
+  "groupRequestFailureNetwork": "The request didn't go through. Check your internet connection and try again.",
+  "groupRequestFailureRejected": "The request couldn't be sent. Try again later.",
+  "groupRequestWithdrawFailed": "The request couldn't be withdrawn. Check your internet connection and try again.",
+  "moderationRow": "Moderation",
+  "moderationRowCount": "{count, plural, =0{Nothing to review} one{1 message to review} other{{count} messages to review}}",
+  "moderationTitle": "Moderation",
+  "moderationLead": "Reported messages from the {area} groups. Your decision applies for every member.",
+  "moderationOpen": "To review",
+  "moderationHidden": "Hidden by moderators",
+  "moderationEmpty": "Nothing to review right now.",
+  "moderationHiddenEmpty": "No messages hidden by moderators.",
+  "moderationNote": "You don't see who reported. Every decision is written to the log.",
+  "moderationStatusInReview": "In review",
+  "moderationStatusAutoHidden": "Hidden automatically",
+  "moderationStatusHidden": "Hidden",
+  "moderationReports": "{count, plural, one{1 report} other{{count} reports}}",
+  "moderationFiltered": "word from the list",
+  "moderationAuthorDeleted": "Deleted account",
+  "moderationMeta": "{author} · {time} · {group}",
+  "moderationCaseTitle": "Reported message",
+  "moderationCaseHiddenTitle": "Hidden message",
+  "moderationCaseExplain": "“Hide” removes it from the group for everyone. “Restore” makes it visible again and closes the reports.",
+  "moderationCaseAuthorDeleted": "The author deleted their account. When the case is closed, the message is deleted.",
+  "moderationHide": "Hide message",
+  "moderationKeepHidden": "Keep hidden",
+  "moderationRestore": "Restore",
+  "moderationDismiss": "Dismiss the report",
+  "moderationHiddenDone": "The message was hidden.",
+  "moderationRestoredDone": "The message was restored.",
+  "moderationFailureStale": "The case changed in the meantime. The list was reloaded.",
+  "moderationFailureNotAllowed": "You're no longer a moderator for this area.",
+  "moderationFailureNetwork": "The decision wasn't sent. Check your internet connection and try again.",
   "communityReportedAnnounce": "The message was reported and is hidden for you.",
   "communityBlockedAnnounce": "You blocked {name}.",
   "communityAgeLead": "Before you join, tell us the year you were born. We use it once, here on your phone, and don't keep it.",
@@ -825,18 +985,33 @@
   "communityResetTitle": "Community settings",
   "communityResetBody": "Your community settings were reset. People you blocked before need to be blocked again.",
   "communityResetOk": "Got it",
-  "communityIntroLead": "Train alongside people near you: questions, tips from mentors and finished workouts.",
-  "communityPrivacyArea": "We only use your approximate area (city and neighbourhood), never your exact location.",
-  "communityPrivacyCode": "Your position instantly becomes an area code of about 5 km. Coordinates never leave your phone.",
+  "communityIntroLead": "Train alongside people from your town: questions, tips and finished workouts.",
+  "communityPrivacyArea": "The group belongs to the town in your profile: the commune, town or sector. We don't use your phone's location.",
+  "communityPrivacyCode": "Others see only your short name and avatar, never your email or phone number.",
   "communityPrivacyPhotos": "Your progress photos never appear in the community.",
-  "communityUseLocation": "Use approximate location",
-  "communityChooseCity": "I'll choose the city",
-  "communityLocating": "Finding your area…",
-  "communityLocationBlocked": "Location is off for Forma. You can turn it on in Settings or choose the city.",
-  "communityLocationServiceOff": "Your phone's location is off. Turn it on in the phone settings or choose the city.",
-  "communityLocationFailed": "We couldn't find your area. Try again or choose the city.",
-  "communityNoGroupHere": "There's no group in your area yet. Choose the nearest city from the list.",
-  "communityCityPickerTitle": "Choose the city",
+  "communityIntroGroup": "Your town's group",
+  "communityMemberCount": "{count, plural, one{1 member} other{{count} members}}",
+  "communityJoin": "Join the group",
+  "communityChangeLocality": "Change town",
+  "communityLoadFailed": "We couldn't load the group. Check your internet connection and try again.",
+  "communitySuspendedLead": "Your account is suspended from Community until {date}.",
+  "communitySuspendedPermanentLead": "Your account is permanently suspended from Community.",
+  "communitySuspendedReason": "Reason",
+  "communitySuspendedRest": "Your plan, workouts and progress work as usual.",
+  "communityAnnouncementLabel": "Announcement from the Forma team",
+  "communityAnnouncementClose": "Hide announcement",
+  "communityAnnouncementOk": "Got it",
+  "communityLocalityRow": "Town: {name}",
+  "@communityLocalityRow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communityChange": "Change",
+  "communityGroupBeginners": "Beginners",
+  "communityGroupHome": "Home workouts",
   "communityRulesTitle": "Group rules",
   "communityRuleRespect": "Be respectful: no insults, harassment or discrimination.",
   "communityRuleNoSpam": "No ads, spam or selling.",
@@ -847,13 +1022,8 @@
   "communityRulesAccept": "I accept the rules",
   "communityInfoTitle": "Your group",
   "communityInfoZone": "Area",
-  "communityZoneFromLocation": "From your approximate location",
-  "communityZoneChosen": "Chosen by you",
-  "communityChangeZone": "Change area",
   "communityBlockedPeople": "Blocked people",
   "communityBlockedNone": "No one",
-  "communityStopLocation": "Stop using location",
-  "communityStopLocationDetail": "The area is removed from your phone. You can choose it again anytime.",
   "communityUnblock": "Unblock",
   "communityUnblockName": "Unblock {name}",
   "communityBlockedEmpty": "You haven't blocked anyone.",
@@ -873,6 +1043,1068 @@
   "communityShareLead": "The group only sees the workout name, how many exercises you did and new records. No photos, no location.",
   "communityShareConfirm": "Share in {group}",
   "communityShareNone": "Finish a workout to share it.",
-  "communityMemberCount": "{count, plural, one{1 member} other{{count} members}}",
-  "communityYouInitials": "You"
+  "communityYouInitials": "You",
+  "accountOptional": "· optional",
+  "accountEmail": "Email",
+  "accountEmailPlaceholder": "name@example.com",
+  "accountPassword": "Password",
+  "accountShowPassword": "Show password",
+  "accountHidePassword": "Hide password",
+  "signUpTitle": "Create your account",
+  "signUpLead": "Keep your plan on any phone and join the community in your area.",
+  "signUpFirstName": "First name",
+  "signUpFirstNamePlaceholder": "Andrei",
+  "signUpLastName": "Last name",
+  "signUpLastNamePlaceholder": "Popescu",
+  "signUpCommunityName": "In the community you appear as “{name}”",
+  "@signUpCommunityName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpPasswordPlaceholder": "At least 8 characters",
+  "signUpPhone": "Phone",
+  "signUpPhoneNote": "· optional, for account recovery",
+  "signUpPhonePrefix": "+40",
+  "signUpPhonePlaceholder": "7xx xxx xxx",
+  "signUpLocality": "Town",
+  "signUpLocalityPlaceholder": "Search, e.g. Cluj-Napoca",
+  "signUpLocalityHint": "From the official list of towns. It sets your community group.",
+  "signUpContinue": "Continue",
+  "signUpHaveAccount": "Already have an account?",
+  "signUpHaveAccountAction": "Sign in",
+  "accountErrorFirstNameMissing": "Enter your first name.",
+  "accountErrorNameInvalid": "Only letters, spaces, apostrophes, dots and hyphens.",
+  "accountErrorNameTooLong": "At most 40 characters.",
+  "accountErrorEmailMissing": "Enter your email address.",
+  "accountErrorEmailInvalid": "This email address doesn't look right.",
+  "accountErrorPasswordMissing": "Enter your password.",
+  "accountErrorPasswordShort": "The password needs at least 8 characters.",
+  "accountErrorPhoneInvalid": "Enter a Romanian number, e.g. 722 123 456.",
+  "accountErrorLocalityMissing": "Choose your town from the list.",
+  "localityTitle": "Your town",
+  "localitySubtitle": "From the official list of towns. It sets your community group.",
+  "localitySubtitleChange": "It sets your Community group. It can be changed once every 30 days.",
+  "localityLockedUntil": "You can change your town again from {date}.",
+  "@localityLockedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "localityChangeRule": "Your town can be changed once every 30 days, so Community groups stay with the people who live there.",
+  "localitySearchLabel": "Search for your town",
+  "localityTypeMore": "Type at least 2 letters.",
+  "localityNone": "No town found. Check the name or search for the commune.",
+  "localityError": "The list didn't load. Check your connection and try again.",
+  "localityUseLocation": "Use approximate location",
+  "localityUseLocationDetail": "We find nearby towns on your phone",
+  "localityLocating": "Finding nearby towns…",
+  "localityLocationWhy": "To suggest nearby towns, we use your phone's approximate location once.",
+  "localityLocationPrivacy": "The calculation happens on your phone. Your coordinates never leave it: only the town you choose is saved to your account.",
+  "localityLocationNotNow": "Not now",
+  "localityNearby": "Near you",
+  "localityLocationDenied": "No location access. Search for your town by name.",
+  "localityLocationBlocked": "Location is off for Forma. Turn it on in Settings or search by name.",
+  "localityLocationServiceOff": "Your phone's location is off. Turn it on in the phone's settings or search by name.",
+  "localityLocationFailed": "We couldn't get your location. Try again or search by name.",
+  "profileDataSources": "Data sources",
+  "profileDataSourcesValue": "SIRUTA, Wikidata",
+  "dataSourcesTitle": "Data sources",
+  "dataSourcesLead": "Forma uses these public datasets. Thank you to the people who maintain them.",
+  "dataSourcesLocalitiesLabel": "List of towns",
+  "dataSourcesSiruta": "INS, SIRUTA register 2025",
+  "dataSourcesCcBy": "Licence CC BY 4.0",
+  "dataSourcesLocalitiesUse": "Names of towns, communes and counties, used when you choose your town.",
+  "dataSourcesCoordinatesLabel": "Town coordinates",
+  "dataSourcesWikidata": "Wikidata",
+  "dataSourcesCc0": "Licence CC0 1.0 (public domain)",
+  "dataSourcesCoordinatesUse": "Used only on your phone, for “Use approximate location”.",
+  "localityKindMunicipality": "Municipality",
+  "localityKindTown": "Town",
+  "localityKindCommune": "Commune",
+  "localityOfMunicipality": "{name} municipality",
+  "@localityOfMunicipality": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityOfTown": "{name} town",
+  "@localityOfTown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityOfCommune": "{name} commune",
+  "@localityOfCommune": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityDetail": "{area} · {county}",
+  "@localityDetail": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "consentsTitle": "Your agreements",
+  "consentsLead": "You choose what data we keep in your account. You can change this anytime in Profile.",
+  "consentsTermsTitle": "Terms and privacy",
+  "consentsRequired": "REQUIRED",
+  "consentsTermsText": "I accept the {terms} and the {privacy}.",
+  "@consentsTermsText": {
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "consentsTermsLink": "Terms of use",
+  "consentsPrivacyLink": "Privacy policy",
+  "consentsTermsSemantic": "I accept the Terms and the Privacy policy",
+  "consentsHealthTitle": "Health data in your account",
+  "consentsHealthBody": "Injuries, weights and workout history, so we can sync your plan. Without consent, they stay only on this phone and the app works the same.",
+  "consentsHealthPhotos": "Progress photos never reach the server.",
+  "consentsHealthSemantic": "I agree to keep my health data in my account",
+  "consentsOptional": "Optional",
+  "consentsAnalyticsTitle": "Anonymous statistics",
+  "consentsAnalyticsBody": "Usage statistics and crash reports, with no personal data. Helps us see what works and what breaks.",
+  "consentsMarketingTitle": "News by notification",
+  "consentsMarketingBody": "New features and community challenges.",
+  "consentsCreate": "Create account",
+  "consentsHintRequired": "Tick Terms and privacy to continue.",
+  "consentsHintSaved": "We save the date and version of each agreement.",
+  "consentsDocumentsError": "The agreements didn't load. Check your connection and try again.",
+  "accountRetry": "Try again",
+  "confirmTitle": "Check your email",
+  "confirmBody": "We sent a confirmation link to {email}. Open it to activate your account.",
+  "@confirmBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmStep1": "Open the email from Forma.",
+  "confirmStep2": "Tap “Confirm account”. The app opens by itself.",
+  "confirmStep3": "Can't find it? Check Spam or Promotions too.",
+  "confirmOffline": "Until you confirm, the app works normally on this phone.",
+  "confirmOpenEmail": "Open email app",
+  "confirmOpenEmailFailed": "We couldn't find an email app on this phone. Open the email on another device.",
+  "confirmResend": "Resend email",
+  "confirmResendIn": "Resend email · {time}",
+  "@confirmResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmResent": "We sent the email again.",
+  "confirmWrongAddress": "Wrong address",
+  "signInTitle": "Welcome back",
+  "signInLead": "Sign in to bring back your plan, history and community group.",
+  "signInPasswordPlaceholder": "Your password",
+  "signInForgot": "Forgot password?",
+  "signInResetTitle": "Reset password",
+  "signInResetBody": "We'll email you a link. For your safety, the link is valid for one hour.",
+  "signInResetSend": "Send link",
+  "signInResetSent": "If there's an account for {email}, the link is on its way. Check Spam or Promotions too.",
+  "@signInResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signInSubmit": "Sign in",
+  "signInNoAccount": "No account?",
+  "signInNoAccountAction": "Create one",
+  "newPasswordTitle": "New password",
+  "newPasswordLead": "Choose a new password for your account.",
+  "newPasswordLabel": "New password",
+  "newPasswordSave": "Save password",
+  "accountFailureInvalidCredentials": "The email or password doesn't match.",
+  "accountFailureEmailNotConfirmed": "Confirm your email first, using the link we sent when you created your account.",
+  "accountFailureWeakPassword": "This password is too easy to guess. Choose another.",
+  "accountFailureRateLimited": "Too many attempts. Try again in a minute.",
+  "accountFailureNetwork": "We can't connect. Check your connection and try again.",
+  "accountFailureRejected": "The server didn't accept the details. Check the form and try again.",
+  "accountFailureLinkExpired": "The link has expired or was already used. Ask for a new one.",
+  "accountFailureAgeLocked": "Your age group can no longer be changed upwards.",
+  "accountFailureLocalityTooSoon": "Your town changed recently. You can change it again in a few days.",
+  "accountFailureUnknown": "Something went wrong. Try again.",
+  "profileAccountCreate": "Create your account",
+  "profileAccountSignIn": "Sign in",
+  "profileAccountEmail": "Account: {email}",
+  "@profileAccountEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSignOut": "Sign out",
+  "profileChangeAvatar": "Change avatar",
+  "profileSubtitle": "{locality} · member since {month}",
+  "@profileSubtitle": {
+    "placeholders": {
+      "locality": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCommunityNote": "In the community, only your avatar, first name and initial are shown.",
+  "profileGuestTitle": "Profile",
+  "profileGuestSubtitle": "No account · everything stays on this phone",
+  "profileGroupAccount": "Account",
+  "profileGroupTraining": "Training",
+  "profileGroupPrivacy": "Privacy",
+  "profilePersonalData": "Personal details",
+  "profileLocality": "Town",
+  "profileAvatar": "Avatar",
+  "profileEquipment": "Equipment profile",
+  "profileCalendar": "Calendar",
+  "profileCalendarOn": "On · {time}",
+  "@profileCalendarOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCalendarOff": "Off",
+  "profilePhotos": "Progress photos",
+  "profilePhotosValue": "{day}, every {weeks} wk",
+  "@profilePhotosValue": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePhotosOff": "Reminder off",
+  "profileConsents": "Agreements",
+  "profileConsentsValue": "{active} of {total} on",
+  "@profileConsentsValue": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCorrectAgeValue": "once only",
+  "profileLoadFailed": "Your profile didn't load. Check your connection and try again.",
+  "profileDeleteAccount": "Delete account",
+  "deleteAccountCalendarNote": "Before you uninstall the app, turn off sync in Profile › Calendar so we can delete the Forma events.",
+  "deleteAccountCancel": "Cancel",
+  "avatarTitle": "Your avatar",
+  "avatarPreviewLabel": "Chosen avatar",
+  "avatarLead": "This is how you appear in the community, next to your messages.",
+  "avatarPick": "Pick one",
+  "avatarGroupLabel": "Avatars",
+  "avatarNote": "A real profile photo will come in a future version. Progress photos can't be used as an avatar.",
+  "avatarSave": "Save avatar",
+  "avatarSilhouette": "Silhouette, {hair}, {background} background",
+  "@avatarSilhouette": {
+    "placeholders": {
+      "hair": {
+        "type": "String"
+      },
+      "background": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarInitials": "Initials on a {background} background",
+  "@avatarInitials": {
+    "placeholders": {
+      "background": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarHairShort": "short hair",
+  "avatarHairLong": "long hair",
+  "avatarHairBun": "bun",
+  "avatarHairCurly": "curly hair",
+  "avatarHairSidePart": "side part",
+  "avatarHairNone": "no hair",
+  "avatarBgLime": "lime",
+  "avatarBgInk": "black",
+  "avatarBgViolet": "purple",
+  "avatarBgBlue": "blue",
+  "avatarBgCoral": "coral",
+  "avatarBgGrey": "grey",
+  "avatarBgPink": "pink",
+  "personalTitle": "Personal details",
+  "personalLead": "Names appear in the community as first name and initial. Your phone is only for account recovery.",
+  "personalEmailNote": "The account email can't be changed in the app yet.",
+  "personalSave": "Save",
+  "consentsManageSave": "Save agreements",
+  "consentsTermsAccepted": "Accepted when you created your account. You can only withdraw them by deleting your account.",
+  "consentsHealthOffNote": "Without consent, health data stays only on this phone.",
+  "sessionOptionsMeta": "{day} · {length}",
+  "@sessionOptionsMeta": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionMoveTitle": "Move to another day",
+  "sessionMoveSubtitle": "Pick a free day this week.",
+  "sessionSkipTitle": "Skip",
+  "sessionSkipMovesTo": "{session} moves to {day}. Your streak and progress are kept.",
+  "@sessionSkipMovesTo": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSkipDropped": "There's no room left for {session} this week. Your streak and progress are kept.",
+  "@sessionSkipDropped": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStreakNote": "Your streak: {streak}. Once every 4 weeks, a week without training can be a “pause” without losing your streak.",
+  "@sessionStreakNote": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPauseNote": "Once every 4 weeks, a week without training can be a “pause” without losing your streak.",
+  "sessionPauseUsedNote": "Your streak: {streak}. Your pause is used; the next one is available from {date}.",
+  "@sessionPauseUsedNote": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionExtraPrompt": "Up for one more session on a free day?",
+  "todayOptionsLink": "Move or skip",
+  "todayPauseUsed": "Pause used · next one available from {date}",
+  "@todayPauseUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "todayDaySkipped": "{day}, skipped",
+  "@todayDaySkipped": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekMoved": "This week: moved to {day}",
+  "@planWeekMoved": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekSkipped": "This week: skipped",
+  "moveHeader": "Move workout",
+  "moveTitle": "When will you do it?",
+  "moveSubtitleToday": "{session}, {length}. Pick today or a free day until Sunday.",
+  "@moveSubtitleToday": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "moveSubtitle": "{session}, {length}. Pick a free day from today until Sunday.",
+  "@moveSubtitle": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "moveDaysLabel": "Available days",
+  "moveRecommended": "Recommended",
+  "moveDayToday": "Today, {date}",
+  "@moveDayToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePlannedDay": "Planned day",
+  "moveNoWorkoutDay": "No workout that day",
+  "moveFreeAt": "free at {time}",
+  "@moveFreeAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moveFreeAllDay": "free all day",
+  "moveFreeWholeMorning": "free all morning",
+  "moveFreeWholeAfternoon": "free all afternoon",
+  "moveFreeWholeEvening": "free all evening",
+  "moveFreeMorning": "free in the morning",
+  "moveFreeAfternoon": "free in the afternoon",
+  "moveFreeEvening": "free in the evening",
+  "moveBusy": "busy {range}",
+  "@moveBusy": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "moveStatusPair": "{first} · {second}",
+  "@moveStatusPair": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "moveCalendarNote": "We only read busy times from your calendar, without titles. Nothing leaves your phone.",
+  "moveStaysToday": "Keep it today",
+  "moveStaysOn": "Keep it on {day}",
+  "@moveStaysOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveTo": "Move to {day}",
+  "@moveTo": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveUnchanged": "Your schedule stays the same.",
+  "movePreview": "After the move: {session} on {day}, then {next} on {nextDay}.",
+  "@movePreview": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      },
+      "nextDay": {
+        "type": "String"
+      }
+    }
+  },
+  "movePreviewLast": "After the move: {session} on {day}.",
+  "@movePreviewLast": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveCalendarUpdates": "The calendar event is updated too.",
+  "extraMeta": "{date} · {length} · {profile}",
+  "@extraMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      },
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "extraTitleFullBody": "Full body",
+  "extraTitleRecovery": "Mobility and easy cardio",
+  "listAnd": "{first} and {second}",
+  "@listAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhyTitle": "Why this workout",
+  "extraWhyFullBody": "You haven't trained in the last 3 days, so today you'll work your whole body.",
+  "extraWhyRecovery": "All your major muscle groups have worked hard in the last few days. Mobility and some easy cardio will help you more today.",
+  "extraWhyRecent": "You trained {worked}. Today: {focus}.",
+  "@extraWhyRecent": {
+    "placeholders": {
+      "worked": {
+        "type": "String"
+      },
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhyRested": "Today you'll work your most rested muscle groups: {focus}.",
+  "@extraWhyRested": {
+    "placeholders": {
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWorkedOn": "{groups} {when}",
+  "@extraWorkedOn": {
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhenToday": "today",
+  "extraWhenYesterday": "yesterday",
+  "extraWhenTwoDaysAgo": "the day before yesterday",
+  "muscleGroupTheLegs": "legs",
+  "muscleGroupTheBack": "back",
+  "muscleGroupTheChest": "chest",
+  "muscleGroupTheShoulders": "shoulders",
+  "muscleGroupTheArms": "arms",
+  "muscleGroupTheAbs": "abs",
+  "extraMusclesTitle": "Your muscles, last 3 days",
+  "extraRested": "rested",
+  "extraPartial": "partly worked",
+  "extraTired": "tired",
+  "extraTiredWhen": "tired · {when}",
+  "@extraTiredWhen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "extraMuscleLabel": "{group}: {state}",
+  "@extraMuscleLabel": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "extraCardio": "Easy cardio · {minutes}",
+  "@extraCardio": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "extraCardioBike": "On the bike, at a conversational pace",
+  "extraCardioWalk": "Brisk walk, at a conversational pace",
+  "extraSecondDay": "It's your second training day in a row. If you want another one tomorrow, we recommend a rest day first.",
+  "extraThirdDay": "It's your third training day in a row. We recommend a rest day; if you still want to train, take it easy.",
+  "extraOverWeekly": "You've already done {count} workouts this week. Your body recovers and grows on rest days.",
+  "@extraOverWeekly": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "extraScheduleUnchanged": "Your planned schedule doesn't change.",
+  "extraOtherVariant": "Another option",
+  "extraStart": "Start",
+  "calendarSettingsTitle": "Calendar",
+  "calendarSyncTitle": "Workouts in your calendar",
+  "calendarSyncSubtitle": "The next 4 weeks, updated automatically",
+  "calendarWhich": "Which calendar",
+  "calendarOnThisPhone": "On this phone",
+  "calendarTime": "Workout time",
+  "calendarEarlier": "Earlier",
+  "calendarLater": "Later",
+  "calendarDuration": "Duration",
+  "calendarFromPlan": "from your plan",
+  "calendarSuggestTitle": "Suggest free days",
+  "calendarSuggestSubtitle": "We only read busy times, not titles, to suggest days when you move a workout.",
+  "calendarPreviewTitle": "How it looks in your calendar",
+  "calendarPreviewWhen": "{date} · {start}–{end}",
+  "@calendarPreviewWhen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPreviewNote": "No exercises, weights or other health details in the title. Nothing from your calendar leaves your phone.",
+  "calendarStop": "Stop and delete Forma events",
+  "calendarNoAccess": "Forma doesn't have access to your calendar. Events already added stay as they were.",
+  "calendarWriteOnly": "Forma can only add events. To move and delete them too, give it full calendar access in Settings.",
+  "calendarOpenSettings": "Open Settings",
+  "calendarMissing": "The chosen calendar is no longer on this phone. Pick another one.",
+  "calendarReadOnly": "The chosen calendar can't be edited. Pick another one.",
+  "calendarFailed": "The calendar couldn't be updated. We'll try again at the next change.",
+  "calendarNoCalendars": "There's no calendar on this phone we can add events to.",
+  "calendarPermissionWeek": "Week {week}",
+  "@calendarPermissionWeek": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPermissionTitle": "Your workouts, in your calendar",
+  "calendarPermissionAdd": "We only add your planned workouts, titled {title}.",
+  "@calendarPermissionAdd": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPermissionUpdate": "We move them when you move a day and delete them if you stop syncing. We don't touch other events.",
+  "calendarPermissionRead": "We don't read the titles of other events. Only if you want, we use busy times to suggest free days.",
+  "calendarPermissionNote": "Your phone will ask for calendar access. You can withdraw it anytime in Settings.",
+  "calendarPermissionLater": "Not now",
+  "profileHealthData": "Training data",
+  "profileHealthSynced": "Backed up to your account",
+  "profileHealthLocal": "Only on this phone",
+  "profileHealthSyncing": "Syncing…",
+  "profileHealthFailed": "Not synced yet",
+  "consentsHealthWithdrawNote": "When you save, the copy of your health data in your account is deleted. Everything stays on this phone.",
+  "profileHealthOtherAccount": "Linked to another account",
+  "localDataSignOutTitle": "Delete your training data from this phone?",
+  "localDataSignOutBody": "Your plan, schedule, workouts and progress photos. If you keep them, they'll be here when you sign in again.",
+  "localDataSwitchTitle": "Delete the data on this phone?",
+  "localDataSwitchBody": "The old account's plan, schedule, workouts and progress photos are deleted from this phone. Then we bring in the new account's data.",
+  "localDataWorkouts": "Workouts",
+  "localDataPhotos": "Progress photos",
+  "localDataUnknownCount": "—",
+  "localDataPhotosNote": "Progress photos aren't in your account: once deleted, they can't be recovered.",
+  "localDataAccountCopyNote": "Whatever is synced stays in your account and comes back when you sign in again.",
+  "localDataNoCopyNote": "Without consent for health data, nothing is in your account: deleting is permanent.",
+  "localDataOldAccountNote": "Whatever was synced stays in the old account.",
+  "localDataKeep": "Keep",
+  "localDataDelete": "Delete from this phone",
+  "localDataSwitchConfirm": "Delete and use the new account",
+  "localDataBack": "Back",
+  "accountSwitchEyebrow": "ANOTHER ACCOUNT ON THIS PHONE",
+  "accountSwitchTitle": "The data here belongs to another account",
+  "accountSwitchLead": "You signed in as {email}. The plan, workouts and photos on this phone belong to another Forma account, and two accounts' data never mix.",
+  "@accountSwitchLead": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSwitchOnPhone": "On this phone",
+  "accountSwitchUseNew": "Use the new account",
+  "accountSwitchUseNewNote": "The data on this phone is deleted, then the new account's data comes in.",
+  "accountSwitchCancel": "Cancel",
+  "accountSwitchCancelNote": "Signs you out of the new account. The data on this phone stays as it is.",
+  "accountSwitchFailed": "We couldn't delete all the data. Try again.",
+  "welcomeCreateAccount": "Create an account",
+  "welcomeWithoutAccount": "Continue without an account",
+  "confirmContinuePlan": "Continue with your plan",
+  "confirmEmailBanner": "Confirm your email",
+  "confirmEmailBannerDetail": "Syncing starts once you confirm.",
+  "communityAccountLead": "Groups are for members with an account, so we know who's writing. Your plan and workouts work the same without one.",
+  "communityAccountPendingLead": "Confirm your email to join the community. The link is in the email we sent to {email}.",
+  "@communityAccountPendingLead": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmExpiredBanner": "Your confirmation link has expired",
+  "confirmExpiredBannerDetail": "Create your account again. Your plan stays on this phone.",
+  "confirmExpiredTitle": "The link has expired",
+  "confirmExpiredBody": "The account for {email} wasn't confirmed within 7 days, so we deleted it. Your plan and workouts on this phone stay.",
+  "confirmExpiredNote": "Create your account again, with the same address or a different one.",
+  "confirmExpiredRecreate": "Create your account again",
+  "confirmExpiredLater": "Not now",
+  "confirmLinkFailed": "The link has expired or was already used. Ask for a new one with “Resend email”.",
+  "communityAccountExpiredLead": "The confirmation link sent to {email} has expired and the account was deleted. Create it again to join the community.",
+  "deleteAccountScreenTitle": "Delete account",
+  "deleteAccountLead": "Deletion is permanent: the account can't be recovered.",
+  "deleteAccountDeletedLabel": "What gets deleted",
+  "deleteAccountDeletedAccount": "Your account: email, password and the consents you gave",
+  "deleteAccountDeletedProfile": "Your profile: name, phone, locality and avatar",
+  "deleteAccountDeletedHealth": "The plan, schedule and workout history in your account",
+  "deleteAccountDeletedMessages": "Your Community messages",
+  "deleteAccountKeptLabel": "What stays",
+  "deleteAccountKeptReported": "Reported messages under moderation: we keep them for at most 90 days, only for moderation, then they're deleted automatically.",
+  "deleteAccountKeptLog": "The admin log keeps only the fact that an account was deleted and when, with no data about you.",
+  "deleteAccountPhoneLabel": "On this phone",
+  "deleteAccountWipe": "Also delete the data on this phone",
+  "deleteAccountWipeBody": "The plan, schedule, workouts and progress photos.",
+  "deleteAccountKeepNote": "If you leave this unchecked, the data stays on this phone: you can use it without an account or with a new one.",
+  "deleteAccountCalendarOn": "Calendar sync is on: we'll also delete the Forma events from your calendar.",
+  "deleteAccountConfirmLabel": "Confirmation",
+  "deleteAccountWordField": "Type DELETE to confirm",
+  "deleteAccountWord": "DELETE",
+  "deleteAccountUsePassword": "Confirm with my password",
+  "deleteAccountUseWord": "Confirm with DELETE",
+  "deleteAccountPasswordField": "Account password",
+  "deleteAccountWrongPassword": "That password isn't right. Your account wasn't deleted.",
+  "deleteAccountNotDeleted": "Your account wasn't deleted and the data on this phone is still there.",
+  "deleteAccountButton": "Delete account permanently",
+  "deleteAccountBusy": "Deleting your account…",
+  "deleteAccountDoneTitle": "Your account was deleted",
+  "deleteAccountCalendarFailed": "The Forma events couldn't be removed from your calendar. Delete them in your Calendar app.",
+  "deleteAccountLocalFailed": "Some data on this phone couldn't be deleted. To remove it, uninstall the app.",
+  "deleteAccountDoneOk": "Got it",
+  "profileExportData": "Export my data",
+  "profileExportDataValue": "JSON file",
+  "exportTitle": "Export my data",
+  "exportLead": "A JSON file with your data from your account and from this phone. Any text editor can open it.",
+  "exportAccountLabel": "From your account",
+  "exportAccountProfile": "Your profile: name, email, phone, locality, avatar and the date you joined",
+  "exportAccountConsents": "Your consent log: what you accepted or withdrew, with the document version and date",
+  "exportAccountHealth": "The synced plan, schedule and workouts, if you allowed health data",
+  "exportPhoneLabel": "From this phone",
+  "exportPhoneData": "The plan, schedule and workout history",
+  "exportPhotosNote": "Progress photos aren't in your account, so they're not in the file.",
+  "exportPersonalNote": "The file contains personal data: keep it somewhere safe and only share it with people you trust.",
+  "exportDownload": "Download the file",
+  "exportBusy": "Preparing the file…",
+  "exportSaved": "Saved {fileName}.",
+  "@exportSaved": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "exportNotCreated": "The file wasn't created.",
+  "exportSaveFailed": "The file couldn't be saved. Try again.",
+  "deleteAccountExportFirst": "Export your data first",
+  "adminWindowTitle": "Forma · Admin",
+  "adminTitle": "Admin",
+  "adminNotConfigured": "The panel has no server configuration. Start it with --dart-define-from-file=env/dev.json (see README, “Admin panel, local”).",
+  "adminLoading": "Loading…",
+  "adminSignInTitle": "Sign in to the panel",
+  "adminSignInLead": "Administrators only. After the password, the panel asks for the code from your authenticator app.",
+  "adminEmail": "Email",
+  "adminPassword": "Password",
+  "adminSignIn": "Sign in",
+  "adminSignInMissing": "Enter your email and password.",
+  "adminSignInFailed": "The email or password is incorrect.",
+  "adminSignInNote": "The session isn't kept in the browser: after reloading the page you sign in again, with the code.",
+  "adminRateLimited": "Too many attempts. Wait a few minutes.",
+  "adminVerifyTitle": "Verification code",
+  "adminVerifyLead": "Enter the 6-digit code from your authenticator app.",
+  "adminCodeLabel": "6-digit code",
+  "adminCodeInvalid": "The code has 6 digits.",
+  "adminCodeFailed": "The code is wrong or has expired. Enter the new code from the app.",
+  "adminConfirm": "Confirm",
+  "adminSignOut": "Sign out",
+  "adminEnrollTitle": "Two-step sign-in",
+  "adminEnrollLead": "The panel requires a code from an authenticator app (for example Google Authenticator, Aegis or 1Password). Without it, the panel shows nothing.",
+  "adminEnrollStepKey": "1. Add a new account in the app with this key:",
+  "adminEnrollKeyLabel": "Key: {key}",
+  "adminEnrollCopy": "Copy key",
+  "adminEnrollCopied": "Copied",
+  "adminEnrollCopyLink": "Copy link",
+  "adminEnrollType": "Type: time-based (TOTP), 6 digits.",
+  "adminEnrollLink": "Or, if the app accepts links:",
+  "adminEnrollStepCode": "2. Enter the first code shown by the app:",
+  "adminNoAccessTitle": "This account has no access",
+  "adminNoAccessLead": "The panel is for administrators only. The role is granted only from the server console, not from the app.",
+  "adminSearchLabel": "Search users",
+  "adminSearchPlaceholder": "Search users (first name or exact email)",
+  "adminUserChip": "{name} · Admin",
+  "adminMfaActive": "2FA ON",
+  "adminNavLabel": "Sections",
+  "adminNavCount": "{label}, {count}",
+  "adminNavRequests": "Group requests",
+  "adminNavReports": "Reports",
+  "adminNavUsers": "Users and suspensions",
+  "adminNavAnnouncements": "Area announcements",
+  "adminNavModerators": "Local moderators",
+  "adminNavAudit": "Action log",
+  "adminNavVersion": "App · minimum version",
+  "adminAuditNote": "Every action is written to the log, with the admin, the date and the reason. The log can't be deleted, not even by admins; entries older than 2 years are deleted automatically.",
+  "adminRequestsLead": "One request per locality. Approving creates General, Beginners and Home workouts automatically.",
+  "adminStatPending": "pending",
+  "adminStatApproved": "approved in {month}",
+  "adminStatRejected": "rejected",
+  "adminRequestsEmpty": "No pending requests.",
+  "adminColLocality": "Locality",
+  "adminColCounty": "County",
+  "adminColRequestedBy": "Requested by",
+  "adminColDate": "Date",
+  "adminColModerator": "Local moderator",
+  "adminColActions": "Actions",
+  "adminColMessage": "Message",
+  "adminColGroup": "Group",
+  "adminColReason": "Reason",
+  "adminColReports": "Reports",
+  "adminColStatus": "Status",
+  "adminAccountSince": "account since {month}",
+  "adminYes": "Yes",
+  "adminNo": "No",
+  "adminApprove": "Approve",
+  "adminReject": "Reject",
+  "adminRejectEllipsis": "Reject…",
+  "adminActionFor": "{action}: {target}",
+  "adminRejectTitle": "Reject the request for {area}",
+  "adminRejectLead": "The person who asked for the group sees the reason in the app.",
+  "adminRejectReason": "Reason",
+  "adminRecentReports": "Recent reports",
+  "adminReportsNote": "Messages with 3 reports are hidden automatically until reviewed. Kept for at most 90 days.",
+  "adminAllReports": "See all reports ({count})",
+  "adminReportsOpen": "To review",
+  "adminReportsHidden": "Hidden by moderation",
+  "adminReportsEmpty": "No reports.",
+  "adminReportWorkout": "Workout: {title}",
+  "adminReportGroup": "{area} · {group}",
+  "adminGroupGeneral": "General",
+  "adminToday": "today, {time}",
+  "adminYesterday": "yesterday, {time}",
+  "adminStatusAutoHidden": "Auto-hidden",
+  "adminStatusInReview": "In review",
+  "adminStatusHidden": "Hidden",
+  "adminHide": "Hide",
+  "adminDismissReport": "Dismiss report",
+  "adminSuspendAuthor": "Suspend author…",
+  "adminSuspendTitle": "Suspend {name}",
+  "adminSuspendLead": "The account loses access to Community (can't read, post or report). The plan and workouts keep working.",
+  "adminSuspendLength": "Length",
+  "adminSuspendDay": "1 day",
+  "adminSuspendWeek": "7 days",
+  "adminSuspendMonth": "30 days",
+  "adminSuspendPermanent": "Permanent",
+  "adminSuspendReason": "Reason",
+  "adminSuspendReasonHint": "The suspended person sees it in the app. At most 300 characters.",
+  "adminSuspend": "Suspend",
+  "adminFailureNotAdmin": "This account no longer has the admin role.",
+  "adminFailureMfa": "The session needs the verification code again.",
+  "adminFailureStale": "Something changed in the meantime (maybe another admin decided). The list has been updated.",
+  "adminFailureReasonRequired": "Enter the reason.",
+  "adminFailureReasonTooLong": "The reason has at most 300 characters.",
+  "adminFailureInvalidUntil": "The end date must be in the future.",
+  "adminFailureSuspendSelf": "You can't suspend yourself.",
+  "adminFailureSuspendAdmin": "An admin can't be suspended from the panel.",
+  "adminFailureAlreadySuspended": "The account already has an active suspension.",
+  "adminFailureNoSuspension": "The account has no active suspension.",
+  "adminFailureUserNotFound": "The account no longer exists.",
+  "adminFailureQueryTooShort": "Enter at least 2 letters.",
+  "adminFailureTitleRequired": "Enter the title.",
+  "adminFailureTitleTooLong": "The title has at most 80 characters.",
+  "adminFailureBodyRequired": "Enter the announcement text.",
+  "adminFailureBodyTooLong": "The text has at most 500 characters.",
+  "adminFailureAreaNotFound": "The area doesn't exist.",
+  "adminFailureAnnouncementEnded": "The announcement has already ended.",
+  "adminFailureInvalidVersion": "The version looks like 1.3.0 (three numbers).",
+  "adminFailureModeratorAdult": "Local moderators are at least 18.",
+  "adminFailureModeratorArea": "A local moderator must live in their area.",
+  "adminFailureGroupMissing": "The area has no groups yet.",
+  "adminFailureAlreadyModerator": "Already a local moderator in this area.",
+  "adminFailureNetwork": "The server isn't responding. Check your internet connection and try again.",
+  "adminNone": "—",
+  "adminSearchAction": "Search",
+  "adminSearchEmpty": "No results.",
+  "adminChange": "Change",
+  "adminClose": "Close",
+  "adminColName": "Name",
+  "adminColArea": "Area",
+  "adminColAge": "Age",
+  "adminColStart": "Start",
+  "adminColEnd": "End",
+  "adminColBy": "By",
+  "adminColAnnouncement": "Announcement",
+  "adminColPeriod": "Period",
+  "adminColSince": "Since",
+  "adminColWhen": "When",
+  "adminColWho": "Who",
+  "adminColAction": "Action",
+  "adminColTarget": "Target",
+  "adminColDetails": "Details",
+  "adminPlace": "{locality}, {county}",
+  "adminUsersLead": "Search by first name (“Andrei”, “Andrei P”) or by the exact email. Results never show the email or phone.",
+  "adminUsersPrompt": "Enter a first name or an email and press “Search”.",
+  "adminUsersEmpty": "No accounts found.",
+  "adminAgeUnder16": "under 16",
+  "adminAgeTeen": "16–17",
+  "adminAgeAdult": "18+",
+  "adminTagAdmin": "Admin",
+  "adminTagModerator": "Local moderator",
+  "adminTagSuspended": "Suspended",
+  "adminTagActive": "Active",
+  "adminSuspendedUntil": "until {date}",
+  "adminSuspendedPermanent": "permanently",
+  "adminModeratorIn": "moderator in {areas}",
+  "adminHistory": "History",
+  "adminSuspendEllipsis": "Suspend…",
+  "adminLiftEllipsis": "Lift suspension…",
+  "adminLift": "Lift suspension",
+  "adminLiftTitle": "Lift the suspension for {name}",
+  "adminLiftLead": "The account gets Community access back. The reason stays in the log.",
+  "adminGrantEllipsis": "Local moderator…",
+  "adminHistoryTitle": "Suspensions · {name}",
+  "adminHistoryEmpty": "No suspensions.",
+  "adminSuspensionPermanent": "permanent",
+  "adminSuspensionActive": "Active",
+  "adminSuspensionLifted": "Lifted",
+  "adminSuspensionEnded": "Ended",
+  "adminSuspensionLiftedDetail": "on {date}: {reason}",
+  "adminAnnouncementsLead": "They appear at the top of the Community chat for the area’s members, until they end or you stop them. Each person can close the announcement for themselves.",
+  "adminNewAnnouncement": "New announcement…",
+  "adminAnnouncementsEmpty": "No announcements.",
+  "adminAllAreas": "All areas",
+  "adminPeriodRange": "{start} – {end}",
+  "adminPeriodOpen": "from {start}, until stopped",
+  "adminStatusActive": "Active",
+  "adminStatusEnded": "Stopped",
+  "adminEnd": "Stop",
+  "adminEndTitle": "Stop the announcement “{title}”?",
+  "adminEndLead": "It disappears from the chat for all members of the area. It stays in the list and in the log.",
+  "adminAnnouncementDialogTitle": "New announcement",
+  "adminAnnouncementArea": "Area",
+  "adminAnnouncementOneArea": "One area",
+  "adminAnnouncementTitleLabel": "Title",
+  "adminAnnouncementBodyLabel": "Text",
+  "adminAnnouncementBodyHint": "At most 500 characters. Shown in full when the person taps the announcement.",
+  "adminAnnouncementLength": "How long",
+  "adminAnnouncementOpen": "Until stopped",
+  "adminPublish": "Publish",
+  "adminAreaSearchLabel": "Search the locality or sector",
+  "adminAreaRequired": "Choose the area.",
+  "adminAreaNoGroups": "no groups yet",
+  "adminAreaOption": "{name}, {county}",
+  "adminModeratorsLead": "They moderate only their area’s groups: they hide and restore reported messages. They are adults and live in the area; if that stops being true, the role no longer applies.",
+  "adminAddModerator": "Add moderator…",
+  "adminModeratorsEmpty": "No local moderators.",
+  "adminModeratorInactive": "Inactive",
+  "adminModeratorInactiveNote": "no longer meets the conditions",
+  "adminRevoke": "Remove role",
+  "adminRevokeTitle": "Remove {name}’s role in {area}?",
+  "adminRevokeLead": "They can no longer hide or restore messages in this area. They remain a member of the groups.",
+  "adminGrantTitle": "New local moderator",
+  "adminGrantTitleFor": "{name}: local moderator",
+  "adminGrantLead": "They must be at least 18 and live in the area; the area must already have groups.",
+  "adminUserSearchLabel": "Search the account (first name or exact email)",
+  "adminUserRequired": "Choose the account.",
+  "adminGrant": "Grant role",
+  "adminAuditLead": "Read-only: who, what, to whom and when. The log can’t be deleted, not even by admins; entries older than 2 years are deleted automatically.",
+  "adminAuditEmpty": "The log is empty.",
+  "adminAuditSystem": "System",
+  "adminAuditOlder": "Older",
+  "adminAuditReload": "Reload",
+  "adminAuditStart": "Start of the log.",
+  "adminAuditRoleSet": "Role changed",
+  "adminAuditAccountDeleted": "Account deleted",
+  "adminAuditGroupsCreated": "Groups created",
+  "adminAuditTermAdded": "Filter word added",
+  "adminAuditTermRemoved": "Filter word removed",
+  "adminAuditRequestApproved": "Group request approved",
+  "adminAuditRequestRejected": "Group request rejected",
+  "adminAuditModeratorGranted": "Local moderator granted",
+  "adminAuditModeratorRevoked": "Local moderator removed",
+  "adminAuditMessageHidden": "Message hidden",
+  "adminAuditMessageRestored": "Message restored",
+  "adminAuditUserSuspended": "Account suspended",
+  "adminAuditUserUnsuspended": "Suspension lifted",
+  "adminAuditAnnouncementCreated": "Announcement published",
+  "adminAuditAnnouncementEnded": "Announcement stopped",
+  "adminAuditMinVersion": "Minimum version changed",
+  "adminAuditRetentionPurged": "Automatic clean-up",
+  "adminDetailReason": "reason: {reason}",
+  "adminDetailUntil": "until {date}",
+  "adminDetailQuoted": "“{text}”",
+  "adminDetailRole": "role: {role}",
+  "adminDetailVersion": "{platform}: {version}",
+  "adminDetailRetention": "Log: {log} · suspensions: {suspensions} · unconfirmed accounts: {accounts}",
+  "adminVersionLead": "Phones with an older version see “Update the app” and can’t use the app until they update. With no minimum, nothing is required.",
+  "adminVersionAndroid": "Android",
+  "adminVersionIos": "iOS",
+  "adminVersionCurrent": "Now: {version}",
+  "adminVersionNone": "no minimum",
+  "adminVersionLabel": "Minimum {platform} version",
+  "adminVersionSave": "Save…",
+  "adminVersionClear": "No minimum…",
+  "adminVersionConfirmTitle": "{platform}: minimum {version}",
+  "adminVersionConfirmLead": "Anyone with an older version on {platform} can’t use the app until they update. First check that version {version} is published in the store.",
+  "adminVersionSet": "Set",
+  "adminVersionClearTitle": "{platform}: no minimum?",
+  "adminVersionClearLead": "No version is blocked on {platform} anymore.",
+  "adminVersionRemove": "Remove minimum",
+  "adminVersionSaved": "Saved."
 }

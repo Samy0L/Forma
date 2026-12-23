@@ -13,6 +13,24 @@ class AppLocalizationsRo extends AppLocalizations {
   String get appTitle => 'Forma';
 
   @override
+  String get appUpdateTitle => 'Actualizează aplicația';
+
+  @override
+  String appUpdateLead(String version) {
+    return 'Versiunea $version nu mai e acceptată. Instalează cea mai nouă versiune din magazinul de aplicații ca să continui.';
+  }
+
+  @override
+  String get appUpdateData =>
+      'Planul, antrenamentele și pozele rămân pe telefon.';
+
+  @override
+  String get appUpdateRetry => 'Verifică din nou';
+
+  @override
+  String get appUpdateOpenStore => 'Deschide magazinul';
+
+  @override
   String get actionBack => 'Înapoi';
 
   @override
@@ -565,6 +583,16 @@ class AppLocalizationsRo extends AppLocalizations {
   String get tabBarLabel => 'Navigare principală';
 
   @override
+  String tabUnread(String tab) {
+    return '$tab, mesaje noi';
+  }
+
+  @override
+  String tabGroupAnswer(String tab) {
+    return '$tab, răspuns la cererea de grup';
+  }
+
+  @override
   String get tabToday => 'Azi';
 
   @override
@@ -630,11 +658,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String communityCheer(int count) {
     return 'Bravo · $count';
-  }
-
-  @override
-  String communitySentSeen(String time) {
-    return '$time · Văzut';
   }
 
   @override
@@ -1048,6 +1071,43 @@ class AppLocalizationsRo extends AppLocalizations {
   String get equipmentBikeDetail => 'Pentru încălzire';
 
   @override
+  String get equipmentPowerRack => 'Rack cu bară de tracțiuni';
+
+  @override
+  String get equipmentPowerRackDetail => 'Cu suporturi și brațe de siguranță';
+
+  @override
+  String get equipmentWallCable => 'Scripete de perete';
+
+  @override
+  String get equipmentWallCableDetail => 'Cablu sus și jos, discuri pe tijă';
+
+  @override
+  String get equipmentRomanChair => 'Bancă romană 45°';
+
+  @override
+  String get equipmentRomanChairDetail => 'Pentru hiperextensii';
+
+  @override
+  String get equipmentLegAttachment => 'Atașament picioare la bancă';
+
+  @override
+  String get equipmentLegAttachmentDetail =>
+      'Extensii și flexii, discuri pe tijă';
+
+  @override
+  String get equipmentAbWheel => 'Roată pentru abdomen';
+
+  @override
+  String get equipmentAbWheelDetail => 'Pentru abdomen';
+
+  @override
+  String get equipmentBands => 'Benzi elastice';
+
+  @override
+  String get equipmentBandsDetail => 'Pentru tracțiuni asistate';
+
+  @override
   String get strengthTitle => 'Ce ridici acum?';
 
   @override
@@ -1156,6 +1216,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String get sessionMobility => 'Mobilitate';
 
   @override
+  String get sessionExtra => 'Antrenament în plus';
+
+  @override
+  String get calendarEventTitle => 'Forma · Antrenament';
+
+  @override
   String get planTitle => 'Planul tău';
 
   @override
@@ -1232,9 +1298,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get photosSaveFailedNotice =>
       'Pozele de start nu au putut fi salvate pe telefon.';
-
-  @override
-  String get tabPlaceholderBody => 'Ecranul vine într-o etapă următoare.';
 
   @override
   String get debugResetData => 'Resetează datele (versiunea de test)';
@@ -1360,6 +1423,47 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get exerciseHamstringStretch => 'Întindere coapsă spate';
+
+  @override
+  String get exerciseBarbellBenchPress => 'Împins la piept cu bara';
+
+  @override
+  String get exerciseBarbellOverheadPress => 'Împins deasupra capului cu bara';
+
+  @override
+  String get exerciseCableKneelingPulldown => 'Tras la scripete din genunchi';
+
+  @override
+  String get exerciseBandAssistedPullUp => 'Tracțiuni asistate cu bandă';
+
+  @override
+  String get exerciseBarbellBackSquat => 'Genuflexiuni cu bara';
+
+  @override
+  String get exerciseBarbellHipThrust => 'Ridicări de bazin cu bara';
+
+  @override
+  String get exerciseBackExtension45 => 'Hiperextensii la 45°';
+
+  @override
+  String get exerciseLegExtensionBench => 'Extensii picioare la bancă';
+
+  @override
+  String get exerciseLegCurlBenchLying => 'Flexii picioare culcat, la bancă';
+
+  @override
+  String get exerciseCableGluteKickback => 'Extensii fesieri la scripete';
+
+  @override
+  String get exerciseEzBarSkullCrusher => 'Extensii triceps culcat cu bara EZ';
+
+  @override
+  String get exerciseCableKneelingCrunch =>
+      'Abdomene la scripete, din genunchi';
+
+  @override
+  String get exerciseAbWheelRolloutKneeling =>
+      'Roata pentru abdomen, din genunchi';
 
   @override
   String captureTimerShort(int seconds) {
@@ -1675,6 +1779,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String playerClipDescription(String muscles) {
+    return 'Clip în buclă care arată mișcarea. Mușchii lucrați: $muscles.';
+  }
+
+  @override
   String get positionStanding => 'în picioare';
 
   @override
@@ -1703,6 +1812,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get positionBentOver => 'aplecat';
+
+  @override
+  String get positionOnKnees => 'pe genunchi';
+
+  @override
+  String get positionHanging => 'atârnat';
 
   @override
   String get muscleShoulders => 'umeri (deltoid)';
@@ -2439,6 +2554,211 @@ class AppLocalizationsRo extends AppLocalizations {
       'rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept.';
 
   @override
+  String get guideBarbellBenchPressStep1 =>
+      'Întins pe bancă, cu ochii sub bară și tălpile pe sol, prinde bara puțin mai larg decât umerii.';
+
+  @override
+  String get guideBarbellBenchPressStep2 =>
+      'Coboară bara controlat până atinge ușor pieptul, cu coatele puțin spre corp.';
+
+  @override
+  String get guideBarbellBenchPressStep3 =>
+      'Împinge bara în sus, expirând, până la brațe întinse.';
+
+  @override
+  String get guideBarbellBenchPressMistake =>
+      'lași coatele să plece lateral, în linie cu umerii. Ține-le puțin spre corp.';
+
+  @override
+  String get guideBarbellOverheadPressStep1 =>
+      'Ține bara pe umeri, cu mâinile puțin mai larg decât umerii și picioarele la lățimea șoldurilor.';
+
+  @override
+  String get guideBarbellOverheadPressStep2 =>
+      'Strânge abdomenul și fesierii, apoi împinge bara drept în sus, ducând capul puțin înapoi.';
+
+  @override
+  String get guideBarbellOverheadPressStep3 =>
+      'Coboară bara controlat înapoi pe umeri.';
+
+  @override
+  String get guideBarbellOverheadPressMistake =>
+      'te arcuiești pe spate ca să împingi. Strânge abdomenul și fesierii.';
+
+  @override
+  String get guideCableKneelingPulldownStep1 =>
+      'Îngenunchează în fața scripetelui de sus și prinde mânerele cu brațele întinse.';
+
+  @override
+  String get guideCableKneelingPulldownStep2 =>
+      'Trage coatele în jos, spre coaste, cu pieptul sus.';
+
+  @override
+  String get guideCableKneelingPulldownStep3 =>
+      'Lasă mânerele să urce controlat până la brațe întinse.';
+
+  @override
+  String get guideCableKneelingPulldownMistake =>
+      'tragi cu tot corpul, lăsându-te pe spate. Ține trunchiul nemișcat.';
+
+  @override
+  String get guideBandAssistedPullUpStep1 =>
+      'Prinde banda de bară și pune un genunchi sau o talpă în ea; apucă bara puțin mai larg decât umerii.';
+
+  @override
+  String get guideBandAssistedPullUpStep2 =>
+      'Trage coatele în jos până ajunge bărbia deasupra barei.';
+
+  @override
+  String get guideBandAssistedPullUpStep3 =>
+      'Coboară lent până la brațe întinse.';
+
+  @override
+  String get guideBandAssistedPullUpMistake =>
+      'te balansezi ca să urci. Pornește fiecare repetare din brațe întinse, fără elan.';
+
+  @override
+  String get guideBarbellBackSquatStep1 =>
+      'Așază bara pe spatele umerilor, ieși din suport și pune picioarele la lățimea umerilor.';
+
+  @override
+  String get guideBarbellBackSquatStep2 =>
+      'Coboară ca și cum te-ai așeza, cu pieptul sus și genunchii în direcția vârfurilor.';
+
+  @override
+  String get guideBarbellBackSquatStep3 =>
+      'Ridică-te împingând în tălpi, până ești drept.';
+
+  @override
+  String get guideBarbellBackSquatMistake =>
+      'ți se rotunjește spatele jos. Coboară doar cât rămâne spatele drept.';
+
+  @override
+  String get guideBarbellHipThrustStep1 =>
+      'Sprijină partea de sus a spatelui de marginea băncii, cu bara peste șolduri și tălpile pe sol.';
+
+  @override
+  String get guideBarbellHipThrustStep2 =>
+      'Ridică șoldurile strângând fesierii, până corpul e drept de la umeri la genunchi.';
+
+  @override
+  String get guideBarbellHipThrustStep3 => 'Coboară controlat.';
+
+  @override
+  String get guideBarbellHipThrustMistake =>
+      'te arcuiești din spate sus. Privește în față și ridică din fesieri.';
+
+  @override
+  String get guideBackExtension45Step1 =>
+      'Fixează gleznele sub suport, cu marginea pernei puțin sub șolduri.';
+
+  @override
+  String get guideBackExtension45Step2 =>
+      'Coboară trunchiul din șolduri, cu spatele drept.';
+
+  @override
+  String get guideBackExtension45Step3 =>
+      'Ridică-te strângând fesierii, până corpul e în linie dreaptă.';
+
+  @override
+  String get guideBackExtension45Mistake =>
+      'urci peste linia corpului, arcuind spatele. Oprește-te când ești drept.';
+
+  @override
+  String get guideLegExtensionBenchStep1 =>
+      'Stai pe bancă, cu gleznele sub rola de jos a atașamentului.';
+
+  @override
+  String get guideLegExtensionBenchStep2 =>
+      'Întinde picioarele până sunt drepte, cu o scurtă pauză sus.';
+
+  @override
+  String get guideLegExtensionBenchStep3 => 'Coboară controlat.';
+
+  @override
+  String get guideLegExtensionBenchMistake =>
+      'lași greutatea să cadă. Coboară lent, în 2 secunde.';
+
+  @override
+  String get guideLegCurlBenchLyingStep1 =>
+      'Culcă-te cu fața în jos pe bancă, cu rola deasupra călcâielor.';
+
+  @override
+  String get guideLegCurlBenchLyingStep2 =>
+      'Îndoaie genunchii și adu rola spre fesieri, cu șoldurile lipite de bancă.';
+
+  @override
+  String get guideLegCurlBenchLyingStep3 => 'Întinde picioarele controlat.';
+
+  @override
+  String get guideLegCurlBenchLyingMistake =>
+      'îți ridici șoldurile de pe bancă. Ține-le lipite și folosește o greutate mai mică.';
+
+  @override
+  String get guideCableGluteKickbackStep1 =>
+      'Prinde manșeta de gleznă la cablul de jos și ține-te de cadru cu mâinile.';
+
+  @override
+  String get guideCableGluteKickbackStep2 =>
+      'Du piciorul în spate strângând fesierul, cu spatele drept.';
+
+  @override
+  String get guideCableGluteKickbackStep3 =>
+      'Revino controlat, apoi schimbă piciorul.';
+
+  @override
+  String get guideCableGluteKickbackMistake =>
+      'arcuiești spatele ca să duci piciorul mai sus. Mișcă doar din șold.';
+
+  @override
+  String get guideEzBarSkullCrusherStep1 =>
+      'Întins pe bancă, ține bara EZ deasupra pieptului, cu brațele întinse.';
+
+  @override
+  String get guideEzBarSkullCrusherStep2 =>
+      'Îndoaie doar coatele și coboară bara spre frunte.';
+
+  @override
+  String get guideEzBarSkullCrusherStep3 =>
+      'Întinde brațele la loc, cu coatele nemișcate.';
+
+  @override
+  String get guideEzBarSkullCrusherMistake =>
+      'lași coatele să se depărteze. Ține-le îndreptate în sus, la lățimea umerilor.';
+
+  @override
+  String get guideCableKneelingCrunchStep1 =>
+      'Îngenunchează în fața scripetelui de sus și ține funia lângă cap.';
+
+  @override
+  String get guideCableKneelingCrunchStep2 =>
+      'Rulează trunchiul în jos, adunând coastele spre bazin.';
+
+  @override
+  String get guideCableKneelingCrunchStep3 =>
+      'Revino lent, fără să lași greutatea să te tragă.';
+
+  @override
+  String get guideCableKneelingCrunchMistake =>
+      'tragi cu brațele și te lași pe călcâie. Ține mâinile lângă cap și îndoaie doar spatele.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep1 =>
+      'Îngenunchează și prinde roata sub umeri.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep2 =>
+      'Rulează roata în față doar cât poți ține spatele drept și abdomenul strâns.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep3 =>
+      'Trage roata înapoi spre genunchi, din abdomen.';
+
+  @override
+  String get guideAbWheelRolloutKneelingMistake =>
+      'ți se lasă spatele jos spre sol. Mergi mai puțin în față.';
+
+  @override
   String get workoutClose => 'Închide antrenamentul';
 
   @override
@@ -2922,7 +3242,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get comparatorTitle => 'Înainte / după';
 
   @override
-  String get communityInfo => 'Detalii grup și setări locație';
+  String get communityInfo => 'Detalii grup';
 
   @override
   String communityZoneName(String city, String district) {
@@ -2942,8 +3262,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get communityApproximateNote =>
-      'Folosim doar zona aproximativă, niciodată locația exactă.';
+  String get communityApproximateNote => 'Grupul localității din profilul tău.';
 
   @override
   String get communityModeratedStrong => 'Grup moderat.';
@@ -3018,6 +3337,293 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String communitySendRateLimited(String time) {
+    return 'Ai trimis multe mesaje în ultima oră. Poți scrie din nou de la $time.';
+  }
+
+  @override
+  String get communitySendLinks =>
+      'În primele 7 zile de la crearea contului, mesajele nu pot avea linkuri.';
+
+  @override
+  String get communitySendDuplicate =>
+      'Ai trimis deja același mesaj în ultimele 24 de ore.';
+
+  @override
+  String get communitySendNetwork =>
+      'Mesajul n-a plecat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get communitySendRejected =>
+      'Mesajul n-a putut fi trimis. Încearcă din nou.';
+
+  @override
+  String get communityHiddenPending => 'Ascuns până la verificare';
+
+  @override
+  String get communityHiddenWhat => 'Ce înseamnă?';
+
+  @override
+  String get communityHiddenTitle => 'Mesaj ascuns';
+
+  @override
+  String get communityHiddenBody =>
+      'Un moderator verifică mesajul. Dacă respectă regulile, devine vizibil pentru toți.';
+
+  @override
+  String groupRequestNoGroup(String area) {
+    return 'Încă nu există un grup în $area';
+  }
+
+  @override
+  String get groupRequestLead =>
+      'Poți cere crearea lui. După aprobare, grupul primește automat trei subgrupuri:';
+
+  @override
+  String get groupRequestGeneral => 'General';
+
+  @override
+  String get groupRequestModerator => 'Vreau să fiu moderator local';
+
+  @override
+  String get groupRequestModeratorBody =>
+      'Vezi raportările din grup și poți ascunde mesaje care încalcă regulile. Poți renunța oricând.';
+
+  @override
+  String get groupRequestReview =>
+      'Un admin verifică cererea, de obicei în 1–2 zile. Te anunțăm în aplicație.';
+
+  @override
+  String get groupRequestOnePending =>
+      'Pentru o localitate poate exista o singură cerere în așteptare.';
+
+  @override
+  String groupRequestSend(String area) {
+    return 'Cere grupul $area';
+  }
+
+  @override
+  String groupRequestLocality(String locality, String county) {
+    return '$locality, jud. $county';
+  }
+
+  @override
+  String groupRequestOtherTitle(String area) {
+    return 'Grupul $area e în curs de aprobare';
+  }
+
+  @override
+  String get groupRequestOtherLead =>
+      'Cineva din localitate l-a cerut deja. După aprobare, apare aici, cu trei subgrupuri:';
+
+  @override
+  String groupRequestSentTitle(String area) {
+    return 'Grupul $area';
+  }
+
+  @override
+  String get groupRequestInReview => 'În verificare';
+
+  @override
+  String get groupRequestStepSent => 'Cerere trimisă';
+
+  @override
+  String groupRequestStepSentModerator(String date) {
+    return '$date · cu tine ca moderator local';
+  }
+
+  @override
+  String get groupRequestStepReview => 'Verificare de către un admin';
+
+  @override
+  String get groupRequestStepReviewTime => 'De obicei 1–2 zile';
+
+  @override
+  String get groupRequestStepGroup => 'Grupul apare în aplicație';
+
+  @override
+  String get groupRequestWithdraw => 'Retrage cererea';
+
+  @override
+  String get groupRequestAnswerLabel => 'Cum arată răspunsul';
+
+  @override
+  String groupRequestApproved(String area) {
+    return 'Grupul $area a fost aprobat';
+  }
+
+  @override
+  String get groupRequestApprovedModerator =>
+      'Ești moderatorul local. Primul mesaj îl poți scrie tu.';
+
+  @override
+  String get groupRequestApprovedBody => 'Primul mesaj îl poți scrie tu.';
+
+  @override
+  String get groupRequestRejected => 'Cererea nu a fost aprobată';
+
+  @override
+  String groupRequestRejectedReason(String reason) {
+    return 'Motiv: $reason';
+  }
+
+  @override
+  String get groupRequestRejectedExample =>
+      'Motivul îl scrie adminul care a verificat cererea.';
+
+  @override
+  String get groupRequestWithdrawTitle => 'Retragi cererea?';
+
+  @override
+  String groupRequestWithdrawBody(String area) {
+    return 'Grupul $area nu mai e cerut. Oricine din localitate îl poate cere din nou, inclusiv tu.';
+  }
+
+  @override
+  String get groupRequestFailurePending =>
+      'Între timp, altcineva a cerut grupul.';
+
+  @override
+  String get groupRequestFailureExists => 'Grupul există deja.';
+
+  @override
+  String groupRequestFailureTooSoon(String date) {
+    return 'Poți cere din nou grupul de pe $date.';
+  }
+
+  @override
+  String get groupRequestFailureLimit =>
+      'Ai trimis mai multe cereri azi. Încearcă din nou mâine.';
+
+  @override
+  String get groupRequestFailureNetwork =>
+      'Cererea n-a plecat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get groupRequestFailureRejected =>
+      'Cererea n-a putut fi trimisă. Încearcă din nou mai târziu.';
+
+  @override
+  String get groupRequestWithdrawFailed =>
+      'Cererea n-a putut fi retrasă. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get moderationRow => 'Moderare';
+
+  @override
+  String moderationRowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de mesaje de verificat',
+      few: '$count mesaje de verificat',
+      one: 'Un mesaj de verificat',
+      zero: 'Nimic de verificat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moderationTitle => 'Moderare';
+
+  @override
+  String moderationLead(String area) {
+    return 'Mesajele raportate din grupurile $area. Decizia ta se vede la toți membrii.';
+  }
+
+  @override
+  String get moderationOpen => 'De verificat';
+
+  @override
+  String get moderationHidden => 'Ascunse de moderare';
+
+  @override
+  String get moderationEmpty => 'Nimic de verificat acum.';
+
+  @override
+  String get moderationHiddenEmpty => 'Niciun mesaj ascuns de moderare.';
+
+  @override
+  String get moderationNote =>
+      'Nu vezi cine a raportat. Fiecare decizie se scrie în jurnal.';
+
+  @override
+  String get moderationStatusInReview => 'În verificare';
+
+  @override
+  String get moderationStatusAutoHidden => 'Ascuns automat';
+
+  @override
+  String get moderationStatusHidden => 'Ascuns';
+
+  @override
+  String moderationReports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de raportări',
+      few: '$count raportări',
+      one: 'o raportare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moderationFiltered => 'cuvânt din listă';
+
+  @override
+  String get moderationAuthorDeleted => 'Cont șters';
+
+  @override
+  String moderationMeta(String author, String time, String group) {
+    return '$author · $time · $group';
+  }
+
+  @override
+  String get moderationCaseTitle => 'Mesaj raportat';
+
+  @override
+  String get moderationCaseHiddenTitle => 'Mesaj ascuns';
+
+  @override
+  String get moderationCaseExplain =>
+      '„Ascunde” îl scoate din grup pentru toți. „Restabilește” îl face din nou vizibil și închide raportările.';
+
+  @override
+  String get moderationCaseAuthorDeleted =>
+      'Autorul și-a șters contul. La închiderea cazului, mesajul se șterge.';
+
+  @override
+  String get moderationHide => 'Ascunde mesajul';
+
+  @override
+  String get moderationKeepHidden => 'Păstrează ascuns';
+
+  @override
+  String get moderationRestore => 'Restabilește';
+
+  @override
+  String get moderationDismiss => 'Respinge raportarea';
+
+  @override
+  String get moderationHiddenDone => 'Mesajul a fost ascuns.';
+
+  @override
+  String get moderationRestoredDone => 'Mesajul a fost restabilit.';
+
+  @override
+  String get moderationFailureStale =>
+      'Între timp, cazul s-a schimbat. Lista s-a reîncărcat.';
+
+  @override
+  String get moderationFailureNotAllowed =>
+      'Nu mai ești moderator pentru această zonă.';
+
+  @override
+  String get moderationFailureNetwork =>
+      'Decizia n-a plecat. Verifică internetul și încearcă din nou.';
+
+  @override
   String get communityReportedAnnounce =>
       'Mesajul a fost raportat și nu-ți mai apare.';
 
@@ -3074,47 +3680,83 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get communityIntroLead =>
-      'Antrenează-te alături de oameni din zona ta: întrebări, sfaturi de la mentori și antrenamentele terminate.';
+      'Antrenează-te alături de oameni din localitatea ta: întrebări, sfaturi și antrenamentele terminate.';
 
   @override
   String get communityPrivacyArea =>
-      'Folosim doar zona aproximativă (orașul și cartierul), niciodată locația exactă.';
+      'Grupul e al localității din profil: comuna, orașul sau sectorul. Nu folosim locația telefonului.';
 
   @override
   String get communityPrivacyCode =>
-      'Poziția devine pe loc un cod de zonă de circa 5 km. Coordonatele nu pleacă de pe telefon.';
+      'Ceilalți văd doar numele tău scurt și avatarul, niciodată emailul sau telefonul.';
 
   @override
   String get communityPrivacyPhotos =>
       'Pozele tale de progres nu apar niciodată în comunitate.';
 
   @override
-  String get communityUseLocation => 'Folosește locația aproximativă';
+  String get communityIntroGroup => 'Grupul localității tale';
 
   @override
-  String get communityChooseCity => 'Aleg orașul';
+  String communityMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de membri',
+      few: '$count membri',
+      one: '1 membru',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get communityLocating => 'Se caută zona…';
+  String get communityJoin => 'Intră în grup';
 
   @override
-  String get communityLocationBlocked =>
-      'Locația e oprită pentru Forma. O poți porni din Setări sau poți alege orașul.';
+  String get communityChangeLocality => 'Schimbă localitatea';
 
   @override
-  String get communityLocationServiceOff =>
-      'Localizarea telefonului e oprită. Pornește-o din setările telefonului sau alege orașul.';
+  String get communityLoadFailed =>
+      'Nu am putut încărca grupul. Verifică internetul și încearcă din nou.';
 
   @override
-  String get communityLocationFailed =>
-      'Nu am putut afla zona. Încearcă din nou sau alege orașul.';
+  String communitySuspendedLead(String date) {
+    return 'Contul tău e suspendat în Comunitate până pe $date.';
+  }
 
   @override
-  String get communityNoGroupHere =>
-      'Încă nu există un grup în zona ta. Alege cel mai apropiat oraș din listă.';
+  String get communitySuspendedPermanentLead =>
+      'Contul tău e suspendat definitiv în Comunitate.';
 
   @override
-  String get communityCityPickerTitle => 'Alege orașul';
+  String get communitySuspendedReason => 'Motivul';
+
+  @override
+  String get communitySuspendedRest =>
+      'Planul, antrenamentele și progresul merg ca de obicei.';
+
+  @override
+  String get communityAnnouncementLabel => 'Anunț de la echipa Forma';
+
+  @override
+  String get communityAnnouncementClose => 'Ascunde anunțul';
+
+  @override
+  String get communityAnnouncementOk => 'Am înțeles';
+
+  @override
+  String communityLocalityRow(String name) {
+    return 'Localitatea: $name';
+  }
+
+  @override
+  String get communityChange => 'Schimbă';
+
+  @override
+  String get communityGroupBeginners => 'Începători';
+
+  @override
+  String get communityGroupHome => 'Antrenament acasă';
 
   @override
   String get communityRulesTitle => 'Regulile grupului';
@@ -3152,26 +3794,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get communityInfoZone => 'Zona';
 
   @override
-  String get communityZoneFromLocation => 'Din locația aproximativă';
-
-  @override
-  String get communityZoneChosen => 'Aleasă de tine';
-
-  @override
-  String get communityChangeZone => 'Schimbă zona';
-
-  @override
   String get communityBlockedPeople => 'Persoane blocate';
 
   @override
   String get communityBlockedNone => 'Nimeni';
-
-  @override
-  String get communityStopLocation => 'Oprește locația';
-
-  @override
-  String get communityStopLocationDetail =>
-      'Zona se șterge de pe telefon. O poți alege din nou oricând.';
 
   @override
   String get communityUnblock => 'Deblochează';
@@ -3242,17 +3868,2251 @@ class AppLocalizationsRo extends AppLocalizations {
       'Termină un antrenament ca să-l poți partaja.';
 
   @override
-  String communityMemberCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count de membri',
-      few: '$count membri',
-      one: '1 membru',
-    );
-    return '$_temp0';
+  String get communityYouInitials => 'Tu';
+
+  @override
+  String get accountOptional => '· opțional';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountEmailPlaceholder => 'nume@exemplu.ro';
+
+  @override
+  String get accountPassword => 'Parolă';
+
+  @override
+  String get accountShowPassword => 'Arată parola';
+
+  @override
+  String get accountHidePassword => 'Ascunde parola';
+
+  @override
+  String get signUpTitle => 'Creează-ți contul';
+
+  @override
+  String get signUpLead =>
+      'Îți păstrezi planul pe orice telefon și intri în comunitatea din zona ta.';
+
+  @override
+  String get signUpFirstName => 'Prenume';
+
+  @override
+  String get signUpFirstNamePlaceholder => 'Andrei';
+
+  @override
+  String get signUpLastName => 'Nume';
+
+  @override
+  String get signUpLastNamePlaceholder => 'Popescu';
+
+  @override
+  String signUpCommunityName(String name) {
+    return 'În comunitate apari ca „$name”';
   }
 
   @override
-  String get communityYouInitials => 'Tu';
+  String get signUpPasswordPlaceholder => 'Minimum 8 caractere';
+
+  @override
+  String get signUpPhone => 'Telefon';
+
+  @override
+  String get signUpPhoneNote => '· opțional, pentru recuperarea contului';
+
+  @override
+  String get signUpPhonePrefix => '+40';
+
+  @override
+  String get signUpPhonePlaceholder => '7xx xxx xxx';
+
+  @override
+  String get signUpLocality => 'Localitate';
+
+  @override
+  String get signUpLocalityPlaceholder => 'Caută, ex. Cluj-Napoca';
+
+  @override
+  String get signUpLocalityHint =>
+      'Din lista oficială a localităților. Stabilește grupul tău din comunitate.';
+
+  @override
+  String get signUpContinue => 'Continuă';
+
+  @override
+  String get signUpHaveAccount => 'Ai deja cont?';
+
+  @override
+  String get signUpHaveAccountAction => 'Intră';
+
+  @override
+  String get accountErrorFirstNameMissing => 'Scrie-ți prenumele.';
+
+  @override
+  String get accountErrorNameInvalid =>
+      'Doar litere, spații, apostrof, punct și cratimă.';
+
+  @override
+  String get accountErrorNameTooLong => 'Cel mult 40 de caractere.';
+
+  @override
+  String get accountErrorEmailMissing => 'Scrie adresa de email.';
+
+  @override
+  String get accountErrorEmailInvalid => 'Adresa de email nu pare corectă.';
+
+  @override
+  String get accountErrorPasswordMissing => 'Scrie parola.';
+
+  @override
+  String get accountErrorPasswordShort =>
+      'Parola are nevoie de minimum 8 caractere.';
+
+  @override
+  String get accountErrorPhoneInvalid =>
+      'Scrie un număr românesc, ex. 722 123 456.';
+
+  @override
+  String get accountErrorLocalityMissing => 'Alege localitatea din listă.';
+
+  @override
+  String get localityTitle => 'Localitatea ta';
+
+  @override
+  String get localitySubtitle =>
+      'Din lista oficială a localităților. Stabilește grupul tău din comunitate.';
+
+  @override
+  String get localitySubtitleChange =>
+      'Stabilește grupul tău din Comunitate. Se poate schimba o dată la 30 de zile.';
+
+  @override
+  String localityLockedUntil(String date) {
+    return 'Poți schimba localitatea din nou de pe $date.';
+  }
+
+  @override
+  String get localityChangeRule =>
+      'Localitatea se poate schimba o dată la 30 de zile, ca grupurile din Comunitate să rămână ale oamenilor din zonă.';
+
+  @override
+  String get localitySearchLabel => 'Caută localitatea';
+
+  @override
+  String get localityTypeMore => 'Scrie cel puțin 2 litere.';
+
+  @override
+  String get localityNone =>
+      'Nicio localitate găsită. Verifică numele sau caută comuna.';
+
+  @override
+  String get localityError =>
+      'Lista nu s-a încărcat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get localityUseLocation => 'Folosește locația aproximativă';
+
+  @override
+  String get localityUseLocationDetail =>
+      'Găsim localitățile din apropiere, pe telefon';
+
+  @override
+  String get localityLocating => 'Caut localitățile din apropiere…';
+
+  @override
+  String get localityLocationWhy =>
+      'Ca să-ți propunem localitățile din apropiere, folosim o dată locația aproximativă a telefonului.';
+
+  @override
+  String get localityLocationPrivacy =>
+      'Calculul se face pe telefon. Coordonatele nu pleacă de pe telefon: în cont ajunge doar localitatea pe care o alegi.';
+
+  @override
+  String get localityLocationNotNow => 'Nu acum';
+
+  @override
+  String get localityNearby => 'Lângă tine';
+
+  @override
+  String get localityLocationDenied =>
+      'Fără acces la locație. Caută localitatea după nume.';
+
+  @override
+  String get localityLocationBlocked =>
+      'Locația e oprită pentru Forma. O poți porni din Setări sau poți căuta după nume.';
+
+  @override
+  String get localityLocationServiceOff =>
+      'Localizarea telefonului e oprită. Pornește-o din setările telefonului sau caută după nume.';
+
+  @override
+  String get localityLocationFailed =>
+      'Nu am putut afla locația. Încearcă din nou sau caută după nume.';
+
+  @override
+  String get profileDataSources => 'Surse de date';
+
+  @override
+  String get profileDataSourcesValue => 'SIRUTA, Wikidata';
+
+  @override
+  String get dataSourcesTitle => 'Surse de date';
+
+  @override
+  String get dataSourcesLead =>
+      'Forma folosește aceste date publice. Mulțumim celor care le întrețin.';
+
+  @override
+  String get dataSourcesLocalitiesLabel => 'Lista localităților';
+
+  @override
+  String get dataSourcesSiruta => 'INS, registrul SIRUTA 2025';
+
+  @override
+  String get dataSourcesCcBy => 'Licența CC BY 4.0';
+
+  @override
+  String get dataSourcesLocalitiesUse =>
+      'Numele localităților, comunelor, orașelor și județelor, la alegerea localității.';
+
+  @override
+  String get dataSourcesCoordinatesLabel => 'Coordonatele localităților';
+
+  @override
+  String get dataSourcesWikidata => 'Wikidata';
+
+  @override
+  String get dataSourcesCc0 => 'Licența CC0 1.0 (domeniu public)';
+
+  @override
+  String get dataSourcesCoordinatesUse =>
+      'Folosite doar pe telefon, la „Folosește locația aproximativă”.';
+
+  @override
+  String get localityKindMunicipality => 'Municipiu';
+
+  @override
+  String get localityKindTown => 'Oraș';
+
+  @override
+  String get localityKindCommune => 'Comună';
+
+  @override
+  String localityOfMunicipality(String name) {
+    return 'Municipiul $name';
+  }
+
+  @override
+  String localityOfTown(String name) {
+    return 'Orașul $name';
+  }
+
+  @override
+  String localityOfCommune(String name) {
+    return 'Comuna $name';
+  }
+
+  @override
+  String localityDetail(String area, String county) {
+    return '$area · $county';
+  }
+
+  @override
+  String get consentsTitle => 'Acordurile tale';
+
+  @override
+  String get consentsLead =>
+      'Alegi tu ce date păstrăm în cont. Le poți schimba oricând din Profil.';
+
+  @override
+  String get consentsTermsTitle => 'Termeni și confidențialitate';
+
+  @override
+  String get consentsRequired => 'OBLIGATORIU';
+
+  @override
+  String consentsTermsText(String terms, String privacy) {
+    return 'Accept $terms și $privacy.';
+  }
+
+  @override
+  String get consentsTermsLink => 'Termenii de utilizare';
+
+  @override
+  String get consentsPrivacyLink => 'Politica de confidențialitate';
+
+  @override
+  String get consentsTermsSemantic =>
+      'Accept Termenii și Politica de confidențialitate';
+
+  @override
+  String get consentsHealthTitle => 'Datele de sănătate în cont';
+
+  @override
+  String get consentsHealthBody =>
+      'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.';
+
+  @override
+  String get consentsHealthPhotos =>
+      'Pozele de progres nu ajung niciodată pe server.';
+
+  @override
+  String get consentsHealthSemantic =>
+      'Sunt de acord ca datele de sănătate să fie salvate în cont';
+
+  @override
+  String get consentsOptional => 'Opționale';
+
+  @override
+  String get consentsAnalyticsTitle => 'Statistici anonime';
+
+  @override
+  String get consentsAnalyticsBody =>
+      'Statistici de folosire și rapoarte de erori, fără date personale. Ne ajută să vedem ce funcționează și ce se strică.';
+
+  @override
+  String get consentsMarketingTitle => 'Noutăți prin notificări';
+
+  @override
+  String get consentsMarketingBody =>
+      'Funcții noi și provocări din comunitate.';
+
+  @override
+  String get consentsCreate => 'Creează contul';
+
+  @override
+  String get consentsHintRequired =>
+      'Bifează Termenii și confidențialitatea ca să continui.';
+
+  @override
+  String get consentsHintSaved => 'Salvăm data și versiunea fiecărui acord.';
+
+  @override
+  String get consentsDocumentsError =>
+      'Acordurile nu s-au încărcat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get accountRetry => 'Încearcă din nou';
+
+  @override
+  String get confirmTitle => 'Verifică-ți emailul';
+
+  @override
+  String confirmBody(String email) {
+    return 'Am trimis un link de confirmare la $email. Deschide-l ca să-ți activezi contul.';
+  }
+
+  @override
+  String get confirmStep1 => 'Deschide emailul de la Forma.';
+
+  @override
+  String get confirmStep2 =>
+      'Apasă „Confirmă contul”. Aplicația se deschide singură.';
+
+  @override
+  String get confirmStep3 => 'Nu-l găsești? Uită-te și în Spam sau Promoții.';
+
+  @override
+  String get confirmOffline =>
+      'Până confirmi, aplicația merge normal pe acest telefon.';
+
+  @override
+  String get confirmOpenEmail => 'Deschide aplicația de email';
+
+  @override
+  String get confirmOpenEmailFailed =>
+      'Nu am găsit o aplicație de email pe telefon. Deschide emailul de pe alt dispozitiv.';
+
+  @override
+  String get confirmResend => 'Retrimite emailul';
+
+  @override
+  String confirmResendIn(String time) {
+    return 'Retrimite emailul · $time';
+  }
+
+  @override
+  String get confirmResent => 'Ți-am trimis din nou emailul.';
+
+  @override
+  String get confirmWrongAddress => 'Am greșit adresa';
+
+  @override
+  String get signInTitle => 'Bine ai revenit';
+
+  @override
+  String get signInLead =>
+      'Intră în cont ca să-ți aduci planul, istoricul și grupul din comunitate.';
+
+  @override
+  String get signInPasswordPlaceholder => 'Parola ta';
+
+  @override
+  String get signInForgot => 'Ai uitat parola?';
+
+  @override
+  String get signInResetTitle => 'Resetează parola';
+
+  @override
+  String get signInResetBody =>
+      'Îți trimitem un link pe email. Din motive de siguranță, linkul e valabil o oră.';
+
+  @override
+  String get signInResetSend => 'Trimite linkul';
+
+  @override
+  String signInResetSent(String email) {
+    return 'Dacă există un cont cu $email, linkul e pe drum. Verifică și Spam sau Promoții.';
+  }
+
+  @override
+  String get signInSubmit => 'Intră';
+
+  @override
+  String get signInNoAccount => 'Nu ai cont?';
+
+  @override
+  String get signInNoAccountAction => 'Creează unul';
+
+  @override
+  String get newPasswordTitle => 'Parolă nouă';
+
+  @override
+  String get newPasswordLead => 'Alege o parolă nouă pentru contul tău.';
+
+  @override
+  String get newPasswordLabel => 'Parola nouă';
+
+  @override
+  String get newPasswordSave => 'Salvează parola';
+
+  @override
+  String get accountFailureInvalidCredentials =>
+      'Emailul sau parola nu se potrivesc.';
+
+  @override
+  String get accountFailureEmailNotConfirmed =>
+      'Confirmă-ți întâi emailul, din linkul primit când ți-ai creat contul.';
+
+  @override
+  String get accountFailureWeakPassword =>
+      'Parola e prea ușor de ghicit. Alege alta.';
+
+  @override
+  String get accountFailureRateLimited =>
+      'Prea multe încercări. Mai încearcă peste un minut.';
+
+  @override
+  String get accountFailureNetwork =>
+      'Nu ne putem conecta. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get accountFailureRejected =>
+      'Serverul n-a acceptat datele. Verifică formularul și încearcă din nou.';
+
+  @override
+  String get accountFailureLinkExpired =>
+      'Linkul a expirat sau a fost deja folosit. Cere unul nou.';
+
+  @override
+  String get accountFailureAgeLocked =>
+      'Categoria de vârstă nu se mai poate schimba în sus.';
+
+  @override
+  String get accountFailureLocalityTooSoon =>
+      'Localitatea s-a schimbat de curând. O poți schimba din nou peste câteva zile.';
+
+  @override
+  String get accountFailureUnknown => 'Ceva n-a mers. Încearcă din nou.';
+
+  @override
+  String get profileAccountCreate => 'Creează-ți contul';
+
+  @override
+  String get profileAccountSignIn => 'Intră în cont';
+
+  @override
+  String profileAccountEmail(String email) {
+    return 'Cont: $email';
+  }
+
+  @override
+  String get profileSignOut => 'Deconectează-te';
+
+  @override
+  String get profileChangeAvatar => 'Schimbă avatarul';
+
+  @override
+  String profileSubtitle(String locality, String month) {
+    return '$locality · membru din $month';
+  }
+
+  @override
+  String get profileCommunityNote =>
+      'În comunitate se văd doar avatarul, prenumele și inițiala.';
+
+  @override
+  String get profileGuestTitle => 'Profil';
+
+  @override
+  String get profileGuestSubtitle =>
+      'Fără cont · totul rămâne pe acest telefon';
+
+  @override
+  String get profileGroupAccount => 'Cont';
+
+  @override
+  String get profileGroupTraining => 'Antrenament';
+
+  @override
+  String get profileGroupPrivacy => 'Confidențialitate';
+
+  @override
+  String get profilePersonalData => 'Date personale';
+
+  @override
+  String get profileLocality => 'Localitate';
+
+  @override
+  String get profileAvatar => 'Avatar';
+
+  @override
+  String get profileEquipment => 'Profil echipament';
+
+  @override
+  String get profileCalendar => 'Calendar';
+
+  @override
+  String profileCalendarOn(String time) {
+    return 'Pornit · $time';
+  }
+
+  @override
+  String get profileCalendarOff => 'Oprit';
+
+  @override
+  String get profilePhotos => 'Pozele de progres';
+
+  @override
+  String profilePhotosValue(String day, String weeks) {
+    return '$day, la $weeks săpt.';
+  }
+
+  @override
+  String get profilePhotosOff => 'Reminder oprit';
+
+  @override
+  String get profileConsents => 'Acorduri';
+
+  @override
+  String profileConsentsValue(String active, String total) {
+    return '$active din $total active';
+  }
+
+  @override
+  String get profileCorrectAgeValue => 'o singură dată';
+
+  @override
+  String get profileLoadFailed =>
+      'Profilul nu s-a încărcat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get profileDeleteAccount => 'Șterge contul';
+
+  @override
+  String get deleteAccountCalendarNote =>
+      'Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar, ca să ștergem evenimentele Forma.';
+
+  @override
+  String get deleteAccountCancel => 'Renunță';
+
+  @override
+  String get avatarTitle => 'Avatarul tău';
+
+  @override
+  String get avatarPreviewLabel => 'Avatarul ales';
+
+  @override
+  String get avatarLead => 'Așa apari în comunitate, lângă mesajele tale.';
+
+  @override
+  String get avatarPick => 'Alege unul';
+
+  @override
+  String get avatarGroupLabel => 'Avatare';
+
+  @override
+  String get avatarNote =>
+      'Poza reală de profil va veni într-o versiune viitoare. Pozele de progres nu pot fi folosite ca avatar.';
+
+  @override
+  String get avatarSave => 'Salvează avatarul';
+
+  @override
+  String avatarSilhouette(String hair, String background) {
+    return 'Siluetă, $hair, fundal $background';
+  }
+
+  @override
+  String avatarInitials(String background) {
+    return 'Inițiale pe fundal $background';
+  }
+
+  @override
+  String get avatarHairShort => 'păr scurt';
+
+  @override
+  String get avatarHairLong => 'păr lung';
+
+  @override
+  String get avatarHairBun => 'coc';
+
+  @override
+  String get avatarHairCurly => 'păr creț';
+
+  @override
+  String get avatarHairSidePart => 'cărare laterală';
+
+  @override
+  String get avatarHairNone => 'fără păr';
+
+  @override
+  String get avatarBgLime => 'lime';
+
+  @override
+  String get avatarBgInk => 'negru';
+
+  @override
+  String get avatarBgViolet => 'mov';
+
+  @override
+  String get avatarBgBlue => 'albastru';
+
+  @override
+  String get avatarBgCoral => 'coral';
+
+  @override
+  String get avatarBgGrey => 'gri';
+
+  @override
+  String get avatarBgPink => 'roz';
+
+  @override
+  String get personalTitle => 'Date personale';
+
+  @override
+  String get personalLead =>
+      'Numele apar în comunitate ca prenume și inițială. Telefonul e doar pentru recuperarea contului.';
+
+  @override
+  String get personalEmailNote =>
+      'Emailul contului nu se poate schimba încă din aplicație.';
+
+  @override
+  String get personalSave => 'Salvează';
+
+  @override
+  String get consentsManageSave => 'Salvează acordurile';
+
+  @override
+  String get consentsTermsAccepted =>
+      'Acceptate la crearea contului. Le retragi doar ștergând contul.';
+
+  @override
+  String get consentsHealthOffNote =>
+      'Fără acord, datele de sănătate rămân doar pe acest telefon.';
+
+  @override
+  String sessionOptionsMeta(String day, String length) {
+    return '$day · $length';
+  }
+
+  @override
+  String get sessionMoveTitle => 'Mută pe altă zi';
+
+  @override
+  String get sessionMoveSubtitle => 'Alegi o zi liberă din săptămâna asta.';
+
+  @override
+  String get sessionSkipTitle => 'Sari peste';
+
+  @override
+  String sessionSkipMovesTo(String session, String day) {
+    return '$session trece pe $day. Seria și progresia nu se pierd.';
+  }
+
+  @override
+  String sessionSkipDropped(String session) {
+    return '$session nu mai încape săptămâna asta. Seria și progresia nu se pierd.';
+  }
+
+  @override
+  String sessionStreakNote(String streak) {
+    return 'Seria ta: $streak. O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.';
+  }
+
+  @override
+  String get sessionPauseNote =>
+      'O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.';
+
+  @override
+  String sessionPauseUsedNote(String streak, String date) {
+    return 'Seria ta: $streak. Pauza e folosită; următoarea e disponibilă din $date.';
+  }
+
+  @override
+  String get sessionExtraPrompt =>
+      'Ai chef de încă o sesiune într-o zi liberă?';
+
+  @override
+  String get todayOptionsLink => 'Mută sau sari peste';
+
+  @override
+  String todayPauseUsed(String date) {
+    return 'Pauză folosită · următoarea disponibilă din $date';
+  }
+
+  @override
+  String todayDaySkipped(String day) {
+    return '$day, sărit';
+  }
+
+  @override
+  String planWeekMoved(String day) {
+    return 'Săptămâna asta: mutat pe $day';
+  }
+
+  @override
+  String get planWeekSkipped => 'Săptămâna asta: sărit';
+
+  @override
+  String get moveHeader => 'Mută antrenamentul';
+
+  @override
+  String get moveTitle => 'Când îl faci?';
+
+  @override
+  String moveSubtitleToday(String session, String length) {
+    return '$session, $length. Poți alege azi sau o zi liberă de până duminică.';
+  }
+
+  @override
+  String moveSubtitle(String session, String length) {
+    return '$session, $length. Poți alege o zi liberă de azi până duminică.';
+  }
+
+  @override
+  String get moveDaysLabel => 'Zile disponibile';
+
+  @override
+  String get moveRecommended => 'Recomandat';
+
+  @override
+  String moveDayToday(String date) {
+    return 'Azi, $date';
+  }
+
+  @override
+  String get movePlannedDay => 'Ziua planificată';
+
+  @override
+  String get moveNoWorkoutDay => 'Zi fără antrenament';
+
+  @override
+  String moveFreeAt(String time) {
+    return 'liber la $time';
+  }
+
+  @override
+  String get moveFreeAllDay => 'liber toată ziua';
+
+  @override
+  String get moveFreeWholeMorning => 'liber toată dimineața';
+
+  @override
+  String get moveFreeWholeAfternoon => 'liber toată după-amiaza';
+
+  @override
+  String get moveFreeWholeEvening => 'liber toată seara';
+
+  @override
+  String get moveFreeMorning => 'liber dimineața';
+
+  @override
+  String get moveFreeAfternoon => 'liber după-amiaza';
+
+  @override
+  String get moveFreeEvening => 'liber seara';
+
+  @override
+  String moveBusy(String range) {
+    return 'ocupat $range';
+  }
+
+  @override
+  String moveStatusPair(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get moveCalendarNote =>
+      'Din calendarul tău citim doar orele ocupate, fără titluri. Nimic nu pleacă de pe telefon.';
+
+  @override
+  String get moveStaysToday => 'Rămâne azi';
+
+  @override
+  String moveStaysOn(String day) {
+    return 'Rămâne $day';
+  }
+
+  @override
+  String moveTo(String day) {
+    return 'Mută pe $day';
+  }
+
+  @override
+  String get moveUnchanged => 'Programul rămâne neschimbat.';
+
+  @override
+  String movePreview(String session, String day, String next, String nextDay) {
+    return 'După mutare: $session $day, apoi $next $nextDay.';
+  }
+
+  @override
+  String movePreviewLast(String session, String day) {
+    return 'După mutare: $session $day.';
+  }
+
+  @override
+  String get moveCalendarUpdates => 'Evenimentul din calendar se actualizează.';
+
+  @override
+  String extraMeta(String date, String length, String profile) {
+    return '$date · $length · $profile';
+  }
+
+  @override
+  String get extraTitleFullBody => 'Corp întreg';
+
+  @override
+  String get extraTitleRecovery => 'Mobilitate și cardio ușor';
+
+  @override
+  String listAnd(String first, String second) {
+    return '$first și $second';
+  }
+
+  @override
+  String get extraWhyTitle => 'De ce acest antrenament';
+
+  @override
+  String get extraWhyFullBody =>
+      'N-ai lucrat în ultimele 3 zile, așa că azi lucrezi tot corpul.';
+
+  @override
+  String get extraWhyRecovery =>
+      'Toate grupele mari au lucrat mult în ultimele zile. Azi te ajută mai mult mobilitatea și puțin cardio ușor.';
+
+  @override
+  String extraWhyRecent(String worked, String focus) {
+    return 'Ai lucrat $worked. Azi: $focus.';
+  }
+
+  @override
+  String extraWhyRested(String focus) {
+    return 'Azi lucrezi grupele cele mai odihnite: $focus.';
+  }
+
+  @override
+  String extraWorkedOn(String groups, String when) {
+    return '$groups $when';
+  }
+
+  @override
+  String get extraWhenToday => 'azi';
+
+  @override
+  String get extraWhenYesterday => 'ieri';
+
+  @override
+  String get extraWhenTwoDaysAgo => 'alaltăieri';
+
+  @override
+  String get muscleGroupTheLegs => 'picioarele';
+
+  @override
+  String get muscleGroupTheBack => 'spatele';
+
+  @override
+  String get muscleGroupTheChest => 'pieptul';
+
+  @override
+  String get muscleGroupTheShoulders => 'umerii';
+
+  @override
+  String get muscleGroupTheArms => 'brațele';
+
+  @override
+  String get muscleGroupTheAbs => 'abdomenul';
+
+  @override
+  String get extraMusclesTitle => 'Mușchii tăi, din ultimele 3 zile';
+
+  @override
+  String get extraRested => 'odihnit';
+
+  @override
+  String get extraPartial => 'parțial';
+
+  @override
+  String get extraTired => 'obosit';
+
+  @override
+  String extraTiredWhen(String when) {
+    return 'obosit · $when';
+  }
+
+  @override
+  String extraMuscleLabel(String group, String state) {
+    return '$group: $state';
+  }
+
+  @override
+  String extraCardio(String minutes) {
+    return 'Cardio ușor · $minutes';
+  }
+
+  @override
+  String get extraCardioBike => 'Pe bicicletă, în ritm de conversație';
+
+  @override
+  String get extraCardioWalk => 'Mers alert, în ritm de conversație';
+
+  @override
+  String get extraSecondDay =>
+      'E a doua zi la rând de antrenament. Dacă mâine vrei încă una, îți recomandăm o zi de pauză.';
+
+  @override
+  String get extraThirdDay =>
+      'E a treia zi la rând de antrenament. Îți recomandăm o zi de pauză; dacă totuși vrei, mergi mai ușor.';
+
+  @override
+  String extraOverWeekly(String count) {
+    return 'Ai deja $count antrenamente săptămâna asta. Corpul se reface și crește în zilele de pauză.';
+  }
+
+  @override
+  String get extraScheduleUnchanged => 'Programul planificat nu se schimbă.';
+
+  @override
+  String get extraOtherVariant => 'Altă variantă';
+
+  @override
+  String get extraStart => 'Începe';
+
+  @override
+  String get calendarSettingsTitle => 'Calendar';
+
+  @override
+  String get calendarSyncTitle => 'Antrenamentele în calendar';
+
+  @override
+  String get calendarSyncSubtitle =>
+      'Următoarele 4 săptămâni, actualizate automat';
+
+  @override
+  String get calendarWhich => 'În ce calendar';
+
+  @override
+  String get calendarOnThisPhone => 'Pe acest telefon';
+
+  @override
+  String get calendarTime => 'Ora antrenamentului';
+
+  @override
+  String get calendarEarlier => 'Mai devreme';
+
+  @override
+  String get calendarLater => 'Mai târziu';
+
+  @override
+  String get calendarDuration => 'Durata';
+
+  @override
+  String get calendarFromPlan => 'din planul tău';
+
+  @override
+  String get calendarSuggestTitle => 'Sugerează zile libere';
+
+  @override
+  String get calendarSuggestSubtitle =>
+      'Citim doar orele ocupate, fără titluri, ca să-ți propunem zile la „Mută”.';
+
+  @override
+  String get calendarPreviewTitle => 'Așa apare în calendar';
+
+  @override
+  String calendarPreviewWhen(String date, String start, String end) {
+    return '$date · $start–$end';
+  }
+
+  @override
+  String get calendarPreviewNote =>
+      'Fără exerciții, greutăți sau alte detalii de sănătate în titlu. Nimic din calendar nu pleacă de pe telefon.';
+
+  @override
+  String get calendarStop => 'Oprește și șterge evenimentele Forma';
+
+  @override
+  String get calendarNoAccess =>
+      'Forma nu are acces la calendar. Evenimentele puse deja rămân cum erau.';
+
+  @override
+  String get calendarWriteOnly =>
+      'Forma poate doar să adauge evenimente. Ca să le poată muta și șterge, dă-i acces complet la calendar din Setări.';
+
+  @override
+  String get calendarOpenSettings => 'Deschide Setările';
+
+  @override
+  String get calendarMissing =>
+      'Calendarul ales nu mai există pe telefon. Alege altul.';
+
+  @override
+  String get calendarReadOnly =>
+      'În calendarul ales nu se poate scrie. Alege altul.';
+
+  @override
+  String get calendarFailed =>
+      'Calendarul nu a putut fi actualizat. Încercăm din nou la următoarea schimbare.';
+
+  @override
+  String get calendarNoCalendars =>
+      'Pe telefon nu e niciun calendar în care să putem adăuga evenimente.';
+
+  @override
+  String calendarPermissionWeek(String week) {
+    return 'Săpt. $week';
+  }
+
+  @override
+  String get calendarPermissionTitle => 'Antrenamentele, în calendarul tău';
+
+  @override
+  String calendarPermissionAdd(String title) {
+    return 'Adăugăm doar antrenamentele planificate, cu titlul $title.';
+  }
+
+  @override
+  String get calendarPermissionUpdate =>
+      'Le mutăm când muți o zi și le ștergem dacă oprești sincronizarea. Nu atingem alte evenimente.';
+
+  @override
+  String get calendarPermissionRead =>
+      'Nu citim titlurile altor evenimente. Doar dacă vrei, folosim orele ocupate ca să-ți sugerăm zile libere.';
+
+  @override
+  String get calendarPermissionNote =>
+      'Telefonul îți va cere acces la calendar. Îl poți retrage oricând din Setări.';
+
+  @override
+  String get calendarPermissionLater => 'Nu acum';
+
+  @override
+  String get profileHealthData => 'Datele de antrenament';
+
+  @override
+  String get profileHealthSynced => 'Copie în cont';
+
+  @override
+  String get profileHealthLocal => 'Doar pe telefon';
+
+  @override
+  String get profileHealthSyncing => 'Se sincronizează…';
+
+  @override
+  String get profileHealthFailed => 'Nesincronizate încă';
+
+  @override
+  String get consentsHealthWithdrawNote =>
+      'Când salvezi, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.';
+
+  @override
+  String get profileHealthOtherAccount => 'Legate de alt cont';
+
+  @override
+  String get localDataSignOutTitle =>
+      'Ștergi datele de antrenament de pe acest telefon?';
+
+  @override
+  String get localDataSignOutBody =>
+      'Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.';
+
+  @override
+  String get localDataSwitchTitle => 'Ștergi datele de pe acest telefon?';
+
+  @override
+  String get localDataSwitchBody =>
+      'Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.';
+
+  @override
+  String get localDataWorkouts => 'Antrenamente';
+
+  @override
+  String get localDataPhotos => 'Poze de progres';
+
+  @override
+  String get localDataUnknownCount => '—';
+
+  @override
+  String get localDataPhotosNote =>
+      'Pozele de progres nu sunt în cont: după ștergere nu mai pot fi recuperate.';
+
+  @override
+  String get localDataAccountCopyNote =>
+      'Ce e sincronizat rămâne în cont și revine când intri din nou.';
+
+  @override
+  String get localDataNoCopyNote =>
+      'Fără acordul pentru datele de sănătate, nimic nu e în cont: ștergerea e definitivă.';
+
+  @override
+  String get localDataOldAccountNote =>
+      'Ce era sincronizat rămâne în contul vechi.';
+
+  @override
+  String get localDataKeep => 'Păstrează';
+
+  @override
+  String get localDataDelete => 'Șterge de pe telefon';
+
+  @override
+  String get localDataSwitchConfirm => 'Șterge și folosește contul nou';
+
+  @override
+  String get localDataBack => 'Înapoi';
+
+  @override
+  String get accountSwitchEyebrow => 'ALT CONT PE ACEST TELEFON';
+
+  @override
+  String get accountSwitchTitle => 'Datele de aici sunt ale altui cont';
+
+  @override
+  String accountSwitchLead(String email) {
+    return 'Ai intrat ca $email. Planul, antrenamentele și pozele de pe acest telefon sunt ale altui cont Forma, iar datele a două conturi nu se amestecă.';
+  }
+
+  @override
+  String get accountSwitchOnPhone => 'Pe acest telefon';
+
+  @override
+  String get accountSwitchUseNew => 'Folosește contul nou';
+
+  @override
+  String get accountSwitchUseNewNote =>
+      'Datele de pe telefon se șterg, apoi vin cele ale contului nou.';
+
+  @override
+  String get accountSwitchCancel => 'Renunță';
+
+  @override
+  String get accountSwitchCancelNote =>
+      'Ieși din contul nou. Datele de pe telefon rămân cum sunt.';
+
+  @override
+  String get accountSwitchFailed =>
+      'Nu am putut șterge toate datele. Încearcă din nou.';
+
+  @override
+  String get welcomeCreateAccount => 'Creează cont';
+
+  @override
+  String get welcomeWithoutAccount => 'Continuă fără cont';
+
+  @override
+  String get confirmContinuePlan => 'Continuă cu planul';
+
+  @override
+  String get confirmEmailBanner => 'Confirmă-ți emailul';
+
+  @override
+  String get confirmEmailBannerDetail =>
+      'Sincronizarea pornește după confirmare.';
+
+  @override
+  String get communityAccountLead =>
+      'Grupurile sunt doar pentru membrii cu cont, ca să știm cine scrie. Planul și antrenamentele merg la fel și fără cont.';
+
+  @override
+  String communityAccountPendingLead(String email) {
+    return 'Confirmă-ți emailul ca să intri în comunitate. Linkul e în emailul trimis la $email.';
+  }
+
+  @override
+  String get confirmExpiredBanner => 'Linkul de confirmare a expirat';
+
+  @override
+  String get confirmExpiredBannerDetail =>
+      'Creează contul din nou. Planul rămâne pe telefon.';
+
+  @override
+  String get confirmExpiredTitle => 'Linkul a expirat';
+
+  @override
+  String confirmExpiredBody(String email) {
+    return 'Contul pentru $email nu a fost confirmat în 7 zile, așa că l-am șters. Planul și antrenamentele de pe acest telefon rămân.';
+  }
+
+  @override
+  String get confirmExpiredNote =>
+      'Creează contul din nou, cu aceeași adresă sau cu alta.';
+
+  @override
+  String get confirmExpiredRecreate => 'Creează contul din nou';
+
+  @override
+  String get confirmExpiredLater => 'Nu acum';
+
+  @override
+  String get confirmLinkFailed =>
+      'Linkul a expirat sau a fost deja folosit. Cere altul cu „Retrimite emailul”.';
+
+  @override
+  String communityAccountExpiredLead(String email) {
+    return 'Linkul de confirmare trimis la $email a expirat, iar contul a fost șters. Creează-l din nou ca să intri în comunitate.';
+  }
+
+  @override
+  String get deleteAccountScreenTitle => 'Șterge contul';
+
+  @override
+  String get deleteAccountLead =>
+      'Ștergerea e definitivă: contul nu mai poate fi recuperat.';
+
+  @override
+  String get deleteAccountDeletedLabel => 'Se șterge';
+
+  @override
+  String get deleteAccountDeletedAccount =>
+      'Contul: emailul, parola și acordurile date';
+
+  @override
+  String get deleteAccountDeletedProfile =>
+      'Profilul: numele, telefonul, localitatea și avatarul';
+
+  @override
+  String get deleteAccountDeletedHealth =>
+      'Planul, programul și istoricul antrenamentelor din cont';
+
+  @override
+  String get deleteAccountDeletedMessages => 'Mesajele tale din Comunitate';
+
+  @override
+  String get deleteAccountKeptLabel => 'Ce rămâne';
+
+  @override
+  String get deleteAccountKeptReported =>
+      'Mesajele raportate, aflate în moderare: le păstrăm cel mult 90 de zile, doar pentru moderare, apoi se șterg automat.';
+
+  @override
+  String get deleteAccountKeptLog =>
+      'În jurnalul de administrare rămâne doar faptul că un cont a fost șters și când, fără date despre tine.';
+
+  @override
+  String get deleteAccountPhoneLabel => 'Pe acest telefon';
+
+  @override
+  String get deleteAccountWipe => 'Șterge și datele de pe acest telefon';
+
+  @override
+  String get deleteAccountWipeBody =>
+      'Planul, programul, antrenamentele și pozele de progres.';
+
+  @override
+  String get deleteAccountKeepNote =>
+      'Dacă nu bifezi, datele rămân pe telefon: le poți folosi fără cont sau într-un cont nou.';
+
+  @override
+  String get deleteAccountCalendarOn =>
+      'Sincronizarea cu calendarul e pornită: ștergem și evenimentele Forma din calendar.';
+
+  @override
+  String get deleteAccountConfirmLabel => 'Confirmare';
+
+  @override
+  String get deleteAccountWordField => 'Scrie ȘTERGE ca să confirmi';
+
+  @override
+  String get deleteAccountWord => 'ȘTERGE';
+
+  @override
+  String get deleteAccountUsePassword => 'Confirm cu parola';
+
+  @override
+  String get deleteAccountUseWord => 'Confirm cu ȘTERGE';
+
+  @override
+  String get deleteAccountPasswordField => 'Parola contului';
+
+  @override
+  String get deleteAccountWrongPassword =>
+      'Parola nu e corectă. Contul nu s-a șters.';
+
+  @override
+  String get deleteAccountNotDeleted =>
+      'Contul nu s-a șters, iar datele de pe telefon au rămas.';
+
+  @override
+  String get deleteAccountButton => 'Șterge contul definitiv';
+
+  @override
+  String get deleteAccountBusy => 'Se șterge contul…';
+
+  @override
+  String get deleteAccountDoneTitle => 'Contul a fost șters';
+
+  @override
+  String get deleteAccountCalendarFailed =>
+      'Evenimentele Forma nu s-au putut șterge din calendar. Șterge-le din aplicația Calendar.';
+
+  @override
+  String get deleteAccountLocalFailed =>
+      'Unele date de pe telefon nu s-au putut șterge. Ca să le ștergi, dezinstalează aplicația.';
+
+  @override
+  String get deleteAccountDoneOk => 'Am înțeles';
+
+  @override
+  String get profileExportData => 'Exportă datele mele';
+
+  @override
+  String get profileExportDataValue => 'Fișier JSON';
+
+  @override
+  String get exportTitle => 'Exportă datele mele';
+
+  @override
+  String get exportLead =>
+      'Un fișier JSON cu datele tale din cont și de pe acest telefon. Îl poți deschide cu orice editor de text.';
+
+  @override
+  String get exportAccountLabel => 'Din cont';
+
+  @override
+  String get exportAccountProfile =>
+      'Profilul: numele, emailul, telefonul, localitatea, avatarul și data înscrierii';
+
+  @override
+  String get exportAccountConsents =>
+      'Jurnalul acordurilor: ce ai acceptat sau retras, cu versiunea documentului și data';
+
+  @override
+  String get exportAccountHealth =>
+      'Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate';
+
+  @override
+  String get exportPhoneLabel => 'De pe acest telefon';
+
+  @override
+  String get exportPhoneData =>
+      'Planul, programul și istoricul antrenamentelor';
+
+  @override
+  String get exportPhotosNote =>
+      'Pozele de progres nu sunt în cont, deci nu intră în fișier.';
+
+  @override
+  String get exportPersonalNote =>
+      'Fișierul conține date personale: păstrează-l într-un loc sigur și trimite-l doar cui ai încredere.';
+
+  @override
+  String get exportDownload => 'Descarcă fișierul';
+
+  @override
+  String get exportBusy => 'Se pregătește fișierul…';
+
+  @override
+  String exportSaved(String fileName) {
+    return 'Am salvat $fileName.';
+  }
+
+  @override
+  String get exportNotCreated => 'Fișierul nu s-a creat.';
+
+  @override
+  String get exportSaveFailed =>
+      'Fișierul nu s-a putut salva. Încearcă din nou.';
+
+  @override
+  String get deleteAccountExportFirst => 'Exportă-ți întâi datele';
+
+  @override
+  String get adminWindowTitle => 'Forma · Administrare';
+
+  @override
+  String get adminTitle => 'Administrare';
+
+  @override
+  String get adminNotConfigured =>
+      'Panoul nu are configurarea serverului. Pornește-l cu --dart-define-from-file=env/dev.json (vezi README, „Panoul de administrare, local”).';
+
+  @override
+  String get adminLoading => 'Se încarcă…';
+
+  @override
+  String get adminSignInTitle => 'Intră în panou';
+
+  @override
+  String get adminSignInLead =>
+      'Doar pentru administratori. După parolă, panoul cere codul din aplicația de autentificare.';
+
+  @override
+  String get adminEmail => 'Email';
+
+  @override
+  String get adminPassword => 'Parola';
+
+  @override
+  String get adminSignIn => 'Intră';
+
+  @override
+  String get adminSignInMissing => 'Scrie emailul și parola.';
+
+  @override
+  String get adminSignInFailed => 'Emailul sau parola nu sunt corecte.';
+
+  @override
+  String get adminSignInNote =>
+      'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.';
+
+  @override
+  String get adminRateLimited =>
+      'Prea multe încercări. Așteaptă câteva minute.';
+
+  @override
+  String get adminVerifyTitle => 'Codul de verificare';
+
+  @override
+  String get adminVerifyLead =>
+      'Scrie codul de 6 cifre din aplicația de autentificare.';
+
+  @override
+  String get adminCodeLabel => 'Codul de 6 cifre';
+
+  @override
+  String get adminCodeInvalid => 'Codul are 6 cifre.';
+
+  @override
+  String get adminCodeFailed =>
+      'Codul nu e corect sau a expirat. Scrie codul nou din aplicație.';
+
+  @override
+  String get adminConfirm => 'Confirmă';
+
+  @override
+  String get adminSignOut => 'Ieși';
+
+  @override
+  String get adminEnrollTitle => 'Autentificarea în doi pași';
+
+  @override
+  String get adminEnrollLead =>
+      'Panoul cere un cod dintr-o aplicație de autentificare (de exemplu Google Authenticator, Aegis sau 1Password). Fără el, panoul nu arată nimic.';
+
+  @override
+  String get adminEnrollStepKey =>
+      '1. Adaugă un cont nou în aplicație, cu această cheie:';
+
+  @override
+  String adminEnrollKeyLabel(String key) {
+    return 'Cheia: $key';
+  }
+
+  @override
+  String get adminEnrollCopy => 'Copiază cheia';
+
+  @override
+  String get adminEnrollCopied => 'Copiată';
+
+  @override
+  String get adminEnrollCopyLink => 'Copiază linkul';
+
+  @override
+  String get adminEnrollType => 'Tip: bazat pe timp (TOTP), 6 cifre.';
+
+  @override
+  String get adminEnrollLink => 'Sau, dacă aplicația acceptă linkuri:';
+
+  @override
+  String get adminEnrollStepCode => '2. Scrie primul cod afișat de aplicație:';
+
+  @override
+  String get adminNoAccessTitle => 'Contul nu are acces';
+
+  @override
+  String get adminNoAccessLead =>
+      'Panoul e doar pentru administratori. Rolul se dă doar din consola serverului, nu din aplicație.';
+
+  @override
+  String get adminSearchLabel => 'Caută utilizatori';
+
+  @override
+  String get adminSearchPlaceholder =>
+      'Caută utilizatori (prenume sau email exact)';
+
+  @override
+  String adminUserChip(String name) {
+    return '$name · Admin';
+  }
+
+  @override
+  String get adminMfaActive => '2FA ACTIV';
+
+  @override
+  String get adminNavLabel => 'Secțiuni';
+
+  @override
+  String adminNavCount(String label, int count) {
+    return '$label, $count';
+  }
+
+  @override
+  String get adminNavRequests => 'Cereri de grupuri';
+
+  @override
+  String get adminNavReports => 'Raportări';
+
+  @override
+  String get adminNavUsers => 'Utilizatori și suspendări';
+
+  @override
+  String get adminNavAnnouncements => 'Anunțuri pe zone';
+
+  @override
+  String get adminNavModerators => 'Moderatori locali';
+
+  @override
+  String get adminNavAudit => 'Jurnalul acțiunilor';
+
+  @override
+  String get adminNavVersion => 'Aplicație · versiune minimă';
+
+  @override
+  String get adminAuditNote =>
+      'Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.';
+
+  @override
+  String get adminRequestsLead =>
+      'O cerere pe localitate. La aprobare se creează automat General, Începători și Antrenament acasă.';
+
+  @override
+  String get adminStatPending => 'în așteptare';
+
+  @override
+  String adminStatApproved(String month) {
+    return 'aprobate în $month';
+  }
+
+  @override
+  String get adminStatRejected => 'respinse';
+
+  @override
+  String get adminRequestsEmpty => 'Nicio cerere în așteptare.';
+
+  @override
+  String get adminColLocality => 'Localitate';
+
+  @override
+  String get adminColCounty => 'Județ';
+
+  @override
+  String get adminColRequestedBy => 'Cerut de';
+
+  @override
+  String get adminColDate => 'Data';
+
+  @override
+  String get adminColModerator => 'Moderator local';
+
+  @override
+  String get adminColActions => 'Acțiuni';
+
+  @override
+  String get adminColMessage => 'Mesaj';
+
+  @override
+  String get adminColGroup => 'Grup';
+
+  @override
+  String get adminColReason => 'Motiv';
+
+  @override
+  String get adminColReports => 'Raportări';
+
+  @override
+  String get adminColStatus => 'Stare';
+
+  @override
+  String adminAccountSince(String month) {
+    return 'cont din $month';
+  }
+
+  @override
+  String get adminYes => 'Da';
+
+  @override
+  String get adminNo => 'Nu';
+
+  @override
+  String get adminApprove => 'Aprobă';
+
+  @override
+  String get adminReject => 'Respinge';
+
+  @override
+  String get adminRejectEllipsis => 'Respinge…';
+
+  @override
+  String adminActionFor(String action, String target) {
+    return '$action: $target';
+  }
+
+  @override
+  String adminRejectTitle(String area) {
+    return 'Respinge cererea pentru $area';
+  }
+
+  @override
+  String get adminRejectLead =>
+      'Motivul îl vede cel care a cerut grupul, în aplicație.';
+
+  @override
+  String get adminRejectReason => 'Motivul';
+
+  @override
+  String get adminRecentReports => 'Raportări recente';
+
+  @override
+  String get adminReportsNote =>
+      'Mesajele cu 3 raportări se ascund automat până la verificare. Se păstrează maximum 90 de zile.';
+
+  @override
+  String adminAllReports(int count) {
+    return 'Vezi toate raportările ($count)';
+  }
+
+  @override
+  String get adminReportsOpen => 'De verificat';
+
+  @override
+  String get adminReportsHidden => 'Ascunse de moderare';
+
+  @override
+  String get adminReportsEmpty => 'Nicio raportare.';
+
+  @override
+  String adminReportWorkout(String title) {
+    return 'Antrenament: $title';
+  }
+
+  @override
+  String adminReportGroup(String area, String group) {
+    return '$area · $group';
+  }
+
+  @override
+  String get adminGroupGeneral => 'General';
+
+  @override
+  String adminToday(String time) {
+    return 'azi, $time';
+  }
+
+  @override
+  String adminYesterday(String time) {
+    return 'ieri, $time';
+  }
+
+  @override
+  String get adminStatusAutoHidden => 'Ascuns automat';
+
+  @override
+  String get adminStatusInReview => 'În verificare';
+
+  @override
+  String get adminStatusHidden => 'Ascuns';
+
+  @override
+  String get adminHide => 'Ascunde';
+
+  @override
+  String get adminDismissReport => 'Respinge raportul';
+
+  @override
+  String get adminSuspendAuthor => 'Suspendă autorul…';
+
+  @override
+  String adminSuspendTitle(String name) {
+    return 'Suspendă pe $name';
+  }
+
+  @override
+  String get adminSuspendLead =>
+      'Contul nu mai are acces la Comunitate (nu citește, nu scrie, nu raportează). Planul și antrenamentele merg mai departe.';
+
+  @override
+  String get adminSuspendLength => 'Durata';
+
+  @override
+  String get adminSuspendDay => 'O zi';
+
+  @override
+  String get adminSuspendWeek => '7 zile';
+
+  @override
+  String get adminSuspendMonth => '30 de zile';
+
+  @override
+  String get adminSuspendPermanent => 'Definitiv';
+
+  @override
+  String get adminSuspendReason => 'Motivul';
+
+  @override
+  String get adminSuspendReasonHint =>
+      'Îl vede omul suspendat, în aplicație. Cel mult 300 de caractere.';
+
+  @override
+  String get adminSuspend => 'Suspendă';
+
+  @override
+  String get adminFailureNotAdmin => 'Contul nu mai are rolul de admin.';
+
+  @override
+  String get adminFailureMfa => 'Sesiunea cere din nou codul de verificare.';
+
+  @override
+  String get adminFailureStale =>
+      'Între timp s-a schimbat ceva (poate a decis alt admin). Lista s-a actualizat.';
+
+  @override
+  String get adminFailureReasonRequired => 'Scrie motivul.';
+
+  @override
+  String get adminFailureReasonTooLong =>
+      'Motivul are cel mult 300 de caractere.';
+
+  @override
+  String get adminFailureInvalidUntil =>
+      'Data de final trebuie să fie în viitor.';
+
+  @override
+  String get adminFailureSuspendSelf => 'Nu te poți suspenda pe tine.';
+
+  @override
+  String get adminFailureSuspendAdmin =>
+      'Un admin nu poate fi suspendat din panou.';
+
+  @override
+  String get adminFailureAlreadySuspended =>
+      'Contul are deja o suspendare activă.';
+
+  @override
+  String get adminFailureNoSuspension => 'Contul nu are o suspendare activă.';
+
+  @override
+  String get adminFailureUserNotFound => 'Contul nu mai există.';
+
+  @override
+  String get adminFailureQueryTooShort => 'Scrie cel puțin 2 litere.';
+
+  @override
+  String get adminFailureTitleRequired => 'Scrie titlul.';
+
+  @override
+  String get adminFailureTitleTooLong => 'Titlul are cel mult 80 de caractere.';
+
+  @override
+  String get adminFailureBodyRequired => 'Scrie textul anunțului.';
+
+  @override
+  String get adminFailureBodyTooLong => 'Textul are cel mult 500 de caractere.';
+
+  @override
+  String get adminFailureAreaNotFound => 'Zona nu există.';
+
+  @override
+  String get adminFailureAnnouncementEnded => 'Anunțul e deja oprit.';
+
+  @override
+  String get adminFailureInvalidVersion =>
+      'Versiunea are forma 1.3.0 (trei numere).';
+
+  @override
+  String get adminFailureModeratorAdult =>
+      'Moderatorii locali au cel puțin 18 ani.';
+
+  @override
+  String get adminFailureModeratorArea =>
+      'Moderatorul local trebuie să locuiască în zona lui.';
+
+  @override
+  String get adminFailureGroupMissing => 'Zona nu are încă grupuri.';
+
+  @override
+  String get adminFailureAlreadyModerator =>
+      'E deja moderator local în această zonă.';
+
+  @override
+  String get adminFailureNetwork =>
+      'Serverul nu răspunde. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get adminNone => '—';
+
+  @override
+  String get adminSearchAction => 'Caută';
+
+  @override
+  String get adminSearchEmpty => 'Niciun rezultat.';
+
+  @override
+  String get adminChange => 'Schimbă';
+
+  @override
+  String get adminClose => 'Închide';
+
+  @override
+  String get adminColName => 'Nume';
+
+  @override
+  String get adminColArea => 'Zona';
+
+  @override
+  String get adminColAge => 'Vârsta';
+
+  @override
+  String get adminColStart => 'Început';
+
+  @override
+  String get adminColEnd => 'Sfârșit';
+
+  @override
+  String get adminColBy => 'Dată de';
+
+  @override
+  String get adminColAnnouncement => 'Anunț';
+
+  @override
+  String get adminColPeriod => 'Perioada';
+
+  @override
+  String get adminColSince => 'Din';
+
+  @override
+  String get adminColWhen => 'Când';
+
+  @override
+  String get adminColWho => 'Cine';
+
+  @override
+  String get adminColAction => 'Acțiunea';
+
+  @override
+  String get adminColTarget => 'Cui';
+
+  @override
+  String get adminColDetails => 'Detalii';
+
+  @override
+  String adminPlace(String locality, String county) {
+    return '$locality, $county';
+  }
+
+  @override
+  String get adminUsersLead =>
+      'Caută după prenume („Andrei”, „Andrei P”) sau după emailul scris exact. Rezultatele nu arată emailul sau telefonul.';
+
+  @override
+  String get adminUsersPrompt =>
+      'Scrie un prenume sau un email și apasă „Caută”.';
+
+  @override
+  String get adminUsersEmpty => 'Niciun cont găsit.';
+
+  @override
+  String get adminAgeUnder16 => 'sub 16';
+
+  @override
+  String get adminAgeTeen => '16–17';
+
+  @override
+  String get adminAgeAdult => '18+';
+
+  @override
+  String get adminTagAdmin => 'Admin';
+
+  @override
+  String get adminTagModerator => 'Moderator local';
+
+  @override
+  String get adminTagSuspended => 'Suspendat';
+
+  @override
+  String get adminTagActive => 'Activ';
+
+  @override
+  String adminSuspendedUntil(String date) {
+    return 'până la $date';
+  }
+
+  @override
+  String get adminSuspendedPermanent => 'definitiv';
+
+  @override
+  String adminModeratorIn(String areas) {
+    return 'moderator în $areas';
+  }
+
+  @override
+  String get adminHistory => 'Istoric';
+
+  @override
+  String get adminSuspendEllipsis => 'Suspendă…';
+
+  @override
+  String get adminLiftEllipsis => 'Ridică suspendarea…';
+
+  @override
+  String get adminLift => 'Ridică suspendarea';
+
+  @override
+  String adminLiftTitle(String name) {
+    return 'Ridică suspendarea pentru $name';
+  }
+
+  @override
+  String get adminLiftLead =>
+      'Contul primește înapoi accesul la Comunitate. Motivul rămâne în jurnal.';
+
+  @override
+  String get adminGrantEllipsis => 'Moderator local…';
+
+  @override
+  String adminHistoryTitle(String name) {
+    return 'Suspendările lui $name';
+  }
+
+  @override
+  String get adminHistoryEmpty => 'Nicio suspendare.';
+
+  @override
+  String get adminSuspensionPermanent => 'definitivă';
+
+  @override
+  String get adminSuspensionActive => 'Activă';
+
+  @override
+  String get adminSuspensionLifted => 'Ridicată';
+
+  @override
+  String get adminSuspensionEnded => 'Încheiată';
+
+  @override
+  String adminSuspensionLiftedDetail(String date, String reason) {
+    return 'pe $date: $reason';
+  }
+
+  @override
+  String get adminAnnouncementsLead =>
+      'Apar sus în chatul Comunității, pentru membrii zonei, până la final sau până le oprești. Fiecare om poate închide anunțul la el.';
+
+  @override
+  String get adminNewAnnouncement => 'Anunț nou…';
+
+  @override
+  String get adminAnnouncementsEmpty => 'Niciun anunț.';
+
+  @override
+  String get adminAllAreas => 'Toate zonele';
+
+  @override
+  String adminPeriodRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String adminPeriodOpen(String start) {
+    return 'din $start, până la oprire';
+  }
+
+  @override
+  String get adminStatusActive => 'Activ';
+
+  @override
+  String get adminStatusEnded => 'Oprit';
+
+  @override
+  String get adminEnd => 'Oprește';
+
+  @override
+  String adminEndTitle(String title) {
+    return 'Oprești anunțul „$title”?';
+  }
+
+  @override
+  String get adminEndLead =>
+      'Dispare din chat pentru toți membrii zonei. Rămâne în listă și în jurnal.';
+
+  @override
+  String get adminAnnouncementDialogTitle => 'Anunț nou';
+
+  @override
+  String get adminAnnouncementArea => 'Zona';
+
+  @override
+  String get adminAnnouncementOneArea => 'O zonă';
+
+  @override
+  String get adminAnnouncementTitleLabel => 'Titlul';
+
+  @override
+  String get adminAnnouncementBodyLabel => 'Textul';
+
+  @override
+  String get adminAnnouncementBodyHint =>
+      'Cel mult 500 de caractere. Apare întreg când omul apasă pe anunț.';
+
+  @override
+  String get adminAnnouncementLength => 'Cât timp';
+
+  @override
+  String get adminAnnouncementOpen => 'Până la oprire';
+
+  @override
+  String get adminPublish => 'Publică';
+
+  @override
+  String get adminAreaSearchLabel => 'Caută localitatea sau sectorul';
+
+  @override
+  String get adminAreaRequired => 'Alege zona.';
+
+  @override
+  String get adminAreaNoGroups => 'fără grupuri încă';
+
+  @override
+  String adminAreaOption(String name, String county) {
+    return '$name, $county';
+  }
+
+  @override
+  String get adminModeratorsLead =>
+      'Moderează doar grupurile din zona lor: ascund și restabilesc mesajele raportate. Sunt adulți și locuiesc în zonă; dacă nu mai e așa, rolul nu se mai aplică.';
+
+  @override
+  String get adminAddModerator => 'Adaugă moderator…';
+
+  @override
+  String get adminModeratorsEmpty => 'Niciun moderator local.';
+
+  @override
+  String get adminModeratorInactive => 'Inactiv';
+
+  @override
+  String get adminModeratorInactiveNote => 'nu mai îndeplinește condițiile';
+
+  @override
+  String get adminRevoke => 'Retrage rolul';
+
+  @override
+  String adminRevokeTitle(String name, String area) {
+    return 'Retragi rolul lui $name în $area?';
+  }
+
+  @override
+  String get adminRevokeLead =>
+      'Nu mai poate ascunde sau restabili mesaje în zona aceasta. Rămâne membru al grupurilor.';
+
+  @override
+  String get adminGrantTitle => 'Moderator local nou';
+
+  @override
+  String adminGrantTitleFor(String name) {
+    return '$name: moderator local';
+  }
+
+  @override
+  String get adminGrantLead =>
+      'Trebuie să aibă cel puțin 18 ani și să locuiască în zonă; zona trebuie să aibă deja grupuri.';
+
+  @override
+  String get adminUserSearchLabel => 'Caută contul (prenume sau email exact)';
+
+  @override
+  String get adminUserRequired => 'Alege contul.';
+
+  @override
+  String get adminGrant => 'Dă rolul';
+
+  @override
+  String get adminAuditLead =>
+      'Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.';
+
+  @override
+  String get adminAuditEmpty => 'Jurnalul e gol.';
+
+  @override
+  String get adminAuditSystem => 'Sistemul';
+
+  @override
+  String get adminAuditOlder => 'Mai vechi';
+
+  @override
+  String get adminAuditReload => 'Reîncarcă';
+
+  @override
+  String get adminAuditStart => 'Începutul jurnalului.';
+
+  @override
+  String get adminAuditRoleSet => 'Rol schimbat';
+
+  @override
+  String get adminAuditAccountDeleted => 'Cont șters';
+
+  @override
+  String get adminAuditGroupsCreated => 'Grupuri create';
+
+  @override
+  String get adminAuditTermAdded => 'Cuvânt adăugat în filtru';
+
+  @override
+  String get adminAuditTermRemoved => 'Cuvânt scos din filtru';
+
+  @override
+  String get adminAuditRequestApproved => 'Cerere de grup aprobată';
+
+  @override
+  String get adminAuditRequestRejected => 'Cerere de grup respinsă';
+
+  @override
+  String get adminAuditModeratorGranted => 'Moderator local numit';
+
+  @override
+  String get adminAuditModeratorRevoked => 'Rol de moderator retras';
+
+  @override
+  String get adminAuditMessageHidden => 'Mesaj ascuns';
+
+  @override
+  String get adminAuditMessageRestored => 'Mesaj restabilit';
+
+  @override
+  String get adminAuditUserSuspended => 'Cont suspendat';
+
+  @override
+  String get adminAuditUserUnsuspended => 'Suspendare ridicată';
+
+  @override
+  String get adminAuditAnnouncementCreated => 'Anunț publicat';
+
+  @override
+  String get adminAuditAnnouncementEnded => 'Anunț oprit';
+
+  @override
+  String get adminAuditMinVersion => 'Versiune minimă schimbată';
+
+  @override
+  String get adminAuditRetentionPurged => 'Curățare automată';
+
+  @override
+  String adminDetailReason(String reason) {
+    return 'motiv: $reason';
+  }
+
+  @override
+  String adminDetailUntil(String date) {
+    return 'până la $date';
+  }
+
+  @override
+  String adminDetailQuoted(String text) {
+    return '„$text”';
+  }
+
+  @override
+  String adminDetailRole(String role) {
+    return 'rol: $role';
+  }
+
+  @override
+  String adminDetailVersion(String platform, String version) {
+    return '$platform: $version';
+  }
+
+  @override
+  String adminDetailRetention(int log, int suspensions, int accounts) {
+    return 'Jurnal: $log · suspendări: $suspensions · conturi neconfirmate: $accounts';
+  }
+
+  @override
+  String get adminVersionLead =>
+      'Telefoanele cu o versiune mai veche văd „Actualizează aplicația” și nu pot folosi aplicația până la actualizare. Fără minim, nu se cere nimic.';
+
+  @override
+  String get adminVersionAndroid => 'Android';
+
+  @override
+  String get adminVersionIos => 'iOS';
+
+  @override
+  String adminVersionCurrent(String version) {
+    return 'Acum: $version';
+  }
+
+  @override
+  String get adminVersionNone => 'fără minim';
+
+  @override
+  String adminVersionLabel(String platform) {
+    return 'Versiunea minimă $platform';
+  }
+
+  @override
+  String get adminVersionSave => 'Salvează…';
+
+  @override
+  String get adminVersionClear => 'Fără minim…';
+
+  @override
+  String adminVersionConfirmTitle(String platform, String version) {
+    return '$platform: minim $version';
+  }
+
+  @override
+  String adminVersionConfirmLead(String platform, String version) {
+    return 'Cine are o versiune mai veche pe $platform nu mai poate folosi aplicația până actualizează. Verifică întâi că versiunea $version e publicată în magazin.';
+  }
+
+  @override
+  String get adminVersionSet => 'Setează';
+
+  @override
+  String adminVersionClearTitle(String platform) {
+    return '$platform: fără minim?';
+  }
+
+  @override
+  String adminVersionClearLead(String platform) {
+    return 'Nicio versiune nu mai e blocată pe $platform.';
+  }
+
+  @override
+  String get adminVersionRemove => 'Scoate minimul';
+
+  @override
+  String get adminVersionSaved => 'Salvat.';
 }

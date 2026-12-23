@@ -151,12 +151,16 @@ class SecondaryButton extends StatelessWidget {
     this.icon,
     this.variant = SecondaryButtonVariant.strong,
     this.height,
+    this.destructive = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final AppIconData? icon;
   final SecondaryButtonVariant variant;
+
+  /// Acțiune ireversibilă (Profil „Șterge contul”): text [AppColors.danger]. Doar pe fundal deschis.
+  final bool destructive;
 
   /// Implicit 54 ([SecondaryButtonVariant.strong]) sau 46 ([SecondaryButtonVariant.subtle]).
   final double? height;
@@ -190,7 +194,10 @@ class SecondaryButton extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTypography.inter(size: strong ? 15 : 14, weight: 600).withColor(p.text),
+                style: AppTypography.inter(
+                  size: strong ? 15 : 14,
+                  weight: 600,
+                ).withColor(destructive ? AppColors.danger : p.text),
               ),
             ),
           ],

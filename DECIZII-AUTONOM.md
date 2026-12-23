@@ -1,0 +1,1418 @@
+# Decizii luate în lucrul autonom (Etapa 5)
+
+Început pe 22.12.2026. Fiecare decizie are pasul și motivul. Întrebările la care m-am oprit sunt la secțiunea „Întrebări”. Rezumatele pașilor stau după planul fiecărui pas, iar rezumatul ultimei sesiuni e chiar mai jos.
+
+## Rezumatul sesiunii 23.12.2026 (pașii 11–13, lucru autonom)
+
+**Gata**, pe `etapa-5`, cu push după fiecare sub-pas (13 commituri: 11A–11D, 12A–12D, 13A–13E). Analiza e curată, cele 1140 de teste Flutter și cele 485 de teste pgTAP trec. Cele trei verificări cap-coadă pe serverul local au trecut toate: cererile de grup (53 de verificări), moderatorii locali (57) și panoul (73). Nimic nu s-a aplicat pe forma-dev sau în cloud. Serverul local e oprit.
+
+- **Pasul 11, cererile de grup:** `CerereGrup` și `CerereTrimisa`, cererea și retragerea ei, aprobarea care creează cele 3 grupuri și răspunsul (cu motiv) în aplicație. Detalii la „Rezumat pasul 11”.
+- **Pasul 12, moderatorii locali:** rolul pe zonă, dat de admin cu TOTP; ecranul „Moderare” din foaia ⓘ, cu „De verificat” și „Ascunse”. Detalii la „Rezumat pasul 12”.
+- **Pasul 13, panoul web și ce vede telefonul:** panoul cu TOTP obligatoriu și cele 7 secțiuni, rulat doar local (README, „Panoul de administrare, local”); pe telefon, suspendarea, anunțurile pe zone și „Actualizează aplicația”. Detalii la „Rezumat pasul 13”.
+
+**De aprobat** (nimic nu e aplicat):
+1. ~~Cele trei migrări noi pe forma-dev~~: **aplicate pe 23.12.2026, cu aprobarea ta** (`group_requests`, `local_moderators`, `admin_panel`). Rularea de probă a arătat exact aceste trei, fără seed și fără roluri; aplicate cu `db push --remote --yes`. Verificări după aplicare, doar cu citire (`db query --remote --read-only`):
+   - istoricul forma-dev se termină cu cele trei migrări;
+   - RLS e pornit pe tabelele noi din `public` (`group_requests`, `announcements`), fără politici și fără drepturi directe pentru `anon` și `authenticated`: le citesc doar funcțiile. Niciun tabel din `public` nu e fără RLS;
+   - tabelele noi din `private` (`suspensions`, `local_moderators`, `app_config`) nu au RLS, ca `audit_log` și `user_roles`: `anon` și `authenticated` nu au acces la schema `private`;
+   - cele 22 de funcții de admin și de moderare sunt `security definer`, `anon` nu le poate apela, și toate verifică rolul înaintea oricărei scrieri;
+   - pe forma-dev, rolul folosit de `--read-only` nu poate lua identitatea unui utilizator, deci apelurile ca membru obișnuit nu se pot face acolo fără scriere. În schimb, codul celor 29 de funcții implicate (md5) e identic pe forma-dev și pe serverul local, iar pe serverul local, într-o tranzacție doar de citire, toate cele 22 de funcții au refuzat un membru obișnuit (cu `aal1` și cu `aal2`: `admin_required` sau `moderator_required`) și un vizitator fără cont (`permission denied`).
+2. **TOTP pe forma-dev:** verifică în consolă, la Authentication → Multi-Factor, că TOTP e activ. Panoul nu arată nimic fără el.
+3. **Rolul de admin pentru contul tău**, din SQL Editor: `select private.set_role('emailul@tau.ro', 'admin');`. Nu există niciun cont de admin în cod.
+4. ~~Întrebarea de la pasul 11~~ (legătura spre grupul cel mai apropiat): ai hotărât pe 23.12.2026 că nu există legătura.
+
+**De testat, după migrări** (pașii detaliați sunt în `TODO.md`, la „Amânate”):
+- **pe telefon:**
+  - cererea de grup, inclusiv testul cu două conturi din aceeași localitate („În curs de aprobare”) și răspunsul adminului;
+  - moderarea: un al doilea cont raportează, moderatorul ascunde, apoi restabilește;
+  - suspendarea (temporară și definitivă) și ridicarea ei;
+  - anunțul zonei, cu „×”;
+  - versiunea minimă pusă mai sus decât cea instalată, apoi scoasă;
+- **în panou** (`flutter run -d chrome -t lib/admin/main.dart --dart-define-from-file=env/dev.json`):
+  - intrarea și înregistrarea TOTP cu aplicația ta de autentificare, apoi un cod greșit;
+  - fiecare secțiune: aprobă și respinge o cerere, ascunde și restabilește o raportare, suspendă și ridică suspendarea, creează și oprește un anunț, dă și ia rolul de moderator, citește jurnalul, pune și scoate versiunea minimă;
+  - cu un cont fără rol: „Contul nu are acces”.
+
+**Pasul 14 nu e început.** Planul pașilor 14–16 e la „Plan pașii 14–16”, doar planul, fără cod.
+
+## Decizii
+
+### Pasul 5 (conturi)
+
+1. **Numele de familie și telefonul vin în cererea de creare a contului**, ca prenumele (migrarea `20261222140000_signup_fields_and_locality_search.sql`). Motiv: până la confirmarea emailului nu există sesiune, deci aplicația n-ar putea scrie profilul după creare. Ca prenumele, se scot din metadatele contului imediat după crearea profilului (nu ajung în token și nu rămân în `auth.users`).
+2. **Căutarea localităților pe server** (`public.search_localities`, fără diacritice, cel mult 50 de rezultate; merge și fără cont). Sectoarele Bucureștiului apar și la căutarea „București”. Textul scris nu e tratat ca tipar (%, _ se caută ca atare).
+3. **Configurarea locală a autentificării** (`supabase/config.jsonc`): confirmarea emailului pornită, parola de minimum 8 caractere, „Retrimite” la cel mult 60 s, schimbarea parolei cere o autentificare recentă, redirecționarea `forma://auth-callback`. **În cloud nu am schimbat nimic**: aceleași setări trebuie puse din consolă (am trecut pașii în TODO.md, la proiectul din cloud).
+4. **Documentele legale de test** sunt în `legal/test/` (marcate „TEST · nu pentru publicare”), cu versiunea `test-1` în `supabase/seed.sql`. Linkurile duc la fișierele de pe GitHub (ramura `etapa-5`): se deschid doar dacă depozitul îți e vizibil în browser. Pentru publicare trebuie înlocuite cu textele reale, pe un site al aplicației.
+5. **Linkurile din emailuri deschid aplicația** prin schema `forma://auth-callback` (Android: intent-filter, iOS: URL types), cu PKCE: codul din link se poate folosi doar pe telefonul care a cerut emailul.
+6. **`url_launcher`** (pachet oficial flutter.dev, venea deja cu supabase_flutter) devine dependență directă: deschide Termenii și Politica în browser și aplicația Mail pe iPhone („Deschide aplicația de email”). Pe Android, aplicația de email se deschide printr-un canal nativ mic în `MainActivity` (Intent `CATEGORY_APP_EMAIL`), fiindcă `mailto:` ar deschide un email nou, nu căsuța.
+7. **Localitatea se alege dintr-o foaie de căutare** (designul arată doar câmpul „Caută, ex. Cluj-Napoca”): atingerea câmpului deschide o foaie cu căutarea și rezultatele, ca lista să aibă loc deasupra tastaturii. Fiecare rezultat arată și comuna / orașul și județul („Florești · Comună · Cluj”), fiindcă multe sate au același nume. Căutarea pornește după 2 litere și 0,3 s de pauză.
+8. **Telefonul**: doar numere românești (9 cifre după +40, începând cu 2, 3 sau 7; „0722…” e acceptat și fără 0). Câmpul are deja prefixul „+40” în design, deci nu am adăugat alte țări.
+9. **Erorile din formular apar după primul „Continuă”**, sub fiecare câmp, în roșul din temă (`danger`); apoi se actualizează pe loc. Designul nu arată erorile. Câmpul activ are conturul în culoarea textului (designul nu arată starea activă).
+10. **„În comunitate apari ca …”** arată numele scris („Maria I.”); cât prenumele e gol, exemplul din design („Andrei P.”).
+11. **Parola stă în memorie doar între ContNou și „Acordurile tale”**: după crearea contului se uită (la „Am greșit adresa” trebuie scrisă din nou). „Înapoi” din ContNou uită tot formularul.
+12. **ConfirmaEmail: „Înapoi” duce la Profil**, nu la „Acordurile tale”: contul e deja creat, iar acordurile nu se mai pot trimite a doua oară. Când linkul din email confirmă contul, aplicația trece singură la Azi.
+13. **„Retrimite emailul” așteaptă 60 s** (ca limita serverului), cu numărătoarea „· 0:45” din design. Mesajele după retrimitere sau când telefonul n-are aplicație de email apar deasupra butoanelor.
+14. **„Am greșit adresa”** revine la ContNou cu datele completate (fără parolă). Contul cu adresa greșită rămâne pe server neconfirmat (curățarea lui e în TODO.md).
+15. **Autentificare**: „Ai uitat parola?” are zona de atingere de 44 (în design 32 cu margin -8); rândul etichetei „Parolă” crește cu câțiva pixeli în locul spațiilor din jur. După „Trimite linkul”, textul cardului devine „Dacă există un cont cu …, linkul e pe drum” (nu spune dacă emailul are cont). Un link expirat duce la Autentificare, cu explicația și cardul de resetare deschis.
+16. **„Parolă nouă”** (după linkul de resetare) nu e în design: l-am făcut ca Autentificare (antet cu sigla, titlu 44, un câmp „Parola nouă”, „Salvează parola” jos). După salvare, aplicația merge la Azi.
+17. **După „Intră”**, aplicația merge la Azi dacă are plan pe telefon, altfel la Bun venit. Planul din cont se aduce abia la pasul 8 (sincronizarea).
+18. **Profil, temporar (până la pasul 6)**: „Creează-ți contul” și „Intră în cont” (fără cont), apoi emailul și „Deconectează-te” (cu cont).
+19. **Emailurile contului în română** (doar local, `supabase/templates/`): „Confirmă contul” și „Alege o parolă nouă”, ca textele din ConfirmaEmail și Autentificare. În cloud se pun din consolă (în TODO.md); textele sunt de test.
+20. **Deep linking-ul Flutter e oprit** (`flutter_deeplinking_enabled` / `FlutterDeepLinkingEnabled` = false): altfel linkul `forma://auth-callback` ar ajunge și la router și ar deschide o rută inexistentă. Linkul îl preia doar supabase_flutter.
+21. **Erorile serverului la crearea contului**: un refuz din regulile bazei de date (ex. acordurile obligatorii lipsă) apare ca „Serverul n-a acceptat datele. Verifică formularul și încearcă din nou.”; verificat capăt la capăt pe serverul local (contul creat, profilul cu nume, telefon și localitate, acordurile cu versiunea `test-1`, metadatele contului curățate, autentificarea refuzată până la confirmare, linkul din email cu `forma://auth-callback`).
+
+### Pasul 6 (Profil, Avatar)
+
+1. **Profil fără cont** (designul arată doar varianta cu cont): avatarul `silhouette-6`, titlul „PROFIL”, sub el „Fără cont · totul rămâne pe acest telefon”. Grupul Cont are „Creează-ți contul” și „Intră în cont”, apoi aceleași grupuri Antrenament și Confidențialitate (fără Acorduri, care țin de cont). Fără server, rândurile spre cont lipsesc.
+2. **„Profil echipament”** arată doar valoarea (Sală / Acasă…), fără săgeată și fără acțiune: schimbarea echipamentului din Profil nu e în plan (o trec în TODO.md).
+3. **„Calendar”** arată „Pornit · 18:00” sau „Oprit” (ora reală a mementoului, nu „Google · 18:00”: aplicația nu știe ce cont are calendarul ales). Rândul se leagă de „Setări calendar” la pasul 7.
+4. **„Exportă datele mele” lipsește**: exportul (GDPR) nu e în planul pașilor 5–8. Nu am pus un rând care nu face nimic; l-am trecut în TODO.md.
+5. **„Am greșit anul nașterii”** apare doar cât corectura e încă posibilă (o singură dată, ca în Etapa 4), cu valoarea „o singură dată”.
+6. **„Date personale”** (ecranul nu e în design): prenume, nume, telefon, cu aceleași reguli ca ContNou, și emailul doar de citit. Schimbarea emailului cere o confirmare nouă prin email; o trec în TODO.md. Valoarea rândului e emailul, ca în design, scurtat cu „…” dacă nu încape.
+7. **„Localitate”** deschide aceeași căutare din lista oficială ca în ContNou și salvează pe loc.
+8. **„Acorduri”** deschide „Acordurile tale” în modul de gestionare: buton Înapoi în locul pașilor, Termenii și Politica rămân bifați și blocați, cu nota „Acceptate la crearea contului. Le retragi doar ștergând contul.” Celelalte trei se pot schimba. „Salvează acordurile” e activ doar dacă s-a schimbat ceva și trimite doar ce s-a schimbat (rânduri noi în istoricul acordurilor, cu versiunea documentului).
+9. **„Șterge contul”** cere confirmare într-o foaie modală („ȘTERGI CONTUL?”, ce se șterge, nota despre calendar din TODO: „Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar…”, „Șterge definitiv” / „Renunță”). Ștergerea trece prin funcția de server `delete_my_account()`, care șterge doar contul celui autentificat (profilul și acordurile se șterg în cascadă; testată în pgTAP). Datele de pe telefon rămân: aplicația merge în continuare fără cont.
+10. **„Deconectează-te” fără confirmare**: nu se pierde nimic, iar planul rămâne pe telefon.
+11. **Avatarele** au id-urile `silhouette-1…9` și `initials-1…3`, verificate și de baza de date (migrarea `20261222150000`, care înlocuiește regula veche). Avatarul implicit al unui cont nou e `initials-1`. Desenul e decupat în cerc (în design, umerii ies puțin din cerc în unele fișiere).
+12. **Butoanele de jos**: „Deconectează-te” și „Șterge contul” sunt butoane secundare de 48, unul lângă altul, cu textul al doilea în culoarea danger, ca în design. Butoanele de test (notificare, resetare) au rămas sub ele, doar în modul debug.
+
+### Pasul 7 (programul flexibil și calendarul)
+
+1. **Intrarea spre „Opțiuni sesiune”** (designul nu arată de unde se deschide): pe cardul de pe Azi, linkul „Mută sau sari peste” lângă „Vezi exercițiile”; în tabul Plan, sub zile, pentru ziua aleasă, cât timp se mai poate schimba. Plan arată și „Săptămâna asta: mutat pe sâmbătă” / „Săptămâna asta: sărit”.
+2. **Foaia „Opțiuni sesiune”**: „Mută” și „Sari peste” apar doar dacă ziua se mai poate schimba (săptămâna curentă, de azi încolo, nefăcută); altfel rămân nota despre serie și „Antrenament în plus”. Efectul lui „Sari peste” e calculat din program: „… trece pe luni” sau „… nu mai încape săptămâna asta”. Designul scrie „trece pe luni” pentru vineri, dar regula aprobată la pasul 3 e alta: săptămâna nouă începe din nou cu prima sesiune.
+3. **„Sari peste” se aplică pe loc**, fără confirmare (ca în design). Nu se poate anula, pentru că logica din pasul 3 nu are „anulează”; am trecut asta în TODO.md. O mutare se poate schimba din nou din MutaZi.
+4. **Nota despre serie** are trei variante: cu serie („Seria ta: 4 săpt. la rând. O săptămână fără antrenament…”), fără serie (doar regula) și cu pauza folosită („Pauza e folosită; următoarea e disponibilă din …”).
+5. **MutaZi**:
+   - Ziua aleasă implicit e cea RECOMANDATĂ, ca în design; fără recomandare, ziua de acum.
+   - Fără citirea orelor ocupate, stările sunt „Ziua planificată” / „Zi fără antrenament” și nu se recomandă nimic.
+   - Cu orele ocupate: „liber toată ziua”, „liber toată după-amiaza” (partea zilei cu ora antrenamentului), „liber la 18:00”, „Ocupat 17:30–19:00 · liber dimineața”.
+   - Previzualizarea spune ce sesiune ajunge în ziua aleasă (ordinea sesiunilor se păstrează). Pomenește calendarul doar dacă sincronizarea e pornită.
+   - Nota „Din calendarul tău citim doar orele ocupate…” apare doar când se citesc.
+   - După „Mută” / „Rămâne”, aplicația revine de unde a venit (Azi sau Plan).
+6. **Azi**:
+   - Ziua sărită are în bulină semnul „Sari peste” (gri), iar cititorul de ecran spune „sărit”.
+   - „Pauză folosită · următoarea disponibilă din 11 ianuarie” apare sub banda săptămânii, doar cât pauza e folosită.
+7. **Antrenament în plus**:
+   - Durata e cea din plan. Designul arată 40 min, care nu există în plan; n-am adăugat o alegere de durată (e în TODO.md).
+   - Titlul vine din grupele alese: logica aprobată alege 2 grupe plus un exercițiu de abdomen, deci „Spate și umeri”, nu trei grupe ca în design.
+   - Motivul vine din ce s-a lucrat în ultimele 3 zile („Ai lucrat picioarele ieri și pieptul alaltăieri. Azi: spate și umeri.”).
+   - Grupele sunt „odihnit” (nimic în 72 h), „parțial” (sub pragul de oboseală) sau „obosit · ieri” (peste prag), cu text, nu doar culoare.
+   - Nota arată avertismentul: a 2-a zi la rând (textul din design), a 3-a zi la rând sau peste 5 antrenamente pe săptămână. Se termină mereu cu „Programul planificat nu se schimbă.”
+   - La recuperare, primul rând din listă e cardio ușor.
+   - Rândurile au 56 px, nu 52: pe 320 px cu text mărit, 52 tăia textul.
+8. **„Altă variantă”**: aceleași grupe și locuri, dar alte exerciții acolo unde un loc are alternative (prin rotație; după toate alternativele revine la prima). Logica e în `ExtraWorkoutPlanner` (`variant`) și are test. Butonul din antet și cel de jos fac același lucru, ca în design.
+9. **Pornirea antrenamentului în plus**:
+   - Deschide Ghidat (`/workout?extra=1`). Dacă a fost lăsat deschis azi, „Începe” îl continuă.
+   - La „Aparat ocupat?” lipsește „Permanent în plan”, pentru că sesiunea nu e în plan.
+   - Exercițiile din listă deschid ecranul Exercițiu fără „Începe seria”.
+10. **Setări calendar**:
+    - −/+ au 44×44 (36 în design), ca zonele de atingere.
+    - Calendarele sunt cele de pe telefon în care se poate scrie, cu numele, contul și culoarea date de telefon, nu o listă fixă Google / iCloud / Outlook. Lista apare doar cu sincronizarea pornită și cu acces; implicit se alege calendarul principal.
+    - Pornirea unui switch deschide întâi „Permisiune calendar” (doar cât accesul n-a fost cerut), apoi dialogul sistemului. La refuz apare nota „Forma nu are acces…” cu „Deschide Setările”.
+    - Oprirea switch-ului face același lucru ca „Oprește și șterge evenimentele Forma”: șterge evenimentele, cum cere planul.
+    - Sub butonul de oprire stă nota despre dezinstalare din TODO.md.
+    - Ora și durata se văd și cu sincronizarea oprită, pentru că ora contează și la „Sugerează zile libere”.
+    - Previzualizarea folosește următoarea zi de antrenament.
+11. **„Sugerează zile libere”** cere același acces complet la calendar: pachetul ales la pasul 4 nu are un acces separat doar pentru citire.
+12. **„Permisiune calendar”**: cardul de sus arată săptămâna reală (zilele de antrenament, numărul săptămânii, următorul eveniment), nu datele fixe din design.
+13. **Profil › Calendar** deschide „Setări calendar”.
+
+### Pasul 8 (sincronizarea)
+
+1. **Ce se sincronizează**: planul salvat, programul flexibil (mutări și sărituri, de care seria are nevoie pentru pauze) și antrenamentele terminate, cu tot cu antrenamentele în plus. Antrenamentul în curs pleacă abia după ce e terminat.
+2. **Ce nu se sincronizează**:
+   - setările calendarului și id-urile evenimentelor (planul cere ca datele de calendar să rămână pe telefon);
+   - setările Comunității (zona, anul nașterii pentru vârstă: nu sunt date de sănătate și au deja tabelele lor de server);
+   - pozele, care vin în Etapa 6.
+3. **Doar cu acordul pentru sănătate.** Acordul se citește proaspăt de pe server la fiecare sincronizare, fiindcă poate fi retras de pe alt telefon. Pe server, RLS cere același acord la citire și scriere (`health_sync_allowed()`), așa că o aplicație veche sau modificată nu poate ocoli regula.
+4. **Telefonul rămâne sursa principală** (cum cere planul):
+   - planul și programul de pe telefon înlocuiesc copia din cont;
+   - din cont se aduc doar pe un telefon fără plan (telefon nou sau după reinstalare);
+   - antrenamentele se unesc după id;
+   - nu se șterge nimic automat, nici pe telefon, nici în cont. Copia din cont dispare doar la retragerea acordului sau odată cu contul (`on delete cascade`).
+5. **La retragerea acordului**, un trigger pe `consents` (`private.purge_health_data`) șterge imediat documentele și antrenamentele contului, în aceeași tranzacție cu acordul retras. În „Acordurile tale”, când debifezi datele de sănătate apare nota „Când salvezi, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.” Designul n-o are; am pus-o ca să nu fie o surpriză.
+6. **Când se sincronizează**:
+   - la 3 secunde după ultima schimbare (pornire, intrare în cont, acord, plan, program, antrenament terminat), nu după fiecare serie;
+   - sincronizările merg pe rând;
+   - dacă serverul nu răspunde, datele rămân pe telefon și se reîncearcă la următoarea schimbare (fără reîncercări în buclă).
+7. **„Intră” pe un telefon fără plan** așteaptă sincronizarea (cel mult 15 secunde), apoi merge la Azi dacă planul a venit din cont, altfel la Bun venit.
+8. **Formatul de pe server**:
+   - același JSON ca fișierele de pe telefon, cu `schema_version`;
+   - un plan scris de o versiune mai nouă a aplicației, sau stricat, nu se restaurează (telefonul rămâne fără plan, nu cu unul greșit);
+   - limite pe server: 256 KB pentru un document, 64 KB pentru un antrenament, id de 1–64 de caractere.
+9. **Ce s-a schimbat** se află comparând conținutul: planul și programul după JSON-ul cu cheile ordonate, antrenamentele după o amprentă (FNV-1a pe 32 de biți, păstrată în `payload_hash`). Amprenta nu e o protecție, doar o comparație. Numerele întregi se compară la fel, fie că vin scrise „12”, fie „12.0”.
+10. **⚠️ Alt cont pe același telefon (decizie prudentă, vezi Întrebări).**
+    - Telefonul ține minte în `sync.json` contul cu care s-a sincronizat prima dată.
+    - Dacă intră alt cont, nu se mai sincronizează nimic, nici încolo, nici încoace, și Profil arată „Legate de alt cont”. Altfel antrenamentele primei persoane ar ajunge în contul celei de-a doua.
+    - „Resetează datele” și „Șterge contul” uită contul ținut minte.
+    - „Resetează datele” (doar în build-urile debug) cu un cont care are acordul dat lasă telefonul fără plan, deci la următoarea sincronizare planul revine din cont. Pentru o pornire de la zero în teste: întâi „Deconectează-te”.
+    - Un `sync.json` stricat se citește ca „niciun cont”, deci se leagă de contul care intră atunci. Riscul e foarte mic.
+11. **Profil › „Datele de antrenament”**, rând nou sub Acorduri, ca să se vadă unde sunt datele. Valorile:
+    - „Copie în cont”;
+    - „Doar pe telefon” (fără acord);
+    - „Se sincronizează…”;
+    - „Nesincronizate încă” (serverul n-a răspuns);
+    - „Legate de alt cont”.
+
+    Rândul deschide „Acordurile tale”. Designul Profil nu are acest rând.
+12. **Verificat pe serverul local**:
+    - pgTAP: 16 teste noi în `health_sync.test.sql`;
+    - un test REST cu un utilizator de test, creat și șters de mine: fără acord scrierea e refuzată, upsert-ul merge peste același id, iar după retragerea acordului copia din cont e ștearsă.
+
+### Pasul 8, completare: alt cont pe același telefon (decizia ta din 22.12.2026)
+
+Varianta cea mai apropiată dintre cele trei: **(b)**, ecranul de la intrarea altui cont, care șterge datele de pe telefon și le aduce pe ale contului nou. Peste ea vine întrebarea de la deconectare, care e varianta **(a)**. Datele nu se îmbină niciodată.
+
+1. **Legătura cu contul se face la prima intrare în cont**, nu la prima sincronizare, și indiferent de acordul pentru sănătate. Altfel datele unui cont fără acord ar fi putut trece în alt cont. Excepție: pe un telefon fără date (fără plan, antrenamente sau poze), orice cont le ia fără întrebări.
+2. **Verificarea rulează la orice intrare**: „Intră”, ContNou, linkul de confirmare și pornirea aplicației cu o sesiune deschisă. Până la o alegere, ecranul „Alt cont pe acest telefon” nu se poate părăsi și nu se sincronizează nimic.
+3. **„Renunță”** iese din contul nou și duce la Profil. Datele rămân, legate de contul vechi.
+4. **„Folosește contul nou”** deschide întâi avertismentul:
+   - câte antrenamente și câte poze se șterg;
+   - „Pozele de progres nu sunt în cont: după ștergere nu mai pot fi recuperate.”;
+   - „Ce era sincronizat rămâne în contul vechi.”
+
+   După confirmare se șterg de pe telefon planul, programul, istoricul, pozele (și cheia lor), evenimentele Forma din calendar, setările Comunității și răspunsurile din onboarding. Apoi vin datele contului nou (doar cu acordul lui pentru sănătate; cel mult 15 secunde). Ce rămâne după ștergere e la fel ca după „Resetează datele”, ca să nu rămână nimic din contul vechi.
+5. **La „Deconectează-te”**:
+   - întrebarea „Ștergi datele de antrenament de pe acest telefon?” arată numărul de antrenamente și de poze;
+   - „Păstrează” e butonul principal, sus;
+   - „Șterge de pe telefon” șterge tot ce e la punctul 4, inclusiv pozele. Altfel pozele unui cont ar rămâne lângă datele altuia. Nota despre poze apare și aici;
+   - nota de jos spune ce rămâne în cont: „Ce e sincronizat rămâne în cont…” cu acord, sau „…nimic nu e în cont: ștergerea e definitivă” fără acord;
+   - înainte de ștergere, ultimele schimbări pleacă în cont (doar cu acord; cel mult 10 secunde);
+   - foaia închisă fără alegere nu face nimic: nici deconectare, nici ștergere;
+   - fără date pe telefon, deconectarea se face direct, fără întrebare.
+6. **Rândurile cu numere se citesc dintr-o bucată** de cititorul de ecran („Antrenamente, 2”). Dacă pozele nu se pot număra, apare „—” și telefonul e tratat ca având date.
+7. Valoarea **„Legate de alt cont”** din Profil rămâne doar ca rezervă: în mod normal se vede ecranul de alegere.
+8. **Designul** nu are aceste ecrane. Am folosit componentele existente: titlu cu eticheta de secțiune, card de listă, note, butonul principal plus cel secundar, și foaia ca la „Șterge contul”.
+
+### Fluxul cu contul întâi (cerut pe 22.12.2026, după testul pe telefon)
+
+1. **Bun venit**, cu server și fără cont:
+   - „Creează cont” e butonul principal, cu săgeată, ca vechiul „Începe”;
+   - „Am deja cont” e buton secundar;
+   - „Continuă fără cont” e un link text mic, sub ele.
+
+   Fără server (build fără `env/dev.json`), ecranul rămâne cum era, cu „Începe · durează 2 minute”, pentru că nu există conturi. Același buton apare și cu un cont deschis sau cu unul care așteaptă confirmarea.
+2. **Bara de progres**: chestionarul are acum 5 pași: Obiectiv 1/5, Poze 2/5, Scanare (fără bară) 3, Forță 4/5, Zile 5/5. Bun venit nu mai e pasul 1, fiindcă acolo se alege contul. Crearea contului își păstrează numărătoarea 1/3–3/3: sunt două fluxuri separate, fiecare cu bara lui.
+3. **ConfirmaEmail la prima pornire**, adică fără plan:
+   - „Continuă cu planul” e butonul principal;
+   - „Deschide aplicația de email” devine buton secundar;
+   - „Retrimite” și „Am greșit adresa” rămân;
+   - „Înapoi” duce la Bun venit.
+
+   Cu plan (deschis din Profil sau din bannerul de pe Azi), ecranul e cel din design. Dacă emailul se confirmă cât ecranul e deschis, urmează chestionarul, respectiv Azi.
+4. **Emailul neconfirmat se ține minte** în `account.json`, ca bannerul și ConfirmaEmail să meargă și după o repornire. Așteptarea se termină când intră un cont confirmat, oricare ar fi.
+5. **Bannerul de pe Azi** e un rând de card sub banda săptămânii: „Confirmă-ți emailul · Sincronizarea pornește după confirmare.” Deschide ConfirmaEmail. Nu se poate închide; dispare la confirmare.
+6. **Comunitatea cere un cont confirmat**, dar doar cu server.
+   - Fără cont arată de ce, cu „Creează cont” și „Am deja cont”.
+   - Cu contul neconfirmat, butonul principal e „Confirmă-ți emailul”.
+   - Fără server, Comunitatea rămâne cu datele de test, ca până acum.
+   - Designul nu are acest ecran: titlul „Comunitate”, un text și două butoane, ca ecranul „închis” existent.
+7. **„Am deja cont”**: planul vine din cont doar dacă acordul pentru sănătate e dat (fără acord, contul n-are plan), apoi Azi. Altfel urmează chestionarul. „Înapoi” de acolo duce la Bun venit.
+8. **„Creează-ți contul” din Profil** leagă datele de pe telefon de contul nou după regula de la pasul 8: datele fără cont le ia primul cont care intră.
+
+### Pasul 9 (ștergerea contului și exportul), început pe 22.12.2026
+
+Plan aprobat, cu variantele recomandate:
+- exportul are două secțiuni, „din cont” și „de pe telefon”;
+- jurnalul de acorduri se șterge odată cu contul;
+- dacă evenimentele din calendar nu se pot șterge, contul se șterge oricum și apare un mesaj;
+- pentru salvarea fișierului se folosește `file_picker`;
+- pagina web vine după pașii 10–11.
+
+**A. Serverul** (migrarea `20261222170000_account_deletion_log_and_export.sql`, aplicată doar local)
+
+1. **`delete_my_account()`**:
+   - ia identitatea doar din tokenul sesiunii și nu primește niciun id, deci cererea pentru alt cont nici nu există ca apel;
+   - în `private.audit_log` scrie `account.deleted`, cu ora în `at`, fără id, fără email și fără detalii;
+   - cu tokenul unui cont deja șters răspunde „contul nu există” (P0002), ca aplicația să nu raporteze o a doua ștergere ca reușită.
+2. **Intrările mai vechi din jurnal** rămân, iar jurnalul nu se poate modifica. Doar „rol dat / luat” poate conține id-ul unui cont, și doar pentru moderatori și admini. După ștergere, id-ul nu mai e legat de niciun nume, email sau profil. Pentru Politica de confidențialitate: jurnalul de administrare păstrează id-ul fără nume (notat în TODO pe 22.12.2026, la cererea ta).
+3. **`export_my_data()`** întoarce doar datele celui care o apelează:
+   - profilul, cu emailul din cont și localitatea cu numele ei, comuna sau orașul, județul;
+   - tot jurnalul de acorduri, cu versiunea și data fiecăruia;
+   - planul, programul și antrenamentele, cu `schema_version`.
+
+   Dacă acordul pentru sănătate a fost retras, aceste date nu mai sunt pe server, deci nici în export.
+4. **Mesajele din Comunitate** nu există încă pe server. Textul de pe ecran descrie regula, iar codul vine odată cu tabelele lor (în TODO).
+5. **Testele pgTAP** (24 noi):
+   - exportul conține doar datele proprii, iar B nu vede nimic de la A;
+   - ștergerea șterge tot ce ține de A și nimic de la B sau C;
+   - jurnalul nu are id sau email și nu se citește și nu se scrie prin API;
+   - fără cont, nici ștergerea, nici exportul nu se pot apela.
+
+**B. Ecranul „Șterge contul”** (Profil › „Șterge contul”, ruta `/profile/delete-account`; înlocuiește foaia „Ștergi contul?”)
+
+1. **Ordinea la apăsare.** Am schimbat ordinea din plan, ca să fie mai prudentă: **întâi serverul, apoi calendarul, apoi telefonul**. Planul punea calendarul primul. Așa, dacă serverul refuză (fără internet, parolă greșită), pe telefon nu se schimbă nimic, nici sincronizarea cu calendarul. Dacă evenimentele nu se pot șterge, contul e deja șters și apare mesajul „Șterge-le din aplicația Calendar”, cum ai cerut.
+2. **Calendarul, când păstrezi datele pe telefon.** Evenimentele Forma se șterg și sincronizarea se oprește, dacă era pornită sau dacă au rămas evenimente de la o încercare mai veche. O poți porni din nou din Profil › Calendar, fără cont.
+3. **Probleme pe telefon după ștergere** (evenimente care nu se pot șterge, date care nu se șterg toate): contul rămâne șters. Apare foaia „Contul a fost șters” cu ce n-a mers, apoi aplicația merge mai departe.
+4. **„Scrie ȘTERGE”** e acceptat cu litere mici sau mari, fără diacritice („STERGE”) și cu „Ş” cu sedilă, de pe tastaturile vechi. Alt cuvânt sau „ȘTERGE CONTUL” lasă butonul dezactivat. În engleză, cuvântul e „DELETE”. Câmpul nu are textul gri „ȘTERGE”, ca să nu pară deja completat.
+5. **„Confirm cu parola”** face o autentificare nouă cu emailul contului, fără să schimbe contul. Cu parola greșită apare „Parola nu e corectă. Contul nu s-a șters.” și nu se apelează ștergerea. Numărul de încercări e limitat de Supabase Auth.
+6. **Butonul roșu** nu are un stil nou: e butonul secundar cu text roșu, ca „Șterge contul” din Profil. Până la confirmare e dezactivat (estompat).
+7. **Lista „Ce rămâne”** are și o linie despre jurnalul de administrare („doar faptul că un cont a fost șters și când, fără date despre tine”), pentru transparență.
+8. **Avertismentul despre poze** („nu mai pot fi recuperate”) apare când bifezi. Nebifat, apare nota că datele rămân pe telefon.
+9. **Navigarea după ștergere:**
+   - cu bifa: Bun venit;
+   - fără bifă: Profil, fără cont, cu datele păstrate. Legătura cu contul se șterge, deci datele pot merge într-un cont nou.
+10. **Testele** (`delete_account_test.dart`, 9):
+    - ecranul complet, cu nota despre calendar;
+    - ștergerea completă: contul, planul, istoricul, pozele, evenimentele din calendar, apoi Bun venit;
+    - ștergerea cu datele păstrate;
+    - eșecul calendarului;
+    - refuzul: fără cuvânt sau cu alt cuvânt; parola greșită; eroare de server, cu bifa pusă, după care nimic nu s-a atins;
+    - 320×568 la text 1.3, în ro și en.
+
+**C. „Exportă datele mele”** (Profil › Confidențialitate, ruta `/profile/export`; și linkul „Exportă-ți întâi datele” de pe „Șterge contul”)
+
+1. **Pachetul `file_picker` 13.6.3** (aprobat). Folosește doar `FilePicker.saveFile`, adică „Salvează ca” al sistemului:
+   - pe Android: „Creează document”, fără permisiuni noi (pachetul adaugă doar `<queries>` pentru dialog);
+   - pe iOS: „Salvează în Fișiere”, de verificat pe Mac (în TODO).
+
+   Salvarea trece printr-un `FileSaver` (`core/device/file_saver.dart`), ca testele să nu deschidă niciodată dialogul adevărat.
+2. **Fișierul** `forma-export-AAAA-LL-ZZ.json` (data de pe telefon), JSON indentat, UTF-8:
+   - `format`, `version: 1`, `exported_at`;
+   - **`account`**: exact ce întoarce `export_my_data()`;
+   - **`phone`**: planul, programul și istoricul de pe telefon, cu `schema_version`, plus `progress_photos_included: false`.
+
+   Logica e pură (`sync/domain/data_export.dart`) și are teste unitare.
+3. **Fără datele din cont** (de ex. fără internet) fișierul nu se face, ca să nu pară complet un export pe jumătate. Apare eroarea „Fișierul nu s-a creat.” și se poate încerca din nou.
+4. **Dialogul închis fără salvare**: niciun mesaj. Salvat: „Am salvat forma-export-….json.”
+5. **Rândul „Exportă datele mele”** apare doar cu cont; ruta e închisă fără cont.
+6. **Testele** (`export_data_test.dart`, 8, și `data_export_test.dart`, 3):
+   - conținutul ecranului;
+   - salvarea, cu numele, tipul și cele două secțiuni, fără poze;
+   - anularea;
+   - eroarea serverului, apoi o nouă încercare;
+   - eroarea la salvare;
+   - fără cont;
+   - 320×568 la text 1.3, în ro și en.
+7. **Două teste mai vechi din Profil** căutau antetul după derulare. Lista e acum mai lungă, deci antetul iese din ecran: le-am pus `skipOffstage: false`. Comportamentul nu s-a schimbat.
+
+**D. Testele**
+
+1. **Testele Flutter** au intrat odată cu ecranele, în commiturile B și C. Toată suita: 963 de teste, verde.
+   - `delete_account_test.dart`: ștergerea completă, ștergerea cu datele păstrate, refuzul (fără cuvânt sau cu alt cuvânt, parola greșită, eroare de server), eșecul calendarului, 320×568 la text 1.3 în ro și en;
+   - `export_data_test.dart` și `data_export_test.dart`: secțiunile JSON, fără poze, salvarea, anularea, erorile, ecranul mic în ro și en;
+   - regula „ȘTERGE” în `account_rules_test.dart`.
+2. **Testele pgTAP**: 7 fișiere, 142 de teste, verde (24 noi, din partea A).
+3. **Testul cap-coadă pe serverul local**, prin REST, ca aplicația: 23 de verificări OK.
+   - exportul conține doar datele proprii, cu emailul, localitatea și cele 3 acorduri, fără id-uri interne;
+   - fără cont, nici exportul, nici ștergerea nu se pot apela; `delete_my_account` cu un id nu există;
+   - „Confirm cu parola”: parola greșită dă `invalid_credentials`, iar cea bună, același cont;
+   - după ștergere, A și datele lui au dispărut, iar B e neatins;
+   - jurnalul are un rând `account.deleted`, cu `null`/`null`/`{}` și fără email;
+   - o a doua ștergere cu tokenul vechi dă eroare.
+
+### Pasul 10 (Comunitatea pe server), început pe 22.12.2026
+
+**Aprobat pe 22.12.2026:**
+- planul pe sub-pași A–E (A serverul, B ștergerea și cele 90 de zile, C locația și „Surse de date”, D aplicația, E verificarea);
+- cele 8 puncte, în varianta recomandată (vezi „Plan pas 10” mai jos);
+- ajustările tale:
+  1. **Punctul de pe iconița Comunității** are 8 px, culoarea #141518 și un contur de 1,5 px #D6F84A. Lime singur avea contrast prea mic pe fundalul barei.
+  2. **„Văzut” se scoate din chatul de grup**: sub mesaj rămâne doar ora. DESIGN-etapa5.md nu-l menționa, așa că am adăugat o notă, ca să nu revină din `Comunitate.dc.html`.
+  3. **La mesajul tău ascuns**, lângă „Ascuns până la verificare”, apare linkul „Ce înseamnă?”. El deschide o foaie scurtă: mesajul e verificat de un moderator și, dacă respectă regulile, devine vizibil pentru toți.
+  4. **Localitatea din profil se schimbă cel mult o dată la 30 de zile**, verificat pe server. Excepție fac primele 24 de ore după crearea contului. În foaie apare data de la care se poate schimba din nou.
+  5. **Lista de cuvinte filtrate pornește goală** și se completează din consolă, cu o funcție de admin.
+
+**Cum am interpretat (prudent) ajustarea 4:**
+- în primele 24 de ore după crearea contului, localitatea se poate schimba oricât;
+- ultima schimbare din acest interval pornește totuși cele 30 de zile;
+- altfel, cine își corectează localitatea în prima zi ar mai putea s-o schimbe o dată imediat după cele 24 de ore.
+
+Se poate inversa ușor, dacă vrei varianta mai largă.
+
+#### A. Serverul (migrarea `20261222180000_community.sql`, doar local)
+
+1. **Profilul** primește `age_group` (`under_16` / `16_17` / `18_plus`), plus trei câmpuri ținute doar de server: data categoriei, corectura folosită și data schimbării localității.
+   - Din aplicație se scrie doar categoria.
+   - Regulile pentru categorie și localitate sunt cele aprobate.
+   - Erorile au coduri pe care aplicația le traduce: `age_group_locked`, `age_group_required`, `locality_change_too_soon` (cu data de la care se poate schimba din nou).
+2. **Grupurile**:
+   - se creează din SQL Editor cu `select * from private.create_groups_for(<siruta localității>);`;
+   - funcția creează cele 3 grupuri ale zonei din care face parte localitatea;
+   - rularea se scrie în jurnal, iar o a doua rulare nu dublează nimic;
+   - seed-ul local creează grupurile pentru Cluj-Napoca direct în tabelă, fără rând în jurnal.
+3. **Mesajele**:
+   - text de cel mult 500 de caractere, sau cardul de antrenament: titlul de cel mult 60 de caractere, 1–30 de exerciții, 0–30 de recorduri;
+   - autorul și ora le pune serverul;
+   - din aplicație mesajele nu se modifică și nu se șterg.
+4. **Anti-spam**, cu valorile aprobate:
+   - **„mesaj identic”** se aplică doar mesajelor text, nu cardurilor de antrenament;
+   - **„link”** înseamnă `http(s)://`, `www.` sau un domeniu cu o terminație obișnuită (`.ro`, `.com`, `.net`, `t.me` …); „3.5 km” sau „ora 7.30” nu sunt linkuri;
+   - **refuzurile** au coduri pentru aplicație: `community_rate_limited` (cu ora de la care se poate scrie din nou), `community_links_not_allowed`, `community_duplicate_message`.
+5. **Filtrul de cuvinte**:
+   - prinde doar cuvântul întreg, fără diferențe de majuscule și de diacritice: „cuvântrău” prinde și „CUVANTRAU”, dar nu și „cuvântrăului”;
+   - mesajul intră ascuns și ajunge la moderare ca o raportare a serverului (motivul `word_filter`, fără autor);
+   - adăugarea și scoaterea unui cuvânt (`private.add_blocked_term` / `private.remove_blocked_term`) se scriu în jurnal.
+6. **Raportările**:
+   - la ascunderea automată contează doar raportările deschise ale conturilor care aveau peste 7 zile în momentul raportării;
+   - raportarea unui cont nou ajunge totuși la moderare;
+   - după raportare, mesajul nu i se mai arată celui care l-a raportat, deci a doua raportare e refuzată;
+   - autorul nu vede cine l-a raportat.
+7. **Numele afișate** („Andrei P.”) și avatarele le dă doar `community_profiles`, și doar pentru: tine, autorii mesajelor din grupurile zonei tale și oamenii pe care i-ai blocat. Niciodată emailul, telefonul sau localitatea.
+8. **Realtime**:
+   - mesajele și reacțiile sunt în publicația `supabase_realtime`, cu aceleași reguli de acces;
+   - **limită:** când un mesaj se ascunde, ceilalți nu primesc evenimentul, pentru că regula de acces îl ascunde. Mesajul dispare la următoarea reîncărcare a chatului. În D, aplicația reîncarcă lista la fiecare eveniment și la deschidere.
+9. **Până la B**, ștergerea unui cont ar lăsa mesajele lui pe server, fără autor. B schimbă asta, iar cele două migrări ajung pe forma-dev împreună.
+10. **Teste**: 117 teste pgTAP noi; toate cele 8 fișiere trec (259 de teste). Testele Flutter (963) și `flutter analyze` sunt neschimbate și verzi.
+
+#### B. Ștergerea contului și cele 90 de zile (migrarea `20261222190000_community_deletion_retention.sql`, doar local)
+
+1. **Triggerul pe `auth.users`** se aplică la orice ștergere de cont: din aplicație (`delete_my_account`) sau din consolă.
+2. **Ce se șterge:**
+   - mesajele fără raportare deschisă (și cele cu raportările deja închise);
+   - cardurile de antrenament, cu „Bravo” primite;
+   - „Bravo” date;
+   - blocările lui și ale altora față de el.
+3. **Ce rămâne:**
+   - mesajele cu raportare deschisă, ascunse pentru toți și fără autor, până la prima raportare + 90 de zile (`retain_until`); unde termenul a trecut deja, mesajul se șterge pe loc;
+   - raportările făcute de el, fără numele lui.
+4. **La închiderea cazului** (când nu mai rămâne nicio raportare deschisă):
+   - mesajul unui cont șters se șterge pe loc;
+   - la un cont activ, dacă toate raportările au fost respinse, mesajul devine din nou vizibil;
+   - decizia „removed” îl lasă ascuns. Ce mai face „removed” (ștergerea, cu rând în jurnal) hotărâm la pasul 13, cu panoul.
+5. **Jobul zilnic** `forma-purge-moderation` (pg_cron, 03:17 UTC) șterge mesajele păstrate al căror termen a trecut. Migrarea pornește extensia `pg_cron`, pe forma-dev la fel.
+6. **Exportul** primește:
+   - categoria de vârstă de azi și data schimbării localității;
+   - partea „community”:
+     - mesajele (textul sau cardul, grupul, ora, dacă e ascuns);
+     - „Bravo” date (doar ora);
+     - raportările (motivul, ora, starea, fără textul mesajului raportat, care e al altcuiva);
+     - blocările (numele afișat și data).
+   - Fără id-uri interne.
+7. **Teste**: 35 de teste pgTAP noi; toate cele 9 fișiere trec (294 de teste), și după un `db reset` de la zero.
+
+#### C. Localitățile din apropiere, pe telefon, și „Surse de date”
+
+1. **Fișierul cu localitățile** e `assets/data/localities.tsv`:
+   - 639 KB în aplicație, aproximativ 246 KB comprimat în pachet;
+   - județele, UAT-urile (comune, orașe, municipii) și 13.753 de localități, cu nume și coordonate;
+   - numele vin din SIRUTA, la fel ca pe server, iar coordonatele din Wikidata (CC0).
+   - Îl reface `tool/siruta/add_coordinates.py`, doar cu biblioteca standard Python, din migrarea cu datele SIRUTA și dintr-un CSV cerut de la serviciul SPARQL Wikidata. Comanda e în antetul scriptului.
+2. **Lipsesc 2 sate fără coordonate în Wikidata:** Calea Mare (29840) și Pătroaia-Vale (67210).
+   - Ele apar în căutarea după nume, dar nu printre „Lângă tine”.
+3. **Coduri cu mai multe puncte în Wikidata:** sunt 18.
+   - Scriptul păstrează punctul cel mai apropiat de punctul UAT-ului.
+   - De exemplu, Pielești (16070, Argeș) avea și un punct al satului cu același nume din Dolj, la 47 km.
+   - După alegere, nicio localitate nu e la mai mult de 30 km de UAT-ul ei și niciuna nu e în afara României. Scriptul verifică asta la fiecare rulare.
+4. **Sectoarele Bucureștiului** au în Wikidata aceleași coordonate (sectoarele 1, 3, 4, 5 și 6).
+   - Când cea mai apropiată localitate e în București, „Lângă tine” arată toate cele 6 sectoare, în ordine.
+   - Altfel, arată cele mai apropiate 5 localități (distanța în linie dreaptă).
+5. **Ce pleacă de pe telefon:**
+   - Coordonatele nu pleacă: telefonul calculează pe loc lista, iar fișierul se încarcă doar la prima apăsare pe rând.
+   - Serverul primește, ca până acum, doar codul localității alese.
+6. **Foaia de căutare a localității:**
+   - primul rând e „Folosește locația aproximativă”;
+   - înaintea dialogului sistemului apare explicația (de ce, ce rămâne pe telefon), cu „Continuă” și „Nu acum”, ca în Comunitate;
+   - cu permisiunea dată deja, lista apare direct;
+   - refuz, locația oprită din Setări (cu „Deschide Setările”), localizarea oprită sau fără poziție: câte un mesaj, iar căutarea după nume merge mai departe.
+   - Pe un ecran mic cu text mărit, lista se derulează în spațiul rămas sub câmp. Înainte, foaia ieșea din ecran cu aproape 80 px.
+7. **„Surse de date” în Profil** apare și fără cont.
+   - Conține sursa, licența și linkul pentru fiecare set: SIRUTA cu CC BY 4.0 și Wikidata cu CC0 1.0.
+   - E construit din componentele existente (rânduri cu link, notă).
+8. **Teste:** 7 teste unitare (formatul, fișierul real, distanța, cele mai apropiate, Bucureștiul) și 10 teste de ecran. Toată suita trece (980 de teste).
+
+#### D1. Vârsta în trei categorii, în profil
+
+1. **Pe telefon, răspunsul are trei categorii:** sub 16, 16–17 și 18+.
+   - Se calculează din anul nașterii, cu vârsta cea mai mică posibilă, ca până acum. Anul nu se păstrează.
+   - Comunitatea e deschisă pentru 16–17 și 18+.
+2. **`community.json` trece la schema 3.** Vechiul „16+” devine 16–17, varianta prudentă. Peste 2 ani, serverul o trece singur la 18+.
+3. **Cu cont, categoria e a contului, nu a telefonului:**
+   - răspunsul pleacă întâi în profil (`age_group`) și abia apoi se salvează pe telefon;
+   - fără internet, ecranul arată eroarea și rămâne la întrebare, iar pe telefon nu se schimbă nimic;
+   - la fiecare încărcare a profilului, telefonul preia categoria și corectura de pe server, de exemplu pe un telefon nou.
+4. **Un răspuns rămas pe telefon nu urcă singur pe server.** Putea fi dat în alt cont, pe același telefon.
+   - Dacă profilul n-are categorie, întrebarea apare o dată, chiar dacă telefonul avea răspunsul vechi „16+”.
+5. **„Am greșit anul nașterii”** rămâne o singură dată, ca pe server.
+   - Dacă s-a folosit pe alt telefon, rândul dispare din Profil.
+   - Dacă serverul refuză urcarea (`age_group_locked`), rămâne categoria din profil.
+   - Corectura începută pe telefon așteaptă noul răspuns, chiar dacă profilul spune încă „sub 16”.
+6. **Trecerea de la 16–17 la 18+ după 2 ani** se calculează și pe telefon, la citirea profilului, la fel ca `public.current_age_group`.
+
+#### D2. Grupul vine din localitatea profilului
+
+1. **Zona e cea a localității din profil**, adusă de `my_community()`: comuna, orașul sau, în București, sectorul.
+   - Au dispărut codul de zonă (geohash), lista „Aleg orașul”, potrivirea zonelor și `currentZone()`.
+   - Locația telefonului mai servește doar pentru „Lângă tine” din foaia de localitate. Excepția se numește acum `LocationException`.
+2. **Ecranul „Grupul localității tale” apare o singură dată**, după vârstă. Conține:
+   - localitatea și numărul de membri;
+   - trei note: grupul e al localității din profil, fără locația telefonului; ceilalți văd doar numele scurt și avatarul; pozele nu apar;
+   - regulile;
+   - butoanele „Intră în grup” și „Schimbă localitatea”. Al doilea apare doar cu cont, pentru că fără server nu există profil.
+3. **Stările ecranului:**
+   - fără grupuri în zonă: mesajul „Încă nu există un grup pentru localitatea ta.”, fără „Intră în grup”, până la pasul 11;
+   - grupul nu se încarcă (fără internet sau fără acces): mesajul și „Încearcă din nou”;
+   - fără server: zona din datele de test (Cluj-Napoca).
+4. **`community.json` trece la schema 4:**
+   - codul de zonă și sursa lui ies din fișier, iar în locul lor rămâne `joined`;
+   - ecranul nou apare o dată și celor care aveau deja o zonă, pentru că s-a schimbat temeiul (profilul, nu locația);
+   - regulile acceptate rămân.
+5. **Numele grupurilor:**
+   - grupul zonei poartă numele ei: „Cluj-Napoca” sau „Sectorul 3”;
+   - celelalte se numesc „Începători” și „Antrenament acasă”;
+   - antetul arată „București · Sectorul 3” în sectoare.
+6. **Foaia ⓘ:**
+   - primul rând e „Localitatea: Cluj-Napoca”, cu numărul de membri și „Schimbă” (doar cu cont);
+   - „Schimbă zona” și „Oprește locația” au dispărut.
+7. **Limita de 30 de zile pe telefon**: `LocalityChangeRule` urmează aceeași regulă ca serverul.
+   - Dacă localitatea s-a schimbat de curând, înaintea căutării apare foaia cu data: „Poți schimba localitatea din nou de pe 12 ianuarie 2027.”, plus de ce există limita.
+   - Dacă serverul refuză totuși (`locality_change_too_soon`), apare aceeași foaie, cu data trimisă de server.
+   - În foaia de căutare, subtitlul amintește limita.
+   - Fluxul e același în Profil și în Comunitate.
+8. **„Văzut” și insigna Mentor au ieșit din chat.**
+   - Sub mesajele tale rămâne doar ora.
+   - Insigna rămâne doar în galeria de componente, până se hotărăsc criteriile.
+9. **Teste:** testele vechi pentru coduri de zonă și alegerea orașului au fost înlocuite cu teste pentru:
+   - ecranul unic și starea fără grupuri;
+   - starea fără internet;
+   - schimbarea localității, inclusiv limita afișată și refuzul serverului;
+   - migrarea la schema 4 și răspunsul `my_community` (cu sectoarele);
+   - regula de 30 de zile.
+
+#### D3. Chatul pe server
+
+1. **`SupabaseChatRepository` ia locul chatului din memorie** când aplicația are server. Chatul din memorie rămâne pentru varianta fără server și pentru teste.
+2. **De unde vin datele:**
+   - mesajele vin din `group_messages`, cele mai noi 100. Cele mai vechi vin într-un pas următor (notat în TODO);
+   - numele scurte („Radu T.”) vin din `community_profiles` și se țin minte cât e deschisă aplicația.
+3. **Schimbările vin prin Realtime:**
+   - abonarea e pe `messages`, filtrat pe grup, și pe `message_reactions`;
+   - la orice eveniment, lista se reîncarcă de pe server, ca blocările, raportările și ascunderile să rămână ale serverului;
+   - evenimentele apropiate dau o singură reîncărcare (250 ms);
+   - la (re)conectare se reîncarcă tot ce s-a pierdut între timp.
+4. **Refuzurile serverului apar sub bara de scriere, iar textul rămâne în câmp:**
+   - „Ai trimis multe mesaje în ultima oră. Poți scrie din nou de la 10:12.”;
+   - „În primele 7 zile de la crearea contului, mesajele nu pot avea linkuri.”;
+   - „Ai trimis deja același mesaj în ultimele 24 de ore.”;
+   - „Mesajul n-a plecat…”, fără internet.
+
+   Un text nou șterge motivul vechi.
+5. **Mesajul tău ascuns** (filtrul de cuvinte sau 3 raportări):
+   - sub el apar „Ascuns până la verificare” și „Ce înseamnă?”, o zonă de atingere de 44;
+   - foaia „Mesaj ascuns” spune că un moderator îl verifică și că, dacă respectă regulile, devine vizibil pentru toți;
+   - la fel și pentru cardul de antrenament.
+6. **Raportările, blocările și „Bravo” merg la server.**
+   - La deschiderea chatului, lista de blocări se ia de pe server, cu nume. Așa apar și blocările făcute pe alt telefon.
+   - Raportările ținute pe telefon se șterg atunci, pentru că serverul nu mai trimite mesajele raportate. Odată cu ele dispar și id-urile rămase din datele de test.
+   - Fără server, lista de pe telefon rămâne singura.
+7. **Grupul sau mesajele nu se încarcă:**
+   - apar mesajul și „Încearcă din nou”;
+   - eroarea rămâne pe ecran și cât timp Riverpod reîncearcă singur. Înainte, ecranul rămânea gol în acest timp.
+8. **Teste:**
+   - teste de ecran pentru refuzuri, mesajul ascuns și erorile de încărcare;
+   - teste fără rețea pentru citirea rândurilor de pe server, maparea erorilor, motivele raportării și preluarea blocărilor.
+
+   Testul cap-coadă prin REST și Realtime pe serverul local vine în sub-pasul E.
+
+#### D4. Punctul pentru mesaje noi pe tabul Comunității
+
+1. **Cum arată:** 8 px, `ink` (#141518), cu un contur de 1,5 px `volt` (#D6F84A), în colțul din dreapta sus al iconiței de mesaje. Notat și în DESIGN-etapa5.md.
+2. **Când apare:**
+   - există un mesaj de la alt membru, din grupurile zonei, mai nou decât ultimul văzut;
+   - utilizatorul e pe alt tab decât Comunitatea;
+   - utilizatorul a trecut de vârstă și de ecranul „Grupul localității tale”. Înainte de asta nu apare.
+3. **Ce nu contează:**
+   - mesajele proprii;
+   - mesajele ascunse ale altora, ale oamenilor blocați și cele raportate. Serverul nu le trimite nici aici: aceeași regulă RLS ca în chat, valabilă și pentru Realtime.
+4. **De unde se știe:**
+   - la pornire, serverul dă ora celui mai nou mesaj de la alții;
+   - apoi Realtime anunță fiecare mesaj nou, cât timp aplicația e deschisă;
+   - la reconectare se întreabă din nou;
+   - după o schimbare de localitate, se întreabă din nou pentru noua zonă.
+5. **„Văzut”:**
+   - deschiderea tabului Comunității șterge punctul;
+   - mesajele care sosesc cât timp ești pe tab sunt văzute pe loc.
+6. **Ce se ține pe telefon:**
+   - în `community.json` (schema 5) se ține ora de pe server a celui mai nou mesaj văzut, `lastSeen`. Ora telefonului nu intră în comparație;
+   - documentele vechi (schema 4) nu au încă ora: primul mesaj de la alții pune punctul.
+7. **Cititorul de ecran** spune „Comunitate, mesaje noi” (en: „Community, new messages”).
+8. **O eroare de rețea doar se scrie în jurnal.** Punctul e o noutate, nu oprește aplicația.
+9. **Nu e notificare push:** în afara aplicației nu apare nimic. Notificările push nu fac parte din pasul 10.
+10. **Teste:**
+    - regula „mai nou decât ce s-a văzut”;
+    - salvarea în schema 5;
+    - pe ecran: punctul apare și dispare, mărimea și culorile, mesajele proprii nu contează, nu apare înainte de chat;
+    - cererea către server se verifică cap-coadă în sub-pasul E.
+
+#### E. Verificarea completă (23.12.2026)
+
+1. **O greșeală găsită și reparată: vârsta nu se putea salva în profil prin API.**
+   - Funcția trigger `private.check_profile_change` rula cu drepturile utilizatorului. Ea apelează `private.age_rank`, iar rolul `authenticated` nu are acces la schema `private`. Prin REST, orice `update` al vârstei dădea „permission denied for schema private”. Pe telefon, „Continuă” de la anul nașterii ar fi arătat o eroare.
+   - Reparația: funcția are acum `security definer`, ca celelalte triggere care folosesc `private`. Migrarea `20261222180000` e doar locală, așa că s-a corectat pe loc, fără migrare nouă.
+   - De ce n-a prins-o pgTAP: testul face întâi un `update` ca `postgres`. PL/pgSQL păstrează planul deja verificat, iar `update`-ul următor, ca `authenticated`, nu mai verifică drepturile.
+   - Test nou în `community.test.sql`: verifică din catalog că orice trigger care folosește `private.` are `security definer`. Testul a picat înainte de reparație și trece după.
+2. **pgTAP:** 9 fișiere, 295 de teste, toate trec după `db reset` local.
+3. **Testul cap-coadă pe serverul local (REST + Realtime), cu aceleași apeluri ca aplicația:** 61 de verificări, toate trec.
+   - Zona și grupurile din `my_community`. Sub 16 ani nu se vede nimic; zona fără grupuri apare goală; grupul altei zone nu se poate citi.
+   - Un mesaj nou ajunge prin Realtime la membrii zonei, nu și la cei din altă zonă sau sub 16 ani. Cererea „cel mai nou mesaj de la alții” (punctul de pe tab) dă ora corectă și ignoră mesajele proprii.
+   - Mesajul ascuns de filtrul de cuvinte: îl vede doar autorul (`hidden`); nu ajunge prin Realtime și nu pune punctul.
+   - Refuzurile: repetarea (fără majuscule și spații), linkurile din conturile noi, al 11-lea mesaj în oră (cu ora în `detail`).
+   - „Bravo”: se dă, ajunge prin Realtime, se retrage. Nu ți-l poți da singur.
+   - Blocarea: mesajele celui blocat nu mai ajung, nici prin Realtime, nici ca „cel mai nou”. Deblocarea le aduce înapoi.
+   - Raportarea: mesajul raportat dispare pentru cel care l-a raportat.
+   - Localitatea se schimbă liber în primele 24 de ore. După aceea, refuzul vine cu data, la 30 de zile de la ultima schimbare.
+   - Vârsta: corectura de la „sub 16” în sus merge o dată; în jos, oricând; a doua corectură e refuzată.
+   - Cheile locale au fost citite dintr-un fișier temporar, șters după rulare. Conturile de test se șterg la final.
+4. **Flutter:**
+   - `test/features/stage5_layout_test.dart` (nou, 24 de teste) verifică stările noi din pasul 10 în ro și en, la 320×568, la 390×844 cu text 1,3× și la 320×568 cu text 1,3×. Stările sunt: grupul localității cu cont, căutarea localității, ⓘ cu localitatea, localitatea blocată, mesajul ascuns și foaia lui, refuzul serverului, erorile de încărcare și punctul de pe tab;
+   - o problemă găsită aici: pe 320×568, cu text 1,3×, în engleză, eroarea „mesajele nu se încarcă” depășea zona cu 6 px. Acum zona se derulează;
+   - `flutter analyze` e curat și toate cele 1029 de teste trec;
+   - verificarea vizuală (randare temporară, ștearsă): grupul localității, mesajul ascuns, „Mesaj ascuns”, ⓘ, „Localitatea ta”, punctul de pe tab.
+5. **De aplicat pe forma-dev, doar după aprobare.** forma-dev are migrările până la `20261222170000`. Mai lipsesc:
+   - `20261222180000_community.sql`: Comunitatea pe server (zone, grupuri, mesaje, „Bravo”, raportări, blocări, filtrul de cuvinte, regulile profilului, Realtime);
+   - `20261222190000_community_deletion_retention.sql`: ștergerea contului în Comunitate, cele 90 de zile și exportul. Pornește `pg_cron`, cu un job zilnic la 03:17 UTC.
+
+   După migrări, grupurile se creează din SQL Editor, de exemplu pentru Cluj-Napoca: `select * from private.create_groups_for(54984);`. Lista de cuvinte pornește goală; se completează cu `private.add_blocked_term('…')`.
+6. **Aplicate pe forma-dev pe 23.12.2026**, cu aprobarea ta. Simularea a arătat doar aceste două migrări, fără seed și fără roluri. Verificări după aplicare, doar cu citire:
+   - `pg_cron` 1.6.4 e activ, iar jobul `forma-purge-moderation` (`17 3 * * *`, `select private.purge_expired_moderation()`) e activ;
+   - publicația `supabase_realtime` conține `messages` și `message_reactions`;
+   - RLS e pornit pe toate tabelele noi din `public`: `groups`, `messages`, `message_reactions`, `message_reports`, `blocks`. `private.blocked_terms` nu are RLS, ca `private.audit_log` și `private.user_roles`. Rolurile `anon` și `authenticated` nu au acces la schema `private`, deci lista nu se poate citi prin API;
+   - pe forma-dev nu există încă grupuri: le creezi tu din SQL Editor (`private.create_groups_for`).
+
+## Plan pas 10 (Comunitatea pe server). Doar planul, fără cod
+
+În planul aprobat, pasul 10 e „Comunitatea pe server”, inclusiv ștergerea automată, după cel mult 90 de zile, a mesajelor raportate aflate în moderare. Nu e nevoie de design nou: ecranele Comunității există din Etapa 4. Excepție poate face sugestia de localitate, vezi întrebarea 1.
+
+### 1. Localitatea sugerată din locația aproximativă
+
+- **Datele noastre SIRUTA nu au coordonate.** Tabela `localities` are doar `siruta`, `uat_siruta`, `name`, `tip` și `group_area_id`. Nici fișierul INS (CC BY 4.0) nu are coordonate.
+- **Sursa propusă: Wikidata**, proprietatea P843 „SIRUTA code”, cu coordonatele din P625.
+  - Licența datelor structurate e **CC0** (domeniu public): fără atribuire obligatorie și fără „share-alike”.
+  - Am verificat pe 22.12.2026, cu o interogare SPARQL publică:
+    - Wikidata are 16 976 de coduri SIRUTA (sate, orașe, UAT-uri, județe), din care 16 975 au coordonate;
+    - din cele 13 755 de localități ale noastre, **13 753 au coordonate (99,99 %)**;
+    - lipsesc două sate, Calea Mare (29840) și Pătroaia-Vale (67210): primesc punctul UAT-ului lor sau rămân fără sugestie (se aleg manual);
+    - 18 coduri au mai multe puncte: luăm primul sau media;
+    - niciun punct nu cade în afara României.
+- **Alternative**, dacă nu vrei Wikidata:
+  - **OpenStreetMap** are eticheta `ref:siruta`, dar licența ODbL cere atribuire și „share-alike” pentru baza derivată;
+  - **GeoNames** e sub CC BY 4.0, dar n-are coduri SIRUTA, deci potrivirea s-ar face după nume și județ, nesigur.
+- **Cum ar arăta în aplicație:**
+  - un script, `tool/siruta/add_coordinates.py`, descarcă lista CC0 și scrie o migrare care adaugă coordonatele la `localities` (lat/lon cu 4 zecimale, adică vreo 10 m);
+  - în ContNou și în Profil › Localitate apare butonul „Folosește locația aproximativă”;
+  - locația se cere doar la apăsare, „aproximativă”, cu `geolocator` și `permission_handler`, pe care le avem deja;
+  - **căutarea manuală merge oricum**: la refuz sau fără locație se întâmplă doar că sugestia nu apare.
+- **Confidențialitatea, două variante:**
+  - **A (recomandată):** telefonul trimite doar codul de zonă (geohash cu 5 caractere, vreo 5 × 5 km), ca în regula deja aprobată pentru Comunitate. Funcția `suggest_localities(zone)` întoarce cele mai apropiate 3–5 localități. Merge și fără cont, la înregistrare, și nu păstrează nimic.
+  - **B:** nimic nu pleacă de pe telefon. Aplicația conține o listă siruta → coordonate (vreo 160 KB) și caută local. Costul: lista se actualizează doar odată cu aplicația.
+
+### 2. Serverul Comunității
+
+Tabelele noi, toate cu RLS:
+- **`groups`**: cele 3 grupuri pe zonă (General, Începători, Antrenament acasă), legate de `group_areas`. Le creează doar o funcție de admin, iar pasul 11 vine cu cererile de grup. Pentru teste, un grup de test în `seed.sql`.
+- **Membrii**: un utilizator citește și scrie doar în grupurile zonei localității lui din profil, plus regula 16+ (întrebarea 4). Fără tabelă separată, cât timp regula rămâne „zona din profil”.
+- **`messages`**: text, distribuirea unui antrenament (`workout_share`), autorul, ora, `hidden_at`. Numele afișat („Andrei P.”) și avatarul vin dintr-o funcție, niciodată emailul sau telefonul.
+- **`message_reactions`**: „Bravo”, câte una pe om și mesaj.
+- **`message_reports`**: mesajul, cine a raportat, motivul, ora, starea (deschisă / mesaj șters / respinsă). **Un mesaj se ascunde automat** la 3 raportări de la oameni diferiți; pragul e o constantă de server, ușor de schimbat.
+- **`blocks`**: cine pe cine. Mesajele celor blocați nu mai ajung la cel care a blocat, acum și de pe server; azi blocarea se aplică doar local.
+- **Anti-spam, într-un trigger la scriere:**
+  - conturile mai noi de 24 h: cel mult 5 mesaje pe oră; celelalte, 30 pe oră;
+  - un mesaj cu un cuvânt din lista de filtrare intră ascuns, la moderare, nu dispare. Lista stă într-o tabelă `private`, editabilă doar din funcțiile de admin.
+- **Mesajele noi** vin prin Supabase Realtime, cu RLS, plus o reîncărcare la deschidere. Local va trebui pornit și containerul `realtime`, oprit acum.
+- **În aplicație:**
+  - `SupabaseChatRepository` și directorul de grupuri de pe server înlocuiesc `InMemoryChatRepository`, `TestCommunityDirectory` și `CommunityTestData`, care rămân doar pentru teste;
+  - raportările și blocările merg la server;
+  - zona și numele ei vin din localitatea profilului (UAT sau sector), cum ai confirmat.
+
+### 3. Ștergerea contului și cele 90 de zile
+
+1. **La ștergerea contului**, un trigger pe `auth.users` șterge toate mesajele, reacțiile și blocările utilizatorului. **Excepție: mesajele cu o raportare deschisă** rămân doar pentru moderare, cu autorul anonimizat (`author_id` = null, „cont șters”) și cu `retain_until` = cel mult 90 de zile.
+2. **Raportările făcute de cel șters** rămân valabile, dar fără numele lui (`reporter_id` = null).
+3. **Un job `pg_cron` zilnic** șterge mesajele din moderare mai vechi de 90 de zile și raportările lor. Extensia `pg_cron` 1.6.4 e disponibilă și local, și în Supabase.
+   - Mesajele cu raportarea respinsă revin vizibile.
+   - Dacă autorul nu mai are cont, mesajul se șterge pe loc.
+4. **Exportul** (`export_my_data`) primește și mesajele utilizatorului, cu reacțiile, raportările și blocările lui: dreptul de acces se aplică și acestor date.
+5. **Testele pgTAP:**
+   - doar membrii zonei citesc și scriu, nimeni nu scrie în numele altuia;
+   - blocările;
+   - limita de mesaje și filtrul de cuvinte;
+   - ascunderea la 3 raportări;
+   - ștergerea contului păstrează doar mesajele raportate, anonimizate, iar jobul le șterge după 90 de zile (testat cu date în trecut);
+   - exportul conține mesajele.
+
+   Plus teste Flutter cu un depozit fals, un test cap-coadă prin REST pe serverul local și Realtime cu RLS.
+
+### Întrebări pentru pasul 10, de hotărât înainte de cod
+
+1. **Sugestia de localitate**:
+   - Wikidata (CC0) e în regulă?
+   - Varianta A (trimite doar codul de zonă) sau B (nimic nu pleacă de pe telefon)?
+   - Butonul „Folosește locația aproximativă” are nevoie de design în ContNou și în Localitate, sau îl pun în foaia de căutare cu componentele existente?
+2. **Cele 90 de zile**: de la prima raportare (propunerea mea, varianta mai scurtă) sau de la ștergerea contului? Textul de pe ecranul „Șterge contul” se potrivește cu ambele.
+3. **Pragurile**: ascundere la 3 raportări; 5 mesaje pe oră în primele 24 h, apoi 30. Rămân așa?
+4. **Vârsta 16+ pe server**: acum doar telefonul știe rezultatul (`community.json`). Îl trimitem în profil, ca serverul să refuze mesajele celor sub 16? E deja întrebare deschisă în TODO.
+5. **Notificările** (mesaje noi, mesaj ascuns): în pasul 10 sau mai târziu? Push e deja în TODO.
+
+### Răspunsurile tale (22.12.2026)
+
+1. **Sugestia de localitate: Wikidata (CC0), varianta B.**
+   - Coordonatele stau în aplicație, iar telefonul calculează localitatea cea mai apropiată.
+   - Pe server ajunge doar codul localității alese, niciodată coordonatele.
+   - Cele două sate fără coordonate (Calea Mare, Pătroaia-Vale) nu apar ca sugestie; se aleg manual.
+   - Atribuirea surselor (SIRUTA, Wikidata) se face într-un ecran „Surse de date” din Profil.
+2. **Cele 90 de zile se numără de la prima raportare a mesajului.** Dacă moderarea se închide mai devreme și autorul și-a șters contul, mesajul se șterge la închiderea cazului.
+3. **Pragurile:**
+   - ascundere automată la 3 raportări de la persoane diferite, cu conturi mai vechi de 7 zile;
+   - conturile mai noi de 7 zile: cel mult 10 mesaje pe oră, fără linkuri, fără mesaje identice repetate.
+4. **Vârsta:** aplicația trimite doar categoria (sub 16 / 16–17 / 18+), iar regulile serverului permit scrierea în Comunitate doar cu 16+. Verificarea reală rămâne în TODO.
+5. **Notificările:** doar în aplicație, plus email pentru rezultatul cererii de grup (pasul 11). Push rămâne în TODO.
+
+**Ce se schimbă în planul de mai sus:**
+
+- **Secțiunea 1:**
+  - funcția `suggest_localities(zone)` și coordonatele din tabela `localities` nu mai sunt necesare;
+  - scriptul `tool/siruta/add_coordinates.py` scrie un asset al aplicației, lista siruta → coordonate (vreo 160 KB), nu o migrare.
+- **Secțiunea 2:**
+  - pragul de 3 raportări numără doar conturile mai vechi de 7 zile;
+  - raportările conturilor noi intră totuși în coada de moderare: un mesaj raportat nu se ignoră, doar nu se ascunde automat (decizie prudentă, a mea);
+  - anti-spam: limitele noi pentru conturile sub 7 zile; filtrul de cuvinte rămâne ca în plan;
+  - profilul primește categoria de vârstă; pe telefon, `community.json` trece de la două valori (16+ / sub 16) la trei.
+- **Secțiunea 3:**
+  - `retain_until` = data primei raportări + 90 de zile;
+  - la închiderea cazului, mesajul unui cont șters se șterge pe loc.
+- **Notificările:** doar în aplicație, fără tabelă de push.
+
+### Rămase fără răspuns, rezolvate pe 22.12.2026
+
+Toate cele patru au primit răspuns; nu mai e nicio întrebare deschisă pentru pasul 10.
+
+1. **„Folosește locația aproximativă”**:
+   - e primul rând în foaia de căutare a localității (ContNou și Profil › Localitate), cu componentele existente, fără design nou;
+   - înainte de permisiune vine explicația, ca în Comunitate.
+2. **Conturile mai vechi de 7 zile**:
+   - cel mult 30 de mesaje pe oră;
+   - linkurile sunt permise.
+
+   **Mesajele identice repetate se refuză pentru toți**, indiferent de vechimea contului.
+3. **Ecranul „Surse de date”** din Profil se compune din componentele existente: pentru fiecare sursă, numele, licența și linkul.
+4. **Sub 16 ani**: serverul refuză și citirea Comunității, nu doar scrierea, la fel ca pe telefon (`CommunityStep.closed`).
+
+**Pasul 10 începe abia după testul tău pe telefon pentru pasul 9.**
+
+## Plan pas 11 (cererile de grup), lucru autonom, 23.12.2026
+
+Ecranele: `CerereGrup` și `CerereTrimisa` (design/screens), cu notele din DESIGN-etapa5.md. Migrarea nouă rămâne doar locală.
+
+**11A. Serverul** (migrarea `20261223100000_group_requests.sql`, cu teste pgTAP):
+- tabelul `public.group_requests`: zona, autorul (`on delete set null`), bifa „Vreau să fiu moderator local”, starea (`pending` / `approved` / `rejected` / `withdrawn`), data, decizia (cine, când, motivul) și `seen_at`, când autorul a văzut răspunsul;
+- **o singură cerere în așteptare pe zonă**, păzită de un index unic parțial;
+- `request_group(wants_moderator)`. Merge doar cu acces la Comunitate (16+) și doar pentru zona din profil, dacă zona nu are grupuri și nu are deja o cerere în așteptare;
+  - refuzuri cu cod: `group_request_pending`, `group_exists`, `group_request_too_soon` (după o respingere, același om mai cere pentru aceeași zonă abia după 7 zile), `group_request_limit` (cel mult 3 cereri în 24 de ore, ca retragerile repetate să nu încarce adminii);
+- `withdraw_group_request()`: doar cererea proprie aflată în așteptare;
+- `my_group_request()`: pentru zona din profil, cererea mea cea mai nouă (fără cele retrase) și dacă altcineva are o cerere în așteptare. Autorul acelei cereri nu se vede niciodată;
+- `mark_group_request_seen()`;
+- **funcțiile de admin** `admin_group_requests`, `admin_group_request_counts`, `admin_approve_group_request` și `admin_reject_group_request` (motiv obligatoriu, cel mult 300 de caractere):
+  - toate cer rolul `admin` din tabel și sesiune cu doi pași (`aal2` în token), pentru că panoul de la pasul 13 cere TOTP;
+  - fiecare decizie scrie în jurnal;
+  - la aprobare se creează cele 3 grupuri. Dacă autorul a bifat și contul încă există, devine moderator local al zonei (tabelul `private.local_moderators`, creat acum și folosit la pasul 12);
+- **ștergerea contului** șterge cererile lui în așteptare. Cele decise rămân fără autor, pentru istoricul adminilor;
+- exportul datelor primește cererile la pasul 13, într-o singură rescriere a funcției `export_my_data`, odată cu moderarea și suspendările.
+
+**11B. Aplicația, datele:**
+- modelul cererii și starea zonei;
+- `GroupRequestRepository`, cu varianta pe server (Supabase) și una în memorie pentru teste;
+- providerele și maparea refuzurilor;
+- teste.
+
+**11C. Aplicația, ecranele** (din componentele existente, după design):
+- **zona fără grupuri → `CerereGrup`.**
+  - Sus: titlul și pastila cu localitatea, „Florești, jud. Cluj”.
+  - Cardul închis, cu cele 3 subgrupuri, apoi bifa de moderator local și cele două note.
+  - Butonul „Cere grupul X”.
+- **cererea mea în așteptare → `CerereTrimisa`**: pașii, „Retrage cererea” (cu confirmare) și „Cum arată răspunsul”;
+- **cererea altcuiva în așteptare → „În curs de aprobare”**: același card închis, fără bifă și fără buton;
+- **răspunsul:**
+  - punctul de pe tab, cu textul „Comunitate, răspuns la cererea de grup”;
+  - la deschiderea Comunității, o foaie „Grupul X a fost aprobat” sau „Cererea nu a fost aprobată · Motiv: …”, apoi răspunsul se marchează văzut;
+  - după o respingere, cardul cu motivul rămâne deasupra lui `CerereGrup` timp de 30 de zile;
+- **emailul**: nu se poate trimite fără SMTP propriu. Serverul de email inclus în Supabase trimite doar emailurile de autentificare, așa că emailul merge în TODO. Textul din design, „Te anunțăm în aplicație și pe email”, devine „Te anunțăm în aplicație”;
+- teste de ecran, teste de așezare la 320×568 și text 1,3×, ro și en.
+
+**11D. Verificarea:**
+- test cap-coadă prin REST pe serverul local, inclusiv aprobarea ca admin cu TOTP (factorul se înregistrează prin API-ul de autentificare, iar codul se calculează în script);
+- rezumatul în DECIZII.
+
+**Decizii mici, cu varianta prudentă:**
+- **Linkul „Între timp, vezi grupul Cluj-Napoca · 8 km” nu se face acum.** Ar însemna ca cineva să citească grupul altei zone, deci o schimbare a regulilor de acces. Întrebarea e la „Întrebări”;
+- motivul din exemplul de respingere al designului, „Te-am adăugat acolo”, nu se poate face: un admin nu poate muta un om în grupul altei zone;
+- „Cum arată răspunsul” rămâne pe ecranul cererii trimise, cu texte generale, fără motivul din exemplu.
+
+### Rezumat pasul 11 (23.12.2026, lucru autonom)
+
+Gata, pe `etapa-5`, în 4 commituri (11A–11D). Analiza e curată, cele 1054 de teste Flutter și cele 349 de teste pgTAP trec.
+
+- **Serverul** (doar local): migrarea `20261223100000_group_requests.sql`, descrisă mai sus la 11A.
+- **Aplicația:**
+  - zona fără grupuri arată `CerereGrup`;
+  - cererea mea arată `CerereTrimisa`;
+  - cererea altcuiva arată „În curs de aprobare”;
+  - răspunsul adminului: punctul de pe tab, foaia la deschiderea Comunității și cardul respingerii timp de 30 de zile.
+- **Verificarea cap-coadă**, pe serverul local: 53 de verificări, toate trecute. Scriptul `group_requests_e2e.mjs` din scratchpad face aceleași apeluri ca aplicația și ca panoul și a verificat:
+  - cererea și bifa de moderator;
+  - a doua cerere pe zonă (refuzată) și retragerea;
+  - adminul cu `aal1`, refuzat. Apoi adminul își adaugă TOTP; codul greșit e refuzat, iar cel corect dă `aal2`;
+  - lista din panou nu conține emailuri;
+  - respingerea: fără motiv e refuzată; cu motiv, răspunsul apare nevăzut, apoi văzut; o cerere nouă e refuzată 7 zile;
+  - aprobarea: se creează cele 3 grupuri, iar autorul devine moderator local;
+  - jurnalul, cu cele trei rânduri (respingerea cu motivul, aprobarea, moderatorul local); prin REST nu se poate șterge;
+  - ștergerea contului șterge cererea în așteptare și lasă cererea aprobată.
+- **Decizii mici, luate pe parcurs:**
+  - **„Schimbă localitatea”** apare sub butonul din `CerereGrup` și în „În curs de aprobare”, ca legătură (doar cu cont). Ecranul vechi „Încă nu există un grup pentru localitatea ta” avea acest buton. În design, locul lui e ocupat de legătura spre cel mai apropiat grup (vezi „Întrebări”).
+  - **TOTP e pornit în `supabase/config.jsonc`** (`auth.mfa.totp`: `enroll_enabled` și `verify_enabled`) pentru serverul local; pe forma-dev se verifică în consolă (vezi TODO). Funcțiile de admin cer `aal2`, deci fără TOTP niciun admin nu poate aproba.
+  - Foaia cu răspunsul așteaptă încărcarea zonei, ca să scrie numele ei („București · Sectorul 3”). Fără zonă, scrie numele localității din profil.
+  - Textul vechi `communityNoGroupHere` a fost scos din ARB.
+
+## Plan pas 12 (moderatorii locali), lucru autonom, 23.12.2026
+
+Nu există design pentru partea din aplicație: secțiunea se compune din componentele existente (ListCard, AppTag, AppBottomSheet, butoanele). Migrarea nouă rămâne doar locală.
+
+**12A. Serverul** (migrarea `20261223110000_local_moderators.sql`, cu teste pgTAP):
+- **cine moderează o zonă:**
+  - un admin cu sesiune `aal2`, în orice zonă;
+  - un moderator local, doar dacă are rândul în `private.local_moderators` pentru zonă, locuiește încă acolo (zona din profil e aceeași) și are 18+. Dacă se mută, drepturile se opresc singure; rândul rămâne, iar adminul îl vede „inactiv”;
+- **`my_moderation()`**: `null` pentru cine nu moderează; altfel zonele lui și câte cazuri deschise are;
+- **`moderation_cases(area_filter, view, max_results)`**: mesajele cu raportări deschise (`view = 'open'`) sau cele ascunse de moderare (`view = 'hidden'`), doar din zonele pe care le moderează cel care cere. Pentru fiecare: textul, grupul, numele scurt al autorului („Andrei P.”), ora, câte raportări, motivele și starea (ascuns automat / în verificare / ascuns de moderare);
+  - **fără emailuri, telefoane și fără cine a raportat**;
+  - `author_id` vine doar pentru admini (îl folosește suspendarea, la pasul 13);
+- **`moderate_hide_message(message_id)`**: raportările deschise se închid ca „removed”, iar mesajul rămâne sau devine ascuns, cu motivul nou `moderator`. Mesajul unui cont șters se șterge (regula de la pasul 10);
+- **`moderate_restore_message(message_id)`**: raportările deschise se închid ca „dismissed”, iar mesajul devine din nou vizibil. Pentru un mesaj vizibil aflat în verificare, asta înseamnă „Respinge raportul”. Mesajul unui cont șters nu se poate restabili (`message_author_deleted`);
+- **fiecare acțiune scrie în jurnal** (`moderation.hidden` / `moderation.restored`), cu mesajul, zona, rolul (admin sau moderator local), câte raportări erau deschise și starea de dinainte;
+- **adminul dă și ia rolul:** `admin_local_moderators(area_filter)`, `admin_grant_local_moderator(user, area)` și `admin_revoke_local_moderator(user, area)`, cu `local_moderator.granted` / `local_moderator.revoked` în jurnal. Rolul se dă doar unui cont 18+ care locuiește în zonă, într-o zonă care are grupuri;
+- **un moderator local nu poate suspenda** (suspendările vin la pasul 13, doar pentru admini) și nu vede jurnalul.
+
+**12B. Aplicația, datele:** modelul cazului de moderare, `ModerationRepository` (pe server și în memorie), providerele, apoi teste.
+
+**12C. Aplicația, ecranele:**
+- în foaia ⓘ a grupului apare rândul „Moderare · N de verificat”, **doar pentru moderatori**;
+- ecranul „Moderare” are două secțiuni:
+  - „De verificat”: lista cazurilor, cu textul mesajului, autorul, ora, grupul, motivele și eticheta stării;
+  - „Ascunse de moderare”;
+- atingerea unui caz deschide o foaie cu mesajul, motivele și numărul de raportări, cu „Ascunde mesajul” sau „Restabilește”, după stare;
+- nota de sub listă: „Nu vezi cine a raportat. Fiecare decizie se scrie în jurnal.”;
+- teste de ecran și de așezare (320×568, text 1,3×, ro și en).
+
+**12D. Verificarea:**
+- test cap-coadă pe serverul local:
+  - moderatorul din zona A vede și moderează doar zona A;
+  - un membru obișnuit primește refuz;
+  - adminul cu `aal2` dă și ia rolul;
+  - jurnalul;
+- rezumatul în DECIZII.
+
+**Decizii mici, cu varianta prudentă:**
+- **moderatorii locali trebuie să aibă 18+.**
+  - bifa „Vreau să fiu moderator local” nu apare pentru 16–17 ani, iar serverul o refuză (`moderator_requires_adult`);
+  - la aprobare, rolul se dă doar dacă autorul are încă 18+;
+  - motivul: raportările pot conține hărțuire sau conținut nepotrivit de la adulți;
+- **cine a raportat nu se arată nimănui** (nici adminilor), ca să nu existe răzbunări; se văd doar numărul raportărilor și motivele;
+- **„Ascunde” nu cere motiv**, ca în design (doar „Respinge…” și „Suspendă autorul…” au dialog cu motiv); jurnalul păstrează motivele raportărilor;
+- autorul vede în continuare „Ascuns până la verificare” la mesajul ascuns de moderare (alt text ar cere design); notat în TODO;
+- moderatorii nu primesc notificări pentru raportări noi (doar numărul din foaia ⓘ); notat în TODO;
+- rolul global `moderator` din `private.app_role` (pasul 9) rămâne nefolosit: panoul e doar pentru admini.
+
+### Rezumat pasul 12 (23.12.2026, lucru autonom)
+
+Gata, pe `etapa-5`, în 4 commituri (12A–12D). Analiza e curată, cele 1078 de teste Flutter și cele 412 teste pgTAP trec.
+
+- **Serverul** (doar local): migrarea `20261223110000_local_moderators.sql`, descrisă mai sus la 12A; 63 de teste pgTAP noi.
+- **Aplicația:**
+  - rândul „Moderare · N mesaje de verificat” din foaia ⓘ, doar pentru moderatorii locali;
+  - ecranul „Moderare”, cu cele două liste și foaia cazului;
+  - bifa de moderator din `CerereGrup` apare doar cu 18+.
+- **Verificarea cap-coadă**, pe serverul local: 57 de verificări, toate trecute (scriptul `moderation_e2e.mjs` din scratchpad). A verificat:
+  - adminul cu TOTP dă rolul; fără `aal2` și pentru un membru obișnuit, refuz; rolul nu se dă în altă zonă;
+  - moderatoarea vede doar zona ei, fără emailuri, fără id-ul autorului și fără cine a raportat; nu poate modera altă zonă, nu dă roluri, nu citește jurnalul și nici profilul altcuiva;
+  - ascunderea și restabilirea se văd imediat în grup, pentru ceilalți;
+  - adminul vede toate zonele, cu id-ul autorului;
+  - după mutarea în altă localitate, moderatoarea nu mai moderează, iar adminul o vede „inactivă” și îi ia rolul;
+  - jurnalul are toate cele 4 acțiuni.
+- **Decizii mici, luate pe parcurs:**
+  - un moderator poate ascunde și un mesaj neraportat din zona lui; aplicația arată doar mesajele raportate;
+  - ora din listă folosește ceasul aplicației; în altă zi, apare și data („18 dec., 09:30”);
+  - numărul din rândul „Moderare” se încarcă odată cu chatul și se reîmprospătează la fiecare deschidere a foii ⓘ.
+
+## Plan pas 13 (panoul web de administrare), lucru autonom, 23.12.2026
+
+După `Admin.dc.html`. Panoul e o aplicație Flutter web în același repo (`lib/admin/`, cu intrarea `lib/admin/main.dart`), rulată doar local (instrucțiuni în README). Nu se publică nicăieri. Migrarea nouă rămâne doar locală.
+
+**Securitatea panoului:**
+- panoul primește doar cheia publică, ca aplicația. Configurarea trece prin `BackendSetup.parse`, care refuză cheile secrete (`sb_secret_…` / `service_role`);
+- intrarea se face cu emailul și parola contului, apoi **TOTP obligatoriu**:
+  - fără factor TOTP, panoul cere înregistrarea lui (cheia de introdus în aplicația de autentificare);
+  - fără codul de 6 cifre (`aal2`), panoul nu arată nicio secțiune;
+  - un cont fără rolul `admin` vede doar „Contul nu are acces”;
+- toate acțiunile trec prin funcțiile de pe server, care verifică rolul și `aal2` (`private.assert_admin`) și scriu în jurnal;
+- **sesiunea panoului nu se păstrează în browser** (fără `localStorage`). La reîncărcarea paginii, adminul intră din nou, cu TOTP.
+
+**13A. Serverul** (migrarea `20261223120000_admin_panel.sql`, cu teste pgTAP):
+- **suspendările** (`private.suspensions`):
+  - temporare (cu data de final) sau definitive, cu motiv obligatoriu (cel mult 300 de caractere);
+  - un cont suspendat pierde accesul la Comunitate: `community_area()` întoarce `null`, deci nu citește, nu scrie, nu raportează, nu cere grupuri și nu moderează. Restul aplicației merge;
+  - `my_suspension()` îi spune aplicației până când și de ce;
+  - `admin_suspend_user`, `admin_lift_suspension` (cu motiv) și `admin_user_suspensions`. Un admin nu se poate suspenda pe sine și nu poate suspenda alt admin;
+- **utilizatorii:** `admin_search_users(query)` caută după prenume sau după emailul scris exact. Întoarce numele scurt, localitatea, de când are cont, categoria de vârstă, suspendarea activă și rolurile. **Fără email și fără telefon în rezultate**;
+- **anunțurile pe zone** (`public.announcements`):
+  - titlul, textul, zona (sau toate zonele), perioada;
+  - `my_announcements()` pentru aplicație; `admin_announcements`, `admin_create_announcement` și `admin_end_announcement` pentru panou;
+- **versiunea minimă a aplicației** (`private.app_config`):
+  - `app_requirements()`, pe care o poate citi oricine, și fără cont;
+  - `admin_set_min_version(platform, version)`;
+- **jurnalul, doar de citit:** `admin_audit_log(before_id, max_results)`, cu numele scurte ale celui care a acționat și ale omului vizat;
+- **cifrele din meniu:** `admin_overview()` (cereri în așteptare, raportări deschise) și `admin_me()` (numele adminului, pentru „Sami · Admin”);
+- `admin_search_areas(query)` alege zona pentru anunțuri și pentru moderatori;
+- **exportul datelor** (`export_my_data`) primește:
+  - cererile de grup proprii;
+  - zonele moderate;
+  - suspendările proprii (datele și motivul);
+  - acțiunile proprii de moderare;
+- fiecare acțiune scrie în jurnal.
+
+**13B. Aplicația de pe telefon:**
+- suspendat: tabul Comunitate arată „Contul tău e suspendat în Comunitate până pe …”, cu motivul (sau „definitiv”);
+- anunțul activ al zonei apare deasupra chatului, cu „×” (anunțurile ascunse se țin minte pe telefon);
+- versiunea minimă: dacă versiunea instalată e mai mică, ecranul „Actualizează aplicația” blochează aplicația. Fără server sau fără internet, nu blochează nimic. Comparația versiunilor e o clasă pură din `domain/`, cu teste;
+- teste de ecran și de așezare.
+
+**13C. Panoul, intrarea și primele secțiuni:**
+- `web/` (prin `flutter create --platforms=web .`) și `lib/admin/`;
+- intrarea (email și parolă), înregistrarea TOTP, codul TOTP;
+- bara de sus, cu „Nume · Admin” și „2FA ACTIV”, și meniul lateral;
+- „Cereri de grupuri” (tabelul, cifrele, „Aprobă”, „Respinge…” cu motiv obligatoriu);
+- „Raportări” („Ascunde”, „Restabilește”, „Respinge raportul”, „Suspendă autorul…”).
+
+**13D. Panoul, restul secțiunilor:**
+- „Utilizatori și suspendări” (căutarea, suspendarea temporară sau definitivă cu motiv, ridicarea ei);
+- „Anunțuri pe zone”;
+- „Moderatori locali” (lista, dat și luat rolul);
+- „Jurnalul acțiunilor”, doar de citit;
+- „Aplicație · versiune minimă”.
+
+**13E. Verificarea:**
+- teste de widget pentru panou (cu un depozit în memorie);
+- test cap-coadă pe serverul local;
+- compilarea web (`flutter build web -t lib/admin/main.dart`);
+- README („Panoul de administrare, local”);
+- rezumatul și lista migrărilor de aprobat.
+
+**Decizii mici, cu varianta prudentă:**
+- **codul QR pentru TOTP nu se desenează.** Supabase îl dă ca SVG, iar desenarea lui ar cere un pachet nou; panoul arată cheia (de introdus manual în aplicația de autentificare) și linkul `otpauth://`;
+- **adminii nu văd emailurile și telefoanele în panou.** Căutarea după email merge doar cu adresa scrisă exact;
+- căutarea din bara de sus duce la „Utilizatori și suspendări”;
+- **suspendarea oprește doar Comunitatea**, nu contul. Blocarea contului ar cere cheia `service_role`, interzisă în panou;
+- ștergerea contului șterge și suspendările lui. O suspendare se poate ocoli deci cu un cont nou; notat în TODO;
+- jurnalul ține id-ul omului și la suspendări, nu doar la roluri: istoricul suspendărilor are nevoie de el;
+- **ecranul „Actualizează aplicația” nu are design**: e compus din componentele existente, fără linkuri spre magazine (încă nu există);
+- **sesiunea panoului nu expiră singură după inactivitate**: doar la închiderea sau reîncărcarea paginii; notat în TODO.
+
+### Rezumat pasul 13 (23.12.2026, lucru autonom)
+
+Gata, pe `etapa-5`, în 5 commituri (13A–13E). Analiza e curată, cele 1140 de teste Flutter și cele 485 de teste pgTAP trec.
+
+- **Serverul** (doar local): migrarea `20261223120000_admin_panel.sql`, descrisă mai sus la 13A; 73 de teste pgTAP noi.
+- **Aplicația de pe telefon** (13B):
+  - ecranul „Contul tău e suspendat în Comunitate”, cu motivul;
+  - anunțul zonei deasupra chatului, cu „×”;
+  - ecranul „Actualizează aplicația” când versiunea instalată e sub minim. Fără server sau fără internet, nu blochează nimic.
+- **Panoul web** (13C, 13D), în `lib/admin/`, pornit cu `flutter run -d chrome -t lib/admin/main.dart` (README, „Panoul de administrare, local”):
+  - intrarea cu email și parolă, apoi TOTP obligatoriu (înregistrarea factorului la prima intrare, codul la fiecare intrare);
+  - cele 7 secțiuni: cereri de grupuri, raportări, utilizatori și suspendări, anunțuri pe zone, moderatori locali, jurnalul (doar de citit) și versiunea minimă;
+  - 40 de teste de widget și unitare noi pentru panou, inclusiv așezarea la 1440, 1024 (text 1,3×) și 390 px.
+- **Verificarea cap-coadă** (13E), pe serverul local: 73 de verificări, toate trecute (scriptul `admin_panel_e2e.mjs` din scratchpad, cu aceleași apeluri ca panoul). A verificat:
+  - fără rol: „Contul nu are acces”; fără al doilea pas, niciun apel de admin nu merge; codul TOTP greșit e refuzat;
+  - căutarea: după prenume și după emailul scris exact, **fără email și fără telefon în rezultate**; o bucată de email nu găsește nimic;
+  - suspendarea: motivul obligatoriu, finalul în viitor, fără suspendarea propriei persoane sau a altui admin. Cel suspendat nu mai citește și nu mai scrie în grup și își vede motivul; după ridicare (cu motiv) citește din nou. Exportul lui conține suspendările;
+  - anunțurile: zona A le vede pe ale ei și pe cele pentru toți, zona B doar pe cele pentru toți; aplicația nu primește autorul anunțului; după oprire, anunțul dispare;
+  - versiunea minimă: o citește și cine n-are cont, iar formatul e verificat. La final a fost pusă înapoi pe „fără minim”;
+  - jurnalul: toate acțiunile noi, cu cine și pe cine, fără emailuri, cu pagini. Nu se poate șterge prin API.
+- **O verificare reparată în script, nu în server:** un cont suspendat care cere mesajele grupului primește o listă goală, nu o eroare. `group_messages` rulează cu drepturile celui care cere, iar regulile de acces pe `messages` îl opresc. Comportamentul e cel dorit; scriptul verifică acum că mesajul unui membru din zonă nu se mai vede.
+- **Un test pgTAP depindea de starea bazei:** după verificarea cap-coadă, testul anunțurilor număra și anunțurile lăsate de script în baza locală. Acum golește anunțurile la începutul tranzacției lui, care se anulează oricum la final. Serverul nu s-a schimbat, iar baza locală n-a fost resetată.
+- **Compilarea web:** `flutter build web -t lib/admin/main.dart` merge, fără opțiuni în plus. În `build/web` nu e nicio cheie: configurarea vine doar din `--dart-define-from-file` la rulare.
+- **Pachete noi:** niciunul.
+- **Decizii mici, luate pe parcurs:**
+  - textele panoului stau în ARB-ul aplicației, cu prefixul `admin`. `flutter gen-l10n` folosește un singur `l10n.yaml`, iar separarea ar cere un pachet Dart separat; notat în TODO;
+  - câmpul de căutare din bara de sus are 44 de înălțime (designul are 40), pentru zona de atingere. Butoanele din tabele au 36 vizibili, iar zona de atingere rămâne 44;
+  - sub 900 px meniul trece deasupra secțiunii, iar sub 760 px tabelele derulează pe orizontală;
+  - în „Raportări”, un mesaj „în verificare” are toate trei acțiunile („Ascunde”, „Respinge raportul”, „Suspendă autorul…”), iar unul „ascuns automat” are „Restabilește” și „Suspendă autorul…”;
+  - în „Utilizatori”, butonul „Suspendă…” lipsește la admini și la contul propriu (oricum le refuză serverul);
+  - duratele: suspendarea o zi / 7 zile / 30 de zile / definitiv; anunțul 7 zile / 30 de zile / până la oprire. O dată aleasă din calendar ar cere un selector de dată, care nu are design;
+  - versiunea minimă cere confirmare, cu avertismentul că blochează telefoanele mai vechi și că versiunea trebuie să fie deja în magazin;
+  - jurnalul se încarcă câte 50. Detaliile arată doar ce înțelege un om (motivul, titlul, versiunea, termenul), fără id-uri interne; o acțiune necunoscută apare cu numele de pe server;
+  - `web/index.html` are `noindex` și `no-referrer`. Iconițele web sunt cele implicite din Flutter; notat în TODO;
+  - `flutter create --platforms=web` voia să actualizeze pachetele din `pubspec.lock`. Am păstrat versiunile existente;
+  - câmpul de text are acum și varianta pe mai multe rânduri (`lines`), folosită la textul anunțului.
+
+## Plan pașii 14–16, doar planul (fără cod), 23.12.2026
+
+Din planul Etapei 5 aprobat: 14 = catalogul de pe server și actualizarea forțată, 15 = PostHog și Sentry doar cu consimțământ, 16 = teste de flux, TODO și lista pentru lansare. Cerința de la început: „catalogul și clipurile servite de pe server; actualizare forțată”. Fiecare pas începe după acordul tău pe plan, iar migrările lui merg pe forma-dev tot doar cu aprobarea ta.
+
+### Pasul 14: catalogul și clipurile de pe server, actualizarea forțată
+
+**Starea de acum:**
+- catalogul e în cod (`ExerciseCatalog`, 41 de exerciții) și se leagă de `enum ExerciseId`. Planurile salvate și istoricul folosesc aceste id-uri;
+- media: siluete cu mușchii evidențiați și un singur manechin animat (`ExerciseMedia`);
+- actualizarea forțată există deja de la 13B (`app_requirements`, ecranul „Actualizează aplicația”, secțiunea din panou).
+
+**Propunerea, varianta prudentă:** serverul poate **corecta** exercițiile pe care aplicația le cunoaște (textele ro/en, sfaturile, greutatea de start, schema de serii, clipul) și poate **scoate temporar** un exercițiu din planurile noi. Exercițiile **noi** cer în continuare o versiune nouă a aplicației, iar versiunea minimă o impune. Altfel `ExerciseId` ar trebui să devină text peste tot (planuri, istoric, sincronizare, generatorul de plan), o schimbare mare și riscantă.
+
+- **14A. Serverul:**
+  - tabelul `exercise_catalog` (id-ul exercițiului ca text, câmpurile care se pot corecta, `retired`, `min_app_version`) și versiunea catalogului (`catalog_versions`: numărul, data, cine a publicat);
+  - funcția `exercise_catalog(since_version)`: o pot citi și cei fără cont, pentru că aplicația merge fără cont;
+  - clipurile într-un bucket Storage `exercise-clips`, care se poate citi public. Le urci tu din consolă; panoul nu primește drept de scriere în Storage, fiindcă ar cere reguli noi pentru admin, iar varianta prudentă e fără;
+  - modificările de conținut intră prin migrări, deci se văd în git. Fără editor de catalog în panou la acest pas;
+  - teste pgTAP.
+- **14B. Aplicația:**
+  - `CatalogRepository`: catalogul din cod e versiunea 0 și rămâne rezerva;
+  - la pornire, cu internet, cere versiunea nouă și o salvează atomic pe telefon (ca salvarea din Etapa 3: versiune, fișier corupt ignorat);
+  - o clasă pură `CatalogMerge` aplică doar câmpurile permise, peste exercițiile cunoscute, și ignoră id-urile necunoscute și valorile în afara limitelor (de exemplu o greutate de start negativă). Are teste unitare;
+  - planurile existente nu se schimbă singure: corecturile se văd la sesiunile următoare, iar un exercițiu scos rămâne în istoric.
+- **14C. Clipurile:**
+  - descărcate la nevoie și ținute în cache pe telefon, cu o limită de spațiu. Fără internet: silueta de acum;
+  - pachet nou: `video_player` (oficial, de la echipa Flutter), pentru clipuri MP4 scurte, în buclă, fără sunet;
+  - respectă `disableAnimations`: fără redare automată, cu buton.
+- **14D. Actualizarea forțată, completată:**
+  - linkurile spre App Store și Google Play, din configurarea serverului, cu „Deschide magazinul” (`url_launcher` există deja). Până la publicare, ecranul rămâne cum e;
+  - test cap-coadă pe serverul local; README.
+
+**De hotărât de tine, înainte de cod:**
+1. Varianta prudentă de mai sus (doar corecturi la exercițiile cunoscute) sau exerciții noi direct de pe server (refactorizarea lui `ExerciseId`)?
+2. Formatul clipurilor: MP4 (simplu, `video_player`) sau Rive (manechinul de acum e desenat în cod; Rive ar cere pachetul `rive`)? Cine face clipurile?
+3. Clipurile se descarcă și pe date mobile sau doar pe Wi-Fi?
+
+### Pasul 15: PostHog și Sentry, în UE, doar cu consimțământ
+
+- **Pachete noi:** `posthog_flutter` (oficial, de la PostHog) și `sentry_flutter` (oficial, de la Sentry). Le cere cerința ta; amândouă sunt întreținute de firmele lor.
+- **Conturile:** proiectul PostHog Cloud EU și organizația Sentry cu datele în UE le creezi tu. Eu nu creez nimic în contul tău.
+- **Configurarea:**
+  - cheile intră în `env/dev.json`, lângă cea a Supabase. Cheia de proiect PostHog și DSN-ul Sentry sunt publice prin natura lor, dar tot nu intră în git;
+  - o clasă pură verifică adresele: acceptă doar gazdele din UE (`eu.i.posthog.com`, DSN Sentry din regiunea UE) și refuză restul, ca `BackendSetup` cu cheile secrete. Are teste.
+- **Consimțământul:**
+  - nimic nu pornește fără acordul `analytics`. Cine folosește aplicația fără cont nu are acordul, deci nu trimite nimic;
+  - la retragerea acordului din „Acordurile tale”, ambele se opresc imediat, iar coada locală se șterge;
+  - o clasă pură `TelemetryGate` decide, cu teste. În teste nu pleacă nimic în rețea.
+- **Ce se trimite:**
+  - PostHog:
+    - fără autocapture și fără înregistrarea sesiunii;
+    - un id anonim, aleator, nu id-ul contului, emailul sau numele;
+    - o listă scurtă de evenimente, scrisă în README (de exemplu plan creat, antrenament început sau terminat, Comunitate deschisă), fără texte libere;
+    - în consolă, opțiunea „Discard client IP data” pornită (o pornești tu);
+  - Sentry:
+    - `sendDefaultPii` oprit, fără capturi de ecran și fără arborele ecranului;
+    - textele din câmpuri scoase din breadcrumbs;
+    - fără tracing la început.
+- **Teste:** unitare pentru poartă și pentru gazde; un test de widget care arată că fără acord nu se inițializează nimic.
+
+**De hotărât de tine, înainte de cod:**
+1. Rapoartele de erori (Sentry) intră sub același acord „statistici” sau primesc un comutator separat, „Rapoarte de erori”? Comutatorul separat schimbă ecranul `Consimtaminte`, care are design, și cere o versiune nouă a Politicii.
+2. Evenimentele PostHog: lista de mai sus îți ajunge sau vrei altele?
+
+### Pasul 16: teste de flux, TODO, lista pentru lansare
+
+- **Teste de flux** pentru toată Etapa 5, cu depozitele din memorie: cont nou → acorduri → plan → antrenament → sincronizare → Comunitate → cerere de grup → ștergerea contului. Plus testele de așezare (320 px, text 1,3×) pentru ecranele noi care nu le au încă.
+- **Verificările cap-coadă** intră în repo (de exemplu `tool/e2e/`), fără chei, cu garda „doar serverul local” și cu un singur script care le rulează pe toate. Acum stau în scratchpad.
+- **TODO:** curățat, cu ce a rămas pe Mac și pe telefon.
+- **`LANSARE.md`, lista pentru lansare:**
+  - **proiectul de producție** (`forma-prod`, UE, plan Pro), pe care îl creezi tu: toate migrările, backup cu PITR, SMTP propriu pentru emailuri, cheile noi;
+  - **adminii** de producție, cu TOTP, cu rolul dat din consolă;
+  - **textele legale reale** în locul celor `test-1`. Politica de confidențialitate trebuie să acopere:
+    - cele 90 de zile pentru mesajele raportate;
+    - calendarul (nimic nu pleacă de pe telefon);
+    - PostHog și Sentry, ca operatori din UE;
+    - suspendările și jurnalul (cât timp se păstrează);
+    - ștergerea contului;
+  - **magazinele:** Google Play Data safety și pagina web pentru ștergerea contului (de la pasul 9), etichetele de confidențialitate Apple, textele permisiunilor iOS și în engleză (deja în TODO);
+  - **push-ul** rămâne în TODO.
+
+**De hotărât de tine, înainte de cod:**
+1. Cât se păstrează jurnalul acțiunilor (`private.audit_log`)? Acum, la nesfârșit. Pentru GDPR propun un termen, de exemplu 2 ani, cu ștergere automată.
+2. Cât se păstrează suspendările ridicate sau încheiate? Propun tot 2 ani.
+
+## Plan pas 14 (catalogul și clipurile de pe server), 23.12.2026
+
+**Răspunsurile tale (23.12.2026):** ca recomandarea la toate cele 10 puncte: doar corecturi la exercițiile cunoscute; câmpurile: ghidurile ro/en, greutatea de start, seriile și repetările, clipul, „scos din planurile noi”; conținutul prin migrări; MP4 cu `video_player`; tot drumul acum, cu un clip de probă; clipurile le urci tu din consolă; descărcare la nevoie, pe orice rețea, cache de 100 MB; catalogul și clipurile fără cont; linkurile spre magazine din server; un singur pachet nou. Cu două completări:
+1. Datele clipului vin de pe server odată cu clipul: durata buclei, numărul de repetări, tempo-ul (sus/jos) și momentele indicațiilor. Textele rămân în ARB; de pe server vin doar cheia și intervalul. Telefonul validează (intervale în durată, chei existente); dacă ceva nu e valid, folosește datele din cod.
+2. Specificațiile clipurilor: MP4 H.264, 8 s, 2 repetări, buclă fără tăietură vizibilă, fundal #0B0C0E, fără sunet, 720p, cel mult 2 MB, fără watermark vizibil. Numele fișierului = id-ul exercițiului, cu o listă de corespondență față de fișierul de prompturi.
+
+### Sub-pași
+
+- **14A. Serverul** (migrarea `20261224100000_exercise_catalog`, rămâne locală până la aprobarea ta):
+  - `public.exercise_catalog`: un rând pe exercițiu corectat (id-ul, ghidul ro/en, greutatea de start, seriile, repetările sau secundele, `retired`, datele clipului, o notă). RLS pornit, fără politici: se citește doar prin funcție. Limitele sunt verificate și pe server (de exemplu 1–6 serii, 1–30 repetări, greutate 0–200 kg, clip cu toate câmpurile sau cu niciunul);
+  - versiunea catalogului crește singură la orice schimbare (un trigger); `public.exercise_catalog(known_version)` întoarce versiunea și rândurile, sau doar versiunea dacă telefonul o are deja. O pot apela și cei fără cont;
+  - bucket-ul Storage `exercise-clips`: citire publică, cel mult 2 MB pe fișier, doar `video/mp4`, fără nicio regulă de scriere (urcă doar consola);
+  - linkurile spre magazine: `private.store_links`, completate de tine din consola SQL; `app_requirements()` le întoarce lângă versiunea minimă;
+  - teste pgTAP: limitele, versiunea, accesul anonim doar la funcție, nimic scris de `anon` sau `authenticated`.
+- **14B. Catalogul în aplicație:**
+  - `ExerciseKey`: id-ul de pe server și numele fișierului, scrise cu `_` din `ExerciseId` (`dumbbellShoulderPress` → `dumbbell_shoulder_press`, fișierul `dumbbell_shoulder_press.mp4`);
+  - `CatalogCorrections` (clasă pură, cu teste) citește răspunsul și validează fiecare grup separat: ghidul pe fiecare limbă, greutatea, schema de serii, clipul. Un grup nevalid se ignoră, restul se aplică. Id-urile necunoscute se ignoră;
+  - `ExerciseCatalog` ține catalogul din cod ca rezervă și aplică peste el corecturile;
+  - corecturile descărcate se salvează pe telefon (scriere atomică, ca în Etapa 3) și se aplică **la următoarea pornire**, nu în mijlocul folosirii;
+  - „scos din planurile noi”: planul salvat ține lista exercițiilor scoase din ziua creării lui (`SavedPlan`, schema 6). Planurile existente rămân la fel; planurile noi, înlocuirile și antrenamentele în plus nu mai propun exercițiul. Istoricul nu se schimbă;
+  - ghidurile de pe server înlocuiesc textele din ARB doar pentru limba primită.
+- **14C. Clipurile:**
+  - pachetul `video_player` (oficial, de la echipa Flutter);
+  - `ClipCache`: descărcare la nevoie cu `HttpClient` din Dart (fără pachet nou), refuzat peste 2 MB, scris atomic, cache de cel mult 100 MB (cele mai vechi folosite se șterg întâi; regula e o clasă pură, cu teste). Un clip nou cu același nume se descarcă din nou (revizia lui face parte din cheie);
+  - `ClipTiming` (clasă pură, cu teste) validează datele clipului. Dacă nu sunt valide, exercițiul folosește media din cod (silueta sau manechinul);
+  - playerul, în modul clip: bucla durează cât clipul, indicațiile apar în intervalele de pe server, inelul de tempo urmează repetările, clipul rulează fără sunet și fără să oprească muzica. Cu „Reduce Motion”, clipul stă pe primul cadru, cu butonul de redare;
+  - până se descarcă clipul (sau fără internet), apare silueta; când clipul e gata, playerul trece pe el.
+- **14D. Magazinele, clipul de probă, documentația:**
+  - „Deschide magazinul” pe ecranul de actualizare, doar când serverul dă un link valid (`https`, `apps.apple.com` sau `play.google.com`);
+  - clipul de probă, făcut cu ffmpeg după specificații, și un script SQL pentru forma-dev (rândul de probă nu intră în migrări: nu e conținut real);
+  - `design/animatii/CLIPURI.md`: specificațiile și lista de corespondență;
+  - test cap-coadă pe serverul local, README, TODO.
+
+### Decizii mici (varianta prudentă)
+
+1. **Corecturile se aplică la pornirea următoare.** Planul se reface din răspunsuri la fiecare afișare; dacă s-ar aplica imediat, aceeași sesiune ar putea arăta altfel în minute diferite.
+2. **Lista exercițiilor scoase se păstrează în planul salvat.** Altfel, un plan refăcut fără internet ar diferi de unul refăcut cu internet, iar un plan existent s-ar schimba singur.
+3. **Un câmp în plus la clip: faza cu care începe repetarea** (`first_phase`: `up` sau `down`). În prompturi, genuflexiunile încep cu coborârea și ramatul cu tragerea; fără acest câmp, inelul SUS/JOS ar arăta faza greșită. Repetările se consideră egal distanțate în buclă (8 s, 2 repetări = câte 4 s). Mișcarea de 3 s (1 + 2) lasă o pauză, în care inelul rămâne la sfârșitul repetării. Regula: repetările × (sus + jos) ≤ durata buclei.
+4. **Clipul și datele lui merg împreună.** Dacă datele de pe server nu sunt valide, nu se arată nici clipul: indicațiile din cod sunt pentru silueta sau manechinul din cod, nu ar fi sincronizate cu clipul.
+5. **Indicațiile de pe server apar doar ca text**, în stânga sus, fără linie spre corp: punctele de pe corp depind de clip și nu vin de pe server.
+6. **Numele fișierului urmează id-ul din cod**, scris cu `_` (`dumbbell_shoulder_press.mp4`), nu prescurtările din prompturi (`db_shoulder_press.mp4`). Lista de corespondență arată, pentru fiecare prompt, numele de fișier de urcat sau „nu e în catalog”.
+7. **Fișierul de prompturi** era în `d:\Proiecte personale\`; mutat în `design/animatii/` la pasul 14E. Lista de corespondență merge în `design/animatii/CLIPURI.md`.
+8. **Exercițiile din prompturi care lipsesc din catalog** (genuflexiuni cu bara, împins la piept cu bara, hiperextensii etc.) cer o versiune nouă a aplicației, deci rămân în afara pasului 14. Aplicația nu e publicată, așa că au intrat la pasul 14E.
+9. **Indicațiile de pe server nu se suprapun în timp** (adăugat în timpul lucrului). Apar toate în același loc, deci două vizibile deodată s-ar suprapune pe ecran. Regula e verificată pe telefon și pe server; pe telefon, un clip cu indicații suprapuse se ignoră.
+10. **Un clip care nu se poate reda** (fișier stricat) lasă locul siluetei sau manechinului, fără mesaj.
+
+### Rezumat pasul 14 (23.12.2026)
+
+**Gata, pe `etapa-5`:**
+- 14A, `c862b6e`: migrarea `20261224100000_exercise_catalog`: tabelul corecturilor (RLS, fără politici), versiunea catalogului (crește singură), `exercise_catalog(known_version)` pentru toți, bucket-ul `exercise-clips` (public, 2 MB, doar MP4, fără reguli de scriere), `private.store_links` și `app_requirements()` cu linkurile. **Rămâne locală** până la aprobarea ta.
+- 14B, `723c956`: `ExerciseKey`, `CatalogCorrections` (validare pe grupuri), `ExerciseCatalog` cu corecturile aplicate la pornire, `catalog.json`, descărcarea la pornire pentru pornirea următoare. Planul salvat (schema 6) ține lista exercițiilor scoase. Ghidul de pe server pe limbă.
+- 14C, `f716218`: `video_player`, `ClipCache` (2 MB, scriere atomică, 100 MB, cele mai vechi folosite se șterg întâi), `ClipTiming`, playerul în modul clip (bucla, repetările, faza de început, indicațiile doar ca text, sincronizare cu poziția clipului, „Reduce Motion”).
+- 14D: „Deschide magazinul” (`StoreLink`: doar https, pe magazinul platformei), clipul de probă `tool/clips/dumbbell_shoulder_press.mp4` (ffmpeg, 720×1280, 8 s, 28 KB), `tool/clips/forma_dev_test_clip.sql`, `design/animatii/CLIPURI.md`, README și TODO.
+
+**Verificat:** `flutter analyze` curat; `flutter test` verde; pgTAP: 13 fișiere, 533 de teste. Pe serverul local, 14 verificări cap-coadă: catalogul fără cont, „nimic nou” cu versiunea la zi, descărcarea publică (200, `video/mp4`, același conținut), refuzurile (fără cont nu se urcă și nu se listează nimic; nici consola nu urcă alt tip sau peste 2 MB; tabelul nu se citește direct) și linkul spre magazin. Datele de probă au fost șterse după verificare.
+
+**De aprobat:** migrarea `20261224100000_exercise_catalog` pe forma-dev (întâi `--dry-run`).
+
+**De testat pe telefon, după migrare:** clipul de probă (pașii sunt în TODO, „Clipul de probă pe telefon”).
+
+## Pas 14E (exercițiile din prompturi, 23.12.2026)
+
+Cerut: fișierul de prompturi în `design/animatii/`; exercițiile și echipamentul din prompturi în catalogul din cod; prompturi pentru exercițiile fără unul și corectarea celor 4 nepotrivite.
+
+### Decizii mici (varianta prudentă)
+
+1. **Șase tipuri noi de echipament**: `powerRack` (rack cu bară de tracțiuni), `wallCable` (scripete de perete, sus și jos), `romanChair` (bancă romană 45°), `benchLegAttachment` (atașament pentru picioare la bancă), `abWheel`, `resistanceBands`. Folosesc iconițele apropiate din design (bara, scripetele, banca, ganterele) până le desenează designul (TODO). La confirmarea unui aparat nesigur, fiecare e o familie separată: un rack nu se confundă cu o bară.
+2. **Recunoașterea simulată**: profilul „Acasă” găsește, după cele trei aparate din design, echipamentul nou, în ordinea secțiunilor din prompturi. Sala din design rămâne neschimbată.
+3. **Scripetele de perete face aproape tot ce face cel de sală** (ramat, face pull, triceps cu frânghie, flexii, tras), **dar nu împinsul și fluturările la scripete**: acolo ghidul cere mânere din ambele părți, iar scripetele de perete are o singură coloană. Pentru „Tras la scripete” (așezat), scripetele de perete ajunge (o bancă sub cablul de sus).
+4. **Genuflexiunile și împinsul la piept cu bara cer rackul** (cu brațele de siguranță). Cu bara fără rack, planul rămâne ca înainte (fără ele). Împinsul deasupra capului cu bara nu cere rack (bara se ia de pe sol, ca la ramat).
+5. **Exercițiile noi stau după variantele de dinainte** în fiecare loc din sesiuni, ca planurile existente (și cel din design) să nu se schimbe. Excepție: locul nou `glutes` (ridicări de bazin cu bara, extensii fesieri la scripete, hiperextensii, podul de fesieri), care ia locul podului de fesieri de la sfârșitul sesiunii de picioare (apare la sesiunile mai lungi; fără bară și fără scripete rămâne podul de fesieri) și apare în antrenamentul în plus pentru picioare.
+6. **Două poziții noi în player**: „pe genunchi” (pe ambii; „pe un genunchi” exista) și „atârnat” (tracțiunile).
+7. **Prescripțiile și greutățile de start** sunt prudente: bara goală (20 kg) la exercițiile mari cu bara, 10 kg la bara EZ și la atașament, 5 kg la fesieri pe parte, 15 kg la scripete. Toate, împreună cu ghidurile, intră la verificarea antrenorului (TODO, „Prioritate mare”); ghidurile sunt marcate în `app_ro.arb`.
+8. **Tempo-ul e cel implicit** (1 s efort, 2 s revenire), ca în prompturi.
+9. **Id-ul `backExtension45`** dă fișierul `back_extension_45.mp4` (cifrele rămân împreună în nume).
+10. **Prompturile pentru cele 4 nepotrivite**: fandarea înapoi a fost rescrisă ca fandare în față (`dumbbell_lunge`, ca ghidul din aplicație). Celelalte trei (tras din genunchi, extensii și flexii la bancă) descriu acum exact exercițiile noi (`cable_kneeling_pulldown`, `leg_extension_bench`, `leg_curl_bench_lying`), deci au rămas; variantele din aplicație (șezând, la aparat) au prompturi noi.
+11. **Prompturile noi folosesc exact textul comun al celor existente** (personajul, scena #0B0C0E, lumina mușchilor, „fără text”), generat din același șablon. Menținerile și întinderile (plank lateral, întinderile) sunt o menținere de 8 s, cu strălucire constantă în loc de „pulsează la punctul cel mai greu al repetării”; am corectat la fel și promptul existent pentru plank. Pisică–cămilă și rotațiile toracice au 2 s + 2 s, ca tempo-ul lor din aplicație.
+12. **Exercițiile pe o singură parte** se generează pe dreapta. Fișierul spunea că aplicația „poate oglindi” clipul; nu poate încă (e în TODO), așa că am corectat textul.
+13. **Pasul 4 și mesajul final din fișierul de prompturi** erau din înainte de pasul 14 (clipurile în `assets/`, plan pentru player). Acum trimit la `CLIPURI.md` (bucket-ul, migrarea cu datele clipului).
+
+### Rezumat pasul 14E (23.12.2026)
+
+**Gata, pe `etapa-5`:**
+- 14E.1, `d2203a4`: fișierul de prompturi mutat în `design/animatii/` (neschimbat); migrarea `20261224100000_exercise_catalog` bifată în TODO, cu verificarea de pe forma-dev.
+- 14E.2, `f6c798f`: 6 tipuri de echipament și 13 exerciții noi în catalogul din cod (mușchi, zone, tempo, animație, ghid ro/en marcat pentru antrenor), locurile lor în sesiuni și în antrenamentul în plus, ReplacementFinder, recunoașterea simulată acasă; 16 teste noi.
+- 14E.3: prompturi pentru toate cele 54 de exerciții (19 noi, fandarea corectată, 14 fișiere redenumite după id), `CLIPURI.md` cu tabelul 1:1, TODO.
+
+**Verificat:** `flutter analyze` curat; `flutter test` verde (1229); pgTAP nerulat: pasul 14E nu schimbă nimic în SQL. Planul din design (varianta 0) e identic; planurile cu variantă > 0 trec testele existente.
+
+**De verificat de tine:**
+1. Deciziile 1–13 de mai sus, mai ales: scripetele de perete fără împins și fluturări (3), rackul obligatoriu la genuflexiuni și împins cu bara (4), locul nou pentru fesieri la sfârșitul sesiunii de picioare (5).
+2. Pe telefon, profilul „Acasă”: scanarea găsește după bicicletă rackul, scripetele de perete, banca romană, atașamentul, roata și benzile (câte unul pe poză); planul folosește exercițiile noi.
+3. Prompturile noi (36–54) și fandarea (15), înainte să generezi clipurile.
+
+## Plan pas 15 (PostHog și Sentry, în UE, doar cu acord), 23.12.2026
+
+Răspunsurile tale: ca recomandarea mea la întrebările 1–11, cu completările A–E. Lucru autonom, fără chei: fără `FORMA_POSTHOG_KEY` / `FORMA_SENTRY_DSN` în `env/dev.json`, telemetria nu pornește, iar aplicația merge ca acum.
+
+**A. Ordinea reală la prima instalare** (verificată în cod, fluxul nu se schimbă): pe Bun venit sunt două drumuri. „Creează cont” duce la ContNou → Acorduri → ConfirmaEmail → chestionar; „Începe” duce direct la chestionar, fără cont. Pe drumul cu cont, sesiunea există abia după confirmarea emailului. „Continuă cu planul” de pe ConfirmaEmail duce la chestionar înainte de confirmare, deci fără sesiune: acordul nu se poate citi de pe server, iar primul plan nu se trimite. Primul plan se trimite (`first_plan: true`) doar dacă emailul e confirmat înainte de „Salvează și începe”.
+
+**Sub-pașii:**
+- **15A. Domeniul (clase pure, cu teste):**
+  - `TelemetrySetup`: citește `FORMA_POSTHOG_KEY`, `FORMA_POSTHOG_HOST` (gol = `https://eu.i.posthog.com`), `FORMA_SENTRY_DSN`, `FORMA_TELEMETRY_IN_DEBUG`. Acceptă doar gazda PostHog din UE și DSN-uri `https://<cheie>@o<nr>.ingest.de.sentry.io/<proiect>`; refuză cheia personală PostHog (`phx_…`) și DSN-urile vechi cu parte secretă;
+  - `TelemetryGate`: configurare + build (debug doar cu `FORMA_TELEMETRY_IN_DEBUG=true`) + cont conectat + acordul `analytics` confirmat de server în rularea curentă → pornit; orice necunoscut (fără internet, eroare) → oprit;
+  - `TelemetryEvent`: cele 17 evenimente aprobate, cu proprietăți tipizate (enum-uri, numere, da/nu), plus lista albă a proprietăților implicite PostHog;
+  - `PrivacyScrubber`: emailuri, telefoane, UUID-uri, tokenuri și query-uri din URL-uri scoase din texte; rutele fără parametri.
+- **15B. Clienții și pornirea:** pachetele `posthog_flutter` și `sentry_flutter`; `AnalyticsClient` și `CrashReporter` (interfețe, implementările reale și cele din memorie pentru teste); `TelemetryController` urmărește poarta: la pornire inițializează, la oprire (retragere, deconectare, ștergerea contului) oprește și resetează id-urile; auto-init dezactivat în `AndroidManifest`/`Info.plist`; filtrele Sentry (`beforeSend`, `beforeBreadcrumb`).
+- **15C. Evenimentele în aplicație și textul acordului:** apelurile din ecrane prin `telemetryProvider` (nu pleacă nimic dacă poarta e închisă); textul de sub „Statistici anonime” menționează rapoartele de erori; teste de widget (fără acord nu se inițializează nimic; la retragere totul se oprește).
+- **15D. README, TODO (ce ai tu de făcut), build APK debug, rezumatul și întrebările pentru pasul 16.**
+
+**Decizii luate singur (varianta prudentă):**
+1. **Acordul se citește de pe server la fiecare pornire**, ca la sincronizarea datelor de sănătate. Fără internet la pornire, telemetria rămâne oprită în rularea aceea (inclusiv antrenamentele făcute offline nu apar). Fără copie locală a acordului.
+2. **Id-urile se resetează la orice trecere din „pornit” în „oprit”**: PostHog (`reset` + `optOut` + `close`, apoi coada de pe disc ștearsă) și Sentry (`close`, apoi fișierul `INSTALLATION` și rapoartele salvate șterse). SDK-ul nativ Sentry ține id-ul în memorie până la închiderea aplicației, deci **după o oprire, telemetria repornește abia la următoarea pornire a aplicației**, chiar dacă acordul e dat din nou între timp. Așa, id-ul nou e sigur altul.
+3. **Pornirea e și ea resetată dacă poarta e închisă la pornire, dar telemetria a fost pornită data trecută** (de exemplu acord retras de pe alt telefon): un semn local („a fost pornită”) declanșează ștergerea id-urilor fără să pornească nimic din rețea.
+4. **Sentry pornește din Dart, după acord**; erorile de dinainte (inclusiv cele de la pornirea aplicației) se pierd.
+5. **Erorile Supabase** (`PostgrestException`, `AuthException`, `StorageException`, `FunctionException`) ajung în Sentry doar cu tipul și codul; mesajul și detaliile se scot. Celelalte mesaje trec prin `PrivacyScrubber`.
+6. **Sentry:** fără `user`; modelul și sistemul rămân (B); numele dispozitivului, fusul orar (din `device` și `culture`) și tipul conexiunii se scot în `beforeSend`. Crash-urile native (Java/Kotlin/Swift) nu trec prin filtrul din Dart: pentru ele, în TODO, o regulă „Advanced Data Scrubbing” în consola Sentry care scoate aceleași câmpuri.
+7. **`plan_created.focus`** (D): `TrainingFocus` are doar `balanced`, `lowerBody`, `upperBody` (preferința de grupă musculară), nu zone cu durere; rămâne.
+8. **Nimic în panoul web.** Telemetria e doar în aplicația de pe telefon.
+
+**Decizii din 15B:**
+9. **Fără observator de navigare Sentry** (`SentryNavigatorObserver`) deocamdată: rutele ar intra în firul de urme (breadcrumbs), iar unele au id-uri. Firul de urme păstrează doar navigarea pe care o raportează Flutter, cu rutele curățate de parametri, și cererile HTTP (metodă, cod, adresă fără query).
+10. **PostHog pornește manual** (`AUTO_INIT` oprit în manifest și în `Info.plist`, plus notificările push neurmărite pe iOS). Toate capturile automate sunt oprite: ciclul de viață, ecranele, replay, sondaje, „rage click”, erori, feature flags. `personProfiles: never`, fără GeoIP. Filtrul `beforeSend` lasă să treacă doar evenimentele din listă și proprietățile lor (plus lista albă a celor de sistem), iar `$set` e golit. După `setup` se apelează `optIn()`, pentru că starea `optOut` de data trecută rămâne salvată nativ.
+11. **Sentry:** fără `sendDefaultPii`, capturi de ecran, ierarhia de view-uri, măsurători de performanță, urme native automate și lista pachetelor. Release health (sesiunile) rămâne pornit, cu id-ul de instalare resetat la orice oprire (C). Mediul vine din `FORMA_ENVIRONMENT` (`prod` sau, implicit, `dev`).
+12. **Fișierele șterse la oprire (Android, verificat în codul SDK-urilor):** `INSTALLATION` (în `files` și `cache`), `cache/sentry` și `cache/io.sentry` (rapoartele nesalvate), cozile PostHog `cache/posthog-disk-queue`, `posthog-disk-replay-queue` și `posthog-disk-logs-queue`. Căile pe iOS rămân de verificat pe Mac (în TODO).
+13. **Semnul local** (`telemetry_state.json`: „a fost pornită”, „reset în așteptare”) și ștergerea merg și în build-urile fără chei. Un fișier stricat înseamnă „reset în așteptare”.
+
+**Decizii din 15C (unde pleacă fiecare eveniment):**
+14. **`plan_created`** pleacă din „Salvează și începe”. `first_plan` = pe telefon nu era niciun plan salvat. După schimbarea contului (planul se șterge), următorul plan e tot „primul”.
+15. **`account_created`** pleacă când se încheie așteptarea confirmării pentru contul creat pe acest telefon. Fără confirmare de email (`signedIn` direct), pleacă imediat după creare. Pentru că statisticile pornesc abia după ce acordul se citește de pe server, evenimentul așteaptă în memorie (cel mult 5 evenimente, doar în rularea curentă, aruncate la oprire): `trackWhenOn`. La fel și `update_required_shown`, care apare de obicei la pornire. Limită cunoscută: dacă cineva creează un cont, nu-l confirmă și intră apoi în alt cont deja confirmat, evenimentul se trimite o dată în plus (fără nicio dată despre cont).
+16. **`workout_started`** pleacă la începutul unei sesiuni din plan (nu la reluare). `rescheduled` = făcută în altă zi a săptămânii decât cea din plan (mutată sau pornită din tabul Plan). Antrenamentul în plus are doar `extra_workout_started`, la alegerea lui.
+17. **`workout_completed`** pleacă la „Încheie antrenamentul” din Ghidat și la „Încheie” de pe Azi, doar dacă are măcar o serie (fără serii, antrenamentul dispare). `exercises_done` față de `exercises_planned` arată un final mai devreme.
+18. **`exercise_replaced`** pleacă din Ghidat și din ecranul exercițiului. `option_rank` = poziția variantei alese în listă (1–3), fără motiv.
+19. **`exercise_guide_opened`** pleacă o dată pe exercițiu la fiecare deschidere a ecranului exercițiului (și la glisarea pe altul). `media` = ce se vede în acel moment: `clip` dacă clipul e deja pe telefon, altfel `mannequin` sau `silhouette`. Un clip care încă se descarcă apare ca media din cod.
+20. **`progress_opened`** și **`community_opened`** pleacă la fiecare intrare pe tab sau pe ecran (`TrackWhenVisible`, după `TickerMode`). `has_group` = zona are deja grupuri.
+21. **`community_message_sent`** pleacă doar pentru mesajele scrise, după ce serverul le-a primit. Partajarea antrenamentului nu se numără. **`community_message_reported`** pleacă cu motivul (categoria din listă). **`group_requested`** pleacă după ce serverul a primit cererea. **`calendar_sync_changed`** pleacă la pornirea și la oprirea sincronizării. **`data_exported`** pleacă doar dacă fișierul s-a salvat.
+22. **Textul acordului** „Statistici anonime”: „Statistici de folosire și rapoarte de erori, fără date personale. Ne ajută să vedem ce funcționează și ce se strică.” Designul are textul vechi; diferența e notată aici.
+
+## Rezumat pasul 15 (23.12.2026, lucru autonom)
+
+**Terminat** (fiecare sub-pas: `flutter analyze` curat, `flutter test` verde, commit și push pe `etapa-5`; **nimic în cloud, nicio consolă, nicio migrare**, nimic pe `main`):
+
+- **15A** (`9bed5f4`), domeniul: verificarea cheilor (doar UE), poarta, cele 17 evenimente cu proprietăți tipizate, filtrul și curățarea textelor.
+- **15B** (`9efe179`), clienții:
+  - PostHog și Sentry pornite manual, doar cu acord;
+  - id-uri noi și fișierele șterse la orice oprire;
+  - auto-init oprit;
+  - filtrele Sentry.
+- **15C** (`fefb500`):
+  - evenimentele legate în ecrane;
+  - `account_created` și `update_required_shown` așteaptă pornirea statisticilor;
+  - textul acordului cu rapoartele de erori.
+- **15D**:
+  - README (variabilele, evenimentele, ce pleacă la Sentry) și `env/example.json` cu cheile noi, goale;
+  - TODO: ce ai tu de făcut, plus verificarea pe iPhone;
+  - manifestul fără `SentryPerformanceProvider`;
+  - id-urile telemetriei excluse din backup și din transferul pe alt telefon (decizia 23);
+  - build APK debug.
+
+**Verificări:**
+- `flutter analyze` fără probleme;
+- 1277 de teste verzi;
+- `flutter build apk --debug` reușit;
+- permisiunile din manifestul final sunt aceleași ca înainte: PostHog cere `ACCESS_NETWORK_STATE`, pe care media3 o aducea deja; Sentry nu adaugă nimic.
+
+23. **Backup:** `files/INSTALLATION` (id-ul Sentry) și `files/telemetry_state.json` nu intră în backup și nu trec pe alt telefon. Id-ul PostHog e în SharedPreferences, deja excluse. Așa, un telefon restaurat nu primește id-ul celui vechi.
+
+**Fără chei, nimic nu pornește:** `env/dev.json` nu are `FORMA_POSTHOG_KEY` și `FORMA_SENTRY_DSN`, deci telemetria e oprită, iar aplicația merge ca înainte (verificat în testul „fără chei în env”).
+
+**Ce ai tu de făcut:** lista din `TODO.md`, „De făcut de tine: PostHog și Sentry (pasul 15)”.
+
+## Întrebări pasul 16 (teste de flux și LANSARE.md), cu varianta recomandată
+
+Scrise la finalul pasului 15. Pasul 16 nu e început.
+
+1. **Ce fluxuri intră în testele de flux?** Recomand câte un test de widget pe fiecare drum mare, prin ecrane (atingeri reale, depozitele din memorie, fără rețea):
+   - cont nou → acorduri → confirmare → chestionar → plan → primul antrenament → rezumat;
+   - telefon nou: intrare în cont → planul și istoricul aduse din cont;
+   - Comunitate: vârstă → localitate → grup → mesaj → raportare; cererea de grup;
+   - Profil: acordurile retrase (sincronizarea și telemetria se opresc), export, ștergerea contului;
+   - actualizarea obligatorie.
+   La fel, testele de așezare (320 px și text 1,3×) pentru ecranele Etapei 5 care nu le au încă.
+2. **Verificările cap-coadă de pe serverul local** (acum în scratchpad: sincronizare, ștergere, Comunitate, cereri de grup, moderare, panou, clipuri) intră în repo, în `tool/e2e/`? Recomand **da**: fără chei în fișiere (le iau la rulare din `npx supabase status`), cu garda „doar `127.0.0.1` / `localhost`” care refuză orice alt server și cu un singur script care le rulează pe toate. Nu intră în `flutter test`, pentru că cer Docker.
+3. **Cât se păstrează jurnalul de administrare** (`private.audit_log`)? Acum, la nesfârșit. Recomand **2 ani**, cu ștergere automată de un job `pg_cron` zilnic, ca cel al mesajelor raportate (migrare nouă, testată local; pe forma-dev doar cu aprobarea ta).
+4. **Cât se păstrează suspendările ridicate sau încheiate?** Recomand tot **2 ani** de la final, în același job. Suspendările active nu se ating.
+5. **Conturile neconfirmate** (din TODO): le curățăm tot la pasul 16, cu același job? Recomand **da**: conturile neconfirmate mai vechi de **7 zile** se șterg, cu profilul și acordurile lor. Un cont confirmat nu e atins niciodată.
+6. **Structura `LANSARE.md`.** Recomand o singură listă, pe secțiuni, cu cine face fiecare punct (tu / eu):
+   - proiectul `forma-prod` (UE, Pro, PITR, SMTP propriu), migrările și cheile;
+   - adminii, cu TOTP;
+   - textele legale reale (cu PostHog și Sentry, cele 90 de zile, calendarul, jurnalul și suspendările);
+   - magazinele: Data safety, etichetele Apple, pagina de ștergere a contului;
+   - semnarea build-urilor (keystore Android, certificatele iOS);
+   - versiunea minimă și linkurile spre magazine.
+   Lista pentru lansare din TODO se mută acolo.
+7. **PostHog și Sentry pentru lansare:** proiecte separate pentru `prod`? Recomand un **proiect PostHog separat** pentru producție, ca datele de test să nu se amestece cu cele reale, și **același proiect Sentry**, cu eticheta `environment` (`dev` / `prod`), care există deja. Ambele în UE, create de tine.
+8. **Google Play Data safety și etichetele Apple:** scriu eu în `LANSARE.md` un răspuns propus la fiecare întrebare, din ce face codul (ce date, de ce, cu ce acord), pe care îl verifici și îl completezi tu în consolă? Recomand **da**.
+9. **Curățarea TODO:** punctele bifate se mută într-o secțiune „Făcute” la final sau se șterg (rămân în git)? Recomand **„Făcute”, la final, pe scurt**, ca să se vadă ce s-a verificat pe telefon.
+
+## Plan pas 16 (teste de flux, curățarea pe server, LANSARE.md), 23.12.2026
+
+**Răspunsurile tale:** ca recomandarea la toate cele 9 întrebări, cu completările:
+1. testele de flux mai au două drumuri: planul flexibil (sari peste, mută, antrenament în plus) și un antrenament ghidat complet fără internet (cu clip din cache și fără clip);
+2. contul neconfirmat șters de pe server: aplicația spune clar că linkul de confirmare a expirat și oferă crearea din nou a contului; planul și istoricul de pe telefon rămân; cu test;
+3. job-urile de ștergere: migrarea doar pe serverul local; pe forma-dev doar după aprobarea ta, cu dry-run întâi;
+4. `LANSARE.md` conține și: iOS fără Mac (Apple Developer Program, Codemagic, TestFlight; cheia App Store Connect o pui doar tu în Codemagic; valorile din `env/*.json` ca variabile de mediu în Codemagic; `codemagic.yaml` într-un pas separat), clipurile reale și verificarea antrenorului, SMTP propriu și șabloanele în română, pagina web de ștergere a contului, planul Pro și proiectul de producție „forma” în Frankfurt, testul cu două telefoane și testele rămase din panou, Termenii și Politica verificate de un avocat GDPR, regula Sentry pentru crash-urile native și verificarea pe iOS a fișierelor PostHog și Sentry; plus tot ce e deja în TODO pentru lansare.
+
+Reguli: lucru pe `etapa-5`, câte un commit pe sub-pas, push pe origin; nimic pe `main`, nimic pe forma-dev sau în altă consolă. Serverul local îl pornesc eu (cu Docker Desktop) doar pentru 16A–16B și îl opresc după.
+
+### Sub-pași
+
+- **16A, curățarea pe server (migrare nouă, doar local):** o funcție `private.purge_retention()` și un job `pg_cron` zilnic, `forma-retention`, separat de cel al mesajelor raportate:
+  - jurnalul de administrare: intrările mai vechi de **2 ani** se șterg;
+  - suspendările încheiate (ridicate sau expirate) se șterg la **2 ani** de la final; cele active, inclusiv cele definitive, nu se ating;
+  - conturile neconfirmate se șterg (cu profilul și acordurile, prin `on delete cascade`) când **și crearea, și ultimul email de confirmare** au mai mult de **7 zile**. Un cont confirmat nu e atins niciodată;
+  - teste pgTAP (fiecare caz, plus granițele: 6 zile, retrimis ieri, suspendarea definitivă) și drepturile funcției (doar `postgres`).
+- **16B, verificările cap-coadă în repo (`tool/e2e/`):** scripturile din scratchpad, toate în Node (cele în Python rescrise, ca să nu mai trebuiască Python):
+  - un `lib.mjs` comun cu garda „doar `http://127.0.0.1` / `localhost`”, care refuză orice alt server;
+  - cheile luate la rulare din `npx supabase status -o env`, ținute doar în memorie, niciodată afișate sau scrise în fișiere;
+  - un singur `run_all.mjs`, care le rulează pe rând și spune la final câte au trecut;
+  - un script nou pentru curățare (contul neconfirmat vechi dispare, cel nou rămâne);
+  - instrucțiuni în README. Nu intră în `flutter test`, pentru că cer Docker.
+- **16C, contul neconfirmat șters de pe server (în aplicație):** vezi deciziile de mai jos. Test de widget pentru drumul întreg: banner → ecranul cu linkul expirat → „Creează contul din nou” → ContNou cu emailul completat; planul și istoricul rămân.
+- **16D, testele de flux** (`test/features/stage5_flow_test.dart`), prin ecrane, cu depozitele din memorie, fără rețea:
+  1. cont nou → acorduri → confirmare → chestionar → plan → primul antrenament → rezumat;
+  2. telefon nou: „Am deja cont” → planul și istoricul aduse din cont;
+  3. Comunitate: vârstă → localitate → grup → mesaj → raportare; cererea de grup;
+  4. Profil: acordurile retrase (sincronizarea și telemetria se opresc), export, ștergerea contului;
+  5. actualizarea obligatorie;
+  6. planul flexibil: sari peste, mută, antrenament în plus;
+  7. antrenamentul ghidat complet fără internet: cu clipul din cache și fără clip. Fără clip, ecranul Exercițiu arată silueta cu mușchii lucrați (manechinul există doar pentru împinsul de umeri).
+- **16E, testele de așezare** (320×568, text 1,3×, ro și en) pentru ecranele Etapei 5 care nu le au încă: ContNou, Acorduri, Autentificare, Parolă nouă, Profil, Date personale, Avatar și ConfirmaEmail cu linkul expirat.
+- **16F, `LANSARE.md` și TODO:** lista pentru lansare pe secțiuni, cu cine face fiecare punct; răspunsurile propuse pentru Google Play Data safety și etichetele Apple; TODO curățat (punctele de lansare mutate, cele bifate într-o secțiune „Făcute” la final); la final `flutter analyze`, `flutter test`, build APK debug și rezumatul.
+
+### Decizii mici (varianta prudentă)
+
+1. **Cum află telefonul că un cont neconfirmat a fost șters.** Fără sesiune, aplicația nu poate întreba serverul despre cont fără un punct de acces anonim de tipul „există un cont neconfirmat pentru …?”. Un asemenea punct ar spune oricui care adrese au deja cont, deci nu îl fac. Telefonul ține minte când a plecat ultimul email de confirmare (la creare și la fiecare „Retrimite”) și, după **8 zile** (cele 7 ale serverului plus o zi pentru jobul de noapte), consideră contul șters. Același ecran apare și când un link de confirmare eșuează după cele 8 zile.
+2. **Un link eșuat cât contul așteaptă confirmarea** (înainte de cele 8 zile) duce acum la ConfirmaEmail, cu „Linkul a expirat sau a fost deja folosit. Cere altul cu Retrimite emailul.” Până acum ducea la Autentificare, cu resetarea parolei deschisă, care nu are legătură cu confirmarea.
+3. **„Creează contul din nou”** uită contul vechi de pe telefon și deschide ContNou cu emailul vechi completat (se poate schimba). Planul, istoricul, pozele și calendarul nu se ating. Contul vechi nu mai există pe server, deci nu se șterge nimic acolo.
+4. **`account_created`** (telemetria) se trimite doar când contul a fost chiar confirmat. Renunțarea la contul vechi nu mai contează drept cont creat.
+5. **Fișierul `account.json`** primește `pendingSince`. Un fișier vechi, fără dată, o primește la prima pornire (data pornirii), deci cele 8 zile se numără de atunci.
+6. **Jurnalul de administrare rămâne „doar adăugare”.** Ștergerea e permisă doar funcției de curățare (un semnal setat de ea, doar în tranzacția ei) și doar pentru intrările mai vechi de 2 ani. Curățarea scrie în jurnal o singură intrare, cu numerele (câte intrări, suspendări și conturi), fără id-uri sau emailuri, și doar dacă a șters ceva.
+7. **Jobul** rulează la 03:47 UTC, după cel al mesajelor raportate (03:17).
+8. **Scripturile cap-coadă** își șterg conturile la final; dacă unul se oprește la jumătate, conturile lui rămân în baza locală, iar `npx supabase db reset` le șterge.
+9. **`clips.mjs` folosește cheia de serviciu a serverului local** (cea de demonstrație din Supabase CLI), doar ca să urce clipul de probă cum ar face consola; Storage nu primește fișiere altfel. Cheia e citită la rulare, ținută în memorie și folosită doar după ce garda a verificat că adresa e `127.0.0.1` / `localhost`. Niciun script nu primește și nu folosește cheile unui proiect din cloud.
+10. **Scripturile scrise în Python** (sincronizarea, ștergerea, primele probe ale conturilor) sunt rescrise în Node, ca să ajungă Node, care e oricum cerut de Supabase CLI. Probele conturilor sunt unite într-un singur `accounts.mjs`. Rescrierea a scos și versiunile scrise de mână (`test-1`, `0-local`): scripturile iau versiunile documentelor în vigoare de la server.
+
+## Rezumat pasul 16 (23.12.2026, lucru autonom)
+
+**Terminat.** Fiecare sub-pas are `flutter analyze` curat, testele verzi, commit și push pe `etapa-5`. **Nimic pe forma-dev sau în altă consolă, nicio migrare în cloud**, nimic pe `main`. Serverul local a fost pornit doar pentru 16A–16B, apoi oprit.
+
+- **Planul** (`a01d7e3`).
+- **16A** (`ede745b`), curățarea pe server, migrarea `20261224110000_retention`, doar local:
+  - jobul `forma-retention` (03:47 UTC) șterge jurnalul > 2 ani, suspendările încheiate de > 2 ani și conturile neconfirmate > 7 zile;
+  - jurnalul primește o intrare „Curățare automată” cu numerele, afișată în panou;
+  - 28 de teste pgTAP noi.
+- **16B** (`c102e2c`, `3ac2e3e`), verificările cap-coadă în `tool/e2e/`:
+  - 9 scripturi Node și `run_all.mjs`;
+  - garda „doar `127.0.0.1` / `localhost`”, cheile citite la rulare, doar în memorie;
+  - versiunile documentelor luate de la server.
+- **16C** (`1cea6d0`), contul neconfirmat șters de pe server:
+  - după 8 zile, bannerul de pe Azi, ConfirmaEmail și Comunitatea spun că linkul a expirat și oferă „Creează contul din nou”, cu emailul completat;
+  - planul și istoricul rămân;
+  - 14 teste.
+- **16D** (`9620b8a`), cele 7 teste de flux, prin ecrane (`test/features/stage5_flow_test.dart`).
+- **16E** (`93c82fb`), testele de așezare pentru ecranele contului și ale Profilului (`stage5_account_layout_test.dart`, 12 teste).
+- **16F**:
+  - **`LANSARE.md`**: 11 secțiuni, cu cine face fiecare punct și răspunsurile propuse pentru Google Play Data safety și Apple App Privacy;
+  - **`TODO.md`**: punctele de lansare mutate în `LANSARE.md`, cele bifate pe scurt în „Făcute”;
+  - **README**: trimite la `LANSARE.md`.
+
+**Verificări:**
+- `flutter analyze` fără probleme;
+- 1312 teste Flutter verzi;
+- 561 de teste pgTAP (14 fișiere), după `db reset`;
+- toate cele 9 scripturi din `tool/e2e/` trec pe serverul local;
+- `flutter build apk --debug` reușit.
+
+**Rămâne la tine:**
+- **migrarea `20261224110000_retention` pe forma-dev**: doar cu aprobarea ta, după un `db push --dry-run` care arată doar această migrare;
+- **restul**, în `LANSARE.md`.
+
+## Întrebări
+
+- ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
+
+- ~~**Pasul 8: ce facem când pe același telefon intră alt cont?**~~ Ai răspuns pe 22.12.2026; vezi „Pasul 8, completare”.
+- ~~**Pasul 6: pot șterge `tab_placeholder_screen.dart`?**~~ Da; șters (și textul `tabPlaceholderBody`).
+
+## Rezumat pasul 9 (22.12.2026, lucru autonom)
+
+**Terminat** (fiecare parte: `flutter analyze` curat, teste Flutter și SQL verzi, commit și push pe `etapa-5`; **nimic în cloud**, nimic pe `main`):
+
+- **A** (`40a62b9`), serverul:
+  - `delete_my_account()` scrie în jurnal doar „cont șters” și ora, fără id și fără email;
+  - `export_my_data()` întoarce doar datele celui care o apelează;
+  - 24 de teste pgTAP noi.
+- **B** (`3e68812`), ecranul „Șterge contul”:
+  - ce se șterge și ce rămâne;
+  - bifa „Șterge și datele de pe acest telefon”, nebifată implicit, cu numărul de antrenamente și de poze și avertismentul despre poze;
+  - nota despre calendar;
+  - confirmarea cu „ȘTERGE” sau cu parola;
+  - întâi serverul, abia apoi calendarul și telefonul.
+- **C** (`a25d095`), „Exportă datele mele”:
+  - Profil › Confidențialitate, plus linkul de pe „Șterge contul”;
+  - fișierul `forma-export-AAAA-LL-ZZ.json`, cu secțiunile „din cont” și „de pe telefon”, fără poze;
+  - salvarea prin „Salvează ca” al sistemului (`file_picker`).
+- **D** (`2d389ee`), verificarea: 963 de teste Flutter, 142 de teste pgTAP și 23 de verificări REST pe serverul local, toate verzi.
+- **„Plan pas 10”** e mai sus. Nu l-am implementat.
+- Serverul local e oprit.
+
+**De testat pe telefon** (Android, cu serverul local sau după migrare):
+
+1. **„Șterge contul” fără bifă**:
+   - contul dispare;
+   - ajungi în Profil fără cont;
+   - planul, istoricul și pozele rămân;
+   - evenimentele Forma dispar din calendar, dacă sincronizarea era pornită.
+2. **„Șterge contul” cu bifă**: ajungi la Bun venit, iar planul, istoricul, pozele și evenimentele din calendar dispar.
+3. **„Confirm cu parola”**: cu parola greșită nu se șterge nimic.
+4. **Fără internet**: apare eroarea și pe telefon nu se schimbă nimic, nici calendarul.
+5. **„Exportă datele mele”**:
+   - se deschide dialogul de salvare de pe Android;
+   - fișierul ajunge unde alegi și se deschide într-un editor de text;
+   - diacriticele se văd corect;
+   - nu conține poze.
+6. **Calendarul fără acces** (accesul retras din Setări înainte de ștergere): contul se șterge, apoi apare mesajul „Șterge-le din aplicația Calendar”.
+
+**De aprobat:**
+
+1. **Migrarea `20261222170000_account_deletion_log_and_export.sql` pe forma-dev.** Nu am aplicat-o. Comanda, după aprobare: `npx supabase db push --remote --dry-run`, apoi `npx supabase db push --remote`. Altfel, ștergerea și exportul din aplicație nu merg pe forma-dev: exportul dă eroare, iar ștergerea merge doar fără rândul din jurnal.
+2. **Ordinea la ștergere: întâi serverul, apoi calendarul** (în plan era invers). Motivul: dacă serverul refuză, pe telefon nu se schimbă nimic.
+3. **Pachetul `file_picker` 13.6.3**: pe Android nu adaugă permisiuni, doar `<queries>`; pe iOS e de verificat pe Mac (în TODO).
+4. **Politica de confidențialitate**:
+   - jurnalul de administrare păstrează doar faptul că un cont a fost șters și când;
+   - intrările mai vechi „rol dat / luat” ale moderatorilor rămân cu un id fără nume;
+   - mesajele raportate: cel mult 90 de zile.
+5. **Întrebările pentru pasul 10** (secțiunea „Plan pas 10”).
+
+**Răspunsul tău (22.12.2026):**
+
+- Pasul 9 e în regulă, iar ordinea la ștergere (întâi serverul, apoi calendarul) e aprobată.
+- Politica de confidențialitate: jurnalul de administrare și cele 90 de zile sunt notate în TODO.
+- Întrebările pasului 10: vezi „Răspunsurile tale” și „Rămase fără răspuns”, la „Plan pas 10”.
+- **Migrarea `20261222170000` e aplicată pe forma-dev:**
+  - rularea de probă (`db push --remote --dry-run`) a arătat doar această migrare, fără seed și fără roluri;
+  - aplicată apoi cu `db push --remote --yes` (CLI-ul cere `--yes` când rulează din agent);
+  - verificat, doar cu citire: istoricul forma-dev are toate cele 8 migrări;
+  - `delete_my_account` și `export_my_data` sunt `security definer` și le poate apela doar `authenticated`, nu `anon`.
+
+## Rezumat pașii 5–8
+
+**Terminat** (fiecare pas cu `flutter analyze` curat, toate testele Flutter și SQL verzi, commit și push pe `etapa-5`; nimic pe `main`, nimic în cloud):
+
+- **Pasul 5, conturile** (`01904cb`): ContNou, Acordurile tale, ConfirmaEmail, Autentificare, cu documentele legale de test marcate „TEST · nu pentru publicare”.
+- **Pasul 6, Profil și Avatar** (`5db2050`): Date personale, Localitate, Acorduri, „Deconectează-te”, „Șterge contul” (cu nota despre calendar).
+- **Pasul 7, programul flexibil și calendarul** (`cae0a3a`): Opțiuni sesiune, MutaZi, Antrenament în plus, Setări calendar, Permisiune calendar.
+- **Pasul 8, sincronizarea** (`7e088b6`): planul, programul (mutări, sărituri) și antrenamentele terminate, cu cele în plus, doar cu acordul pentru sănătate; la retragere, copia din cont se șterge pe server.
+- La final: 921 de teste Flutter și 118 teste SQL (pgTAP), toate verzi. Serverul local e oprit.
+- Pasul 9 nu l-am început.
+
+**A rămas / așteaptă decizia ta:**
+
+1. **Migrările în cloud** (nu le-am aplicat; lista e în TODO.md): `20261222130000`, `20261222140000`, `20261222150000`, `20261222160000`, plus cele mai vechi care nu sunt încă acolo. Odată cu ele: documentele legale din `seed.sql`, sau textele reale.
+2. **Întrebările de mai sus**:
+   - ce facem când pe același telefon intră alt cont (acum: nu se sincronizează nimic);
+   - dacă pot șterge `tab_placeholder_screen.dart`, care nu mai e folosit.
+3. **Amânările noi din TODO.md**:
+   - „Anulează” la „Sari peste”;
+   - durata antrenamentului în plus;
+   - zilele libere la alegerea zilelor;
+   - exportul GDPR;
+   - schimbarea emailului;
+   - schimbarea echipamentului din Profil;
+   - două telefoane cu același cont;
+   - ștergerea antrenamentelor și în cont;
+   - textul despre dezinstalare în Întrebările frecvente.
+
+**De verificat de tine:**
+
+1. **Deciziile de mai sus**, mai ales:
+   - pasul 7: −/+ de 44 px; calendarele luate de pe telefon; switch-ul care șterge evenimentele;
+   - pasul 8: ce se sincronizează și ce nu; rândul nou „Datele de antrenament” din Profil; nota de retragere din Acorduri; protecția pentru alt cont.
+2. **Pe telefon, cu serverul local sau după migrări**:
+   - cont nou → confirmă emailul → Intră;
+   - Profil (avatar, date personale, localitate, acorduri);
+   - „Șterge contul”;
+   - calendarul pe Android (lista din TODO.md);
+   - sincronizarea: antrenament terminat → reinstalare → Intră (planul și istoricul revin); acord retras → copia din cont dispare.
+3. **Documentele legale de test** din `legal/test/`: rămân doar pentru teste. Înainte de publicare trebuie textele reale, pe un site al aplicației.
+4. **Ecranele noi față de design**: Opțiuni sesiune, MutaZi, Antrenament în plus, Setări calendar, Permisiune calendar, Profil. Butoanele principale sunt centrate, iar zonele de atingere sunt de 44 px peste tot.

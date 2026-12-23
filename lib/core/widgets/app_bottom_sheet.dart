@@ -14,11 +14,15 @@ class AppBottomSheet extends StatelessWidget {
     required this.title,
     required this.child,
     this.subtitle,
+    this.eyebrow,
     this.onClose,
     this.footer,
   });
 
   final String title;
+
+  /// Rândul mic de deasupra titlului (OptiuniSesiune: „Vineri · 45 min”).
+  final String? eyebrow;
   final String? subtitle;
 
   /// Implicit: `Navigator.maybePop`.
@@ -72,6 +76,10 @@ class AppBottomSheet extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              if (eyebrow != null) ...[
+                                Text(eyebrow!.toUpperCase(), style: AppTypography.eyebrowSmall.withColor(p.text2)),
+                                const SizedBox(height: AppSpacing.s4),
+                              ],
                               Semantics(
                                 header: true,
                                 child: Text(

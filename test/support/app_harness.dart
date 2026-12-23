@@ -6,15 +6,30 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/device/approximate_location.dart';
+import 'package:forma/core/widgets/exercise_player/exercise_animation.dart';
+import 'package:forma/core/device/installed_version.dart';
+import 'package:forma/core/domain/app_version.dart';
+import 'package:forma/features/app_update/data/app_requirements_repository.dart';
+import 'package:forma/features/app_update/presentation/app_update_gate.dart';
+import 'package:forma/core/device/email_app.dart';
+import 'package:forma/core/device/file_saver.dart';
+import 'package:forma/features/account/data/account_repository.dart';
+import 'package:forma/features/account/data/locality_atlas_source.dart';
+import 'package:forma/features/account/data/pending_confirmation_repository.dart';
+import 'package:forma/features/account/domain/pending_confirmation.dart';
+import 'package:forma/features/community/data/chat_repository.dart';
+import 'package:forma/features/community/data/group_request_repository.dart';
+import 'package:forma/features/community/data/moderation_repository.dart';
+import 'package:forma/features/community/data/community_directory.dart';
 import 'package:forma/features/community/data/community_settings_repository.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
-import 'package:forma/features/community/domain/zone_code.dart';
 import 'package:forma/features/community/presentation/community_providers.dart';
 import 'package:forma/app/app.dart';
 import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/debug_tools.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/features/calendar/data/calendar_gateway.dart';
 import 'package:forma/core/device/keep_screen_on.dart';
 import 'package:forma/core/device/notification_permission.dart';
 import 'package:forma/core/device/secure_screen.dart';
@@ -29,6 +44,11 @@ import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/photos/data/reminder_notifications.dart';
+import 'package:forma/features/sync/data/health_sync_owner_repository.dart';
+import 'package:forma/features/sync/data/health_sync_repository.dart';
+import 'package:forma/features/telemetry/data/telemetry_clients.dart';
+import 'package:forma/features/telemetry/domain/telemetry_setup.dart';
+import 'package:forma/features/telemetry/presentation/telemetry_providers.dart';
 import 'package:forma/features/workout/data/rest_notifications.dart';
 import 'package:forma/features/photos/presentation/photo_reminder_sync.dart';
 import 'package:forma/features/photos/presentation/photo_providers.dart';
@@ -40,6 +60,14 @@ import 'package:forma/features/workout/data/workout_history_repository.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
 import 'package:forma/features/workout/presentation/workout_history_controller.dart';
 import 'package:forma/features/workout/presentation/workout_screen.dart' show restNotificationsProvider;
+import 'package:forma/features/catalog/domain/catalog_corrections.dart';
+import 'package:forma/features/catalog/presentation/catalog_providers.dart';
+import 'package:forma/features/plan/domain/exercise_catalog.dart';
+import 'package:forma/features/exercise/data/clip_cache.dart';
+import 'package:forma/features/exercise/presentation/clip_providers.dart';
+
+import 'fake_file_saver.dart';
+import 'fake_locality_atlas.dart';
 
 /// Ecranul din design (iPhone 14/15) și unul mic (iPhone SE de prima generație).
 const Size designScreen = Size(390, 844);
@@ -161,7 +189,10 @@ class FakeSecureScreen implements SecureScreen {
 
 /// Permisiunea de notificări controlată din test.
 class FakeNotificationPermission implements NotificationPermission {
-  FakeNotificationPermission({this.status = NotificationAccess.granted, this.afterRequest = NotificationAccess.granted});
+  FakeNotificationPermission({
+    this.status = NotificationAccess.granted,
+    this.afterRequest = NotificationAccess.granted,
+  });
 
   NotificationAccess status;
   NotificationAccess afterRequest;
@@ -236,18 +267,14 @@ class FakeRestNotifications implements RestNotifications {
 
 /// Locația aproximativă controlată din test: permisiunea și zona (sau eșecul).
 class FakeApproximateLocation implements ApproximateLocation {
-  FakeApproximateLocation({
-    this.status = LocationAccess.askable,
-    this.afterRequest = LocationAccess.granted,
-    this.zone,
-  });
+  FakeApproximateLocation({this.status = LocationAccess.askable, this.afterRequest = LocationAccess.granted});
 
   LocationAccess status;
   LocationAccess afterRequest;
 
-  /// `null`: telefonul nu dă o poziție.
-  ZoneCode? zone;
-  ZoneLookupFailure failure = ZoneLookupFailure.unavailable;
+  /// Poziția pentru localitățile din apropiere; `null`: telefonul nu dă o poziție.
+  ApproximatePosition? position = const ApproximatePosition(46.7712, 23.6236);
+  LocationFailure failure = LocationFailure.unavailable;
   int requests = 0;
   int settingsOpened = 0;
 
@@ -261,13 +288,35 @@ class FakeApproximateLocation implements ApproximateLocation {
   }
 
   @override
-  Future<ZoneCode> currentZone() async => zone ?? (throw ZoneLookupException(failure));
+  Future<ApproximatePosition> currentPosition() async => position ?? (throw LocationException(failure));
 
   @override
   Future<bool> openSettings() async {
     settingsOpened++;
     return true;
   }
+}
+
+/// Telemetria într-un test: cheile (valide, din UE) și clienții care doar înregistrează apelurile.
+class TestTelemetry {
+  TestTelemetry({TelemetrySetup? setup, this.debugBuild = false, TelemetryMemory memory = const TelemetryMemory()})
+    : setup = setup ?? validTelemetrySetup,
+      memory = InMemoryTelemetryMemoryStore(memory);
+
+  static final TelemetrySetup validTelemetrySetup = TelemetrySetup.parse(
+    posthogKey: 'phc_abcdefghijklmnopqrstuvwxyz0123',
+    posthogHost: '',
+    sentryDsn: 'https://0123456789abcdef0123456789abcdef@o4508000000000000.ingest.de.sentry.io/4508000000000001',
+  );
+
+  final TelemetrySetup setup;
+  final bool debugBuild;
+  final analytics = RecordingAnalyticsClient();
+  final crashes = RecordingCrashReporter();
+  final files = RecordingTelemetryFiles();
+  final InMemoryTelemetryMemoryStore memory;
+
+  List<String> get eventNames => [for (final (name, _) in analytics.events) name];
 }
 
 class TestServices {
@@ -285,7 +334,7 @@ class TestServices {
   final FakeNotificationPermission notifications = FakeNotificationPermission();
   final FakeReminderNotifications reminders = FakeReminderNotifications();
   final FakeRestNotifications rest = FakeRestNotifications();
-  final FakeApproximateLocation location = FakeApproximateLocation(zone: ZoneCode.parse('u82f1'));
+  final FakeApproximateLocation location = FakeApproximateLocation();
   final MockEquipmentRecognizer recognizer = MockEquipmentRecognizer(latency: Duration.zero);
 }
 
@@ -315,8 +364,59 @@ Future<ProviderContainer> pumpForma(
   bool debugTools = true,
   CommunitySettings community = CommunitySettings.initial,
   CommunitySettingsRepository? communityRepository,
+
+  /// `null`: fără server (ca în testele de până acum, fără ecrane de cont).
+  AccountRepository? accountRepository,
+  EmailApp? emailApp,
+  LinkOpener? linkOpener,
+
+  /// Un cont creat pe telefon, încă neconfirmat, salvat de la o pornire anterioară.
+  PendingConfirmation? pendingConfirmation,
+
+  /// `null`: calendarul din memorie implicit (acces necerut, un calendar „Personal”).
+  CalendarGateway? calendarGateway,
+
+  /// `null`: fără copie în cont.
+  HealthSyncRepository? healthSyncRepository,
+
+  /// Contul de care sunt legate datele de pe telefon (`null`: de niciunul).
+  String? healthSyncOwner,
+
+  /// `null`: „Salvează ca” în memorie (niciodată dialogul adevărat).
+  FileSaver? fileSaver,
+
+  /// `null`: câteva localități din jurul Clujului (fără fișierul întreg).
+  LocalityAtlas? localityAtlas,
+
+  /// `null`: comunitatea din datele de test (Cluj-Napoca, cu cele 3 grupuri).
+  CommunityDirectory? communityDirectory,
+
+  /// `null`: chatul din memorie, cu conversația din design.
+  ChatRepository? chatRepository,
+  GroupRequestRepository? groupRequestRepository,
+  ModerationRepository? moderationRepository,
+
+  /// `null`: fără server, deci fără verificarea versiunii minime.
+  AppRequirementsRepository? appRequirements,
+  AppVersion? installedVersion,
+
+  /// Corecturile de pe server aplicate „la pornire” (și în `ExerciseCatalog`, până la finalul testului).
+  CatalogCorrections catalog = CatalogCorrections.none,
+
+  /// `null`: fără server, deci fără clipuri.
+  ClipRepository? clipRepository,
+
+  /// Cum se „redă” un clip în test (fără video); `null`: animația adevărată.
+  ExerciseAnimation Function(File file, ExerciseAnimation fallback)? clipAnimation,
+
+  /// `null`: fără chei, deci telemetria nu pornește (ca într-un build fără `env`).
+  TestTelemetry? telemetry,
 }) async {
   final s = services ?? TestServices();
+  if (catalog != CatalogCorrections.none) {
+    ExerciseCatalog.applyCorrections(catalog.exercises, retired: catalog.retired);
+    addTearDown(ExerciseCatalog.resetCorrections);
+  }
   tester.view.physicalSize = size * pixelRatio;
   tester.view.devicePixelRatio = pixelRatio;
   addTearDown(tester.view.reset);
@@ -337,6 +437,9 @@ Future<ProviderContainer> pumpForma(
       equipmentRecognizerProvider.overrideWithValue(s.recognizer),
       keepScreenOnProvider.overrideWithValue(s.screen),
       initialSavedPlanProvider.overrideWithValue(savedPlan),
+      catalogCorrectionsProvider.overrideWithValue(catalog),
+      clipRepositoryProvider.overrideWithValue(clipRepository),
+      if (clipAnimation != null) clipAnimationFactoryProvider.overrideWithValue(clipAnimation),
       planRepositoryProvider.overrideWithValue(planRepository ?? InMemoryPlanRepository(savedPlan)),
       initialWorkoutHistoryProvider.overrideWithValue(history ?? WorkoutHistory.empty),
       workoutHistoryRepositoryProvider.overrideWithValue(
@@ -358,6 +461,32 @@ Future<ProviderContainer> pumpForma(
       communitySettingsRepositoryProvider.overrideWithValue(
         communityRepository ?? InMemoryCommunitySettingsRepository(community),
       ),
+      accountRepositoryProvider.overrideWithValue(accountRepository),
+      initialPendingConfirmationProvider.overrideWithValue(pendingConfirmation),
+      pendingConfirmationRepositoryProvider.overrideWithValue(
+        InMemoryPendingConfirmationRepository(pendingConfirmation),
+      ),
+      if (emailApp != null) emailAppProvider.overrideWithValue(emailApp),
+      if (linkOpener != null) linkOpenerProvider.overrideWithValue(linkOpener),
+      if (calendarGateway != null) calendarGatewayProvider.overrideWithValue(calendarGateway),
+      healthSyncRepositoryProvider.overrideWithValue(healthSyncRepository),
+      healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner)),
+      fileSaverProvider.overrideWithValue(fileSaver ?? FakeFileSaver()),
+      localityAtlasProvider.overrideWithValue(localityAtlas ?? FakeLocalityAtlas()),
+      if (communityDirectory != null) communityDirectoryProvider.overrideWithValue(communityDirectory),
+      if (chatRepository != null) chatRepositoryProvider.overrideWithValue(chatRepository),
+      if (groupRequestRepository != null) groupRequestRepositoryProvider.overrideWithValue(groupRequestRepository),
+      if (moderationRepository != null) moderationRepositoryProvider.overrideWithValue(moderationRepository),
+      if (appRequirements != null) appRequirementsRepositoryProvider.overrideWithValue(appRequirements),
+      if (installedVersion != null) installedVersionProvider.overrideWithValue(installedVersion),
+      if (telemetry != null) ...[
+        telemetrySetupProvider.overrideWithValue(telemetry.setup),
+        telemetryDebugBuildProvider.overrideWithValue(telemetry.debugBuild),
+        analyticsClientProvider.overrideWithValue(telemetry.analytics),
+        crashReporterProvider.overrideWithValue(telemetry.crashes),
+        telemetryFilesProvider.overrideWithValue(telemetry.files),
+        telemetryMemoryStoreProvider.overrideWithValue(telemetry.memory),
+      ],
     ],
   );
   addTearDown(container.dispose);
@@ -368,8 +497,21 @@ Future<ProviderContainer> pumpForma(
   return container;
 }
 
+/// Aduce câmpul [finder] în ecran (derulând) și scrie [text] în el.
+Future<void> enterVisible(WidgetTester tester, Finder finder, String text) async {
+  await _bringIntoView(tester, finder);
+  await tester.enterText(finder, text);
+  await tester.pumpAndSettle();
+}
+
 /// Aduce [finder] în ecran (derulând), îl atinge și așteaptă să se termine tot.
 Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  await _bringIntoView(tester, finder);
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _bringIntoView(WidgetTester tester, Finder finder) async {
   if (finder.evaluate().isEmpty) {
     // Ce e sub ecran nu e construit încă (slivere leneșe): derulăm până apare.
     await tester.scrollUntilVisible(
@@ -379,7 +521,5 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
     );
   }
   await tester.ensureVisible(finder);
-  await tester.pumpAndSettle();
-  await tester.tap(finder);
   await tester.pumpAndSettle();
 }

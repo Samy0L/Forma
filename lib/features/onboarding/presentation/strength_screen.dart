@@ -27,7 +27,7 @@ class StrengthScreen extends ConsumerWidget {
       horizontalPadding: AppSpacing.pageTabs,
       footer: PrimaryButton(label: l10n.actionContinue, onPressed: () => context.push(AppRoutes.days)),
       children: [
-        const OnboardingProgress(step: 5),
+        const OnboardingProgress(step: 4),
         const SizedBox(height: AppSpacing.s22),
         ScreenTitle(title: l10n.strengthTitle, lead: l10n.strengthLead),
         const SizedBox(height: AppSpacing.s14),

@@ -4,7 +4,8 @@ import 'split_planner.dart';
 /// Un loc din sesiune și variantele lui, în ordinea preferinței.
 ///
 /// Generatorul ia prima variantă posibilă cu echipamentul confirmat care nu solicită o zonă
-/// cu durere. Ultimele variante sunt, unde se poate, fără aparat.
+/// cu durere. Ultimele variante sunt, unde se poate, fără aparat. Exercițiile adăugate la pasul 14E
+/// stau după variantele de dinainte, ca planurile din design să rămână aceleași.
 typedef Slot = List<ExerciseId>;
 
 /// Șabloanele sesiunilor. Primele locuri sunt exercițiile de bază; cele de după completează
@@ -16,6 +17,7 @@ abstract final class SessionTemplates {
     ExerciseId.machineChestPress,
     ExerciseId.dumbbellBenchPress,
     ExerciseId.cableChestPress,
+    ExerciseId.barbellBenchPress,
     ExerciseId.dumbbellFloorPress,
     ExerciseId.pushUp,
   ];
@@ -36,23 +38,28 @@ abstract final class SessionTemplates {
   static const Slot verticalPull = [
     ExerciseId.machineLatPulldown,
     ExerciseId.cableLatPulldown,
+    ExerciseId.cableKneelingPulldown,
+    ExerciseId.bandAssistedPullUp,
     ExerciseId.oneArmDumbbellRow,
     ExerciseId.proneYRaise,
   ];
   static const Slot verticalPush = [
     ExerciseId.machineShoulderPress,
     ExerciseId.dumbbellShoulderPress,
+    ExerciseId.barbellOverheadPress,
     ExerciseId.dumbbellLateralRaise,
   ];
   static const Slot squat = [
     ExerciseId.legPress,
     ExerciseId.gobletSquat,
+    ExerciseId.barbellBackSquat,
     ExerciseId.chairSquat,
     ExerciseId.gluteBridge,
   ];
   static const Slot gobletFirstSquat = [
     ExerciseId.gobletSquat,
     ExerciseId.legPress,
+    ExerciseId.barbellBackSquat,
     ExerciseId.chairSquat,
     ExerciseId.gluteBridge,
   ];
@@ -65,10 +72,20 @@ abstract final class SessionTemplates {
     ExerciseId.dumbbellRomanianDeadlift,
     ExerciseId.barbellRomanianDeadlift,
     ExerciseId.legCurl,
+    ExerciseId.backExtension45,
+    ExerciseId.legCurlBenchLying,
     ExerciseId.gluteBridge,
   ];
-  static const Slot hamstrings = [ExerciseId.legCurl, ExerciseId.gluteBridge];
-  static const Slot quads = [ExerciseId.legExtension, ExerciseId.chairSquat];
+  static const Slot hamstrings = [ExerciseId.legCurl, ExerciseId.legCurlBenchLying, ExerciseId.gluteBridge];
+  static const Slot quads = [ExerciseId.legExtension, ExerciseId.legExtensionBench, ExerciseId.chairSquat];
+
+  /// Fesierii (și zona lombară), după genuflexiuni și îndreptări.
+  static const Slot glutes = [
+    ExerciseId.barbellHipThrust,
+    ExerciseId.cableGluteKickback,
+    ExerciseId.backExtension45,
+    ExerciseId.gluteBridge,
+  ];
   static const Slot calves = [ExerciseId.calfRaise];
   static const Slot chestIsolation = [
     ExerciseId.cableFly,
@@ -80,12 +97,25 @@ abstract final class SessionTemplates {
   static const Slot sideShoulders = [ExerciseId.dumbbellLateralRaise, ExerciseId.cableFacePull];
   static const Slot triceps = [
     ExerciseId.cableTricepsPushdown,
+    ExerciseId.ezBarSkullCrusher,
     ExerciseId.dumbbellKickback,
     ExerciseId.pushUp,
   ];
   static const Slot biceps = [ExerciseId.cableCurl, ExerciseId.dumbbellCurl, ExerciseId.barbellCurl];
-  static const Slot core = [ExerciseId.plank, ExerciseId.deadBug, ExerciseId.sidePlank];
-  static const Slot coreDeadBugFirst = [ExerciseId.deadBug, ExerciseId.plank, ExerciseId.sidePlank];
+  static const Slot core = [
+    ExerciseId.plank,
+    ExerciseId.deadBug,
+    ExerciseId.sidePlank,
+    ExerciseId.cableKneelingCrunch,
+    ExerciseId.abWheelRolloutKneeling,
+  ];
+  static const Slot coreDeadBugFirst = [
+    ExerciseId.deadBug,
+    ExerciseId.plank,
+    ExerciseId.sidePlank,
+    ExerciseId.abWheelRolloutKneeling,
+    ExerciseId.cableKneelingCrunch,
+  ];
 
   // ── Sesiuni ───────────────────────────────────────────────────────────
 
@@ -135,7 +165,7 @@ abstract final class SessionTemplates {
     quads,
     calves,
     core,
-    [ExerciseId.gluteBridge],
+    glutes,
   ];
 
   static const List<Slot> push = [
@@ -183,6 +213,7 @@ abstract final class SessionTemplates {
     hinge,
     hamstrings,
     quads,
+    glutes,
     calves,
     chestIsolation,
     rearShoulders,
@@ -204,5 +235,7 @@ abstract final class SessionTemplates {
     SessionKind.push => push,
     SessionKind.pull => pull,
     SessionKind.mobility => mobility,
+    // Fără șablon: exercițiile vin din ExtraWorkoutPlanner.
+    SessionKind.extra => const [],
   };
 }

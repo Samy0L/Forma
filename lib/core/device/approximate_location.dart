@@ -1,10 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
-
-import '../../features/community/domain/zone_code.dart';
 
 /// Starea permisiunii de locație (doar „cât folosești aplicația”, doar aproximativă).
 enum LocationAccess {
@@ -17,8 +16,8 @@ enum LocationAccess {
   blocked,
 }
 
-/// De ce nu s-a putut afla zona.
-enum ZoneLookupFailure {
+/// De ce nu s-a putut afla poziția.
+enum LocationFailure {
   /// Localizarea telefonului e oprită.
   serviceOff,
 
@@ -26,25 +25,34 @@ enum ZoneLookupFailure {
   unavailable,
 }
 
-class ZoneLookupException implements Exception {
-  const ZoneLookupException(this.failure);
+class LocationException implements Exception {
+  const LocationException(this.failure);
 
-  final ZoneLookupFailure failure;
+  final LocationFailure failure;
 
   @override
-  String toString() => 'ZoneLookupException($failure)';
+  String toString() => 'LocationException($failure)';
 }
 
-/// Zona aproximativă a telefonului. Poziția e transformată în cod chiar aici: restul aplicației
-/// nu vede niciodată coordonatele.
+/// Poziția aproximativă a telefonului, doar în memorie: nu se salvează și nu pleacă de pe telefon.
+@immutable
+class ApproximatePosition {
+  const ApproximatePosition(this.latitude, this.longitude);
+
+  final double latitude;
+  final double longitude;
+}
+
+/// Locația aproximativă a telefonului, folosită pe loc pentru localitățile din apropiere (foaia
+/// de căutare a localității). Coordonatele nu se păstrează și nu pleacă de pe telefon.
 abstract interface class ApproximateLocation {
   Future<LocationAccess> check();
 
   /// Dialogul sistemului (după explicația din aplicație).
   Future<LocationAccess> request();
 
-  /// Zona de acum; [ZoneLookupException] dacă nu se poate afla.
-  Future<ZoneCode> currentZone();
+  /// Poziția de acum, aproximativă; [LocationException] dacă nu se poate afla.
+  Future<ApproximatePosition> currentPosition();
 
   /// Deschide setările aplicației. `false` dacă nu s-a putut.
   Future<bool> openSettings();
@@ -71,9 +79,9 @@ class DeviceApproximateLocation implements ApproximateLocation {
   Future<LocationAccess> request() async => _map(await Permission.locationWhenInUse.request());
 
   @override
-  Future<ZoneCode> currentZone() async {
+  Future<ApproximatePosition> currentPosition() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
-      throw const ZoneLookupException(ZoneLookupFailure.serviceOff);
+      throw const LocationException(LocationFailure.serviceOff);
     }
     Position? position;
     try {
@@ -83,10 +91,10 @@ class DeviceApproximateLocation implements ApproximateLocation {
     } on TimeoutException {
       position = await Geolocator.getLastKnownPosition();
     } on LocationServiceDisabledException {
-      throw const ZoneLookupException(ZoneLookupFailure.serviceOff);
+      throw const LocationException(LocationFailure.serviceOff);
     }
-    if (position == null) throw const ZoneLookupException(ZoneLookupFailure.unavailable);
-    return ZoneCode.fromPosition(position.latitude, position.longitude);
+    if (position == null) throw const LocationException(LocationFailure.unavailable);
+    return ApproximatePosition(position.latitude, position.longitude);
   }
 
   @override

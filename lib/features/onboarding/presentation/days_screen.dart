@@ -43,7 +43,7 @@ class DaysScreen extends ConsumerWidget {
         ],
       ),
       children: [
-        const OnboardingProgress(step: 6),
+        const OnboardingProgress(step: 5),
         const SizedBox(height: AppSpacing.s24),
         ScreenTitle(title: l10n.daysTitle, lead: l10n.daysLead),
         const SizedBox(height: AppSpacing.s20),

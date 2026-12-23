@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Setări calendar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;padding:56px 20px 34px;overflow:hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <a href="Profil.dc.html" aria-label="Înapoi" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span style="font-size:15px;font-weight:600">Calendar</span>
+    <span style="width:44px"></span>
+  </div>
+
+  <div style="margin-top:18px;border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:12px 14px;display:flex;align-items:center;gap:12px">
+    <div style="flex:1">
+      <div style="font-size:15px;font-weight:600">Antrenamentele în calendar</div>
+      <div style="font-size:13px;color:#4A4D54;line-height:18px">Următoarele 4 săptămâni, actualizate automat</div>
+    </div>
+    <button role="switch" aria-checked="{{syncChecked}}" aria-label="Antrenamentele în calendar" onClick="{{toggleSync}}" style="width:52px;height:32px;border-radius:999px;border:0;background:{{syncTrack}};position:relative;padding:0;flex:none">
+      <span style="position:absolute;top:3px;left:{{syncKnob}};width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,0.25);display:block"></span>
+    </button>
+  </div>
+
+  <div style="margin-top:16px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">În ce calendar</div>
+  <div role="radiogroup" aria-label="Calendar" style="margin-top:8px;border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;overflow:hidden">
+    <sc-for list="{{calendars}}" as="c" hint-placeholder-count="3">
+      <button role="radio" aria-checked="{{c.checked}}" onClick="{{c.pick}}" style="width:100%;min-height:54px;border:0;border-bottom:1px solid #ECE9E2;background:transparent;display:flex;align-items:center;gap:12px;padding:0 14px;text-align:left;color:#141518">
+        <span style="width:12px;height:12px;border-radius:3px;background:{{c.color}};flex:none;display:block"></span>
+        <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">{{c.name}}</span><span style="font-size:12px;color:#4A4D54">{{c.account}}</span></span>
+        <span style="width:22px;height:22px;border-radius:50%;border:{{c.dotBorder}};background:{{c.dotBg}};box-sizing:border-box;flex:none"></span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+    <div style="border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:10px 12px">
+      <div style="font-size:12px;color:#4A4D54">Ora antrenamentului</div>
+      <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between">
+        <button aria-label="Mai devreme" onClick="{{earlier}}" style="width:36px;height:36px;border-radius:9px;border:0;background:#F3F1EC;font-size:18px;color:#141518">−</button>
+        <span style="font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums">{{time}}</span>
+        <button aria-label="Mai târziu" onClick="{{later}}" style="width:36px;height:36px;border-radius:9px;border:0;background:#F3F1EC;font-size:18px;color:#141518">+</button>
+      </div>
+    </div>
+    <div style="border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:10px 12px">
+      <div style="font-size:12px;color:#4A4D54">Durata</div>
+      <div style="margin-top:6px;height:36px;display:flex;align-items:center;font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:22px">45 min</div>
+      <div style="font-size:11px;color:#4A4D54">din planul tău</div>
+    </div>
+  </div>
+
+  <div style="margin-top:8px;border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:12px 14px;display:flex;align-items:center;gap:12px">
+    <div style="flex:1">
+      <div style="font-size:15px;font-weight:600">Sugerează zile libere</div>
+      <div style="font-size:13px;color:#4A4D54;line-height:18px">Citim doar orele ocupate, fără titluri, ca să-ți propunem zile la „Mută”.</div>
+    </div>
+    <button role="switch" aria-checked="{{busyChecked}}" aria-label="Sugerează zile libere" onClick="{{toggleBusy}}" style="width:52px;height:32px;border-radius:999px;border:0;background:{{busyTrack}};position:relative;padding:0;flex:none">
+      <span style="position:absolute;top:3px;left:{{busyKnob}};width:26px;height:26px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,0.25);display:block"></span>
+    </button>
+  </div>
+
+  <div style="margin-top:14px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">Așa apare în calendar</div>
+  <div style="margin-top:8px;display:flex;gap:10px;align-items:stretch">
+    <span style="width:4px;border-radius:2px;background:{{eventColor}};display:block"></span>
+    <div style="flex:1;padding:2px 0">
+      <div style="font-size:15px;font-weight:600">Forma · Antrenament</div>
+      <div style="font-size:13px;color:#4A4D54">Vineri, 18 dec. · {{time}}–{{timeEnd}}</div>
+    </div>
+  </div>
+  <div style="margin-top:8px;font-size:12px;line-height:17px;color:#4A4D54">Fără exerciții, greutăți sau alte detalii de sănătate în titlu. Nimic din calendar nu pleacă de pe telefon.</div>
+
+  <button style="margin-top:auto;height:48px;border-radius:12px;border:1px solid #DCD8CF;background:transparent;font-size:14px;font-weight:600;color:#141518">Oprește și șterge evenimentele Forma</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sync: true, busy: true, cal: 'google', minutes: 18 * 60 };
+  }
+  renderVals() {
+    const s = this.state;
+    const sw = (on) => ({ track: on ? '#141518' : '#CFCBC2', knob: on ? '23px' : '3px', checked: on ? 'true' : 'false' });
+    const a = sw(s.sync), b = sw(s.busy);
+    const src = [
+      { id: 'google', name: 'Google', account: 'andrei.p…@gmail.com', color: '#7FD6FF' },
+      { id: 'icloud', name: 'iCloud', account: 'Calendar personal', color: '#B9A4FF' },
+      { id: 'outlook', name: 'Outlook', account: 'Contul de serviciu', color: '#FFA08C' }
+    ];
+    const calendars = src.map((c) => {
+      const on = s.cal === c.id;
+      return Object.assign({}, c, {
+        checked: on ? 'true' : 'false',
+        dotBorder: on ? '7px solid #141518' : '1.5px solid #B9B5AC',
+        dotBg: on ? '#D6F84A' : 'transparent',
+        pick: () => this.setState({ cal: c.id })
+      });
+    });
+    const fmt = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const cur = src.find((c) => c.id === s.cal);
+    return {
+      calendars,
+      syncChecked: a.checked, syncTrack: a.track, syncKnob: a.knob,
+      busyChecked: b.checked, busyTrack: b.track, busyKnob: b.knob,
+      toggleSync: () => this.setState({ sync: !s.sync }),
+      toggleBusy: () => this.setState({ busy: !s.busy }),
+      time: fmt(s.minutes), timeEnd: fmt(s.minutes + 45),
+      earlier: () => this.setState({ minutes: Math.max(5 * 60, s.minutes - 30) }),
+      later: () => this.setState({ minutes: Math.min(22 * 60, s.minutes + 30) }),
+      eventColor: cur ? cur.color : '#7FD6FF'
+    };
+  }
+}
+</script>
+</body>
+</html>

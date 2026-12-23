@@ -3,12 +3,12 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/features/plan/data/saved_plan_codec.dart';
 import 'package:forma/app/app_storage.dart';
 import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
-import 'package:forma/features/community/domain/zone_code.dart';
 import 'package:forma/features/community/presentation/community_providers.dart';
 import 'package:forma/features/photos/data/photo_key_store.dart';
 import 'package:forma/features/photos/domain/photo_schedule.dart';
@@ -64,10 +64,7 @@ void main() {
     expect(c.read(initialLocationProvider), AppRoutes.welcome);
     expect(c.read(dataLossNoticeProvider).take(), isTrue);
     expect(c.read(dataLossNoticeProvider).take(), isFalse, reason: 'o singură dată');
-    expect(
-      dir.listSync().map((f) => f.uri.pathSegments.last),
-      [startsWith('plan.corrupt-')],
-    );
+    expect(dir.listSync().map((f) => f.uri.pathSegments.last), [startsWith('plan.corrupt-')]);
 
     // La pornirea următoare copia nu mai e citită: fără mesaj.
     final next = await start();
@@ -101,23 +98,21 @@ void main() {
     expect(dir.listSync().map((f) => f.uri.pathSegments.last), contains(startsWith('history.corrupt-')));
   });
 
-  test('setările Comunității se păstrează între porniri, fără coordonate în fișier', () async {
+  test('setările Comunității se păstrează între porniri, fără zonă în fișier', () async {
     final first = await start();
     final community = first.read(communitySettingsProvider.notifier);
-    await community.answerAge(AgeAnswer.atLeast16);
-    await community.setZone(ZoneCode.fromPosition(46.7784, 23.6175), ZoneSource.location);
+    await community.answerAge(AgeAnswer.atLeast18);
+    await community.join();
     await community.acceptRules();
     await community.block(CommunityTestData.radu);
 
     final c = await start();
     final settings = c.read(communitySettingsProvider);
     expect(settings.step, CommunityStep.chat);
-    expect(settings.zone, ZoneCode.parse('u82f1'));
     expect(settings.canPost, isTrue);
     expect(settings.blockedIds, {'radu'});
     final text = await File('${dir.path}${Platform.pathSeparator}community.json').readAsString();
-    expect(text, isNot(contains('46.7')));
-    expect(text, isNot(contains('23.6')));
+    expect(text, isNot(contains('zone')));
   });
 
   test(
@@ -156,7 +151,7 @@ void main() {
     expect(c.read(initialDataLossProvider), isFalse);
   });
 
-  test('un plan din schema 3 primește 4 săptămâni și ziua de start; la salvare e rescris în schema 5', () async {
+  test('un plan din schema 3 primește 4 săptămâni și ziua de start; la salvare e rescris în schema curentă', () async {
     final file = File('${dir.path}${Platform.pathSeparator}plan.json');
     await file.writeAsString(
       '{"schemaVersion": 3, "data": {"input": {"goal": "strength", "level": "some", "sessionLength": "min45", '
@@ -174,7 +169,7 @@ void main() {
 
     await c.read(savedPlanProvider.notifier).setPhotoSettings(photoInterval: PhotoInterval.twoWeeks);
     final raw = jsonDecode(await file.readAsString()) as Map<String, Object?>;
-    expect(raw['schemaVersion'], 5);
+    expect(raw['schemaVersion'], SavedPlanCodec.schemaVersion);
     final data = raw['data']! as Map<String, Object?>;
     expect(((data['input']! as Map)['sex'], (data['input']! as Map)['focus']), ('unspecified', 'balanced'));
     expect((data['photoInterval'], data['photoDay'], data['photoReminder']), ('twoWeeks', 'thursday', false));

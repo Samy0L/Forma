@@ -33,21 +33,14 @@ class PlayerWindow {
   final Duration start;
   final Duration end;
 
-  bool contains(Duration t) =>
-      start <= end ? (t >= start && t < end) : (t >= start || t < end);
+  bool contains(Duration t) => start <= end ? (t >= start && t < end) : (t >= start || t < end);
 }
 
 /// O indicație cu text și, opțional, linie de legătură (ex. „COATELE SUB ÎNCHEIETURI”).
 /// Fără [leaderStart] și [anchor] e doar text (silueta nu are puncte pe corp).
 @immutable
 class PlayerCue {
-  const PlayerCue({
-    required this.text,
-    required this.window,
-    required this.textOrigin,
-    this.leaderStart,
-    this.anchor,
-  });
+  const PlayerCue({required this.text, required this.window, required this.textOrigin, this.leaderStart, this.anchor});
 
   /// Textul din ARB; `\n` separă rândurile. Se afișează cu MAJUSCULE.
   final String text;
@@ -89,14 +82,59 @@ class PlayerAngleMarker {
   final Offset labelOrigin;
 }
 
+/// Bucla unui clip: durează cât clipul și are [reps] repetări egal distanțate (8 s, 2 repetări =
+/// câte 4 s). Fiecare repetare începe cu faza „sus” ([startsUp]) sau „jos”; după mișcare
+/// (sus + jos) poate rămâne o pauză, în care repetarea e considerată încheiată.
+@immutable
+class PlayerClipLoop {
+  const PlayerClipLoop({required this.duration, required this.reps, this.startsUp = true}) : assert(reps > 0);
+
+  final Duration duration;
+  final int reps;
+  final bool startsUp;
+
+  /// Repetarea în curs la momentul [now] din buclă: cât s-a făcut din mișcare (0–1) și dacă e
+  /// faza „sus”.
+  ({double progress, bool up}) repAt(Duration now, PlayerTempo tempo) {
+    final slot = duration.inMicroseconds ~/ reps;
+    final local = now.inMicroseconds.remainder(slot);
+    final motion = tempo.total.inMicroseconds;
+    final first = (startsUp ? tempo.up : tempo.down).inMicroseconds;
+    if (local >= motion) return (progress: 1, up: !startsUp);
+    return (progress: local / motion, up: local < first ? startsUp : !startsUp);
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is PlayerClipLoop && other.duration == duration && other.reps == reps && other.startsUp == startsUp;
+
+  @override
+  int get hashCode => Object.hash(duration, reps, startsUp);
+}
+
 /// Starea buclei, dată animației.
 @immutable
 class ExerciseLoop {
-  const ExerciseLoop({required this.progress, required this.tempo});
+  const ExerciseLoop({
+    required this.progress,
+    required this.tempo,
+    this.clip,
+    this.playing = true,
+    this.onClipPosition,
+  });
 
-  /// 0 → 1 pe durata unei repetări, liniar.
+  /// 0 → 1 pe durata buclei (o repetare sau, cu [clip], tot clipul), liniar.
   final Animation<double> progress;
   final PlayerTempo tempo;
+
+  /// Bucla clipului; `null` la animațiile desenate (bucla e o repetare).
+  final PlayerClipLoop? clip;
+
+  /// Playerul rulează (nu e pe pauză și nu e oprit de „Reduce Motion”).
+  final bool playing;
+
+  /// Clipul raportează poziția lui, ca indicațiile să rămână sincronizate cu imaginea.
+  final ValueChanged<Duration>? onClipPosition;
 }
 
 /// Stratul 1 al playerului: figura animată.

@@ -15,3 +15,23 @@ enum Muscle {
   hamstrings,
   calves,
 }
+
+/// Grupele mari, din mai mulți mușchi: cardul de pe Azi („Picioare, spate”) și oboseala pe
+/// grupe din „Antrenament în plus”.
+enum MuscleGroup {
+  legs,
+  back,
+  chest,
+  shoulders,
+  arms,
+  abs;
+
+  static MuscleGroup of(Muscle muscle) => switch (muscle) {
+    Muscle.glutes || Muscle.hips || Muscle.quads || Muscle.hamstrings || Muscle.calves => legs,
+    Muscle.upperBack || Muscle.lowerBack => back,
+    Muscle.chest => chest,
+    Muscle.shoulders => shoulders,
+    Muscle.biceps || Muscle.triceps || Muscle.forearms => arms,
+    Muscle.abs => abs,
+  };
+}

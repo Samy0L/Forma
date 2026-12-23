@@ -18,11 +18,13 @@ import 'weekly_plan.dart';
 /// - care nu e deja în sesiune.
 ///
 /// [variant] alege, la fiecare loc, a câta variantă potrivită („Generează alt plan”).
+/// [retired]: exercițiile scoase din planurile noi; implicit cele de acum
+/// ([ExerciseCatalog.retired]), iar un plan salvat dă lista din ziua creării lui.
 abstract final class PlanGenerator {
-  static WeeklyPlan generate(PlanInput input, {int variant = 0}) {
+  static WeeklyPlan generate(PlanInput input, {int variant = 0, Set<ExerciseId>? retired}) {
     final avoided = <BodyArea>{};
-    final warmup = input.profile == EquipmentProfileKind.gym ||
-            input.equipment.contains(EquipmentType.exerciseBike)
+    final skip = retired ?? ExerciseCatalog.retired;
+    final warmup = input.profile == EquipmentProfileKind.gym || input.equipment.contains(EquipmentType.exerciseBike)
         ? WarmupKind.bikeAndMobility
         : WarmupKind.mobilityOnly;
 
@@ -39,6 +41,7 @@ abstract final class PlanGenerator {
               injuries: input.injuries,
               variant: variant,
               avoided: avoided,
+              retired: skip,
             ))
               planExercise(exercise, input),
           ], input.focus),
@@ -57,10 +60,7 @@ abstract final class PlanGenerator {
   /// Exercițiile principale pentru ecranul Forță: presă piept, presă picioare, ramat, împins umeri
   /// sau alternativele lor cu aparatele confirmate. Doar cele cu greutate (la cele fără aparat
   /// nu e nimic de introdus).
-  static List<Exercise> keyLifts({
-    required Set<EquipmentType> equipment,
-    Set<BodyArea> injuries = const {},
-  }) => [
+  static List<Exercise> keyLifts({required Set<EquipmentType> equipment, Set<BodyArea> injuries = const {}}) => [
     for (final e in _pick(
       SessionTemplates.keyLifts,
       count: SessionTemplates.keyLifts.length,
@@ -68,6 +68,7 @@ abstract final class PlanGenerator {
       injuries: injuries,
       variant: 0,
       avoided: <BodyArea>{},
+      retired: ExerciseCatalog.retired,
     ))
       if (e.load.isWeighted) e,
   ];
@@ -113,6 +114,7 @@ abstract final class PlanGenerator {
     required Set<BodyArea> injuries,
     required int variant,
     required Set<BodyArea> avoided,
+    required Set<ExerciseId> retired,
   }) {
     final picked = <Exercise>[];
     final used = <ExerciseId>{};
@@ -120,7 +122,7 @@ abstract final class PlanGenerator {
       if (picked.length == count) break;
       final possible = [
         for (final id in slot)
-          if (!used.contains(id)) ExerciseCatalog.byId(id),
+          if (!used.contains(id) && !retired.contains(id)) ExerciseCatalog.byId(id),
       ].where((e) => e.isAvailableWith(equipment)).toList();
       if (possible.isEmpty) continue;
 
@@ -158,10 +160,7 @@ abstract final class PlanGenerator {
     return PlannedExercise(
       exercise: exercise,
       prescription: prescription,
-      load: WeightLoad(
-        StartWeight.start(weightKg: entry.weightKg, reps: entry.reps, stepKg: step),
-        exercise.load,
-      ),
+      load: WeightLoad(StartWeight.start(weightKg: entry.weightKg, reps: entry.reps, stepKg: step), exercise.load),
     );
   }
 }

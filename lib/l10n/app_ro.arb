@@ -1,6 +1,18 @@
 {
   "@@locale": "ro",
   "appTitle": "Forma",
+  "appUpdateTitle": "Actualizează aplicația",
+  "appUpdateLead": "Versiunea {version} nu mai e acceptată. Instalează cea mai nouă versiune din magazinul de aplicații ca să continui.",
+  "@appUpdateLead": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateData": "Planul, antrenamentele și pozele rămân pe telefon.",
+  "appUpdateRetry": "Verifică din nou",
+  "appUpdateOpenStore": "Deschide magazinul",
   "actionBack": "Înapoi",
   "actionClose": "Închide",
   "actionContinue": "Continuă",
@@ -342,6 +354,22 @@
   "bodyFront": "Față",
   "bodyBack": "Spate",
   "tabBarLabel": "Navigare principală",
+  "tabUnread": "{tab}, mesaje noi",
+  "@tabUnread": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "tabGroupAnswer": "{tab}, răspuns la cererea de grup",
+  "@tabGroupAnswer": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
   "tabToday": "Azi",
   "tabPlan": "Plan",
   "tabProgress": "Progres",
@@ -380,14 +408,6 @@
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "communitySentSeen": "{time} · Văzut",
-  "@communitySentSeen": {
-    "placeholders": {
-      "time": {
-        "type": "String"
       }
     }
   },
@@ -644,6 +664,18 @@
   "equipmentEzBar": "Bară EZ",
   "equipmentBike": "Bicicletă",
   "equipmentBikeDetail": "Pentru încălzire",
+  "equipmentPowerRack": "Rack cu bară de tracțiuni",
+  "equipmentPowerRackDetail": "Cu suporturi și brațe de siguranță",
+  "equipmentWallCable": "Scripete de perete",
+  "equipmentWallCableDetail": "Cablu sus și jos, discuri pe tijă",
+  "equipmentRomanChair": "Bancă romană 45°",
+  "equipmentRomanChairDetail": "Pentru hiperextensii",
+  "equipmentLegAttachment": "Atașament picioare la bancă",
+  "equipmentLegAttachmentDetail": "Extensii și flexii, discuri pe tijă",
+  "equipmentAbWheel": "Roată pentru abdomen",
+  "equipmentAbWheelDetail": "Pentru abdomen",
+  "equipmentBands": "Benzi elastice",
+  "equipmentBandsDetail": "Pentru tracțiuni asistate",
   "strengthTitle": "Ce ridici acum?",
   "strengthLead": "Greutatea cu care lucrezi deja și câte repetări faci cu ea. Așa nu stagnezi.",
   "strengthStart": "Pornești cu {sets} × {reps} la {load}",
@@ -707,6 +739,11 @@
   "sessionPush": "Împins",
   "sessionPull": "Tras",
   "sessionMobility": "Mobilitate",
+  "sessionExtra": "Antrenament în plus",
+  "calendarEventTitle": "Forma · Antrenament",
+  "@calendarEventTitle": {
+    "description": "Titlul neutru al evenimentelor din calendarul telefonului (fără exerciții sau detalii de sănătate)."
+  },
   "planTitle": "Planul tău",
   "planHeroTitle": "{split} · {count, plural, one{1 zi} few{{count} zile} other{{count} de zile}}",
   "@planHeroTitle": {
@@ -758,7 +795,6 @@
     "description": "Butonul „Salvează și începe” / „Folosește poza” cât timp pozele se micșorează și se criptează."
   },
   "photosSaveFailedNotice": "Pozele de start nu au putut fi salvate pe telefon.",
-  "tabPlaceholderBody": "Ecranul vine într-o etapă următoare.",
   "debugResetData": "Resetează datele (versiunea de test)",
   "debugSendPhotoNotification": "Trimite notificarea pozelor acum",
   "dataLossNotice": "Nu am putut citi datele salvate, așa că am pornit de la zero.",
@@ -800,6 +836,19 @@
   "exerciseHipFlexorStretch": "Întindere flexori șold",
   "exerciseThoracicRotation": "Rotații toracice",
   "exerciseHamstringStretch": "Întindere coapsă spate",
+  "exerciseBarbellBenchPress": "Împins la piept cu bara",
+  "exerciseBarbellOverheadPress": "Împins deasupra capului cu bara",
+  "exerciseCableKneelingPulldown": "Tras la scripete din genunchi",
+  "exerciseBandAssistedPullUp": "Tracțiuni asistate cu bandă",
+  "exerciseBarbellBackSquat": "Genuflexiuni cu bara",
+  "exerciseBarbellHipThrust": "Ridicări de bazin cu bara",
+  "exerciseBackExtension45": "Hiperextensii la 45°",
+  "exerciseLegExtensionBench": "Extensii picioare la bancă",
+  "exerciseLegCurlBenchLying": "Flexii picioare culcat, la bancă",
+  "exerciseCableGluteKickback": "Extensii fesieri la scripete",
+  "exerciseEzBarSkullCrusher": "Extensii triceps culcat cu bara EZ",
+  "exerciseCableKneelingCrunch": "Abdomene la scripete, din genunchi",
+  "exerciseAbWheelRolloutKneeling": "Roata pentru abdomen, din genunchi",
   "captureTimerShort": "{seconds} s",
   "@captureTimerShort": {
     "placeholders": {
@@ -1017,6 +1066,14 @@
       }
     }
   },
+  "playerClipDescription": "Clip în buclă care arată mișcarea. Mușchii lucrați: {muscles}.",
+  "@playerClipDescription": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
   "positionStanding": "în picioare",
   "positionSeated": "așezat",
   "positionLying": "culcat",
@@ -1027,6 +1084,8 @@
   "positionKneeling": "pe un genunchi",
   "positionBenchSupported": "sprijinit pe bancă",
   "positionBentOver": "aplecat",
+  "positionOnKnees": "pe genunchi",
+  "positionHanging": "atârnat",
   "muscleShoulders": "umeri (deltoid)",
   "muscleChest": "piept",
   "muscleBiceps": "biceps",
@@ -1223,6 +1282,97 @@
   "guideHamstringStretchStep2": "Apleacă-te din șolduri spre piciorul întins, cu spatele drept.",
   "guideHamstringStretchStep3": "Menține poziția fără să forțezi, apoi schimbă piciorul.",
   "guideHamstringStretchMistake": "rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept.",
+  "guideBarbellBenchPressStep1": "Întins pe bancă, cu ochii sub bară și tălpile pe sol, prinde bara puțin mai larg decât umerii.",
+  "@guideBarbellBenchPressStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBarbellBenchPressStep2": "Coboară bara controlat până atinge ușor pieptul, cu coatele puțin spre corp.",
+  "guideBarbellBenchPressStep3": "Împinge bara în sus, expirând, până la brațe întinse.",
+  "guideBarbellBenchPressMistake": "lași coatele să plece lateral, în linie cu umerii. Ține-le puțin spre corp.",
+  "guideBarbellOverheadPressStep1": "Ține bara pe umeri, cu mâinile puțin mai larg decât umerii și picioarele la lățimea șoldurilor.",
+  "@guideBarbellOverheadPressStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBarbellOverheadPressStep2": "Strânge abdomenul și fesierii, apoi împinge bara drept în sus, ducând capul puțin înapoi.",
+  "guideBarbellOverheadPressStep3": "Coboară bara controlat înapoi pe umeri.",
+  "guideBarbellOverheadPressMistake": "te arcuiești pe spate ca să împingi. Strânge abdomenul și fesierii.",
+  "guideCableKneelingPulldownStep1": "Îngenunchează în fața scripetelui de sus și prinde mânerele cu brațele întinse.",
+  "@guideCableKneelingPulldownStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideCableKneelingPulldownStep2": "Trage coatele în jos, spre coaste, cu pieptul sus.",
+  "guideCableKneelingPulldownStep3": "Lasă mânerele să urce controlat până la brațe întinse.",
+  "guideCableKneelingPulldownMistake": "tragi cu tot corpul, lăsându-te pe spate. Ține trunchiul nemișcat.",
+  "guideBandAssistedPullUpStep1": "Prinde banda de bară și pune un genunchi sau o talpă în ea; apucă bara puțin mai larg decât umerii.",
+  "@guideBandAssistedPullUpStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBandAssistedPullUpStep2": "Trage coatele în jos până ajunge bărbia deasupra barei.",
+  "guideBandAssistedPullUpStep3": "Coboară lent până la brațe întinse.",
+  "guideBandAssistedPullUpMistake": "te balansezi ca să urci. Pornește fiecare repetare din brațe întinse, fără elan.",
+  "guideBarbellBackSquatStep1": "Așază bara pe spatele umerilor, ieși din suport și pune picioarele la lățimea umerilor.",
+  "@guideBarbellBackSquatStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBarbellBackSquatStep2": "Coboară ca și cum te-ai așeza, cu pieptul sus și genunchii în direcția vârfurilor.",
+  "guideBarbellBackSquatStep3": "Ridică-te împingând în tălpi, până ești drept.",
+  "guideBarbellBackSquatMistake": "ți se rotunjește spatele jos. Coboară doar cât rămâne spatele drept.",
+  "guideBarbellHipThrustStep1": "Sprijină partea de sus a spatelui de marginea băncii, cu bara peste șolduri și tălpile pe sol.",
+  "@guideBarbellHipThrustStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBarbellHipThrustStep2": "Ridică șoldurile strângând fesierii, până corpul e drept de la umeri la genunchi.",
+  "guideBarbellHipThrustStep3": "Coboară controlat.",
+  "guideBarbellHipThrustMistake": "te arcuiești din spate sus. Privește în față și ridică din fesieri.",
+  "guideBackExtension45Step1": "Fixează gleznele sub suport, cu marginea pernei puțin sub șolduri.",
+  "@guideBackExtension45Step1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBackExtension45Step2": "Coboară trunchiul din șolduri, cu spatele drept.",
+  "guideBackExtension45Step3": "Ridică-te strângând fesierii, până corpul e în linie dreaptă.",
+  "guideBackExtension45Mistake": "urci peste linia corpului, arcuind spatele. Oprește-te când ești drept.",
+  "guideLegExtensionBenchStep1": "Stai pe bancă, cu gleznele sub rola de jos a atașamentului.",
+  "@guideLegExtensionBenchStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideLegExtensionBenchStep2": "Întinde picioarele până sunt drepte, cu o scurtă pauză sus.",
+  "guideLegExtensionBenchStep3": "Coboară controlat.",
+  "guideLegExtensionBenchMistake": "lași greutatea să cadă. Coboară lent, în 2 secunde.",
+  "guideLegCurlBenchLyingStep1": "Culcă-te cu fața în jos pe bancă, cu rola deasupra călcâielor.",
+  "@guideLegCurlBenchLyingStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideLegCurlBenchLyingStep2": "Îndoaie genunchii și adu rola spre fesieri, cu șoldurile lipite de bancă.",
+  "guideLegCurlBenchLyingStep3": "Întinde picioarele controlat.",
+  "guideLegCurlBenchLyingMistake": "îți ridici șoldurile de pe bancă. Ține-le lipite și folosește o greutate mai mică.",
+  "guideCableGluteKickbackStep1": "Prinde manșeta de gleznă la cablul de jos și ține-te de cadru cu mâinile.",
+  "@guideCableGluteKickbackStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideCableGluteKickbackStep2": "Du piciorul în spate strângând fesierul, cu spatele drept.",
+  "guideCableGluteKickbackStep3": "Revino controlat, apoi schimbă piciorul.",
+  "guideCableGluteKickbackMistake": "arcuiești spatele ca să duci piciorul mai sus. Mișcă doar din șold.",
+  "guideEzBarSkullCrusherStep1": "Întins pe bancă, ține bara EZ deasupra pieptului, cu brațele întinse.",
+  "@guideEzBarSkullCrusherStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideEzBarSkullCrusherStep2": "Îndoaie doar coatele și coboară bara spre frunte.",
+  "guideEzBarSkullCrusherStep3": "Întinde brațele la loc, cu coatele nemișcate.",
+  "guideEzBarSkullCrusherMistake": "lași coatele să se depărteze. Ține-le îndreptate în sus, la lățimea umerilor.",
+  "guideCableKneelingCrunchStep1": "Îngenunchează în fața scripetelui de sus și ține funia lângă cap.",
+  "@guideCableKneelingCrunchStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideCableKneelingCrunchStep2": "Rulează trunchiul în jos, adunând coastele spre bazin.",
+  "guideCableKneelingCrunchStep3": "Revino lent, fără să lași greutatea să te tragă.",
+  "guideCableKneelingCrunchMistake": "tragi cu brațele și te lași pe călcâie. Ține mâinile lângă cap și îndoaie doar spatele.",
+  "guideAbWheelRolloutKneelingStep1": "Îngenunchează și prinde roata sub umeri.",
+  "@guideAbWheelRolloutKneelingStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideAbWheelRolloutKneelingStep2": "Rulează roata în față doar cât poți ține spatele drept și abdomenul strâns.",
+  "guideAbWheelRolloutKneelingStep3": "Trage roata înapoi spre genunchi, din abdomen.",
+  "guideAbWheelRolloutKneelingMistake": "ți se lasă spatele jos spre sol. Mergi mai puțin în față.",
   "workoutClose": "Închide antrenamentul",
   "workoutProgress": "{session} · exercițiul {index} din {total}",
   "@workoutProgress": {
@@ -1647,7 +1797,7 @@
   "reminderChannelName": "Reminderul pentru poze",
   "reminderChannelDescription": "Dimineața, în ziua aleasă pentru poze",
   "comparatorTitle": "Înainte / după",
-  "communityInfo": "Detalii grup și setări locație",
+  "communityInfo": "Detalii grup",
   "communityZoneName": "{city} · {district}",
   "@communityZoneName": {
     "placeholders": {
@@ -1667,7 +1817,7 @@
       }
     }
   },
-  "communityApproximateNote": "Folosim doar zona aproximativă, niciodată locația exactă.",
+  "communityApproximateNote": "Grupul localității din profilul tău.",
   "communityModeratedStrong": "Grup moderat.",
   "communityModeratedText": "Ține apăsat un mesaj ca să-l raportezi.",
   "communityMessagePlaceholder": "Scrie un mesaj grupului…",
@@ -1727,6 +1877,193 @@
       }
     }
   },
+  "communitySendRateLimited": "Ai trimis multe mesaje în ultima oră. Poți scrie din nou de la {time}.",
+  "@communitySendRateLimited": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "communitySendLinks": "În primele 7 zile de la crearea contului, mesajele nu pot avea linkuri.",
+  "communitySendDuplicate": "Ai trimis deja același mesaj în ultimele 24 de ore.",
+  "communitySendNetwork": "Mesajul n-a plecat. Verifică internetul și încearcă din nou.",
+  "communitySendRejected": "Mesajul n-a putut fi trimis. Încearcă din nou.",
+  "communityHiddenPending": "Ascuns până la verificare",
+  "communityHiddenWhat": "Ce înseamnă?",
+  "communityHiddenTitle": "Mesaj ascuns",
+  "communityHiddenBody": "Un moderator verifică mesajul. Dacă respectă regulile, devine vizibil pentru toți.",
+  "groupRequestNoGroup": "Încă nu există un grup în {area}",
+  "@groupRequestNoGroup": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestLead": "Poți cere crearea lui. După aprobare, grupul primește automat trei subgrupuri:",
+  "groupRequestGeneral": "General",
+  "groupRequestModerator": "Vreau să fiu moderator local",
+  "groupRequestModeratorBody": "Vezi raportările din grup și poți ascunde mesaje care încalcă regulile. Poți renunța oricând.",
+  "groupRequestReview": "Un admin verifică cererea, de obicei în 1–2 zile. Te anunțăm în aplicație.",
+  "groupRequestOnePending": "Pentru o localitate poate exista o singură cerere în așteptare.",
+  "groupRequestSend": "Cere grupul {area}",
+  "@groupRequestSend": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestLocality": "{locality}, jud. {county}",
+  "@groupRequestLocality": {
+    "placeholders": {
+      "locality": {
+        "type": "String"
+      },
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestOtherTitle": "Grupul {area} e în curs de aprobare",
+  "@groupRequestOtherTitle": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestOtherLead": "Cineva din localitate l-a cerut deja. După aprobare, apare aici, cu trei subgrupuri:",
+  "groupRequestSentTitle": "Grupul {area}",
+  "@groupRequestSentTitle": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestInReview": "În verificare",
+  "groupRequestStepSent": "Cerere trimisă",
+  "groupRequestStepSentModerator": "{date} · cu tine ca moderator local",
+  "@groupRequestStepSentModerator": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestStepReview": "Verificare de către un admin",
+  "groupRequestStepReviewTime": "De obicei 1–2 zile",
+  "groupRequestStepGroup": "Grupul apare în aplicație",
+  "groupRequestWithdraw": "Retrage cererea",
+  "groupRequestAnswerLabel": "Cum arată răspunsul",
+  "groupRequestApproved": "Grupul {area} a fost aprobat",
+  "@groupRequestApproved": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestApprovedModerator": "Ești moderatorul local. Primul mesaj îl poți scrie tu.",
+  "groupRequestApprovedBody": "Primul mesaj îl poți scrie tu.",
+  "groupRequestRejected": "Cererea nu a fost aprobată",
+  "groupRequestRejectedReason": "Motiv: {reason}",
+  "@groupRequestRejectedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestRejectedExample": "Motivul îl scrie adminul care a verificat cererea.",
+  "groupRequestWithdrawTitle": "Retragi cererea?",
+  "groupRequestWithdrawBody": "Grupul {area} nu mai e cerut. Oricine din localitate îl poate cere din nou, inclusiv tu.",
+  "@groupRequestWithdrawBody": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestFailurePending": "Între timp, altcineva a cerut grupul.",
+  "groupRequestFailureExists": "Grupul există deja.",
+  "groupRequestFailureTooSoon": "Poți cere din nou grupul de pe {date}.",
+  "@groupRequestFailureTooSoon": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "groupRequestFailureLimit": "Ai trimis mai multe cereri azi. Încearcă din nou mâine.",
+  "groupRequestFailureNetwork": "Cererea n-a plecat. Verifică internetul și încearcă din nou.",
+  "groupRequestFailureRejected": "Cererea n-a putut fi trimisă. Încearcă din nou mai târziu.",
+  "groupRequestWithdrawFailed": "Cererea n-a putut fi retrasă. Verifică internetul și încearcă din nou.",
+  "moderationRow": "Moderare",
+  "moderationRowCount": "{count, plural, =0{Nimic de verificat} one{Un mesaj de verificat} few{{count} mesaje de verificat} other{{count} de mesaje de verificat}}",
+  "@moderationRowCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moderationTitle": "Moderare",
+  "moderationLead": "Mesajele raportate din grupurile {area}. Decizia ta se vede la toți membrii.",
+  "@moderationLead": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationOpen": "De verificat",
+  "moderationHidden": "Ascunse de moderare",
+  "moderationEmpty": "Nimic de verificat acum.",
+  "moderationHiddenEmpty": "Niciun mesaj ascuns de moderare.",
+  "moderationNote": "Nu vezi cine a raportat. Fiecare decizie se scrie în jurnal.",
+  "moderationStatusInReview": "În verificare",
+  "moderationStatusAutoHidden": "Ascuns automat",
+  "moderationStatusHidden": "Ascuns",
+  "moderationReports": "{count, plural, one{o raportare} few{{count} raportări} other{{count} de raportări}}",
+  "@moderationReports": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moderationFiltered": "cuvânt din listă",
+  "moderationAuthorDeleted": "Cont șters",
+  "moderationMeta": "{author} · {time} · {group}",
+  "@moderationMeta": {
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "moderationCaseTitle": "Mesaj raportat",
+  "moderationCaseHiddenTitle": "Mesaj ascuns",
+  "moderationCaseExplain": "„Ascunde” îl scoate din grup pentru toți. „Restabilește” îl face din nou vizibil și închide raportările.",
+  "moderationCaseAuthorDeleted": "Autorul și-a șters contul. La închiderea cazului, mesajul se șterge.",
+  "moderationHide": "Ascunde mesajul",
+  "moderationKeepHidden": "Păstrează ascuns",
+  "moderationRestore": "Restabilește",
+  "moderationDismiss": "Respinge raportarea",
+  "moderationHiddenDone": "Mesajul a fost ascuns.",
+  "moderationRestoredDone": "Mesajul a fost restabilit.",
+  "moderationFailureStale": "Între timp, cazul s-a schimbat. Lista s-a reîncărcat.",
+  "moderationFailureNotAllowed": "Nu mai ești moderator pentru această zonă.",
+  "moderationFailureNetwork": "Decizia n-a plecat. Verifică internetul și încearcă din nou.",
   "communityReportedAnnounce": "Mesajul a fost raportat și nu-ți mai apare.",
   "communityBlockedAnnounce": "L-ai blocat pe {name}.",
   "@communityBlockedAnnounce": {
@@ -1756,18 +2093,47 @@
   "communityResetTitle": "Setările comunității",
   "communityResetBody": "Setările comunității au fost resetate. Persoanele blocate anterior trebuie blocate din nou.",
   "communityResetOk": "Am înțeles",
-  "communityIntroLead": "Antrenează-te alături de oameni din zona ta: întrebări, sfaturi de la mentori și antrenamentele terminate.",
-  "communityPrivacyArea": "Folosim doar zona aproximativă (orașul și cartierul), niciodată locația exactă.",
-  "communityPrivacyCode": "Poziția devine pe loc un cod de zonă de circa 5 km. Coordonatele nu pleacă de pe telefon.",
+  "communityIntroLead": "Antrenează-te alături de oameni din localitatea ta: întrebări, sfaturi și antrenamentele terminate.",
+  "communityPrivacyArea": "Grupul e al localității din profil: comuna, orașul sau sectorul. Nu folosim locația telefonului.",
+  "communityPrivacyCode": "Ceilalți văd doar numele tău scurt și avatarul, niciodată emailul sau telefonul.",
   "communityPrivacyPhotos": "Pozele tale de progres nu apar niciodată în comunitate.",
-  "communityUseLocation": "Folosește locația aproximativă",
-  "communityChooseCity": "Aleg orașul",
-  "communityLocating": "Se caută zona…",
-  "communityLocationBlocked": "Locația e oprită pentru Forma. O poți porni din Setări sau poți alege orașul.",
-  "communityLocationServiceOff": "Localizarea telefonului e oprită. Pornește-o din setările telefonului sau alege orașul.",
-  "communityLocationFailed": "Nu am putut afla zona. Încearcă din nou sau alege orașul.",
-  "communityNoGroupHere": "Încă nu există un grup în zona ta. Alege cel mai apropiat oraș din listă.",
-  "communityCityPickerTitle": "Alege orașul",
+  "communityIntroGroup": "Grupul localității tale",
+  "communityMemberCount": "{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
+  "@communityMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityJoin": "Intră în grup",
+  "communityChangeLocality": "Schimbă localitatea",
+  "communityLoadFailed": "Nu am putut încărca grupul. Verifică internetul și încearcă din nou.",
+  "communitySuspendedLead": "Contul tău e suspendat în Comunitate până pe {date}.",
+  "@communitySuspendedLead": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "communitySuspendedPermanentLead": "Contul tău e suspendat definitiv în Comunitate.",
+  "communitySuspendedReason": "Motivul",
+  "communitySuspendedRest": "Planul, antrenamentele și progresul merg ca de obicei.",
+  "communityAnnouncementLabel": "Anunț de la echipa Forma",
+  "communityAnnouncementClose": "Ascunde anunțul",
+  "communityAnnouncementOk": "Am înțeles",
+  "communityLocalityRow": "Localitatea: {name}",
+  "@communityLocalityRow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communityChange": "Schimbă",
+  "communityGroupBeginners": "Începători",
+  "communityGroupHome": "Antrenament acasă",
   "communityRulesTitle": "Regulile grupului",
   "communityRuleRespect": "Fii respectuos: fără insulte, hărțuire sau discriminare.",
   "communityRuleNoSpam": "Fără reclame, spam sau vânzări.",
@@ -1778,13 +2144,8 @@
   "communityRulesAccept": "Accept regulile",
   "communityInfoTitle": "Grupul tău",
   "communityInfoZone": "Zona",
-  "communityZoneFromLocation": "Din locația aproximativă",
-  "communityZoneChosen": "Aleasă de tine",
-  "communityChangeZone": "Schimbă zona",
   "communityBlockedPeople": "Persoane blocate",
   "communityBlockedNone": "Nimeni",
-  "communityStopLocation": "Oprește locația",
-  "communityStopLocationDetail": "Zona se șterge de pe telefon. O poți alege din nou oricând.",
   "communityUnblock": "Deblochează",
   "communityUnblockName": "Deblochează pe {name}",
   "@communityUnblockName": {
@@ -1832,13 +2193,1380 @@
     }
   },
   "communityShareNone": "Termină un antrenament ca să-l poți partaja.",
-  "communityMemberCount": "{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
-  "@communityMemberCount": {
+  "communityYouInitials": "Tu",
+  "accountOptional": "· opțional",
+  "accountEmail": "Email",
+  "accountEmailPlaceholder": "nume@exemplu.ro",
+  "accountPassword": "Parolă",
+  "accountShowPassword": "Arată parola",
+  "accountHidePassword": "Ascunde parola",
+  "signUpTitle": "Creează-ți contul",
+  "signUpLead": "Îți păstrezi planul pe orice telefon și intri în comunitatea din zona ta.",
+  "signUpFirstName": "Prenume",
+  "signUpFirstNamePlaceholder": "Andrei",
+  "signUpLastName": "Nume",
+  "signUpLastNamePlaceholder": "Popescu",
+  "signUpCommunityName": "În comunitate apari ca „{name}”",
+  "@signUpCommunityName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "signUpPasswordPlaceholder": "Minimum 8 caractere",
+  "signUpPhone": "Telefon",
+  "signUpPhoneNote": "· opțional, pentru recuperarea contului",
+  "signUpPhonePrefix": "+40",
+  "signUpPhonePlaceholder": "7xx xxx xxx",
+  "signUpLocality": "Localitate",
+  "signUpLocalityPlaceholder": "Caută, ex. Cluj-Napoca",
+  "signUpLocalityHint": "Din lista oficială a localităților. Stabilește grupul tău din comunitate.",
+  "signUpContinue": "Continuă",
+  "signUpHaveAccount": "Ai deja cont?",
+  "signUpHaveAccountAction": "Intră",
+  "accountErrorFirstNameMissing": "Scrie-ți prenumele.",
+  "accountErrorNameInvalid": "Doar litere, spații, apostrof, punct și cratimă.",
+  "accountErrorNameTooLong": "Cel mult 40 de caractere.",
+  "accountErrorEmailMissing": "Scrie adresa de email.",
+  "accountErrorEmailInvalid": "Adresa de email nu pare corectă.",
+  "accountErrorPasswordMissing": "Scrie parola.",
+  "accountErrorPasswordShort": "Parola are nevoie de minimum 8 caractere.",
+  "accountErrorPhoneInvalid": "Scrie un număr românesc, ex. 722 123 456.",
+  "accountErrorLocalityMissing": "Alege localitatea din listă.",
+  "localityTitle": "Localitatea ta",
+  "localitySubtitle": "Din lista oficială a localităților. Stabilește grupul tău din comunitate.",
+  "localitySubtitleChange": "Stabilește grupul tău din Comunitate. Se poate schimba o dată la 30 de zile.",
+  "localityLockedUntil": "Poți schimba localitatea din nou de pe {date}.",
+  "@localityLockedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "localityChangeRule": "Localitatea se poate schimba o dată la 30 de zile, ca grupurile din Comunitate să rămână ale oamenilor din zonă.",
+  "localitySearchLabel": "Caută localitatea",
+  "localityTypeMore": "Scrie cel puțin 2 litere.",
+  "localityNone": "Nicio localitate găsită. Verifică numele sau caută comuna.",
+  "localityError": "Lista nu s-a încărcat. Verifică internetul și încearcă din nou.",
+  "localityUseLocation": "Folosește locația aproximativă",
+  "localityUseLocationDetail": "Găsim localitățile din apropiere, pe telefon",
+  "localityLocating": "Caut localitățile din apropiere…",
+  "localityLocationWhy": "Ca să-ți propunem localitățile din apropiere, folosim o dată locația aproximativă a telefonului.",
+  "localityLocationPrivacy": "Calculul se face pe telefon. Coordonatele nu pleacă de pe telefon: în cont ajunge doar localitatea pe care o alegi.",
+  "localityLocationNotNow": "Nu acum",
+  "localityNearby": "Lângă tine",
+  "localityLocationDenied": "Fără acces la locație. Caută localitatea după nume.",
+  "localityLocationBlocked": "Locația e oprită pentru Forma. O poți porni din Setări sau poți căuta după nume.",
+  "localityLocationServiceOff": "Localizarea telefonului e oprită. Pornește-o din setările telefonului sau caută după nume.",
+  "localityLocationFailed": "Nu am putut afla locația. Încearcă din nou sau caută după nume.",
+  "profileDataSources": "Surse de date",
+  "profileDataSourcesValue": "SIRUTA, Wikidata",
+  "dataSourcesTitle": "Surse de date",
+  "dataSourcesLead": "Forma folosește aceste date publice. Mulțumim celor care le întrețin.",
+  "dataSourcesLocalitiesLabel": "Lista localităților",
+  "dataSourcesSiruta": "INS, registrul SIRUTA 2025",
+  "dataSourcesCcBy": "Licența CC BY 4.0",
+  "dataSourcesLocalitiesUse": "Numele localităților, comunelor, orașelor și județelor, la alegerea localității.",
+  "dataSourcesCoordinatesLabel": "Coordonatele localităților",
+  "dataSourcesWikidata": "Wikidata",
+  "dataSourcesCc0": "Licența CC0 1.0 (domeniu public)",
+  "dataSourcesCoordinatesUse": "Folosite doar pe telefon, la „Folosește locația aproximativă”.",
+  "localityKindMunicipality": "Municipiu",
+  "localityKindTown": "Oraș",
+  "localityKindCommune": "Comună",
+  "localityOfMunicipality": "Municipiul {name}",
+  "@localityOfMunicipality": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityOfTown": "Orașul {name}",
+  "@localityOfTown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityOfCommune": "Comuna {name}",
+  "@localityOfCommune": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "localityDetail": "{area} · {county}",
+  "@localityDetail": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "consentsTitle": "Acordurile tale",
+  "consentsLead": "Alegi tu ce date păstrăm în cont. Le poți schimba oricând din Profil.",
+  "consentsTermsTitle": "Termeni și confidențialitate",
+  "consentsRequired": "OBLIGATORIU",
+  "consentsTermsText": "Accept {terms} și {privacy}.",
+  "@consentsTermsText": {
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "consentsTermsLink": "Termenii de utilizare",
+  "consentsPrivacyLink": "Politica de confidențialitate",
+  "consentsTermsSemantic": "Accept Termenii și Politica de confidențialitate",
+  "consentsHealthTitle": "Datele de sănătate în cont",
+  "consentsHealthBody": "Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.",
+  "consentsHealthPhotos": "Pozele de progres nu ajung niciodată pe server.",
+  "consentsHealthSemantic": "Sunt de acord ca datele de sănătate să fie salvate în cont",
+  "consentsOptional": "Opționale",
+  "consentsAnalyticsTitle": "Statistici anonime",
+  "consentsAnalyticsBody": "Statistici de folosire și rapoarte de erori, fără date personale. Ne ajută să vedem ce funcționează și ce se strică.",
+  "consentsMarketingTitle": "Noutăți prin notificări",
+  "consentsMarketingBody": "Funcții noi și provocări din comunitate.",
+  "consentsCreate": "Creează contul",
+  "consentsHintRequired": "Bifează Termenii și confidențialitatea ca să continui.",
+  "consentsHintSaved": "Salvăm data și versiunea fiecărui acord.",
+  "consentsDocumentsError": "Acordurile nu s-au încărcat. Verifică internetul și încearcă din nou.",
+  "accountRetry": "Încearcă din nou",
+  "confirmTitle": "Verifică-ți emailul",
+  "confirmBody": "Am trimis un link de confirmare la {email}. Deschide-l ca să-ți activezi contul.",
+  "@confirmBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmStep1": "Deschide emailul de la Forma.",
+  "confirmStep2": "Apasă „Confirmă contul”. Aplicația se deschide singură.",
+  "confirmStep3": "Nu-l găsești? Uită-te și în Spam sau Promoții.",
+  "confirmOffline": "Până confirmi, aplicația merge normal pe acest telefon.",
+  "confirmOpenEmail": "Deschide aplicația de email",
+  "confirmOpenEmailFailed": "Nu am găsit o aplicație de email pe telefon. Deschide emailul de pe alt dispozitiv.",
+  "confirmResend": "Retrimite emailul",
+  "confirmResendIn": "Retrimite emailul · {time}",
+  "@confirmResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmResent": "Ți-am trimis din nou emailul.",
+  "confirmWrongAddress": "Am greșit adresa",
+  "signInTitle": "Bine ai revenit",
+  "signInLead": "Intră în cont ca să-ți aduci planul, istoricul și grupul din comunitate.",
+  "signInPasswordPlaceholder": "Parola ta",
+  "signInForgot": "Ai uitat parola?",
+  "signInResetTitle": "Resetează parola",
+  "signInResetBody": "Îți trimitem un link pe email. Din motive de siguranță, linkul e valabil o oră.",
+  "signInResetSend": "Trimite linkul",
+  "signInResetSent": "Dacă există un cont cu {email}, linkul e pe drum. Verifică și Spam sau Promoții.",
+  "@signInResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "signInSubmit": "Intră",
+  "signInNoAccount": "Nu ai cont?",
+  "signInNoAccountAction": "Creează unul",
+  "newPasswordTitle": "Parolă nouă",
+  "newPasswordLead": "Alege o parolă nouă pentru contul tău.",
+  "newPasswordLabel": "Parola nouă",
+  "newPasswordSave": "Salvează parola",
+  "accountFailureInvalidCredentials": "Emailul sau parola nu se potrivesc.",
+  "accountFailureEmailNotConfirmed": "Confirmă-ți întâi emailul, din linkul primit când ți-ai creat contul.",
+  "accountFailureWeakPassword": "Parola e prea ușor de ghicit. Alege alta.",
+  "accountFailureRateLimited": "Prea multe încercări. Mai încearcă peste un minut.",
+  "accountFailureNetwork": "Nu ne putem conecta. Verifică internetul și încearcă din nou.",
+  "accountFailureRejected": "Serverul n-a acceptat datele. Verifică formularul și încearcă din nou.",
+  "accountFailureLinkExpired": "Linkul a expirat sau a fost deja folosit. Cere unul nou.",
+  "accountFailureAgeLocked": "Categoria de vârstă nu se mai poate schimba în sus.",
+  "accountFailureLocalityTooSoon": "Localitatea s-a schimbat de curând. O poți schimba din nou peste câteva zile.",
+  "accountFailureUnknown": "Ceva n-a mers. Încearcă din nou.",
+  "profileAccountCreate": "Creează-ți contul",
+  "profileAccountSignIn": "Intră în cont",
+  "profileAccountEmail": "Cont: {email}",
+  "@profileAccountEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSignOut": "Deconectează-te",
+  "profileChangeAvatar": "Schimbă avatarul",
+  "profileSubtitle": "{locality} · membru din {month}",
+  "@profileSubtitle": {
+    "placeholders": {
+      "locality": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCommunityNote": "În comunitate se văd doar avatarul, prenumele și inițiala.",
+  "profileGuestTitle": "Profil",
+  "profileGuestSubtitle": "Fără cont · totul rămâne pe acest telefon",
+  "profileGroupAccount": "Cont",
+  "profileGroupTraining": "Antrenament",
+  "profileGroupPrivacy": "Confidențialitate",
+  "profilePersonalData": "Date personale",
+  "profileLocality": "Localitate",
+  "profileAvatar": "Avatar",
+  "profileEquipment": "Profil echipament",
+  "profileCalendar": "Calendar",
+  "profileCalendarOn": "Pornit · {time}",
+  "@profileCalendarOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCalendarOff": "Oprit",
+  "profilePhotos": "Pozele de progres",
+  "profilePhotosValue": "{day}, la {weeks} săpt.",
+  "@profilePhotosValue": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "weeks": {
+        "type": "String"
+      }
+    }
+  },
+  "profilePhotosOff": "Reminder oprit",
+  "profileConsents": "Acorduri",
+  "profileConsentsValue": "{active} din {total} active",
+  "@profileConsentsValue": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCorrectAgeValue": "o singură dată",
+  "profileLoadFailed": "Profilul nu s-a încărcat. Verifică internetul și încearcă din nou.",
+  "profileDeleteAccount": "Șterge contul",
+  "deleteAccountCalendarNote": "Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar, ca să ștergem evenimentele Forma.",
+  "deleteAccountCancel": "Renunță",
+  "avatarTitle": "Avatarul tău",
+  "avatarPreviewLabel": "Avatarul ales",
+  "avatarLead": "Așa apari în comunitate, lângă mesajele tale.",
+  "avatarPick": "Alege unul",
+  "avatarGroupLabel": "Avatare",
+  "avatarNote": "Poza reală de profil va veni într-o versiune viitoare. Pozele de progres nu pot fi folosite ca avatar.",
+  "avatarSave": "Salvează avatarul",
+  "avatarSilhouette": "Siluetă, {hair}, fundal {background}",
+  "@avatarSilhouette": {
+    "placeholders": {
+      "hair": {
+        "type": "String"
+      },
+      "background": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarInitials": "Inițiale pe fundal {background}",
+  "@avatarInitials": {
+    "placeholders": {
+      "background": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarHairShort": "păr scurt",
+  "avatarHairLong": "păr lung",
+  "avatarHairBun": "coc",
+  "avatarHairCurly": "păr creț",
+  "avatarHairSidePart": "cărare laterală",
+  "avatarHairNone": "fără păr",
+  "avatarBgLime": "lime",
+  "avatarBgInk": "negru",
+  "avatarBgViolet": "mov",
+  "avatarBgBlue": "albastru",
+  "avatarBgCoral": "coral",
+  "avatarBgGrey": "gri",
+  "avatarBgPink": "roz",
+  "personalTitle": "Date personale",
+  "personalLead": "Numele apar în comunitate ca prenume și inițială. Telefonul e doar pentru recuperarea contului.",
+  "personalEmailNote": "Emailul contului nu se poate schimba încă din aplicație.",
+  "personalSave": "Salvează",
+  "consentsManageSave": "Salvează acordurile",
+  "consentsTermsAccepted": "Acceptate la crearea contului. Le retragi doar ștergând contul.",
+  "consentsHealthOffNote": "Fără acord, datele de sănătate rămân doar pe acest telefon.",
+  "sessionOptionsMeta": "{day} · {length}",
+  "@sessionOptionsMeta": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionMoveTitle": "Mută pe altă zi",
+  "sessionMoveSubtitle": "Alegi o zi liberă din săptămâna asta.",
+  "sessionSkipTitle": "Sari peste",
+  "sessionSkipMovesTo": "{session} trece pe {day}. Seria și progresia nu se pierd.",
+  "@sessionSkipMovesTo": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSkipDropped": "{session} nu mai încape săptămâna asta. Seria și progresia nu se pierd.",
+  "@sessionSkipDropped": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStreakNote": "Seria ta: {streak}. O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.",
+  "@sessionStreakNote": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPauseNote": "O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.",
+  "sessionPauseUsedNote": "Seria ta: {streak}. Pauza e folosită; următoarea e disponibilă din {date}.",
+  "@sessionPauseUsedNote": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionExtraPrompt": "Ai chef de încă o sesiune într-o zi liberă?",
+  "todayOptionsLink": "Mută sau sari peste",
+  "todayPauseUsed": "Pauză folosită · următoarea disponibilă din {date}",
+  "@todayPauseUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "todayDaySkipped": "{day}, sărit",
+  "@todayDaySkipped": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekMoved": "Săptămâna asta: mutat pe {day}",
+  "@planWeekMoved": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "planWeekSkipped": "Săptămâna asta: sărit",
+  "moveHeader": "Mută antrenamentul",
+  "moveTitle": "Când îl faci?",
+  "moveSubtitleToday": "{session}, {length}. Poți alege azi sau o zi liberă de până duminică.",
+  "@moveSubtitleToday": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "moveSubtitle": "{session}, {length}. Poți alege o zi liberă de azi până duminică.",
+  "@moveSubtitle": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "moveDaysLabel": "Zile disponibile",
+  "moveRecommended": "Recomandat",
+  "moveDayToday": "Azi, {date}",
+  "@moveDayToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePlannedDay": "Ziua planificată",
+  "moveNoWorkoutDay": "Zi fără antrenament",
+  "moveFreeAt": "liber la {time}",
+  "@moveFreeAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "moveFreeAllDay": "liber toată ziua",
+  "moveFreeWholeMorning": "liber toată dimineața",
+  "moveFreeWholeAfternoon": "liber toată după-amiaza",
+  "moveFreeWholeEvening": "liber toată seara",
+  "moveFreeMorning": "liber dimineața",
+  "moveFreeAfternoon": "liber după-amiaza",
+  "moveFreeEvening": "liber seara",
+  "moveBusy": "ocupat {range}",
+  "@moveBusy": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "moveStatusPair": "{first} · {second}",
+  "@moveStatusPair": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "moveCalendarNote": "Din calendarul tău citim doar orele ocupate, fără titluri. Nimic nu pleacă de pe telefon.",
+  "moveStaysToday": "Rămâne azi",
+  "moveStaysOn": "Rămâne {day}",
+  "@moveStaysOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveTo": "Mută pe {day}",
+  "@moveTo": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveUnchanged": "Programul rămâne neschimbat.",
+  "movePreview": "După mutare: {session} {day}, apoi {next} {nextDay}.",
+  "@movePreview": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      },
+      "nextDay": {
+        "type": "String"
+      }
+    }
+  },
+  "movePreviewLast": "După mutare: {session} {day}.",
+  "@movePreviewLast": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveCalendarUpdates": "Evenimentul din calendar se actualizează.",
+  "extraMeta": "{date} · {length} · {profile}",
+  "@extraMeta": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      },
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "extraTitleFullBody": "Corp întreg",
+  "extraTitleRecovery": "Mobilitate și cardio ușor",
+  "listAnd": "{first} și {second}",
+  "@listAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhyTitle": "De ce acest antrenament",
+  "extraWhyFullBody": "N-ai lucrat în ultimele 3 zile, așa că azi lucrezi tot corpul.",
+  "extraWhyRecovery": "Toate grupele mari au lucrat mult în ultimele zile. Azi te ajută mai mult mobilitatea și puțin cardio ușor.",
+  "extraWhyRecent": "Ai lucrat {worked}. Azi: {focus}.",
+  "@extraWhyRecent": {
+    "placeholders": {
+      "worked": {
+        "type": "String"
+      },
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhyRested": "Azi lucrezi grupele cele mai odihnite: {focus}.",
+  "@extraWhyRested": {
+    "placeholders": {
+      "focus": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWorkedOn": "{groups} {when}",
+  "@extraWorkedOn": {
+    "placeholders": {
+      "groups": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "extraWhenToday": "azi",
+  "extraWhenYesterday": "ieri",
+  "extraWhenTwoDaysAgo": "alaltăieri",
+  "muscleGroupTheLegs": "picioarele",
+  "muscleGroupTheBack": "spatele",
+  "muscleGroupTheChest": "pieptul",
+  "muscleGroupTheShoulders": "umerii",
+  "muscleGroupTheArms": "brațele",
+  "muscleGroupTheAbs": "abdomenul",
+  "extraMusclesTitle": "Mușchii tăi, din ultimele 3 zile",
+  "extraRested": "odihnit",
+  "extraPartial": "parțial",
+  "extraTired": "obosit",
+  "extraTiredWhen": "obosit · {when}",
+  "@extraTiredWhen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "extraMuscleLabel": "{group}: {state}",
+  "@extraMuscleLabel": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "extraCardio": "Cardio ușor · {minutes}",
+  "@extraCardio": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "extraCardioBike": "Pe bicicletă, în ritm de conversație",
+  "extraCardioWalk": "Mers alert, în ritm de conversație",
+  "extraSecondDay": "E a doua zi la rând de antrenament. Dacă mâine vrei încă una, îți recomandăm o zi de pauză.",
+  "extraThirdDay": "E a treia zi la rând de antrenament. Îți recomandăm o zi de pauză; dacă totuși vrei, mergi mai ușor.",
+  "extraOverWeekly": "Ai deja {count} antrenamente săptămâna asta. Corpul se reface și crește în zilele de pauză.",
+  "@extraOverWeekly": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "extraScheduleUnchanged": "Programul planificat nu se schimbă.",
+  "extraOtherVariant": "Altă variantă",
+  "extraStart": "Începe",
+  "calendarSettingsTitle": "Calendar",
+  "calendarSyncTitle": "Antrenamentele în calendar",
+  "calendarSyncSubtitle": "Următoarele 4 săptămâni, actualizate automat",
+  "calendarWhich": "În ce calendar",
+  "calendarOnThisPhone": "Pe acest telefon",
+  "calendarTime": "Ora antrenamentului",
+  "calendarEarlier": "Mai devreme",
+  "calendarLater": "Mai târziu",
+  "calendarDuration": "Durata",
+  "calendarFromPlan": "din planul tău",
+  "calendarSuggestTitle": "Sugerează zile libere",
+  "calendarSuggestSubtitle": "Citim doar orele ocupate, fără titluri, ca să-ți propunem zile la „Mută”.",
+  "calendarPreviewTitle": "Așa apare în calendar",
+  "calendarPreviewWhen": "{date} · {start}–{end}",
+  "@calendarPreviewWhen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPreviewNote": "Fără exerciții, greutăți sau alte detalii de sănătate în titlu. Nimic din calendar nu pleacă de pe telefon.",
+  "calendarStop": "Oprește și șterge evenimentele Forma",
+  "calendarNoAccess": "Forma nu are acces la calendar. Evenimentele puse deja rămân cum erau.",
+  "calendarWriteOnly": "Forma poate doar să adauge evenimente. Ca să le poată muta și șterge, dă-i acces complet la calendar din Setări.",
+  "calendarOpenSettings": "Deschide Setările",
+  "calendarMissing": "Calendarul ales nu mai există pe telefon. Alege altul.",
+  "calendarReadOnly": "În calendarul ales nu se poate scrie. Alege altul.",
+  "calendarFailed": "Calendarul nu a putut fi actualizat. Încercăm din nou la următoarea schimbare.",
+  "calendarNoCalendars": "Pe telefon nu e niciun calendar în care să putem adăuga evenimente.",
+  "calendarPermissionWeek": "Săpt. {week}",
+  "@calendarPermissionWeek": {
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPermissionTitle": "Antrenamentele, în calendarul tău",
+  "calendarPermissionAdd": "Adăugăm doar antrenamentele planificate, cu titlul {title}.",
+  "@calendarPermissionAdd": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarPermissionUpdate": "Le mutăm când muți o zi și le ștergem dacă oprești sincronizarea. Nu atingem alte evenimente.",
+  "calendarPermissionRead": "Nu citim titlurile altor evenimente. Doar dacă vrei, folosim orele ocupate ca să-ți sugerăm zile libere.",
+  "calendarPermissionNote": "Telefonul îți va cere acces la calendar. Îl poți retrage oricând din Setări.",
+  "calendarPermissionLater": "Nu acum",
+  "profileHealthData": "Datele de antrenament",
+  "profileHealthSynced": "Copie în cont",
+  "profileHealthLocal": "Doar pe telefon",
+  "profileHealthSyncing": "Se sincronizează…",
+  "profileHealthFailed": "Nesincronizate încă",
+  "consentsHealthWithdrawNote": "Când salvezi, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.",
+  "profileHealthOtherAccount": "Legate de alt cont",
+  "localDataSignOutTitle": "Ștergi datele de antrenament de pe acest telefon?",
+  "localDataSignOutBody": "Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.",
+  "localDataSwitchTitle": "Ștergi datele de pe acest telefon?",
+  "localDataSwitchBody": "Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.",
+  "localDataWorkouts": "Antrenamente",
+  "localDataPhotos": "Poze de progres",
+  "localDataUnknownCount": "—",
+  "localDataPhotosNote": "Pozele de progres nu sunt în cont: după ștergere nu mai pot fi recuperate.",
+  "localDataAccountCopyNote": "Ce e sincronizat rămâne în cont și revine când intri din nou.",
+  "localDataNoCopyNote": "Fără acordul pentru datele de sănătate, nimic nu e în cont: ștergerea e definitivă.",
+  "localDataOldAccountNote": "Ce era sincronizat rămâne în contul vechi.",
+  "localDataKeep": "Păstrează",
+  "localDataDelete": "Șterge de pe telefon",
+  "localDataSwitchConfirm": "Șterge și folosește contul nou",
+  "localDataBack": "Înapoi",
+  "accountSwitchEyebrow": "ALT CONT PE ACEST TELEFON",
+  "accountSwitchTitle": "Datele de aici sunt ale altui cont",
+  "accountSwitchLead": "Ai intrat ca {email}. Planul, antrenamentele și pozele de pe acest telefon sunt ale altui cont Forma, iar datele a două conturi nu se amestecă.",
+  "@accountSwitchLead": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSwitchOnPhone": "Pe acest telefon",
+  "accountSwitchUseNew": "Folosește contul nou",
+  "accountSwitchUseNewNote": "Datele de pe telefon se șterg, apoi vin cele ale contului nou.",
+  "accountSwitchCancel": "Renunță",
+  "accountSwitchCancelNote": "Ieși din contul nou. Datele de pe telefon rămân cum sunt.",
+  "accountSwitchFailed": "Nu am putut șterge toate datele. Încearcă din nou.",
+  "welcomeCreateAccount": "Creează cont",
+  "welcomeWithoutAccount": "Continuă fără cont",
+  "confirmContinuePlan": "Continuă cu planul",
+  "confirmEmailBanner": "Confirmă-ți emailul",
+  "confirmEmailBannerDetail": "Sincronizarea pornește după confirmare.",
+  "communityAccountLead": "Grupurile sunt doar pentru membrii cu cont, ca să știm cine scrie. Planul și antrenamentele merg la fel și fără cont.",
+  "communityAccountPendingLead": "Confirmă-ți emailul ca să intri în comunitate. Linkul e în emailul trimis la {email}.",
+  "@communityAccountPendingLead": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmExpiredBanner": "Linkul de confirmare a expirat",
+  "confirmExpiredBannerDetail": "Creează contul din nou. Planul rămâne pe telefon.",
+  "confirmExpiredTitle": "Linkul a expirat",
+  "confirmExpiredBody": "Contul pentru {email} nu a fost confirmat în 7 zile, așa că l-am șters. Planul și antrenamentele de pe acest telefon rămân.",
+  "@confirmExpiredBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmExpiredNote": "Creează contul din nou, cu aceeași adresă sau cu alta.",
+  "confirmExpiredRecreate": "Creează contul din nou",
+  "confirmExpiredLater": "Nu acum",
+  "confirmLinkFailed": "Linkul a expirat sau a fost deja folosit. Cere altul cu „Retrimite emailul”.",
+  "communityAccountExpiredLead": "Linkul de confirmare trimis la {email} a expirat, iar contul a fost șters. Creează-l din nou ca să intri în comunitate.",
+  "@communityAccountExpiredLead": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccountScreenTitle": "Șterge contul",
+  "deleteAccountLead": "Ștergerea e definitivă: contul nu mai poate fi recuperat.",
+  "deleteAccountDeletedLabel": "Se șterge",
+  "deleteAccountDeletedAccount": "Contul: emailul, parola și acordurile date",
+  "deleteAccountDeletedProfile": "Profilul: numele, telefonul, localitatea și avatarul",
+  "deleteAccountDeletedHealth": "Planul, programul și istoricul antrenamentelor din cont",
+  "deleteAccountDeletedMessages": "Mesajele tale din Comunitate",
+  "deleteAccountKeptLabel": "Ce rămâne",
+  "deleteAccountKeptReported": "Mesajele raportate, aflate în moderare: le păstrăm cel mult 90 de zile, doar pentru moderare, apoi se șterg automat.",
+  "deleteAccountKeptLog": "În jurnalul de administrare rămâne doar faptul că un cont a fost șters și când, fără date despre tine.",
+  "deleteAccountPhoneLabel": "Pe acest telefon",
+  "deleteAccountWipe": "Șterge și datele de pe acest telefon",
+  "deleteAccountWipeBody": "Planul, programul, antrenamentele și pozele de progres.",
+  "deleteAccountKeepNote": "Dacă nu bifezi, datele rămân pe telefon: le poți folosi fără cont sau într-un cont nou.",
+  "deleteAccountCalendarOn": "Sincronizarea cu calendarul e pornită: ștergem și evenimentele Forma din calendar.",
+  "deleteAccountConfirmLabel": "Confirmare",
+  "deleteAccountWordField": "Scrie ȘTERGE ca să confirmi",
+  "deleteAccountWord": "ȘTERGE",
+  "deleteAccountUsePassword": "Confirm cu parola",
+  "deleteAccountUseWord": "Confirm cu ȘTERGE",
+  "deleteAccountPasswordField": "Parola contului",
+  "deleteAccountWrongPassword": "Parola nu e corectă. Contul nu s-a șters.",
+  "deleteAccountNotDeleted": "Contul nu s-a șters, iar datele de pe telefon au rămas.",
+  "deleteAccountButton": "Șterge contul definitiv",
+  "deleteAccountBusy": "Se șterge contul…",
+  "deleteAccountDoneTitle": "Contul a fost șters",
+  "deleteAccountCalendarFailed": "Evenimentele Forma nu s-au putut șterge din calendar. Șterge-le din aplicația Calendar.",
+  "deleteAccountLocalFailed": "Unele date de pe telefon nu s-au putut șterge. Ca să le ștergi, dezinstalează aplicația.",
+  "deleteAccountDoneOk": "Am înțeles",
+  "profileExportData": "Exportă datele mele",
+  "profileExportDataValue": "Fișier JSON",
+  "exportTitle": "Exportă datele mele",
+  "exportLead": "Un fișier JSON cu datele tale din cont și de pe acest telefon. Îl poți deschide cu orice editor de text.",
+  "exportAccountLabel": "Din cont",
+  "exportAccountProfile": "Profilul: numele, emailul, telefonul, localitatea, avatarul și data înscrierii",
+  "exportAccountConsents": "Jurnalul acordurilor: ce ai acceptat sau retras, cu versiunea documentului și data",
+  "exportAccountHealth": "Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate",
+  "exportPhoneLabel": "De pe acest telefon",
+  "exportPhoneData": "Planul, programul și istoricul antrenamentelor",
+  "exportPhotosNote": "Pozele de progres nu sunt în cont, deci nu intră în fișier.",
+  "exportPersonalNote": "Fișierul conține date personale: păstrează-l într-un loc sigur și trimite-l doar cui ai încredere.",
+  "exportDownload": "Descarcă fișierul",
+  "exportBusy": "Se pregătește fișierul…",
+  "exportSaved": "Am salvat {fileName}.",
+  "@exportSaved": {
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "exportNotCreated": "Fișierul nu s-a creat.",
+  "exportSaveFailed": "Fișierul nu s-a putut salva. Încearcă din nou.",
+  "deleteAccountExportFirst": "Exportă-ți întâi datele",
+  "adminWindowTitle": "Forma · Administrare",
+  "adminTitle": "Administrare",
+  "adminNotConfigured": "Panoul nu are configurarea serverului. Pornește-l cu --dart-define-from-file=env/dev.json (vezi README, „Panoul de administrare, local”).",
+  "adminLoading": "Se încarcă…",
+  "adminSignInTitle": "Intră în panou",
+  "adminSignInLead": "Doar pentru administratori. După parolă, panoul cere codul din aplicația de autentificare.",
+  "adminEmail": "Email",
+  "adminPassword": "Parola",
+  "adminSignIn": "Intră",
+  "adminSignInMissing": "Scrie emailul și parola.",
+  "adminSignInFailed": "Emailul sau parola nu sunt corecte.",
+  "adminSignInNote": "Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.",
+  "adminRateLimited": "Prea multe încercări. Așteaptă câteva minute.",
+  "adminVerifyTitle": "Codul de verificare",
+  "adminVerifyLead": "Scrie codul de 6 cifre din aplicația de autentificare.",
+  "adminCodeLabel": "Codul de 6 cifre",
+  "adminCodeInvalid": "Codul are 6 cifre.",
+  "adminCodeFailed": "Codul nu e corect sau a expirat. Scrie codul nou din aplicație.",
+  "adminConfirm": "Confirmă",
+  "adminSignOut": "Ieși",
+  "adminEnrollTitle": "Autentificarea în doi pași",
+  "adminEnrollLead": "Panoul cere un cod dintr-o aplicație de autentificare (de exemplu Google Authenticator, Aegis sau 1Password). Fără el, panoul nu arată nimic.",
+  "adminEnrollStepKey": "1. Adaugă un cont nou în aplicație, cu această cheie:",
+  "adminEnrollKeyLabel": "Cheia: {key}",
+  "@adminEnrollKeyLabel": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEnrollCopy": "Copiază cheia",
+  "adminEnrollCopied": "Copiată",
+  "adminEnrollCopyLink": "Copiază linkul",
+  "adminEnrollType": "Tip: bazat pe timp (TOTP), 6 cifre.",
+  "adminEnrollLink": "Sau, dacă aplicația acceptă linkuri:",
+  "adminEnrollStepCode": "2. Scrie primul cod afișat de aplicație:",
+  "adminNoAccessTitle": "Contul nu are acces",
+  "adminNoAccessLead": "Panoul e doar pentru administratori. Rolul se dă doar din consola serverului, nu din aplicație.",
+  "adminSearchLabel": "Caută utilizatori",
+  "adminSearchPlaceholder": "Caută utilizatori (prenume sau email exact)",
+  "adminUserChip": "{name} · Admin",
+  "@adminUserChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMfaActive": "2FA ACTIV",
+  "adminNavLabel": "Secțiuni",
+  "adminNavCount": "{label}, {count}",
+  "@adminNavCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminNavRequests": "Cereri de grupuri",
+  "adminNavReports": "Raportări",
+  "adminNavUsers": "Utilizatori și suspendări",
+  "adminNavAnnouncements": "Anunțuri pe zone",
+  "adminNavModerators": "Moderatori locali",
+  "adminNavAudit": "Jurnalul acțiunilor",
+  "adminNavVersion": "Aplicație · versiune minimă",
+  "adminAuditNote": "Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.",
+  "adminRequestsLead": "O cerere pe localitate. La aprobare se creează automat General, Începători și Antrenament acasă.",
+  "adminStatPending": "în așteptare",
+  "adminStatApproved": "aprobate în {month}",
+  "@adminStatApproved": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatRejected": "respinse",
+  "adminRequestsEmpty": "Nicio cerere în așteptare.",
+  "adminColLocality": "Localitate",
+  "adminColCounty": "Județ",
+  "adminColRequestedBy": "Cerut de",
+  "adminColDate": "Data",
+  "adminColModerator": "Moderator local",
+  "adminColActions": "Acțiuni",
+  "adminColMessage": "Mesaj",
+  "adminColGroup": "Grup",
+  "adminColReason": "Motiv",
+  "adminColReports": "Raportări",
+  "adminColStatus": "Stare",
+  "adminAccountSince": "cont din {month}",
+  "@adminAccountSince": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "adminYes": "Da",
+  "adminNo": "Nu",
+  "adminApprove": "Aprobă",
+  "adminReject": "Respinge",
+  "adminRejectEllipsis": "Respinge…",
+  "adminActionFor": "{action}: {target}",
+  "@adminActionFor": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRejectTitle": "Respinge cererea pentru {area}",
+  "@adminRejectTitle": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRejectLead": "Motivul îl vede cel care a cerut grupul, în aplicație.",
+  "adminRejectReason": "Motivul",
+  "adminRecentReports": "Raportări recente",
+  "adminReportsNote": "Mesajele cu 3 raportări se ascund automat până la verificare. Se păstrează maximum 90 de zile.",
+  "adminAllReports": "Vezi toate raportările ({count})",
+  "@adminAllReports": {
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "communityYouInitials": "Tu"
+  "adminReportsOpen": "De verificat",
+  "adminReportsHidden": "Ascunse de moderare",
+  "adminReportsEmpty": "Nicio raportare.",
+  "adminReportWorkout": "Antrenament: {title}",
+  "@adminReportWorkout": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adminReportGroup": "{area} · {group}",
+  "@adminReportGroup": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "adminGroupGeneral": "General",
+  "adminToday": "azi, {time}",
+  "@adminToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminYesterday": "ieri, {time}",
+  "@adminYesterday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatusAutoHidden": "Ascuns automat",
+  "adminStatusInReview": "În verificare",
+  "adminStatusHidden": "Ascuns",
+  "adminHide": "Ascunde",
+  "adminDismissReport": "Respinge raportul",
+  "adminSuspendAuthor": "Suspendă autorul…",
+  "adminSuspendTitle": "Suspendă pe {name}",
+  "@adminSuspendTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuspendLead": "Contul nu mai are acces la Comunitate (nu citește, nu scrie, nu raportează). Planul și antrenamentele merg mai departe.",
+  "adminSuspendLength": "Durata",
+  "adminSuspendDay": "O zi",
+  "adminSuspendWeek": "7 zile",
+  "adminSuspendMonth": "30 de zile",
+  "adminSuspendPermanent": "Definitiv",
+  "adminSuspendReason": "Motivul",
+  "adminSuspendReasonHint": "Îl vede omul suspendat, în aplicație. Cel mult 300 de caractere.",
+  "adminSuspend": "Suspendă",
+  "adminFailureNotAdmin": "Contul nu mai are rolul de admin.",
+  "adminFailureMfa": "Sesiunea cere din nou codul de verificare.",
+  "adminFailureStale": "Între timp s-a schimbat ceva (poate a decis alt admin). Lista s-a actualizat.",
+  "adminFailureReasonRequired": "Scrie motivul.",
+  "adminFailureReasonTooLong": "Motivul are cel mult 300 de caractere.",
+  "adminFailureInvalidUntil": "Data de final trebuie să fie în viitor.",
+  "adminFailureSuspendSelf": "Nu te poți suspenda pe tine.",
+  "adminFailureSuspendAdmin": "Un admin nu poate fi suspendat din panou.",
+  "adminFailureAlreadySuspended": "Contul are deja o suspendare activă.",
+  "adminFailureNoSuspension": "Contul nu are o suspendare activă.",
+  "adminFailureUserNotFound": "Contul nu mai există.",
+  "adminFailureQueryTooShort": "Scrie cel puțin 2 litere.",
+  "adminFailureTitleRequired": "Scrie titlul.",
+  "adminFailureTitleTooLong": "Titlul are cel mult 80 de caractere.",
+  "adminFailureBodyRequired": "Scrie textul anunțului.",
+  "adminFailureBodyTooLong": "Textul are cel mult 500 de caractere.",
+  "adminFailureAreaNotFound": "Zona nu există.",
+  "adminFailureAnnouncementEnded": "Anunțul e deja oprit.",
+  "adminFailureInvalidVersion": "Versiunea are forma 1.3.0 (trei numere).",
+  "adminFailureModeratorAdult": "Moderatorii locali au cel puțin 18 ani.",
+  "adminFailureModeratorArea": "Moderatorul local trebuie să locuiască în zona lui.",
+  "adminFailureGroupMissing": "Zona nu are încă grupuri.",
+  "adminFailureAlreadyModerator": "E deja moderator local în această zonă.",
+  "adminFailureNetwork": "Serverul nu răspunde. Verifică internetul și încearcă din nou.",
+  "adminNone": "—",
+  "adminSearchAction": "Caută",
+  "adminSearchEmpty": "Niciun rezultat.",
+  "adminChange": "Schimbă",
+  "adminClose": "Închide",
+  "adminColName": "Nume",
+  "adminColArea": "Zona",
+  "adminColAge": "Vârsta",
+  "adminColStart": "Început",
+  "adminColEnd": "Sfârșit",
+  "adminColBy": "Dată de",
+  "adminColAnnouncement": "Anunț",
+  "adminColPeriod": "Perioada",
+  "adminColSince": "Din",
+  "adminColWhen": "Când",
+  "adminColWho": "Cine",
+  "adminColAction": "Acțiunea",
+  "adminColTarget": "Cui",
+  "adminColDetails": "Detalii",
+  "adminPlace": "{locality}, {county}",
+  "@adminPlace": {
+    "placeholders": {
+      "locality": {
+        "type": "String"
+      },
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUsersLead": "Caută după prenume („Andrei”, „Andrei P”) sau după emailul scris exact. Rezultatele nu arată emailul sau telefonul.",
+  "adminUsersPrompt": "Scrie un prenume sau un email și apasă „Caută”.",
+  "adminUsersEmpty": "Niciun cont găsit.",
+  "adminAgeUnder16": "sub 16",
+  "adminAgeTeen": "16–17",
+  "adminAgeAdult": "18+",
+  "adminTagAdmin": "Admin",
+  "adminTagModerator": "Moderator local",
+  "adminTagSuspended": "Suspendat",
+  "adminTagActive": "Activ",
+  "adminSuspendedUntil": "până la {date}",
+  "@adminSuspendedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuspendedPermanent": "definitiv",
+  "adminModeratorIn": "moderator în {areas}",
+  "@adminModeratorIn": {
+    "placeholders": {
+      "areas": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistory": "Istoric",
+  "adminSuspendEllipsis": "Suspendă…",
+  "adminLiftEllipsis": "Ridică suspendarea…",
+  "adminLift": "Ridică suspendarea",
+  "adminLiftTitle": "Ridică suspendarea pentru {name}",
+  "@adminLiftTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminLiftLead": "Contul primește înapoi accesul la Comunitate. Motivul rămâne în jurnal.",
+  "adminGrantEllipsis": "Moderator local…",
+  "adminHistoryTitle": "Suspendările lui {name}",
+  "@adminHistoryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminHistoryEmpty": "Nicio suspendare.",
+  "adminSuspensionPermanent": "definitivă",
+  "adminSuspensionActive": "Activă",
+  "adminSuspensionLifted": "Ridicată",
+  "adminSuspensionEnded": "Încheiată",
+  "adminSuspensionLiftedDetail": "pe {date}: {reason}",
+  "@adminSuspensionLiftedDetail": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminAnnouncementsLead": "Apar sus în chatul Comunității, pentru membrii zonei, până la final sau până le oprești. Fiecare om poate închide anunțul la el.",
+  "adminNewAnnouncement": "Anunț nou…",
+  "adminAnnouncementsEmpty": "Niciun anunț.",
+  "adminAllAreas": "Toate zonele",
+  "adminPeriodRange": "{start} – {end}",
+  "@adminPeriodRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "adminPeriodOpen": "din {start}, până la oprire",
+  "@adminPeriodOpen": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatusActive": "Activ",
+  "adminStatusEnded": "Oprit",
+  "adminEnd": "Oprește",
+  "adminEndTitle": "Oprești anunțul „{title}”?",
+  "@adminEndTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEndLead": "Dispare din chat pentru toți membrii zonei. Rămâne în listă și în jurnal.",
+  "adminAnnouncementDialogTitle": "Anunț nou",
+  "adminAnnouncementArea": "Zona",
+  "adminAnnouncementOneArea": "O zonă",
+  "adminAnnouncementTitleLabel": "Titlul",
+  "adminAnnouncementBodyLabel": "Textul",
+  "adminAnnouncementBodyHint": "Cel mult 500 de caractere. Apare întreg când omul apasă pe anunț.",
+  "adminAnnouncementLength": "Cât timp",
+  "adminAnnouncementOpen": "Până la oprire",
+  "adminPublish": "Publică",
+  "adminAreaSearchLabel": "Caută localitatea sau sectorul",
+  "adminAreaRequired": "Alege zona.",
+  "adminAreaNoGroups": "fără grupuri încă",
+  "adminAreaOption": "{name}, {county}",
+  "@adminAreaOption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "adminModeratorsLead": "Moderează doar grupurile din zona lor: ascund și restabilesc mesajele raportate. Sunt adulți și locuiesc în zonă; dacă nu mai e așa, rolul nu se mai aplică.",
+  "adminAddModerator": "Adaugă moderator…",
+  "adminModeratorsEmpty": "Niciun moderator local.",
+  "adminModeratorInactive": "Inactiv",
+  "adminModeratorInactiveNote": "nu mai îndeplinește condițiile",
+  "adminRevoke": "Retrage rolul",
+  "adminRevokeTitle": "Retragi rolul lui {name} în {area}?",
+  "@adminRevokeTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRevokeLead": "Nu mai poate ascunde sau restabili mesaje în zona aceasta. Rămâne membru al grupurilor.",
+  "adminGrantTitle": "Moderator local nou",
+  "adminGrantTitleFor": "{name}: moderator local",
+  "@adminGrantTitleFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminGrantLead": "Trebuie să aibă cel puțin 18 ani și să locuiască în zonă; zona trebuie să aibă deja grupuri.",
+  "adminUserSearchLabel": "Caută contul (prenume sau email exact)",
+  "adminUserRequired": "Alege contul.",
+  "adminGrant": "Dă rolul",
+  "adminAuditLead": "Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.",
+  "adminAuditEmpty": "Jurnalul e gol.",
+  "adminAuditSystem": "Sistemul",
+  "adminAuditOlder": "Mai vechi",
+  "adminAuditReload": "Reîncarcă",
+  "adminAuditStart": "Începutul jurnalului.",
+  "adminAuditRoleSet": "Rol schimbat",
+  "adminAuditAccountDeleted": "Cont șters",
+  "adminAuditGroupsCreated": "Grupuri create",
+  "adminAuditTermAdded": "Cuvânt adăugat în filtru",
+  "adminAuditTermRemoved": "Cuvânt scos din filtru",
+  "adminAuditRequestApproved": "Cerere de grup aprobată",
+  "adminAuditRequestRejected": "Cerere de grup respinsă",
+  "adminAuditModeratorGranted": "Moderator local numit",
+  "adminAuditModeratorRevoked": "Rol de moderator retras",
+  "adminAuditMessageHidden": "Mesaj ascuns",
+  "adminAuditMessageRestored": "Mesaj restabilit",
+  "adminAuditUserSuspended": "Cont suspendat",
+  "adminAuditUserUnsuspended": "Suspendare ridicată",
+  "adminAuditAnnouncementCreated": "Anunț publicat",
+  "adminAuditAnnouncementEnded": "Anunț oprit",
+  "adminAuditMinVersion": "Versiune minimă schimbată",
+  "adminAuditRetentionPurged": "Curățare automată",
+  "adminDetailReason": "motiv: {reason}",
+  "@adminDetailReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDetailUntil": "până la {date}",
+  "@adminDetailUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDetailQuoted": "„{text}”",
+  "@adminDetailQuoted": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDetailRole": "rol: {role}",
+  "@adminDetailRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "adminDetailVersion": "{platform}: {version}",
+  "adminDetailRetention": "Jurnal: {log} · suspendări: {suspensions} · conturi neconfirmate: {accounts}",
+  "@adminDetailRetention": {
+    "placeholders": {
+      "log": {
+        "type": "int"
+      },
+      "suspensions": {
+        "type": "int"
+      },
+      "accounts": {
+        "type": "int"
+      }
+    }
+  },
+  "@adminDetailVersion": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionLead": "Telefoanele cu o versiune mai veche văd „Actualizează aplicația” și nu pot folosi aplicația până la actualizare. Fără minim, nu se cere nimic.",
+  "adminVersionAndroid": "Android",
+  "adminVersionIos": "iOS",
+  "adminVersionCurrent": "Acum: {version}",
+  "@adminVersionCurrent": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionNone": "fără minim",
+  "adminVersionLabel": "Versiunea minimă {platform}",
+  "@adminVersionLabel": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionSave": "Salvează…",
+  "adminVersionClear": "Fără minim…",
+  "adminVersionConfirmTitle": "{platform}: minim {version}",
+  "@adminVersionConfirmTitle": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionConfirmLead": "Cine are o versiune mai veche pe {platform} nu mai poate folosi aplicația până actualizează. Verifică întâi că versiunea {version} e publicată în magazin.",
+  "@adminVersionConfirmLead": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionSet": "Setează",
+  "adminVersionClearTitle": "{platform}: fără minim?",
+  "@adminVersionClearTitle": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionClearLead": "Nicio versiune nu mai e blocată pe {platform}.",
+  "@adminVersionClearLead": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "adminVersionRemove": "Scoate minimul",
+  "adminVersionSaved": "Salvat."
 }

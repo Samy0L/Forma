@@ -1,5 +1,6 @@
 import '../../../core/time/clock.dart';
 import '../../photos/domain/photo_schedule.dart';
+import 'exercise.dart';
 import 'plan_generator.dart';
 import 'plan_replacements.dart';
 import 'weekday.dart';
@@ -20,6 +21,7 @@ class SavedPlan {
     this.photoDay,
     this.photosLocalOnly = false,
     this.replacements = PlanReplacements.none,
+    this.retired = const {},
   });
 
   final PlanInput input;
@@ -43,8 +45,12 @@ class SavedPlan {
   /// Exercițiile înlocuite din Înlocuire.
   final PlanReplacements replacements;
 
+  /// Exercițiile scoase din planurile noi în ziua creării planului. Le păstrăm aici ca planul să
+  /// rămână același când serverul scoate alte exerciții, și cu sau fără internet.
+  final Set<ExerciseId> retired;
+
   /// Planul generat, cu înlocuirile aplicate.
-  WeeklyPlan generate() => replacements.apply(PlanGenerator.generate(input, variant: variant));
+  WeeklyPlan generate() => replacements.apply(PlanGenerator.generate(input, variant: variant, retired: retired));
 
   SavedPlan copyWith({
     bool? photoReminder,
@@ -61,6 +67,7 @@ class SavedPlan {
     photoDay: photoDay ?? this.photoDay,
     photosLocalOnly: photosLocalOnly ?? this.photosLocalOnly,
     replacements: replacements ?? this.replacements,
+    retired: retired,
   );
 
   SavedPlan withReplacements(PlanReplacements replacements) => copyWith(replacements: replacements);

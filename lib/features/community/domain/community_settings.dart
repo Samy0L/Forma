@@ -1,24 +1,46 @@
 import 'package:flutter/foundation.dart';
 
+import '../../account/domain/account_models.dart';
 import 'community.dart';
-import 'zone_code.dart';
 
 /// Rezultatul întrebării despre vârstă, înainte de primul acces în Comunitate. Anul nașterii
-/// nu se păstrează: doar acest rezultat.
+/// nu se păstrează: doar categoria.
 enum AgeAnswer {
   /// Nu a răspuns încă: Comunitatea cere anul nașterii.
   unanswered,
 
-  /// Din anul nașterii reiese că are cel puțin 16 ani.
-  atLeast16,
-
   /// Din anul nașterii poate avea sub 16 ani: tabul rămâne închis (restul aplicației merge normal).
   under16,
+
+  /// Din anul nașterii are cel puțin 16 ani, dar poate avea sub 18.
+  from16to17,
+
+  /// Din anul nașterii are cel puțin 18 ani.
+  atLeast18;
+
+  /// Comunitatea e deschisă de la 16 ani.
+  bool get allowsCommunity => this == from16to17 || this == atLeast18;
+
+  /// Categoria din profil (`null` = nu a răspuns).
+  AgeGroup? get group => switch (this) {
+    unanswered => null,
+    under16 => AgeGroup.under16,
+    from16to17 => AgeGroup.from16to17,
+    atLeast18 => AgeGroup.atLeast18,
+  };
+
+  static AgeAnswer fromGroup(AgeGroup? group) => switch (group) {
+    null => unanswered,
+    AgeGroup.under16 => under16,
+    AgeGroup.from16to17 => from16to17,
+    AgeGroup.atLeast18 => atLeast18,
+  };
 }
 
 /// Vârsta din anul nașterii, calculată pe telefon.
 abstract final class AgeCheck {
   static const int minimumAge = 16;
+  static const int adultAge = 18;
 
   /// Câți ani înapoi merge lista de ani.
   static const int oldestAge = 100;
@@ -28,12 +50,30 @@ abstract final class AgeCheck {
 
   /// Doar cu anul, ziua de naștere nu se știe: contează vârsta cea mai mică posibilă (născut pe
   /// 31 decembrie). Cine împlinește 16 ani anul acesta intră de la 1 ianuarie anul viitor.
-  static AgeAnswer fromBirthYear(int year, DateTime today) =>
-      today.year - year - 1 >= minimumAge ? AgeAnswer.atLeast16 : AgeAnswer.under16;
+  static AgeAnswer fromBirthYear(int year, DateTime today) {
+    final youngest = today.year - year - 1;
+    if (youngest < minimumAge) return AgeAnswer.under16;
+    return youngest < adultAge ? AgeAnswer.from16to17 : AgeAnswer.atLeast18;
+  }
 }
 
-/// De unde vine zona: din locația aproximativă sau aleasă din lista de orașe.
-enum ZoneSource { location, manual }
+/// Categoria de vârstă e a contului: cu server, cea din profil are întâietate față de cea de pe
+/// telefon (de ex. pe un telefon nou sau după un răspuns dat pe alt telefon).
+abstract final class AgeSync {
+  /// Setările după ce a sosit profilul: categoria și corectura vin de pe server. Excepție face
+  /// corectura începută pe telefon („Am greșit anul nașterii”), care așteaptă noul răspuns.
+  ///
+  /// Un răspuns de pe telefon nu urcă singur pe server: putea fi dat în alt cont.
+  static CommunitySettings adopt(CommunitySettings local, AccountProfile profile) {
+    final server = AgeAnswer.fromGroup(profile.ageGroup);
+    final correcting =
+        local.age == AgeAnswer.unanswered && local.ageCorrected && server == AgeAnswer.under16 && !profile.ageCorrected;
+    return local._copy(
+      age: correcting ? AgeAnswer.unanswered : server,
+      ageCorrected: local.ageCorrected || profile.ageCorrected,
+    );
+  }
+}
 
 /// Un om blocat: numele rămâne salvat ca să apară în lista de deblocare.
 @immutable
@@ -64,35 +104,36 @@ enum CommunityStep {
   /// A spus că are sub 16 ani: tabul e închis.
   closed,
 
-  /// Explicația, regulile și alegerea zonei (locația aproximativă sau orașul).
-  zone,
+  /// O singură dată: grupul localității din profil, ce află serverul, regulile și „Intră în grup”.
+  intro,
 
   /// Chatul grupului.
   chat,
 }
 
-/// Ce ține telefonul despre Comunitate (`community.json`): răspunsul despre vârstă, zona,
-/// regulile acceptate, oamenii blocați și mesajele raportate. Coordonatele nu sunt aici.
+/// Ce ține telefonul despre Comunitate (`community.json`): răspunsul despre vârstă, dacă a intrat
+/// în grup, regulile acceptate, oamenii blocați și mesajele raportate. Zona vine din localitatea
+/// profilului, pe server; coordonatele nu sunt nicăieri.
 @immutable
 class CommunitySettings {
   const CommunitySettings({
     this.age = AgeAnswer.unanswered,
-    this.zone,
-    this.zoneSource,
+    this.joined = false,
     this.rulesAccepted,
     this.blocked = const [],
     this.reported = const {},
     this.ageCorrected = false,
     this.resetNotice = false,
+    this.lastSeen,
+    this.dismissedAnnouncements = const [],
   });
 
   static const CommunitySettings initial = CommunitySettings();
 
   final AgeAnswer age;
-  final ZoneCode? zone;
 
-  /// `null` când [zone] e `null`.
-  final ZoneSource? zoneSource;
+  /// A trecut de ecranul „Grupul localității tale” („Intră în grup”).
+  final bool joined;
 
   /// Versiunea regulilor acceptate; `null` dacă nu le-a acceptat încă.
   final int? rulesAccepted;
@@ -109,17 +150,44 @@ class CommunitySettings {
   /// `community.json` era stricat și s-a resetat: Comunitatea anunță asta o dată.
   final bool resetNotice;
 
+  /// Ora (de pe server, UTC) celui mai nou mesaj de la alții văzut în Comunitate; `null` până la
+  /// primul. Punctul de pe tab apare pentru unul mai nou.
+  final DateTime? lastSeen;
+
+  /// Id-urile anunțurilor închise cu „×”, cele mai noi la final (cel mult
+  /// [maxDismissedAnnouncements]).
+  final List<String> dismissedAnnouncements;
+
+  static const int maxDismissedAnnouncements = 50;
+
+  /// „×” pe anunț: nu mai apare pe acest telefon.
+  CommunitySettings dismissAnnouncement(String id) {
+    if (dismissedAnnouncements.contains(id)) return this;
+    final next = [...dismissedAnnouncements, id];
+    final overflow = next.length - maxDismissedAnnouncements;
+    return _copy(dismissedAnnouncements: List.unmodifiable(overflow > 0 ? next.sublist(overflow) : next));
+  }
+
+  /// Un mesaj de la alții, din [latest], e mai nou decât ce s-a văzut.
+  bool hasUnread(DateTime? latest) {
+    final seen = lastSeen;
+    return latest != null && (seen == null || latest.isAfter(seen));
+  }
+
+  /// A văzut Comunitatea cu mesajele până la [latest]. Ora nu se dă înapoi.
+  CommunitySettings markSeen(DateTime latest) => hasUnread(latest) ? _copy(lastSeen: latest.toUtc()) : this;
+
   /// „Am greșit anul nașterii” apare în Profil doar cu tabul închis și doar o dată.
   bool get canCorrectAge => age == AgeAnswer.under16 && !ageCorrected;
 
   CommunityStep get step => switch (age) {
     AgeAnswer.unanswered => CommunityStep.age,
     AgeAnswer.under16 => CommunityStep.closed,
-    AgeAnswer.atLeast16 => zone == null ? CommunityStep.zone : CommunityStep.chat,
+    AgeAnswer.from16to17 || AgeAnswer.atLeast18 => joined ? CommunityStep.chat : CommunityStep.intro,
   };
 
   /// Poate scrie în grup: are 16+ și a acceptat regulile în versiunea curentă.
-  bool get canPost => age == AgeAnswer.atLeast16 && rulesAccepted == CommunityRules.version;
+  bool get canPost => age.allowsCommunity && rulesAccepted == CommunityRules.version;
 
   Set<String> get blockedIds => {for (final b in blocked) b.id};
 
@@ -135,10 +203,8 @@ class CommunitySettings {
 
   CommunitySettings dismissResetNotice() => _copy(resetNotice: false);
 
-  CommunitySettings withZone(ZoneCode code, ZoneSource source) => _copy(zone: code, zoneSource: source);
-
-  /// „Oprește locația”: zona se uită, iar Comunitatea revine la alegerea zonei.
-  CommunitySettings withoutZone() => _copy(clearZone: true);
+  /// „Intră în grup”.
+  CommunitySettings join() => _copy(joined: true);
 
   CommunitySettings acceptRules() => _copy(rulesAccepted: CommunityRules.version);
 
@@ -156,49 +222,58 @@ class CommunitySettings {
 
   CommunitySettings report(String itemId) => _copy(reported: {...reported, itemId});
 
+  /// Cu server: blocările sunt cele de pe server (de ex. de pe alt telefon), iar raportările de
+  /// pe telefon nu mai trebuie ținute minte, pentru că serverul nu mai trimite mesajele raportate.
+  /// Așa dispar și id-urile rămase din datele de test.
+  CommunitySettings withServerState(List<BlockedMember> serverBlocked) =>
+      _copy(blocked: List.unmodifiable(serverBlocked), reported: const {});
+
   CommunitySettings _copy({
     AgeAnswer? age,
-    ZoneCode? zone,
-    ZoneSource? zoneSource,
-    bool clearZone = false,
+    bool? joined,
     int? rulesAccepted,
     List<BlockedMember>? blocked,
     Set<String>? reported,
     bool? ageCorrected,
     bool? resetNotice,
+    DateTime? lastSeen,
+    List<String>? dismissedAnnouncements,
   }) => CommunitySettings(
     age: age ?? this.age,
-    zone: clearZone ? null : zone ?? this.zone,
-    zoneSource: clearZone ? null : zoneSource ?? this.zoneSource,
+    joined: joined ?? this.joined,
     rulesAccepted: rulesAccepted ?? this.rulesAccepted,
     blocked: blocked ?? this.blocked,
     reported: reported ?? this.reported,
     ageCorrected: ageCorrected ?? this.ageCorrected,
     resetNotice: resetNotice ?? this.resetNotice,
+    lastSeen: lastSeen ?? this.lastSeen,
+    dismissedAnnouncements: dismissedAnnouncements ?? this.dismissedAnnouncements,
   );
 
   @override
   bool operator ==(Object other) =>
       other is CommunitySettings &&
       other.age == age &&
-      other.zone == zone &&
-      other.zoneSource == zoneSource &&
+      other.joined == joined &&
       other.rulesAccepted == rulesAccepted &&
       listEquals(other.blocked, blocked) &&
       setEquals(other.reported, reported) &&
       other.ageCorrected == ageCorrected &&
-      other.resetNotice == resetNotice;
+      other.resetNotice == resetNotice &&
+      other.lastSeen == lastSeen &&
+      listEquals(other.dismissedAnnouncements, dismissedAnnouncements);
 
   @override
   int get hashCode => Object.hash(
     age,
-    zone,
-    zoneSource,
+    joined,
     rulesAccepted,
     Object.hashAll(blocked),
     Object.hashAllUnordered(reported),
     ageCorrected,
     resetNotice,
+    lastSeen,
+    Object.hashAll(dismissedAnnouncements),
   );
 }
 

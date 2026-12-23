@@ -13,6 +13,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Forma';
 
   @override
+  String get appUpdateTitle => 'Update the app';
+
+  @override
+  String appUpdateLead(String version) {
+    return 'Version $version is no longer supported. Install the latest version from your app store to continue.';
+  }
+
+  @override
+  String get appUpdateData =>
+      'Your plan, workouts and photos stay on your phone.';
+
+  @override
+  String get appUpdateRetry => 'Check again';
+
+  @override
+  String get appUpdateOpenStore => 'Open the store';
+
+  @override
   String get actionBack => 'Back';
 
   @override
@@ -565,6 +583,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabBarLabel => 'Main navigation';
 
   @override
+  String tabUnread(String tab) {
+    return '$tab, new messages';
+  }
+
+  @override
+  String tabGroupAnswer(String tab) {
+    return '$tab, reply to your group request';
+  }
+
+  @override
   String get tabToday => 'Today';
 
   @override
@@ -630,11 +658,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String communityCheer(int count) {
     return 'Kudos · $count';
-  }
-
-  @override
-  String communitySentSeen(String time) {
-    return '$time · Seen';
   }
 
   @override
@@ -1043,6 +1066,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipmentBikeDetail => 'For the warm-up';
 
   @override
+  String get equipmentPowerRack => 'Rack with pull-up bar';
+
+  @override
+  String get equipmentPowerRackDetail => 'With J-hooks and safety arms';
+
+  @override
+  String get equipmentWallCable => 'Wall cable pulley';
+
+  @override
+  String get equipmentWallCableDetail => 'High and low cable, plate-loaded';
+
+  @override
+  String get equipmentRomanChair => '45° roman chair';
+
+  @override
+  String get equipmentRomanChairDetail => 'For back extensions';
+
+  @override
+  String get equipmentLegAttachment => 'Bench leg attachment';
+
+  @override
+  String get equipmentLegAttachmentDetail =>
+      'Extensions and curls, plate-loaded';
+
+  @override
+  String get equipmentAbWheel => 'Ab wheel';
+
+  @override
+  String get equipmentAbWheelDetail => 'For the core';
+
+  @override
+  String get equipmentBands => 'Resistance bands';
+
+  @override
+  String get equipmentBandsDetail => 'For assisted pull-ups';
+
+  @override
   String get strengthTitle => 'What do you lift now?';
 
   @override
@@ -1151,6 +1211,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionMobility => 'Mobility';
 
   @override
+  String get sessionExtra => 'Extra workout';
+
+  @override
+  String get calendarEventTitle => 'Forma · Workout';
+
+  @override
   String get planTitle => 'Your plan';
 
   @override
@@ -1226,9 +1292,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get photosSaveFailedNotice =>
       'Your starting photos couldn\'t be saved on your phone.';
-
-  @override
-  String get tabPlaceholderBody => 'This screen comes in a later stage.';
 
   @override
   String get debugResetData => 'Reset data (test build)';
@@ -1353,6 +1416,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exerciseHamstringStretch => 'Hamstring stretch';
+
+  @override
+  String get exerciseBarbellBenchPress => 'Barbell bench press';
+
+  @override
+  String get exerciseBarbellOverheadPress => 'Barbell overhead press';
+
+  @override
+  String get exerciseCableKneelingPulldown => 'Kneeling cable pulldown';
+
+  @override
+  String get exerciseBandAssistedPullUp => 'Band-assisted pull-up';
+
+  @override
+  String get exerciseBarbellBackSquat => 'Barbell back squat';
+
+  @override
+  String get exerciseBarbellHipThrust => 'Barbell hip thrust';
+
+  @override
+  String get exerciseBackExtension45 => '45° back extension';
+
+  @override
+  String get exerciseLegExtensionBench => 'Bench leg extension';
+
+  @override
+  String get exerciseLegCurlBenchLying => 'Lying bench leg curl';
+
+  @override
+  String get exerciseCableGluteKickback => 'Cable glute kickback';
+
+  @override
+  String get exerciseEzBarSkullCrusher => 'EZ-bar skull crusher';
+
+  @override
+  String get exerciseCableKneelingCrunch => 'Kneeling cable crunch';
+
+  @override
+  String get exerciseAbWheelRolloutKneeling => 'Kneeling ab wheel rollout';
 
   @override
   String captureTimerShort(int seconds) {
@@ -1666,6 +1768,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String playerClipDescription(String muscles) {
+    return 'Looping clip showing the movement. Worked muscles: $muscles.';
+  }
+
+  @override
   String get positionStanding => 'standing';
 
   @override
@@ -1694,6 +1801,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get positionBentOver => 'bent over';
+
+  @override
+  String get positionOnKnees => 'on your knees';
+
+  @override
+  String get positionHanging => 'hanging';
 
   @override
   String get muscleShoulders => 'shoulders (deltoids)';
@@ -2433,6 +2546,211 @@ class AppLocalizationsEn extends AppLocalizations {
       'you round your back to reach your toes. Lean only as far as your back stays flat.';
 
   @override
+  String get guideBarbellBenchPressStep1 =>
+      'Lie on the bench with your eyes under the bar and your feet on the floor; grip the bar slightly wider than your shoulders.';
+
+  @override
+  String get guideBarbellBenchPressStep2 =>
+      'Lower the bar with control until it lightly touches your chest, elbows slightly tucked.';
+
+  @override
+  String get guideBarbellBenchPressStep3 =>
+      'Press the bar up as you breathe out, to straight arms.';
+
+  @override
+  String get guideBarbellBenchPressMistake =>
+      'you flare your elbows out in line with your shoulders. Keep them slightly tucked.';
+
+  @override
+  String get guideBarbellOverheadPressStep1 =>
+      'Hold the bar on your shoulders, hands slightly wider than your shoulders, feet hip-width apart.';
+
+  @override
+  String get guideBarbellOverheadPressStep2 =>
+      'Brace your core and glutes, then press the bar straight up, moving your head slightly back.';
+
+  @override
+  String get guideBarbellOverheadPressStep3 =>
+      'Lower the bar with control back to your shoulders.';
+
+  @override
+  String get guideBarbellOverheadPressMistake =>
+      'you arch your back to press. Brace your core and glutes.';
+
+  @override
+  String get guideCableKneelingPulldownStep1 =>
+      'Kneel facing the high pulley and hold the handles with straight arms.';
+
+  @override
+  String get guideCableKneelingPulldownStep2 =>
+      'Pull your elbows down toward your ribs, chest up.';
+
+  @override
+  String get guideCableKneelingPulldownStep3 =>
+      'Let the handles rise with control to straight arms.';
+
+  @override
+  String get guideCableKneelingPulldownMistake =>
+      'you pull with your whole body, leaning back. Keep your torso still.';
+
+  @override
+  String get guideBandAssistedPullUpStep1 =>
+      'Loop the band over the bar and place one knee or foot in it; grip the bar slightly wider than your shoulders.';
+
+  @override
+  String get guideBandAssistedPullUpStep2 =>
+      'Pull your elbows down until your chin is above the bar.';
+
+  @override
+  String get guideBandAssistedPullUpStep3 => 'Lower slowly to straight arms.';
+
+  @override
+  String get guideBandAssistedPullUpMistake =>
+      'you swing to get up. Start each rep from straight arms, without momentum.';
+
+  @override
+  String get guideBarbellBackSquatStep1 =>
+      'Rest the bar on your upper back, step out of the hooks and set your feet shoulder-width apart.';
+
+  @override
+  String get guideBarbellBackSquatStep2 =>
+      'Sit down and back with your chest up and your knees tracking over your toes.';
+
+  @override
+  String get guideBarbellBackSquatStep3 =>
+      'Stand up by pushing through your feet until you are upright.';
+
+  @override
+  String get guideBarbellBackSquatMistake =>
+      'your lower back rounds. Go only as deep as your back stays flat.';
+
+  @override
+  String get guideBarbellHipThrustStep1 =>
+      'Rest your upper back on the edge of the bench, with the bar across your hips and your feet on the floor.';
+
+  @override
+  String get guideBarbellHipThrustStep2 =>
+      'Lift your hips by squeezing your glutes until your body is straight from shoulders to knees.';
+
+  @override
+  String get guideBarbellHipThrustStep3 => 'Lower with control.';
+
+  @override
+  String get guideBarbellHipThrustMistake =>
+      'you arch your lower back at the top. Look forward and lift with your glutes.';
+
+  @override
+  String get guideBackExtension45Step1 =>
+      'Lock your ankles under the pads, with the edge of the cushion just below your hips.';
+
+  @override
+  String get guideBackExtension45Step2 =>
+      'Lower your torso from the hips with a flat back.';
+
+  @override
+  String get guideBackExtension45Step3 =>
+      'Rise by squeezing your glutes until your body is in a straight line.';
+
+  @override
+  String get guideBackExtension45Mistake =>
+      'you go past straight, arching your back. Stop when your body is in line.';
+
+  @override
+  String get guideLegExtensionBenchStep1 =>
+      'Sit on the bench with your ankles under the lower roller of the attachment.';
+
+  @override
+  String get guideLegExtensionBenchStep2 =>
+      'Straighten your legs, with a short pause at the top.';
+
+  @override
+  String get guideLegExtensionBenchStep3 => 'Lower with control.';
+
+  @override
+  String get guideLegExtensionBenchMistake =>
+      'you let the weight drop. Lower slowly, over 2 seconds.';
+
+  @override
+  String get guideLegCurlBenchLyingStep1 =>
+      'Lie face down on the bench with the roller just above your heels.';
+
+  @override
+  String get guideLegCurlBenchLyingStep2 =>
+      'Bend your knees and bring the roller toward your glutes, hips pressed into the bench.';
+
+  @override
+  String get guideLegCurlBenchLyingStep3 =>
+      'Straighten your legs with control.';
+
+  @override
+  String get guideLegCurlBenchLyingMistake =>
+      'you lift your hips off the bench. Keep them down and use less weight.';
+
+  @override
+  String get guideCableGluteKickbackStep1 =>
+      'Attach the ankle strap to the low cable and hold the frame with your hands.';
+
+  @override
+  String get guideCableGluteKickbackStep2 =>
+      'Push your leg back by squeezing your glute, with a flat back.';
+
+  @override
+  String get guideCableGluteKickbackStep3 =>
+      'Return with control, then switch legs.';
+
+  @override
+  String get guideCableGluteKickbackMistake =>
+      'you arch your back to lift the leg higher. Move only at the hip.';
+
+  @override
+  String get guideEzBarSkullCrusherStep1 =>
+      'Lying on the bench, hold the EZ bar over your chest with straight arms.';
+
+  @override
+  String get guideEzBarSkullCrusherStep2 =>
+      'Bend only your elbows and lower the bar toward your forehead.';
+
+  @override
+  String get guideEzBarSkullCrusherStep3 =>
+      'Straighten your arms again, elbows still.';
+
+  @override
+  String get guideEzBarSkullCrusherMistake =>
+      'you let your elbows flare out. Keep them pointing up, shoulder-width apart.';
+
+  @override
+  String get guideCableKneelingCrunchStep1 =>
+      'Kneel facing the high pulley and hold the rope beside your head.';
+
+  @override
+  String get guideCableKneelingCrunchStep2 =>
+      'Curl your torso down, bringing your ribs toward your pelvis.';
+
+  @override
+  String get guideCableKneelingCrunchStep3 =>
+      'Return slowly without letting the weight pull you up.';
+
+  @override
+  String get guideCableKneelingCrunchMistake =>
+      'you pull with your arms and sit back on your heels. Keep your hands by your head and curl only your spine.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep1 =>
+      'Kneel and hold the wheel under your shoulders.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep2 =>
+      'Roll the wheel forward only as far as you can keep your back flat and your core tight.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep3 =>
+      'Pull the wheel back toward your knees using your core.';
+
+  @override
+  String get guideAbWheelRolloutKneelingMistake =>
+      'your lower back sags toward the floor. Roll out less far.';
+
+  @override
   String get workoutClose => 'Close the workout';
 
   @override
@@ -2913,7 +3231,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comparatorTitle => 'Before / after';
 
   @override
-  String get communityInfo => 'Group details and location settings';
+  String get communityInfo => 'Group details';
 
   @override
   String communityZoneName(String city, String district) {
@@ -2933,7 +3251,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityApproximateNote =>
-      'We only use your approximate area, never your exact location.';
+      'The group of the town in your profile.';
 
   @override
   String get communityModeratedStrong => 'Moderated group.';
@@ -2993,6 +3311,291 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String communitySendRateLimited(String time) {
+    return 'You\'ve sent a lot of messages in the last hour. You can write again from $time.';
+  }
+
+  @override
+  String get communitySendLinks =>
+      'For the first 7 days after creating your account, messages can\'t contain links.';
+
+  @override
+  String get communitySendDuplicate =>
+      'You already sent the same message in the last 24 hours.';
+
+  @override
+  String get communitySendNetwork =>
+      'The message wasn\'t sent. Check your internet connection and try again.';
+
+  @override
+  String get communitySendRejected =>
+      'The message couldn\'t be sent. Try again.';
+
+  @override
+  String get communityHiddenPending => 'Hidden until reviewed';
+
+  @override
+  String get communityHiddenWhat => 'What does this mean?';
+
+  @override
+  String get communityHiddenTitle => 'Hidden message';
+
+  @override
+  String get communityHiddenBody =>
+      'A moderator is reviewing the message. If it follows the rules, it becomes visible to everyone.';
+
+  @override
+  String groupRequestNoGroup(String area) {
+    return 'There\'s no group in $area yet';
+  }
+
+  @override
+  String get groupRequestLead =>
+      'You can ask for one. Once approved, the group automatically gets three subgroups:';
+
+  @override
+  String get groupRequestGeneral => 'General';
+
+  @override
+  String get groupRequestModerator => 'I want to be a local moderator';
+
+  @override
+  String get groupRequestModeratorBody =>
+      'You see the group\'s reports and can hide messages that break the rules. You can stop at any time.';
+
+  @override
+  String get groupRequestReview =>
+      'An admin reviews the request, usually within 1–2 days. We\'ll let you know in the app.';
+
+  @override
+  String get groupRequestOnePending =>
+      'A town can have only one pending request.';
+
+  @override
+  String groupRequestSend(String area) {
+    return 'Request the $area group';
+  }
+
+  @override
+  String groupRequestLocality(String locality, String county) {
+    return '$locality, $county County';
+  }
+
+  @override
+  String groupRequestOtherTitle(String area) {
+    return 'The $area group is awaiting approval';
+  }
+
+  @override
+  String get groupRequestOtherLead =>
+      'Someone in your town has already asked for it. Once approved, it appears here with three subgroups:';
+
+  @override
+  String groupRequestSentTitle(String area) {
+    return '$area group';
+  }
+
+  @override
+  String get groupRequestInReview => 'In review';
+
+  @override
+  String get groupRequestStepSent => 'Request sent';
+
+  @override
+  String groupRequestStepSentModerator(String date) {
+    return '$date · with you as local moderator';
+  }
+
+  @override
+  String get groupRequestStepReview => 'Review by an admin';
+
+  @override
+  String get groupRequestStepReviewTime => 'Usually 1–2 days';
+
+  @override
+  String get groupRequestStepGroup => 'The group appears in the app';
+
+  @override
+  String get groupRequestWithdraw => 'Withdraw request';
+
+  @override
+  String get groupRequestAnswerLabel => 'What the answer looks like';
+
+  @override
+  String groupRequestApproved(String area) {
+    return 'The $area group was approved';
+  }
+
+  @override
+  String get groupRequestApprovedModerator =>
+      'You\'re the local moderator. You can write the first message.';
+
+  @override
+  String get groupRequestApprovedBody => 'You can write the first message.';
+
+  @override
+  String get groupRequestRejected => 'The request wasn\'t approved';
+
+  @override
+  String groupRequestRejectedReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get groupRequestRejectedExample =>
+      'The admin who reviewed the request writes the reason.';
+
+  @override
+  String get groupRequestWithdrawTitle => 'Withdraw your request?';
+
+  @override
+  String groupRequestWithdrawBody(String area) {
+    return 'The $area group is no longer requested. Anyone in your town can request it again, including you.';
+  }
+
+  @override
+  String get groupRequestFailurePending =>
+      'Someone else requested the group in the meantime.';
+
+  @override
+  String get groupRequestFailureExists => 'The group already exists.';
+
+  @override
+  String groupRequestFailureTooSoon(String date) {
+    return 'You can request the group again from $date.';
+  }
+
+  @override
+  String get groupRequestFailureLimit =>
+      'You\'ve sent several requests today. Try again tomorrow.';
+
+  @override
+  String get groupRequestFailureNetwork =>
+      'The request didn\'t go through. Check your internet connection and try again.';
+
+  @override
+  String get groupRequestFailureRejected =>
+      'The request couldn\'t be sent. Try again later.';
+
+  @override
+  String get groupRequestWithdrawFailed =>
+      'The request couldn\'t be withdrawn. Check your internet connection and try again.';
+
+  @override
+  String get moderationRow => 'Moderation';
+
+  @override
+  String moderationRowCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages to review',
+      one: '1 message to review',
+      zero: 'Nothing to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moderationTitle => 'Moderation';
+
+  @override
+  String moderationLead(String area) {
+    return 'Reported messages from the $area groups. Your decision applies for every member.';
+  }
+
+  @override
+  String get moderationOpen => 'To review';
+
+  @override
+  String get moderationHidden => 'Hidden by moderators';
+
+  @override
+  String get moderationEmpty => 'Nothing to review right now.';
+
+  @override
+  String get moderationHiddenEmpty => 'No messages hidden by moderators.';
+
+  @override
+  String get moderationNote =>
+      'You don\'t see who reported. Every decision is written to the log.';
+
+  @override
+  String get moderationStatusInReview => 'In review';
+
+  @override
+  String get moderationStatusAutoHidden => 'Hidden automatically';
+
+  @override
+  String get moderationStatusHidden => 'Hidden';
+
+  @override
+  String moderationReports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports',
+      one: '1 report',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moderationFiltered => 'word from the list';
+
+  @override
+  String get moderationAuthorDeleted => 'Deleted account';
+
+  @override
+  String moderationMeta(String author, String time, String group) {
+    return '$author · $time · $group';
+  }
+
+  @override
+  String get moderationCaseTitle => 'Reported message';
+
+  @override
+  String get moderationCaseHiddenTitle => 'Hidden message';
+
+  @override
+  String get moderationCaseExplain =>
+      '“Hide” removes it from the group for everyone. “Restore” makes it visible again and closes the reports.';
+
+  @override
+  String get moderationCaseAuthorDeleted =>
+      'The author deleted their account. When the case is closed, the message is deleted.';
+
+  @override
+  String get moderationHide => 'Hide message';
+
+  @override
+  String get moderationKeepHidden => 'Keep hidden';
+
+  @override
+  String get moderationRestore => 'Restore';
+
+  @override
+  String get moderationDismiss => 'Dismiss the report';
+
+  @override
+  String get moderationHiddenDone => 'The message was hidden.';
+
+  @override
+  String get moderationRestoredDone => 'The message was restored.';
+
+  @override
+  String get moderationFailureStale =>
+      'The case changed in the meantime. The list was reloaded.';
+
+  @override
+  String get moderationFailureNotAllowed =>
+      'You\'re no longer a moderator for this area.';
+
+  @override
+  String get moderationFailureNetwork =>
+      'The decision wasn\'t sent. Check your internet connection and try again.';
+
+  @override
   String get communityReportedAnnounce =>
       'The message was reported and is hidden for you.';
 
@@ -3049,47 +3652,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityIntroLead =>
-      'Train alongside people near you: questions, tips from mentors and finished workouts.';
+      'Train alongside people from your town: questions, tips and finished workouts.';
 
   @override
   String get communityPrivacyArea =>
-      'We only use your approximate area (city and neighbourhood), never your exact location.';
+      'The group belongs to the town in your profile: the commune, town or sector. We don\'t use your phone\'s location.';
 
   @override
   String get communityPrivacyCode =>
-      'Your position instantly becomes an area code of about 5 km. Coordinates never leave your phone.';
+      'Others see only your short name and avatar, never your email or phone number.';
 
   @override
   String get communityPrivacyPhotos =>
       'Your progress photos never appear in the community.';
 
   @override
-  String get communityUseLocation => 'Use approximate location';
+  String get communityIntroGroup => 'Your town\'s group';
 
   @override
-  String get communityChooseCity => 'I\'ll choose the city';
+  String communityMemberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get communityLocating => 'Finding your area…';
+  String get communityJoin => 'Join the group';
 
   @override
-  String get communityLocationBlocked =>
-      'Location is off for Forma. You can turn it on in Settings or choose the city.';
+  String get communityChangeLocality => 'Change town';
 
   @override
-  String get communityLocationServiceOff =>
-      'Your phone\'s location is off. Turn it on in the phone settings or choose the city.';
+  String get communityLoadFailed =>
+      'We couldn\'t load the group. Check your internet connection and try again.';
 
   @override
-  String get communityLocationFailed =>
-      'We couldn\'t find your area. Try again or choose the city.';
+  String communitySuspendedLead(String date) {
+    return 'Your account is suspended from Community until $date.';
+  }
 
   @override
-  String get communityNoGroupHere =>
-      'There\'s no group in your area yet. Choose the nearest city from the list.';
+  String get communitySuspendedPermanentLead =>
+      'Your account is permanently suspended from Community.';
 
   @override
-  String get communityCityPickerTitle => 'Choose the city';
+  String get communitySuspendedReason => 'Reason';
+
+  @override
+  String get communitySuspendedRest =>
+      'Your plan, workouts and progress work as usual.';
+
+  @override
+  String get communityAnnouncementLabel => 'Announcement from the Forma team';
+
+  @override
+  String get communityAnnouncementClose => 'Hide announcement';
+
+  @override
+  String get communityAnnouncementOk => 'Got it';
+
+  @override
+  String communityLocalityRow(String name) {
+    return 'Town: $name';
+  }
+
+  @override
+  String get communityChange => 'Change';
+
+  @override
+  String get communityGroupBeginners => 'Beginners';
+
+  @override
+  String get communityGroupHome => 'Home workouts';
 
   @override
   String get communityRulesTitle => 'Group rules';
@@ -3127,26 +3765,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityInfoZone => 'Area';
 
   @override
-  String get communityZoneFromLocation => 'From your approximate location';
-
-  @override
-  String get communityZoneChosen => 'Chosen by you';
-
-  @override
-  String get communityChangeZone => 'Change area';
-
-  @override
   String get communityBlockedPeople => 'Blocked people';
 
   @override
   String get communityBlockedNone => 'No one';
-
-  @override
-  String get communityStopLocation => 'Stop using location';
-
-  @override
-  String get communityStopLocationDetail =>
-      'The area is removed from your phone. You can choose it again anytime.';
 
   @override
   String get communityUnblock => 'Unblock';
@@ -3217,16 +3839,2246 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityShareNone => 'Finish a workout to share it.';
 
   @override
-  String communityMemberCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count members',
-      one: '1 member',
-    );
-    return '$_temp0';
+  String get communityYouInitials => 'You';
+
+  @override
+  String get accountOptional => '· optional';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountEmailPlaceholder => 'name@example.com';
+
+  @override
+  String get accountPassword => 'Password';
+
+  @override
+  String get accountShowPassword => 'Show password';
+
+  @override
+  String get accountHidePassword => 'Hide password';
+
+  @override
+  String get signUpTitle => 'Create your account';
+
+  @override
+  String get signUpLead =>
+      'Keep your plan on any phone and join the community in your area.';
+
+  @override
+  String get signUpFirstName => 'First name';
+
+  @override
+  String get signUpFirstNamePlaceholder => 'Andrei';
+
+  @override
+  String get signUpLastName => 'Last name';
+
+  @override
+  String get signUpLastNamePlaceholder => 'Popescu';
+
+  @override
+  String signUpCommunityName(String name) {
+    return 'In the community you appear as “$name”';
   }
 
   @override
-  String get communityYouInitials => 'You';
+  String get signUpPasswordPlaceholder => 'At least 8 characters';
+
+  @override
+  String get signUpPhone => 'Phone';
+
+  @override
+  String get signUpPhoneNote => '· optional, for account recovery';
+
+  @override
+  String get signUpPhonePrefix => '+40';
+
+  @override
+  String get signUpPhonePlaceholder => '7xx xxx xxx';
+
+  @override
+  String get signUpLocality => 'Town';
+
+  @override
+  String get signUpLocalityPlaceholder => 'Search, e.g. Cluj-Napoca';
+
+  @override
+  String get signUpLocalityHint =>
+      'From the official list of towns. It sets your community group.';
+
+  @override
+  String get signUpContinue => 'Continue';
+
+  @override
+  String get signUpHaveAccount => 'Already have an account?';
+
+  @override
+  String get signUpHaveAccountAction => 'Sign in';
+
+  @override
+  String get accountErrorFirstNameMissing => 'Enter your first name.';
+
+  @override
+  String get accountErrorNameInvalid =>
+      'Only letters, spaces, apostrophes, dots and hyphens.';
+
+  @override
+  String get accountErrorNameTooLong => 'At most 40 characters.';
+
+  @override
+  String get accountErrorEmailMissing => 'Enter your email address.';
+
+  @override
+  String get accountErrorEmailInvalid =>
+      'This email address doesn\'t look right.';
+
+  @override
+  String get accountErrorPasswordMissing => 'Enter your password.';
+
+  @override
+  String get accountErrorPasswordShort =>
+      'The password needs at least 8 characters.';
+
+  @override
+  String get accountErrorPhoneInvalid =>
+      'Enter a Romanian number, e.g. 722 123 456.';
+
+  @override
+  String get accountErrorLocalityMissing => 'Choose your town from the list.';
+
+  @override
+  String get localityTitle => 'Your town';
+
+  @override
+  String get localitySubtitle =>
+      'From the official list of towns. It sets your community group.';
+
+  @override
+  String get localitySubtitleChange =>
+      'It sets your Community group. It can be changed once every 30 days.';
+
+  @override
+  String localityLockedUntil(String date) {
+    return 'You can change your town again from $date.';
+  }
+
+  @override
+  String get localityChangeRule =>
+      'Your town can be changed once every 30 days, so Community groups stay with the people who live there.';
+
+  @override
+  String get localitySearchLabel => 'Search for your town';
+
+  @override
+  String get localityTypeMore => 'Type at least 2 letters.';
+
+  @override
+  String get localityNone =>
+      'No town found. Check the name or search for the commune.';
+
+  @override
+  String get localityError =>
+      'The list didn\'t load. Check your connection and try again.';
+
+  @override
+  String get localityUseLocation => 'Use approximate location';
+
+  @override
+  String get localityUseLocationDetail => 'We find nearby towns on your phone';
+
+  @override
+  String get localityLocating => 'Finding nearby towns…';
+
+  @override
+  String get localityLocationWhy =>
+      'To suggest nearby towns, we use your phone\'s approximate location once.';
+
+  @override
+  String get localityLocationPrivacy =>
+      'The calculation happens on your phone. Your coordinates never leave it: only the town you choose is saved to your account.';
+
+  @override
+  String get localityLocationNotNow => 'Not now';
+
+  @override
+  String get localityNearby => 'Near you';
+
+  @override
+  String get localityLocationDenied =>
+      'No location access. Search for your town by name.';
+
+  @override
+  String get localityLocationBlocked =>
+      'Location is off for Forma. Turn it on in Settings or search by name.';
+
+  @override
+  String get localityLocationServiceOff =>
+      'Your phone\'s location is off. Turn it on in the phone\'s settings or search by name.';
+
+  @override
+  String get localityLocationFailed =>
+      'We couldn\'t get your location. Try again or search by name.';
+
+  @override
+  String get profileDataSources => 'Data sources';
+
+  @override
+  String get profileDataSourcesValue => 'SIRUTA, Wikidata';
+
+  @override
+  String get dataSourcesTitle => 'Data sources';
+
+  @override
+  String get dataSourcesLead =>
+      'Forma uses these public datasets. Thank you to the people who maintain them.';
+
+  @override
+  String get dataSourcesLocalitiesLabel => 'List of towns';
+
+  @override
+  String get dataSourcesSiruta => 'INS, SIRUTA register 2025';
+
+  @override
+  String get dataSourcesCcBy => 'Licence CC BY 4.0';
+
+  @override
+  String get dataSourcesLocalitiesUse =>
+      'Names of towns, communes and counties, used when you choose your town.';
+
+  @override
+  String get dataSourcesCoordinatesLabel => 'Town coordinates';
+
+  @override
+  String get dataSourcesWikidata => 'Wikidata';
+
+  @override
+  String get dataSourcesCc0 => 'Licence CC0 1.0 (public domain)';
+
+  @override
+  String get dataSourcesCoordinatesUse =>
+      'Used only on your phone, for “Use approximate location”.';
+
+  @override
+  String get localityKindMunicipality => 'Municipality';
+
+  @override
+  String get localityKindTown => 'Town';
+
+  @override
+  String get localityKindCommune => 'Commune';
+
+  @override
+  String localityOfMunicipality(String name) {
+    return '$name municipality';
+  }
+
+  @override
+  String localityOfTown(String name) {
+    return '$name town';
+  }
+
+  @override
+  String localityOfCommune(String name) {
+    return '$name commune';
+  }
+
+  @override
+  String localityDetail(String area, String county) {
+    return '$area · $county';
+  }
+
+  @override
+  String get consentsTitle => 'Your agreements';
+
+  @override
+  String get consentsLead =>
+      'You choose what data we keep in your account. You can change this anytime in Profile.';
+
+  @override
+  String get consentsTermsTitle => 'Terms and privacy';
+
+  @override
+  String get consentsRequired => 'REQUIRED';
+
+  @override
+  String consentsTermsText(String terms, String privacy) {
+    return 'I accept the $terms and the $privacy.';
+  }
+
+  @override
+  String get consentsTermsLink => 'Terms of use';
+
+  @override
+  String get consentsPrivacyLink => 'Privacy policy';
+
+  @override
+  String get consentsTermsSemantic =>
+      'I accept the Terms and the Privacy policy';
+
+  @override
+  String get consentsHealthTitle => 'Health data in your account';
+
+  @override
+  String get consentsHealthBody =>
+      'Injuries, weights and workout history, so we can sync your plan. Without consent, they stay only on this phone and the app works the same.';
+
+  @override
+  String get consentsHealthPhotos => 'Progress photos never reach the server.';
+
+  @override
+  String get consentsHealthSemantic =>
+      'I agree to keep my health data in my account';
+
+  @override
+  String get consentsOptional => 'Optional';
+
+  @override
+  String get consentsAnalyticsTitle => 'Anonymous statistics';
+
+  @override
+  String get consentsAnalyticsBody =>
+      'Usage statistics and crash reports, with no personal data. Helps us see what works and what breaks.';
+
+  @override
+  String get consentsMarketingTitle => 'News by notification';
+
+  @override
+  String get consentsMarketingBody => 'New features and community challenges.';
+
+  @override
+  String get consentsCreate => 'Create account';
+
+  @override
+  String get consentsHintRequired => 'Tick Terms and privacy to continue.';
+
+  @override
+  String get consentsHintSaved =>
+      'We save the date and version of each agreement.';
+
+  @override
+  String get consentsDocumentsError =>
+      'The agreements didn\'t load. Check your connection and try again.';
+
+  @override
+  String get accountRetry => 'Try again';
+
+  @override
+  String get confirmTitle => 'Check your email';
+
+  @override
+  String confirmBody(String email) {
+    return 'We sent a confirmation link to $email. Open it to activate your account.';
+  }
+
+  @override
+  String get confirmStep1 => 'Open the email from Forma.';
+
+  @override
+  String get confirmStep2 => 'Tap “Confirm account”. The app opens by itself.';
+
+  @override
+  String get confirmStep3 => 'Can\'t find it? Check Spam or Promotions too.';
+
+  @override
+  String get confirmOffline =>
+      'Until you confirm, the app works normally on this phone.';
+
+  @override
+  String get confirmOpenEmail => 'Open email app';
+
+  @override
+  String get confirmOpenEmailFailed =>
+      'We couldn\'t find an email app on this phone. Open the email on another device.';
+
+  @override
+  String get confirmResend => 'Resend email';
+
+  @override
+  String confirmResendIn(String time) {
+    return 'Resend email · $time';
+  }
+
+  @override
+  String get confirmResent => 'We sent the email again.';
+
+  @override
+  String get confirmWrongAddress => 'Wrong address';
+
+  @override
+  String get signInTitle => 'Welcome back';
+
+  @override
+  String get signInLead =>
+      'Sign in to bring back your plan, history and community group.';
+
+  @override
+  String get signInPasswordPlaceholder => 'Your password';
+
+  @override
+  String get signInForgot => 'Forgot password?';
+
+  @override
+  String get signInResetTitle => 'Reset password';
+
+  @override
+  String get signInResetBody =>
+      'We\'ll email you a link. For your safety, the link is valid for one hour.';
+
+  @override
+  String get signInResetSend => 'Send link';
+
+  @override
+  String signInResetSent(String email) {
+    return 'If there\'s an account for $email, the link is on its way. Check Spam or Promotions too.';
+  }
+
+  @override
+  String get signInSubmit => 'Sign in';
+
+  @override
+  String get signInNoAccount => 'No account?';
+
+  @override
+  String get signInNoAccountAction => 'Create one';
+
+  @override
+  String get newPasswordTitle => 'New password';
+
+  @override
+  String get newPasswordLead => 'Choose a new password for your account.';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get newPasswordSave => 'Save password';
+
+  @override
+  String get accountFailureInvalidCredentials =>
+      'The email or password doesn\'t match.';
+
+  @override
+  String get accountFailureEmailNotConfirmed =>
+      'Confirm your email first, using the link we sent when you created your account.';
+
+  @override
+  String get accountFailureWeakPassword =>
+      'This password is too easy to guess. Choose another.';
+
+  @override
+  String get accountFailureRateLimited =>
+      'Too many attempts. Try again in a minute.';
+
+  @override
+  String get accountFailureNetwork =>
+      'We can\'t connect. Check your connection and try again.';
+
+  @override
+  String get accountFailureRejected =>
+      'The server didn\'t accept the details. Check the form and try again.';
+
+  @override
+  String get accountFailureLinkExpired =>
+      'The link has expired or was already used. Ask for a new one.';
+
+  @override
+  String get accountFailureAgeLocked =>
+      'Your age group can no longer be changed upwards.';
+
+  @override
+  String get accountFailureLocalityTooSoon =>
+      'Your town changed recently. You can change it again in a few days.';
+
+  @override
+  String get accountFailureUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get profileAccountCreate => 'Create your account';
+
+  @override
+  String get profileAccountSignIn => 'Sign in';
+
+  @override
+  String profileAccountEmail(String email) {
+    return 'Account: $email';
+  }
+
+  @override
+  String get profileSignOut => 'Sign out';
+
+  @override
+  String get profileChangeAvatar => 'Change avatar';
+
+  @override
+  String profileSubtitle(String locality, String month) {
+    return '$locality · member since $month';
+  }
+
+  @override
+  String get profileCommunityNote =>
+      'In the community, only your avatar, first name and initial are shown.';
+
+  @override
+  String get profileGuestTitle => 'Profile';
+
+  @override
+  String get profileGuestSubtitle =>
+      'No account · everything stays on this phone';
+
+  @override
+  String get profileGroupAccount => 'Account';
+
+  @override
+  String get profileGroupTraining => 'Training';
+
+  @override
+  String get profileGroupPrivacy => 'Privacy';
+
+  @override
+  String get profilePersonalData => 'Personal details';
+
+  @override
+  String get profileLocality => 'Town';
+
+  @override
+  String get profileAvatar => 'Avatar';
+
+  @override
+  String get profileEquipment => 'Equipment profile';
+
+  @override
+  String get profileCalendar => 'Calendar';
+
+  @override
+  String profileCalendarOn(String time) {
+    return 'On · $time';
+  }
+
+  @override
+  String get profileCalendarOff => 'Off';
+
+  @override
+  String get profilePhotos => 'Progress photos';
+
+  @override
+  String profilePhotosValue(String day, String weeks) {
+    return '$day, every $weeks wk';
+  }
+
+  @override
+  String get profilePhotosOff => 'Reminder off';
+
+  @override
+  String get profileConsents => 'Agreements';
+
+  @override
+  String profileConsentsValue(String active, String total) {
+    return '$active of $total on';
+  }
+
+  @override
+  String get profileCorrectAgeValue => 'once only';
+
+  @override
+  String get profileLoadFailed =>
+      'Your profile didn\'t load. Check your connection and try again.';
+
+  @override
+  String get profileDeleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountCalendarNote =>
+      'Before you uninstall the app, turn off sync in Profile › Calendar so we can delete the Forma events.';
+
+  @override
+  String get deleteAccountCancel => 'Cancel';
+
+  @override
+  String get avatarTitle => 'Your avatar';
+
+  @override
+  String get avatarPreviewLabel => 'Chosen avatar';
+
+  @override
+  String get avatarLead =>
+      'This is how you appear in the community, next to your messages.';
+
+  @override
+  String get avatarPick => 'Pick one';
+
+  @override
+  String get avatarGroupLabel => 'Avatars';
+
+  @override
+  String get avatarNote =>
+      'A real profile photo will come in a future version. Progress photos can\'t be used as an avatar.';
+
+  @override
+  String get avatarSave => 'Save avatar';
+
+  @override
+  String avatarSilhouette(String hair, String background) {
+    return 'Silhouette, $hair, $background background';
+  }
+
+  @override
+  String avatarInitials(String background) {
+    return 'Initials on a $background background';
+  }
+
+  @override
+  String get avatarHairShort => 'short hair';
+
+  @override
+  String get avatarHairLong => 'long hair';
+
+  @override
+  String get avatarHairBun => 'bun';
+
+  @override
+  String get avatarHairCurly => 'curly hair';
+
+  @override
+  String get avatarHairSidePart => 'side part';
+
+  @override
+  String get avatarHairNone => 'no hair';
+
+  @override
+  String get avatarBgLime => 'lime';
+
+  @override
+  String get avatarBgInk => 'black';
+
+  @override
+  String get avatarBgViolet => 'purple';
+
+  @override
+  String get avatarBgBlue => 'blue';
+
+  @override
+  String get avatarBgCoral => 'coral';
+
+  @override
+  String get avatarBgGrey => 'grey';
+
+  @override
+  String get avatarBgPink => 'pink';
+
+  @override
+  String get personalTitle => 'Personal details';
+
+  @override
+  String get personalLead =>
+      'Names appear in the community as first name and initial. Your phone is only for account recovery.';
+
+  @override
+  String get personalEmailNote =>
+      'The account email can\'t be changed in the app yet.';
+
+  @override
+  String get personalSave => 'Save';
+
+  @override
+  String get consentsManageSave => 'Save agreements';
+
+  @override
+  String get consentsTermsAccepted =>
+      'Accepted when you created your account. You can only withdraw them by deleting your account.';
+
+  @override
+  String get consentsHealthOffNote =>
+      'Without consent, health data stays only on this phone.';
+
+  @override
+  String sessionOptionsMeta(String day, String length) {
+    return '$day · $length';
+  }
+
+  @override
+  String get sessionMoveTitle => 'Move to another day';
+
+  @override
+  String get sessionMoveSubtitle => 'Pick a free day this week.';
+
+  @override
+  String get sessionSkipTitle => 'Skip';
+
+  @override
+  String sessionSkipMovesTo(String session, String day) {
+    return '$session moves to $day. Your streak and progress are kept.';
+  }
+
+  @override
+  String sessionSkipDropped(String session) {
+    return 'There\'s no room left for $session this week. Your streak and progress are kept.';
+  }
+
+  @override
+  String sessionStreakNote(String streak) {
+    return 'Your streak: $streak. Once every 4 weeks, a week without training can be a “pause” without losing your streak.';
+  }
+
+  @override
+  String get sessionPauseNote =>
+      'Once every 4 weeks, a week without training can be a “pause” without losing your streak.';
+
+  @override
+  String sessionPauseUsedNote(String streak, String date) {
+    return 'Your streak: $streak. Your pause is used; the next one is available from $date.';
+  }
+
+  @override
+  String get sessionExtraPrompt => 'Up for one more session on a free day?';
+
+  @override
+  String get todayOptionsLink => 'Move or skip';
+
+  @override
+  String todayPauseUsed(String date) {
+    return 'Pause used · next one available from $date';
+  }
+
+  @override
+  String todayDaySkipped(String day) {
+    return '$day, skipped';
+  }
+
+  @override
+  String planWeekMoved(String day) {
+    return 'This week: moved to $day';
+  }
+
+  @override
+  String get planWeekSkipped => 'This week: skipped';
+
+  @override
+  String get moveHeader => 'Move workout';
+
+  @override
+  String get moveTitle => 'When will you do it?';
+
+  @override
+  String moveSubtitleToday(String session, String length) {
+    return '$session, $length. Pick today or a free day until Sunday.';
+  }
+
+  @override
+  String moveSubtitle(String session, String length) {
+    return '$session, $length. Pick a free day from today until Sunday.';
+  }
+
+  @override
+  String get moveDaysLabel => 'Available days';
+
+  @override
+  String get moveRecommended => 'Recommended';
+
+  @override
+  String moveDayToday(String date) {
+    return 'Today, $date';
+  }
+
+  @override
+  String get movePlannedDay => 'Planned day';
+
+  @override
+  String get moveNoWorkoutDay => 'No workout that day';
+
+  @override
+  String moveFreeAt(String time) {
+    return 'free at $time';
+  }
+
+  @override
+  String get moveFreeAllDay => 'free all day';
+
+  @override
+  String get moveFreeWholeMorning => 'free all morning';
+
+  @override
+  String get moveFreeWholeAfternoon => 'free all afternoon';
+
+  @override
+  String get moveFreeWholeEvening => 'free all evening';
+
+  @override
+  String get moveFreeMorning => 'free in the morning';
+
+  @override
+  String get moveFreeAfternoon => 'free in the afternoon';
+
+  @override
+  String get moveFreeEvening => 'free in the evening';
+
+  @override
+  String moveBusy(String range) {
+    return 'busy $range';
+  }
+
+  @override
+  String moveStatusPair(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String get moveCalendarNote =>
+      'We only read busy times from your calendar, without titles. Nothing leaves your phone.';
+
+  @override
+  String get moveStaysToday => 'Keep it today';
+
+  @override
+  String moveStaysOn(String day) {
+    return 'Keep it on $day';
+  }
+
+  @override
+  String moveTo(String day) {
+    return 'Move to $day';
+  }
+
+  @override
+  String get moveUnchanged => 'Your schedule stays the same.';
+
+  @override
+  String movePreview(String session, String day, String next, String nextDay) {
+    return 'After the move: $session on $day, then $next on $nextDay.';
+  }
+
+  @override
+  String movePreviewLast(String session, String day) {
+    return 'After the move: $session on $day.';
+  }
+
+  @override
+  String get moveCalendarUpdates => 'The calendar event is updated too.';
+
+  @override
+  String extraMeta(String date, String length, String profile) {
+    return '$date · $length · $profile';
+  }
+
+  @override
+  String get extraTitleFullBody => 'Full body';
+
+  @override
+  String get extraTitleRecovery => 'Mobility and easy cardio';
+
+  @override
+  String listAnd(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String get extraWhyTitle => 'Why this workout';
+
+  @override
+  String get extraWhyFullBody =>
+      'You haven\'t trained in the last 3 days, so today you\'ll work your whole body.';
+
+  @override
+  String get extraWhyRecovery =>
+      'All your major muscle groups have worked hard in the last few days. Mobility and some easy cardio will help you more today.';
+
+  @override
+  String extraWhyRecent(String worked, String focus) {
+    return 'You trained $worked. Today: $focus.';
+  }
+
+  @override
+  String extraWhyRested(String focus) {
+    return 'Today you\'ll work your most rested muscle groups: $focus.';
+  }
+
+  @override
+  String extraWorkedOn(String groups, String when) {
+    return '$groups $when';
+  }
+
+  @override
+  String get extraWhenToday => 'today';
+
+  @override
+  String get extraWhenYesterday => 'yesterday';
+
+  @override
+  String get extraWhenTwoDaysAgo => 'the day before yesterday';
+
+  @override
+  String get muscleGroupTheLegs => 'legs';
+
+  @override
+  String get muscleGroupTheBack => 'back';
+
+  @override
+  String get muscleGroupTheChest => 'chest';
+
+  @override
+  String get muscleGroupTheShoulders => 'shoulders';
+
+  @override
+  String get muscleGroupTheArms => 'arms';
+
+  @override
+  String get muscleGroupTheAbs => 'abs';
+
+  @override
+  String get extraMusclesTitle => 'Your muscles, last 3 days';
+
+  @override
+  String get extraRested => 'rested';
+
+  @override
+  String get extraPartial => 'partly worked';
+
+  @override
+  String get extraTired => 'tired';
+
+  @override
+  String extraTiredWhen(String when) {
+    return 'tired · $when';
+  }
+
+  @override
+  String extraMuscleLabel(String group, String state) {
+    return '$group: $state';
+  }
+
+  @override
+  String extraCardio(String minutes) {
+    return 'Easy cardio · $minutes';
+  }
+
+  @override
+  String get extraCardioBike => 'On the bike, at a conversational pace';
+
+  @override
+  String get extraCardioWalk => 'Brisk walk, at a conversational pace';
+
+  @override
+  String get extraSecondDay =>
+      'It\'s your second training day in a row. If you want another one tomorrow, we recommend a rest day first.';
+
+  @override
+  String get extraThirdDay =>
+      'It\'s your third training day in a row. We recommend a rest day; if you still want to train, take it easy.';
+
+  @override
+  String extraOverWeekly(String count) {
+    return 'You\'ve already done $count workouts this week. Your body recovers and grows on rest days.';
+  }
+
+  @override
+  String get extraScheduleUnchanged => 'Your planned schedule doesn\'t change.';
+
+  @override
+  String get extraOtherVariant => 'Another option';
+
+  @override
+  String get extraStart => 'Start';
+
+  @override
+  String get calendarSettingsTitle => 'Calendar';
+
+  @override
+  String get calendarSyncTitle => 'Workouts in your calendar';
+
+  @override
+  String get calendarSyncSubtitle => 'The next 4 weeks, updated automatically';
+
+  @override
+  String get calendarWhich => 'Which calendar';
+
+  @override
+  String get calendarOnThisPhone => 'On this phone';
+
+  @override
+  String get calendarTime => 'Workout time';
+
+  @override
+  String get calendarEarlier => 'Earlier';
+
+  @override
+  String get calendarLater => 'Later';
+
+  @override
+  String get calendarDuration => 'Duration';
+
+  @override
+  String get calendarFromPlan => 'from your plan';
+
+  @override
+  String get calendarSuggestTitle => 'Suggest free days';
+
+  @override
+  String get calendarSuggestSubtitle =>
+      'We only read busy times, not titles, to suggest days when you move a workout.';
+
+  @override
+  String get calendarPreviewTitle => 'How it looks in your calendar';
+
+  @override
+  String calendarPreviewWhen(String date, String start, String end) {
+    return '$date · $start–$end';
+  }
+
+  @override
+  String get calendarPreviewNote =>
+      'No exercises, weights or other health details in the title. Nothing from your calendar leaves your phone.';
+
+  @override
+  String get calendarStop => 'Stop and delete Forma events';
+
+  @override
+  String get calendarNoAccess =>
+      'Forma doesn\'t have access to your calendar. Events already added stay as they were.';
+
+  @override
+  String get calendarWriteOnly =>
+      'Forma can only add events. To move and delete them too, give it full calendar access in Settings.';
+
+  @override
+  String get calendarOpenSettings => 'Open Settings';
+
+  @override
+  String get calendarMissing =>
+      'The chosen calendar is no longer on this phone. Pick another one.';
+
+  @override
+  String get calendarReadOnly =>
+      'The chosen calendar can\'t be edited. Pick another one.';
+
+  @override
+  String get calendarFailed =>
+      'The calendar couldn\'t be updated. We\'ll try again at the next change.';
+
+  @override
+  String get calendarNoCalendars =>
+      'There\'s no calendar on this phone we can add events to.';
+
+  @override
+  String calendarPermissionWeek(String week) {
+    return 'Week $week';
+  }
+
+  @override
+  String get calendarPermissionTitle => 'Your workouts, in your calendar';
+
+  @override
+  String calendarPermissionAdd(String title) {
+    return 'We only add your planned workouts, titled $title.';
+  }
+
+  @override
+  String get calendarPermissionUpdate =>
+      'We move them when you move a day and delete them if you stop syncing. We don\'t touch other events.';
+
+  @override
+  String get calendarPermissionRead =>
+      'We don\'t read the titles of other events. Only if you want, we use busy times to suggest free days.';
+
+  @override
+  String get calendarPermissionNote =>
+      'Your phone will ask for calendar access. You can withdraw it anytime in Settings.';
+
+  @override
+  String get calendarPermissionLater => 'Not now';
+
+  @override
+  String get profileHealthData => 'Training data';
+
+  @override
+  String get profileHealthSynced => 'Backed up to your account';
+
+  @override
+  String get profileHealthLocal => 'Only on this phone';
+
+  @override
+  String get profileHealthSyncing => 'Syncing…';
+
+  @override
+  String get profileHealthFailed => 'Not synced yet';
+
+  @override
+  String get consentsHealthWithdrawNote =>
+      'When you save, the copy of your health data in your account is deleted. Everything stays on this phone.';
+
+  @override
+  String get profileHealthOtherAccount => 'Linked to another account';
+
+  @override
+  String get localDataSignOutTitle =>
+      'Delete your training data from this phone?';
+
+  @override
+  String get localDataSignOutBody =>
+      'Your plan, schedule, workouts and progress photos. If you keep them, they\'ll be here when you sign in again.';
+
+  @override
+  String get localDataSwitchTitle => 'Delete the data on this phone?';
+
+  @override
+  String get localDataSwitchBody =>
+      'The old account\'s plan, schedule, workouts and progress photos are deleted from this phone. Then we bring in the new account\'s data.';
+
+  @override
+  String get localDataWorkouts => 'Workouts';
+
+  @override
+  String get localDataPhotos => 'Progress photos';
+
+  @override
+  String get localDataUnknownCount => '—';
+
+  @override
+  String get localDataPhotosNote =>
+      'Progress photos aren\'t in your account: once deleted, they can\'t be recovered.';
+
+  @override
+  String get localDataAccountCopyNote =>
+      'Whatever is synced stays in your account and comes back when you sign in again.';
+
+  @override
+  String get localDataNoCopyNote =>
+      'Without consent for health data, nothing is in your account: deleting is permanent.';
+
+  @override
+  String get localDataOldAccountNote =>
+      'Whatever was synced stays in the old account.';
+
+  @override
+  String get localDataKeep => 'Keep';
+
+  @override
+  String get localDataDelete => 'Delete from this phone';
+
+  @override
+  String get localDataSwitchConfirm => 'Delete and use the new account';
+
+  @override
+  String get localDataBack => 'Back';
+
+  @override
+  String get accountSwitchEyebrow => 'ANOTHER ACCOUNT ON THIS PHONE';
+
+  @override
+  String get accountSwitchTitle => 'The data here belongs to another account';
+
+  @override
+  String accountSwitchLead(String email) {
+    return 'You signed in as $email. The plan, workouts and photos on this phone belong to another Forma account, and two accounts\' data never mix.';
+  }
+
+  @override
+  String get accountSwitchOnPhone => 'On this phone';
+
+  @override
+  String get accountSwitchUseNew => 'Use the new account';
+
+  @override
+  String get accountSwitchUseNewNote =>
+      'The data on this phone is deleted, then the new account\'s data comes in.';
+
+  @override
+  String get accountSwitchCancel => 'Cancel';
+
+  @override
+  String get accountSwitchCancelNote =>
+      'Signs you out of the new account. The data on this phone stays as it is.';
+
+  @override
+  String get accountSwitchFailed =>
+      'We couldn\'t delete all the data. Try again.';
+
+  @override
+  String get welcomeCreateAccount => 'Create an account';
+
+  @override
+  String get welcomeWithoutAccount => 'Continue without an account';
+
+  @override
+  String get confirmContinuePlan => 'Continue with your plan';
+
+  @override
+  String get confirmEmailBanner => 'Confirm your email';
+
+  @override
+  String get confirmEmailBannerDetail => 'Syncing starts once you confirm.';
+
+  @override
+  String get communityAccountLead =>
+      'Groups are for members with an account, so we know who\'s writing. Your plan and workouts work the same without one.';
+
+  @override
+  String communityAccountPendingLead(String email) {
+    return 'Confirm your email to join the community. The link is in the email we sent to $email.';
+  }
+
+  @override
+  String get confirmExpiredBanner => 'Your confirmation link has expired';
+
+  @override
+  String get confirmExpiredBannerDetail =>
+      'Create your account again. Your plan stays on this phone.';
+
+  @override
+  String get confirmExpiredTitle => 'The link has expired';
+
+  @override
+  String confirmExpiredBody(String email) {
+    return 'The account for $email wasn\'t confirmed within 7 days, so we deleted it. Your plan and workouts on this phone stay.';
+  }
+
+  @override
+  String get confirmExpiredNote =>
+      'Create your account again, with the same address or a different one.';
+
+  @override
+  String get confirmExpiredRecreate => 'Create your account again';
+
+  @override
+  String get confirmExpiredLater => 'Not now';
+
+  @override
+  String get confirmLinkFailed =>
+      'The link has expired or was already used. Ask for a new one with “Resend email”.';
+
+  @override
+  String communityAccountExpiredLead(String email) {
+    return 'The confirmation link sent to $email has expired and the account was deleted. Create it again to join the community.';
+  }
+
+  @override
+  String get deleteAccountScreenTitle => 'Delete account';
+
+  @override
+  String get deleteAccountLead =>
+      'Deletion is permanent: the account can\'t be recovered.';
+
+  @override
+  String get deleteAccountDeletedLabel => 'What gets deleted';
+
+  @override
+  String get deleteAccountDeletedAccount =>
+      'Your account: email, password and the consents you gave';
+
+  @override
+  String get deleteAccountDeletedProfile =>
+      'Your profile: name, phone, locality and avatar';
+
+  @override
+  String get deleteAccountDeletedHealth =>
+      'The plan, schedule and workout history in your account';
+
+  @override
+  String get deleteAccountDeletedMessages => 'Your Community messages';
+
+  @override
+  String get deleteAccountKeptLabel => 'What stays';
+
+  @override
+  String get deleteAccountKeptReported =>
+      'Reported messages under moderation: we keep them for at most 90 days, only for moderation, then they\'re deleted automatically.';
+
+  @override
+  String get deleteAccountKeptLog =>
+      'The admin log keeps only the fact that an account was deleted and when, with no data about you.';
+
+  @override
+  String get deleteAccountPhoneLabel => 'On this phone';
+
+  @override
+  String get deleteAccountWipe => 'Also delete the data on this phone';
+
+  @override
+  String get deleteAccountWipeBody =>
+      'The plan, schedule, workouts and progress photos.';
+
+  @override
+  String get deleteAccountKeepNote =>
+      'If you leave this unchecked, the data stays on this phone: you can use it without an account or with a new one.';
+
+  @override
+  String get deleteAccountCalendarOn =>
+      'Calendar sync is on: we\'ll also delete the Forma events from your calendar.';
+
+  @override
+  String get deleteAccountConfirmLabel => 'Confirmation';
+
+  @override
+  String get deleteAccountWordField => 'Type DELETE to confirm';
+
+  @override
+  String get deleteAccountWord => 'DELETE';
+
+  @override
+  String get deleteAccountUsePassword => 'Confirm with my password';
+
+  @override
+  String get deleteAccountUseWord => 'Confirm with DELETE';
+
+  @override
+  String get deleteAccountPasswordField => 'Account password';
+
+  @override
+  String get deleteAccountWrongPassword =>
+      'That password isn\'t right. Your account wasn\'t deleted.';
+
+  @override
+  String get deleteAccountNotDeleted =>
+      'Your account wasn\'t deleted and the data on this phone is still there.';
+
+  @override
+  String get deleteAccountButton => 'Delete account permanently';
+
+  @override
+  String get deleteAccountBusy => 'Deleting your account…';
+
+  @override
+  String get deleteAccountDoneTitle => 'Your account was deleted';
+
+  @override
+  String get deleteAccountCalendarFailed =>
+      'The Forma events couldn\'t be removed from your calendar. Delete them in your Calendar app.';
+
+  @override
+  String get deleteAccountLocalFailed =>
+      'Some data on this phone couldn\'t be deleted. To remove it, uninstall the app.';
+
+  @override
+  String get deleteAccountDoneOk => 'Got it';
+
+  @override
+  String get profileExportData => 'Export my data';
+
+  @override
+  String get profileExportDataValue => 'JSON file';
+
+  @override
+  String get exportTitle => 'Export my data';
+
+  @override
+  String get exportLead =>
+      'A JSON file with your data from your account and from this phone. Any text editor can open it.';
+
+  @override
+  String get exportAccountLabel => 'From your account';
+
+  @override
+  String get exportAccountProfile =>
+      'Your profile: name, email, phone, locality, avatar and the date you joined';
+
+  @override
+  String get exportAccountConsents =>
+      'Your consent log: what you accepted or withdrew, with the document version and date';
+
+  @override
+  String get exportAccountHealth =>
+      'The synced plan, schedule and workouts, if you allowed health data';
+
+  @override
+  String get exportPhoneLabel => 'From this phone';
+
+  @override
+  String get exportPhoneData => 'The plan, schedule and workout history';
+
+  @override
+  String get exportPhotosNote =>
+      'Progress photos aren\'t in your account, so they\'re not in the file.';
+
+  @override
+  String get exportPersonalNote =>
+      'The file contains personal data: keep it somewhere safe and only share it with people you trust.';
+
+  @override
+  String get exportDownload => 'Download the file';
+
+  @override
+  String get exportBusy => 'Preparing the file…';
+
+  @override
+  String exportSaved(String fileName) {
+    return 'Saved $fileName.';
+  }
+
+  @override
+  String get exportNotCreated => 'The file wasn\'t created.';
+
+  @override
+  String get exportSaveFailed => 'The file couldn\'t be saved. Try again.';
+
+  @override
+  String get deleteAccountExportFirst => 'Export your data first';
+
+  @override
+  String get adminWindowTitle => 'Forma · Admin';
+
+  @override
+  String get adminTitle => 'Admin';
+
+  @override
+  String get adminNotConfigured =>
+      'The panel has no server configuration. Start it with --dart-define-from-file=env/dev.json (see README, “Admin panel, local”).';
+
+  @override
+  String get adminLoading => 'Loading…';
+
+  @override
+  String get adminSignInTitle => 'Sign in to the panel';
+
+  @override
+  String get adminSignInLead =>
+      'Administrators only. After the password, the panel asks for the code from your authenticator app.';
+
+  @override
+  String get adminEmail => 'Email';
+
+  @override
+  String get adminPassword => 'Password';
+
+  @override
+  String get adminSignIn => 'Sign in';
+
+  @override
+  String get adminSignInMissing => 'Enter your email and password.';
+
+  @override
+  String get adminSignInFailed => 'The email or password is incorrect.';
+
+  @override
+  String get adminSignInNote =>
+      'The session isn\'t kept in the browser: after reloading the page you sign in again, with the code.';
+
+  @override
+  String get adminRateLimited => 'Too many attempts. Wait a few minutes.';
+
+  @override
+  String get adminVerifyTitle => 'Verification code';
+
+  @override
+  String get adminVerifyLead =>
+      'Enter the 6-digit code from your authenticator app.';
+
+  @override
+  String get adminCodeLabel => '6-digit code';
+
+  @override
+  String get adminCodeInvalid => 'The code has 6 digits.';
+
+  @override
+  String get adminCodeFailed =>
+      'The code is wrong or has expired. Enter the new code from the app.';
+
+  @override
+  String get adminConfirm => 'Confirm';
+
+  @override
+  String get adminSignOut => 'Sign out';
+
+  @override
+  String get adminEnrollTitle => 'Two-step sign-in';
+
+  @override
+  String get adminEnrollLead =>
+      'The panel requires a code from an authenticator app (for example Google Authenticator, Aegis or 1Password). Without it, the panel shows nothing.';
+
+  @override
+  String get adminEnrollStepKey =>
+      '1. Add a new account in the app with this key:';
+
+  @override
+  String adminEnrollKeyLabel(String key) {
+    return 'Key: $key';
+  }
+
+  @override
+  String get adminEnrollCopy => 'Copy key';
+
+  @override
+  String get adminEnrollCopied => 'Copied';
+
+  @override
+  String get adminEnrollCopyLink => 'Copy link';
+
+  @override
+  String get adminEnrollType => 'Type: time-based (TOTP), 6 digits.';
+
+  @override
+  String get adminEnrollLink => 'Or, if the app accepts links:';
+
+  @override
+  String get adminEnrollStepCode => '2. Enter the first code shown by the app:';
+
+  @override
+  String get adminNoAccessTitle => 'This account has no access';
+
+  @override
+  String get adminNoAccessLead =>
+      'The panel is for administrators only. The role is granted only from the server console, not from the app.';
+
+  @override
+  String get adminSearchLabel => 'Search users';
+
+  @override
+  String get adminSearchPlaceholder =>
+      'Search users (first name or exact email)';
+
+  @override
+  String adminUserChip(String name) {
+    return '$name · Admin';
+  }
+
+  @override
+  String get adminMfaActive => '2FA ON';
+
+  @override
+  String get adminNavLabel => 'Sections';
+
+  @override
+  String adminNavCount(String label, int count) {
+    return '$label, $count';
+  }
+
+  @override
+  String get adminNavRequests => 'Group requests';
+
+  @override
+  String get adminNavReports => 'Reports';
+
+  @override
+  String get adminNavUsers => 'Users and suspensions';
+
+  @override
+  String get adminNavAnnouncements => 'Area announcements';
+
+  @override
+  String get adminNavModerators => 'Local moderators';
+
+  @override
+  String get adminNavAudit => 'Action log';
+
+  @override
+  String get adminNavVersion => 'App · minimum version';
+
+  @override
+  String get adminAuditNote =>
+      'Every action is written to the log, with the admin, the date and the reason. The log can\'t be deleted, not even by admins; entries older than 2 years are deleted automatically.';
+
+  @override
+  String get adminRequestsLead =>
+      'One request per locality. Approving creates General, Beginners and Home workouts automatically.';
+
+  @override
+  String get adminStatPending => 'pending';
+
+  @override
+  String adminStatApproved(String month) {
+    return 'approved in $month';
+  }
+
+  @override
+  String get adminStatRejected => 'rejected';
+
+  @override
+  String get adminRequestsEmpty => 'No pending requests.';
+
+  @override
+  String get adminColLocality => 'Locality';
+
+  @override
+  String get adminColCounty => 'County';
+
+  @override
+  String get adminColRequestedBy => 'Requested by';
+
+  @override
+  String get adminColDate => 'Date';
+
+  @override
+  String get adminColModerator => 'Local moderator';
+
+  @override
+  String get adminColActions => 'Actions';
+
+  @override
+  String get adminColMessage => 'Message';
+
+  @override
+  String get adminColGroup => 'Group';
+
+  @override
+  String get adminColReason => 'Reason';
+
+  @override
+  String get adminColReports => 'Reports';
+
+  @override
+  String get adminColStatus => 'Status';
+
+  @override
+  String adminAccountSince(String month) {
+    return 'account since $month';
+  }
+
+  @override
+  String get adminYes => 'Yes';
+
+  @override
+  String get adminNo => 'No';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminReject => 'Reject';
+
+  @override
+  String get adminRejectEllipsis => 'Reject…';
+
+  @override
+  String adminActionFor(String action, String target) {
+    return '$action: $target';
+  }
+
+  @override
+  String adminRejectTitle(String area) {
+    return 'Reject the request for $area';
+  }
+
+  @override
+  String get adminRejectLead =>
+      'The person who asked for the group sees the reason in the app.';
+
+  @override
+  String get adminRejectReason => 'Reason';
+
+  @override
+  String get adminRecentReports => 'Recent reports';
+
+  @override
+  String get adminReportsNote =>
+      'Messages with 3 reports are hidden automatically until reviewed. Kept for at most 90 days.';
+
+  @override
+  String adminAllReports(int count) {
+    return 'See all reports ($count)';
+  }
+
+  @override
+  String get adminReportsOpen => 'To review';
+
+  @override
+  String get adminReportsHidden => 'Hidden by moderation';
+
+  @override
+  String get adminReportsEmpty => 'No reports.';
+
+  @override
+  String adminReportWorkout(String title) {
+    return 'Workout: $title';
+  }
+
+  @override
+  String adminReportGroup(String area, String group) {
+    return '$area · $group';
+  }
+
+  @override
+  String get adminGroupGeneral => 'General';
+
+  @override
+  String adminToday(String time) {
+    return 'today, $time';
+  }
+
+  @override
+  String adminYesterday(String time) {
+    return 'yesterday, $time';
+  }
+
+  @override
+  String get adminStatusAutoHidden => 'Auto-hidden';
+
+  @override
+  String get adminStatusInReview => 'In review';
+
+  @override
+  String get adminStatusHidden => 'Hidden';
+
+  @override
+  String get adminHide => 'Hide';
+
+  @override
+  String get adminDismissReport => 'Dismiss report';
+
+  @override
+  String get adminSuspendAuthor => 'Suspend author…';
+
+  @override
+  String adminSuspendTitle(String name) {
+    return 'Suspend $name';
+  }
+
+  @override
+  String get adminSuspendLead =>
+      'The account loses access to Community (can\'t read, post or report). The plan and workouts keep working.';
+
+  @override
+  String get adminSuspendLength => 'Length';
+
+  @override
+  String get adminSuspendDay => '1 day';
+
+  @override
+  String get adminSuspendWeek => '7 days';
+
+  @override
+  String get adminSuspendMonth => '30 days';
+
+  @override
+  String get adminSuspendPermanent => 'Permanent';
+
+  @override
+  String get adminSuspendReason => 'Reason';
+
+  @override
+  String get adminSuspendReasonHint =>
+      'The suspended person sees it in the app. At most 300 characters.';
+
+  @override
+  String get adminSuspend => 'Suspend';
+
+  @override
+  String get adminFailureNotAdmin =>
+      'This account no longer has the admin role.';
+
+  @override
+  String get adminFailureMfa =>
+      'The session needs the verification code again.';
+
+  @override
+  String get adminFailureStale =>
+      'Something changed in the meantime (maybe another admin decided). The list has been updated.';
+
+  @override
+  String get adminFailureReasonRequired => 'Enter the reason.';
+
+  @override
+  String get adminFailureReasonTooLong =>
+      'The reason has at most 300 characters.';
+
+  @override
+  String get adminFailureInvalidUntil => 'The end date must be in the future.';
+
+  @override
+  String get adminFailureSuspendSelf => 'You can\'t suspend yourself.';
+
+  @override
+  String get adminFailureSuspendAdmin =>
+      'An admin can\'t be suspended from the panel.';
+
+  @override
+  String get adminFailureAlreadySuspended =>
+      'The account already has an active suspension.';
+
+  @override
+  String get adminFailureNoSuspension =>
+      'The account has no active suspension.';
+
+  @override
+  String get adminFailureUserNotFound => 'The account no longer exists.';
+
+  @override
+  String get adminFailureQueryTooShort => 'Enter at least 2 letters.';
+
+  @override
+  String get adminFailureTitleRequired => 'Enter the title.';
+
+  @override
+  String get adminFailureTitleTooLong => 'The title has at most 80 characters.';
+
+  @override
+  String get adminFailureBodyRequired => 'Enter the announcement text.';
+
+  @override
+  String get adminFailureBodyTooLong => 'The text has at most 500 characters.';
+
+  @override
+  String get adminFailureAreaNotFound => 'The area doesn\'t exist.';
+
+  @override
+  String get adminFailureAnnouncementEnded =>
+      'The announcement has already ended.';
+
+  @override
+  String get adminFailureInvalidVersion =>
+      'The version looks like 1.3.0 (three numbers).';
+
+  @override
+  String get adminFailureModeratorAdult => 'Local moderators are at least 18.';
+
+  @override
+  String get adminFailureModeratorArea =>
+      'A local moderator must live in their area.';
+
+  @override
+  String get adminFailureGroupMissing => 'The area has no groups yet.';
+
+  @override
+  String get adminFailureAlreadyModerator =>
+      'Already a local moderator in this area.';
+
+  @override
+  String get adminFailureNetwork =>
+      'The server isn\'t responding. Check your internet connection and try again.';
+
+  @override
+  String get adminNone => '—';
+
+  @override
+  String get adminSearchAction => 'Search';
+
+  @override
+  String get adminSearchEmpty => 'No results.';
+
+  @override
+  String get adminChange => 'Change';
+
+  @override
+  String get adminClose => 'Close';
+
+  @override
+  String get adminColName => 'Name';
+
+  @override
+  String get adminColArea => 'Area';
+
+  @override
+  String get adminColAge => 'Age';
+
+  @override
+  String get adminColStart => 'Start';
+
+  @override
+  String get adminColEnd => 'End';
+
+  @override
+  String get adminColBy => 'By';
+
+  @override
+  String get adminColAnnouncement => 'Announcement';
+
+  @override
+  String get adminColPeriod => 'Period';
+
+  @override
+  String get adminColSince => 'Since';
+
+  @override
+  String get adminColWhen => 'When';
+
+  @override
+  String get adminColWho => 'Who';
+
+  @override
+  String get adminColAction => 'Action';
+
+  @override
+  String get adminColTarget => 'Target';
+
+  @override
+  String get adminColDetails => 'Details';
+
+  @override
+  String adminPlace(String locality, String county) {
+    return '$locality, $county';
+  }
+
+  @override
+  String get adminUsersLead =>
+      'Search by first name (“Andrei”, “Andrei P”) or by the exact email. Results never show the email or phone.';
+
+  @override
+  String get adminUsersPrompt =>
+      'Enter a first name or an email and press “Search”.';
+
+  @override
+  String get adminUsersEmpty => 'No accounts found.';
+
+  @override
+  String get adminAgeUnder16 => 'under 16';
+
+  @override
+  String get adminAgeTeen => '16–17';
+
+  @override
+  String get adminAgeAdult => '18+';
+
+  @override
+  String get adminTagAdmin => 'Admin';
+
+  @override
+  String get adminTagModerator => 'Local moderator';
+
+  @override
+  String get adminTagSuspended => 'Suspended';
+
+  @override
+  String get adminTagActive => 'Active';
+
+  @override
+  String adminSuspendedUntil(String date) {
+    return 'until $date';
+  }
+
+  @override
+  String get adminSuspendedPermanent => 'permanently';
+
+  @override
+  String adminModeratorIn(String areas) {
+    return 'moderator in $areas';
+  }
+
+  @override
+  String get adminHistory => 'History';
+
+  @override
+  String get adminSuspendEllipsis => 'Suspend…';
+
+  @override
+  String get adminLiftEllipsis => 'Lift suspension…';
+
+  @override
+  String get adminLift => 'Lift suspension';
+
+  @override
+  String adminLiftTitle(String name) {
+    return 'Lift the suspension for $name';
+  }
+
+  @override
+  String get adminLiftLead =>
+      'The account gets Community access back. The reason stays in the log.';
+
+  @override
+  String get adminGrantEllipsis => 'Local moderator…';
+
+  @override
+  String adminHistoryTitle(String name) {
+    return 'Suspensions · $name';
+  }
+
+  @override
+  String get adminHistoryEmpty => 'No suspensions.';
+
+  @override
+  String get adminSuspensionPermanent => 'permanent';
+
+  @override
+  String get adminSuspensionActive => 'Active';
+
+  @override
+  String get adminSuspensionLifted => 'Lifted';
+
+  @override
+  String get adminSuspensionEnded => 'Ended';
+
+  @override
+  String adminSuspensionLiftedDetail(String date, String reason) {
+    return 'on $date: $reason';
+  }
+
+  @override
+  String get adminAnnouncementsLead =>
+      'They appear at the top of the Community chat for the area’s members, until they end or you stop them. Each person can close the announcement for themselves.';
+
+  @override
+  String get adminNewAnnouncement => 'New announcement…';
+
+  @override
+  String get adminAnnouncementsEmpty => 'No announcements.';
+
+  @override
+  String get adminAllAreas => 'All areas';
+
+  @override
+  String adminPeriodRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String adminPeriodOpen(String start) {
+    return 'from $start, until stopped';
+  }
+
+  @override
+  String get adminStatusActive => 'Active';
+
+  @override
+  String get adminStatusEnded => 'Stopped';
+
+  @override
+  String get adminEnd => 'Stop';
+
+  @override
+  String adminEndTitle(String title) {
+    return 'Stop the announcement “$title”?';
+  }
+
+  @override
+  String get adminEndLead =>
+      'It disappears from the chat for all members of the area. It stays in the list and in the log.';
+
+  @override
+  String get adminAnnouncementDialogTitle => 'New announcement';
+
+  @override
+  String get adminAnnouncementArea => 'Area';
+
+  @override
+  String get adminAnnouncementOneArea => 'One area';
+
+  @override
+  String get adminAnnouncementTitleLabel => 'Title';
+
+  @override
+  String get adminAnnouncementBodyLabel => 'Text';
+
+  @override
+  String get adminAnnouncementBodyHint =>
+      'At most 500 characters. Shown in full when the person taps the announcement.';
+
+  @override
+  String get adminAnnouncementLength => 'How long';
+
+  @override
+  String get adminAnnouncementOpen => 'Until stopped';
+
+  @override
+  String get adminPublish => 'Publish';
+
+  @override
+  String get adminAreaSearchLabel => 'Search the locality or sector';
+
+  @override
+  String get adminAreaRequired => 'Choose the area.';
+
+  @override
+  String get adminAreaNoGroups => 'no groups yet';
+
+  @override
+  String adminAreaOption(String name, String county) {
+    return '$name, $county';
+  }
+
+  @override
+  String get adminModeratorsLead =>
+      'They moderate only their area’s groups: they hide and restore reported messages. They are adults and live in the area; if that stops being true, the role no longer applies.';
+
+  @override
+  String get adminAddModerator => 'Add moderator…';
+
+  @override
+  String get adminModeratorsEmpty => 'No local moderators.';
+
+  @override
+  String get adminModeratorInactive => 'Inactive';
+
+  @override
+  String get adminModeratorInactiveNote => 'no longer meets the conditions';
+
+  @override
+  String get adminRevoke => 'Remove role';
+
+  @override
+  String adminRevokeTitle(String name, String area) {
+    return 'Remove $name’s role in $area?';
+  }
+
+  @override
+  String get adminRevokeLead =>
+      'They can no longer hide or restore messages in this area. They remain a member of the groups.';
+
+  @override
+  String get adminGrantTitle => 'New local moderator';
+
+  @override
+  String adminGrantTitleFor(String name) {
+    return '$name: local moderator';
+  }
+
+  @override
+  String get adminGrantLead =>
+      'They must be at least 18 and live in the area; the area must already have groups.';
+
+  @override
+  String get adminUserSearchLabel =>
+      'Search the account (first name or exact email)';
+
+  @override
+  String get adminUserRequired => 'Choose the account.';
+
+  @override
+  String get adminGrant => 'Grant role';
+
+  @override
+  String get adminAuditLead =>
+      'Read-only: who, what, to whom and when. The log can’t be deleted, not even by admins; entries older than 2 years are deleted automatically.';
+
+  @override
+  String get adminAuditEmpty => 'The log is empty.';
+
+  @override
+  String get adminAuditSystem => 'System';
+
+  @override
+  String get adminAuditOlder => 'Older';
+
+  @override
+  String get adminAuditReload => 'Reload';
+
+  @override
+  String get adminAuditStart => 'Start of the log.';
+
+  @override
+  String get adminAuditRoleSet => 'Role changed';
+
+  @override
+  String get adminAuditAccountDeleted => 'Account deleted';
+
+  @override
+  String get adminAuditGroupsCreated => 'Groups created';
+
+  @override
+  String get adminAuditTermAdded => 'Filter word added';
+
+  @override
+  String get adminAuditTermRemoved => 'Filter word removed';
+
+  @override
+  String get adminAuditRequestApproved => 'Group request approved';
+
+  @override
+  String get adminAuditRequestRejected => 'Group request rejected';
+
+  @override
+  String get adminAuditModeratorGranted => 'Local moderator granted';
+
+  @override
+  String get adminAuditModeratorRevoked => 'Local moderator removed';
+
+  @override
+  String get adminAuditMessageHidden => 'Message hidden';
+
+  @override
+  String get adminAuditMessageRestored => 'Message restored';
+
+  @override
+  String get adminAuditUserSuspended => 'Account suspended';
+
+  @override
+  String get adminAuditUserUnsuspended => 'Suspension lifted';
+
+  @override
+  String get adminAuditAnnouncementCreated => 'Announcement published';
+
+  @override
+  String get adminAuditAnnouncementEnded => 'Announcement stopped';
+
+  @override
+  String get adminAuditMinVersion => 'Minimum version changed';
+
+  @override
+  String get adminAuditRetentionPurged => 'Automatic clean-up';
+
+  @override
+  String adminDetailReason(String reason) {
+    return 'reason: $reason';
+  }
+
+  @override
+  String adminDetailUntil(String date) {
+    return 'until $date';
+  }
+
+  @override
+  String adminDetailQuoted(String text) {
+    return '“$text”';
+  }
+
+  @override
+  String adminDetailRole(String role) {
+    return 'role: $role';
+  }
+
+  @override
+  String adminDetailVersion(String platform, String version) {
+    return '$platform: $version';
+  }
+
+  @override
+  String adminDetailRetention(int log, int suspensions, int accounts) {
+    return 'Log: $log · suspensions: $suspensions · unconfirmed accounts: $accounts';
+  }
+
+  @override
+  String get adminVersionLead =>
+      'Phones with an older version see “Update the app” and can’t use the app until they update. With no minimum, nothing is required.';
+
+  @override
+  String get adminVersionAndroid => 'Android';
+
+  @override
+  String get adminVersionIos => 'iOS';
+
+  @override
+  String adminVersionCurrent(String version) {
+    return 'Now: $version';
+  }
+
+  @override
+  String get adminVersionNone => 'no minimum';
+
+  @override
+  String adminVersionLabel(String platform) {
+    return 'Minimum $platform version';
+  }
+
+  @override
+  String get adminVersionSave => 'Save…';
+
+  @override
+  String get adminVersionClear => 'No minimum…';
+
+  @override
+  String adminVersionConfirmTitle(String platform, String version) {
+    return '$platform: minimum $version';
+  }
+
+  @override
+  String adminVersionConfirmLead(String platform, String version) {
+    return 'Anyone with an older version on $platform can’t use the app until they update. First check that version $version is published in the store.';
+  }
+
+  @override
+  String get adminVersionSet => 'Set';
+
+  @override
+  String adminVersionClearTitle(String platform) {
+    return '$platform: no minimum?';
+  }
+
+  @override
+  String adminVersionClearLead(String platform) {
+    return 'No version is blocked on $platform anymore.';
+  }
+
+  @override
+  String get adminVersionRemove => 'Remove minimum';
+
+  @override
+  String get adminVersionSaved => 'Saved.';
 }

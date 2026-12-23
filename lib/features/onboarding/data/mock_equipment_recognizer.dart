@@ -5,7 +5,9 @@ import '../domain/equipment_recognizer.dart';
 ///
 /// Sala urmează lista din Echipament.dc.html (presă piept, scripete, bancă, gantere,
 /// presă picioare, bară nesigură dreaptă/EZ). Prima poză aduce și sugestia „Gantere?”
-/// din Scanare.dc.html. După ultimul aparat nu mai găsește nimic nou.
+/// din Scanare.dc.html. Acasă: ganterele, banca și bicicleta, apoi echipamentul de acasă din
+/// prompturile pentru clipuri (rack, scripete de perete, bancă romană, atașament pentru picioare,
+/// roată pentru abdomen, benzi). După ultimul aparat nu mai găsește nimic nou.
 class MockEquipmentRecognizer implements EquipmentRecognizer {
   MockEquipmentRecognizer({this.latency = const Duration(milliseconds: 400)});
 
@@ -36,6 +38,12 @@ class MockEquipmentRecognizer implements EquipmentRecognizer {
     Detection(type: EquipmentType.adjustableDumbbells, confidence: 0.9, box: frameBox),
     Detection(type: EquipmentType.adjustableBench, confidence: 0.87, box: frameBox),
     Detection(type: EquipmentType.exerciseBike, confidence: 0.83, box: frameBox),
+    Detection(type: EquipmentType.powerRack, confidence: 0.89, box: frameBox),
+    Detection(type: EquipmentType.wallCable, confidence: 0.84, box: frameBox),
+    Detection(type: EquipmentType.romanChair, confidence: 0.81, box: frameBox),
+    Detection(type: EquipmentType.benchLegAttachment, confidence: 0.77, box: frameBox),
+    Detection(type: EquipmentType.abWheel, confidence: 0.8, box: frameBox),
+    Detection(type: EquipmentType.resistanceBands, confidence: 0.76, box: frameBox),
   ];
 
   static const Detection _dumbbellHint = Detection(

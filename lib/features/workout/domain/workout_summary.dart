@@ -1,6 +1,7 @@
 import '../../plan/domain/exercise.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/start_weight.dart';
+import '../../plan/domain/week_schedule.dart';
 import '../../plan/domain/weekly_plan.dart';
 import '../../today/domain/today_summary.dart';
 import 'personal_records.dart';
@@ -25,6 +26,7 @@ class WorkoutSummary {
     required WorkoutHistory history,
     required WeeklyPlan plan,
     required DateTime today,
+    ScheduleChanges? changes,
   }) {
     return WorkoutSummary(
       log: log,
@@ -32,7 +34,14 @@ class WorkoutSummary {
       sets: log.allLogs.fold(0, (sum, e) => sum + e.workSetCount),
       volumeKg: volumeOf(log),
       records: recordsOf(log, history),
-      next: TodaySummary.nextSession(plan, today: today, doneToday: true),
+      // După un antrenament în plus, sesiunea planificată de azi rămâne de făcut.
+      next: TodaySummary.nextSession(
+        plan,
+        today: today,
+        changes: changes,
+        plannedDoneDays: history.plannedDoneDays,
+        fromTomorrow: !log.isExtra,
+      ),
     );
   }
 

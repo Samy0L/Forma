@@ -138,6 +138,29 @@ abstract final class AppIcons {
     IconCircle(12, 9, 2.5),
   ]);
 
+  // ── Cont (ContNou, Autentificare, ConfirmaEmail) ──────────────────────────
+  static const eye = AppIconData([
+    IconPath('M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'),
+    IconCircle(12, 12, 3),
+  ], strokeWidth: 1.9);
+
+  /// Parola e vizibilă: „Ascunde parola” (nu e în design, ochiul tăiat, stil Lucide).
+  static const eyeOff = AppIconData([
+    IconPath('M2 12s3.5-7 10-7c1.6 0 3 .4 4.3 1M22 12s-3.5 7-10 7c-1.6 0-3-.4-4.3-1'),
+    IconPath('M9.9 9.9a3 3 0 0 0 4.2 4.2'),
+    IconPath('M3 3l18 18'),
+  ], strokeWidth: 1.9);
+  static const search = AppIconData([IconCircle(11, 11, 7), IconPath('M20 20l-4-4')]);
+
+  /// Insigna „Schimbă avatarul” din Profil.
+  static const pencil = AppIconData([IconPath('M4 20h4L19 9l-4-4L4 16z')], strokeWidth: 2.4);
+
+  /// Plicul mare din ConfirmaEmail (viewBox 48).
+  static const mail = AppIconData([
+    IconRect(6, 11, 36, 26, 4),
+    IconPath('M7 13l17 13 17-13'),
+  ], viewBox: 48, strokeWidth: 2.4);
+
   // ── Antrenament ────────────────────────────────────────────────────────────
   static const flame = AppIconData([
     IconPath('M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z'),
@@ -193,6 +216,20 @@ abstract final class AppIcons {
     IconRect(4, 5, 16, 15, 2),
     IconPath('M4 10h16M9 3v4M15 3v4'),
   ], strokeWidth: 1.9);
+
+  /// „Mută pe altă zi” (OptiuniSesiune).
+  static const calendarMove = AppIconData([
+    IconRect(4, 5, 16, 15, 2),
+    IconPath('M4 10h16M9 3v4M15 3v4M10 15h6M14 13l2 2-2 2'),
+  ], strokeWidth: 1.9);
+
+  /// „Sari peste” (OptiuniSesiune).
+  static const skip = AppIconData([IconPath('M5 5l9 7-9 7z'), IconPath('M18 5v14')], strokeWidth: 1.9);
+
+  /// „De ce acest antrenament” (AntrenamentInPlus).
+  static const star = AppIconData([
+    IconPath('M12 2l2.4 6.2L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.6-.8z'),
+  ], strokeWidth: 2.2);
   static const message = AppIconData([
     IconPath('M4 5h16v11H9l-5 4z'),
     IconPath('M8 9h8M8 12h5'),

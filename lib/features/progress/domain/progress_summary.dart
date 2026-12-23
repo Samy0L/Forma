@@ -1,5 +1,6 @@
 import '../../../core/time/clock.dart';
 import '../../plan/domain/saved_plan.dart';
+import '../../plan/domain/week_schedule.dart';
 import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
 import '../../workout/domain/personal_records.dart';
@@ -22,7 +23,8 @@ class CalendarDay {
   /// După azi.
   final bool isFuture;
 
-  /// Zi de antrenament din plan, după azi („Planificat”). Zilele ratate din trecut nu se marchează.
+  /// Zi de antrenament din plan, după azi („Planificat”), cu mutările și săriturile din săptămâna
+  /// curentă. Zilele ratate din trecut nu se marchează.
   final bool planned;
 
   /// Ultimul antrenament din ziua asta care contează („Făcut”); îl deschide atingerea zilei.
@@ -55,8 +57,18 @@ class ProgressSummary {
     required WorkoutHistory history,
     required DateTime month,
     required DateTime now,
+    ScheduleChanges? changes,
   }) {
     final today = dateOnly(now);
+    final schedule = changes ?? ScheduleChanges.none;
+    // Săptămâna curentă, cu mutările și săriturile; după ea, zilele din plan.
+    final week = WeekSchedule.of(
+      plan: plan,
+      changes: schedule,
+      week: today,
+      today: today,
+      plannedDoneDays: history.plannedDoneDays,
+    );
     final first = firstMonthOf(saved: saved, history: history);
     final last = DateTime(today.year, today.month + 1);
     final shown = clampMonth(monthOf(month), first, last);
@@ -65,10 +77,16 @@ class ProgressSummary {
       for (final w in history.counted) dateOnly(w.startedAt): w.id, // ultimul din zi rămâne
     };
     final trainingDays = plan.input.days;
+    bool planned(DateTime date) {
+      if (!date.isAfter(today)) return false;
+      if (!date.isAfter(week.sunday)) return week.slotOn(date)?.status == SlotStatus.planned;
+      return trainingDays.contains(Weekday.of(date));
+    }
+
     final length = DateTime(shown.year, shown.month + 1, 0).day;
     final days = [
       for (var d = 1; d <= length; d++)
-        _day(DateTime(shown.year, shown.month, d), today: today, trainingDays: trainingDays, workoutByDay: workoutByDay),
+        _day(DateTime(shown.year, shown.month, d), today: today, planned: planned, workoutByDay: workoutByDay),
     ];
 
     final records = PersonalRecords.of(history);
@@ -78,7 +96,7 @@ class ProgressSummary {
       days: days,
       workouts: history.counted.where((w) => _inMonth(w.startedAt, shown)).length,
       newRecords: records.where((r) => _inMonth(r.on, shown)).length,
-      streakWeeks: WeekStreak.of(history.doneDays, today),
+      streakWeeks: StreakStatus.of(doneDays: history.doneDays, skippedDays: schedule.skips, today: today).weeks,
       records: PersonalRecords.current(records),
       firstMonth: first,
       lastMonth: last,
@@ -149,7 +167,7 @@ class ProgressSummary {
   static CalendarDay _day(
     DateTime date, {
     required DateTime today,
-    required Set<Weekday> trainingDays,
+    required bool Function(DateTime) planned,
     required Map<DateTime, String> workoutByDay,
   }) {
     final isFuture = date.isAfter(today);
@@ -157,7 +175,7 @@ class ProgressSummary {
       date: date,
       isToday: date == today,
       isFuture: isFuture,
-      planned: isFuture && trainingDays.contains(Weekday.of(date)),
+      planned: planned(date),
       workoutId: workoutByDay[date],
     );
   }

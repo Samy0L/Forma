@@ -18,6 +18,20 @@ enum EquipmentType {
   barbell,
   ezBar,
 
+  /// Rack (half rack) cu bară de tracțiuni sus și brațe de siguranță.
+  powerRack,
+
+  /// Scripete fixat pe perete, cu cablu sus și jos (discuri pe tijă).
+  wallCable,
+
+  /// Bancă romană la 45° (hiperextensii).
+  romanChair,
+
+  /// Atașamentul pentru picioare la bancă: extensii și flexii (discuri pe tijă).
+  benchLegAttachment,
+  abWheel,
+  resistanceBands,
+
   /// Folosită doar la încălzire („bicicletă + mobilitate”), nu în exerciții.
   exerciseBike,
 }
@@ -72,5 +86,13 @@ abstract final class EquipmentGroups {
   static const Set<EquipmentType> inclineBench = {EquipmentType.adjustableBench};
   static const Set<EquipmentType> anyBar = {EquipmentType.barbell, EquipmentType.ezBar};
   static const Set<EquipmentType> straightBar = {EquipmentType.barbell};
-  static const Set<EquipmentType> cable = {EquipmentType.cableStation};
+
+  /// Scripetele de sală sau cel de perete: amândouă au cablu sus și jos.
+  static const Set<EquipmentType> cable = {EquipmentType.cableStation, EquipmentType.wallCable};
+  static const Set<EquipmentType> rack = {EquipmentType.powerRack};
+  static const Set<EquipmentType> ezBar = {EquipmentType.ezBar};
+  static const Set<EquipmentType> romanChair = {EquipmentType.romanChair};
+  static const Set<EquipmentType> legAttachment = {EquipmentType.benchLegAttachment};
+  static const Set<EquipmentType> abWheel = {EquipmentType.abWheel};
+  static const Set<EquipmentType> bands = {EquipmentType.resistanceBands};
 }

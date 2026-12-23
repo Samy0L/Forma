@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 
 import '../theme/theme.dart';
+import 'icon_button.dart';
 import 'icons/app_icon.dart';
+import 'pressable.dart';
 
 /// Variantele unei note cu iconiță.
 enum InlineNoteStyle {
@@ -45,7 +47,10 @@ class InlineNote extends StatelessWidget {
       ],
     );
     return centered
-        ? Padding(padding: const EdgeInsets.symmetric(vertical: AppSpacing.s12), child: row)
+        ? Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.s12),
+            child: row,
+          )
         : row;
   }
 }
@@ -91,36 +96,81 @@ class ResultLine extends StatelessWidget {
 }
 
 /// Card `volt` cu iconiță și text cu început îngroșat (Plan: „Cum progresezi.”).
+///
+/// Opțional (anunțul din Comunitate): textul tăiat la [maxLines], [onTap] pe tot textul și „×”
+/// ([onClose], cu [closeLabel] pentru cititorul de ecran) în colțul din dreapta sus.
 class Callout extends StatelessWidget {
-  const Callout({super.key, required this.icon, required this.strong, required this.text});
+  const Callout({
+    super.key,
+    required this.icon,
+    required this.strong,
+    required this.text,
+    this.maxLines,
+    this.onTap,
+    this.onClose,
+    this.closeLabel,
+  }) : assert((onClose == null) == (closeLabel == null), 'butonul „×” are nevoie de etichetă');
 
   final AppIconData icon;
   final String strong;
   final String text;
+  final int? maxLines;
+  final VoidCallback? onTap;
+  final VoidCallback? onClose;
+  final String? closeLabel;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s14),
-      decoration: BoxDecoration(color: AppColors.volt, borderRadius: AppRadii.circular(AppRadii.card)),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AppIcon(icon, size: 22, color: AppColors.ink),
-          const SizedBox(width: AppSpacing.s12),
-          Expanded(
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: strong, style: AppTypography.small.withWeight(700)),
-                  TextSpan(text: ' $text'),
-                ],
-              ),
-              style: AppTypography.small.withColor(AppColors.ink),
+    Widget content = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppIcon(icon, size: 22, color: AppColors.ink),
+        const SizedBox(width: AppSpacing.s12),
+        Expanded(
+          child: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(text: strong, style: AppTypography.small.withWeight(700)),
+                TextSpan(text: ' $text'),
+              ],
             ),
+            maxLines: maxLines,
+            overflow: maxLines == null ? null : TextOverflow.ellipsis,
+            style: AppTypography.small.withColor(AppColors.ink),
           ),
-        ],
-      ),
+        ),
+      ],
+    );
+    final tap = onTap;
+    if (tap != null) {
+      content = Pressable(onTap: tap, semanticLabel: '$strong $text', excludeChildSemantics: true, child: content);
+    }
+    final close = onClose;
+    return Container(
+      padding: close == null
+          ? const EdgeInsets.symmetric(horizontal: AppSpacing.s16, vertical: AppSpacing.s14)
+          : const EdgeInsets.only(left: AppSpacing.s16),
+      decoration: BoxDecoration(color: AppColors.volt, borderRadius: AppRadii.circular(AppRadii.card)),
+      child: close == null
+          ? content
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.s14),
+                    child: content,
+                  ),
+                ),
+                // Zona de atingere de 44 stă în colț; iconița rămâne aliniată cu textul.
+                AppIconButton(
+                  icon: AppIcons.close,
+                  semanticLabel: closeLabel!,
+                  onPressed: close,
+                  variant: AppIconButtonVariant.ghost,
+                ),
+              ],
+            ),
     );
   }
 }

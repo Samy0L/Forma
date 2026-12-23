@@ -79,6 +79,15 @@ abstract final class AppTypography {
   /// Antrenament ghidat: 40, wdth 66, lh 0.94.
   static final TextStyle displayWorkout = archivo(size: 40, weight: 850, width: 66, height: 0.94);
 
+  /// Numele din Profil și Avatar („ANDREI P.”): 30, wdth 70, lh 1.
+  static final TextStyle displayProfile = archivo(size: 30, weight: 850, width: 70, height: 1);
+
+  /// Autentificare „Bine ai revenit”: 44, wdth 68, lh 0.95.
+  static final TextStyle displaySignIn = archivo(size: 44, weight: 850, width: 68, height: 0.95);
+
+  /// ConfirmaEmail „Verifică-ți emailul”: 40, lh 0.98.
+  static final TextStyle displayConfirm = archivo(size: 40, weight: 850, width: 68, height: 0.98);
+
   /// Titlu de ecran: 38, wdth 68, lh 1.
   static final TextStyle displayScreen = archivo(size: 38, weight: 850, width: 68, height: 1);
 
@@ -94,8 +103,17 @@ abstract final class AppTypography {
   /// Titlu bottom sheet: 32, wdth 68, lh 1.
   static final TextStyle displaySheet = archivo(size: 32, weight: 850, width: 68, height: 1);
 
+  /// Titlul cardului închis din CerereGrup („Încă nu există un grup în Florești”): 28, wdth 70, lh 1.
+  static final TextStyle displayCard = archivo(size: 28, weight: 850, width: 70, height: 1);
+
+  /// Titlul cardului din CerereTrimisa („Grupul Florești”): 26, wdth 72, lh 1.
+  static final TextStyle displayCardSmall = archivo(size: 26, weight: 850, width: 72, height: 1);
+
   /// Logo „FORMA”: 22, 900, wdth 72, ls 0.06em.
   static final TextStyle logo = archivo(size: 22, weight: 900, width: 72, letterSpacingEm: 0.06);
+
+  /// Sigla din antetul Autentificare: 20.
+  static final TextStyle logoSmall = archivo(size: 20, weight: 900, width: 72, letterSpacingEm: 0.06);
 
   // ── Cifre: Archivo, cifre tabulare ─────────────────────────────────────────
   /// Stepper mare (Ghidat): 52, 850, wdth 72.

@@ -7,7 +7,6 @@ import 'package:forma/features/community/data/community_settings_repository.dart
 import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/domain/community.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
-import 'package:forma/features/community/domain/zone_code.dart';
 import 'package:forma/features/community/presentation/community_providers.dart';
 
 void main() {
@@ -40,9 +39,9 @@ void main() {
   test('fiecare schimbare se salvează pe telefon', () async {
     final c = start();
     final controller = c.read(communitySettingsProvider.notifier);
-    await controller.answerAge(AgeAnswer.atLeast16);
-    expect((await saved.load())?.age, AgeAnswer.atLeast16);
-    await controller.setZone(ZoneCode.parse('u82f1'), ZoneSource.manual);
+    await controller.answerAge(AgeAnswer.atLeast18);
+    expect((await saved.load())?.age, AgeAnswer.atLeast18);
+    await controller.join();
     await controller.acceptRules();
     expect(await saved.load(), c.read(communitySettingsProvider));
     expect(c.read(communitySettingsProvider).step, CommunityStep.chat);
@@ -51,14 +50,37 @@ void main() {
   test('anul nașterii: se salvează doar rezultatul', () async {
     final c = start();
     await c.read(communitySettingsProvider.notifier).answerBirthYear(2001);
-    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast16);
+    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast18);
     await c.read(communitySettingsProvider.notifier).correctAge();
-    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast16, reason: 'nimic de corectat');
+    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast18, reason: 'nimic de corectat');
     final closed = start();
     await closed.read(communitySettingsProvider.notifier).answerBirthYear(2012);
     expect(closed.read(communitySettingsProvider).step, CommunityStep.closed);
     await closed.read(communitySettingsProvider.notifier).correctAge();
     expect((await saved.load())?.step, CommunityStep.age);
+  });
+
+  test('cu server: blocările vin de pe server, raportările de pe telefon nu mai sunt ținute minte', () async {
+    final c = start(const CommunitySettings(age: AgeAnswer.atLeast18, joined: true));
+    final controller = c.read(communitySettingsProvider.notifier);
+    await controller.block(CommunityTestData.radu);
+    await controller.report(CommunityTestData.seed(group, DateTime(2026, 12, 20, 10)).first, ReportReason.spam);
+    await controller.syncWithServer();
+    expect(c.read(communitySettingsProvider).blockedIds, {'radu'}, reason: 'fără server, lista de pe telefon rămâne');
+
+    final server = ProviderContainer(
+      overrides: [
+        communitySettingsRepositoryProvider.overrideWithValue(saved),
+        initialCommunitySettingsProvider.overrideWithValue(c.read(communitySettingsProvider)),
+        chatRepositoryProvider.overrideWithValue(_ServerBlocks([const BlockedMember(id: 'u-ioana', name: 'Ioana M.')])),
+      ],
+    );
+    addTearDown(server.dispose);
+    await server.read(communitySettingsProvider.notifier).syncWithServer();
+    final settings = server.read(communitySettingsProvider);
+    expect(settings.blocked, [const BlockedMember(id: 'u-ioana', name: 'Ioana M.')]);
+    expect(settings.reported, isEmpty);
+    expect((await saved.load())?.blocked, settings.blocked);
   });
 
   test('pornește din setările citite de pe disc', () {
@@ -108,13 +130,12 @@ void main() {
     );
   });
 
-  test('zona salvată dă comunitatea ei; fără zonă, nimic', () async {
+  test('fără server, comunitatea vine din datele de test, indiferent de „Intră în grup”', () async {
     final c = start();
-    expect(await c.read(communityZoneProvider.future), isNull);
-    await c.read(communitySettingsProvider.notifier).setZone(ZoneCode.parse('u82f1'), ZoneSource.location);
-    expect((await c.read(communityZoneProvider.future))?.district, 'Mărăști');
-    await c.read(communitySettingsProvider.notifier).clearZone();
-    expect(await c.read(communityZoneProvider.future), isNull);
+    expect(await c.read(communityZoneProvider.future), CommunityTestData.zone);
+    await c.read(communitySettingsProvider.notifier).join();
+    expect(c.read(communitySettingsProvider).joined, isTrue);
+    expect(await c.read(communityZoneProvider.future), CommunityTestData.zone);
   });
 
   test('o scriere eșuată nu anulează schimbarea', () async {
@@ -127,8 +148,8 @@ void main() {
     FlutterError.onError = errors.add;
     addTearDown(() => FlutterError.onError = previous);
 
-    await c.read(communitySettingsProvider.notifier).answerAge(AgeAnswer.atLeast16);
-    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast16);
+    await c.read(communitySettingsProvider.notifier).answerAge(AgeAnswer.atLeast18);
+    expect(c.read(communitySettingsProvider).age, AgeAnswer.atLeast18);
     expect(errors, hasLength(1));
   });
 }
@@ -139,4 +160,14 @@ class _FailingRepository implements CommunitySettingsRepository {
 
   @override
   Future<void> save(CommunitySettings settings) async => throw StateError('disc plin');
+}
+
+/// Un server care știe doar blocările.
+class _ServerBlocks extends InMemoryChatRepository {
+  _ServerBlocks(this.server);
+
+  final List<BlockedMember> server;
+
+  @override
+  Future<List<BlockedMember>?> blockedMembers() async => server;
 }

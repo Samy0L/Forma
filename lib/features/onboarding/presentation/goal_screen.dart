@@ -22,7 +22,8 @@ class GoalScreen extends ConsumerWidget {
     return ScreenLayout(
       footer: PrimaryButton(label: l10n.actionContinue, onPressed: () => context.push(AppRoutes.photos)),
       children: [
-        const OnboardingProgress(step: 2),
+        // Primul pas al chestionarului; deschis și cu `go` (după cont), „Înapoi” duce la Bun venit.
+        OnboardingProgress(step: 1, onBack: () => context.canPop() ? context.pop() : context.go(AppRoutes.welcome)),
         const SizedBox(height: AppSpacing.s24),
         ScreenTitle(title: l10n.goalTitle, lead: l10n.goalLead),
         const SizedBox(height: AppSpacing.s18),

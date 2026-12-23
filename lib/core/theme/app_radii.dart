@@ -11,6 +11,9 @@ abstract final class AppRadii {
   /// Eticheta detectării peste cameră („Presă piept la aparat · sigur 94%”).
   static const double tagLarge = 7;
 
+  /// Bifa din Consimtaminte (24 px).
+  static const double checkbox = 7;
+
   /// Elemente interioare: segment activ, butoanele stepper-ului, buton „Confirmă”.
   static const double inner = 9;
 

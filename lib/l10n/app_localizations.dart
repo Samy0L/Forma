@@ -101,6 +101,36 @@ abstract class AppLocalizations {
   /// **'Forma'**
   String get appTitle;
 
+  /// No description provided for @appUpdateTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Actualizează aplicația'**
+  String get appUpdateTitle;
+
+  /// No description provided for @appUpdateLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Versiunea {version} nu mai e acceptată. Instalează cea mai nouă versiune din magazinul de aplicații ca să continui.'**
+  String appUpdateLead(String version);
+
+  /// No description provided for @appUpdateData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, antrenamentele și pozele rămân pe telefon.'**
+  String get appUpdateData;
+
+  /// No description provided for @appUpdateRetry.
+  ///
+  /// In ro, this message translates to:
+  /// **'Verifică din nou'**
+  String get appUpdateRetry;
+
+  /// No description provided for @appUpdateOpenStore.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide magazinul'**
+  String get appUpdateOpenStore;
+
   /// No description provided for @actionBack.
   ///
   /// In ro, this message translates to:
@@ -1055,6 +1085,18 @@ abstract class AppLocalizations {
   /// **'Navigare principală'**
   String get tabBarLabel;
 
+  /// No description provided for @tabUnread.
+  ///
+  /// In ro, this message translates to:
+  /// **'{tab}, mesaje noi'**
+  String tabUnread(String tab);
+
+  /// No description provided for @tabGroupAnswer.
+  ///
+  /// In ro, this message translates to:
+  /// **'{tab}, răspuns la cererea de grup'**
+  String tabGroupAnswer(String tab);
+
   /// No description provided for @tabToday.
   ///
   /// In ro, this message translates to:
@@ -1168,12 +1210,6 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Bravo · {count}'**
   String communityCheer(int count);
-
-  /// No description provided for @communitySentSeen.
-  ///
-  /// In ro, this message translates to:
-  /// **'{time} · Văzut'**
-  String communitySentSeen(String time);
 
   /// No description provided for @communityFinished.
   ///
@@ -1829,6 +1865,78 @@ abstract class AppLocalizations {
   /// **'Pentru încălzire'**
   String get equipmentBikeDetail;
 
+  /// No description provided for @equipmentPowerRack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rack cu bară de tracțiuni'**
+  String get equipmentPowerRack;
+
+  /// No description provided for @equipmentPowerRackDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cu suporturi și brațe de siguranță'**
+  String get equipmentPowerRackDetail;
+
+  /// No description provided for @equipmentWallCable.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scripete de perete'**
+  String get equipmentWallCable;
+
+  /// No description provided for @equipmentWallCableDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cablu sus și jos, discuri pe tijă'**
+  String get equipmentWallCableDetail;
+
+  /// No description provided for @equipmentRomanChair.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bancă romană 45°'**
+  String get equipmentRomanChair;
+
+  /// No description provided for @equipmentRomanChairDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru hiperextensii'**
+  String get equipmentRomanChairDetail;
+
+  /// No description provided for @equipmentLegAttachment.
+  ///
+  /// In ro, this message translates to:
+  /// **'Atașament picioare la bancă'**
+  String get equipmentLegAttachment;
+
+  /// No description provided for @equipmentLegAttachmentDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii și flexii, discuri pe tijă'**
+  String get equipmentLegAttachmentDetail;
+
+  /// No description provided for @equipmentAbWheel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Roată pentru abdomen'**
+  String get equipmentAbWheel;
+
+  /// No description provided for @equipmentAbWheelDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru abdomen'**
+  String get equipmentAbWheelDetail;
+
+  /// No description provided for @equipmentBands.
+  ///
+  /// In ro, this message translates to:
+  /// **'Benzi elastice'**
+  String get equipmentBands;
+
+  /// No description provided for @equipmentBandsDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru tracțiuni asistate'**
+  String get equipmentBandsDetail;
+
   /// No description provided for @strengthTitle.
   ///
   /// In ro, this message translates to:
@@ -1997,6 +2105,18 @@ abstract class AppLocalizations {
   /// **'Mobilitate'**
   String get sessionMobility;
 
+  /// No description provided for @sessionExtra.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenament în plus'**
+  String get sessionExtra;
+
+  /// Titlul neutru al evenimentelor din calendarul telefonului (fără exerciții sau detalii de sănătate).
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma · Antrenament'**
+  String get calendarEventTitle;
+
   /// No description provided for @planTitle.
   ///
   /// In ro, this message translates to:
@@ -2122,12 +2242,6 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Pozele de start nu au putut fi salvate pe telefon.'**
   String get photosSaveFailedNotice;
-
-  /// No description provided for @tabPlaceholderBody.
-  ///
-  /// In ro, this message translates to:
-  /// **'Ecranul vine într-o etapă următoare.'**
-  String get tabPlaceholderBody;
 
   /// No description provided for @debugResetData.
   ///
@@ -2374,6 +2488,84 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Întindere coapsă spate'**
   String get exerciseHamstringStretch;
+
+  /// No description provided for @exerciseBarbellBenchPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins la piept cu bara'**
+  String get exerciseBarbellBenchPress;
+
+  /// No description provided for @exerciseBarbellOverheadPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins deasupra capului cu bara'**
+  String get exerciseBarbellOverheadPress;
+
+  /// No description provided for @exerciseCableKneelingPulldown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tras la scripete din genunchi'**
+  String get exerciseCableKneelingPulldown;
+
+  /// No description provided for @exerciseBandAssistedPullUp.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tracțiuni asistate cu bandă'**
+  String get exerciseBandAssistedPullUp;
+
+  /// No description provided for @exerciseBarbellBackSquat.
+  ///
+  /// In ro, this message translates to:
+  /// **'Genuflexiuni cu bara'**
+  String get exerciseBarbellBackSquat;
+
+  /// No description provided for @exerciseBarbellHipThrust.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări de bazin cu bara'**
+  String get exerciseBarbellHipThrust;
+
+  /// No description provided for @exerciseBackExtension45.
+  ///
+  /// In ro, this message translates to:
+  /// **'Hiperextensii la 45°'**
+  String get exerciseBackExtension45;
+
+  /// No description provided for @exerciseLegExtensionBench.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii picioare la bancă'**
+  String get exerciseLegExtensionBench;
+
+  /// No description provided for @exerciseLegCurlBenchLying.
+  ///
+  /// In ro, this message translates to:
+  /// **'Flexii picioare culcat, la bancă'**
+  String get exerciseLegCurlBenchLying;
+
+  /// No description provided for @exerciseCableGluteKickback.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii fesieri la scripete'**
+  String get exerciseCableGluteKickback;
+
+  /// No description provided for @exerciseEzBarSkullCrusher.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii triceps culcat cu bara EZ'**
+  String get exerciseEzBarSkullCrusher;
+
+  /// No description provided for @exerciseCableKneelingCrunch.
+  ///
+  /// In ro, this message translates to:
+  /// **'Abdomene la scripete, din genunchi'**
+  String get exerciseCableKneelingCrunch;
+
+  /// No description provided for @exerciseAbWheelRolloutKneeling.
+  ///
+  /// In ro, this message translates to:
+  /// **'Roata pentru abdomen, din genunchi'**
+  String get exerciseAbWheelRolloutKneeling;
 
   /// No description provided for @captureTimerShort.
   ///
@@ -2897,6 +3089,12 @@ abstract class AppLocalizations {
   /// **'Silueta cu mușchii lucrați evidențiați: {muscles}.'**
   String playerSilhouetteDescription(String muscles);
 
+  /// No description provided for @playerClipDescription.
+  ///
+  /// In ro, this message translates to:
+  /// **'Clip în buclă care arată mișcarea. Mușchii lucrați: {muscles}.'**
+  String playerClipDescription(String muscles);
+
   /// No description provided for @positionStanding.
   ///
   /// In ro, this message translates to:
@@ -2956,6 +3154,18 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'aplecat'**
   String get positionBentOver;
+
+  /// No description provided for @positionOnKnees.
+  ///
+  /// In ro, this message translates to:
+  /// **'pe genunchi'**
+  String get positionOnKnees;
+
+  /// No description provided for @positionHanging.
+  ///
+  /// In ro, this message translates to:
+  /// **'atârnat'**
+  String get positionHanging;
 
   /// No description provided for @muscleShoulders.
   ///
@@ -4133,6 +4343,318 @@ abstract class AppLocalizations {
   /// **'rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept.'**
   String get guideHamstringStretchMistake;
 
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Întins pe bancă, cu ochii sub bară și tălpile pe sol, prinde bara puțin mai larg decât umerii.'**
+  String get guideBarbellBenchPressStep1;
+
+  /// No description provided for @guideBarbellBenchPressStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară bara controlat până atinge ușor pieptul, cu coatele puțin spre corp.'**
+  String get guideBarbellBenchPressStep2;
+
+  /// No description provided for @guideBarbellBenchPressStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împinge bara în sus, expirând, până la brațe întinse.'**
+  String get guideBarbellBenchPressStep3;
+
+  /// No description provided for @guideBarbellBenchPressMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'lași coatele să plece lateral, în linie cu umerii. Ține-le puțin spre corp.'**
+  String get guideBarbellBenchPressMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Ține bara pe umeri, cu mâinile puțin mai larg decât umerii și picioarele la lățimea șoldurilor.'**
+  String get guideBarbellOverheadPressStep1;
+
+  /// No description provided for @guideBarbellOverheadPressStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Strânge abdomenul și fesierii, apoi împinge bara drept în sus, ducând capul puțin înapoi.'**
+  String get guideBarbellOverheadPressStep2;
+
+  /// No description provided for @guideBarbellOverheadPressStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară bara controlat înapoi pe umeri.'**
+  String get guideBarbellOverheadPressStep3;
+
+  /// No description provided for @guideBarbellOverheadPressMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te arcuiești pe spate ca să împingi. Strânge abdomenul și fesierii.'**
+  String get guideBarbellOverheadPressMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Îngenunchează în fața scripetelui de sus și prinde mânerele cu brațele întinse.'**
+  String get guideCableKneelingPulldownStep1;
+
+  /// No description provided for @guideCableKneelingPulldownStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trage coatele în jos, spre coaste, cu pieptul sus.'**
+  String get guideCableKneelingPulldownStep2;
+
+  /// No description provided for @guideCableKneelingPulldownStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Lasă mânerele să urce controlat până la brațe întinse.'**
+  String get guideCableKneelingPulldownStep3;
+
+  /// No description provided for @guideCableKneelingPulldownMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'tragi cu tot corpul, lăsându-te pe spate. Ține trunchiul nemișcat.'**
+  String get guideCableKneelingPulldownMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Prinde banda de bară și pune un genunchi sau o talpă în ea; apucă bara puțin mai larg decât umerii.'**
+  String get guideBandAssistedPullUpStep1;
+
+  /// No description provided for @guideBandAssistedPullUpStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trage coatele în jos până ajunge bărbia deasupra barei.'**
+  String get guideBandAssistedPullUpStep2;
+
+  /// No description provided for @guideBandAssistedPullUpStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară lent până la brațe întinse.'**
+  String get guideBandAssistedPullUpStep3;
+
+  /// No description provided for @guideBandAssistedPullUpMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te balansezi ca să urci. Pornește fiecare repetare din brațe întinse, fără elan.'**
+  String get guideBandAssistedPullUpMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Așază bara pe spatele umerilor, ieși din suport și pune picioarele la lățimea umerilor.'**
+  String get guideBarbellBackSquatStep1;
+
+  /// No description provided for @guideBarbellBackSquatStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară ca și cum te-ai așeza, cu pieptul sus și genunchii în direcția vârfurilor.'**
+  String get guideBarbellBackSquatStep2;
+
+  /// No description provided for @guideBarbellBackSquatStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică-te împingând în tălpi, până ești drept.'**
+  String get guideBarbellBackSquatStep3;
+
+  /// No description provided for @guideBarbellBackSquatMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'ți se rotunjește spatele jos. Coboară doar cât rămâne spatele drept.'**
+  String get guideBarbellBackSquatMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Sprijină partea de sus a spatelui de marginea băncii, cu bara peste șolduri și tălpile pe sol.'**
+  String get guideBarbellHipThrustStep1;
+
+  /// No description provided for @guideBarbellHipThrustStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică șoldurile strângând fesierii, până corpul e drept de la umeri la genunchi.'**
+  String get guideBarbellHipThrustStep2;
+
+  /// No description provided for @guideBarbellHipThrustStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară controlat.'**
+  String get guideBarbellHipThrustStep3;
+
+  /// No description provided for @guideBarbellHipThrustMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te arcuiești din spate sus. Privește în față și ridică din fesieri.'**
+  String get guideBarbellHipThrustMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Fixează gleznele sub suport, cu marginea pernei puțin sub șolduri.'**
+  String get guideBackExtension45Step1;
+
+  /// No description provided for @guideBackExtension45Step2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară trunchiul din șolduri, cu spatele drept.'**
+  String get guideBackExtension45Step2;
+
+  /// No description provided for @guideBackExtension45Step3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică-te strângând fesierii, până corpul e în linie dreaptă.'**
+  String get guideBackExtension45Step3;
+
+  /// No description provided for @guideBackExtension45Mistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'urci peste linia corpului, arcuind spatele. Oprește-te când ești drept.'**
+  String get guideBackExtension45Mistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Stai pe bancă, cu gleznele sub rola de jos a atașamentului.'**
+  String get guideLegExtensionBenchStep1;
+
+  /// No description provided for @guideLegExtensionBenchStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Întinde picioarele până sunt drepte, cu o scurtă pauză sus.'**
+  String get guideLegExtensionBenchStep2;
+
+  /// No description provided for @guideLegExtensionBenchStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară controlat.'**
+  String get guideLegExtensionBenchStep3;
+
+  /// No description provided for @guideLegExtensionBenchMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'lași greutatea să cadă. Coboară lent, în 2 secunde.'**
+  String get guideLegExtensionBenchMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Culcă-te cu fața în jos pe bancă, cu rola deasupra călcâielor.'**
+  String get guideLegCurlBenchLyingStep1;
+
+  /// No description provided for @guideLegCurlBenchLyingStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îndoaie genunchii și adu rola spre fesieri, cu șoldurile lipite de bancă.'**
+  String get guideLegCurlBenchLyingStep2;
+
+  /// No description provided for @guideLegCurlBenchLyingStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Întinde picioarele controlat.'**
+  String get guideLegCurlBenchLyingStep3;
+
+  /// No description provided for @guideLegCurlBenchLyingMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'îți ridici șoldurile de pe bancă. Ține-le lipite și folosește o greutate mai mică.'**
+  String get guideLegCurlBenchLyingMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Prinde manșeta de gleznă la cablul de jos și ține-te de cadru cu mâinile.'**
+  String get guideCableGluteKickbackStep1;
+
+  /// No description provided for @guideCableGluteKickbackStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Du piciorul în spate strângând fesierul, cu spatele drept.'**
+  String get guideCableGluteKickbackStep2;
+
+  /// No description provided for @guideCableGluteKickbackStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Revino controlat, apoi schimbă piciorul.'**
+  String get guideCableGluteKickbackStep3;
+
+  /// No description provided for @guideCableGluteKickbackMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'arcuiești spatele ca să duci piciorul mai sus. Mișcă doar din șold.'**
+  String get guideCableGluteKickbackMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Întins pe bancă, ține bara EZ deasupra pieptului, cu brațele întinse.'**
+  String get guideEzBarSkullCrusherStep1;
+
+  /// No description provided for @guideEzBarSkullCrusherStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îndoaie doar coatele și coboară bara spre frunte.'**
+  String get guideEzBarSkullCrusherStep2;
+
+  /// No description provided for @guideEzBarSkullCrusherStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Întinde brațele la loc, cu coatele nemișcate.'**
+  String get guideEzBarSkullCrusherStep3;
+
+  /// No description provided for @guideEzBarSkullCrusherMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'lași coatele să se depărteze. Ține-le îndreptate în sus, la lățimea umerilor.'**
+  String get guideEzBarSkullCrusherMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Îngenunchează în fața scripetelui de sus și ține funia lângă cap.'**
+  String get guideCableKneelingCrunchStep1;
+
+  /// No description provided for @guideCableKneelingCrunchStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rulează trunchiul în jos, adunând coastele spre bazin.'**
+  String get guideCableKneelingCrunchStep2;
+
+  /// No description provided for @guideCableKneelingCrunchStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Revino lent, fără să lași greutatea să te tragă.'**
+  String get guideCableKneelingCrunchStep3;
+
+  /// No description provided for @guideCableKneelingCrunchMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'tragi cu brațele și te lași pe călcâie. Ține mâinile lângă cap și îndoaie doar spatele.'**
+  String get guideCableKneelingCrunchMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Îngenunchează și prinde roata sub umeri.'**
+  String get guideAbWheelRolloutKneelingStep1;
+
+  /// No description provided for @guideAbWheelRolloutKneelingStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rulează roata în față doar cât poți ține spatele drept și abdomenul strâns.'**
+  String get guideAbWheelRolloutKneelingStep2;
+
+  /// No description provided for @guideAbWheelRolloutKneelingStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trage roata înapoi spre genunchi, din abdomen.'**
+  String get guideAbWheelRolloutKneelingStep3;
+
+  /// No description provided for @guideAbWheelRolloutKneelingMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'ți se lasă spatele jos spre sol. Mergi mai puțin în față.'**
+  String get guideAbWheelRolloutKneelingMistake;
+
   /// No description provided for @workoutClose.
   ///
   /// In ro, this message translates to:
@@ -4868,7 +5390,7 @@ abstract class AppLocalizations {
   /// No description provided for @communityInfo.
   ///
   /// In ro, this message translates to:
-  /// **'Detalii grup și setări locație'**
+  /// **'Detalii grup'**
   String get communityInfo;
 
   /// No description provided for @communityZoneName.
@@ -4886,7 +5408,7 @@ abstract class AppLocalizations {
   /// No description provided for @communityApproximateNote.
   ///
   /// In ro, this message translates to:
-  /// **'Folosim doar zona aproximativă, niciodată locația exactă.'**
+  /// **'Grupul localității din profilul tău.'**
   String get communityApproximateNote;
 
   /// No description provided for @communityModeratedStrong.
@@ -4954,6 +5476,444 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Mesajul e prea lung: cel mult {max} de caractere.'**
   String communityTooLong(int max);
+
+  /// No description provided for @communitySendRateLimited.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai trimis multe mesaje în ultima oră. Poți scrie din nou de la {time}.'**
+  String communitySendRateLimited(String time);
+
+  /// No description provided for @communitySendLinks.
+  ///
+  /// In ro, this message translates to:
+  /// **'În primele 7 zile de la crearea contului, mesajele nu pot avea linkuri.'**
+  String get communitySendLinks;
+
+  /// No description provided for @communitySendDuplicate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai trimis deja același mesaj în ultimele 24 de ore.'**
+  String get communitySendDuplicate;
+
+  /// No description provided for @communitySendNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul n-a plecat. Verifică internetul și încearcă din nou.'**
+  String get communitySendNetwork;
+
+  /// No description provided for @communitySendRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul n-a putut fi trimis. Încearcă din nou.'**
+  String get communitySendRejected;
+
+  /// No description provided for @communityHiddenPending.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascuns până la verificare'**
+  String get communityHiddenPending;
+
+  /// No description provided for @communityHiddenWhat.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce înseamnă?'**
+  String get communityHiddenWhat;
+
+  /// No description provided for @communityHiddenTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj ascuns'**
+  String get communityHiddenTitle;
+
+  /// No description provided for @communityHiddenBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Un moderator verifică mesajul. Dacă respectă regulile, devine vizibil pentru toți.'**
+  String get communityHiddenBody;
+
+  /// No description provided for @groupRequestNoGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încă nu există un grup în {area}'**
+  String groupRequestNoGroup(String area);
+
+  /// No description provided for @groupRequestLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți cere crearea lui. După aprobare, grupul primește automat trei subgrupuri:'**
+  String get groupRequestLead;
+
+  /// No description provided for @groupRequestGeneral.
+  ///
+  /// In ro, this message translates to:
+  /// **'General'**
+  String get groupRequestGeneral;
+
+  /// No description provided for @groupRequestModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vreau să fiu moderator local'**
+  String get groupRequestModerator;
+
+  /// No description provided for @groupRequestModeratorBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vezi raportările din grup și poți ascunde mesaje care încalcă regulile. Poți renunța oricând.'**
+  String get groupRequestModeratorBody;
+
+  /// No description provided for @groupRequestReview.
+  ///
+  /// In ro, this message translates to:
+  /// **'Un admin verifică cererea, de obicei în 1–2 zile. Te anunțăm în aplicație.'**
+  String get groupRequestReview;
+
+  /// No description provided for @groupRequestOnePending.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru o localitate poate exista o singură cerere în așteptare.'**
+  String get groupRequestOnePending;
+
+  /// No description provided for @groupRequestSend.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cere grupul {area}'**
+  String groupRequestSend(String area);
+
+  /// No description provided for @groupRequestLocality.
+  ///
+  /// In ro, this message translates to:
+  /// **'{locality}, jud. {county}'**
+  String groupRequestLocality(String locality, String county);
+
+  /// No description provided for @groupRequestOtherTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul {area} e în curs de aprobare'**
+  String groupRequestOtherTitle(String area);
+
+  /// No description provided for @groupRequestOtherLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cineva din localitate l-a cerut deja. După aprobare, apare aici, cu trei subgrupuri:'**
+  String get groupRequestOtherLead;
+
+  /// No description provided for @groupRequestSentTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul {area}'**
+  String groupRequestSentTitle(String area);
+
+  /// No description provided for @groupRequestInReview.
+  ///
+  /// In ro, this message translates to:
+  /// **'În verificare'**
+  String get groupRequestInReview;
+
+  /// No description provided for @groupRequestStepSent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cerere trimisă'**
+  String get groupRequestStepSent;
+
+  /// No description provided for @groupRequestStepSentModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date} · cu tine ca moderator local'**
+  String groupRequestStepSentModerator(String date);
+
+  /// No description provided for @groupRequestStepReview.
+  ///
+  /// In ro, this message translates to:
+  /// **'Verificare de către un admin'**
+  String get groupRequestStepReview;
+
+  /// No description provided for @groupRequestStepReviewTime.
+  ///
+  /// In ro, this message translates to:
+  /// **'De obicei 1–2 zile'**
+  String get groupRequestStepReviewTime;
+
+  /// No description provided for @groupRequestStepGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul apare în aplicație'**
+  String get groupRequestStepGroup;
+
+  /// No description provided for @groupRequestWithdraw.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retrage cererea'**
+  String get groupRequestWithdraw;
+
+  /// No description provided for @groupRequestAnswerLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cum arată răspunsul'**
+  String get groupRequestAnswerLabel;
+
+  /// No description provided for @groupRequestApproved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul {area} a fost aprobat'**
+  String groupRequestApproved(String area);
+
+  /// No description provided for @groupRequestApprovedModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ești moderatorul local. Primul mesaj îl poți scrie tu.'**
+  String get groupRequestApprovedModerator;
+
+  /// No description provided for @groupRequestApprovedBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Primul mesaj îl poți scrie tu.'**
+  String get groupRequestApprovedBody;
+
+  /// No description provided for @groupRequestRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cererea nu a fost aprobată'**
+  String get groupRequestRejected;
+
+  /// No description provided for @groupRequestRejectedReason.
+  ///
+  /// In ro, this message translates to:
+  /// **'Motiv: {reason}'**
+  String groupRequestRejectedReason(String reason);
+
+  /// No description provided for @groupRequestRejectedExample.
+  ///
+  /// In ro, this message translates to:
+  /// **'Motivul îl scrie adminul care a verificat cererea.'**
+  String get groupRequestRejectedExample;
+
+  /// No description provided for @groupRequestWithdrawTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retragi cererea?'**
+  String get groupRequestWithdrawTitle;
+
+  /// No description provided for @groupRequestWithdrawBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul {area} nu mai e cerut. Oricine din localitate îl poate cere din nou, inclusiv tu.'**
+  String groupRequestWithdrawBody(String area);
+
+  /// No description provided for @groupRequestFailurePending.
+  ///
+  /// In ro, this message translates to:
+  /// **'Între timp, altcineva a cerut grupul.'**
+  String get groupRequestFailurePending;
+
+  /// No description provided for @groupRequestFailureExists.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupul există deja.'**
+  String get groupRequestFailureExists;
+
+  /// No description provided for @groupRequestFailureTooSoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți cere din nou grupul de pe {date}.'**
+  String groupRequestFailureTooSoon(String date);
+
+  /// No description provided for @groupRequestFailureLimit.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai trimis mai multe cereri azi. Încearcă din nou mâine.'**
+  String get groupRequestFailureLimit;
+
+  /// No description provided for @groupRequestFailureNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cererea n-a plecat. Verifică internetul și încearcă din nou.'**
+  String get groupRequestFailureNetwork;
+
+  /// No description provided for @groupRequestFailureRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cererea n-a putut fi trimisă. Încearcă din nou mai târziu.'**
+  String get groupRequestFailureRejected;
+
+  /// No description provided for @groupRequestWithdrawFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cererea n-a putut fi retrasă. Verifică internetul și încearcă din nou.'**
+  String get groupRequestWithdrawFailed;
+
+  /// No description provided for @moderationRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderare'**
+  String get moderationRow;
+
+  /// No description provided for @moderationRowCount.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, =0{Nimic de verificat} one{Un mesaj de verificat} few{{count} mesaje de verificat} other{{count} de mesaje de verificat}}'**
+  String moderationRowCount(int count);
+
+  /// No description provided for @moderationTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderare'**
+  String get moderationTitle;
+
+  /// No description provided for @moderationLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajele raportate din grupurile {area}. Decizia ta se vede la toți membrii.'**
+  String moderationLead(String area);
+
+  /// No description provided for @moderationOpen.
+  ///
+  /// In ro, this message translates to:
+  /// **'De verificat'**
+  String get moderationOpen;
+
+  /// No description provided for @moderationHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunse de moderare'**
+  String get moderationHidden;
+
+  /// No description provided for @moderationEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nimic de verificat acum.'**
+  String get moderationEmpty;
+
+  /// No description provided for @moderationHiddenEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun mesaj ascuns de moderare.'**
+  String get moderationHiddenEmpty;
+
+  /// No description provided for @moderationNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu vezi cine a raportat. Fiecare decizie se scrie în jurnal.'**
+  String get moderationNote;
+
+  /// No description provided for @moderationStatusInReview.
+  ///
+  /// In ro, this message translates to:
+  /// **'În verificare'**
+  String get moderationStatusInReview;
+
+  /// No description provided for @moderationStatusAutoHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascuns automat'**
+  String get moderationStatusAutoHidden;
+
+  /// No description provided for @moderationStatusHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascuns'**
+  String get moderationStatusHidden;
+
+  /// No description provided for @moderationReports.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{o raportare} few{{count} raportări} other{{count} de raportări}}'**
+  String moderationReports(int count);
+
+  /// No description provided for @moderationFiltered.
+  ///
+  /// In ro, this message translates to:
+  /// **'cuvânt din listă'**
+  String get moderationFiltered;
+
+  /// No description provided for @moderationAuthorDeleted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cont șters'**
+  String get moderationAuthorDeleted;
+
+  /// No description provided for @moderationMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'{author} · {time} · {group}'**
+  String moderationMeta(String author, String time, String group);
+
+  /// No description provided for @moderationCaseTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj raportat'**
+  String get moderationCaseTitle;
+
+  /// No description provided for @moderationCaseHiddenTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj ascuns'**
+  String get moderationCaseHiddenTitle;
+
+  /// No description provided for @moderationCaseExplain.
+  ///
+  /// In ro, this message translates to:
+  /// **'„Ascunde” îl scoate din grup pentru toți. „Restabilește” îl face din nou vizibil și închide raportările.'**
+  String get moderationCaseExplain;
+
+  /// No description provided for @moderationCaseAuthorDeleted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Autorul și-a șters contul. La închiderea cazului, mesajul se șterge.'**
+  String get moderationCaseAuthorDeleted;
+
+  /// No description provided for @moderationHide.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunde mesajul'**
+  String get moderationHide;
+
+  /// No description provided for @moderationKeepHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrează ascuns'**
+  String get moderationKeepHidden;
+
+  /// No description provided for @moderationRestore.
+  ///
+  /// In ro, this message translates to:
+  /// **'Restabilește'**
+  String get moderationRestore;
+
+  /// No description provided for @moderationDismiss.
+  ///
+  /// In ro, this message translates to:
+  /// **'Respinge raportarea'**
+  String get moderationDismiss;
+
+  /// No description provided for @moderationHiddenDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul a fost ascuns.'**
+  String get moderationHiddenDone;
+
+  /// No description provided for @moderationRestoredDone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajul a fost restabilit.'**
+  String get moderationRestoredDone;
+
+  /// No description provided for @moderationFailureStale.
+  ///
+  /// In ro, this message translates to:
+  /// **'Între timp, cazul s-a schimbat. Lista s-a reîncărcat.'**
+  String get moderationFailureStale;
+
+  /// No description provided for @moderationFailureNotAllowed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu mai ești moderator pentru această zonă.'**
+  String get moderationFailureNotAllowed;
+
+  /// No description provided for @moderationFailureNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Decizia n-a plecat. Verifică internetul și încearcă din nou.'**
+  String get moderationFailureNetwork;
 
   /// No description provided for @communityReportedAnnounce.
   ///
@@ -5048,19 +6008,19 @@ abstract class AppLocalizations {
   /// No description provided for @communityIntroLead.
   ///
   /// In ro, this message translates to:
-  /// **'Antrenează-te alături de oameni din zona ta: întrebări, sfaturi de la mentori și antrenamentele terminate.'**
+  /// **'Antrenează-te alături de oameni din localitatea ta: întrebări, sfaturi și antrenamentele terminate.'**
   String get communityIntroLead;
 
   /// No description provided for @communityPrivacyArea.
   ///
   /// In ro, this message translates to:
-  /// **'Folosim doar zona aproximativă (orașul și cartierul), niciodată locația exactă.'**
+  /// **'Grupul e al localității din profil: comuna, orașul sau sectorul. Nu folosim locația telefonului.'**
   String get communityPrivacyArea;
 
   /// No description provided for @communityPrivacyCode.
   ///
   /// In ro, this message translates to:
-  /// **'Poziția devine pe loc un cod de zonă de circa 5 km. Coordonatele nu pleacă de pe telefon.'**
+  /// **'Ceilalți văd doar numele tău scurt și avatarul, niciodată emailul sau telefonul.'**
   String get communityPrivacyCode;
 
   /// No description provided for @communityPrivacyPhotos.
@@ -5069,53 +6029,101 @@ abstract class AppLocalizations {
   /// **'Pozele tale de progres nu apar niciodată în comunitate.'**
   String get communityPrivacyPhotos;
 
-  /// No description provided for @communityUseLocation.
+  /// No description provided for @communityIntroGroup.
   ///
   /// In ro, this message translates to:
-  /// **'Folosește locația aproximativă'**
-  String get communityUseLocation;
+  /// **'Grupul localității tale'**
+  String get communityIntroGroup;
 
-  /// No description provided for @communityChooseCity.
+  /// No description provided for @communityMemberCount.
   ///
   /// In ro, this message translates to:
-  /// **'Aleg orașul'**
-  String get communityChooseCity;
+  /// **'{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}'**
+  String communityMemberCount(int count);
 
-  /// No description provided for @communityLocating.
+  /// No description provided for @communityJoin.
   ///
   /// In ro, this message translates to:
-  /// **'Se caută zona…'**
-  String get communityLocating;
+  /// **'Intră în grup'**
+  String get communityJoin;
 
-  /// No description provided for @communityLocationBlocked.
+  /// No description provided for @communityChangeLocality.
   ///
   /// In ro, this message translates to:
-  /// **'Locația e oprită pentru Forma. O poți porni din Setări sau poți alege orașul.'**
-  String get communityLocationBlocked;
+  /// **'Schimbă localitatea'**
+  String get communityChangeLocality;
 
-  /// No description provided for @communityLocationServiceOff.
+  /// No description provided for @communityLoadFailed.
   ///
   /// In ro, this message translates to:
-  /// **'Localizarea telefonului e oprită. Pornește-o din setările telefonului sau alege orașul.'**
-  String get communityLocationServiceOff;
+  /// **'Nu am putut încărca grupul. Verifică internetul și încearcă din nou.'**
+  String get communityLoadFailed;
 
-  /// No description provided for @communityLocationFailed.
+  /// No description provided for @communitySuspendedLead.
   ///
   /// In ro, this message translates to:
-  /// **'Nu am putut afla zona. Încearcă din nou sau alege orașul.'**
-  String get communityLocationFailed;
+  /// **'Contul tău e suspendat în Comunitate până pe {date}.'**
+  String communitySuspendedLead(String date);
 
-  /// No description provided for @communityNoGroupHere.
+  /// No description provided for @communitySuspendedPermanentLead.
   ///
   /// In ro, this message translates to:
-  /// **'Încă nu există un grup în zona ta. Alege cel mai apropiat oraș din listă.'**
-  String get communityNoGroupHere;
+  /// **'Contul tău e suspendat definitiv în Comunitate.'**
+  String get communitySuspendedPermanentLead;
 
-  /// No description provided for @communityCityPickerTitle.
+  /// No description provided for @communitySuspendedReason.
   ///
   /// In ro, this message translates to:
-  /// **'Alege orașul'**
-  String get communityCityPickerTitle;
+  /// **'Motivul'**
+  String get communitySuspendedReason;
+
+  /// No description provided for @communitySuspendedRest.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, antrenamentele și progresul merg ca de obicei.'**
+  String get communitySuspendedRest;
+
+  /// No description provided for @communityAnnouncementLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț de la echipa Forma'**
+  String get communityAnnouncementLabel;
+
+  /// No description provided for @communityAnnouncementClose.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunde anunțul'**
+  String get communityAnnouncementClose;
+
+  /// No description provided for @communityAnnouncementOk.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am înțeles'**
+  String get communityAnnouncementOk;
+
+  /// No description provided for @communityLocalityRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitatea: {name}'**
+  String communityLocalityRow(String name);
+
+  /// No description provided for @communityChange.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă'**
+  String get communityChange;
+
+  /// No description provided for @communityGroupBeginners.
+  ///
+  /// In ro, this message translates to:
+  /// **'Începători'**
+  String get communityGroupBeginners;
+
+  /// No description provided for @communityGroupHome.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenament acasă'**
+  String get communityGroupHome;
 
   /// No description provided for @communityRulesTitle.
   ///
@@ -5177,24 +6185,6 @@ abstract class AppLocalizations {
   /// **'Zona'**
   String get communityInfoZone;
 
-  /// No description provided for @communityZoneFromLocation.
-  ///
-  /// In ro, this message translates to:
-  /// **'Din locația aproximativă'**
-  String get communityZoneFromLocation;
-
-  /// No description provided for @communityZoneChosen.
-  ///
-  /// In ro, this message translates to:
-  /// **'Aleasă de tine'**
-  String get communityZoneChosen;
-
-  /// No description provided for @communityChangeZone.
-  ///
-  /// In ro, this message translates to:
-  /// **'Schimbă zona'**
-  String get communityChangeZone;
-
   /// No description provided for @communityBlockedPeople.
   ///
   /// In ro, this message translates to:
@@ -5206,18 +6196,6 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Nimeni'**
   String get communityBlockedNone;
-
-  /// No description provided for @communityStopLocation.
-  ///
-  /// In ro, this message translates to:
-  /// **'Oprește locația'**
-  String get communityStopLocation;
-
-  /// No description provided for @communityStopLocationDetail.
-  ///
-  /// In ro, this message translates to:
-  /// **'Zona se șterge de pe telefon. O poți alege din nou oricând.'**
-  String get communityStopLocationDetail;
 
   /// No description provided for @communityUnblock.
   ///
@@ -5333,17 +6311,3857 @@ abstract class AppLocalizations {
   /// **'Termină un antrenament ca să-l poți partaja.'**
   String get communityShareNone;
 
-  /// No description provided for @communityMemberCount.
-  ///
-  /// In ro, this message translates to:
-  /// **'{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}'**
-  String communityMemberCount(int count);
-
   /// No description provided for @communityYouInitials.
   ///
   /// In ro, this message translates to:
   /// **'Tu'**
   String get communityYouInitials;
+
+  /// No description provided for @accountOptional.
+  ///
+  /// In ro, this message translates to:
+  /// **'· opțional'**
+  String get accountOptional;
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Email'**
+  String get accountEmail;
+
+  /// No description provided for @accountEmailPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'nume@exemplu.ro'**
+  String get accountEmailPlaceholder;
+
+  /// No description provided for @accountPassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parolă'**
+  String get accountPassword;
+
+  /// No description provided for @accountShowPassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Arată parola'**
+  String get accountShowPassword;
+
+  /// No description provided for @accountHidePassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunde parola'**
+  String get accountHidePassword;
+
+  /// No description provided for @signUpTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează-ți contul'**
+  String get signUpTitle;
+
+  /// No description provided for @signUpLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îți păstrezi planul pe orice telefon și intri în comunitatea din zona ta.'**
+  String get signUpLead;
+
+  /// No description provided for @signUpFirstName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Prenume'**
+  String get signUpFirstName;
+
+  /// No description provided for @signUpFirstNamePlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Andrei'**
+  String get signUpFirstNamePlaceholder;
+
+  /// No description provided for @signUpLastName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nume'**
+  String get signUpLastName;
+
+  /// No description provided for @signUpLastNamePlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Popescu'**
+  String get signUpLastNamePlaceholder;
+
+  /// No description provided for @signUpCommunityName.
+  ///
+  /// In ro, this message translates to:
+  /// **'În comunitate apari ca „{name}”'**
+  String signUpCommunityName(String name);
+
+  /// No description provided for @signUpPasswordPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Minimum 8 caractere'**
+  String get signUpPasswordPlaceholder;
+
+  /// No description provided for @signUpPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Telefon'**
+  String get signUpPhone;
+
+  /// No description provided for @signUpPhoneNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'· opțional, pentru recuperarea contului'**
+  String get signUpPhoneNote;
+
+  /// No description provided for @signUpPhonePrefix.
+  ///
+  /// In ro, this message translates to:
+  /// **'+40'**
+  String get signUpPhonePrefix;
+
+  /// No description provided for @signUpPhonePlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'7xx xxx xxx'**
+  String get signUpPhonePlaceholder;
+
+  /// No description provided for @signUpLocality.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitate'**
+  String get signUpLocality;
+
+  /// No description provided for @signUpLocalityPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută, ex. Cluj-Napoca'**
+  String get signUpLocalityPlaceholder;
+
+  /// No description provided for @signUpLocalityHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din lista oficială a localităților. Stabilește grupul tău din comunitate.'**
+  String get signUpLocalityHint;
+
+  /// No description provided for @signUpContinue.
+  ///
+  /// In ro, this message translates to:
+  /// **'Continuă'**
+  String get signUpContinue;
+
+  /// No description provided for @signUpHaveAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai deja cont?'**
+  String get signUpHaveAccount;
+
+  /// No description provided for @signUpHaveAccountAction.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră'**
+  String get signUpHaveAccountAction;
+
+  /// No description provided for @accountErrorFirstNameMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie-ți prenumele.'**
+  String get accountErrorFirstNameMissing;
+
+  /// No description provided for @accountErrorNameInvalid.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar litere, spații, apostrof, punct și cratimă.'**
+  String get accountErrorNameInvalid;
+
+  /// No description provided for @accountErrorNameTooLong.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cel mult 40 de caractere.'**
+  String get accountErrorNameTooLong;
+
+  /// No description provided for @accountErrorEmailMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie adresa de email.'**
+  String get accountErrorEmailMissing;
+
+  /// No description provided for @accountErrorEmailInvalid.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adresa de email nu pare corectă.'**
+  String get accountErrorEmailInvalid;
+
+  /// No description provided for @accountErrorPasswordMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie parola.'**
+  String get accountErrorPasswordMissing;
+
+  /// No description provided for @accountErrorPasswordShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola are nevoie de minimum 8 caractere.'**
+  String get accountErrorPasswordShort;
+
+  /// No description provided for @accountErrorPhoneInvalid.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie un număr românesc, ex. 722 123 456.'**
+  String get accountErrorPhoneInvalid;
+
+  /// No description provided for @accountErrorLocalityMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege localitatea din listă.'**
+  String get accountErrorLocalityMissing;
+
+  /// No description provided for @localityTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitatea ta'**
+  String get localityTitle;
+
+  /// No description provided for @localitySubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din lista oficială a localităților. Stabilește grupul tău din comunitate.'**
+  String get localitySubtitle;
+
+  /// No description provided for @localitySubtitleChange.
+  ///
+  /// In ro, this message translates to:
+  /// **'Stabilește grupul tău din Comunitate. Se poate schimba o dată la 30 de zile.'**
+  String get localitySubtitleChange;
+
+  /// No description provided for @localityLockedUntil.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți schimba localitatea din nou de pe {date}.'**
+  String localityLockedUntil(String date);
+
+  /// No description provided for @localityChangeRule.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitatea se poate schimba o dată la 30 de zile, ca grupurile din Comunitate să rămână ale oamenilor din zonă.'**
+  String get localityChangeRule;
+
+  /// No description provided for @localitySearchLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută localitatea'**
+  String get localitySearchLabel;
+
+  /// No description provided for @localityTypeMore.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie cel puțin 2 litere.'**
+  String get localityTypeMore;
+
+  /// No description provided for @localityNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio localitate găsită. Verifică numele sau caută comuna.'**
+  String get localityNone;
+
+  /// No description provided for @localityError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Lista nu s-a încărcat. Verifică internetul și încearcă din nou.'**
+  String get localityError;
+
+  /// No description provided for @localityUseLocation.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosește locația aproximativă'**
+  String get localityUseLocation;
+
+  /// No description provided for @localityUseLocationDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Găsim localitățile din apropiere, pe telefon'**
+  String get localityUseLocationDetail;
+
+  /// No description provided for @localityLocating.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caut localitățile din apropiere…'**
+  String get localityLocating;
+
+  /// No description provided for @localityLocationWhy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ca să-ți propunem localitățile din apropiere, folosim o dată locația aproximativă a telefonului.'**
+  String get localityLocationWhy;
+
+  /// No description provided for @localityLocationPrivacy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calculul se face pe telefon. Coordonatele nu pleacă de pe telefon: în cont ajunge doar localitatea pe care o alegi.'**
+  String get localityLocationPrivacy;
+
+  /// No description provided for @localityLocationNotNow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu acum'**
+  String get localityLocationNotNow;
+
+  /// No description provided for @localityNearby.
+  ///
+  /// In ro, this message translates to:
+  /// **'Lângă tine'**
+  String get localityNearby;
+
+  /// No description provided for @localityLocationDenied.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acces la locație. Caută localitatea după nume.'**
+  String get localityLocationDenied;
+
+  /// No description provided for @localityLocationBlocked.
+  ///
+  /// In ro, this message translates to:
+  /// **'Locația e oprită pentru Forma. O poți porni din Setări sau poți căuta după nume.'**
+  String get localityLocationBlocked;
+
+  /// No description provided for @localityLocationServiceOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localizarea telefonului e oprită. Pornește-o din setările telefonului sau caută după nume.'**
+  String get localityLocationServiceOff;
+
+  /// No description provided for @localityLocationFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut afla locația. Încearcă din nou sau caută după nume.'**
+  String get localityLocationFailed;
+
+  /// No description provided for @profileDataSources.
+  ///
+  /// In ro, this message translates to:
+  /// **'Surse de date'**
+  String get profileDataSources;
+
+  /// No description provided for @profileDataSourcesValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'SIRUTA, Wikidata'**
+  String get profileDataSourcesValue;
+
+  /// No description provided for @dataSourcesTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Surse de date'**
+  String get dataSourcesTitle;
+
+  /// No description provided for @dataSourcesLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma folosește aceste date publice. Mulțumim celor care le întrețin.'**
+  String get dataSourcesLead;
+
+  /// No description provided for @dataSourcesLocalitiesLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Lista localităților'**
+  String get dataSourcesLocalitiesLabel;
+
+  /// No description provided for @dataSourcesSiruta.
+  ///
+  /// In ro, this message translates to:
+  /// **'INS, registrul SIRUTA 2025'**
+  String get dataSourcesSiruta;
+
+  /// No description provided for @dataSourcesCcBy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Licența CC BY 4.0'**
+  String get dataSourcesCcBy;
+
+  /// No description provided for @dataSourcesLocalitiesUse.
+  ///
+  /// In ro, this message translates to:
+  /// **'Numele localităților, comunelor, orașelor și județelor, la alegerea localității.'**
+  String get dataSourcesLocalitiesUse;
+
+  /// No description provided for @dataSourcesCoordinatesLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coordonatele localităților'**
+  String get dataSourcesCoordinatesLabel;
+
+  /// No description provided for @dataSourcesWikidata.
+  ///
+  /// In ro, this message translates to:
+  /// **'Wikidata'**
+  String get dataSourcesWikidata;
+
+  /// No description provided for @dataSourcesCc0.
+  ///
+  /// In ro, this message translates to:
+  /// **'Licența CC0 1.0 (domeniu public)'**
+  String get dataSourcesCc0;
+
+  /// No description provided for @dataSourcesCoordinatesUse.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosite doar pe telefon, la „Folosește locația aproximativă”.'**
+  String get dataSourcesCoordinatesUse;
+
+  /// No description provided for @localityKindMunicipality.
+  ///
+  /// In ro, this message translates to:
+  /// **'Municipiu'**
+  String get localityKindMunicipality;
+
+  /// No description provided for @localityKindTown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oraș'**
+  String get localityKindTown;
+
+  /// No description provided for @localityKindCommune.
+  ///
+  /// In ro, this message translates to:
+  /// **'Comună'**
+  String get localityKindCommune;
+
+  /// No description provided for @localityOfMunicipality.
+  ///
+  /// In ro, this message translates to:
+  /// **'Municipiul {name}'**
+  String localityOfMunicipality(String name);
+
+  /// No description provided for @localityOfTown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Orașul {name}'**
+  String localityOfTown(String name);
+
+  /// No description provided for @localityOfCommune.
+  ///
+  /// In ro, this message translates to:
+  /// **'Comuna {name}'**
+  String localityOfCommune(String name);
+
+  /// No description provided for @localityDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'{area} · {county}'**
+  String localityDetail(String area, String county);
+
+  /// No description provided for @consentsTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acordurile tale'**
+  String get consentsTitle;
+
+  /// No description provided for @consentsLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alegi tu ce date păstrăm în cont. Le poți schimba oricând din Profil.'**
+  String get consentsLead;
+
+  /// No description provided for @consentsTermsTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Termeni și confidențialitate'**
+  String get consentsTermsTitle;
+
+  /// No description provided for @consentsRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'OBLIGATORIU'**
+  String get consentsRequired;
+
+  /// No description provided for @consentsTermsText.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accept {terms} și {privacy}.'**
+  String consentsTermsText(String terms, String privacy);
+
+  /// No description provided for @consentsTermsLink.
+  ///
+  /// In ro, this message translates to:
+  /// **'Termenii de utilizare'**
+  String get consentsTermsLink;
+
+  /// No description provided for @consentsPrivacyLink.
+  ///
+  /// In ro, this message translates to:
+  /// **'Politica de confidențialitate'**
+  String get consentsPrivacyLink;
+
+  /// No description provided for @consentsTermsSemantic.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accept Termenii și Politica de confidențialitate'**
+  String get consentsTermsSemantic;
+
+  /// No description provided for @consentsHealthTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele de sănătate în cont'**
+  String get consentsHealthTitle;
+
+  /// No description provided for @consentsHealthBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.'**
+  String get consentsHealthBody;
+
+  /// No description provided for @consentsHealthPhotos.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de progres nu ajung niciodată pe server.'**
+  String get consentsHealthPhotos;
+
+  /// No description provided for @consentsHealthSemantic.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sunt de acord ca datele de sănătate să fie salvate în cont'**
+  String get consentsHealthSemantic;
+
+  /// No description provided for @consentsOptional.
+  ///
+  /// In ro, this message translates to:
+  /// **'Opționale'**
+  String get consentsOptional;
+
+  /// No description provided for @consentsAnalyticsTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Statistici anonime'**
+  String get consentsAnalyticsTitle;
+
+  /// No description provided for @consentsAnalyticsBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Statistici de folosire și rapoarte de erori, fără date personale. Ne ajută să vedem ce funcționează și ce se strică.'**
+  String get consentsAnalyticsBody;
+
+  /// No description provided for @consentsMarketingTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Noutăți prin notificări'**
+  String get consentsMarketingTitle;
+
+  /// No description provided for @consentsMarketingBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Funcții noi și provocări din comunitate.'**
+  String get consentsMarketingBody;
+
+  /// No description provided for @consentsCreate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează contul'**
+  String get consentsCreate;
+
+  /// No description provided for @consentsHintRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bifează Termenii și confidențialitatea ca să continui.'**
+  String get consentsHintRequired;
+
+  /// No description provided for @consentsHintSaved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvăm data și versiunea fiecărui acord.'**
+  String get consentsHintSaved;
+
+  /// No description provided for @consentsDocumentsError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acordurile nu s-au încărcat. Verifică internetul și încearcă din nou.'**
+  String get consentsDocumentsError;
+
+  /// No description provided for @accountRetry.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încearcă din nou'**
+  String get accountRetry;
+
+  /// No description provided for @confirmTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Verifică-ți emailul'**
+  String get confirmTitle;
+
+  /// No description provided for @confirmBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am trimis un link de confirmare la {email}. Deschide-l ca să-ți activezi contul.'**
+  String confirmBody(String email);
+
+  /// No description provided for @confirmStep1.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide emailul de la Forma.'**
+  String get confirmStep1;
+
+  /// No description provided for @confirmStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Apasă „Confirmă contul”. Aplicația se deschide singură.'**
+  String get confirmStep2;
+
+  /// No description provided for @confirmStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu-l găsești? Uită-te și în Spam sau Promoții.'**
+  String get confirmStep3;
+
+  /// No description provided for @confirmOffline.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până confirmi, aplicația merge normal pe acest telefon.'**
+  String get confirmOffline;
+
+  /// No description provided for @confirmOpenEmail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide aplicația de email'**
+  String get confirmOpenEmail;
+
+  /// No description provided for @confirmOpenEmailFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am găsit o aplicație de email pe telefon. Deschide emailul de pe alt dispozitiv.'**
+  String get confirmOpenEmailFailed;
+
+  /// No description provided for @confirmResend.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retrimite emailul'**
+  String get confirmResend;
+
+  /// No description provided for @confirmResendIn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retrimite emailul · {time}'**
+  String confirmResendIn(String time);
+
+  /// No description provided for @confirmResent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ți-am trimis din nou emailul.'**
+  String get confirmResent;
+
+  /// No description provided for @confirmWrongAddress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am greșit adresa'**
+  String get confirmWrongAddress;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bine ai revenit'**
+  String get signInTitle;
+
+  /// No description provided for @signInLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră în cont ca să-ți aduci planul, istoricul și grupul din comunitate.'**
+  String get signInLead;
+
+  /// No description provided for @signInPasswordPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola ta'**
+  String get signInPasswordPlaceholder;
+
+  /// No description provided for @signInForgot.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai uitat parola?'**
+  String get signInForgot;
+
+  /// No description provided for @signInResetTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Resetează parola'**
+  String get signInResetTitle;
+
+  /// No description provided for @signInResetBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îți trimitem un link pe email. Din motive de siguranță, linkul e valabil o oră.'**
+  String get signInResetBody;
+
+  /// No description provided for @signInResetSend.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trimite linkul'**
+  String get signInResetSend;
+
+  /// No description provided for @signInResetSent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dacă există un cont cu {email}, linkul e pe drum. Verifică și Spam sau Promoții.'**
+  String signInResetSent(String email);
+
+  /// No description provided for @signInSubmit.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră'**
+  String get signInSubmit;
+
+  /// No description provided for @signInNoAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu ai cont?'**
+  String get signInNoAccount;
+
+  /// No description provided for @signInNoAccountAction.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează unul'**
+  String get signInNoAccountAction;
+
+  /// No description provided for @newPasswordTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parolă nouă'**
+  String get newPasswordTitle;
+
+  /// No description provided for @newPasswordLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege o parolă nouă pentru contul tău.'**
+  String get newPasswordLead;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola nouă'**
+  String get newPasswordLabel;
+
+  /// No description provided for @newPasswordSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează parola'**
+  String get newPasswordSave;
+
+  /// No description provided for @accountFailureInvalidCredentials.
+  ///
+  /// In ro, this message translates to:
+  /// **'Emailul sau parola nu se potrivesc.'**
+  String get accountFailureInvalidCredentials;
+
+  /// No description provided for @accountFailureEmailNotConfirmed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmă-ți întâi emailul, din linkul primit când ți-ai creat contul.'**
+  String get accountFailureEmailNotConfirmed;
+
+  /// No description provided for @accountFailureWeakPassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola e prea ușor de ghicit. Alege alta.'**
+  String get accountFailureWeakPassword;
+
+  /// No description provided for @accountFailureRateLimited.
+  ///
+  /// In ro, this message translates to:
+  /// **'Prea multe încercări. Mai încearcă peste un minut.'**
+  String get accountFailureRateLimited;
+
+  /// No description provided for @accountFailureNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu ne putem conecta. Verifică internetul și încearcă din nou.'**
+  String get accountFailureNetwork;
+
+  /// No description provided for @accountFailureRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Serverul n-a acceptat datele. Verifică formularul și încearcă din nou.'**
+  String get accountFailureRejected;
+
+  /// No description provided for @accountFailureLinkExpired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Linkul a expirat sau a fost deja folosit. Cere unul nou.'**
+  String get accountFailureLinkExpired;
+
+  /// No description provided for @accountFailureAgeLocked.
+  ///
+  /// In ro, this message translates to:
+  /// **'Categoria de vârstă nu se mai poate schimba în sus.'**
+  String get accountFailureAgeLocked;
+
+  /// No description provided for @accountFailureLocalityTooSoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitatea s-a schimbat de curând. O poți schimba din nou peste câteva zile.'**
+  String get accountFailureLocalityTooSoon;
+
+  /// No description provided for @accountFailureUnknown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ceva n-a mers. Încearcă din nou.'**
+  String get accountFailureUnknown;
+
+  /// No description provided for @profileAccountCreate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează-ți contul'**
+  String get profileAccountCreate;
+
+  /// No description provided for @profileAccountSignIn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră în cont'**
+  String get profileAccountSignIn;
+
+  /// No description provided for @profileAccountEmail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cont: {email}'**
+  String profileAccountEmail(String email);
+
+  /// No description provided for @profileSignOut.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deconectează-te'**
+  String get profileSignOut;
+
+  /// No description provided for @profileChangeAvatar.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă avatarul'**
+  String get profileChangeAvatar;
+
+  /// No description provided for @profileSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'{locality} · membru din {month}'**
+  String profileSubtitle(String locality, String month);
+
+  /// No description provided for @profileCommunityNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'În comunitate se văd doar avatarul, prenumele și inițiala.'**
+  String get profileCommunityNote;
+
+  /// No description provided for @profileGuestTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profil'**
+  String get profileGuestTitle;
+
+  /// No description provided for @profileGuestSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără cont · totul rămâne pe acest telefon'**
+  String get profileGuestSubtitle;
+
+  /// No description provided for @profileGroupAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cont'**
+  String get profileGroupAccount;
+
+  /// No description provided for @profileGroupTraining.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenament'**
+  String get profileGroupTraining;
+
+  /// No description provided for @profileGroupPrivacy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confidențialitate'**
+  String get profileGroupPrivacy;
+
+  /// No description provided for @profilePersonalData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Date personale'**
+  String get profilePersonalData;
+
+  /// No description provided for @profileLocality.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitate'**
+  String get profileLocality;
+
+  /// No description provided for @profileAvatar.
+  ///
+  /// In ro, this message translates to:
+  /// **'Avatar'**
+  String get profileAvatar;
+
+  /// No description provided for @profileEquipment.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profil echipament'**
+  String get profileEquipment;
+
+  /// No description provided for @profileCalendar.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calendar'**
+  String get profileCalendar;
+
+  /// No description provided for @profileCalendarOn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pornit · {time}'**
+  String profileCalendarOn(String time);
+
+  /// No description provided for @profileCalendarOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprit'**
+  String get profileCalendarOff;
+
+  /// No description provided for @profilePhotos.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de progres'**
+  String get profilePhotos;
+
+  /// No description provided for @profilePhotosValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'{day}, la {weeks} săpt.'**
+  String profilePhotosValue(String day, String weeks);
+
+  /// No description provided for @profilePhotosOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Reminder oprit'**
+  String get profilePhotosOff;
+
+  /// No description provided for @profileConsents.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acorduri'**
+  String get profileConsents;
+
+  /// No description provided for @profileConsentsValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'{active} din {total} active'**
+  String profileConsentsValue(String active, String total);
+
+  /// No description provided for @profileCorrectAgeValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'o singură dată'**
+  String get profileCorrectAgeValue;
+
+  /// No description provided for @profileLoadFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profilul nu s-a încărcat. Verifică internetul și încearcă din nou.'**
+  String get profileLoadFailed;
+
+  /// No description provided for @profileDeleteAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge contul'**
+  String get profileDeleteAccount;
+
+  /// No description provided for @deleteAccountCalendarNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înainte să dezinstalezi aplicația, oprește sincronizarea din Profil › Calendar, ca să ștergem evenimentele Forma.'**
+  String get deleteAccountCalendarNote;
+
+  /// No description provided for @deleteAccountCancel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Renunță'**
+  String get deleteAccountCancel;
+
+  /// No description provided for @avatarTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Avatarul tău'**
+  String get avatarTitle;
+
+  /// No description provided for @avatarPreviewLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Avatarul ales'**
+  String get avatarPreviewLabel;
+
+  /// No description provided for @avatarLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Așa apari în comunitate, lângă mesajele tale.'**
+  String get avatarLead;
+
+  /// No description provided for @avatarPick.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege unul'**
+  String get avatarPick;
+
+  /// No description provided for @avatarGroupLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Avatare'**
+  String get avatarGroupLabel;
+
+  /// No description provided for @avatarNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poza reală de profil va veni într-o versiune viitoare. Pozele de progres nu pot fi folosite ca avatar.'**
+  String get avatarNote;
+
+  /// No description provided for @avatarSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează avatarul'**
+  String get avatarSave;
+
+  /// No description provided for @avatarSilhouette.
+  ///
+  /// In ro, this message translates to:
+  /// **'Siluetă, {hair}, fundal {background}'**
+  String avatarSilhouette(String hair, String background);
+
+  /// No description provided for @avatarInitials.
+  ///
+  /// In ro, this message translates to:
+  /// **'Inițiale pe fundal {background}'**
+  String avatarInitials(String background);
+
+  /// No description provided for @avatarHairShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'păr scurt'**
+  String get avatarHairShort;
+
+  /// No description provided for @avatarHairLong.
+  ///
+  /// In ro, this message translates to:
+  /// **'păr lung'**
+  String get avatarHairLong;
+
+  /// No description provided for @avatarHairBun.
+  ///
+  /// In ro, this message translates to:
+  /// **'coc'**
+  String get avatarHairBun;
+
+  /// No description provided for @avatarHairCurly.
+  ///
+  /// In ro, this message translates to:
+  /// **'păr creț'**
+  String get avatarHairCurly;
+
+  /// No description provided for @avatarHairSidePart.
+  ///
+  /// In ro, this message translates to:
+  /// **'cărare laterală'**
+  String get avatarHairSidePart;
+
+  /// No description provided for @avatarHairNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'fără păr'**
+  String get avatarHairNone;
+
+  /// No description provided for @avatarBgLime.
+  ///
+  /// In ro, this message translates to:
+  /// **'lime'**
+  String get avatarBgLime;
+
+  /// No description provided for @avatarBgInk.
+  ///
+  /// In ro, this message translates to:
+  /// **'negru'**
+  String get avatarBgInk;
+
+  /// No description provided for @avatarBgViolet.
+  ///
+  /// In ro, this message translates to:
+  /// **'mov'**
+  String get avatarBgViolet;
+
+  /// No description provided for @avatarBgBlue.
+  ///
+  /// In ro, this message translates to:
+  /// **'albastru'**
+  String get avatarBgBlue;
+
+  /// No description provided for @avatarBgCoral.
+  ///
+  /// In ro, this message translates to:
+  /// **'coral'**
+  String get avatarBgCoral;
+
+  /// No description provided for @avatarBgGrey.
+  ///
+  /// In ro, this message translates to:
+  /// **'gri'**
+  String get avatarBgGrey;
+
+  /// No description provided for @avatarBgPink.
+  ///
+  /// In ro, this message translates to:
+  /// **'roz'**
+  String get avatarBgPink;
+
+  /// No description provided for @personalTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Date personale'**
+  String get personalTitle;
+
+  /// No description provided for @personalLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Numele apar în comunitate ca prenume și inițială. Telefonul e doar pentru recuperarea contului.'**
+  String get personalLead;
+
+  /// No description provided for @personalEmailNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Emailul contului nu se poate schimba încă din aplicație.'**
+  String get personalEmailNote;
+
+  /// No description provided for @personalSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează'**
+  String get personalSave;
+
+  /// No description provided for @consentsManageSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează acordurile'**
+  String get consentsManageSave;
+
+  /// No description provided for @consentsTermsAccepted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acceptate la crearea contului. Le retragi doar ștergând contul.'**
+  String get consentsTermsAccepted;
+
+  /// No description provided for @consentsHealthOffNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acord, datele de sănătate rămân doar pe acest telefon.'**
+  String get consentsHealthOffNote;
+
+  /// No description provided for @sessionOptionsMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'{day} · {length}'**
+  String sessionOptionsMeta(String day, String length);
+
+  /// No description provided for @sessionMoveTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mută pe altă zi'**
+  String get sessionMoveTitle;
+
+  /// No description provided for @sessionMoveSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alegi o zi liberă din săptămâna asta.'**
+  String get sessionMoveSubtitle;
+
+  /// No description provided for @sessionSkipTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sari peste'**
+  String get sessionSkipTitle;
+
+  /// No description provided for @sessionSkipMovesTo.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session} trece pe {day}. Seria și progresia nu se pierd.'**
+  String sessionSkipMovesTo(String session, String day);
+
+  /// No description provided for @sessionSkipDropped.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session} nu mai încape săptămâna asta. Seria și progresia nu se pierd.'**
+  String sessionSkipDropped(String session);
+
+  /// No description provided for @sessionStreakNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Seria ta: {streak}. O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.'**
+  String sessionStreakNote(String streak);
+
+  /// No description provided for @sessionPauseNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'O săptămână fără antrenament poate fi „pauză” o dată la 4 săptămâni, fără să pierzi seria.'**
+  String get sessionPauseNote;
+
+  /// No description provided for @sessionPauseUsedNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Seria ta: {streak}. Pauza e folosită; următoarea e disponibilă din {date}.'**
+  String sessionPauseUsedNote(String streak, String date);
+
+  /// No description provided for @sessionExtraPrompt.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai chef de încă o sesiune într-o zi liberă?'**
+  String get sessionExtraPrompt;
+
+  /// No description provided for @todayOptionsLink.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mută sau sari peste'**
+  String get todayOptionsLink;
+
+  /// No description provided for @todayPauseUsed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pauză folosită · următoarea disponibilă din {date}'**
+  String todayPauseUsed(String date);
+
+  /// No description provided for @todayDaySkipped.
+  ///
+  /// In ro, this message translates to:
+  /// **'{day}, sărit'**
+  String todayDaySkipped(String day);
+
+  /// No description provided for @planWeekMoved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Săptămâna asta: mutat pe {day}'**
+  String planWeekMoved(String day);
+
+  /// No description provided for @planWeekSkipped.
+  ///
+  /// In ro, this message translates to:
+  /// **'Săptămâna asta: sărit'**
+  String get planWeekSkipped;
+
+  /// No description provided for @moveHeader.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mută antrenamentul'**
+  String get moveHeader;
+
+  /// No description provided for @moveTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Când îl faci?'**
+  String get moveTitle;
+
+  /// No description provided for @moveSubtitleToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session}, {length}. Poți alege azi sau o zi liberă de până duminică.'**
+  String moveSubtitleToday(String session, String length);
+
+  /// No description provided for @moveSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session}, {length}. Poți alege o zi liberă de azi până duminică.'**
+  String moveSubtitle(String session, String length);
+
+  /// No description provided for @moveDaysLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zile disponibile'**
+  String get moveDaysLabel;
+
+  /// No description provided for @moveRecommended.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recomandat'**
+  String get moveRecommended;
+
+  /// No description provided for @moveDayToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Azi, {date}'**
+  String moveDayToday(String date);
+
+  /// No description provided for @movePlannedDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ziua planificată'**
+  String get movePlannedDay;
+
+  /// No description provided for @moveNoWorkoutDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zi fără antrenament'**
+  String get moveNoWorkoutDay;
+
+  /// No description provided for @moveFreeAt.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber la {time}'**
+  String moveFreeAt(String time);
+
+  /// No description provided for @moveFreeAllDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber toată ziua'**
+  String get moveFreeAllDay;
+
+  /// No description provided for @moveFreeWholeMorning.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber toată dimineața'**
+  String get moveFreeWholeMorning;
+
+  /// No description provided for @moveFreeWholeAfternoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber toată după-amiaza'**
+  String get moveFreeWholeAfternoon;
+
+  /// No description provided for @moveFreeWholeEvening.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber toată seara'**
+  String get moveFreeWholeEvening;
+
+  /// No description provided for @moveFreeMorning.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber dimineața'**
+  String get moveFreeMorning;
+
+  /// No description provided for @moveFreeAfternoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber după-amiaza'**
+  String get moveFreeAfternoon;
+
+  /// No description provided for @moveFreeEvening.
+  ///
+  /// In ro, this message translates to:
+  /// **'liber seara'**
+  String get moveFreeEvening;
+
+  /// No description provided for @moveBusy.
+  ///
+  /// In ro, this message translates to:
+  /// **'ocupat {range}'**
+  String moveBusy(String range);
+
+  /// No description provided for @moveStatusPair.
+  ///
+  /// In ro, this message translates to:
+  /// **'{first} · {second}'**
+  String moveStatusPair(String first, String second);
+
+  /// No description provided for @moveCalendarNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din calendarul tău citim doar orele ocupate, fără titluri. Nimic nu pleacă de pe telefon.'**
+  String get moveCalendarNote;
+
+  /// No description provided for @moveStaysToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămâne azi'**
+  String get moveStaysToday;
+
+  /// No description provided for @moveStaysOn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămâne {day}'**
+  String moveStaysOn(String day);
+
+  /// No description provided for @moveTo.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mută pe {day}'**
+  String moveTo(String day);
+
+  /// No description provided for @moveUnchanged.
+  ///
+  /// In ro, this message translates to:
+  /// **'Programul rămâne neschimbat.'**
+  String get moveUnchanged;
+
+  /// No description provided for @movePreview.
+  ///
+  /// In ro, this message translates to:
+  /// **'După mutare: {session} {day}, apoi {next} {nextDay}.'**
+  String movePreview(String session, String day, String next, String nextDay);
+
+  /// No description provided for @movePreviewLast.
+  ///
+  /// In ro, this message translates to:
+  /// **'După mutare: {session} {day}.'**
+  String movePreviewLast(String session, String day);
+
+  /// No description provided for @moveCalendarUpdates.
+  ///
+  /// In ro, this message translates to:
+  /// **'Evenimentul din calendar se actualizează.'**
+  String get moveCalendarUpdates;
+
+  /// No description provided for @extraMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date} · {length} · {profile}'**
+  String extraMeta(String date, String length, String profile);
+
+  /// No description provided for @extraTitleFullBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Corp întreg'**
+  String get extraTitleFullBody;
+
+  /// No description provided for @extraTitleRecovery.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mobilitate și cardio ușor'**
+  String get extraTitleRecovery;
+
+  /// No description provided for @listAnd.
+  ///
+  /// In ro, this message translates to:
+  /// **'{first} și {second}'**
+  String listAnd(String first, String second);
+
+  /// No description provided for @extraWhyTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'De ce acest antrenament'**
+  String get extraWhyTitle;
+
+  /// No description provided for @extraWhyFullBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'N-ai lucrat în ultimele 3 zile, așa că azi lucrezi tot corpul.'**
+  String get extraWhyFullBody;
+
+  /// No description provided for @extraWhyRecovery.
+  ///
+  /// In ro, this message translates to:
+  /// **'Toate grupele mari au lucrat mult în ultimele zile. Azi te ajută mai mult mobilitatea și puțin cardio ușor.'**
+  String get extraWhyRecovery;
+
+  /// No description provided for @extraWhyRecent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai lucrat {worked}. Azi: {focus}.'**
+  String extraWhyRecent(String worked, String focus);
+
+  /// No description provided for @extraWhyRested.
+  ///
+  /// In ro, this message translates to:
+  /// **'Azi lucrezi grupele cele mai odihnite: {focus}.'**
+  String extraWhyRested(String focus);
+
+  /// No description provided for @extraWorkedOn.
+  ///
+  /// In ro, this message translates to:
+  /// **'{groups} {when}'**
+  String extraWorkedOn(String groups, String when);
+
+  /// No description provided for @extraWhenToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'azi'**
+  String get extraWhenToday;
+
+  /// No description provided for @extraWhenYesterday.
+  ///
+  /// In ro, this message translates to:
+  /// **'ieri'**
+  String get extraWhenYesterday;
+
+  /// No description provided for @extraWhenTwoDaysAgo.
+  ///
+  /// In ro, this message translates to:
+  /// **'alaltăieri'**
+  String get extraWhenTwoDaysAgo;
+
+  /// No description provided for @muscleGroupTheLegs.
+  ///
+  /// In ro, this message translates to:
+  /// **'picioarele'**
+  String get muscleGroupTheLegs;
+
+  /// No description provided for @muscleGroupTheBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'spatele'**
+  String get muscleGroupTheBack;
+
+  /// No description provided for @muscleGroupTheChest.
+  ///
+  /// In ro, this message translates to:
+  /// **'pieptul'**
+  String get muscleGroupTheChest;
+
+  /// No description provided for @muscleGroupTheShoulders.
+  ///
+  /// In ro, this message translates to:
+  /// **'umerii'**
+  String get muscleGroupTheShoulders;
+
+  /// No description provided for @muscleGroupTheArms.
+  ///
+  /// In ro, this message translates to:
+  /// **'brațele'**
+  String get muscleGroupTheArms;
+
+  /// No description provided for @muscleGroupTheAbs.
+  ///
+  /// In ro, this message translates to:
+  /// **'abdomenul'**
+  String get muscleGroupTheAbs;
+
+  /// No description provided for @extraMusclesTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mușchii tăi, din ultimele 3 zile'**
+  String get extraMusclesTitle;
+
+  /// No description provided for @extraRested.
+  ///
+  /// In ro, this message translates to:
+  /// **'odihnit'**
+  String get extraRested;
+
+  /// No description provided for @extraPartial.
+  ///
+  /// In ro, this message translates to:
+  /// **'parțial'**
+  String get extraPartial;
+
+  /// No description provided for @extraTired.
+  ///
+  /// In ro, this message translates to:
+  /// **'obosit'**
+  String get extraTired;
+
+  /// No description provided for @extraTiredWhen.
+  ///
+  /// In ro, this message translates to:
+  /// **'obosit · {when}'**
+  String extraTiredWhen(String when);
+
+  /// No description provided for @extraMuscleLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'{group}: {state}'**
+  String extraMuscleLabel(String group, String state);
+
+  /// No description provided for @extraCardio.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cardio ușor · {minutes}'**
+  String extraCardio(String minutes);
+
+  /// No description provided for @extraCardioBike.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe bicicletă, în ritm de conversație'**
+  String get extraCardioBike;
+
+  /// No description provided for @extraCardioWalk.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mers alert, în ritm de conversație'**
+  String get extraCardioWalk;
+
+  /// No description provided for @extraSecondDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'E a doua zi la rând de antrenament. Dacă mâine vrei încă una, îți recomandăm o zi de pauză.'**
+  String get extraSecondDay;
+
+  /// No description provided for @extraThirdDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'E a treia zi la rând de antrenament. Îți recomandăm o zi de pauză; dacă totuși vrei, mergi mai ușor.'**
+  String get extraThirdDay;
+
+  /// No description provided for @extraOverWeekly.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai deja {count} antrenamente săptămâna asta. Corpul se reface și crește în zilele de pauză.'**
+  String extraOverWeekly(String count);
+
+  /// No description provided for @extraScheduleUnchanged.
+  ///
+  /// In ro, this message translates to:
+  /// **'Programul planificat nu se schimbă.'**
+  String get extraScheduleUnchanged;
+
+  /// No description provided for @extraOtherVariant.
+  ///
+  /// In ro, this message translates to:
+  /// **'Altă variantă'**
+  String get extraOtherVariant;
+
+  /// No description provided for @extraStart.
+  ///
+  /// In ro, this message translates to:
+  /// **'Începe'**
+  String get extraStart;
+
+  /// No description provided for @calendarSettingsTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calendar'**
+  String get calendarSettingsTitle;
+
+  /// No description provided for @calendarSyncTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenamentele în calendar'**
+  String get calendarSyncTitle;
+
+  /// No description provided for @calendarSyncSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Următoarele 4 săptămâni, actualizate automat'**
+  String get calendarSyncSubtitle;
+
+  /// No description provided for @calendarWhich.
+  ///
+  /// In ro, this message translates to:
+  /// **'În ce calendar'**
+  String get calendarWhich;
+
+  /// No description provided for @calendarOnThisPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe acest telefon'**
+  String get calendarOnThisPhone;
+
+  /// No description provided for @calendarTime.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ora antrenamentului'**
+  String get calendarTime;
+
+  /// No description provided for @calendarEarlier.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai devreme'**
+  String get calendarEarlier;
+
+  /// No description provided for @calendarLater.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai târziu'**
+  String get calendarLater;
+
+  /// No description provided for @calendarDuration.
+  ///
+  /// In ro, this message translates to:
+  /// **'Durata'**
+  String get calendarDuration;
+
+  /// No description provided for @calendarFromPlan.
+  ///
+  /// In ro, this message translates to:
+  /// **'din planul tău'**
+  String get calendarFromPlan;
+
+  /// No description provided for @calendarSuggestTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sugerează zile libere'**
+  String get calendarSuggestTitle;
+
+  /// No description provided for @calendarSuggestSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Citim doar orele ocupate, fără titluri, ca să-ți propunem zile la „Mută”.'**
+  String get calendarSuggestSubtitle;
+
+  /// No description provided for @calendarPreviewTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Așa apare în calendar'**
+  String get calendarPreviewTitle;
+
+  /// No description provided for @calendarPreviewWhen.
+  ///
+  /// In ro, this message translates to:
+  /// **'{date} · {start}–{end}'**
+  String calendarPreviewWhen(String date, String start, String end);
+
+  /// No description provided for @calendarPreviewNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără exerciții, greutăți sau alte detalii de sănătate în titlu. Nimic din calendar nu pleacă de pe telefon.'**
+  String get calendarPreviewNote;
+
+  /// No description provided for @calendarStop.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprește și șterge evenimentele Forma'**
+  String get calendarStop;
+
+  /// No description provided for @calendarNoAccess.
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma nu are acces la calendar. Evenimentele puse deja rămân cum erau.'**
+  String get calendarNoAccess;
+
+  /// No description provided for @calendarWriteOnly.
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma poate doar să adauge evenimente. Ca să le poată muta și șterge, dă-i acces complet la calendar din Setări.'**
+  String get calendarWriteOnly;
+
+  /// No description provided for @calendarOpenSettings.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide Setările'**
+  String get calendarOpenSettings;
+
+  /// No description provided for @calendarMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calendarul ales nu mai există pe telefon. Alege altul.'**
+  String get calendarMissing;
+
+  /// No description provided for @calendarReadOnly.
+  ///
+  /// In ro, this message translates to:
+  /// **'În calendarul ales nu se poate scrie. Alege altul.'**
+  String get calendarReadOnly;
+
+  /// No description provided for @calendarFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calendarul nu a putut fi actualizat. Încercăm din nou la următoarea schimbare.'**
+  String get calendarFailed;
+
+  /// No description provided for @calendarNoCalendars.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe telefon nu e niciun calendar în care să putem adăuga evenimente.'**
+  String get calendarNoCalendars;
+
+  /// No description provided for @calendarPermissionWeek.
+  ///
+  /// In ro, this message translates to:
+  /// **'Săpt. {week}'**
+  String calendarPermissionWeek(String week);
+
+  /// No description provided for @calendarPermissionTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenamentele, în calendarul tău'**
+  String get calendarPermissionTitle;
+
+  /// No description provided for @calendarPermissionAdd.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adăugăm doar antrenamentele planificate, cu titlul {title}.'**
+  String calendarPermissionAdd(String title);
+
+  /// No description provided for @calendarPermissionUpdate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Le mutăm când muți o zi și le ștergem dacă oprești sincronizarea. Nu atingem alte evenimente.'**
+  String get calendarPermissionUpdate;
+
+  /// No description provided for @calendarPermissionRead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu citim titlurile altor evenimente. Doar dacă vrei, folosim orele ocupate ca să-ți sugerăm zile libere.'**
+  String get calendarPermissionRead;
+
+  /// No description provided for @calendarPermissionNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Telefonul îți va cere acces la calendar. Îl poți retrage oricând din Setări.'**
+  String get calendarPermissionNote;
+
+  /// No description provided for @calendarPermissionLater.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu acum'**
+  String get calendarPermissionLater;
+
+  /// No description provided for @profileHealthData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele de antrenament'**
+  String get profileHealthData;
+
+  /// No description provided for @profileHealthSynced.
+  ///
+  /// In ro, this message translates to:
+  /// **'Copie în cont'**
+  String get profileHealthSynced;
+
+  /// No description provided for @profileHealthLocal.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar pe telefon'**
+  String get profileHealthLocal;
+
+  /// No description provided for @profileHealthSyncing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se sincronizează…'**
+  String get profileHealthSyncing;
+
+  /// No description provided for @profileHealthFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nesincronizate încă'**
+  String get profileHealthFailed;
+
+  /// No description provided for @consentsHealthWithdrawNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Când salvezi, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.'**
+  String get consentsHealthWithdrawNote;
+
+  /// No description provided for @profileHealthOtherAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Legate de alt cont'**
+  String get profileHealthOtherAccount;
+
+  /// No description provided for @localDataSignOutTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ștergi datele de antrenament de pe acest telefon?'**
+  String get localDataSignOutTitle;
+
+  /// No description provided for @localDataSignOutBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.'**
+  String get localDataSignOutBody;
+
+  /// No description provided for @localDataSwitchTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ștergi datele de pe acest telefon?'**
+  String get localDataSwitchTitle;
+
+  /// No description provided for @localDataSwitchBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.'**
+  String get localDataSwitchBody;
+
+  /// No description provided for @localDataWorkouts.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenamente'**
+  String get localDataWorkouts;
+
+  /// No description provided for @localDataPhotos.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poze de progres'**
+  String get localDataPhotos;
+
+  /// No description provided for @localDataUnknownCount.
+  ///
+  /// In ro, this message translates to:
+  /// **'—'**
+  String get localDataUnknownCount;
+
+  /// No description provided for @localDataPhotosNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de progres nu sunt în cont: după ștergere nu mai pot fi recuperate.'**
+  String get localDataPhotosNote;
+
+  /// No description provided for @localDataAccountCopyNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce e sincronizat rămâne în cont și revine când intri din nou.'**
+  String get localDataAccountCopyNote;
+
+  /// No description provided for @localDataNoCopyNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acordul pentru datele de sănătate, nimic nu e în cont: ștergerea e definitivă.'**
+  String get localDataNoCopyNote;
+
+  /// No description provided for @localDataOldAccountNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce era sincronizat rămâne în contul vechi.'**
+  String get localDataOldAccountNote;
+
+  /// No description provided for @localDataKeep.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrează'**
+  String get localDataKeep;
+
+  /// No description provided for @localDataDelete.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge de pe telefon'**
+  String get localDataDelete;
+
+  /// No description provided for @localDataSwitchConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge și folosește contul nou'**
+  String get localDataSwitchConfirm;
+
+  /// No description provided for @localDataBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înapoi'**
+  String get localDataBack;
+
+  /// No description provided for @accountSwitchEyebrow.
+  ///
+  /// In ro, this message translates to:
+  /// **'ALT CONT PE ACEST TELEFON'**
+  String get accountSwitchEyebrow;
+
+  /// No description provided for @accountSwitchTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele de aici sunt ale altui cont'**
+  String get accountSwitchTitle;
+
+  /// No description provided for @accountSwitchLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai intrat ca {email}. Planul, antrenamentele și pozele de pe acest telefon sunt ale altui cont Forma, iar datele a două conturi nu se amestecă.'**
+  String accountSwitchLead(String email);
+
+  /// No description provided for @accountSwitchOnPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe acest telefon'**
+  String get accountSwitchOnPhone;
+
+  /// No description provided for @accountSwitchUseNew.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosește contul nou'**
+  String get accountSwitchUseNew;
+
+  /// No description provided for @accountSwitchUseNewNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele de pe telefon se șterg, apoi vin cele ale contului nou.'**
+  String get accountSwitchUseNewNote;
+
+  /// No description provided for @accountSwitchCancel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Renunță'**
+  String get accountSwitchCancel;
+
+  /// No description provided for @accountSwitchCancelNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ieși din contul nou. Datele de pe telefon rămân cum sunt.'**
+  String get accountSwitchCancelNote;
+
+  /// No description provided for @accountSwitchFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut șterge toate datele. Încearcă din nou.'**
+  String get accountSwitchFailed;
+
+  /// No description provided for @welcomeCreateAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează cont'**
+  String get welcomeCreateAccount;
+
+  /// No description provided for @welcomeWithoutAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Continuă fără cont'**
+  String get welcomeWithoutAccount;
+
+  /// No description provided for @confirmContinuePlan.
+  ///
+  /// In ro, this message translates to:
+  /// **'Continuă cu planul'**
+  String get confirmContinuePlan;
+
+  /// No description provided for @confirmEmailBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmă-ți emailul'**
+  String get confirmEmailBanner;
+
+  /// No description provided for @confirmEmailBannerDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sincronizarea pornește după confirmare.'**
+  String get confirmEmailBannerDetail;
+
+  /// No description provided for @communityAccountLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupurile sunt doar pentru membrii cu cont, ca să știm cine scrie. Planul și antrenamentele merg la fel și fără cont.'**
+  String get communityAccountLead;
+
+  /// No description provided for @communityAccountPendingLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmă-ți emailul ca să intri în comunitate. Linkul e în emailul trimis la {email}.'**
+  String communityAccountPendingLead(String email);
+
+  /// No description provided for @confirmExpiredBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Linkul de confirmare a expirat'**
+  String get confirmExpiredBanner;
+
+  /// No description provided for @confirmExpiredBannerDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează contul din nou. Planul rămâne pe telefon.'**
+  String get confirmExpiredBannerDetail;
+
+  /// No description provided for @confirmExpiredTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Linkul a expirat'**
+  String get confirmExpiredTitle;
+
+  /// No description provided for @confirmExpiredBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul pentru {email} nu a fost confirmat în 7 zile, așa că l-am șters. Planul și antrenamentele de pe acest telefon rămân.'**
+  String confirmExpiredBody(String email);
+
+  /// No description provided for @confirmExpiredNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează contul din nou, cu aceeași adresă sau cu alta.'**
+  String get confirmExpiredNote;
+
+  /// No description provided for @confirmExpiredRecreate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Creează contul din nou'**
+  String get confirmExpiredRecreate;
+
+  /// No description provided for @confirmExpiredLater.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu acum'**
+  String get confirmExpiredLater;
+
+  /// No description provided for @confirmLinkFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Linkul a expirat sau a fost deja folosit. Cere altul cu „Retrimite emailul”.'**
+  String get confirmLinkFailed;
+
+  /// No description provided for @communityAccountExpiredLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Linkul de confirmare trimis la {email} a expirat, iar contul a fost șters. Creează-l din nou ca să intri în comunitate.'**
+  String communityAccountExpiredLead(String email);
+
+  /// No description provided for @deleteAccountScreenTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge contul'**
+  String get deleteAccountScreenTitle;
+
+  /// No description provided for @deleteAccountLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ștergerea e definitivă: contul nu mai poate fi recuperat.'**
+  String get deleteAccountLead;
+
+  /// No description provided for @deleteAccountDeletedLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se șterge'**
+  String get deleteAccountDeletedLabel;
+
+  /// No description provided for @deleteAccountDeletedAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul: emailul, parola și acordurile date'**
+  String get deleteAccountDeletedAccount;
+
+  /// No description provided for @deleteAccountDeletedProfile.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profilul: numele, telefonul, localitatea și avatarul'**
+  String get deleteAccountDeletedProfile;
+
+  /// No description provided for @deleteAccountDeletedHealth.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul și istoricul antrenamentelor din cont'**
+  String get deleteAccountDeletedHealth;
+
+  /// No description provided for @deleteAccountDeletedMessages.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajele tale din Comunitate'**
+  String get deleteAccountDeletedMessages;
+
+  /// No description provided for @deleteAccountKeptLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce rămâne'**
+  String get deleteAccountKeptLabel;
+
+  /// No description provided for @deleteAccountKeptReported.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajele raportate, aflate în moderare: le păstrăm cel mult 90 de zile, doar pentru moderare, apoi se șterg automat.'**
+  String get deleteAccountKeptReported;
+
+  /// No description provided for @deleteAccountKeptLog.
+  ///
+  /// In ro, this message translates to:
+  /// **'În jurnalul de administrare rămâne doar faptul că un cont a fost șters și când, fără date despre tine.'**
+  String get deleteAccountKeptLog;
+
+  /// No description provided for @deleteAccountPhoneLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe acest telefon'**
+  String get deleteAccountPhoneLabel;
+
+  /// No description provided for @deleteAccountWipe.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge și datele de pe acest telefon'**
+  String get deleteAccountWipe;
+
+  /// No description provided for @deleteAccountWipeBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul, antrenamentele și pozele de progres.'**
+  String get deleteAccountWipeBody;
+
+  /// No description provided for @deleteAccountKeepNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dacă nu bifezi, datele rămân pe telefon: le poți folosi fără cont sau într-un cont nou.'**
+  String get deleteAccountKeepNote;
+
+  /// No description provided for @deleteAccountCalendarOn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sincronizarea cu calendarul e pornită: ștergem și evenimentele Forma din calendar.'**
+  String get deleteAccountCalendarOn;
+
+  /// No description provided for @deleteAccountConfirmLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmare'**
+  String get deleteAccountConfirmLabel;
+
+  /// No description provided for @deleteAccountWordField.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie ȘTERGE ca să confirmi'**
+  String get deleteAccountWordField;
+
+  /// No description provided for @deleteAccountWord.
+  ///
+  /// In ro, this message translates to:
+  /// **'ȘTERGE'**
+  String get deleteAccountWord;
+
+  /// No description provided for @deleteAccountUsePassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirm cu parola'**
+  String get deleteAccountUsePassword;
+
+  /// No description provided for @deleteAccountUseWord.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirm cu ȘTERGE'**
+  String get deleteAccountUseWord;
+
+  /// No description provided for @deleteAccountPasswordField.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola contului'**
+  String get deleteAccountPasswordField;
+
+  /// No description provided for @deleteAccountWrongPassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola nu e corectă. Contul nu s-a șters.'**
+  String get deleteAccountWrongPassword;
+
+  /// No description provided for @deleteAccountNotDeleted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul nu s-a șters, iar datele de pe telefon au rămas.'**
+  String get deleteAccountNotDeleted;
+
+  /// No description provided for @deleteAccountButton.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge contul definitiv'**
+  String get deleteAccountButton;
+
+  /// No description provided for @deleteAccountBusy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se șterge contul…'**
+  String get deleteAccountBusy;
+
+  /// No description provided for @deleteAccountDoneTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul a fost șters'**
+  String get deleteAccountDoneTitle;
+
+  /// No description provided for @deleteAccountCalendarFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Evenimentele Forma nu s-au putut șterge din calendar. Șterge-le din aplicația Calendar.'**
+  String get deleteAccountCalendarFailed;
+
+  /// No description provided for @deleteAccountLocalFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Unele date de pe telefon nu s-au putut șterge. Ca să le ștergi, dezinstalează aplicația.'**
+  String get deleteAccountLocalFailed;
+
+  /// No description provided for @deleteAccountDoneOk.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am înțeles'**
+  String get deleteAccountDoneOk;
+
+  /// No description provided for @profileExportData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Exportă datele mele'**
+  String get profileExportData;
+
+  /// No description provided for @profileExportDataValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fișier JSON'**
+  String get profileExportDataValue;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Exportă datele mele'**
+  String get exportTitle;
+
+  /// No description provided for @exportLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Un fișier JSON cu datele tale din cont și de pe acest telefon. Îl poți deschide cu orice editor de text.'**
+  String get exportLead;
+
+  /// No description provided for @exportAccountLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din cont'**
+  String get exportAccountLabel;
+
+  /// No description provided for @exportAccountProfile.
+  ///
+  /// In ro, this message translates to:
+  /// **'Profilul: numele, emailul, telefonul, localitatea, avatarul și data înscrierii'**
+  String get exportAccountProfile;
+
+  /// No description provided for @exportAccountConsents.
+  ///
+  /// In ro, this message translates to:
+  /// **'Jurnalul acordurilor: ce ai acceptat sau retras, cu versiunea documentului și data'**
+  String get exportAccountConsents;
+
+  /// No description provided for @exportAccountHealth.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate'**
+  String get exportAccountHealth;
+
+  /// No description provided for @exportPhoneLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'De pe acest telefon'**
+  String get exportPhoneLabel;
+
+  /// No description provided for @exportPhoneData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, programul și istoricul antrenamentelor'**
+  String get exportPhoneData;
+
+  /// No description provided for @exportPhotosNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pozele de progres nu sunt în cont, deci nu intră în fișier.'**
+  String get exportPhotosNote;
+
+  /// No description provided for @exportPersonalNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fișierul conține date personale: păstrează-l într-un loc sigur și trimite-l doar cui ai încredere.'**
+  String get exportPersonalNote;
+
+  /// No description provided for @exportDownload.
+  ///
+  /// In ro, this message translates to:
+  /// **'Descarcă fișierul'**
+  String get exportDownload;
+
+  /// No description provided for @exportBusy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se pregătește fișierul…'**
+  String get exportBusy;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am salvat {fileName}.'**
+  String exportSaved(String fileName);
+
+  /// No description provided for @exportNotCreated.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fișierul nu s-a creat.'**
+  String get exportNotCreated;
+
+  /// No description provided for @exportSaveFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fișierul nu s-a putut salva. Încearcă din nou.'**
+  String get exportSaveFailed;
+
+  /// No description provided for @deleteAccountExportFirst.
+  ///
+  /// In ro, this message translates to:
+  /// **'Exportă-ți întâi datele'**
+  String get deleteAccountExportFirst;
+
+  /// No description provided for @adminWindowTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma · Administrare'**
+  String get adminWindowTitle;
+
+  /// No description provided for @adminTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Administrare'**
+  String get adminTitle;
+
+  /// No description provided for @adminNotConfigured.
+  ///
+  /// In ro, this message translates to:
+  /// **'Panoul nu are configurarea serverului. Pornește-l cu --dart-define-from-file=env/dev.json (vezi README, „Panoul de administrare, local”).'**
+  String get adminNotConfigured;
+
+  /// No description provided for @adminLoading.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se încarcă…'**
+  String get adminLoading;
+
+  /// No description provided for @adminSignInTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră în panou'**
+  String get adminSignInTitle;
+
+  /// No description provided for @adminSignInLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar pentru administratori. După parolă, panoul cere codul din aplicația de autentificare.'**
+  String get adminSignInLead;
+
+  /// No description provided for @adminEmail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Email'**
+  String get adminEmail;
+
+  /// No description provided for @adminPassword.
+  ///
+  /// In ro, this message translates to:
+  /// **'Parola'**
+  String get adminPassword;
+
+  /// No description provided for @adminSignIn.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră'**
+  String get adminSignIn;
+
+  /// No description provided for @adminSignInMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie emailul și parola.'**
+  String get adminSignInMissing;
+
+  /// No description provided for @adminSignInFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Emailul sau parola nu sunt corecte.'**
+  String get adminSignInFailed;
+
+  /// No description provided for @adminSignInNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.'**
+  String get adminSignInNote;
+
+  /// No description provided for @adminRateLimited.
+  ///
+  /// In ro, this message translates to:
+  /// **'Prea multe încercări. Așteaptă câteva minute.'**
+  String get adminRateLimited;
+
+  /// No description provided for @adminVerifyTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Codul de verificare'**
+  String get adminVerifyTitle;
+
+  /// No description provided for @adminVerifyLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie codul de 6 cifre din aplicația de autentificare.'**
+  String get adminVerifyLead;
+
+  /// No description provided for @adminCodeLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Codul de 6 cifre'**
+  String get adminCodeLabel;
+
+  /// No description provided for @adminCodeInvalid.
+  ///
+  /// In ro, this message translates to:
+  /// **'Codul are 6 cifre.'**
+  String get adminCodeInvalid;
+
+  /// No description provided for @adminCodeFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Codul nu e corect sau a expirat. Scrie codul nou din aplicație.'**
+  String get adminCodeFailed;
+
+  /// No description provided for @adminConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Confirmă'**
+  String get adminConfirm;
+
+  /// No description provided for @adminSignOut.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ieși'**
+  String get adminSignOut;
+
+  /// No description provided for @adminEnrollTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Autentificarea în doi pași'**
+  String get adminEnrollTitle;
+
+  /// No description provided for @adminEnrollLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Panoul cere un cod dintr-o aplicație de autentificare (de exemplu Google Authenticator, Aegis sau 1Password). Fără el, panoul nu arată nimic.'**
+  String get adminEnrollLead;
+
+  /// No description provided for @adminEnrollStepKey.
+  ///
+  /// In ro, this message translates to:
+  /// **'1. Adaugă un cont nou în aplicație, cu această cheie:'**
+  String get adminEnrollStepKey;
+
+  /// No description provided for @adminEnrollKeyLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cheia: {key}'**
+  String adminEnrollKeyLabel(String key);
+
+  /// No description provided for @adminEnrollCopy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Copiază cheia'**
+  String get adminEnrollCopy;
+
+  /// No description provided for @adminEnrollCopied.
+  ///
+  /// In ro, this message translates to:
+  /// **'Copiată'**
+  String get adminEnrollCopied;
+
+  /// No description provided for @adminEnrollCopyLink.
+  ///
+  /// In ro, this message translates to:
+  /// **'Copiază linkul'**
+  String get adminEnrollCopyLink;
+
+  /// No description provided for @adminEnrollType.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tip: bazat pe timp (TOTP), 6 cifre.'**
+  String get adminEnrollType;
+
+  /// No description provided for @adminEnrollLink.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sau, dacă aplicația acceptă linkuri:'**
+  String get adminEnrollLink;
+
+  /// No description provided for @adminEnrollStepCode.
+  ///
+  /// In ro, this message translates to:
+  /// **'2. Scrie primul cod afișat de aplicație:'**
+  String get adminEnrollStepCode;
+
+  /// No description provided for @adminNoAccessTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul nu are acces'**
+  String get adminNoAccessTitle;
+
+  /// No description provided for @adminNoAccessLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Panoul e doar pentru administratori. Rolul se dă doar din consola serverului, nu din aplicație.'**
+  String get adminNoAccessLead;
+
+  /// No description provided for @adminSearchLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută utilizatori'**
+  String get adminSearchLabel;
+
+  /// No description provided for @adminSearchPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută utilizatori (prenume sau email exact)'**
+  String get adminSearchPlaceholder;
+
+  /// No description provided for @adminUserChip.
+  ///
+  /// In ro, this message translates to:
+  /// **'{name} · Admin'**
+  String adminUserChip(String name);
+
+  /// No description provided for @adminMfaActive.
+  ///
+  /// In ro, this message translates to:
+  /// **'2FA ACTIV'**
+  String get adminMfaActive;
+
+  /// No description provided for @adminNavLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Secțiuni'**
+  String get adminNavLabel;
+
+  /// No description provided for @adminNavCount.
+  ///
+  /// In ro, this message translates to:
+  /// **'{label}, {count}'**
+  String adminNavCount(String label, int count);
+
+  /// No description provided for @adminNavRequests.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cereri de grupuri'**
+  String get adminNavRequests;
+
+  /// No description provided for @adminNavReports.
+  ///
+  /// In ro, this message translates to:
+  /// **'Raportări'**
+  String get adminNavReports;
+
+  /// No description provided for @adminNavUsers.
+  ///
+  /// In ro, this message translates to:
+  /// **'Utilizatori și suspendări'**
+  String get adminNavUsers;
+
+  /// No description provided for @adminNavAnnouncements.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunțuri pe zone'**
+  String get adminNavAnnouncements;
+
+  /// No description provided for @adminNavModerators.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderatori locali'**
+  String get adminNavModerators;
+
+  /// No description provided for @adminNavAudit.
+  ///
+  /// In ro, this message translates to:
+  /// **'Jurnalul acțiunilor'**
+  String get adminNavAudit;
+
+  /// No description provided for @adminNavVersion.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aplicație · versiune minimă'**
+  String get adminNavVersion;
+
+  /// No description provided for @adminAuditNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.'**
+  String get adminAuditNote;
+
+  /// No description provided for @adminRequestsLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'O cerere pe localitate. La aprobare se creează automat General, Începători și Antrenament acasă.'**
+  String get adminRequestsLead;
+
+  /// No description provided for @adminStatPending.
+  ///
+  /// In ro, this message translates to:
+  /// **'în așteptare'**
+  String get adminStatPending;
+
+  /// No description provided for @adminStatApproved.
+  ///
+  /// In ro, this message translates to:
+  /// **'aprobate în {month}'**
+  String adminStatApproved(String month);
+
+  /// No description provided for @adminStatRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'respinse'**
+  String get adminStatRejected;
+
+  /// No description provided for @adminRequestsEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio cerere în așteptare.'**
+  String get adminRequestsEmpty;
+
+  /// No description provided for @adminColLocality.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitate'**
+  String get adminColLocality;
+
+  /// No description provided for @adminColCounty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Județ'**
+  String get adminColCounty;
+
+  /// No description provided for @adminColRequestedBy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cerut de'**
+  String get adminColRequestedBy;
+
+  /// No description provided for @adminColDate.
+  ///
+  /// In ro, this message translates to:
+  /// **'Data'**
+  String get adminColDate;
+
+  /// No description provided for @adminColModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderator local'**
+  String get adminColModerator;
+
+  /// No description provided for @adminColActions.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acțiuni'**
+  String get adminColActions;
+
+  /// No description provided for @adminColMessage.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj'**
+  String get adminColMessage;
+
+  /// No description provided for @adminColGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grup'**
+  String get adminColGroup;
+
+  /// No description provided for @adminColReason.
+  ///
+  /// In ro, this message translates to:
+  /// **'Motiv'**
+  String get adminColReason;
+
+  /// No description provided for @adminColReports.
+  ///
+  /// In ro, this message translates to:
+  /// **'Raportări'**
+  String get adminColReports;
+
+  /// No description provided for @adminColStatus.
+  ///
+  /// In ro, this message translates to:
+  /// **'Stare'**
+  String get adminColStatus;
+
+  /// No description provided for @adminAccountSince.
+  ///
+  /// In ro, this message translates to:
+  /// **'cont din {month}'**
+  String adminAccountSince(String month);
+
+  /// No description provided for @adminYes.
+  ///
+  /// In ro, this message translates to:
+  /// **'Da'**
+  String get adminYes;
+
+  /// No description provided for @adminNo.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu'**
+  String get adminNo;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aprobă'**
+  String get adminApprove;
+
+  /// No description provided for @adminReject.
+  ///
+  /// In ro, this message translates to:
+  /// **'Respinge'**
+  String get adminReject;
+
+  /// No description provided for @adminRejectEllipsis.
+  ///
+  /// In ro, this message translates to:
+  /// **'Respinge…'**
+  String get adminRejectEllipsis;
+
+  /// No description provided for @adminActionFor.
+  ///
+  /// In ro, this message translates to:
+  /// **'{action}: {target}'**
+  String adminActionFor(String action, String target);
+
+  /// No description provided for @adminRejectTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Respinge cererea pentru {area}'**
+  String adminRejectTitle(String area);
+
+  /// No description provided for @adminRejectLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Motivul îl vede cel care a cerut grupul, în aplicație.'**
+  String get adminRejectLead;
+
+  /// No description provided for @adminRejectReason.
+  ///
+  /// In ro, this message translates to:
+  /// **'Motivul'**
+  String get adminRejectReason;
+
+  /// No description provided for @adminRecentReports.
+  ///
+  /// In ro, this message translates to:
+  /// **'Raportări recente'**
+  String get adminRecentReports;
+
+  /// No description provided for @adminReportsNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesajele cu 3 raportări se ascund automat până la verificare. Se păstrează maximum 90 de zile.'**
+  String get adminReportsNote;
+
+  /// No description provided for @adminAllReports.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vezi toate raportările ({count})'**
+  String adminAllReports(int count);
+
+  /// No description provided for @adminReportsOpen.
+  ///
+  /// In ro, this message translates to:
+  /// **'De verificat'**
+  String get adminReportsOpen;
+
+  /// No description provided for @adminReportsHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunse de moderare'**
+  String get adminReportsHidden;
+
+  /// No description provided for @adminReportsEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio raportare.'**
+  String get adminReportsEmpty;
+
+  /// No description provided for @adminReportWorkout.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenament: {title}'**
+  String adminReportWorkout(String title);
+
+  /// No description provided for @adminReportGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'{area} · {group}'**
+  String adminReportGroup(String area, String group);
+
+  /// No description provided for @adminGroupGeneral.
+  ///
+  /// In ro, this message translates to:
+  /// **'General'**
+  String get adminGroupGeneral;
+
+  /// No description provided for @adminToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'azi, {time}'**
+  String adminToday(String time);
+
+  /// No description provided for @adminYesterday.
+  ///
+  /// In ro, this message translates to:
+  /// **'ieri, {time}'**
+  String adminYesterday(String time);
+
+  /// No description provided for @adminStatusAutoHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascuns automat'**
+  String get adminStatusAutoHidden;
+
+  /// No description provided for @adminStatusInReview.
+  ///
+  /// In ro, this message translates to:
+  /// **'În verificare'**
+  String get adminStatusInReview;
+
+  /// No description provided for @adminStatusHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascuns'**
+  String get adminStatusHidden;
+
+  /// No description provided for @adminHide.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunde'**
+  String get adminHide;
+
+  /// No description provided for @adminDismissReport.
+  ///
+  /// In ro, this message translates to:
+  /// **'Respinge raportul'**
+  String get adminDismissReport;
+
+  /// No description provided for @adminSuspendAuthor.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendă autorul…'**
+  String get adminSuspendAuthor;
+
+  /// No description provided for @adminSuspendTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendă pe {name}'**
+  String adminSuspendTitle(String name);
+
+  /// No description provided for @adminSuspendLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul nu mai are acces la Comunitate (nu citește, nu scrie, nu raportează). Planul și antrenamentele merg mai departe.'**
+  String get adminSuspendLead;
+
+  /// No description provided for @adminSuspendLength.
+  ///
+  /// In ro, this message translates to:
+  /// **'Durata'**
+  String get adminSuspendLength;
+
+  /// No description provided for @adminSuspendDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'O zi'**
+  String get adminSuspendDay;
+
+  /// No description provided for @adminSuspendWeek.
+  ///
+  /// In ro, this message translates to:
+  /// **'7 zile'**
+  String get adminSuspendWeek;
+
+  /// No description provided for @adminSuspendMonth.
+  ///
+  /// In ro, this message translates to:
+  /// **'30 de zile'**
+  String get adminSuspendMonth;
+
+  /// No description provided for @adminSuspendPermanent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Definitiv'**
+  String get adminSuspendPermanent;
+
+  /// No description provided for @adminSuspendReason.
+  ///
+  /// In ro, this message translates to:
+  /// **'Motivul'**
+  String get adminSuspendReason;
+
+  /// No description provided for @adminSuspendReasonHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îl vede omul suspendat, în aplicație. Cel mult 300 de caractere.'**
+  String get adminSuspendReasonHint;
+
+  /// No description provided for @adminSuspend.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendă'**
+  String get adminSuspend;
+
+  /// No description provided for @adminFailureNotAdmin.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul nu mai are rolul de admin.'**
+  String get adminFailureNotAdmin;
+
+  /// No description provided for @adminFailureMfa.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sesiunea cere din nou codul de verificare.'**
+  String get adminFailureMfa;
+
+  /// No description provided for @adminFailureStale.
+  ///
+  /// In ro, this message translates to:
+  /// **'Între timp s-a schimbat ceva (poate a decis alt admin). Lista s-a actualizat.'**
+  String get adminFailureStale;
+
+  /// No description provided for @adminFailureReasonRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie motivul.'**
+  String get adminFailureReasonRequired;
+
+  /// No description provided for @adminFailureReasonTooLong.
+  ///
+  /// In ro, this message translates to:
+  /// **'Motivul are cel mult 300 de caractere.'**
+  String get adminFailureReasonTooLong;
+
+  /// No description provided for @adminFailureInvalidUntil.
+  ///
+  /// In ro, this message translates to:
+  /// **'Data de final trebuie să fie în viitor.'**
+  String get adminFailureInvalidUntil;
+
+  /// No description provided for @adminFailureSuspendSelf.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu te poți suspenda pe tine.'**
+  String get adminFailureSuspendSelf;
+
+  /// No description provided for @adminFailureSuspendAdmin.
+  ///
+  /// In ro, this message translates to:
+  /// **'Un admin nu poate fi suspendat din panou.'**
+  String get adminFailureSuspendAdmin;
+
+  /// No description provided for @adminFailureAlreadySuspended.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul are deja o suspendare activă.'**
+  String get adminFailureAlreadySuspended;
+
+  /// No description provided for @adminFailureNoSuspension.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul nu are o suspendare activă.'**
+  String get adminFailureNoSuspension;
+
+  /// No description provided for @adminFailureUserNotFound.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul nu mai există.'**
+  String get adminFailureUserNotFound;
+
+  /// No description provided for @adminFailureQueryTooShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie cel puțin 2 litere.'**
+  String get adminFailureQueryTooShort;
+
+  /// No description provided for @adminFailureTitleRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie titlul.'**
+  String get adminFailureTitleRequired;
+
+  /// No description provided for @adminFailureTitleTooLong.
+  ///
+  /// In ro, this message translates to:
+  /// **'Titlul are cel mult 80 de caractere.'**
+  String get adminFailureTitleTooLong;
+
+  /// No description provided for @adminFailureBodyRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie textul anunțului.'**
+  String get adminFailureBodyRequired;
+
+  /// No description provided for @adminFailureBodyTooLong.
+  ///
+  /// In ro, this message translates to:
+  /// **'Textul are cel mult 500 de caractere.'**
+  String get adminFailureBodyTooLong;
+
+  /// No description provided for @adminFailureAreaNotFound.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zona nu există.'**
+  String get adminFailureAreaNotFound;
+
+  /// No description provided for @adminFailureAnnouncementEnded.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunțul e deja oprit.'**
+  String get adminFailureAnnouncementEnded;
+
+  /// No description provided for @adminFailureInvalidVersion.
+  ///
+  /// In ro, this message translates to:
+  /// **'Versiunea are forma 1.3.0 (trei numere).'**
+  String get adminFailureInvalidVersion;
+
+  /// No description provided for @adminFailureModeratorAdult.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderatorii locali au cel puțin 18 ani.'**
+  String get adminFailureModeratorAdult;
+
+  /// No description provided for @adminFailureModeratorArea.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderatorul local trebuie să locuiască în zona lui.'**
+  String get adminFailureModeratorArea;
+
+  /// No description provided for @adminFailureGroupMissing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zona nu are încă grupuri.'**
+  String get adminFailureGroupMissing;
+
+  /// No description provided for @adminFailureAlreadyModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'E deja moderator local în această zonă.'**
+  String get adminFailureAlreadyModerator;
+
+  /// No description provided for @adminFailureNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Serverul nu răspunde. Verifică internetul și încearcă din nou.'**
+  String get adminFailureNetwork;
+
+  /// No description provided for @adminNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'—'**
+  String get adminNone;
+
+  /// No description provided for @adminSearchAction.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută'**
+  String get adminSearchAction;
+
+  /// No description provided for @adminSearchEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun rezultat.'**
+  String get adminSearchEmpty;
+
+  /// No description provided for @adminChange.
+  ///
+  /// In ro, this message translates to:
+  /// **'Schimbă'**
+  String get adminChange;
+
+  /// No description provided for @adminClose.
+  ///
+  /// In ro, this message translates to:
+  /// **'Închide'**
+  String get adminClose;
+
+  /// No description provided for @adminColName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nume'**
+  String get adminColName;
+
+  /// No description provided for @adminColArea.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zona'**
+  String get adminColArea;
+
+  /// No description provided for @adminColAge.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vârsta'**
+  String get adminColAge;
+
+  /// No description provided for @adminColStart.
+  ///
+  /// In ro, this message translates to:
+  /// **'Început'**
+  String get adminColStart;
+
+  /// No description provided for @adminColEnd.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sfârșit'**
+  String get adminColEnd;
+
+  /// No description provided for @adminColBy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dată de'**
+  String get adminColBy;
+
+  /// No description provided for @adminColAnnouncement.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț'**
+  String get adminColAnnouncement;
+
+  /// No description provided for @adminColPeriod.
+  ///
+  /// In ro, this message translates to:
+  /// **'Perioada'**
+  String get adminColPeriod;
+
+  /// No description provided for @adminColSince.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din'**
+  String get adminColSince;
+
+  /// No description provided for @adminColWhen.
+  ///
+  /// In ro, this message translates to:
+  /// **'Când'**
+  String get adminColWhen;
+
+  /// No description provided for @adminColWho.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cine'**
+  String get adminColWho;
+
+  /// No description provided for @adminColAction.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acțiunea'**
+  String get adminColAction;
+
+  /// No description provided for @adminColTarget.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cui'**
+  String get adminColTarget;
+
+  /// No description provided for @adminColDetails.
+  ///
+  /// In ro, this message translates to:
+  /// **'Detalii'**
+  String get adminColDetails;
+
+  /// No description provided for @adminPlace.
+  ///
+  /// In ro, this message translates to:
+  /// **'{locality}, {county}'**
+  String adminPlace(String locality, String county);
+
+  /// No description provided for @adminUsersLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută după prenume („Andrei”, „Andrei P”) sau după emailul scris exact. Rezultatele nu arată emailul sau telefonul.'**
+  String get adminUsersLead;
+
+  /// No description provided for @adminUsersPrompt.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie un prenume sau un email și apasă „Caută”.'**
+  String get adminUsersPrompt;
+
+  /// No description provided for @adminUsersEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun cont găsit.'**
+  String get adminUsersEmpty;
+
+  /// No description provided for @adminAgeUnder16.
+  ///
+  /// In ro, this message translates to:
+  /// **'sub 16'**
+  String get adminAgeUnder16;
+
+  /// No description provided for @adminAgeTeen.
+  ///
+  /// In ro, this message translates to:
+  /// **'16–17'**
+  String get adminAgeTeen;
+
+  /// No description provided for @adminAgeAdult.
+  ///
+  /// In ro, this message translates to:
+  /// **'18+'**
+  String get adminAgeAdult;
+
+  /// No description provided for @adminTagAdmin.
+  ///
+  /// In ro, this message translates to:
+  /// **'Admin'**
+  String get adminTagAdmin;
+
+  /// No description provided for @adminTagModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderator local'**
+  String get adminTagModerator;
+
+  /// No description provided for @adminTagSuspended.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendat'**
+  String get adminTagSuspended;
+
+  /// No description provided for @adminTagActive.
+  ///
+  /// In ro, this message translates to:
+  /// **'Activ'**
+  String get adminTagActive;
+
+  /// No description provided for @adminSuspendedUntil.
+  ///
+  /// In ro, this message translates to:
+  /// **'până la {date}'**
+  String adminSuspendedUntil(String date);
+
+  /// No description provided for @adminSuspendedPermanent.
+  ///
+  /// In ro, this message translates to:
+  /// **'definitiv'**
+  String get adminSuspendedPermanent;
+
+  /// No description provided for @adminModeratorIn.
+  ///
+  /// In ro, this message translates to:
+  /// **'moderator în {areas}'**
+  String adminModeratorIn(String areas);
+
+  /// No description provided for @adminHistory.
+  ///
+  /// In ro, this message translates to:
+  /// **'Istoric'**
+  String get adminHistory;
+
+  /// No description provided for @adminSuspendEllipsis.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendă…'**
+  String get adminSuspendEllipsis;
+
+  /// No description provided for @adminLiftEllipsis.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică suspendarea…'**
+  String get adminLiftEllipsis;
+
+  /// No description provided for @adminLift.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică suspendarea'**
+  String get adminLift;
+
+  /// No description provided for @adminLiftTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică suspendarea pentru {name}'**
+  String adminLiftTitle(String name);
+
+  /// No description provided for @adminLiftLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul primește înapoi accesul la Comunitate. Motivul rămâne în jurnal.'**
+  String get adminLiftLead;
+
+  /// No description provided for @adminGrantEllipsis.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderator local…'**
+  String get adminGrantEllipsis;
+
+  /// No description provided for @adminHistoryTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendările lui {name}'**
+  String adminHistoryTitle(String name);
+
+  /// No description provided for @adminHistoryEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio suspendare.'**
+  String get adminHistoryEmpty;
+
+  /// No description provided for @adminSuspensionPermanent.
+  ///
+  /// In ro, this message translates to:
+  /// **'definitivă'**
+  String get adminSuspensionPermanent;
+
+  /// No description provided for @adminSuspensionActive.
+  ///
+  /// In ro, this message translates to:
+  /// **'Activă'**
+  String get adminSuspensionActive;
+
+  /// No description provided for @adminSuspensionLifted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicată'**
+  String get adminSuspensionLifted;
+
+  /// No description provided for @adminSuspensionEnded.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încheiată'**
+  String get adminSuspensionEnded;
+
+  /// No description provided for @adminSuspensionLiftedDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'pe {date}: {reason}'**
+  String adminSuspensionLiftedDetail(String date, String reason);
+
+  /// No description provided for @adminAnnouncementsLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Apar sus în chatul Comunității, pentru membrii zonei, până la final sau până le oprești. Fiecare om poate închide anunțul la el.'**
+  String get adminAnnouncementsLead;
+
+  /// No description provided for @adminNewAnnouncement.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț nou…'**
+  String get adminNewAnnouncement;
+
+  /// No description provided for @adminAnnouncementsEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun anunț.'**
+  String get adminAnnouncementsEmpty;
+
+  /// No description provided for @adminAllAreas.
+  ///
+  /// In ro, this message translates to:
+  /// **'Toate zonele'**
+  String get adminAllAreas;
+
+  /// No description provided for @adminPeriodRange.
+  ///
+  /// In ro, this message translates to:
+  /// **'{start} – {end}'**
+  String adminPeriodRange(String start, String end);
+
+  /// No description provided for @adminPeriodOpen.
+  ///
+  /// In ro, this message translates to:
+  /// **'din {start}, până la oprire'**
+  String adminPeriodOpen(String start);
+
+  /// No description provided for @adminStatusActive.
+  ///
+  /// In ro, this message translates to:
+  /// **'Activ'**
+  String get adminStatusActive;
+
+  /// No description provided for @adminStatusEnded.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprit'**
+  String get adminStatusEnded;
+
+  /// No description provided for @adminEnd.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprește'**
+  String get adminEnd;
+
+  /// No description provided for @adminEndTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprești anunțul „{title}”?'**
+  String adminEndTitle(String title);
+
+  /// No description provided for @adminEndLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dispare din chat pentru toți membrii zonei. Rămâne în listă și în jurnal.'**
+  String get adminEndLead;
+
+  /// No description provided for @adminAnnouncementDialogTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț nou'**
+  String get adminAnnouncementDialogTitle;
+
+  /// No description provided for @adminAnnouncementArea.
+  ///
+  /// In ro, this message translates to:
+  /// **'Zona'**
+  String get adminAnnouncementArea;
+
+  /// No description provided for @adminAnnouncementOneArea.
+  ///
+  /// In ro, this message translates to:
+  /// **'O zonă'**
+  String get adminAnnouncementOneArea;
+
+  /// No description provided for @adminAnnouncementTitleLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Titlul'**
+  String get adminAnnouncementTitleLabel;
+
+  /// No description provided for @adminAnnouncementBodyLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Textul'**
+  String get adminAnnouncementBodyLabel;
+
+  /// No description provided for @adminAnnouncementBodyHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cel mult 500 de caractere. Apare întreg când omul apasă pe anunț.'**
+  String get adminAnnouncementBodyHint;
+
+  /// No description provided for @adminAnnouncementLength.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cât timp'**
+  String get adminAnnouncementLength;
+
+  /// No description provided for @adminAnnouncementOpen.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până la oprire'**
+  String get adminAnnouncementOpen;
+
+  /// No description provided for @adminPublish.
+  ///
+  /// In ro, this message translates to:
+  /// **'Publică'**
+  String get adminPublish;
+
+  /// No description provided for @adminAreaSearchLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută localitatea sau sectorul'**
+  String get adminAreaSearchLabel;
+
+  /// No description provided for @adminAreaRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege zona.'**
+  String get adminAreaRequired;
+
+  /// No description provided for @adminAreaNoGroups.
+  ///
+  /// In ro, this message translates to:
+  /// **'fără grupuri încă'**
+  String get adminAreaNoGroups;
+
+  /// No description provided for @adminAreaOption.
+  ///
+  /// In ro, this message translates to:
+  /// **'{name}, {county}'**
+  String adminAreaOption(String name, String county);
+
+  /// No description provided for @adminModeratorsLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderează doar grupurile din zona lor: ascund și restabilesc mesajele raportate. Sunt adulți și locuiesc în zonă; dacă nu mai e așa, rolul nu se mai aplică.'**
+  String get adminModeratorsLead;
+
+  /// No description provided for @adminAddModerator.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adaugă moderator…'**
+  String get adminAddModerator;
+
+  /// No description provided for @adminModeratorsEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun moderator local.'**
+  String get adminModeratorsEmpty;
+
+  /// No description provided for @adminModeratorInactive.
+  ///
+  /// In ro, this message translates to:
+  /// **'Inactiv'**
+  String get adminModeratorInactive;
+
+  /// No description provided for @adminModeratorInactiveNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'nu mai îndeplinește condițiile'**
+  String get adminModeratorInactiveNote;
+
+  /// No description provided for @adminRevoke.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retrage rolul'**
+  String get adminRevoke;
+
+  /// No description provided for @adminRevokeTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Retragi rolul lui {name} în {area}?'**
+  String adminRevokeTitle(String name, String area);
+
+  /// No description provided for @adminRevokeLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu mai poate ascunde sau restabili mesaje în zona aceasta. Rămâne membru al grupurilor.'**
+  String get adminRevokeLead;
+
+  /// No description provided for @adminGrantTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderator local nou'**
+  String get adminGrantTitle;
+
+  /// No description provided for @adminGrantTitleFor.
+  ///
+  /// In ro, this message translates to:
+  /// **'{name}: moderator local'**
+  String adminGrantTitleFor(String name);
+
+  /// No description provided for @adminGrantLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trebuie să aibă cel puțin 18 ani și să locuiască în zonă; zona trebuie să aibă deja grupuri.'**
+  String get adminGrantLead;
+
+  /// No description provided for @adminUserSearchLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută contul (prenume sau email exact)'**
+  String get adminUserSearchLabel;
+
+  /// No description provided for @adminUserRequired.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege contul.'**
+  String get adminUserRequired;
+
+  /// No description provided for @adminGrant.
+  ///
+  /// In ro, this message translates to:
+  /// **'Dă rolul'**
+  String get adminGrant;
+
+  /// No description provided for @adminAuditLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.'**
+  String get adminAuditLead;
+
+  /// No description provided for @adminAuditEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Jurnalul e gol.'**
+  String get adminAuditEmpty;
+
+  /// No description provided for @adminAuditSystem.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sistemul'**
+  String get adminAuditSystem;
+
+  /// No description provided for @adminAuditOlder.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai vechi'**
+  String get adminAuditOlder;
+
+  /// No description provided for @adminAuditReload.
+  ///
+  /// In ro, this message translates to:
+  /// **'Reîncarcă'**
+  String get adminAuditReload;
+
+  /// No description provided for @adminAuditStart.
+  ///
+  /// In ro, this message translates to:
+  /// **'Începutul jurnalului.'**
+  String get adminAuditStart;
+
+  /// No description provided for @adminAuditRoleSet.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rol schimbat'**
+  String get adminAuditRoleSet;
+
+  /// No description provided for @adminAuditAccountDeleted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cont șters'**
+  String get adminAuditAccountDeleted;
+
+  /// No description provided for @adminAuditGroupsCreated.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupuri create'**
+  String get adminAuditGroupsCreated;
+
+  /// No description provided for @adminAuditTermAdded.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cuvânt adăugat în filtru'**
+  String get adminAuditTermAdded;
+
+  /// No description provided for @adminAuditTermRemoved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cuvânt scos din filtru'**
+  String get adminAuditTermRemoved;
+
+  /// No description provided for @adminAuditRequestApproved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cerere de grup aprobată'**
+  String get adminAuditRequestApproved;
+
+  /// No description provided for @adminAuditRequestRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cerere de grup respinsă'**
+  String get adminAuditRequestRejected;
+
+  /// No description provided for @adminAuditModeratorGranted.
+  ///
+  /// In ro, this message translates to:
+  /// **'Moderator local numit'**
+  String get adminAuditModeratorGranted;
+
+  /// No description provided for @adminAuditModeratorRevoked.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rol de moderator retras'**
+  String get adminAuditModeratorRevoked;
+
+  /// No description provided for @adminAuditMessageHidden.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj ascuns'**
+  String get adminAuditMessageHidden;
+
+  /// No description provided for @adminAuditMessageRestored.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mesaj restabilit'**
+  String get adminAuditMessageRestored;
+
+  /// No description provided for @adminAuditUserSuspended.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cont suspendat'**
+  String get adminAuditUserSuspended;
+
+  /// No description provided for @adminAuditUserUnsuspended.
+  ///
+  /// In ro, this message translates to:
+  /// **'Suspendare ridicată'**
+  String get adminAuditUserUnsuspended;
+
+  /// No description provided for @adminAuditAnnouncementCreated.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț publicat'**
+  String get adminAuditAnnouncementCreated;
+
+  /// No description provided for @adminAuditAnnouncementEnded.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț oprit'**
+  String get adminAuditAnnouncementEnded;
+
+  /// No description provided for @adminAuditMinVersion.
+  ///
+  /// In ro, this message translates to:
+  /// **'Versiune minimă schimbată'**
+  String get adminAuditMinVersion;
+
+  /// No description provided for @adminAuditRetentionPurged.
+  ///
+  /// In ro, this message translates to:
+  /// **'Curățare automată'**
+  String get adminAuditRetentionPurged;
+
+  /// No description provided for @adminDetailReason.
+  ///
+  /// In ro, this message translates to:
+  /// **'motiv: {reason}'**
+  String adminDetailReason(String reason);
+
+  /// No description provided for @adminDetailUntil.
+  ///
+  /// In ro, this message translates to:
+  /// **'până la {date}'**
+  String adminDetailUntil(String date);
+
+  /// No description provided for @adminDetailQuoted.
+  ///
+  /// In ro, this message translates to:
+  /// **'„{text}”'**
+  String adminDetailQuoted(String text);
+
+  /// No description provided for @adminDetailRole.
+  ///
+  /// In ro, this message translates to:
+  /// **'rol: {role}'**
+  String adminDetailRole(String role);
+
+  /// No description provided for @adminDetailVersion.
+  ///
+  /// In ro, this message translates to:
+  /// **'{platform}: {version}'**
+  String adminDetailVersion(String platform, String version);
+
+  /// No description provided for @adminDetailRetention.
+  ///
+  /// In ro, this message translates to:
+  /// **'Jurnal: {log} · suspendări: {suspensions} · conturi neconfirmate: {accounts}'**
+  String adminDetailRetention(int log, int suspensions, int accounts);
+
+  /// No description provided for @adminVersionLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Telefoanele cu o versiune mai veche văd „Actualizează aplicația” și nu pot folosi aplicația până la actualizare. Fără minim, nu se cere nimic.'**
+  String get adminVersionLead;
+
+  /// No description provided for @adminVersionAndroid.
+  ///
+  /// In ro, this message translates to:
+  /// **'Android'**
+  String get adminVersionAndroid;
+
+  /// No description provided for @adminVersionIos.
+  ///
+  /// In ro, this message translates to:
+  /// **'iOS'**
+  String get adminVersionIos;
+
+  /// No description provided for @adminVersionCurrent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acum: {version}'**
+  String adminVersionCurrent(String version);
+
+  /// No description provided for @adminVersionNone.
+  ///
+  /// In ro, this message translates to:
+  /// **'fără minim'**
+  String get adminVersionNone;
+
+  /// No description provided for @adminVersionLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Versiunea minimă {platform}'**
+  String adminVersionLabel(String platform);
+
+  /// No description provided for @adminVersionSave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează…'**
+  String get adminVersionSave;
+
+  /// No description provided for @adminVersionClear.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără minim…'**
+  String get adminVersionClear;
+
+  /// No description provided for @adminVersionConfirmTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'{platform}: minim {version}'**
+  String adminVersionConfirmTitle(String platform, String version);
+
+  /// No description provided for @adminVersionConfirmLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cine are o versiune mai veche pe {platform} nu mai poate folosi aplicația până actualizează. Verifică întâi că versiunea {version} e publicată în magazin.'**
+  String adminVersionConfirmLead(String platform, String version);
+
+  /// No description provided for @adminVersionSet.
+  ///
+  /// In ro, this message translates to:
+  /// **'Setează'**
+  String get adminVersionSet;
+
+  /// No description provided for @adminVersionClearTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'{platform}: fără minim?'**
+  String adminVersionClearTitle(String platform);
+
+  /// No description provided for @adminVersionClearLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio versiune nu mai e blocată pe {platform}.'**
+  String adminVersionClearLead(String platform);
+
+  /// No description provided for @adminVersionRemove.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scoate minimul'**
+  String get adminVersionRemove;
+
+  /// No description provided for @adminVersionSaved.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvat.'**
+  String get adminVersionSaved;
 }
 
 class _AppLocalizationsDelegate

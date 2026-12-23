@@ -41,6 +41,9 @@ enum AppTagVariant {
 
   /// Pe scena playerului: #1C1D21 cu contur #2E3035, 11/700, ls 0.06em.
   stage,
+
+  /// Fundal `ink`, text `bg`, 11/700, ls 0.04em („ÎN VERIFICARE” din CerereTrimisa).
+  ink,
 }
 
 /// Etichetă mică, neinteractivă (rază 5–6).
@@ -67,10 +70,13 @@ class AppTag extends StatelessWidget {
       AppTagVariant.volt => (AppColors.volt, null, AppColors.ink),
       AppTagVariant.outlined => (null, p.text, p.text),
       AppTagVariant.stage => (AppColors.darkSurface, AppColors.darkLineMid, AppColors.onDark),
+      AppTagVariant.ink => (AppColors.ink, null, AppColors.onDark),
     };
-    final style = variant == AppTagVariant.stage
-        ? AppTypography.inter(size: 11, weight: 700, letterSpacingEm: 0.06)
-        : AppTypography.inter(size: size.fontSize, weight: size.weight);
+    final style = switch (variant) {
+      AppTagVariant.stage => AppTypography.inter(size: 11, weight: 700, letterSpacingEm: 0.06),
+      AppTagVariant.ink => AppTypography.inter(size: 11, weight: 700, letterSpacingEm: 0.04),
+      _ => AppTypography.inter(size: size.fontSize, weight: size.weight),
+    };
     return Container(
       height: size.height,
       padding: EdgeInsets.symmetric(horizontal: size.padding),

@@ -24,7 +24,9 @@ abstract final class SavedPlanCodec {
   ///    primesc 4 săptămâni și ziua de start a planului), fără `reminderTime`.
   /// 5: + sexul (`sex`) și accentul (`focus`); planurile mai vechi primesc „Prefer să nu spun” și
   ///    „Echilibrat”.
-  static const int schemaVersion = 5;
+  /// 6: + exercițiile scoase din planurile noi în ziua creării planului (`retired`); planurile mai
+  ///    vechi primesc o listă goală, deci rămân la fel.
+  static const int schemaVersion = 6;
 
   static final Map<int, JsonMigration> migrations = {
     1: (data) => {
@@ -43,6 +45,7 @@ abstract final class SavedPlanCodec {
       ...data,
       'input': {...data.object('input'), 'sex': Sex.unspecified.name, 'focus': TrainingFocus.balanced.name},
     },
+    5: (data) => {...data, 'retired': <Object?>[]},
   };
 
   static JsonMap encode(SavedPlan plan) => {
@@ -54,6 +57,10 @@ abstract final class SavedPlanCodec {
     if (plan.photoDay case final day?) 'photoDay': day.name,
     'photosLocalOnly': plan.photosLocalOnly,
     'replacements': _encodeReplacements(plan.replacements),
+    'retired': [
+      for (final id in ExerciseId.values)
+        if (plan.retired.contains(id)) id.name,
+    ],
   };
 
   static SavedPlan decode(JsonMap json) => SavedPlan(
@@ -65,7 +72,15 @@ abstract final class SavedPlanCodec {
     photoDay: json.enumOrNull('photoDay', Weekday.values),
     photosLocalOnly: json.boolean('photosLocalOnly'),
     replacements: _decodeReplacements(json.object('replacements')),
+    retired: _decodeRetired(json['retired']),
   );
+
+  /// Un id necunoscut (de la o versiune mai nouă) e ignorat: exercițiul oricum nu există aici.
+  static Set<ExerciseId> _decodeRetired(Object? value) {
+    if (value is! List) throw const StoreFormatException('retired nu e o listă');
+    final byName = {for (final id in ExerciseId.values) id.name: id};
+    return {for (final name in value) ?byName[name]};
+  }
 
   static JsonMap _encodeSwaps(Map<ExerciseId, ExerciseId> swaps) {
     final sorted = [...swaps.entries]..sort((a, b) => a.key.index.compareTo(b.key.index));

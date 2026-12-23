@@ -14,10 +14,13 @@ import '../domain/replacement_finder.dart';
 
 /// Ce s-a ales în Înlocuire.
 class ReplacementChoice {
-  const ReplacementChoice(this.exercise, this.scope);
+  const ReplacementChoice(this.exercise, this.scope, {this.rank = 1});
 
   final ExerciseId exercise;
   final ReplacementScope scope;
+
+  /// A câta variantă din listă (1 = prima propusă), pentru statistici.
+  final int rank;
 }
 
 /// Înlocuire (Inlocuire.dc.html): motivul, cel mult 3 variante cu echipamentul profilului activ
@@ -31,6 +34,7 @@ Future<ReplacementChoice?> showReplacementSheet(
   required PlanInput input,
   required String onceLabel,
   ReplacementReason initialReason = ReplacementReason.busy,
+  bool allowPermanent = true,
 }) {
   return showAppBottomSheet<ReplacementChoice>(
     context: context,
@@ -40,6 +44,7 @@ Future<ReplacementChoice?> showReplacementSheet(
       input: input,
       onceLabel: onceLabel,
       initialReason: initialReason,
+      allowPermanent: allowPermanent,
     ),
   );
 }
@@ -51,6 +56,7 @@ class _ReplacementSheet extends StatefulWidget {
     required this.input,
     required this.onceLabel,
     required this.initialReason,
+    required this.allowPermanent,
   });
 
   final ExerciseId current;
@@ -58,6 +64,9 @@ class _ReplacementSheet extends StatefulWidget {
   final PlanInput input;
   final String onceLabel;
   final ReplacementReason initialReason;
+
+  /// `false` la antrenamentul în plus: nu e în plan, deci „Permanent în plan” n-are sens.
+  final bool allowPermanent;
 
   @override
   State<_ReplacementSheet> createState() => _ReplacementSheetState();
@@ -94,7 +103,9 @@ class _ReplacementSheetState extends State<_ReplacementSheet> {
         label: chosen == null ? l10n.replaceAction : l10n.replaceWith(decapitalize(chosen.id.shortName(l10n))),
         // Numele lungi nu încap: butonul spune doar „Înlocuiește” (varianta aleasă e bifată mai sus).
         compactLabel: l10n.replaceAction,
-        onPressed: chosen == null ? null : () => Navigator.of(context).pop(ReplacementChoice(chosen.id, _scope)),
+        onPressed: chosen == null
+            ? null
+            : () => Navigator.of(context).pop(ReplacementChoice(chosen.id, _scope, rank: _selected + 1)),
       ),
       // Pe ecranele mici, variantele se derulează între titlu și buton.
       child: Flexible(
@@ -151,6 +162,7 @@ class _ReplacementSheetState extends State<_ReplacementSheet> {
                         ],
                       ),
                     ),
+                  if (widget.allowPermanent) ...[
                   const SizedBox(height: AppSpacing.s14),
                   SegmentedControl<ReplacementScope>(
                     semanticLabel: l10n.replaceScopeLabel,
@@ -161,6 +173,7 @@ class _ReplacementSheetState extends State<_ReplacementSheet> {
                     value: _scope,
                     onChanged: (scope) => setState(() => _scope = scope),
                   ),
+                  ],
                 ],
               );
             },

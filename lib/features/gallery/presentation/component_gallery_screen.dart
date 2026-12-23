@@ -114,12 +114,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
   Widget _header(BuildContext context, AppLocalizations l10n) {
     final p = context.palette;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.pageTabs,
-        AppSpacing.s12,
-        AppSpacing.pageTabs,
-        AppSpacing.s4,
-      ),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.pageTabs, AppSpacing.s12, AppSpacing.pageTabs, AppSpacing.s4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -128,10 +123,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
               Expanded(
                 child: Semantics(
                   header: true,
-                  child: Text(
-                    l10n.galleryTitle.toUpperCase(),
-                    style: AppTypography.displayHero.withColor(p.text),
-                  ),
+                  child: Text(l10n.galleryTitle.toUpperCase(), style: AppTypography.displayHero.withColor(p.text)),
                 ),
               ),
               Pressable(
@@ -209,18 +201,8 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
           label: l10n.galleryStateNormal,
           child: PrimaryButton(label: l10n.welcomeStart, onPressed: noop),
         ),
-        PrimaryButton(
-          label: l10n.photosTake,
-          icon: AppIcons.camera,
-          iconStrokeWidth: 2,
-          onPressed: noop,
-        ),
-        PrimaryButton.centered(
-          label: l10n.photosTakeNow,
-          icon: AppIcons.camera,
-          iconStrokeWidth: 2,
-          onPressed: noop,
-        ),
+        PrimaryButton(label: l10n.photosTake, icon: AppIcons.camera, iconStrokeWidth: 2, onPressed: noop),
+        PrimaryButton.centered(label: l10n.photosTakeNow, icon: AppIcons.camera, iconStrokeWidth: 2, onPressed: noop),
         PrimaryButton.centered(
           label: l10n.workoutStart,
           icon: AppIcons.play,
@@ -358,11 +340,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
               AppBackButton(onPressed: noop),
               AppIconButton(icon: AppIcons.refresh, semanticLabel: l10n.actionRegeneratePlan, onPressed: noop),
               AppIconButton(icon: AppIcons.bookmark, semanticLabel: l10n.actionFavorite, onPressed: noop),
-              AppIconButton(
-                icon: AppIcons.volume,
-                semanticLabel: l10n.actionVoiceCues,
-                onPressed: noop,
-              ),
+              AppIconButton(icon: AppIcons.volume, semanticLabel: l10n.actionVoiceCues, onPressed: noop),
               AppIconButton(
                 icon: AppIcons.send,
                 semanticLabel: l10n.actionSend,
@@ -527,11 +505,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
         _Labeled(
           label: l10n.galleryStatePressed,
           child: PressablePreview(
-            child: SegmentedControl<_Level>(
-              options: levels,
-              value: _Level.some,
-              onChanged: (_) {},
-            ),
+            child: SegmentedControl<_Level>(options: levels, value: _Level.some, onChanged: (_) {}),
           ),
         ),
         _Labeled(
@@ -550,11 +524,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
     (l10n.goalHealthTitle, l10n.goalHealthSubtitle),
   ];
 
-  List<Widget> _replacementOptions(
-    AppLocalizations l10n,
-    int selected,
-    ValueChanged<int>? onChanged,
-  ) {
+  List<Widget> _replacementOptions(AppLocalizations l10n, int selected, ValueChanged<int>? onChanged) {
     final options = [
       (
         l10n.exerciseDumbbellBenchPress,
@@ -640,13 +610,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
           label: l10n.galleryStateDisabled,
           child: Column(
             children: [
-              ChoiceCard.numbered(
-                index: '04',
-                title: goals[3].$1,
-                subtitle: goals[3].$2,
-                selected: false,
-                onTap: null,
-              ),
+              ChoiceCard.numbered(index: '04', title: goals[3].$1, subtitle: goals[3].$2, selected: false, onTap: null),
               const SizedBox(height: AppSpacing.s8),
               ..._replacementOptions(l10n, 0, null),
             ],
@@ -670,11 +634,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
             spacing: AppSpacing.s8,
             children: [
               for (var i = 0; i < reasons.length; i++)
-                AppChip(
-                  label: reasons[i],
-                  selected: _reason == i,
-                  onTap: () => setState(() => _reason = i),
-                ),
+                AppChip(label: reasons[i], selected: _reason == i, onTap: () => setState(() => _reason = i)),
             ],
           ),
         ),
@@ -746,12 +706,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                 ),
                 SizedBox(
                   width: 100,
-                  child: AppChip(
-                    label: l10n.minutesShort(60),
-                    size: AppChipSize.tile,
-                    selected: false,
-                    onTap: () {},
-                  ),
+                  child: AppChip(label: l10n.minutesShort(60), size: AppChipSize.tile, selected: false, onTap: () {}),
                 ),
               ],
             ),
@@ -767,12 +722,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
               AppChip(label: reasons[1], selected: false, onTap: null),
               SizedBox(
                 width: 100,
-                child: AppChip(
-                  label: l10n.minutesShort(60),
-                  size: AppChipSize.tile,
-                  selected: false,
-                  onTap: null,
-                ),
+                child: AppChip(label: l10n.minutesShort(60), size: AppChipSize.tile, selected: false, onTap: null),
               ),
             ],
           ),
@@ -805,19 +755,11 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
           runSpacing: AppSpacing.s8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            AppTag(
-              label: l10n.equipmentAdjustableDumbbells,
-              detail: l10n.galleryDetectedDetail,
-              size: AppTagSize.xl,
-            ),
+            AppTag(label: l10n.equipmentAdjustableDumbbells, detail: l10n.galleryDetectedDetail, size: AppTagSize.xl),
             AppTag(label: l10n.recordDelta(5)),
             AppTag(label: l10n.planGoalStrength.toUpperCase(), size: AppTagSize.md),
             AppTag(label: l10n.replaceClosest.toUpperCase(), size: AppTagSize.sm),
-            AppTag(
-              label: l10n.communityMentor.toUpperCase(),
-              variant: AppTagVariant.outlined,
-              size: AppTagSize.xs,
-            ),
+            AppTag(label: l10n.communityMentor.toUpperCase(), variant: AppTagVariant.outlined, size: AppTagSize.xs),
             AppTag(label: l10n.exerciseShoulderPressShort.toUpperCase(), variant: AppTagVariant.stage),
           ],
         ),
@@ -832,26 +774,17 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
       children: [
         _Labeled(
           label: l10n.galleryStateSelected,
-          child: DayToggleRow(
-            selected: _days,
-            onChanged: (i, v) => setState(() => _days[i] = v),
-          ),
+          child: DayToggleRow(selected: _days, onChanged: (i, v) => setState(() => _days[i] = v)),
         ),
         _Labeled(
           label: l10n.galleryStatePressed,
           child: PressablePreview(
-            child: DayToggleRow(
-              selected: const [true, false, true, false, true, false, false],
-              onChanged: (_, _) {},
-            ),
+            child: DayToggleRow(selected: const [true, false, true, false, true, false, false], onChanged: (_, _) {}),
           ),
         ),
         _Labeled(
           label: l10n.galleryStateDisabled,
-          child: const DayToggleRow(
-            selected: [false, true, false, true, false, false, false],
-            onChanged: null,
-          ),
+          child: const DayToggleRow(selected: [false, true, false, true, false, false, false], onChanged: null),
         ),
       ],
     );
@@ -873,9 +806,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                   valueText: l10n.weightKg(_weight),
                   decrementLabel: l10n.weightDecreaseFor(exercise),
                   incrementLabel: l10n.weightIncreaseFor(exercise),
-                  onDecrement: _weight <= 0
-                      ? null
-                      : () => setState(() => _weight = math.max(0, _weight - _weightStep)),
+                  onDecrement: _weight <= 0 ? null : () => setState(() => _weight = math.max(0, _weight - _weightStep)),
                   onIncrement: () => setState(() => _weight += _weightStep),
                 ),
               ),
@@ -1154,18 +1085,10 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                       ),
                     ),
                     Expanded(
-                      child: StatBlock(
-                        value: '6',
-                        caption: l10n.planMachinesFromGym,
-                        size: StatBlockSize.small,
-                      ),
+                      child: StatBlock(value: '6', caption: l10n.planMachinesFromGym, size: StatBlockSize.small),
                     ),
                     Expanded(
-                      child: StatBlock(
-                        value: l10n.levelBeginner,
-                        caption: l10n.planLevel,
-                        size: StatBlockSize.small,
-                      ),
+                      child: StatBlock(value: l10n.levelBeginner, caption: l10n.planLevel, size: StatBlockSize.small),
                     ),
                   ],
                 ),
@@ -1185,11 +1108,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
           children: [
             Expanded(
               child: AppCard(
-                child: StatBlock(
-                  label: l10n.galleryRecordsInDecember,
-                  value: '3',
-                  caption: l10n.galleryLastRecord,
-                ),
+                child: StatBlock(label: l10n.galleryRecordsInDecember, value: '3', caption: l10n.galleryLastRecord),
               ),
             ),
             const SizedBox(width: AppSpacing.s8),
@@ -1467,8 +1386,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
   Widget _chat(BuildContext context, AppLocalizations l10n) {
     final time = DateFormat.Hm(l10n.localeName);
     String at(int h, int m) => time.format(DateTime(2026, 12, 18, h, m));
-    String initials(String name) =>
-        name.split(' ').where((w) => w.isNotEmpty).map((w) => w.characters.first).join();
+    String initials(String name) => name.split(' ').where((w) => w.isNotEmpty).map((w) => w.characters.first).join();
     final activityName = l10n.galleryActivityName;
     return _Section(
       title: l10n.gallerySectionChat,
@@ -1488,11 +1406,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
           text: l10n.galleryChatMemberText,
           onLongPress: () {},
         ),
-        ChatBubble.outgoing(
-          text: l10n.galleryChatOwnText,
-          time: l10n.communitySentSeen(at(8, 24)),
-          onLongPress: () {},
-        ),
+        ChatBubble.outgoing(text: l10n.galleryChatOwnText, time: at(8, 24), onLongPress: () {}),
         ActivityCard(
           initials: initials(activityName),
           title: l10n.communityFinished(activityName.split(' ').first, l10n.galleryWorkoutA),
@@ -1542,9 +1456,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
         ),
         const Row(
           children: [
-            Expanded(
-              child: _PhotoSlot(),
-            ),
+            Expanded(child: _PhotoSlot()),
             SizedBox(width: AppSpacing.s8),
             Expanded(child: _PhotoSlot()),
             SizedBox(width: AppSpacing.s8),
@@ -1571,19 +1483,13 @@ class _Section extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            header: true,
-            child: Text(title.toUpperCase(), style: AppTypography.eyebrow.withColor(p.text3)),
-          ),
+          Semantics(header: true, child: Text(title.toUpperCase(), style: AppTypography.eyebrow.withColor(p.text3))),
           Container(
             height: 1,
             margin: const EdgeInsets.only(top: AppSpacing.s6, bottom: AppSpacing.s14),
             color: p.line,
           ),
-          for (var i = 0; i < children.length; i++) ...[
-            if (i > 0) const SizedBox(height: AppSpacing.s10),
-            children[i],
-          ],
+          for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: AppSpacing.s10), children[i]],
         ],
       ),
     );

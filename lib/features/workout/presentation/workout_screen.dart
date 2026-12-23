@@ -21,6 +21,8 @@ import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../telemetry/domain/telemetry_event.dart';
+import '../../telemetry/presentation/telemetry_providers.dart';
 import '../domain/guided_workout.dart';
 import '../data/rest_notifications.dart';
 import '../domain/progression.dart';
@@ -29,6 +31,7 @@ import '../domain/rest_alert.dart';
 import '../domain/workout_hint.dart';
 import '../domain/workout_launch.dart';
 import '../domain/workout_log.dart';
+import 'extra_workout_providers.dart';
 import 'workout_history_controller.dart';
 import 'replacement_sheet.dart';
 import 'workout_l10n.dart';
@@ -40,10 +43,13 @@ import 'workout_l10n.dart';
 /// și lasă antrenamentul deschis: Azi arată „Continuă antrenamentul”. Ecranul rămâne aprins
 /// cât timp e deschis.
 class WorkoutScreen extends ConsumerStatefulWidget {
-  const WorkoutScreen({super.key, this.day, this.start});
+  const WorkoutScreen({super.key, this.day, this.extra = false, this.start});
 
   /// Sesiunea din ziua respectivă; `null` = antrenamentul rămas deschis.
   final Weekday? day;
+
+  /// Antrenamentul în plus ales în AntrenamentInPlus (`pendingExtraWorkoutProvider`).
+  final bool extra;
 
   /// Exercițiul de la care pornește („Începe seria” din Exercițiu).
   final int? start;
@@ -90,6 +96,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
         history: history,
         now: now,
         day: widget.day,
+        extra: widget.extra ? ref.read(pendingExtraWorkoutProvider) : null,
         start: widget.start,
       );
       switch (launch) {
@@ -158,6 +165,19 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     final started = _started;
     if (started == null) return;
     await ref.read(workoutHistoryProvider.notifier).begin(workout.log);
+    // Antrenamentul în plus are evenimentul lui (`extra_workout_started`, din ecranul de alegere).
+    if (!workout.log.isExtra) {
+      ref
+          .read(telemetryProvider)
+          .track(
+            TelemetryEvent.workoutStarted(
+              sessionKind: started.kind,
+              exerciseCount: workout.log.exercises.length,
+              // Făcută în altă zi decât cea din plan (mutată sau începută din tabul Plan).
+              rescheduled: started.day != Weekday.of(workout.log.startedAt),
+            ),
+          );
+    }
     // „Doar data viitoare” (din tabul Plan) se consumă când pornește sesiunea.
     final saved = ref.read(savedPlanProvider);
     if (saved != null && saved.replacements.nextTime.containsKey(started.key)) {
@@ -250,6 +270,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     setState(() => _workout = finished);
     _syncRestAlert();
     await ref.read(workoutHistoryProvider.notifier).save(finished.log);
+    ref.read(telemetryProvider).track(workoutCompletedEvent(finished.log));
     if (mounted) context.go(AppRoutes.workoutSummaryOf(finished.log.id));
   }
 
@@ -279,6 +300,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
       input: saved.input,
       onceLabel: l10n.replaceScopeToday,
       initialReason: w.exercise.gear == null ? ReplacementReason.dislike : ReplacementReason.busy,
+      allowPermanent: !w.log.isExtra,
     );
     final current = _workout;
     if (choice == null || current == null || !mounted) return;
@@ -290,6 +312,15 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     );
     _targets[choice.exercise] = target;
     _apply((w) => w.replaceCurrent(choice.exercise, target), save: true);
+    ref
+        .read(telemetryProvider)
+        .track(
+          TelemetryEvent.exerciseReplaced(
+            from: current.exerciseLog.exercise,
+            to: choice.exercise,
+            optionRank: choice.rank,
+          ),
+        );
     if (choice.scope == ReplacementScope.permanent) {
       final latest = ref.read(savedPlanProvider) ?? saved;
       await ref
