@@ -13,7 +13,8 @@ abstract final class CommunitySettingsCodec {
   /// 4: zona vine din localitatea profilului: în locul codului de zonă (geohash) și al sursei lui,
   ///    doar `joined`. Ecranul „Grupul localității tale” apare o dată și celor care aveau o zonă.
   /// 5: + ora celui mai nou mesaj văzut (`lastSeen`, opțională), pentru punctul de pe tab.
-  static const int schemaVersion = 5;
+  /// 6: + anunțurile închise (`dismissedAnnouncements`, opțională).
+  static const int schemaVersion = 6;
 
   static final Map<int, JsonMigration> migrations = {
     1: (data) => {...data, 'ageCorrected': false, 'resetNotice': false},
@@ -25,6 +26,8 @@ abstract final class CommunitySettingsCodec {
     },
     // `lastSeen` lipsește până la primul mesaj văzut.
     4: (data) => data,
+    // `dismissedAnnouncements` lipsește până la primul anunț închis.
+    5: (data) => data,
   };
 
   static JsonMap encode(CommunitySettings settings) {
@@ -42,6 +45,7 @@ abstract final class CommunitySettingsCodec {
       'ageCorrected': settings.ageCorrected,
       'resetNotice': settings.resetNotice,
       if (seen != null) 'lastSeen': formatInstant(seen),
+      if (settings.dismissedAnnouncements.isNotEmpty) 'dismissedAnnouncements': settings.dismissedAnnouncements,
     };
   }
 
@@ -61,6 +65,14 @@ abstract final class CommunitySettingsCodec {
       ageCorrected: data.boolean('ageCorrected'),
       resetNotice: data.boolean('resetNotice'),
       lastSeen: data.instantOrNull('lastSeen')?.toUtc(),
+      dismissedAnnouncements: data.containsKey('dismissedAnnouncements')
+          ? List.unmodifiable([
+              for (final raw in data.list('dismissedAnnouncements'))
+                raw is String
+                    ? raw
+                    : throw const StoreFormatException('„dismissedAnnouncements” conține un id nevalid'),
+            ])
+          : const [],
     );
   }
 }

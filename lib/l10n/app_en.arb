@@ -1,6 +1,10 @@
 {
   "@@locale": "en",
   "appTitle": "Forma",
+  "appUpdateTitle": "Update the app",
+  "appUpdateLead": "Version {version} is no longer supported. Install the latest version from your app store to continue.",
+  "appUpdateData": "Your plan, workouts and photos stay on your phone.",
+  "appUpdateRetry": "Check again",
   "actionBack": "Back",
   "actionClose": "Close",
   "actionContinue": "Continue",
@@ -909,6 +913,13 @@
   "communityJoin": "Join the group",
   "communityChangeLocality": "Change town",
   "communityLoadFailed": "We couldn't load the group. Check your internet connection and try again.",
+  "communitySuspendedLead": "Your account is suspended from Community until {date}.",
+  "communitySuspendedPermanentLead": "Your account is permanently suspended from Community.",
+  "communitySuspendedReason": "Reason",
+  "communitySuspendedRest": "Your plan, workouts and progress work as usual.",
+  "communityAnnouncementLabel": "Announcement from the Forma team",
+  "communityAnnouncementClose": "Hide announcement",
+  "communityAnnouncementOk": "Got it",
   "communityLocalityRow": "Town: {name}",
   "@communityLocalityRow": {
     "placeholders": {

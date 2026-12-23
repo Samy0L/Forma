@@ -4,6 +4,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
@@ -16,6 +17,7 @@ import '../../account/presentation/account_widgets.dart';
 import '../../account/presentation/locality_change.dart';
 import '../../account/presentation/pending_confirmation.dart';
 import '../domain/community.dart';
+import '../domain/community_notices.dart';
 import '../domain/community_settings.dart';
 import 'community_chat_view.dart';
 import 'community_l10n.dart';
@@ -47,8 +49,14 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // `TickerMode` se schimbă când tabul devine vizibil: atunci se arată un răspuns nevăzut.
-    if (TickerMode.valuesOf(context).enabled) _scheduleGroupAnswer();
+    // `TickerMode` se schimbă când tabul devine vizibil: atunci se arată un răspuns nevăzut, iar o
+    // suspendare (care se poate termina sau poate fi ridicată) se verifică din nou.
+    if (TickerMode.valuesOf(context).enabled) {
+      _scheduleGroupAnswer();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && ref.read(communitySuspensionProvider).value != null) ref.invalidate(communitySuspensionProvider);
+      });
+    }
   }
 
   Future<void> _showResetNotice() async {
@@ -99,10 +107,19 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
     ref.listen(groupRequestProvider.select((state) => state.value?.unseenAnswer), (_, answer) {
       if (answer != null) _scheduleGroupAnswer();
     });
+    // După suspendare, zona (până atunci goală) se ia din nou de pe server.
+    ref.listen(communitySuspensionProvider.select((state) => state.value != null), (was, suspended) {
+      if (was == true && !suspended) ref.invalidate(communityZoneProvider);
+    });
     // Cu server, comunitatea cere un cont confirmat (planul și antrenamentele merg și fără).
     final confirmed = ref.watch(accountUserProvider.select((user) => user.value?.emailConfirmed ?? false));
     if (ref.watch(accountsAvailableProvider) && !confirmed) return const CommunityAccountView();
     final step = ref.watch(communitySettingsProvider.select((s) => s.step));
+    // Un cont suspendat de admin nu vede grupurile (serverul nu i le mai dă).
+    if (step == CommunityStep.intro || step == CommunityStep.chat) {
+      final suspension = ref.watch(communitySuspensionProvider).value;
+      if (suspension != null) return CommunitySuspendedView(suspension: suspension);
+    }
     return switch (step) {
       CommunityStep.age => const CommunityAgeView(),
       CommunityStep.closed => const CommunityClosedView(),
@@ -170,10 +187,23 @@ class _ChatOrIntro extends ConsumerWidget {
 Widget _zoneView(BuildContext context, AsyncValue<CommunityZone?> zone, Widget Function(CommunityZone zone) view) {
   if (zone.hasValue) {
     final value = zone.value;
-    return value == null ? const CommunityLoadFailedView() : view(value);
+    return value == null ? const _NoAccessView() : view(value);
   }
   if (zone.hasError) return const CommunityLoadFailedView();
   return ColoredBox(color: context.palette.background);
+}
+
+/// Serverul nu dă zona: întâi se vede dacă e o suspendare, apoi „Încearcă din nou”.
+class _NoAccessView extends ConsumerWidget {
+  const _NoAccessView();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final suspension = ref.watch(communitySuspensionProvider);
+    if (suspension.value case final value?) return CommunitySuspendedView(suspension: value);
+    if (suspension.isLoading && !suspension.hasValue) return ColoredBox(color: context.palette.background);
+    return const CommunityLoadFailedView();
+  }
 }
 
 /// Grupul nu s-a putut încărca (fără internet sau fără acces): mesajul și „Încearcă din nou”.
@@ -185,8 +215,42 @@ class CommunityLoadFailedView extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
-      footer: PrimaryButton(label: l10n.accountRetry, onPressed: () => ref.invalidate(communityZoneProvider)),
+      footer: PrimaryButton(
+        label: l10n.accountRetry,
+        onPressed: () => ref
+          ..invalidate(communityZoneProvider)
+          ..invalidate(communitySuspensionProvider),
+      ),
       children: [ScreenTitle(title: l10n.tabCommunity, lead: l10n.communityLoadFailed)],
+    );
+  }
+}
+
+/// Contul e suspendat în Comunitate (din panoul de administrare): până când (sau definitiv) și de
+/// ce. Fără design propriu: din componentele existente. Restul aplicației merge.
+class CommunitySuspendedView extends StatelessWidget {
+  const CommunitySuspendedView({super.key, required this.suspension});
+
+  final CommunitySuspension suspension;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final endsAt = suspension.endsAt?.toLocal();
+    final lead = endsAt == null
+        ? l10n.communitySuspendedPermanentLead
+        : l10n.communitySuspendedLead(
+            '${DateFormat.yMMMMd(l10n.localeName).format(endsAt)}, ${DateFormat.Hm(l10n.localeName).format(endsAt)}',
+          );
+    return ScreenLayout(
+      horizontalPadding: AppSpacing.pageTabs,
+      children: [
+        ScreenTitle(title: l10n.tabCommunity, lead: lead),
+        const SizedBox(height: AppSpacing.s20),
+        DarkInfoCard(icon: AppIcons.shield, title: l10n.communitySuspendedReason, lines: [suspension.reason]),
+        const SizedBox(height: AppSpacing.s16),
+        InlineNote(icon: AppIcons.info, style: InlineNoteStyle.body, text: l10n.communitySuspendedRest),
+      ],
     );
   }
 }

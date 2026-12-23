@@ -6,6 +6,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/device/approximate_location.dart';
+import 'package:forma/core/device/installed_version.dart';
+import 'package:forma/core/domain/app_version.dart';
+import 'package:forma/features/app_update/data/app_requirements_repository.dart';
+import 'package:forma/features/app_update/presentation/app_update_gate.dart';
 import 'package:forma/core/device/email_app.dart';
 import 'package:forma/core/device/file_saver.dart';
 import 'package:forma/features/account/data/account_repository.dart';
@@ -355,6 +359,10 @@ Future<ProviderContainer> pumpForma(
   ChatRepository? chatRepository,
   GroupRequestRepository? groupRequestRepository,
   ModerationRepository? moderationRepository,
+
+  /// `null`: fără server, deci fără verificarea versiunii minime.
+  AppRequirementsRepository? appRequirements,
+  AppVersion? installedVersion,
 }) async {
   final s = services ?? TestServices();
   tester.view.physicalSize = size * pixelRatio;
@@ -410,6 +418,8 @@ Future<ProviderContainer> pumpForma(
       if (chatRepository != null) chatRepositoryProvider.overrideWithValue(chatRepository),
       if (groupRequestRepository != null) groupRequestRepositoryProvider.overrideWithValue(groupRequestRepository),
       if (moderationRepository != null) moderationRepositoryProvider.overrideWithValue(moderationRepository),
+      if (appRequirements != null) appRequirementsRepositoryProvider.overrideWithValue(appRequirements),
+      if (installedVersion != null) installedVersionProvider.overrideWithValue(installedVersion),
     ],
   );
   addTearDown(container.dispose);

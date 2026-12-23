@@ -11,6 +11,7 @@ import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/data/group_request_repository.dart';
 import 'package:forma/features/community/data/moderation_repository.dart';
 import 'package:forma/features/community/domain/community.dart';
+import 'package:forma/features/community/domain/community_notices.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
 import 'package:forma/features/community/domain/group_request.dart';
 import 'package:forma/features/community/domain/moderation.dart';
@@ -269,6 +270,39 @@ void main() {
         await _scrollAndCheck(tester, 'foaia cazului');
       });
 
+      testWidgets('suspendarea și anunțul · $tag', (tester) async {
+        final suspended = TestCommunityDirectory()
+          ..activeSuspension = CommunitySuspension(
+            reason:
+                'Mesaje jignitoare repetate în grupul Începători, după mai multe avertismente din partea moderatorului '
+                'local.',
+            startsAt: DateTime(2026, 12, 17),
+            endsAt: DateTime(2026, 12, 25, 14),
+          );
+        await open(tester, directory: suspended);
+        expect(find.byType(DarkInfoCard), findsOneWidget);
+        await _scrollAndCheck(tester, 'suspendarea');
+
+        final announced = TestCommunityDirectory()
+          ..activeAnnouncements = [
+            CommunityAnnouncement(
+              id: '1',
+              title: 'Întâlnire în Parcul Central',
+              body:
+                  'Sâmbătă la ora 10 ne vedem la intrarea dinspre Someș pentru un antrenament ușor în aer liber. '
+                  'Aduceți apă, un prosop și haine potrivite pentru vreme.',
+              startsAt: designNow,
+            ),
+          ];
+        await open(tester, directory: announced);
+        expect(find.byType(Callout), findsOneWidget);
+        await _scrollAndCheck(tester, 'chatul cu anunțul');
+        await tester.tap(find.textContaining('Întâlnire în Parcul Central', findRichText: true));
+        await tester.pumpAndSettle();
+        expect(find.byType(AppBottomSheet), findsOneWidget);
+        await _scrollAndCheck(tester, 'anunțul întreg');
+      });
+
       testWidgets('punctul de pe tab · $tag', (tester) async {
         final chat = InMemoryChatRepository(now: () => designNow);
         await open(tester, route: AppRoutes.today, chat: chat);
@@ -301,4 +335,10 @@ class _FailingChat extends InMemoryChatRepository {
 class _FailingDirectory implements CommunityDirectory {
   @override
   Future<CommunityZone?> mine() async => throw const ChatSendException(ChatSendFailure.network);
+
+  @override
+  Future<CommunitySuspension?> suspension() async => throw const ChatSendException(ChatSendFailure.network);
+
+  @override
+  Future<List<CommunityAnnouncement>> announcements() async => const [];
 }

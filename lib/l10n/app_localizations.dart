@@ -101,6 +101,30 @@ abstract class AppLocalizations {
   /// **'Forma'**
   String get appTitle;
 
+  /// No description provided for @appUpdateTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Actualizează aplicația'**
+  String get appUpdateTitle;
+
+  /// No description provided for @appUpdateLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Versiunea {version} nu mai e acceptată. Instalează cea mai nouă versiune din magazinul de aplicații ca să continui.'**
+  String appUpdateLead(String version);
+
+  /// No description provided for @appUpdateData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, antrenamentele și pozele rămân pe telefon.'**
+  String get appUpdateData;
+
+  /// No description provided for @appUpdateRetry.
+  ///
+  /// In ro, this message translates to:
+  /// **'Verifică din nou'**
+  String get appUpdateRetry;
+
   /// No description provided for @actionBack.
   ///
   /// In ro, this message translates to:
@@ -5548,6 +5572,48 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Nu am putut încărca grupul. Verifică internetul și încearcă din nou.'**
   String get communityLoadFailed;
+
+  /// No description provided for @communitySuspendedLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul tău e suspendat în Comunitate până pe {date}.'**
+  String communitySuspendedLead(String date);
+
+  /// No description provided for @communitySuspendedPermanentLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul tău e suspendat definitiv în Comunitate.'**
+  String get communitySuspendedPermanentLead;
+
+  /// No description provided for @communitySuspendedReason.
+  ///
+  /// In ro, this message translates to:
+  /// **'Motivul'**
+  String get communitySuspendedReason;
+
+  /// No description provided for @communitySuspendedRest.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, antrenamentele și progresul merg ca de obicei.'**
+  String get communitySuspendedRest;
+
+  /// No description provided for @communityAnnouncementLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anunț de la echipa Forma'**
+  String get communityAnnouncementLabel;
+
+  /// No description provided for @communityAnnouncementClose.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ascunde anunțul'**
+  String get communityAnnouncementClose;
+
+  /// No description provided for @communityAnnouncementOk.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am înțeles'**
+  String get communityAnnouncementOk;
 
   /// No description provided for @communityLocalityRow.
   ///

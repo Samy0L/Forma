@@ -1,6 +1,17 @@
 {
   "@@locale": "ro",
   "appTitle": "Forma",
+  "appUpdateTitle": "Actualizează aplicația",
+  "appUpdateLead": "Versiunea {version} nu mai e acceptată. Instalează cea mai nouă versiune din magazinul de aplicații ca să continui.",
+  "@appUpdateLead": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateData": "Planul, antrenamentele și pozele rămân pe telefon.",
+  "appUpdateRetry": "Verifică din nou",
   "actionBack": "Înapoi",
   "actionClose": "Închide",
   "actionContinue": "Continuă",
@@ -1971,6 +1982,20 @@
   "communityJoin": "Intră în grup",
   "communityChangeLocality": "Schimbă localitatea",
   "communityLoadFailed": "Nu am putut încărca grupul. Verifică internetul și încearcă din nou.",
+  "communitySuspendedLead": "Contul tău e suspendat în Comunitate până pe {date}.",
+  "@communitySuspendedLead": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "communitySuspendedPermanentLead": "Contul tău e suspendat definitiv în Comunitate.",
+  "communitySuspendedReason": "Motivul",
+  "communitySuspendedRest": "Planul, antrenamentele și progresul merg ca de obicei.",
+  "communityAnnouncementLabel": "Anunț de la echipa Forma",
+  "communityAnnouncementClose": "Ascunde anunțul",
+  "communityAnnouncementOk": "Am înțeles",
   "communityLocalityRow": "Localitatea: {name}",
   "@communityLocalityRow": {
     "placeholders": {

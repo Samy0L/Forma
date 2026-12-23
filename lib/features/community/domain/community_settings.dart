@@ -125,6 +125,7 @@ class CommunitySettings {
     this.ageCorrected = false,
     this.resetNotice = false,
     this.lastSeen,
+    this.dismissedAnnouncements = const [],
   });
 
   static const CommunitySettings initial = CommunitySettings();
@@ -152,6 +153,20 @@ class CommunitySettings {
   /// Ora (de pe server, UTC) celui mai nou mesaj de la alții văzut în Comunitate; `null` până la
   /// primul. Punctul de pe tab apare pentru unul mai nou.
   final DateTime? lastSeen;
+
+  /// Id-urile anunțurilor închise cu „×”, cele mai noi la final (cel mult
+  /// [maxDismissedAnnouncements]).
+  final List<String> dismissedAnnouncements;
+
+  static const int maxDismissedAnnouncements = 50;
+
+  /// „×” pe anunț: nu mai apare pe acest telefon.
+  CommunitySettings dismissAnnouncement(String id) {
+    if (dismissedAnnouncements.contains(id)) return this;
+    final next = [...dismissedAnnouncements, id];
+    final overflow = next.length - maxDismissedAnnouncements;
+    return _copy(dismissedAnnouncements: List.unmodifiable(overflow > 0 ? next.sublist(overflow) : next));
+  }
 
   /// Un mesaj de la alții, din [latest], e mai nou decât ce s-a văzut.
   bool hasUnread(DateTime? latest) {
@@ -222,6 +237,7 @@ class CommunitySettings {
     bool? ageCorrected,
     bool? resetNotice,
     DateTime? lastSeen,
+    List<String>? dismissedAnnouncements,
   }) => CommunitySettings(
     age: age ?? this.age,
     joined: joined ?? this.joined,
@@ -231,6 +247,7 @@ class CommunitySettings {
     ageCorrected: ageCorrected ?? this.ageCorrected,
     resetNotice: resetNotice ?? this.resetNotice,
     lastSeen: lastSeen ?? this.lastSeen,
+    dismissedAnnouncements: dismissedAnnouncements ?? this.dismissedAnnouncements,
   );
 
   @override
@@ -243,7 +260,8 @@ class CommunitySettings {
       setEquals(other.reported, reported) &&
       other.ageCorrected == ageCorrected &&
       other.resetNotice == resetNotice &&
-      other.lastSeen == lastSeen;
+      other.lastSeen == lastSeen &&
+      listEquals(other.dismissedAnnouncements, dismissedAnnouncements);
 
   @override
   int get hashCode => Object.hash(
@@ -255,6 +273,7 @@ class CommunitySettings {
     ageCorrected,
     resetNotice,
     lastSeen,
+    Object.hashAll(dismissedAnnouncements),
   );
 }
 

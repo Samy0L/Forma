@@ -39,6 +39,16 @@ void main() {
     expect(sorted.map((e) => e.toString()), ['0.9.9', '1.2.0+1', '1.2.0+9', '1.10.0']);
   });
 
+  test('actualizarea forțată cere ambele versiuni', () {
+    expect(AppVersion.mustUpdate(installed: v('1.2.0+7'), minimum: '1.3.0'), isTrue);
+    expect(AppVersion.mustUpdate(installed: v('1.3.0+7'), minimum: '1.3.0'), isFalse);
+    expect(AppVersion.mustUpdate(installed: v('1.4.0'), minimum: '1.3.0'), isFalse);
+    // Fără versiune minimă, cu una greșită sau fără versiunea instalată: nu blochează.
+    expect(AppVersion.mustUpdate(installed: v('1.2.0'), minimum: null), isFalse);
+    expect(AppVersion.mustUpdate(installed: v('1.2.0'), minimum: 'nouă'), isFalse);
+    expect(AppVersion.mustUpdate(installed: null, minimum: '9.0.0'), isFalse);
+  });
+
   test('fără citire la pornire, versiunea e necunoscută', () {
     final container = ProviderContainer();
     addTearDown(container.dispose);

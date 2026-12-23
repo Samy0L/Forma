@@ -4,6 +4,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/community.dart';
+import '../domain/community_notices.dart';
 import '../domain/community_settings.dart';
 import 'community_l10n.dart';
 
@@ -360,6 +361,20 @@ Future<void> showCommunityResetNotice(BuildContext context) => showAppBottomShee
       title: l10n.communityResetTitle,
       subtitle: l10n.communityResetBody,
       footer: PrimaryButton.centered(label: l10n.communityResetOk, onPressed: () => Navigator.of(context).pop()),
+      child: const SizedBox.shrink(),
+    );
+  },
+);
+
+/// Anunțul întreg, de pe bannerul de deasupra chatului.
+Future<void> showAnnouncement(BuildContext context, CommunityAnnouncement announcement) => showAppBottomSheet<void>(
+  context: context,
+  builder: (context) {
+    final l10n = AppLocalizations.of(context);
+    return AppBottomSheet(
+      title: announcement.title,
+      subtitle: announcement.body,
+      footer: PrimaryButton.centered(label: l10n.communityAnnouncementOk, onPressed: () => Navigator.of(context).pop()),
       child: const SizedBox.shrink(),
     );
   },

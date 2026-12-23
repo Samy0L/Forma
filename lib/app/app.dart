@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart' show MaterialApp;
 
 import '../core/theme/theme.dart';
 import '../features/account/presentation/pending_confirmation.dart';
+import '../features/app_update/presentation/app_update_gate.dart';
 import '../features/calendar/presentation/calendar_controller.dart';
 import '../features/photos/presentation/photo_reminder_sync.dart';
 import '../features/sync/presentation/account_binding.dart';
@@ -39,10 +40,11 @@ class FormaApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: router,
       // Stilul de text implicit și paleta deschisă pentru tot arborele (fără Scaffold/Material).
+      // Peste tot, „Actualizează aplicația” când versiunea e sub minimul de pe server.
       builder: (context, child) => AppPaletteScope.light(
         child: DefaultTextStyle(
           style: AppTypography.body.withColor(AppColors.ink),
-          child: child ?? const SizedBox.shrink(),
+          child: AppUpdateGate(child: child ?? const SizedBox.shrink()),
         ),
       ),
     );

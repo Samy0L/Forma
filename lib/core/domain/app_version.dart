@@ -45,6 +45,13 @@ class AppVersion implements Comparable<AppVersion> {
     return minimum.build > 0 && build < minimum.build;
   }
 
+  /// Actualizarea forțată: doar dacă se știu și versiunea instalată, și o versiune minimă validă
+  /// (de pe server, de ex. „1.3.0”), iar cea instalată e mai veche. Altfel nu blochează nimic.
+  static bool mustUpdate({required AppVersion? installed, required String? minimum}) {
+    final required = minimum == null ? null : tryParse(minimum);
+    return installed != null && required != null && installed.isOlderThan(required);
+  }
+
   int _compareVersion(AppVersion other) {
     if (major != other.major) return major.compareTo(other.major);
     if (minor != other.minor) return minor.compareTo(other.minor);

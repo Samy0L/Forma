@@ -12,6 +12,7 @@ import 'package:forma/features/community/data/chat_repository.dart';
 import 'package:forma/features/community/data/community_directory.dart';
 import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/domain/community.dart';
+import 'package:forma/features/community/domain/community_notices.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
 import 'package:forma/features/community/presentation/community_providers.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
@@ -643,4 +644,11 @@ class _FailingDirectory implements CommunityDirectory {
   @override
   Future<CommunityZone?> mine() async =>
       failing ? throw const ChatSendException(ChatSendFailure.network) : CommunityTestData.zone;
+
+  @override
+  Future<CommunitySuspension?> suspension() async =>
+      failing ? throw const ChatSendException(ChatSendFailure.network) : null;
+
+  @override
+  Future<List<CommunityAnnouncement>> announcements() async => const [];
 }

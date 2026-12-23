@@ -13,6 +13,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Forma';
 
   @override
+  String get appUpdateTitle => 'Update the app';
+
+  @override
+  String appUpdateLead(String version) {
+    return 'Version $version is no longer supported. Install the latest version from your app store to continue.';
+  }
+
+  @override
+  String get appUpdateData =>
+      'Your plan, workouts and photos stay on your phone.';
+
+  @override
+  String get appUpdateRetry => 'Check again';
+
+  @override
   String get actionBack => 'Back';
 
   @override
@@ -3379,6 +3394,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get communityLoadFailed =>
       'We couldn\'t load the group. Check your internet connection and try again.';
+
+  @override
+  String communitySuspendedLead(String date) {
+    return 'Your account is suspended from Community until $date.';
+  }
+
+  @override
+  String get communitySuspendedPermanentLead =>
+      'Your account is permanently suspended from Community.';
+
+  @override
+  String get communitySuspendedReason => 'Reason';
+
+  @override
+  String get communitySuspendedRest =>
+      'Your plan, workouts and progress work as usual.';
+
+  @override
+  String get communityAnnouncementLabel => 'Announcement from the Forma team';
+
+  @override
+  String get communityAnnouncementClose => 'Hide announcement';
+
+  @override
+  String get communityAnnouncementOk => 'Got it';
 
   @override
   String communityLocalityRow(String name) {

@@ -13,6 +13,21 @@ class AppLocalizationsRo extends AppLocalizations {
   String get appTitle => 'Forma';
 
   @override
+  String get appUpdateTitle => 'Actualizează aplicația';
+
+  @override
+  String appUpdateLead(String version) {
+    return 'Versiunea $version nu mai e acceptată. Instalează cea mai nouă versiune din magazinul de aplicații ca să continui.';
+  }
+
+  @override
+  String get appUpdateData =>
+      'Planul, antrenamentele și pozele rămân pe telefon.';
+
+  @override
+  String get appUpdateRetry => 'Verifică din nou';
+
+  @override
   String get actionBack => 'Înapoi';
 
   @override
@@ -3406,6 +3421,31 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get communityLoadFailed =>
       'Nu am putut încărca grupul. Verifică internetul și încearcă din nou.';
+
+  @override
+  String communitySuspendedLead(String date) {
+    return 'Contul tău e suspendat în Comunitate până pe $date.';
+  }
+
+  @override
+  String get communitySuspendedPermanentLead =>
+      'Contul tău e suspendat definitiv în Comunitate.';
+
+  @override
+  String get communitySuspendedReason => 'Motivul';
+
+  @override
+  String get communitySuspendedRest =>
+      'Planul, antrenamentele și progresul merg ca de obicei.';
+
+  @override
+  String get communityAnnouncementLabel => 'Anunț de la echipa Forma';
+
+  @override
+  String get communityAnnouncementClose => 'Ascunde anunțul';
+
+  @override
+  String get communityAnnouncementOk => 'Am înțeles';
 
   @override
   String communityLocalityRow(String name) {

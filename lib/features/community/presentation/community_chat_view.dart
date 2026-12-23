@@ -14,6 +14,7 @@ import '../../account/presentation/locality_change.dart';
 import '../../workout/presentation/workout_history_controller.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../domain/community.dart';
+import '../domain/community_notices.dart';
 import '../domain/workout_share.dart';
 import 'community_l10n.dart';
 import 'community_providers.dart';
@@ -151,6 +152,7 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
     // Pentru moderatorii locali, rândul „Moderare” din ⓘ: numărul se încarcă odată cu chatul.
     ref.listen(moderationSummaryProvider, (_, _) {});
     final items = ref.watch(visibleChatProvider(group.id));
+    final announcement = ref.watch(visibleAnnouncementProvider);
     final text = _text.text;
     final normalized = ChatText.normalize(text);
     final tooLong = normalized == null && text.trim().isNotEmpty;
@@ -193,6 +195,11 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
                         0,
                       ),
                       child: const _ModeratedNote(),
+                    ),
+                  if (!compact && announcement != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(AppSpacing.pageTabs, AppSpacing.s8, AppSpacing.pageTabs, 0),
+                      child: _AnnouncementBanner(announcement: announcement),
                     ),
                   Expanded(
                     child: switch (items) {
@@ -409,6 +416,33 @@ class _ModeratedNote extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Anunțul echipei pentru zonă: titlul și începutul textului; atins, anunțul întreg; „×” îl
+/// ascunde pe acest telefon.
+class _AnnouncementBanner extends ConsumerWidget {
+  const _AnnouncementBanner({required this.announcement});
+
+  final CommunityAnnouncement announcement;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      container: true,
+      label: l10n.communityAnnouncementLabel,
+      child: Callout(
+        icon: AppIcons.bell,
+        // Titlul și textul stau pe același rând: titlul se termină cu punct.
+        strong: RegExp(r'[.!?:…]$').hasMatch(announcement.title) ? announcement.title : '${announcement.title}.',
+        text: announcement.body,
+        maxLines: 3,
+        onTap: () => unawaited(showAnnouncement(context, announcement)),
+        onClose: () => unawaited(ref.read(communitySettingsProvider.notifier).dismissAnnouncement(announcement.id)),
+        closeLabel: l10n.communityAnnouncementClose,
       ),
     );
   }

@@ -14,6 +14,7 @@ import '../data/community_settings_repository.dart';
 import '../data/group_request_repository.dart';
 import '../data/moderation_repository.dart';
 import '../domain/community.dart';
+import '../domain/community_notices.dart';
 import '../domain/community_settings.dart';
 import '../domain/group_request.dart';
 import '../domain/moderation.dart';
@@ -131,6 +132,9 @@ class CommunitySettingsController extends Notifier<CommunitySettings> {
     if (blocked != null) await _set(state.withServerState(blocked));
   });
 
+  /// „×” pe anunț: nu mai apare pe acest telefon.
+  Future<void> dismissAnnouncement(String id) => _set(state.dismissAnnouncement(id));
+
   /// Mesajul dispare imediat pentru utilizator; raportarea se transmite apoi la moderare.
   Future<void> report(ChatItem item, ReportReason reason) async {
     if (item.mine) return;
@@ -148,6 +152,30 @@ final communitySettingsProvider = NotifierProvider<CommunitySettingsController, 
 final communityZoneProvider = FutureProvider<CommunityZone?>((ref) async {
   ref.watch(accountProfileProvider.select((p) => (p.value?.locality.siruta, p.value?.ageGroup)));
   return ref.watch(communityDirectoryProvider).mine();
+});
+
+/// Suspendarea activă din Comunitate (atunci zona e `null`). `null` fără suspendare, înainte de
+/// vârstă, sub 16 ani sau fără cont confirmat (cu server).
+final communitySuspensionProvider = FutureProvider<CommunitySuspension?>((ref) async {
+  if (!ref.watch(communitySettingsProvider.select((s) => s.age.allowsCommunity))) return null;
+  final confirmed = ref.watch(accountUserProvider.select((user) => user.value?.emailConfirmed ?? false));
+  if (ref.watch(accountsAvailableProvider) && !confirmed) return null;
+  ref.watch(accountProfileProvider.select((p) => (p.value?.locality.siruta, p.value?.ageGroup)));
+  return ref.watch(communityDirectoryProvider).suspension();
+});
+
+/// Anunțurile active ale zonei, cele mai noi întâi. Se iau din nou la fiecare deschidere a chatului
+/// (fără chat pe ecran, nu se țin).
+final communityAnnouncementsProvider = FutureProvider.autoDispose<List<CommunityAnnouncement>>((ref) async {
+  ref.watch(accountProfileProvider.select((p) => (p.value?.locality.siruta, p.value?.ageGroup)));
+  return ref.watch(communityDirectoryProvider).announcements();
+});
+
+/// Anunțul de deasupra chatului: cel mai nou pe care utilizatorul nu l-a închis. Fără internet, niciunul.
+final visibleAnnouncementProvider = Provider.autoDispose<CommunityAnnouncement?>((ref) {
+  final dismissed = ref.watch(communitySettingsProvider.select((s) => s.dismissedAnnouncements));
+  final announcements = ref.watch(communityAnnouncementsProvider).value ?? const [];
+  return CommunityAnnouncement.firstVisible(announcements, dismissed);
 });
 
 /// Ora celui mai nou mesaj de la alții din grupurile zonei; `null` până la chat (vârstă, ecranul

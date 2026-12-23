@@ -287,9 +287,31 @@ void main() {
       expect(settings.lastSeen, isNull);
     });
 
+    test('anunțurile închise se păstrează, în ordine, cel mult 50; lipsesc până la primul', () {
+      var settings = const CommunitySettings(age: AgeAnswer.atLeast18, joined: true);
+      settings = settings.dismissAnnouncement('7').dismissAnnouncement('9').dismissAnnouncement('7');
+      expect(settings.dismissedAnnouncements, ['7', '9']);
+      final json = CommunitySettingsCodec.encode(settings);
+      expect(json['dismissedAnnouncements'], ['7', '9']);
+      expect(CommunitySettingsCodec.decode(json), settings);
+      expect(CommunitySettingsCodec.encode(CommunitySettings.initial).keys, isNot(contains('dismissedAnnouncements')));
+      for (var i = 0; i < 60; i++) {
+        settings = settings.dismissAnnouncement('a$i');
+      }
+      expect(settings.dismissedAnnouncements.length, CommunitySettings.maxDismissedAnnouncements);
+      expect(settings.dismissedAnnouncements.first, 'a10', reason: 'cele mai vechi ies primele');
+      expect(settings.dismissedAnnouncements.last, 'a59');
+    });
+
+    test('schema 5 rămâne la fel: fără anunțuri închise', () {
+      final schema5 = CommunitySettingsCodec.encode(const CommunitySettings(age: AgeAnswer.atLeast18, joined: true));
+      final settings = CommunitySettingsCodec.decode(CommunitySettingsCodec.migrations[5]!(schema5));
+      expect(settings.dismissedAnnouncements, isEmpty);
+    });
+
     test('schema 1 primește fără corectură folosită și fără anunț', () {
       final migrations = CommunitySettingsCodec.migrations;
-      final migrated = [1, 2, 3, 4].fold<JsonMap>({
+      final migrated = [1, 2, 3, 4, 5].fold<JsonMap>({
         'age': 'under16',
         'blocked': <Object?>[],
         'reported': <Object?>[],
@@ -333,6 +355,10 @@ void main() {
         {...valid, 'age': 'atLeast16'},
         {...valid, 'joined': 'da'},
         {...valid, 'lastSeen': 'ieri'},
+        {
+          ...valid,
+          'dismissedAnnouncements': [3],
+        },
         {
           ...valid,
           'reported': [1],
