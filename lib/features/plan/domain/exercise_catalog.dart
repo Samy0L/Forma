@@ -9,15 +9,22 @@ import 'start_weight.dart';
 /// Prescripțiile sunt cele pentru „Prind forță”; cele care apar în Plan.dc.html au exact valorile
 /// de acolo (3 × 10, ramat 3 × 12, fandări 2 × 8 pe picior, plank 3 × 30 s). Greutățile implicite
 /// pentru exercițiile din Forta.dc.html sunt cele din design.
+///
+/// [bundled] e catalogul din cod (versiunea 0), mereu rezerva. Serverul poate corecta greutatea de
+/// start și schema de serii și poate scoate un exercițiu din planurile noi; corecturile, deja
+/// validate, se aplică o singură dată, la pornire ([applyCorrections]), ca planul să nu se schimbe
+/// în timpul folosirii.
 abstract final class ExerciseCatalog {
   static const _db = EquipmentGroups.dumbbells;
   static const _cable = EquipmentGroups.cable;
 
-  static const List<Exercise> all = [
+  static const List<Exercise> bundled = [
     // ── Împins orizontal ────────────────────────────────────────────────
     Exercise(
       id: ExerciseId.machineChestPress,
-      requires: [{EquipmentType.chestPressMachine}],
+      requires: [
+        {EquipmentType.chestPressMachine},
+      ],
       gear: EquipmentType.chestPressMachine,
       load: LoadKind.machine,
       prescription: Prescription(3, RepsDose(10)),
@@ -96,7 +103,9 @@ abstract final class ExerciseCatalog {
     // ── Împins vertical, umeri ──────────────────────────────────────────
     Exercise(
       id: ExerciseId.machineShoulderPress,
-      requires: [{EquipmentType.shoulderPressMachine}],
+      requires: [
+        {EquipmentType.shoulderPressMachine},
+      ],
       gear: EquipmentType.shoulderPressMachine,
       load: LoadKind.machine,
       prescription: Prescription(3, RepsDose(10)),
@@ -141,7 +150,9 @@ abstract final class ExerciseCatalog {
     ),
     Exercise(
       id: ExerciseId.machineRow,
-      requires: [{EquipmentType.seatedRowMachine}],
+      requires: [
+        {EquipmentType.seatedRowMachine},
+      ],
       gear: EquipmentType.seatedRowMachine,
       load: LoadKind.machine,
       prescription: Prescription(3, RepsDose(12)),
@@ -193,7 +204,9 @@ abstract final class ExerciseCatalog {
     ),
     Exercise(
       id: ExerciseId.machineLatPulldown,
-      requires: [{EquipmentType.latPulldownMachine}],
+      requires: [
+        {EquipmentType.latPulldownMachine},
+      ],
       gear: EquipmentType.latPulldownMachine,
       load: LoadKind.machine,
       prescription: Prescription(3, RepsDose(12)),
@@ -217,7 +230,9 @@ abstract final class ExerciseCatalog {
     // ── Picioare ────────────────────────────────────────────────────────
     Exercise(
       id: ExerciseId.legPress,
-      requires: [{EquipmentType.legPressMachine}],
+      requires: [
+        {EquipmentType.legPressMachine},
+      ],
       gear: EquipmentType.legPressMachine,
       load: LoadKind.legPress,
       prescription: Prescription(3, RepsDose(10)),
@@ -271,7 +286,9 @@ abstract final class ExerciseCatalog {
     ),
     Exercise(
       id: ExerciseId.legExtension,
-      requires: [{EquipmentType.legExtensionMachine}],
+      requires: [
+        {EquipmentType.legExtensionMachine},
+      ],
       gear: EquipmentType.legExtensionMachine,
       load: LoadKind.machine,
       prescription: Prescription(3, RepsDose(12)),
@@ -281,7 +298,9 @@ abstract final class ExerciseCatalog {
     ),
     Exercise(
       id: ExerciseId.legCurl,
-      requires: [{EquipmentType.legCurlMachine}],
+      requires: [
+        {EquipmentType.legCurlMachine},
+      ],
       gear: EquipmentType.legCurlMachine,
       load: LoadKind.machine,
       prescription: Prescription(3, RepsDose(12)),
@@ -460,7 +479,59 @@ abstract final class ExerciseCatalog {
     ),
   ];
 
-  static final Map<ExerciseId, Exercise> _byId = {for (final e in all) e.id: e};
+  static final Map<ExerciseId, Exercise> _bundledById = {for (final e in bundled) e.id: e};
+
+  static Map<ExerciseId, Exercise> _byId = _bundledById;
+  static List<Exercise> _all = bundled;
+  static Set<ExerciseId> _retired = const {};
+
+  /// Catalogul cu corecturile aplicate, în ordinea din [bundled].
+  static List<Exercise> get all => _all;
 
   static Exercise byId(ExerciseId id) => _byId[id]!;
+
+  /// Exercițiul din cod, fără corecturi.
+  static Exercise bundledById(ExerciseId id) => _bundledById[id]!;
+
+  /// Exercițiile scoase din planurile noi (rămân în planurile existente și în istoric).
+  static Set<ExerciseId> get retired => _retired;
+
+  /// Aplică [corrections] peste catalogul din cod (corecturile de dinainte se pierd). O valoare
+  /// care nu se potrivește exercițiului (secunde la un exercițiu cu repetări, greutate la unul fără
+  /// greutăți) e ignorată și aici, chiar dacă a trecut de validare.
+  static void applyCorrections(Map<ExerciseId, ExerciseCorrection> corrections, {Set<ExerciseId> retired = const {}}) {
+    _all = [for (final e in bundled) _correct(e, corrections[e.id])];
+    _byId = {for (final e in _all) e.id: e};
+    _retired = Set.unmodifiable(retired);
+  }
+
+  /// Înapoi la catalogul din cod (teste).
+  static void resetCorrections() => applyCorrections(const {});
+
+  static Exercise _correct(Exercise e, ExerciseCorrection? c) {
+    if (c == null) return e;
+    final base = e.prescription;
+    final dose = switch ((base.dose, c.dose)) {
+      (RepsDose(), final RepsDose reps) => reps,
+      (HoldDose(), final HoldDose hold) => hold,
+      _ => base.dose,
+    };
+    final sets = c.sets ?? base.sets;
+    final load = c.defaultLoadKg;
+    return e.corrected(
+      prescription: Prescription(sets, dose, perSide: base.perSide),
+      defaultLoadKg: load != null && e.load.isWeighted && load > 0 ? load : null,
+    );
+  }
+}
+
+/// O corectură de pe server pentru un exercițiu, deja validată. `null` = valoarea din cod.
+class ExerciseCorrection {
+  const ExerciseCorrection({this.defaultLoadKg, this.sets, this.dose});
+
+  final double? defaultLoadKg;
+  final int? sets;
+  final Dose? dose;
+
+  bool get isEmpty => defaultLoadKg == null && sets == null && dose == null;
 }

@@ -6,6 +6,7 @@ import '../core/theme/theme.dart';
 import '../features/account/presentation/pending_confirmation.dart';
 import '../features/app_update/presentation/app_update_gate.dart';
 import '../features/calendar/presentation/calendar_controller.dart';
+import '../features/catalog/presentation/catalog_providers.dart';
 import '../features/photos/presentation/photo_reminder_sync.dart';
 import '../features/sync/presentation/account_binding.dart';
 import '../features/sync/presentation/health_sync_controller.dart';
@@ -29,6 +30,8 @@ class FormaApp extends ConsumerWidget {
     ref.watch(accountBindingWatchProvider);
     ref.watch(pendingConfirmationWatchProvider);
     ref.watch(healthAutoSyncProvider);
+    // Catalogul nou de pe server, pentru pornirea următoare.
+    ref.watch(catalogRefreshProvider);
     // Linkurile din emailurile contului (parolă uitată, linkuri expirate).
     ref.watch(accountLinkNavigationProvider);
     return MaterialApp.router(

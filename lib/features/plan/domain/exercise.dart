@@ -102,14 +102,10 @@ class Prescription {
   /// „Slăbesc” și „Mă tonifiez”: +2 repetări. „Sănătate”: cel mult 2 serii.
   Prescription forGoal(Goal goal) => switch (goal) {
     Goal.strength => this,
-    Goal.loseFat || Goal.tone => Prescription(
-      sets,
-      switch (dose) {
-        RepsDose(:final reps) => RepsDose(reps + 2),
-        HoldDose() => dose,
-      },
-      perSide: perSide,
-    ),
+    Goal.loseFat || Goal.tone => Prescription(sets, switch (dose) {
+      RepsDose(:final reps) => RepsDose(reps + 2),
+      HoldDose() => dose,
+    }, perSide: perSide),
     Goal.health => Prescription(sets > 2 ? 2 : sets, dose, perSide: perSide),
   };
 
@@ -178,8 +174,21 @@ class Exercise {
 
   final Tempo tempo;
 
-  bool isAvailableWith(Set<EquipmentType> equipment) =>
-      requires.every((group) => group.any(equipment.contains));
+  /// Același exercițiu, cu o corectură de pe server (vezi `ExerciseCatalog.applyCorrections`).
+  Exercise corrected({double? defaultLoadKg, Prescription? prescription}) => Exercise(
+    id: id,
+    requires: requires,
+    gear: gear,
+    load: load,
+    prescription: prescription ?? this.prescription,
+    primaryMuscles: primaryMuscles,
+    secondaryMuscles: secondaryMuscles,
+    stresses: stresses,
+    defaultLoadKg: defaultLoadKg ?? this.defaultLoadKg,
+    tempo: tempo,
+  );
+
+  bool isAvailableWith(Set<EquipmentType> equipment) => requires.every((group) => group.any(equipment.contains));
 
   bool stressesAny(Set<BodyArea> areas) => stresses.any(areas.contains);
 

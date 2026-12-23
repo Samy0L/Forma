@@ -7,6 +7,8 @@ import 'package:path_provider/path_provider.dart';
 import '../core/storage/json_document_store.dart';
 import '../features/account/data/pending_confirmation_repository.dart';
 import '../features/calendar/data/calendar_store_codec.dart';
+import '../features/catalog/data/catalog_repository.dart';
+import '../features/catalog/presentation/catalog_providers.dart';
 import '../features/calendar/data/calendar_store_repository.dart';
 import '../features/calendar/presentation/calendar_controller.dart';
 import '../features/community/data/community_settings_codec.dart';
@@ -20,6 +22,7 @@ import '../features/plan/data/plan_repository.dart';
 import '../features/plan/data/saved_plan_codec.dart';
 import '../features/plan/data/schedule_changes_codec.dart';
 import '../features/plan/data/schedule_changes_repository.dart';
+import '../features/plan/domain/exercise_catalog.dart';
 import '../features/plan/presentation/saved_plan_controller.dart';
 import '../features/plan/presentation/schedule_controller.dart';
 import '../features/sync/data/health_sync_owner_repository.dart';
@@ -117,6 +120,15 @@ class AppStorage {
     onIssue: (issue) => debugPrint('Forma: $issue'),
   );
 
+  /// Ultimul catalog primit de la server. Un `catalog.json` stricat nu e anunțat ca „date
+  /// pierdute”: aplicația pornește cu catalogul din cod, iar serverul îl trimite din nou.
+  late final JsonDocumentStore catalog = JsonDocumentStore(
+    directory: directory,
+    name: 'catalog',
+    schemaVersion: JsonCatalogStore.schemaVersion,
+    onIssue: (issue) => debugPrint('Forma: $issue'),
+  );
+
   /// Pozele se citesc abia când e nevoie de ele (cheia din Keychain / Keystore nu întârzie pornirea).
   late final PhotoRepository photos = EncryptedPhotoRepository(
     directory: photosDirectory,
@@ -126,6 +138,11 @@ class AppStorage {
 
   /// Citește datele salvate și întoarce ce trebuie înlocuit în `ProviderScope`.
   Future<List<Override>> load() async {
+    // Corecturile catalogului, înaintea oricărui ecran: planul se generează cu ele. Cele descărcate
+    // acum se aplică abia la pornirea următoare.
+    final catalogStore = JsonCatalogStore(catalog);
+    final corrections = await loadCorrections(catalogStore);
+    ExerciseCatalog.applyCorrections(corrections.exercises, retired: corrections.retired);
     final planRepository = JsonPlanRepository(plan);
     final historyRepository = JsonWorkoutHistoryRepository(history);
     final savedPlan = await planRepository.load();
@@ -148,6 +165,8 @@ class AppStorage {
       }
     }
     return [
+      catalogStoreProvider.overrideWithValue(catalogStore),
+      catalogCorrectionsProvider.overrideWithValue(corrections),
       planRepositoryProvider.overrideWithValue(planRepository),
       initialSavedPlanProvider.overrideWithValue(savedPlan),
       workoutHistoryRepositoryProvider.overrideWithValue(historyRepository),

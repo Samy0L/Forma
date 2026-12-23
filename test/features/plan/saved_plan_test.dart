@@ -53,9 +53,11 @@ void main() {
     });
 
     test('sexul și accentul se salvează (schema 5)', () {
-      final plan = designSavedPlan(input: designInput(sex: Sex.female, focus: TrainingFocus.upperBody));
+      final plan = designSavedPlan(
+        input: designInput(sex: Sex.female, focus: TrainingFocus.upperBody),
+      );
       final json = SavedPlanCodec.encode(plan);
-      expect(SavedPlanCodec.schemaVersion, 5);
+      expect(SavedPlanCodec.schemaVersion, greaterThanOrEqualTo(5));
       final input = json['input']! as Map<String, Object?>;
       expect((input['sex'], input['focus']), ('female', 'upperBody'));
       final decoded = SavedPlanCodec.decode(json);
@@ -66,7 +68,12 @@ void main() {
 
     test('migrarea 4 → 5: planurile vechi primesc „Prefer să nu spun” și „Echilibrat”', () {
       final json = SavedPlanCodec.encode(designSavedPlan());
-      final old = {...json, 'input': {...(json['input']! as Map<String, Object?>)}..remove('sex')..remove('focus')};
+      final old = {
+        ...json,
+        'input': {...(json['input']! as Map<String, Object?>)}
+          ..remove('sex')
+          ..remove('focus'),
+      };
       final migrated = SavedPlanCodec.migrations[4]!(old);
       final decoded = SavedPlanCodec.decode(migrated);
       expect((decoded.input.sex, decoded.input.focus), (Sex.unspecified, TrainingFocus.balanced));
@@ -165,12 +172,7 @@ void main() {
     tearDown(() => dir.delete(recursive: true));
 
     JsonPlanRepository repository() => JsonPlanRepository(
-      JsonDocumentStore(
-        directory: dir,
-        name: 'plan',
-        schemaVersion: SavedPlanCodec.schemaVersion,
-        onIssue: issues.add,
-      ),
+      JsonDocumentStore(directory: dir, name: 'plan', schemaVersion: SavedPlanCodec.schemaVersion, onIssue: issues.add),
     );
 
     test('salvează, citește și șterge planul', () async {

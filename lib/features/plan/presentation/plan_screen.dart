@@ -17,6 +17,7 @@ import '../../photos/presentation/photo_providers.dart';
 import '../../photos/presentation/reminder_widgets.dart';
 import '../../today/presentation/session_options_sheet.dart';
 import '../domain/exercise.dart';
+import '../domain/exercise_catalog.dart';
 import '../domain/saved_plan.dart';
 import '../domain/week_schedule.dart';
 import '../domain/weekday.dart';
@@ -76,6 +77,8 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             startedOn: dateOnly(now),
             photoReminder: answers.photoReminder,
             photosLocalOnly: answers.photosLocalOnly,
+            // Aceeași listă cu care s-a generat planul afișat.
+            retired: ExerciseCatalog.retired,
           ),
         );
     if (answers.photoReminder) await _askForNotifications();
@@ -137,9 +140,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             semanticLabel: l10n.planDaysLabel,
             selectedIndex: day,
             onSelected: (i) => setState(() => _day = i),
-            tabs: [
-              for (final s in sessions) DayTab(title: s.day.label(l10n), subtitle: s.schedule.label(l10n)),
-            ],
+            tabs: [for (final s in sessions) DayTab(title: s.day.label(l10n), subtitle: s.schedule.label(l10n))],
           ),
           if (!_onboarding) _WeekChange(day: sessions[day].day),
           const SizedBox(height: AppSpacing.s12),
@@ -208,7 +209,9 @@ class _PlanHero extends StatelessWidget {
           const SizedBox(height: AppSpacing.s14),
           Container(
             padding: const EdgeInsets.only(top: AppSpacing.s12),
-            decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.darkLineMid))),
+            decoration: const BoxDecoration(
+              border: Border(top: BorderSide(color: AppColors.darkLineMid)),
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

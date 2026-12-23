@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/features/plan/data/saved_plan_codec.dart';
 import 'package:forma/app/app_storage.dart';
 import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/router.dart';
@@ -150,7 +151,7 @@ void main() {
     expect(c.read(initialDataLossProvider), isFalse);
   });
 
-  test('un plan din schema 3 primește 4 săptămâni și ziua de start; la salvare e rescris în schema 5', () async {
+  test('un plan din schema 3 primește 4 săptămâni și ziua de start; la salvare e rescris în schema curentă', () async {
     final file = File('${dir.path}${Platform.pathSeparator}plan.json');
     await file.writeAsString(
       '{"schemaVersion": 3, "data": {"input": {"goal": "strength", "level": "some", "sessionLength": "min45", '
@@ -168,7 +169,7 @@ void main() {
 
     await c.read(savedPlanProvider.notifier).setPhotoSettings(photoInterval: PhotoInterval.twoWeeks);
     final raw = jsonDecode(await file.readAsString()) as Map<String, Object?>;
-    expect(raw['schemaVersion'], 5);
+    expect(raw['schemaVersion'], SavedPlanCodec.schemaVersion);
     final data = raw['data']! as Map<String, Object?>;
     expect(((data['input']! as Map)['sex'], (data['input']! as Map)['focus']), ('unspecified', 'balanced'));
     expect((data['photoInterval'], data['photoDay'], data['photoReminder']), ('twoWeeks', 'thursday', false));

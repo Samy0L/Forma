@@ -406,7 +406,7 @@ abstract final class ExtraWorkoutPlanner {
   }
 
   static bool _fits(Exercise e, PlanInput input) =>
-      e.isAvailableWith(input.equipment) && !e.stressesAny(input.injuries);
+      !ExerciseCatalog.retired.contains(e.id) && e.isAvailableWith(input.equipment) && !e.stressesAny(input.injuries);
 
   /// Prima variantă potrivită din fiecare loc, până la [count] exerciții:
   /// - posibilă cu echipamentul și fără zonele cu durere;

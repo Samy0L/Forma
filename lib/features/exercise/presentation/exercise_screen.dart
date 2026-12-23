@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../catalog/presentation/catalog_providers.dart';
 import '../../../app/router.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/time/clock.dart';
@@ -166,7 +167,7 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
   }
 }
 
-class _ExercisePage extends StatelessWidget {
+class _ExercisePage extends ConsumerWidget {
   const _ExercisePage({
     super.key,
     required this.planned,
@@ -183,12 +184,12 @@ class _ExercisePage extends StatelessWidget {
   final VoidCallback? onReplace;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final exercise = planned.exercise;
     final media = ExerciseMediaCatalog.of(exercise.id);
-    final guide = exercise.id.guide(l10n);
+    final guide = exercise.id.correctedGuide(l10n, ref.watch(catalogCorrectionsProvider));
     final primary = exercise.primaryMuscles.map((m) => m.label(l10n)).toList();
     final secondary = exercise.secondaryMuscles.difference(exercise.primaryMuscles).map((m) => m.label(l10n)).toList();
     final eyebrow = l10n.exerciseEyebrow(

@@ -7,7 +7,7 @@ import 'package:forma/features/plan/domain/session_templates.dart';
 import 'package:forma/features/plan/domain/split_planner.dart';
 
 void main() {
-  const catalog = ExerciseCatalog.all;
+  const catalog = ExerciseCatalog.bundled;
 
   test('fiecare id are exact un exercițiu', () {
     expect(catalog.map((e) => e.id).toSet(), ExerciseId.values.toSet());

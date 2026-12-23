@@ -3,6 +3,7 @@
 // antrenor (TODO.md, prioritate mare).
 import '../../../core/domain/muscle.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../catalog/domain/catalog_corrections.dart';
 import '../../plan/domain/exercise.dart';
 import '../domain/exercise_media.dart';
 
@@ -15,6 +16,12 @@ class ExerciseGuide {
 }
 
 extension ExerciseGuideL10n on ExerciseId {
+  /// Ghidul de pe server pentru limba aplicației, dacă a venit unul valid; altfel cel din ARB.
+  ExerciseGuide correctedGuide(AppLocalizations l, CatalogCorrections corrections) {
+    final remote = corrections.guide(this, l.localeName);
+    return remote == null ? guide(l) : ExerciseGuide(steps: remote.steps, mistake: remote.mistake);
+  }
+
   ExerciseGuide guide(AppLocalizations l) => switch (this) {
     ExerciseId.machineChestPress => ExerciseGuide(
       steps: [l.guideMachineChestPressStep1, l.guideMachineChestPressStep2, l.guideMachineChestPressStep3],
@@ -117,11 +124,19 @@ extension ExerciseGuideL10n on ExerciseId {
       mistake: l.guideLegCurlMistake,
     ),
     ExerciseId.dumbbellRomanianDeadlift => ExerciseGuide(
-      steps: [l.guideDumbbellRomanianDeadliftStep1, l.guideDumbbellRomanianDeadliftStep2, l.guideDumbbellRomanianDeadliftStep3],
+      steps: [
+        l.guideDumbbellRomanianDeadliftStep1,
+        l.guideDumbbellRomanianDeadliftStep2,
+        l.guideDumbbellRomanianDeadliftStep3,
+      ],
       mistake: l.guideDumbbellRomanianDeadliftMistake,
     ),
     ExerciseId.barbellRomanianDeadlift => ExerciseGuide(
-      steps: [l.guideBarbellRomanianDeadliftStep1, l.guideBarbellRomanianDeadliftStep2, l.guideBarbellRomanianDeadliftStep3],
+      steps: [
+        l.guideBarbellRomanianDeadliftStep1,
+        l.guideBarbellRomanianDeadliftStep2,
+        l.guideBarbellRomanianDeadliftStep3,
+      ],
       mistake: l.guideBarbellRomanianDeadliftMistake,
     ),
     ExerciseId.gluteBridge => ExerciseGuide(

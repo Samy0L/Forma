@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/widgets/widgets.dart';
+import 'package:forma/features/catalog/domain/catalog_corrections.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/plan_fixtures.dart';
@@ -66,6 +67,54 @@ void main() {
     expect(find.textContaining(' / '), findsNothing);
     expect(find.text('Începe seria'), findsNothing);
     expect(find.text('Înlocuiește'), findsNothing);
+  });
+
+  testWidgets('ghidul și schema corectate de pe server; în engleză rămâne ghidul din aplicație', (tester) async {
+    final catalog = CatalogCorrections.parse({
+      'version': 2,
+      'exercises': [
+        {
+          'id': 'dumbbell_shoulder_press',
+          'sets': 2,
+          'guide': {
+            'ro': {
+              'steps': ['Pasul unu, corectat.', 'Pasul doi.', 'Pasul trei.'],
+              'mistake': 'ții coatele prea în spate.',
+            },
+          },
+        },
+      ],
+    });
+    await pumpForma(tester, savedPlan: designSavedPlan(), route: shoulderPress, catalog: catalog);
+    expect(find.text('Pasul unu, corectat.'), findsOneWidget);
+    expect(find.text('Ține ganterele la nivelul urechilor, cu coatele sub încheieturi.'), findsNothing);
+    expect(_rich('Greșeală frecventă: ții coatele prea în spate.'), findsOneWidget);
+    expect(tester.widget<ExercisePlayer>(find.byType(ExercisePlayer)).dose, '2 × 10');
+  });
+
+  testWidgets('în engleză, fără ghid englezesc de pe server: textele din aplicație', (tester) async {
+    final catalog = CatalogCorrections.parse({
+      'version': 2,
+      'exercises': [
+        {
+          'id': 'dumbbell_shoulder_press',
+          'guide': {
+            'ro': {
+              'steps': ['Unu.', 'Doi.', 'Trei.'],
+              'mistake': 'greșeala.',
+            },
+          },
+        },
+      ],
+    });
+    await pumpForma(
+      tester,
+      savedPlan: designSavedPlan(),
+      route: shoulderPress,
+      catalog: catalog,
+      locale: AppLocales.en,
+    );
+    expect(find.text('Unu.'), findsNothing);
   });
 
   testWidgets('un exercițiu necunoscut duce la Azi', (tester) async {

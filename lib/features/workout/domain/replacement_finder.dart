@@ -49,6 +49,7 @@ abstract final class ReplacementFinder {
     final scored = <(Exercise, double)>[];
     for (final candidate in ExerciseCatalog.all) {
       if (candidate.id == current || inSession.contains(candidate.id)) continue;
+      if (ExerciseCatalog.retired.contains(candidate.id)) continue;
       if (!candidate.isAvailableWith(equipment) || candidate.stressesAny(injuries)) continue;
       if (candidate.isMobility != from.isMobility) continue;
       if (!candidate.primaryMuscles.any(from.primaryMuscles.contains)) continue;
@@ -76,9 +77,7 @@ abstract final class ReplacementFinder {
       gears.add(exercise.gear);
     }
 
-    return [
-      for (final (i, exercise) in picked.indexed) ReplacementOption(exercise: exercise, closest: i == 0),
-    ];
+    return [for (final (i, exercise) in picked.indexed) ReplacementOption(exercise: exercise, closest: i == 0)];
   }
 
   static const double _sameSlot = 4;

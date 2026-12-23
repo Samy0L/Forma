@@ -54,6 +54,9 @@ import 'package:forma/features/workout/data/workout_history_repository.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
 import 'package:forma/features/workout/presentation/workout_history_controller.dart';
 import 'package:forma/features/workout/presentation/workout_screen.dart' show restNotificationsProvider;
+import 'package:forma/features/catalog/domain/catalog_corrections.dart';
+import 'package:forma/features/catalog/presentation/catalog_providers.dart';
+import 'package:forma/features/plan/domain/exercise_catalog.dart';
 
 import 'fake_file_saver.dart';
 import 'fake_locality_atlas.dart';
@@ -363,8 +366,15 @@ Future<ProviderContainer> pumpForma(
   /// `null`: fără server, deci fără verificarea versiunii minime.
   AppRequirementsRepository? appRequirements,
   AppVersion? installedVersion,
+
+  /// Corecturile de pe server aplicate „la pornire” (și în `ExerciseCatalog`, până la finalul testului).
+  CatalogCorrections catalog = CatalogCorrections.none,
 }) async {
   final s = services ?? TestServices();
+  if (catalog != CatalogCorrections.none) {
+    ExerciseCatalog.applyCorrections(catalog.exercises, retired: catalog.retired);
+    addTearDown(ExerciseCatalog.resetCorrections);
+  }
   tester.view.physicalSize = size * pixelRatio;
   tester.view.devicePixelRatio = pixelRatio;
   addTearDown(tester.view.reset);
@@ -385,6 +395,7 @@ Future<ProviderContainer> pumpForma(
       equipmentRecognizerProvider.overrideWithValue(s.recognizer),
       keepScreenOnProvider.overrideWithValue(s.screen),
       initialSavedPlanProvider.overrideWithValue(savedPlan),
+      catalogCorrectionsProvider.overrideWithValue(catalog),
       planRepositoryProvider.overrideWithValue(planRepository ?? InMemoryPlanRepository(savedPlan)),
       initialWorkoutHistoryProvider.overrideWithValue(history ?? WorkoutHistory.empty),
       workoutHistoryRepositoryProvider.overrideWithValue(
