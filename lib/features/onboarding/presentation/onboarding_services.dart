@@ -62,6 +62,18 @@ final equipmentRecognizerProvider = FutureProvider<EquipmentRecognizer>((ref) as
   return CloudEquipmentRecognizer(gateway: gateway, prepare: ref.watch(recognitionPhotoPreparerProvider));
 });
 
+/// Foaia de acord a fost deja arătată în această pornire a aplicației. Răspunsul rămâne pe server;
+/// asta e doar plasa pentru cazul în care n-a putut fi scris (fără internet): foaia nu revine la
+/// fiecare poză.
+final recognitionConsentAskedProvider = NotifierProvider<RecognitionConsentAsked, bool>(RecognitionConsentAsked.new);
+
+class RecognitionConsentAsked extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void markAsked() => state = true;
+}
+
 /// Creează o cameră nouă pentru fiecare ecran care o folosește (o închide ecranul).
 final scanCameraFactoryProvider = Provider<ScanCamera Function()>(
   (ref) => _isPhone ? DeviceScanCamera.new : SimulatedScanCamera.new,

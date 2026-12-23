@@ -986,6 +986,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recognitionPickerEmpty => 'No machine matches. Try another word.';
 
   @override
+  String get scanPeopleHint => 'Photograph only the machine, no people.';
+
+  @override
+  String get recognitionConsentTitle => 'Cloud machine recognition';
+
+  @override
+  String get recognitionConsentLead =>
+      'To recognise the machine, Forma sends the photo to a cloud model. This consent is separate from the others.';
+
+  @override
+  String get recognitionConsentWhat =>
+      'What is sent: only the photo, downsized, without location or your name.';
+
+  @override
+  String get recognitionConsentWhere =>
+      'Where: Google Vertex AI, processed in the European Union.';
+
+  @override
+  String get recognitionConsentKept =>
+      'We don\'t keep the photo: it isn\'t saved on the Forma server and doesn\'t appear in logs.';
+
+  @override
+  String get recognitionConsentWithdraw =>
+      'Withdraw it any time in Profile › Your consents. Without it, you pick the machine from the list.';
+
+  @override
+  String get recognitionConsentDetails => 'Details in the Privacy Policy';
+
+  @override
+  String get recognitionConsentAccept => 'Accept';
+
+  @override
+  String get recognitionConsentManual => 'I\'ll pick manually';
+
+  @override
   String get equipmentTitle => 'Your equipment';
 
   @override
@@ -4216,6 +4251,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentsMarketingBody => 'New features and community challenges.';
+
+  @override
+  String get consentsRecognitionTitle => 'Cloud machine recognition';
+
+  @override
+  String get consentsRecognitionBody =>
+      'The photo of the machine, downsized and without location, is analysed by Google Vertex AI in the EU. We don\'t keep it.';
+
+  @override
+  String get consentsRecognitionWithdrawNote =>
+      'Without consent, you pick the machine from the list when scanning, and photos no longer leave your phone.';
 
   @override
   String get consentsCreate => 'Create account';

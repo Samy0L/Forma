@@ -38,6 +38,7 @@ class ConsentChoices {
     this.healthData = false,
     this.analytics = false,
     this.marketing = false,
+    this.equipmentRecognition = false,
   });
 
   /// „Termeni și confidențialitate”: obligatoriu (Termenii și Politica, împreună).
@@ -52,6 +53,10 @@ class ConsentChoices {
   /// „Noutăți prin notificări”.
   final bool marketing;
 
+  /// „Recunoaștere aparate în cloud”: se cere la prima scanare și apare doar în Profil › Acorduri,
+  /// nu la crearea contului.
+  final bool equipmentRecognition;
+
   bool get canCreateAccount => termsAndPrivacy;
 
   /// Acordurile date, în ordinea de pe server.
@@ -60,15 +65,22 @@ class ConsentChoices {
     if (healthData) ConsentKind.healthData,
     if (analytics) ConsentKind.analytics,
     if (marketing) ConsentKind.marketing,
+    if (equipmentRecognition) ConsentKind.equipmentRecognition,
   ];
 
-  ConsentChoices copyWith({bool? termsAndPrivacy, bool? healthData, bool? analytics, bool? marketing}) =>
-      ConsentChoices(
-        termsAndPrivacy: termsAndPrivacy ?? this.termsAndPrivacy,
-        healthData: healthData ?? this.healthData,
-        analytics: analytics ?? this.analytics,
-        marketing: marketing ?? this.marketing,
-      );
+  ConsentChoices copyWith({
+    bool? termsAndPrivacy,
+    bool? healthData,
+    bool? analytics,
+    bool? marketing,
+    bool? equipmentRecognition,
+  }) => ConsentChoices(
+    termsAndPrivacy: termsAndPrivacy ?? this.termsAndPrivacy,
+    healthData: healthData ?? this.healthData,
+    analytics: analytics ?? this.analytics,
+    marketing: marketing ?? this.marketing,
+    equipmentRecognition: equipmentRecognition ?? this.equipmentRecognition,
+  );
 }
 
 /// Felul unității administrative (din SIRUTA).
@@ -286,15 +298,22 @@ class ConsentState {
     healthData: isGranted(ConsentKind.healthData),
     analytics: isGranted(ConsentKind.analytics),
     marketing: isGranted(ConsentKind.marketing),
+    equipmentRecognition: isGranted(ConsentKind.equipmentRecognition),
   );
 
-  /// Câte din cele 4 acorduri din „Acordurile tale” sunt date (Termenii și Politica: unul).
+  /// Câte din cele 5 acorduri din „Acordurile tale” sunt date (Termenii și Politica: unul).
   int get activeCount {
     final c = choices;
-    return [c.termsAndPrivacy, c.healthData, c.analytics, c.marketing].where((on) => on).length;
+    return [
+      c.termsAndPrivacy,
+      c.healthData,
+      c.analytics,
+      c.marketing,
+      c.equipmentRecognition,
+    ].where((on) => on).length;
   }
 
-  static const int total = 4;
+  static const int total = 5;
 
   /// Ce s-a schimbat între [before] și [after], dintre acordurile care se pot schimba din Profil
   /// (Termenii și Politica se retrag doar ștergând contul).
@@ -302,5 +321,7 @@ class ConsentState {
     if (before.healthData != after.healthData) ConsentKind.healthData: after.healthData,
     if (before.analytics != after.analytics) ConsentKind.analytics: after.analytics,
     if (before.marketing != after.marketing) ConsentKind.marketing: after.marketing,
+    if (before.equipmentRecognition != after.equipmentRecognition)
+      ConsentKind.equipmentRecognition: after.equipmentRecognition,
   };
 }

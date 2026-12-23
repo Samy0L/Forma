@@ -12,11 +12,17 @@ import '../../../l10n/app_localizations.dart';
 import '../data/scan_camera.dart';
 import '../domain/equipment.dart';
 import '../domain/equipment_recognizer.dart';
+import '../../account/data/account_repository.dart';
+import '../../account/domain/account_models.dart';
+import '../../account/presentation/account_providers.dart';
+import '../data/cloud_equipment_recognizer.dart';
+import '../data/manual_equipment_recognizer.dart';
 import 'camera_session.dart';
 import 'manual_equipment_picker.dart';
 import 'onboarding_controller.dart';
 import 'onboarding_l10n.dart';
 import 'onboarding_services.dart';
+import 'recognition_consent_sheet.dart';
 
 /// Scanare aparate (Scanare.dc.html): camera din spate, recunoașterea prin
 /// [EquipmentRecognizer] și aparatele salvate în profilul ales.
@@ -38,6 +44,12 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
 
   _Status _status = _Status.idle;
   ManualReason _manualReason = ManualReason.failed;
+
+  /// Foaia de acord e deschisă (o a doua atingere a declanșatorului nu mai face nimic).
+  bool _askingConsent = false;
+
+  /// Acordul nu s-a putut scrie pe server: motivul afișat la poza asta în locul lui „fără acord”.
+  ManualReason? _consentFailure;
   Detection? _detected;
   List<Detection> _hints = const [];
 
@@ -58,7 +70,10 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   }
 
   Future<void> _recognize(Future<CapturedPhoto?> Function() source) async {
-    if (_status == _Status.analyzing) return;
+    if (_status == _Status.analyzing || _askingConsent) return;
+    _consentFailure = null;
+    await _askConsentIfNeeded();
+    if (!mounted) return;
     setState(() {
       _status = _Status.analyzing;
       _hints = const [];
@@ -85,7 +100,11 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
           status = _Status.unsure;
         case RecognitionManual(:final reason):
           _detected = null;
-          _manualReason = reason;
+          // Serverul nu găsește acordul (retras de pe alt telefon): acordurile se citesc din nou.
+          if (reason == ManualReason.noConsent && recognizer is CloudEquipmentRecognizer) {
+            ref.invalidate(accountConsentsProvider);
+          }
+          _manualReason = reason == ManualReason.noConsent ? (_consentFailure ?? reason) : reason;
           status = _Status.manual;
       }
     } on Exception {
@@ -98,10 +117,42 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     switch (recognition) {
       case RecognitionUnsure(:final detection):
         await _chooseUnsure(photo, detection);
-      case RecognitionManual(:final reason):
-        await _chooseManually(photo, manualReasonText(AppLocalizations.of(context), reason));
+      case RecognitionManual():
+        await _chooseManually(photo, manualReasonText(AppLocalizations.of(context), _manualReason));
       case RecognitionFound() || null:
         break;
+    }
+  }
+
+  /// La prima scanare cu cont: acordul „Recunoaștere aparate în cloud”, dacă n-a primit niciodată un
+  /// răspuns. Un refuz („Aleg manual”) sau o retragere din Profil rămân pe server, deci foaia nu
+  /// revine; acordul se poate da oricând din Profil › Acordurile tale.
+  Future<void> _askConsentIfNeeded() async {
+    final EquipmentRecognizer recognizer;
+    try {
+      recognizer = await ref.read(equipmentRecognizerProvider.future);
+    } on Object {
+      return;
+    }
+    if (recognizer is! ManualEquipmentRecognizer || recognizer.reason != ManualReason.noConsent) return;
+    final consents = ref.read(accountConsentsProvider).value;
+    final repository = ref.read(accountRepositoryProvider);
+    if (consents == null || repository == null) return;
+    if (consents.granted.containsKey(ConsentKind.equipmentRecognition)) return;
+    if (ref.read(recognitionConsentAskedProvider)) return;
+    if (!mounted) return;
+    _askingConsent = true;
+    final accepted = await showRecognitionConsentSheet(context);
+    _askingConsent = false;
+    ref.read(recognitionConsentAskedProvider.notifier).markAsked();
+    try {
+      final documents = await repository.currentDocuments();
+      await repository.recordConsents({ConsentKind.equipmentRecognition: accepted}, documents);
+      ref.invalidate(accountConsentsProvider);
+    } on AccountException catch (e) {
+      if (accepted) _consentFailure = e.failure == AccountFailure.network ? ManualReason.offline : ManualReason.failed;
+    } on Object {
+      if (accepted) _consentFailure = ManualReason.failed;
     }
   }
 
@@ -204,6 +255,15 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                                     textAlign: TextAlign.center,
                                     style: AppTypography.inter(size: 15, lineHeight: 21).withColor(AppColors.scanHint),
                                   ),
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.s4),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.pageOnboarding),
+                                child: Text(
+                                  l10n.scanPeopleHint,
+                                  textAlign: TextAlign.center,
+                                  style: AppTypography.inter(size: 13, lineHeight: 18).withColor(AppColors.onDark3),
                                 ),
                               ),
                               const SizedBox(height: AppSpacing.s2),

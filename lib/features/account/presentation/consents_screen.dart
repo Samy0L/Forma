@@ -242,6 +242,13 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
             ),
             const SizedBox(height: AppSpacing.s12),
           ],
+          if (manage && saved?.equipmentRecognition == true && !_choices.equipmentRecognition) ...[
+            Semantics(
+              liveRegion: true,
+              child: InlineNote(icon: AppIcons.alert, text: l10n.consentsRecognitionWithdrawNote),
+            ),
+            const SizedBox(height: AppSpacing.s12),
+          ],
           if (manage)
             PrimaryButton.centered(
               label: l10n.consentsManageSave,
@@ -292,6 +299,14 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
           value: _choices.marketing,
           onChanged: (value) => setState(() => _choices = _choices.copyWith(marketing: value)),
         ),
+        // Cerut la prima scanare (nu la crearea contului); aici se retrage sau se dă din nou.
+        if (manage)
+          _OptionalRow(
+            title: l10n.consentsRecognitionTitle,
+            subtitle: l10n.consentsRecognitionBody,
+            value: _choices.equipmentRecognition,
+            onChanged: (value) => setState(() => _choices = _choices.copyWith(equipmentRecognition: value)),
+          ),
       ],
     );
   }

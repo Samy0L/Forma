@@ -1733,6 +1733,66 @@ abstract class AppLocalizations {
   /// **'Niciun aparat nu se potrivește. Încearcă alt cuvânt.'**
   String get recognitionPickerEmpty;
 
+  /// No description provided for @scanPeopleHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fotografiază doar aparatul, fără oameni.'**
+  String get scanPeopleHint;
+
+  /// No description provided for @recognitionConsentTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoaștere aparate în cloud'**
+  String get recognitionConsentTitle;
+
+  /// No description provided for @recognitionConsentLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ca să recunoască aparatul, Forma trimite poza la un model din cloud. Acordul e separat de celelalte.'**
+  String get recognitionConsentLead;
+
+  /// No description provided for @recognitionConsentWhat.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce pleacă: doar poza, micșorată, fără locație și fără numele tău.'**
+  String get recognitionConsentWhat;
+
+  /// No description provided for @recognitionConsentWhere.
+  ///
+  /// In ro, this message translates to:
+  /// **'Unde: Google Vertex AI, cu procesarea în Uniunea Europeană.'**
+  String get recognitionConsentWhere;
+
+  /// No description provided for @recognitionConsentKept.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poza nu se păstrează la noi: nu se salvează pe serverul Forma și nu apare în jurnale.'**
+  String get recognitionConsentKept;
+
+  /// No description provided for @recognitionConsentWithdraw.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îl retragi oricând din Profil › Acordurile tale. Fără el, alegi aparatul din listă.'**
+  String get recognitionConsentWithdraw;
+
+  /// No description provided for @recognitionConsentDetails.
+  ///
+  /// In ro, this message translates to:
+  /// **'Detalii în Politica de confidențialitate'**
+  String get recognitionConsentDetails;
+
+  /// No description provided for @recognitionConsentAccept.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accept'**
+  String get recognitionConsentAccept;
+
+  /// No description provided for @recognitionConsentManual.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aleg manual'**
+  String get recognitionConsentManual;
+
   /// No description provided for @equipmentTitle.
   ///
   /// In ro, this message translates to:
@@ -6970,6 +7030,24 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Funcții noi și provocări din comunitate.'**
   String get consentsMarketingBody;
+
+  /// No description provided for @consentsRecognitionTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoaștere aparate în cloud'**
+  String get consentsRecognitionTitle;
+
+  /// No description provided for @consentsRecognitionBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poza aparatului, micșorată și fără locație, e analizată de Google Vertex AI, în UE. Nu se păstrează la noi.'**
+  String get consentsRecognitionBody;
+
+  /// No description provided for @consentsRecognitionWithdrawNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acord, la Scanare alegi aparatul din listă, iar pozele nu mai pleacă din telefon.'**
+  String get consentsRecognitionWithdrawNote;
 
   /// No description provided for @consentsCreate.
   ///

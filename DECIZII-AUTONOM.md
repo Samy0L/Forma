@@ -1525,6 +1525,13 @@ Pe `etapa-7`. Nimic pe `main`, pe forma-dev, în Google Cloud sau în vreo conso
   - poza pleacă doar după acord și doar pregătită pe telefon;
   - telefonul nu păstrează poza după alegere.
 
+### Decizii 7D (față de plan)
+
+- **Refuzul se scrie pe server, nu pe telefon.** „Aleg manual” înregistrează acordul ca refuzat (`granted = false`), în jurnalul de acorduri, ca orice altă alegere. Foaia apare doar cât timp tipul de acord lipsește cu totul din răspunsurile contului, deci un refuz ține pe toate telefoanele și după reinstalare. Pe lângă asta, un semn în memorie oprește a doua întrebare în aceeași pornire, dacă scrierea pe server nu reușește.
+- **Scrierea eșuată nu trimite poza.** Dacă „Accept” nu ajunge pe server (fără internet, eroare), poza nu pleacă: se deschide alegerea manuală, cu motivul potrivit.
+- **Indicația „Fotografiază doar aparatul, fără oameni.”** apare mereu pe ecranul camerei, nu doar cu acord: se aplică și la alegerea manuală, iar poza rămâne pe telefon până la alegere.
+- **Rândul din „Acordurile tale”** apare doar în Profil. La crearea contului nu se cere: acordul se cere la prima scanare, cu contextul lui.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

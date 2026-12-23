@@ -988,6 +988,42 @@ class AppLocalizationsRo extends AppLocalizations {
       'Niciun aparat nu se potrivește. Încearcă alt cuvânt.';
 
   @override
+  String get scanPeopleHint => 'Fotografiază doar aparatul, fără oameni.';
+
+  @override
+  String get recognitionConsentTitle => 'Recunoaștere aparate în cloud';
+
+  @override
+  String get recognitionConsentLead =>
+      'Ca să recunoască aparatul, Forma trimite poza la un model din cloud. Acordul e separat de celelalte.';
+
+  @override
+  String get recognitionConsentWhat =>
+      'Ce pleacă: doar poza, micșorată, fără locație și fără numele tău.';
+
+  @override
+  String get recognitionConsentWhere =>
+      'Unde: Google Vertex AI, cu procesarea în Uniunea Europeană.';
+
+  @override
+  String get recognitionConsentKept =>
+      'Poza nu se păstrează la noi: nu se salvează pe serverul Forma și nu apare în jurnale.';
+
+  @override
+  String get recognitionConsentWithdraw =>
+      'Îl retragi oricând din Profil › Acordurile tale. Fără el, alegi aparatul din listă.';
+
+  @override
+  String get recognitionConsentDetails =>
+      'Detalii în Politica de confidențialitate';
+
+  @override
+  String get recognitionConsentAccept => 'Accept';
+
+  @override
+  String get recognitionConsentManual => 'Aleg manual';
+
+  @override
   String get equipmentTitle => 'Echipamentul tău';
 
   @override
@@ -4248,6 +4284,17 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get consentsMarketingBody =>
       'Funcții noi și provocări din comunitate.';
+
+  @override
+  String get consentsRecognitionTitle => 'Recunoaștere aparate în cloud';
+
+  @override
+  String get consentsRecognitionBody =>
+      'Poza aparatului, micșorată și fără locație, e analizată de Google Vertex AI, în UE. Nu se păstrează la noi.';
+
+  @override
+  String get consentsRecognitionWithdrawNote =>
+      'Fără acord, la Scanare alegi aparatul din listă, iar pozele nu mai pleacă din telefon.';
 
   @override
   String get consentsCreate => 'Creează contul';

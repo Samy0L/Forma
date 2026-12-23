@@ -329,6 +329,7 @@ class TestServices {
     FakePhotoPicker? picker,
     EquipmentRecognizer? recognizer,
     this.realRecognizer = false,
+    this.recognitionGateway,
   }) : camera = camera ?? SimulatedScanCamera(),
        permission = permission ?? FakeCameraPermission(),
        picker = picker ?? FakePhotoPicker(),
@@ -348,6 +349,9 @@ class TestServices {
 
   /// `true`: alegerea recunoașterii din aplicație (după cont și acord), nu [recognizer].
   final bool realRecognizer;
+
+  /// Funcția `recognize-equipment` (`null`: ca fără server). Doar cu [realRecognizer].
+  final RecognitionGateway? recognitionGateway;
 }
 
 /// Pornește aplicația pe [route], pe un ecran de [size], cu animațiile reduse
@@ -450,6 +454,7 @@ Future<ProviderContainer> pumpForma(
       cameraPermissionProvider.overrideWithValue(s.permission),
       photoPickerProvider.overrideWithValue(s.picker),
       if (!s.realRecognizer) equipmentRecognizerProvider.overrideWith((ref) async => s.recognizer),
+      if (s.realRecognizer) recognitionGatewayProvider.overrideWithValue(s.recognitionGateway),
       // Un isolate nu se termină în timpul fals al testelor de widget.
       recognitionPhotoPreparerProvider.overrideWithValue(
         (bytes) async => preparePhotoSync(bytes, maxSide: CloudEquipmentRecognizer.maxSide),

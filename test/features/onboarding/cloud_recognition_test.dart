@@ -15,29 +15,10 @@ import 'package:forma/features/onboarding/domain/equipment_recognizer.dart';
 import 'package:forma/features/onboarding/presentation/onboarding_services.dart';
 
 import '../../support/fake_account_repository.dart';
+import '../../support/fake_recognition_gateway.dart';
 
-Map<String, Object?> answer(
-  String status, {
-  String? type,
-  List<String> alternatives = const [],
-  num confidence = 0.9,
-}) => {'status': status, 'type': type, 'alternatives': alternatives, 'confidence': confidence};
-
-/// Funcția de pe server, falsă: întoarce [reply] sau aruncă [failure].
-class FakeGateway implements RecognitionGateway {
-  FakeGateway({this.reply, this.failure});
-
-  Object? reply;
-  RecognitionFailure? failure;
-  final List<(Uint8List, EquipmentProfileKind)> calls = [];
-
-  @override
-  Future<Object?> recognize(Uint8List jpeg, {required EquipmentProfileKind profile}) async {
-    calls.add((jpeg, profile));
-    if (failure case final f?) throw RecognitionGatewayException(f);
-    return reply;
-  }
-}
+Map<String, Object?> answer(String status, {String? type, List<String> alternatives = const [], num confidence = 0.9}) =>
+    recognitionAnswer(status, type: type, alternatives: alternatives, confidence: confidence);
 
 void main() {
   group('CloudAnswer', () {
@@ -102,7 +83,7 @@ void main() {
     Future<Uint8List> prepare(Uint8List bytes) async => Uint8List.fromList([9, ...bytes]);
 
     test('trimite poza pregătită, cu profilul', () async {
-      final gateway = FakeGateway(reply: answer('confident', type: 'wallCable'));
+      final gateway = FakeRecognitionGateway(reply: answer('confident', type: 'wallCable'));
       final recognizer = CloudEquipmentRecognizer(gateway: gateway, prepare: prepare);
       final r = await recognizer.recognize(photo, profile: EquipmentProfileKind.home);
       expect((r as RecognitionFound).result.primary!.type, EquipmentType.wallCable);
@@ -120,7 +101,7 @@ void main() {
       };
       for (final MapEntry(key: failure, value: reason) in expected.entries) {
         final recognizer = CloudEquipmentRecognizer(
-          gateway: FakeGateway(failure: failure),
+          gateway: FakeRecognitionGateway(failure: failure),
           prepare: prepare,
         );
         final r = await recognizer.recognize(photo, profile: EquipmentProfileKind.gym);
@@ -130,7 +111,7 @@ void main() {
 
     test('un răspuns invalid sau o poză care nu se poate citi: manual, fără apel în al doilea caz', () async {
       final invalid = CloudEquipmentRecognizer(
-        gateway: FakeGateway(reply: answer('maybe')),
+        gateway: FakeRecognitionGateway(reply: answer('maybe')),
         prepare: prepare,
       );
       expect(
@@ -138,7 +119,7 @@ void main() {
         ManualReason.failed,
       );
 
-      final gateway = FakeGateway(reply: answer('none'));
+      final gateway = FakeRecognitionGateway(reply: answer('none'));
       final unreadable = CloudEquipmentRecognizer(
         gateway: gateway,
         prepare: (_) async => throw const FormatException('poză'),
@@ -168,7 +149,7 @@ void main() {
     ProviderContainer container({RecognitionGateway? gateway, bool server = true}) {
       final c = ProviderContainer(
         overrides: [
-          recognitionGatewayProvider.overrideWithValue(server ? (gateway ?? FakeGateway()) : null),
+          recognitionGatewayProvider.overrideWithValue(server ? (gateway ?? FakeRecognitionGateway()) : null),
           accountRepositoryProvider.overrideWithValue(server ? accounts : null),
         ],
       );
