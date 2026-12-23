@@ -1069,6 +1069,22 @@ Din planul Etapei 5 aprobat: 14 = catalogul de pe server și actualizarea forța
 6. **Numele fișierului urmează id-ul din cod**, scris cu `_` (`dumbbell_shoulder_press.mp4`), nu prescurtările din prompturi (`db_shoulder_press.mp4`). Lista de corespondență arată, pentru fiecare prompt, numele de fișier de urcat sau „nu e în catalog”.
 7. **Fișierul de prompturi** e acum în `d:\Proiecte personale\Prompturi animatii exercitii.md`, nu în `design/animatii/`. Nu l-am mutat. Lista de corespondență merge în `design/animatii/CLIPURI.md`.
 8. **Exercițiile din prompturi care lipsesc din catalog** (genuflexiuni cu bara, împins la piept cu bara, hiperextensii etc.) cer o versiune nouă a aplicației, deci rămân în afara pasului 14. Le trec în TODO.
+9. **Indicațiile de pe server nu se suprapun în timp** (adăugat în timpul lucrului). Apar toate în același loc, deci două vizibile deodată s-ar suprapune pe ecran. Regula e verificată pe telefon și pe server; pe telefon, un clip cu indicații suprapuse se ignoră.
+10. **Un clip care nu se poate reda** (fișier stricat) lasă locul siluetei sau manechinului, fără mesaj.
+
+### Rezumat pasul 14 (23.12.2026)
+
+**Gata, pe `etapa-5`:**
+- 14A, `c862b6e`: migrarea `20261224100000_exercise_catalog`: tabelul corecturilor (RLS, fără politici), versiunea catalogului (crește singură), `exercise_catalog(known_version)` pentru toți, bucket-ul `exercise-clips` (public, 2 MB, doar MP4, fără reguli de scriere), `private.store_links` și `app_requirements()` cu linkurile. **Rămâne locală** până la aprobarea ta.
+- 14B, `723c956`: `ExerciseKey`, `CatalogCorrections` (validare pe grupuri), `ExerciseCatalog` cu corecturile aplicate la pornire, `catalog.json`, descărcarea la pornire pentru pornirea următoare. Planul salvat (schema 6) ține lista exercițiilor scoase. Ghidul de pe server pe limbă.
+- 14C, `f716218`: `video_player`, `ClipCache` (2 MB, scriere atomică, 100 MB, cele mai vechi folosite se șterg întâi), `ClipTiming`, playerul în modul clip (bucla, repetările, faza de început, indicațiile doar ca text, sincronizare cu poziția clipului, „Reduce Motion”).
+- 14D: „Deschide magazinul” (`StoreLink`: doar https, pe magazinul platformei), clipul de probă `tool/clips/dumbbell_shoulder_press.mp4` (ffmpeg, 720×1280, 8 s, 28 KB), `tool/clips/forma_dev_test_clip.sql`, `design/animatii/CLIPURI.md`, README și TODO.
+
+**Verificat:** `flutter analyze` curat; `flutter test` verde; pgTAP: 13 fișiere, 533 de teste. Pe serverul local, 14 verificări cap-coadă: catalogul fără cont, „nimic nou” cu versiunea la zi, descărcarea publică (200, `video/mp4`, același conținut), refuzurile (fără cont nu se urcă și nu se listează nimic; nici consola nu urcă alt tip sau peste 2 MB; tabelul nu se citește direct) și linkul spre magazin. Datele de probă au fost șterse după verificare.
+
+**De aprobat:** migrarea `20261224100000_exercise_catalog` pe forma-dev (întâi `--dry-run`).
+
+**De testat pe telefon, după migrare:** clipul de probă (pașii sunt în TODO, „Clipul de probă pe telefon”).
 
 ## Întrebări
 

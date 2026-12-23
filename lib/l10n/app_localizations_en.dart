@@ -28,6 +28,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateRetry => 'Check again';
 
   @override
+  String get appUpdateOpenStore => 'Open the store';
+
+  @override
   String get actionBack => 'Back';
 
   @override

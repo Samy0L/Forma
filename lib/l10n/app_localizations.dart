@@ -125,6 +125,12 @@ abstract class AppLocalizations {
   /// **'Verifică din nou'**
   String get appUpdateRetry;
 
+  /// No description provided for @appUpdateOpenStore.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide magazinul'**
+  String get appUpdateOpenStore;
+
   /// No description provided for @actionBack.
   ///
   /// In ro, this message translates to:

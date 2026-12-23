@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/backend.dart';
+import '../../../core/device/email_app.dart';
 import '../../../core/device/installed_version.dart';
 import '../../../core/domain/app_version.dart';
 import '../../../core/theme/theme.dart';
@@ -25,19 +26,32 @@ final updatePlatformProvider = Provider<String?>(
   },
 );
 
+/// Dacă trebuie actualizată aplicația și, dacă serverul îl are, linkul spre magazin.
+class AppUpdateStatus {
+  const AppUpdateStatus({this.required = false, this.store});
+
+  static const AppUpdateStatus none = AppUpdateStatus();
+
+  final bool required;
+  final Uri? store;
+}
+
 /// Versiunea instalată e mai veche decât minimul de pe server. Fără server, fără internet sau cu
 /// o versiune necunoscută, nu blochează nimic.
-final updateRequiredProvider = FutureProvider<bool>((ref) async {
+final updateRequiredProvider = FutureProvider<AppUpdateStatus>((ref) async {
   final repository = ref.watch(appRequirementsRepositoryProvider);
   final platform = ref.watch(updatePlatformProvider);
   final installed = ref.watch(installedVersionProvider);
-  if (repository == null || platform == null || installed == null) return false;
+  if (repository == null || platform == null || installed == null) return AppUpdateStatus.none;
   try {
-    final minimum = await repository.minimumVersion(platform).timeout(const Duration(seconds: 10));
-    return AppVersion.mustUpdate(installed: installed, minimum: minimum);
+    final requirement = await repository.requirement(platform).timeout(const Duration(seconds: 10));
+    return AppUpdateStatus(
+      required: AppVersion.mustUpdate(installed: installed, minimum: requirement.minimum),
+      store: requirement.store,
+    );
   } on Object catch (error) {
     debugPrint('Forma: versiunea minimă nu s-a putut citi ($error)');
-    return false;
+    return AppUpdateStatus.none;
   }
 });
 
@@ -70,7 +84,7 @@ class _AppUpdateGateState extends ConsumerState<AppUpdateGate> {
   @override
   Widget build(BuildContext context) {
     // În timpul unei verificări noi rămâne rezultatul de dinainte.
-    final blocked = ref.watch(updateRequiredProvider).value ?? false;
+    final blocked = ref.watch(updateRequiredProvider).value?.required ?? false;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -84,8 +98,8 @@ class _AppUpdateGateState extends ConsumerState<AppUpdateGate> {
   }
 }
 
-/// „Actualizează aplicația”: fără design propriu, din componentele existente; fără linkuri spre
-/// magazine (încă nu există).
+/// „Actualizează aplicația”: fără design propriu, din componentele existente. „Deschide magazinul”
+/// apare doar când serverul are un link valid spre magazinul platformei.
 class AppUpdateScreen extends ConsumerWidget {
   const AppUpdateScreen({super.key});
 
@@ -93,12 +107,26 @@ class AppUpdateScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final installed = ref.watch(installedVersionProvider);
-    final checking = ref.watch(updateRequiredProvider).isLoading;
+    final status = ref.watch(updateRequiredProvider);
+    final checking = status.isLoading;
+    final store = status.value?.store;
     final version = installed == null ? '' : '${installed.major}.${installed.minor}.${installed.patch}';
     return ScreenLayout(
-      footer: SecondaryButton(
-        label: l10n.appUpdateRetry,
-        onPressed: checking ? null : () => ref.invalidate(updateRequiredProvider),
+      footer: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (store != null) ...[
+            PrimaryButton.centered(
+              label: l10n.appUpdateOpenStore,
+              onPressed: () => ref.read(linkOpenerProvider).open(store),
+            ),
+            const SizedBox(height: AppSpacing.s8),
+          ],
+          SecondaryButton(
+            label: l10n.appUpdateRetry,
+            onPressed: checking ? null : () => ref.invalidate(updateRequiredProvider),
+          ),
+        ],
       ),
       children: [
         ScreenTitle(title: l10n.appUpdateTitle, lead: l10n.appUpdateLead(version)),

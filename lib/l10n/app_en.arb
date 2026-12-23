@@ -5,6 +5,7 @@
   "appUpdateLead": "Version {version} is no longer supported. Install the latest version from your app store to continue.",
   "appUpdateData": "Your plan, workouts and photos stay on your phone.",
   "appUpdateRetry": "Check again",
+  "appUpdateOpenStore": "Open the store",
   "actionBack": "Back",
   "actionClose": "Close",
   "actionContinue": "Continue",

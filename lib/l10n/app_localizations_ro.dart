@@ -28,6 +28,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get appUpdateRetry => 'Verifică din nou';
 
   @override
+  String get appUpdateOpenStore => 'Deschide magazinul';
+
+  @override
   String get actionBack => 'Înapoi';
 
   @override

@@ -87,6 +87,34 @@ Pe serverul local, autentificarea în doi pași (TOTP) e pornită din `supabase/
 (`auth.mfa.totp`). Pe un proiect Supabase din cloud, verifică în Authentication → Multi-Factor
 că TOTP e activ.
 
+## Catalogul exercițiilor și clipurile
+
+Catalogul e în aplicație (`ExerciseCatalog`). Serverul poate doar **corecta** exercițiile pe care
+aplicația le cunoaște: ghidul ro/en, greutatea de start, seriile și repetările, „scos din planurile
+noi” și clipul, cu datele lui. Corecturile:
+- intră **doar prin migrări** (tabelul `public.exercise_catalog`), deci se văd în git;
+- sunt validate din nou pe telefon; ce nu e valid se ignoră și rămâne valoarea din aplicație;
+- se descarcă la pornire, chiar și fără cont, și se aplică la **pornirea următoare**;
+- nu schimbă istoricul, iar un exercițiu scos rămâne în planurile create înainte.
+
+Clipurile (MP4, cel mult 2 MB) se urcă din consola Supabase în bucket-ul `exercise-clips`, care se
+poate citi public; nimeni nu le poate urca din aplicație sau din panou. Specificațiile, exemplul de
+migrare și lista de corespondență cu prompturile sunt în `design/animatii/CLIPURI.md`. Clipul de
+probă și datele lui pentru forma-dev sunt în `tool/clips/`.
+
+Linkurile spre magazine, după publicare, din SQL Editor:
+
+```sql
+insert into private.store_links (platform, url) values
+  ('ios', 'https://apps.apple.com/ro/app/forma/id…'),
+  ('android', 'https://play.google.com/store/apps/details?id=…')
+on conflict (platform) do update set url = excluded.url, updated_at = now();
+```
+
+Linkul trebuie să fie `https`, pe `apps.apple.com` sau pe `play.google.com`. Altfel serverul îl
+refuză, iar telefonul îl ignoră. Butonul „Deschide magazinul” apare pe „Actualizează aplicația”
+doar când există un link valid.
+
 ## Verificări
 
 ```
