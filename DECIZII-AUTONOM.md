@@ -1067,8 +1067,8 @@ Din planul Etapei 5 aprobat: 14 = catalogul de pe server și actualizarea forța
 4. **Clipul și datele lui merg împreună.** Dacă datele de pe server nu sunt valide, nu se arată nici clipul: indicațiile din cod sunt pentru silueta sau manechinul din cod, nu ar fi sincronizate cu clipul.
 5. **Indicațiile de pe server apar doar ca text**, în stânga sus, fără linie spre corp: punctele de pe corp depind de clip și nu vin de pe server.
 6. **Numele fișierului urmează id-ul din cod**, scris cu `_` (`dumbbell_shoulder_press.mp4`), nu prescurtările din prompturi (`db_shoulder_press.mp4`). Lista de corespondență arată, pentru fiecare prompt, numele de fișier de urcat sau „nu e în catalog”.
-7. **Fișierul de prompturi** e acum în `d:\Proiecte personale\Prompturi animatii exercitii.md`, nu în `design/animatii/`. Nu l-am mutat. Lista de corespondență merge în `design/animatii/CLIPURI.md`.
-8. **Exercițiile din prompturi care lipsesc din catalog** (genuflexiuni cu bara, împins la piept cu bara, hiperextensii etc.) cer o versiune nouă a aplicației, deci rămân în afara pasului 14. Le trec în TODO.
+7. **Fișierul de prompturi** era în `d:\Proiecte personale\`; mutat în `design/animatii/` la pasul 14E. Lista de corespondență merge în `design/animatii/CLIPURI.md`.
+8. **Exercițiile din prompturi care lipsesc din catalog** (genuflexiuni cu bara, împins la piept cu bara, hiperextensii etc.) cer o versiune nouă a aplicației, deci rămân în afara pasului 14. Aplicația nu e publicată, așa că au intrat la pasul 14E.
 9. **Indicațiile de pe server nu se suprapun în timp** (adăugat în timpul lucrului). Apar toate în același loc, deci două vizibile deodată s-ar suprapune pe ecran. Regula e verificată pe telefon și pe server; pe telefon, un clip cu indicații suprapuse se ignoră.
 10. **Un clip care nu se poate reda** (fișier stricat) lasă locul siluetei sau manechinului, fără mesaj.
 
@@ -1085,6 +1085,22 @@ Din planul Etapei 5 aprobat: 14 = catalogul de pe server și actualizarea forța
 **De aprobat:** migrarea `20261224100000_exercise_catalog` pe forma-dev (întâi `--dry-run`).
 
 **De testat pe telefon, după migrare:** clipul de probă (pașii sunt în TODO, „Clipul de probă pe telefon”).
+
+## Pas 14E (exercițiile din prompturi, 23.12.2026)
+
+Cerut: fișierul de prompturi în `design/animatii/`; exercițiile și echipamentul din prompturi în catalogul din cod; prompturi pentru exercițiile fără unul și corectarea celor 4 nepotrivite.
+
+### Decizii mici (varianta prudentă)
+
+1. **Șase tipuri noi de echipament**: `powerRack` (rack cu bară de tracțiuni), `wallCable` (scripete de perete, sus și jos), `romanChair` (bancă romană 45°), `benchLegAttachment` (atașament pentru picioare la bancă), `abWheel`, `resistanceBands`. Folosesc iconițele apropiate din design (bara, scripetele, banca, ganterele) până le desenează designul (TODO). La confirmarea unui aparat nesigur, fiecare e o familie separată: un rack nu se confundă cu o bară.
+2. **Recunoașterea simulată**: profilul „Acasă” găsește, după cele trei aparate din design, echipamentul nou, în ordinea secțiunilor din prompturi. Sala din design rămâne neschimbată.
+3. **Scripetele de perete face aproape tot ce face cel de sală** (ramat, face pull, triceps cu frânghie, flexii, tras), **dar nu împinsul și fluturările la scripete**: acolo ghidul cere mânere din ambele părți, iar scripetele de perete are o singură coloană. Pentru „Tras la scripete” (așezat), scripetele de perete ajunge (o bancă sub cablul de sus).
+4. **Genuflexiunile și împinsul la piept cu bara cer rackul** (cu brațele de siguranță). Cu bara fără rack, planul rămâne ca înainte (fără ele). Împinsul deasupra capului cu bara nu cere rack (bara se ia de pe sol, ca la ramat).
+5. **Exercițiile noi stau după variantele de dinainte** în fiecare loc din sesiuni, ca planurile existente (și cel din design) să nu se schimbe. Excepție: locul nou `glutes` (ridicări de bazin cu bara, extensii fesieri la scripete, hiperextensii, podul de fesieri), care ia locul podului de fesieri de la sfârșitul sesiunii de picioare (apare la sesiunile mai lungi; fără bară și fără scripete rămâne podul de fesieri) și apare în antrenamentul în plus pentru picioare.
+6. **Două poziții noi în player**: „pe genunchi” (pe ambii; „pe un genunchi” exista) și „atârnat” (tracțiunile).
+7. **Prescripțiile și greutățile de start** sunt prudente: bara goală (20 kg) la exercițiile mari cu bara, 10 kg la bara EZ și la atașament, 5 kg la fesieri pe parte, 15 kg la scripete. Toate, împreună cu ghidurile, intră la verificarea antrenorului (TODO, „Prioritate mare”); ghidurile sunt marcate în `app_ro.arb`.
+8. **Tempo-ul e cel implicit** (1 s efort, 2 s revenire), ca în prompturi.
+9. **Id-ul `backExtension45`** dă fișierul `back_extension_45.mp4` (cifrele rămân împreună în nume).
 
 ## Întrebări
 

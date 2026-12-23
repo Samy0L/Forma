@@ -1,7 +1,22 @@
 import '../../plan/domain/exercise.dart';
 
 /// Poziția din eyebrow-ul ecranului Exercițiu („Umeri · Gantere · în picioare”).
-enum ExercisePosition { standing, seated, lying, faceDown, plank, side, allFours, kneeling, benchSupported, bentOver }
+enum ExercisePosition {
+  standing,
+  seated,
+  lying,
+  faceDown,
+  plank,
+  side,
+  allFours,
+  kneeling,
+  benchSupported,
+  bentOver,
+
+  /// Pe ambii genunchi (tras din genunchi, abdomene la scripete, roata); [kneeling] e pe unul.
+  onKnees,
+  hanging,
+}
 
 /// De unde vine figura animată a unui exercițiu (stratul 1 al playerului, DESIGN.md §4).
 ///

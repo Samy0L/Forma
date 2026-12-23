@@ -195,6 +195,63 @@ extension ExerciseGuideL10n on ExerciseId {
       steps: [l.guideHamstringStretchStep1, l.guideHamstringStretchStep2, l.guideHamstringStretchStep3],
       mistake: l.guideHamstringStretchMistake,
     ),
+    // Pasul 14E: ghiduri de verificat de un antrenor (TODO).
+    ExerciseId.barbellBenchPress => ExerciseGuide(
+      steps: [l.guideBarbellBenchPressStep1, l.guideBarbellBenchPressStep2, l.guideBarbellBenchPressStep3],
+      mistake: l.guideBarbellBenchPressMistake,
+    ),
+    ExerciseId.barbellOverheadPress => ExerciseGuide(
+      steps: [l.guideBarbellOverheadPressStep1, l.guideBarbellOverheadPressStep2, l.guideBarbellOverheadPressStep3],
+      mistake: l.guideBarbellOverheadPressMistake,
+    ),
+    ExerciseId.cableKneelingPulldown => ExerciseGuide(
+      steps: [l.guideCableKneelingPulldownStep1, l.guideCableKneelingPulldownStep2, l.guideCableKneelingPulldownStep3],
+      mistake: l.guideCableKneelingPulldownMistake,
+    ),
+    ExerciseId.bandAssistedPullUp => ExerciseGuide(
+      steps: [l.guideBandAssistedPullUpStep1, l.guideBandAssistedPullUpStep2, l.guideBandAssistedPullUpStep3],
+      mistake: l.guideBandAssistedPullUpMistake,
+    ),
+    ExerciseId.barbellBackSquat => ExerciseGuide(
+      steps: [l.guideBarbellBackSquatStep1, l.guideBarbellBackSquatStep2, l.guideBarbellBackSquatStep3],
+      mistake: l.guideBarbellBackSquatMistake,
+    ),
+    ExerciseId.barbellHipThrust => ExerciseGuide(
+      steps: [l.guideBarbellHipThrustStep1, l.guideBarbellHipThrustStep2, l.guideBarbellHipThrustStep3],
+      mistake: l.guideBarbellHipThrustMistake,
+    ),
+    ExerciseId.backExtension45 => ExerciseGuide(
+      steps: [l.guideBackExtension45Step1, l.guideBackExtension45Step2, l.guideBackExtension45Step3],
+      mistake: l.guideBackExtension45Mistake,
+    ),
+    ExerciseId.legExtensionBench => ExerciseGuide(
+      steps: [l.guideLegExtensionBenchStep1, l.guideLegExtensionBenchStep2, l.guideLegExtensionBenchStep3],
+      mistake: l.guideLegExtensionBenchMistake,
+    ),
+    ExerciseId.legCurlBenchLying => ExerciseGuide(
+      steps: [l.guideLegCurlBenchLyingStep1, l.guideLegCurlBenchLyingStep2, l.guideLegCurlBenchLyingStep3],
+      mistake: l.guideLegCurlBenchLyingMistake,
+    ),
+    ExerciseId.cableGluteKickback => ExerciseGuide(
+      steps: [l.guideCableGluteKickbackStep1, l.guideCableGluteKickbackStep2, l.guideCableGluteKickbackStep3],
+      mistake: l.guideCableGluteKickbackMistake,
+    ),
+    ExerciseId.ezBarSkullCrusher => ExerciseGuide(
+      steps: [l.guideEzBarSkullCrusherStep1, l.guideEzBarSkullCrusherStep2, l.guideEzBarSkullCrusherStep3],
+      mistake: l.guideEzBarSkullCrusherMistake,
+    ),
+    ExerciseId.cableKneelingCrunch => ExerciseGuide(
+      steps: [l.guideCableKneelingCrunchStep1, l.guideCableKneelingCrunchStep2, l.guideCableKneelingCrunchStep3],
+      mistake: l.guideCableKneelingCrunchMistake,
+    ),
+    ExerciseId.abWheelRolloutKneeling => ExerciseGuide(
+      steps: [
+        l.guideAbWheelRolloutKneelingStep1,
+        l.guideAbWheelRolloutKneelingStep2,
+        l.guideAbWheelRolloutKneelingStep3,
+      ],
+      mistake: l.guideAbWheelRolloutKneelingMistake,
+    ),
   };
 }
 
@@ -237,6 +294,8 @@ extension ExercisePositionL10n on ExercisePosition {
     ExercisePosition.kneeling => l.positionKneeling,
     ExercisePosition.benchSupported => l.positionBenchSupported,
     ExercisePosition.bentOver => l.positionBentOver,
+    ExercisePosition.onKnees => l.positionOnKnees,
+    ExercisePosition.hanging => l.positionHanging,
   };
 }
 

@@ -128,7 +128,7 @@ void main() {
       expect(
         SavedPlanCodec.decode({
           ...json,
-          'retired': ['barbellBackSquat'],
+          'retired': ['barbellSnatch'],
         }).retired,
         isEmpty,
       );

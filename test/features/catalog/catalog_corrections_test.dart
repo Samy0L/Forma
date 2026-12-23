@@ -74,7 +74,7 @@ void main() {
 
     test('un id necunoscut se ignoră; la un id repetat rămâne primul rând', () {
       final c = _parse([
-        {'id': 'barbell_back_squat', 'sets': 2},
+        {'id': 'barbell_snatch', 'sets': 2},
         {'id': 'leg_press', 'sets': 2},
         {'id': 'leg_press', 'sets': 4},
         {'id': 42, 'sets': 4},

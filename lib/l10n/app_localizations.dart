@@ -1865,6 +1865,78 @@ abstract class AppLocalizations {
   /// **'Pentru încălzire'**
   String get equipmentBikeDetail;
 
+  /// No description provided for @equipmentPowerRack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rack cu bară de tracțiuni'**
+  String get equipmentPowerRack;
+
+  /// No description provided for @equipmentPowerRackDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cu suporturi și brațe de siguranță'**
+  String get equipmentPowerRackDetail;
+
+  /// No description provided for @equipmentWallCable.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scripete de perete'**
+  String get equipmentWallCable;
+
+  /// No description provided for @equipmentWallCableDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cablu sus și jos, discuri pe tijă'**
+  String get equipmentWallCableDetail;
+
+  /// No description provided for @equipmentRomanChair.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bancă romană 45°'**
+  String get equipmentRomanChair;
+
+  /// No description provided for @equipmentRomanChairDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru hiperextensii'**
+  String get equipmentRomanChairDetail;
+
+  /// No description provided for @equipmentLegAttachment.
+  ///
+  /// In ro, this message translates to:
+  /// **'Atașament picioare la bancă'**
+  String get equipmentLegAttachment;
+
+  /// No description provided for @equipmentLegAttachmentDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii și flexii, discuri pe tijă'**
+  String get equipmentLegAttachmentDetail;
+
+  /// No description provided for @equipmentAbWheel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Roată pentru abdomen'**
+  String get equipmentAbWheel;
+
+  /// No description provided for @equipmentAbWheelDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru abdomen'**
+  String get equipmentAbWheelDetail;
+
+  /// No description provided for @equipmentBands.
+  ///
+  /// In ro, this message translates to:
+  /// **'Benzi elastice'**
+  String get equipmentBands;
+
+  /// No description provided for @equipmentBandsDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru tracțiuni asistate'**
+  String get equipmentBandsDetail;
+
   /// No description provided for @strengthTitle.
   ///
   /// In ro, this message translates to:
@@ -2416,6 +2488,84 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Întindere coapsă spate'**
   String get exerciseHamstringStretch;
+
+  /// No description provided for @exerciseBarbellBenchPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins la piept cu bara'**
+  String get exerciseBarbellBenchPress;
+
+  /// No description provided for @exerciseBarbellOverheadPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins deasupra capului cu bara'**
+  String get exerciseBarbellOverheadPress;
+
+  /// No description provided for @exerciseCableKneelingPulldown.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tras la scripete din genunchi'**
+  String get exerciseCableKneelingPulldown;
+
+  /// No description provided for @exerciseBandAssistedPullUp.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tracțiuni asistate cu bandă'**
+  String get exerciseBandAssistedPullUp;
+
+  /// No description provided for @exerciseBarbellBackSquat.
+  ///
+  /// In ro, this message translates to:
+  /// **'Genuflexiuni cu bara'**
+  String get exerciseBarbellBackSquat;
+
+  /// No description provided for @exerciseBarbellHipThrust.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări de bazin cu bara'**
+  String get exerciseBarbellHipThrust;
+
+  /// No description provided for @exerciseBackExtension45.
+  ///
+  /// In ro, this message translates to:
+  /// **'Hiperextensii la 45°'**
+  String get exerciseBackExtension45;
+
+  /// No description provided for @exerciseLegExtensionBench.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii picioare la bancă'**
+  String get exerciseLegExtensionBench;
+
+  /// No description provided for @exerciseLegCurlBenchLying.
+  ///
+  /// In ro, this message translates to:
+  /// **'Flexii picioare culcat, la bancă'**
+  String get exerciseLegCurlBenchLying;
+
+  /// No description provided for @exerciseCableGluteKickback.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii fesieri la scripete'**
+  String get exerciseCableGluteKickback;
+
+  /// No description provided for @exerciseEzBarSkullCrusher.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii triceps culcat cu bara EZ'**
+  String get exerciseEzBarSkullCrusher;
+
+  /// No description provided for @exerciseCableKneelingCrunch.
+  ///
+  /// In ro, this message translates to:
+  /// **'Abdomene la scripete, din genunchi'**
+  String get exerciseCableKneelingCrunch;
+
+  /// No description provided for @exerciseAbWheelRolloutKneeling.
+  ///
+  /// In ro, this message translates to:
+  /// **'Roata pentru abdomen, din genunchi'**
+  String get exerciseAbWheelRolloutKneeling;
 
   /// No description provided for @captureTimerShort.
   ///
@@ -3004,6 +3154,18 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'aplecat'**
   String get positionBentOver;
+
+  /// No description provided for @positionOnKnees.
+  ///
+  /// In ro, this message translates to:
+  /// **'pe genunchi'**
+  String get positionOnKnees;
+
+  /// No description provided for @positionHanging.
+  ///
+  /// In ro, this message translates to:
+  /// **'atârnat'**
+  String get positionHanging;
 
   /// No description provided for @muscleShoulders.
   ///
@@ -4180,6 +4342,318 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept.'**
   String get guideHamstringStretchMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Întins pe bancă, cu ochii sub bară și tălpile pe sol, prinde bara puțin mai larg decât umerii.'**
+  String get guideBarbellBenchPressStep1;
+
+  /// No description provided for @guideBarbellBenchPressStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară bara controlat până atinge ușor pieptul, cu coatele puțin spre corp.'**
+  String get guideBarbellBenchPressStep2;
+
+  /// No description provided for @guideBarbellBenchPressStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împinge bara în sus, expirând, până la brațe întinse.'**
+  String get guideBarbellBenchPressStep3;
+
+  /// No description provided for @guideBarbellBenchPressMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'lași coatele să plece lateral, în linie cu umerii. Ține-le puțin spre corp.'**
+  String get guideBarbellBenchPressMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Ține bara pe umeri, cu mâinile puțin mai larg decât umerii și picioarele la lățimea șoldurilor.'**
+  String get guideBarbellOverheadPressStep1;
+
+  /// No description provided for @guideBarbellOverheadPressStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Strânge abdomenul și fesierii, apoi împinge bara drept în sus, ducând capul puțin înapoi.'**
+  String get guideBarbellOverheadPressStep2;
+
+  /// No description provided for @guideBarbellOverheadPressStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară bara controlat înapoi pe umeri.'**
+  String get guideBarbellOverheadPressStep3;
+
+  /// No description provided for @guideBarbellOverheadPressMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te arcuiești pe spate ca să împingi. Strânge abdomenul și fesierii.'**
+  String get guideBarbellOverheadPressMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Îngenunchează în fața scripetelui de sus și prinde mânerele cu brațele întinse.'**
+  String get guideCableKneelingPulldownStep1;
+
+  /// No description provided for @guideCableKneelingPulldownStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trage coatele în jos, spre coaste, cu pieptul sus.'**
+  String get guideCableKneelingPulldownStep2;
+
+  /// No description provided for @guideCableKneelingPulldownStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Lasă mânerele să urce controlat până la brațe întinse.'**
+  String get guideCableKneelingPulldownStep3;
+
+  /// No description provided for @guideCableKneelingPulldownMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'tragi cu tot corpul, lăsându-te pe spate. Ține trunchiul nemișcat.'**
+  String get guideCableKneelingPulldownMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Prinde banda de bară și pune un genunchi sau o talpă în ea; apucă bara puțin mai larg decât umerii.'**
+  String get guideBandAssistedPullUpStep1;
+
+  /// No description provided for @guideBandAssistedPullUpStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trage coatele în jos până ajunge bărbia deasupra barei.'**
+  String get guideBandAssistedPullUpStep2;
+
+  /// No description provided for @guideBandAssistedPullUpStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară lent până la brațe întinse.'**
+  String get guideBandAssistedPullUpStep3;
+
+  /// No description provided for @guideBandAssistedPullUpMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te balansezi ca să urci. Pornește fiecare repetare din brațe întinse, fără elan.'**
+  String get guideBandAssistedPullUpMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Așază bara pe spatele umerilor, ieși din suport și pune picioarele la lățimea umerilor.'**
+  String get guideBarbellBackSquatStep1;
+
+  /// No description provided for @guideBarbellBackSquatStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară ca și cum te-ai așeza, cu pieptul sus și genunchii în direcția vârfurilor.'**
+  String get guideBarbellBackSquatStep2;
+
+  /// No description provided for @guideBarbellBackSquatStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică-te împingând în tălpi, până ești drept.'**
+  String get guideBarbellBackSquatStep3;
+
+  /// No description provided for @guideBarbellBackSquatMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'ți se rotunjește spatele jos. Coboară doar cât rămâne spatele drept.'**
+  String get guideBarbellBackSquatMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Sprijină partea de sus a spatelui de marginea băncii, cu bara peste șolduri și tălpile pe sol.'**
+  String get guideBarbellHipThrustStep1;
+
+  /// No description provided for @guideBarbellHipThrustStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică șoldurile strângând fesierii, până corpul e drept de la umeri la genunchi.'**
+  String get guideBarbellHipThrustStep2;
+
+  /// No description provided for @guideBarbellHipThrustStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară controlat.'**
+  String get guideBarbellHipThrustStep3;
+
+  /// No description provided for @guideBarbellHipThrustMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te arcuiești din spate sus. Privește în față și ridică din fesieri.'**
+  String get guideBarbellHipThrustMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Fixează gleznele sub suport, cu marginea pernei puțin sub șolduri.'**
+  String get guideBackExtension45Step1;
+
+  /// No description provided for @guideBackExtension45Step2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară trunchiul din șolduri, cu spatele drept.'**
+  String get guideBackExtension45Step2;
+
+  /// No description provided for @guideBackExtension45Step3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică-te strângând fesierii, până corpul e în linie dreaptă.'**
+  String get guideBackExtension45Step3;
+
+  /// No description provided for @guideBackExtension45Mistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'urci peste linia corpului, arcuind spatele. Oprește-te când ești drept.'**
+  String get guideBackExtension45Mistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Stai pe bancă, cu gleznele sub rola de jos a atașamentului.'**
+  String get guideLegExtensionBenchStep1;
+
+  /// No description provided for @guideLegExtensionBenchStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Întinde picioarele până sunt drepte, cu o scurtă pauză sus.'**
+  String get guideLegExtensionBenchStep2;
+
+  /// No description provided for @guideLegExtensionBenchStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară controlat.'**
+  String get guideLegExtensionBenchStep3;
+
+  /// No description provided for @guideLegExtensionBenchMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'lași greutatea să cadă. Coboară lent, în 2 secunde.'**
+  String get guideLegExtensionBenchMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Culcă-te cu fața în jos pe bancă, cu rola deasupra călcâielor.'**
+  String get guideLegCurlBenchLyingStep1;
+
+  /// No description provided for @guideLegCurlBenchLyingStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îndoaie genunchii și adu rola spre fesieri, cu șoldurile lipite de bancă.'**
+  String get guideLegCurlBenchLyingStep2;
+
+  /// No description provided for @guideLegCurlBenchLyingStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Întinde picioarele controlat.'**
+  String get guideLegCurlBenchLyingStep3;
+
+  /// No description provided for @guideLegCurlBenchLyingMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'îți ridici șoldurile de pe bancă. Ține-le lipite și folosește o greutate mai mică.'**
+  String get guideLegCurlBenchLyingMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Prinde manșeta de gleznă la cablul de jos și ține-te de cadru cu mâinile.'**
+  String get guideCableGluteKickbackStep1;
+
+  /// No description provided for @guideCableGluteKickbackStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Du piciorul în spate strângând fesierul, cu spatele drept.'**
+  String get guideCableGluteKickbackStep2;
+
+  /// No description provided for @guideCableGluteKickbackStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Revino controlat, apoi schimbă piciorul.'**
+  String get guideCableGluteKickbackStep3;
+
+  /// No description provided for @guideCableGluteKickbackMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'arcuiești spatele ca să duci piciorul mai sus. Mișcă doar din șold.'**
+  String get guideCableGluteKickbackMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Întins pe bancă, ține bara EZ deasupra pieptului, cu brațele întinse.'**
+  String get guideEzBarSkullCrusherStep1;
+
+  /// No description provided for @guideEzBarSkullCrusherStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îndoaie doar coatele și coboară bara spre frunte.'**
+  String get guideEzBarSkullCrusherStep2;
+
+  /// No description provided for @guideEzBarSkullCrusherStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Întinde brațele la loc, cu coatele nemișcate.'**
+  String get guideEzBarSkullCrusherStep3;
+
+  /// No description provided for @guideEzBarSkullCrusherMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'lași coatele să se depărteze. Ține-le îndreptate în sus, la lățimea umerilor.'**
+  String get guideEzBarSkullCrusherMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Îngenunchează în fața scripetelui de sus și ține funia lângă cap.'**
+  String get guideCableKneelingCrunchStep1;
+
+  /// No description provided for @guideCableKneelingCrunchStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rulează trunchiul în jos, adunând coastele spre bazin.'**
+  String get guideCableKneelingCrunchStep2;
+
+  /// No description provided for @guideCableKneelingCrunchStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Revino lent, fără să lași greutatea să te tragă.'**
+  String get guideCableKneelingCrunchStep3;
+
+  /// No description provided for @guideCableKneelingCrunchMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'tragi cu brațele și te lași pe călcâie. Ține mâinile lângă cap și îndoaie doar spatele.'**
+  String get guideCableKneelingCrunchMistake;
+
+  /// Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO).
+  ///
+  /// In ro, this message translates to:
+  /// **'Îngenunchează și prinde roata sub umeri.'**
+  String get guideAbWheelRolloutKneelingStep1;
+
+  /// No description provided for @guideAbWheelRolloutKneelingStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rulează roata în față doar cât poți ține spatele drept și abdomenul strâns.'**
+  String get guideAbWheelRolloutKneelingStep2;
+
+  /// No description provided for @guideAbWheelRolloutKneelingStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Trage roata înapoi spre genunchi, din abdomen.'**
+  String get guideAbWheelRolloutKneelingStep3;
+
+  /// No description provided for @guideAbWheelRolloutKneelingMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'ți se lasă spatele jos spre sol. Mergi mai puțin în față.'**
+  String get guideAbWheelRolloutKneelingMistake;
 
   /// No description provided for @workoutClose.
   ///

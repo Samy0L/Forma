@@ -1066,6 +1066,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipmentBikeDetail => 'For the warm-up';
 
   @override
+  String get equipmentPowerRack => 'Rack with pull-up bar';
+
+  @override
+  String get equipmentPowerRackDetail => 'With J-hooks and safety arms';
+
+  @override
+  String get equipmentWallCable => 'Wall cable pulley';
+
+  @override
+  String get equipmentWallCableDetail => 'High and low cable, plate-loaded';
+
+  @override
+  String get equipmentRomanChair => '45° roman chair';
+
+  @override
+  String get equipmentRomanChairDetail => 'For back extensions';
+
+  @override
+  String get equipmentLegAttachment => 'Bench leg attachment';
+
+  @override
+  String get equipmentLegAttachmentDetail =>
+      'Extensions and curls, plate-loaded';
+
+  @override
+  String get equipmentAbWheel => 'Ab wheel';
+
+  @override
+  String get equipmentAbWheelDetail => 'For the core';
+
+  @override
+  String get equipmentBands => 'Resistance bands';
+
+  @override
+  String get equipmentBandsDetail => 'For assisted pull-ups';
+
+  @override
   String get strengthTitle => 'What do you lift now?';
 
   @override
@@ -1379,6 +1416,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exerciseHamstringStretch => 'Hamstring stretch';
+
+  @override
+  String get exerciseBarbellBenchPress => 'Barbell bench press';
+
+  @override
+  String get exerciseBarbellOverheadPress => 'Barbell overhead press';
+
+  @override
+  String get exerciseCableKneelingPulldown => 'Kneeling cable pulldown';
+
+  @override
+  String get exerciseBandAssistedPullUp => 'Band-assisted pull-up';
+
+  @override
+  String get exerciseBarbellBackSquat => 'Barbell back squat';
+
+  @override
+  String get exerciseBarbellHipThrust => 'Barbell hip thrust';
+
+  @override
+  String get exerciseBackExtension45 => '45° back extension';
+
+  @override
+  String get exerciseLegExtensionBench => 'Bench leg extension';
+
+  @override
+  String get exerciseLegCurlBenchLying => 'Lying bench leg curl';
+
+  @override
+  String get exerciseCableGluteKickback => 'Cable glute kickback';
+
+  @override
+  String get exerciseEzBarSkullCrusher => 'EZ-bar skull crusher';
+
+  @override
+  String get exerciseCableKneelingCrunch => 'Kneeling cable crunch';
+
+  @override
+  String get exerciseAbWheelRolloutKneeling => 'Kneeling ab wheel rollout';
 
   @override
   String captureTimerShort(int seconds) {
@@ -1725,6 +1801,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get positionBentOver => 'bent over';
+
+  @override
+  String get positionOnKnees => 'on your knees';
+
+  @override
+  String get positionHanging => 'hanging';
 
   @override
   String get muscleShoulders => 'shoulders (deltoids)';
@@ -2462,6 +2544,211 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideHamstringStretchMistake =>
       'you round your back to reach your toes. Lean only as far as your back stays flat.';
+
+  @override
+  String get guideBarbellBenchPressStep1 =>
+      'Lie on the bench with your eyes under the bar and your feet on the floor; grip the bar slightly wider than your shoulders.';
+
+  @override
+  String get guideBarbellBenchPressStep2 =>
+      'Lower the bar with control until it lightly touches your chest, elbows slightly tucked.';
+
+  @override
+  String get guideBarbellBenchPressStep3 =>
+      'Press the bar up as you breathe out, to straight arms.';
+
+  @override
+  String get guideBarbellBenchPressMistake =>
+      'you flare your elbows out in line with your shoulders. Keep them slightly tucked.';
+
+  @override
+  String get guideBarbellOverheadPressStep1 =>
+      'Hold the bar on your shoulders, hands slightly wider than your shoulders, feet hip-width apart.';
+
+  @override
+  String get guideBarbellOverheadPressStep2 =>
+      'Brace your core and glutes, then press the bar straight up, moving your head slightly back.';
+
+  @override
+  String get guideBarbellOverheadPressStep3 =>
+      'Lower the bar with control back to your shoulders.';
+
+  @override
+  String get guideBarbellOverheadPressMistake =>
+      'you arch your back to press. Brace your core and glutes.';
+
+  @override
+  String get guideCableKneelingPulldownStep1 =>
+      'Kneel facing the high pulley and hold the handles with straight arms.';
+
+  @override
+  String get guideCableKneelingPulldownStep2 =>
+      'Pull your elbows down toward your ribs, chest up.';
+
+  @override
+  String get guideCableKneelingPulldownStep3 =>
+      'Let the handles rise with control to straight arms.';
+
+  @override
+  String get guideCableKneelingPulldownMistake =>
+      'you pull with your whole body, leaning back. Keep your torso still.';
+
+  @override
+  String get guideBandAssistedPullUpStep1 =>
+      'Loop the band over the bar and place one knee or foot in it; grip the bar slightly wider than your shoulders.';
+
+  @override
+  String get guideBandAssistedPullUpStep2 =>
+      'Pull your elbows down until your chin is above the bar.';
+
+  @override
+  String get guideBandAssistedPullUpStep3 => 'Lower slowly to straight arms.';
+
+  @override
+  String get guideBandAssistedPullUpMistake =>
+      'you swing to get up. Start each rep from straight arms, without momentum.';
+
+  @override
+  String get guideBarbellBackSquatStep1 =>
+      'Rest the bar on your upper back, step out of the hooks and set your feet shoulder-width apart.';
+
+  @override
+  String get guideBarbellBackSquatStep2 =>
+      'Sit down and back with your chest up and your knees tracking over your toes.';
+
+  @override
+  String get guideBarbellBackSquatStep3 =>
+      'Stand up by pushing through your feet until you are upright.';
+
+  @override
+  String get guideBarbellBackSquatMistake =>
+      'your lower back rounds. Go only as deep as your back stays flat.';
+
+  @override
+  String get guideBarbellHipThrustStep1 =>
+      'Rest your upper back on the edge of the bench, with the bar across your hips and your feet on the floor.';
+
+  @override
+  String get guideBarbellHipThrustStep2 =>
+      'Lift your hips by squeezing your glutes until your body is straight from shoulders to knees.';
+
+  @override
+  String get guideBarbellHipThrustStep3 => 'Lower with control.';
+
+  @override
+  String get guideBarbellHipThrustMistake =>
+      'you arch your lower back at the top. Look forward and lift with your glutes.';
+
+  @override
+  String get guideBackExtension45Step1 =>
+      'Lock your ankles under the pads, with the edge of the cushion just below your hips.';
+
+  @override
+  String get guideBackExtension45Step2 =>
+      'Lower your torso from the hips with a flat back.';
+
+  @override
+  String get guideBackExtension45Step3 =>
+      'Rise by squeezing your glutes until your body is in a straight line.';
+
+  @override
+  String get guideBackExtension45Mistake =>
+      'you go past straight, arching your back. Stop when your body is in line.';
+
+  @override
+  String get guideLegExtensionBenchStep1 =>
+      'Sit on the bench with your ankles under the lower roller of the attachment.';
+
+  @override
+  String get guideLegExtensionBenchStep2 =>
+      'Straighten your legs, with a short pause at the top.';
+
+  @override
+  String get guideLegExtensionBenchStep3 => 'Lower with control.';
+
+  @override
+  String get guideLegExtensionBenchMistake =>
+      'you let the weight drop. Lower slowly, over 2 seconds.';
+
+  @override
+  String get guideLegCurlBenchLyingStep1 =>
+      'Lie face down on the bench with the roller just above your heels.';
+
+  @override
+  String get guideLegCurlBenchLyingStep2 =>
+      'Bend your knees and bring the roller toward your glutes, hips pressed into the bench.';
+
+  @override
+  String get guideLegCurlBenchLyingStep3 =>
+      'Straighten your legs with control.';
+
+  @override
+  String get guideLegCurlBenchLyingMistake =>
+      'you lift your hips off the bench. Keep them down and use less weight.';
+
+  @override
+  String get guideCableGluteKickbackStep1 =>
+      'Attach the ankle strap to the low cable and hold the frame with your hands.';
+
+  @override
+  String get guideCableGluteKickbackStep2 =>
+      'Push your leg back by squeezing your glute, with a flat back.';
+
+  @override
+  String get guideCableGluteKickbackStep3 =>
+      'Return with control, then switch legs.';
+
+  @override
+  String get guideCableGluteKickbackMistake =>
+      'you arch your back to lift the leg higher. Move only at the hip.';
+
+  @override
+  String get guideEzBarSkullCrusherStep1 =>
+      'Lying on the bench, hold the EZ bar over your chest with straight arms.';
+
+  @override
+  String get guideEzBarSkullCrusherStep2 =>
+      'Bend only your elbows and lower the bar toward your forehead.';
+
+  @override
+  String get guideEzBarSkullCrusherStep3 =>
+      'Straighten your arms again, elbows still.';
+
+  @override
+  String get guideEzBarSkullCrusherMistake =>
+      'you let your elbows flare out. Keep them pointing up, shoulder-width apart.';
+
+  @override
+  String get guideCableKneelingCrunchStep1 =>
+      'Kneel facing the high pulley and hold the rope beside your head.';
+
+  @override
+  String get guideCableKneelingCrunchStep2 =>
+      'Curl your torso down, bringing your ribs toward your pelvis.';
+
+  @override
+  String get guideCableKneelingCrunchStep3 =>
+      'Return slowly without letting the weight pull you up.';
+
+  @override
+  String get guideCableKneelingCrunchMistake =>
+      'you pull with your arms and sit back on your heels. Keep your hands by your head and curl only your spine.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep1 =>
+      'Kneel and hold the wheel under your shoulders.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep2 =>
+      'Roll the wheel forward only as far as you can keep your back flat and your core tight.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep3 =>
+      'Pull the wheel back toward your knees using your core.';
+
+  @override
+  String get guideAbWheelRolloutKneelingMistake =>
+      'your lower back sags toward the floor. Roll out less far.';
 
   @override
   String get workoutClose => 'Close the workout';

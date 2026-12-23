@@ -1071,6 +1071,43 @@ class AppLocalizationsRo extends AppLocalizations {
   String get equipmentBikeDetail => 'Pentru încălzire';
 
   @override
+  String get equipmentPowerRack => 'Rack cu bară de tracțiuni';
+
+  @override
+  String get equipmentPowerRackDetail => 'Cu suporturi și brațe de siguranță';
+
+  @override
+  String get equipmentWallCable => 'Scripete de perete';
+
+  @override
+  String get equipmentWallCableDetail => 'Cablu sus și jos, discuri pe tijă';
+
+  @override
+  String get equipmentRomanChair => 'Bancă romană 45°';
+
+  @override
+  String get equipmentRomanChairDetail => 'Pentru hiperextensii';
+
+  @override
+  String get equipmentLegAttachment => 'Atașament picioare la bancă';
+
+  @override
+  String get equipmentLegAttachmentDetail =>
+      'Extensii și flexii, discuri pe tijă';
+
+  @override
+  String get equipmentAbWheel => 'Roată pentru abdomen';
+
+  @override
+  String get equipmentAbWheelDetail => 'Pentru abdomen';
+
+  @override
+  String get equipmentBands => 'Benzi elastice';
+
+  @override
+  String get equipmentBandsDetail => 'Pentru tracțiuni asistate';
+
+  @override
   String get strengthTitle => 'Ce ridici acum?';
 
   @override
@@ -1386,6 +1423,47 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get exerciseHamstringStretch => 'Întindere coapsă spate';
+
+  @override
+  String get exerciseBarbellBenchPress => 'Împins la piept cu bara';
+
+  @override
+  String get exerciseBarbellOverheadPress => 'Împins deasupra capului cu bara';
+
+  @override
+  String get exerciseCableKneelingPulldown => 'Tras la scripete din genunchi';
+
+  @override
+  String get exerciseBandAssistedPullUp => 'Tracțiuni asistate cu bandă';
+
+  @override
+  String get exerciseBarbellBackSquat => 'Genuflexiuni cu bara';
+
+  @override
+  String get exerciseBarbellHipThrust => 'Ridicări de bazin cu bara';
+
+  @override
+  String get exerciseBackExtension45 => 'Hiperextensii la 45°';
+
+  @override
+  String get exerciseLegExtensionBench => 'Extensii picioare la bancă';
+
+  @override
+  String get exerciseLegCurlBenchLying => 'Flexii picioare culcat, la bancă';
+
+  @override
+  String get exerciseCableGluteKickback => 'Extensii fesieri la scripete';
+
+  @override
+  String get exerciseEzBarSkullCrusher => 'Extensii triceps culcat cu bara EZ';
+
+  @override
+  String get exerciseCableKneelingCrunch =>
+      'Abdomene la scripete, din genunchi';
+
+  @override
+  String get exerciseAbWheelRolloutKneeling =>
+      'Roata pentru abdomen, din genunchi';
 
   @override
   String captureTimerShort(int seconds) {
@@ -1734,6 +1812,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get positionBentOver => 'aplecat';
+
+  @override
+  String get positionOnKnees => 'pe genunchi';
+
+  @override
+  String get positionHanging => 'atârnat';
 
   @override
   String get muscleShoulders => 'umeri (deltoid)';
@@ -2468,6 +2552,211 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get guideHamstringStretchMistake =>
       'rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept.';
+
+  @override
+  String get guideBarbellBenchPressStep1 =>
+      'Întins pe bancă, cu ochii sub bară și tălpile pe sol, prinde bara puțin mai larg decât umerii.';
+
+  @override
+  String get guideBarbellBenchPressStep2 =>
+      'Coboară bara controlat până atinge ușor pieptul, cu coatele puțin spre corp.';
+
+  @override
+  String get guideBarbellBenchPressStep3 =>
+      'Împinge bara în sus, expirând, până la brațe întinse.';
+
+  @override
+  String get guideBarbellBenchPressMistake =>
+      'lași coatele să plece lateral, în linie cu umerii. Ține-le puțin spre corp.';
+
+  @override
+  String get guideBarbellOverheadPressStep1 =>
+      'Ține bara pe umeri, cu mâinile puțin mai larg decât umerii și picioarele la lățimea șoldurilor.';
+
+  @override
+  String get guideBarbellOverheadPressStep2 =>
+      'Strânge abdomenul și fesierii, apoi împinge bara drept în sus, ducând capul puțin înapoi.';
+
+  @override
+  String get guideBarbellOverheadPressStep3 =>
+      'Coboară bara controlat înapoi pe umeri.';
+
+  @override
+  String get guideBarbellOverheadPressMistake =>
+      'te arcuiești pe spate ca să împingi. Strânge abdomenul și fesierii.';
+
+  @override
+  String get guideCableKneelingPulldownStep1 =>
+      'Îngenunchează în fața scripetelui de sus și prinde mânerele cu brațele întinse.';
+
+  @override
+  String get guideCableKneelingPulldownStep2 =>
+      'Trage coatele în jos, spre coaste, cu pieptul sus.';
+
+  @override
+  String get guideCableKneelingPulldownStep3 =>
+      'Lasă mânerele să urce controlat până la brațe întinse.';
+
+  @override
+  String get guideCableKneelingPulldownMistake =>
+      'tragi cu tot corpul, lăsându-te pe spate. Ține trunchiul nemișcat.';
+
+  @override
+  String get guideBandAssistedPullUpStep1 =>
+      'Prinde banda de bară și pune un genunchi sau o talpă în ea; apucă bara puțin mai larg decât umerii.';
+
+  @override
+  String get guideBandAssistedPullUpStep2 =>
+      'Trage coatele în jos până ajunge bărbia deasupra barei.';
+
+  @override
+  String get guideBandAssistedPullUpStep3 =>
+      'Coboară lent până la brațe întinse.';
+
+  @override
+  String get guideBandAssistedPullUpMistake =>
+      'te balansezi ca să urci. Pornește fiecare repetare din brațe întinse, fără elan.';
+
+  @override
+  String get guideBarbellBackSquatStep1 =>
+      'Așază bara pe spatele umerilor, ieși din suport și pune picioarele la lățimea umerilor.';
+
+  @override
+  String get guideBarbellBackSquatStep2 =>
+      'Coboară ca și cum te-ai așeza, cu pieptul sus și genunchii în direcția vârfurilor.';
+
+  @override
+  String get guideBarbellBackSquatStep3 =>
+      'Ridică-te împingând în tălpi, până ești drept.';
+
+  @override
+  String get guideBarbellBackSquatMistake =>
+      'ți se rotunjește spatele jos. Coboară doar cât rămâne spatele drept.';
+
+  @override
+  String get guideBarbellHipThrustStep1 =>
+      'Sprijină partea de sus a spatelui de marginea băncii, cu bara peste șolduri și tălpile pe sol.';
+
+  @override
+  String get guideBarbellHipThrustStep2 =>
+      'Ridică șoldurile strângând fesierii, până corpul e drept de la umeri la genunchi.';
+
+  @override
+  String get guideBarbellHipThrustStep3 => 'Coboară controlat.';
+
+  @override
+  String get guideBarbellHipThrustMistake =>
+      'te arcuiești din spate sus. Privește în față și ridică din fesieri.';
+
+  @override
+  String get guideBackExtension45Step1 =>
+      'Fixează gleznele sub suport, cu marginea pernei puțin sub șolduri.';
+
+  @override
+  String get guideBackExtension45Step2 =>
+      'Coboară trunchiul din șolduri, cu spatele drept.';
+
+  @override
+  String get guideBackExtension45Step3 =>
+      'Ridică-te strângând fesierii, până corpul e în linie dreaptă.';
+
+  @override
+  String get guideBackExtension45Mistake =>
+      'urci peste linia corpului, arcuind spatele. Oprește-te când ești drept.';
+
+  @override
+  String get guideLegExtensionBenchStep1 =>
+      'Stai pe bancă, cu gleznele sub rola de jos a atașamentului.';
+
+  @override
+  String get guideLegExtensionBenchStep2 =>
+      'Întinde picioarele până sunt drepte, cu o scurtă pauză sus.';
+
+  @override
+  String get guideLegExtensionBenchStep3 => 'Coboară controlat.';
+
+  @override
+  String get guideLegExtensionBenchMistake =>
+      'lași greutatea să cadă. Coboară lent, în 2 secunde.';
+
+  @override
+  String get guideLegCurlBenchLyingStep1 =>
+      'Culcă-te cu fața în jos pe bancă, cu rola deasupra călcâielor.';
+
+  @override
+  String get guideLegCurlBenchLyingStep2 =>
+      'Îndoaie genunchii și adu rola spre fesieri, cu șoldurile lipite de bancă.';
+
+  @override
+  String get guideLegCurlBenchLyingStep3 => 'Întinde picioarele controlat.';
+
+  @override
+  String get guideLegCurlBenchLyingMistake =>
+      'îți ridici șoldurile de pe bancă. Ține-le lipite și folosește o greutate mai mică.';
+
+  @override
+  String get guideCableGluteKickbackStep1 =>
+      'Prinde manșeta de gleznă la cablul de jos și ține-te de cadru cu mâinile.';
+
+  @override
+  String get guideCableGluteKickbackStep2 =>
+      'Du piciorul în spate strângând fesierul, cu spatele drept.';
+
+  @override
+  String get guideCableGluteKickbackStep3 =>
+      'Revino controlat, apoi schimbă piciorul.';
+
+  @override
+  String get guideCableGluteKickbackMistake =>
+      'arcuiești spatele ca să duci piciorul mai sus. Mișcă doar din șold.';
+
+  @override
+  String get guideEzBarSkullCrusherStep1 =>
+      'Întins pe bancă, ține bara EZ deasupra pieptului, cu brațele întinse.';
+
+  @override
+  String get guideEzBarSkullCrusherStep2 =>
+      'Îndoaie doar coatele și coboară bara spre frunte.';
+
+  @override
+  String get guideEzBarSkullCrusherStep3 =>
+      'Întinde brațele la loc, cu coatele nemișcate.';
+
+  @override
+  String get guideEzBarSkullCrusherMistake =>
+      'lași coatele să se depărteze. Ține-le îndreptate în sus, la lățimea umerilor.';
+
+  @override
+  String get guideCableKneelingCrunchStep1 =>
+      'Îngenunchează în fața scripetelui de sus și ține funia lângă cap.';
+
+  @override
+  String get guideCableKneelingCrunchStep2 =>
+      'Rulează trunchiul în jos, adunând coastele spre bazin.';
+
+  @override
+  String get guideCableKneelingCrunchStep3 =>
+      'Revino lent, fără să lași greutatea să te tragă.';
+
+  @override
+  String get guideCableKneelingCrunchMistake =>
+      'tragi cu brațele și te lași pe călcâie. Ține mâinile lângă cap și îndoaie doar spatele.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep1 =>
+      'Îngenunchează și prinde roata sub umeri.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep2 =>
+      'Rulează roata în față doar cât poți ține spatele drept și abdomenul strâns.';
+
+  @override
+  String get guideAbWheelRolloutKneelingStep3 =>
+      'Trage roata înapoi spre genunchi, din abdomen.';
+
+  @override
+  String get guideAbWheelRolloutKneelingMistake =>
+      'ți se lasă spatele jos spre sol. Mergi mai puțin în față.';
 
   @override
   String get workoutClose => 'Închide antrenamentul';

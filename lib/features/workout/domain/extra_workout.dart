@@ -232,6 +232,7 @@ abstract final class ExtraWorkoutPlanner {
       SessionTemplates.lunge,
       SessionTemplates.hamstrings,
       SessionTemplates.quads,
+      SessionTemplates.glutes,
       SessionTemplates.calves,
     ],
     MuscleGroup.back: [SessionTemplates.horizontalPull, SessionTemplates.verticalPull, SessionTemplates.rearShoulders],

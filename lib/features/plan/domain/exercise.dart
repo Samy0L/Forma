@@ -13,10 +13,12 @@ enum ExerciseId {
   dumbbellFloorPress,
   pushUp,
   cableFly,
+  barbellBenchPress,
   // Împins vertical, umeri
   machineShoulderPress,
   dumbbellShoulderPress,
   dumbbellLateralRaise,
+  barbellOverheadPress,
   // Tras
   seatedCableRow,
   machineRow,
@@ -26,6 +28,8 @@ enum ExerciseId {
   cableFacePull,
   machineLatPulldown,
   cableLatPulldown,
+  cableKneelingPulldown,
+  bandAssistedPullUp,
   // Picioare
   legPress,
   gobletSquat,
@@ -38,16 +42,25 @@ enum ExerciseId {
   barbellRomanianDeadlift,
   gluteBridge,
   calfRaise,
+  barbellBackSquat,
+  barbellHipThrust,
+  backExtension45,
+  legExtensionBench,
+  legCurlBenchLying,
+  cableGluteKickback,
   // Brațe
   cableTricepsPushdown,
   dumbbellKickback,
   dumbbellCurl,
   cableCurl,
   barbellCurl,
+  ezBarSkullCrusher,
   // Abdomen
   plank,
   deadBug,
   sidePlank,
+  cableKneelingCrunch,
+  abWheelRolloutKneeling,
   // Mobilitate
   catCow,
   hipFlexorStretch,

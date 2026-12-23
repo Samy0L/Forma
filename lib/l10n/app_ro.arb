@@ -664,6 +664,18 @@
   "equipmentEzBar": "Bară EZ",
   "equipmentBike": "Bicicletă",
   "equipmentBikeDetail": "Pentru încălzire",
+  "equipmentPowerRack": "Rack cu bară de tracțiuni",
+  "equipmentPowerRackDetail": "Cu suporturi și brațe de siguranță",
+  "equipmentWallCable": "Scripete de perete",
+  "equipmentWallCableDetail": "Cablu sus și jos, discuri pe tijă",
+  "equipmentRomanChair": "Bancă romană 45°",
+  "equipmentRomanChairDetail": "Pentru hiperextensii",
+  "equipmentLegAttachment": "Atașament picioare la bancă",
+  "equipmentLegAttachmentDetail": "Extensii și flexii, discuri pe tijă",
+  "equipmentAbWheel": "Roată pentru abdomen",
+  "equipmentAbWheelDetail": "Pentru abdomen",
+  "equipmentBands": "Benzi elastice",
+  "equipmentBandsDetail": "Pentru tracțiuni asistate",
   "strengthTitle": "Ce ridici acum?",
   "strengthLead": "Greutatea cu care lucrezi deja și câte repetări faci cu ea. Așa nu stagnezi.",
   "strengthStart": "Pornești cu {sets} × {reps} la {load}",
@@ -824,6 +836,19 @@
   "exerciseHipFlexorStretch": "Întindere flexori șold",
   "exerciseThoracicRotation": "Rotații toracice",
   "exerciseHamstringStretch": "Întindere coapsă spate",
+  "exerciseBarbellBenchPress": "Împins la piept cu bara",
+  "exerciseBarbellOverheadPress": "Împins deasupra capului cu bara",
+  "exerciseCableKneelingPulldown": "Tras la scripete din genunchi",
+  "exerciseBandAssistedPullUp": "Tracțiuni asistate cu bandă",
+  "exerciseBarbellBackSquat": "Genuflexiuni cu bara",
+  "exerciseBarbellHipThrust": "Ridicări de bazin cu bara",
+  "exerciseBackExtension45": "Hiperextensii la 45°",
+  "exerciseLegExtensionBench": "Extensii picioare la bancă",
+  "exerciseLegCurlBenchLying": "Flexii picioare culcat, la bancă",
+  "exerciseCableGluteKickback": "Extensii fesieri la scripete",
+  "exerciseEzBarSkullCrusher": "Extensii triceps culcat cu bara EZ",
+  "exerciseCableKneelingCrunch": "Abdomene la scripete, din genunchi",
+  "exerciseAbWheelRolloutKneeling": "Roata pentru abdomen, din genunchi",
   "captureTimerShort": "{seconds} s",
   "@captureTimerShort": {
     "placeholders": {
@@ -1059,6 +1084,8 @@
   "positionKneeling": "pe un genunchi",
   "positionBenchSupported": "sprijinit pe bancă",
   "positionBentOver": "aplecat",
+  "positionOnKnees": "pe genunchi",
+  "positionHanging": "atârnat",
   "muscleShoulders": "umeri (deltoid)",
   "muscleChest": "piept",
   "muscleBiceps": "biceps",
@@ -1255,6 +1282,97 @@
   "guideHamstringStretchStep2": "Apleacă-te din șolduri spre piciorul întins, cu spatele drept.",
   "guideHamstringStretchStep3": "Menține poziția fără să forțezi, apoi schimbă piciorul.",
   "guideHamstringStretchMistake": "rotunjești spatele ca să ajungi la vârf. Apleacă-te doar cât rămâne spatele drept.",
+  "guideBarbellBenchPressStep1": "Întins pe bancă, cu ochii sub bară și tălpile pe sol, prinde bara puțin mai larg decât umerii.",
+  "@guideBarbellBenchPressStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBarbellBenchPressStep2": "Coboară bara controlat până atinge ușor pieptul, cu coatele puțin spre corp.",
+  "guideBarbellBenchPressStep3": "Împinge bara în sus, expirând, până la brațe întinse.",
+  "guideBarbellBenchPressMistake": "lași coatele să plece lateral, în linie cu umerii. Ține-le puțin spre corp.",
+  "guideBarbellOverheadPressStep1": "Ține bara pe umeri, cu mâinile puțin mai larg decât umerii și picioarele la lățimea șoldurilor.",
+  "@guideBarbellOverheadPressStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBarbellOverheadPressStep2": "Strânge abdomenul și fesierii, apoi împinge bara drept în sus, ducând capul puțin înapoi.",
+  "guideBarbellOverheadPressStep3": "Coboară bara controlat înapoi pe umeri.",
+  "guideBarbellOverheadPressMistake": "te arcuiești pe spate ca să împingi. Strânge abdomenul și fesierii.",
+  "guideCableKneelingPulldownStep1": "Îngenunchează în fața scripetelui de sus și prinde mânerele cu brațele întinse.",
+  "@guideCableKneelingPulldownStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideCableKneelingPulldownStep2": "Trage coatele în jos, spre coaste, cu pieptul sus.",
+  "guideCableKneelingPulldownStep3": "Lasă mânerele să urce controlat până la brațe întinse.",
+  "guideCableKneelingPulldownMistake": "tragi cu tot corpul, lăsându-te pe spate. Ține trunchiul nemișcat.",
+  "guideBandAssistedPullUpStep1": "Prinde banda de bară și pune un genunchi sau o talpă în ea; apucă bara puțin mai larg decât umerii.",
+  "@guideBandAssistedPullUpStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBandAssistedPullUpStep2": "Trage coatele în jos până ajunge bărbia deasupra barei.",
+  "guideBandAssistedPullUpStep3": "Coboară lent până la brațe întinse.",
+  "guideBandAssistedPullUpMistake": "te balansezi ca să urci. Pornește fiecare repetare din brațe întinse, fără elan.",
+  "guideBarbellBackSquatStep1": "Așază bara pe spatele umerilor, ieși din suport și pune picioarele la lățimea umerilor.",
+  "@guideBarbellBackSquatStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBarbellBackSquatStep2": "Coboară ca și cum te-ai așeza, cu pieptul sus și genunchii în direcția vârfurilor.",
+  "guideBarbellBackSquatStep3": "Ridică-te împingând în tălpi, până ești drept.",
+  "guideBarbellBackSquatMistake": "ți se rotunjește spatele jos. Coboară doar cât rămâne spatele drept.",
+  "guideBarbellHipThrustStep1": "Sprijină partea de sus a spatelui de marginea băncii, cu bara peste șolduri și tălpile pe sol.",
+  "@guideBarbellHipThrustStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBarbellHipThrustStep2": "Ridică șoldurile strângând fesierii, până corpul e drept de la umeri la genunchi.",
+  "guideBarbellHipThrustStep3": "Coboară controlat.",
+  "guideBarbellHipThrustMistake": "te arcuiești din spate sus. Privește în față și ridică din fesieri.",
+  "guideBackExtension45Step1": "Fixează gleznele sub suport, cu marginea pernei puțin sub șolduri.",
+  "@guideBackExtension45Step1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideBackExtension45Step2": "Coboară trunchiul din șolduri, cu spatele drept.",
+  "guideBackExtension45Step3": "Ridică-te strângând fesierii, până corpul e în linie dreaptă.",
+  "guideBackExtension45Mistake": "urci peste linia corpului, arcuind spatele. Oprește-te când ești drept.",
+  "guideLegExtensionBenchStep1": "Stai pe bancă, cu gleznele sub rola de jos a atașamentului.",
+  "@guideLegExtensionBenchStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideLegExtensionBenchStep2": "Întinde picioarele până sunt drepte, cu o scurtă pauză sus.",
+  "guideLegExtensionBenchStep3": "Coboară controlat.",
+  "guideLegExtensionBenchMistake": "lași greutatea să cadă. Coboară lent, în 2 secunde.",
+  "guideLegCurlBenchLyingStep1": "Culcă-te cu fața în jos pe bancă, cu rola deasupra călcâielor.",
+  "@guideLegCurlBenchLyingStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideLegCurlBenchLyingStep2": "Îndoaie genunchii și adu rola spre fesieri, cu șoldurile lipite de bancă.",
+  "guideLegCurlBenchLyingStep3": "Întinde picioarele controlat.",
+  "guideLegCurlBenchLyingMistake": "îți ridici șoldurile de pe bancă. Ține-le lipite și folosește o greutate mai mică.",
+  "guideCableGluteKickbackStep1": "Prinde manșeta de gleznă la cablul de jos și ține-te de cadru cu mâinile.",
+  "@guideCableGluteKickbackStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideCableGluteKickbackStep2": "Du piciorul în spate strângând fesierul, cu spatele drept.",
+  "guideCableGluteKickbackStep3": "Revino controlat, apoi schimbă piciorul.",
+  "guideCableGluteKickbackMistake": "arcuiești spatele ca să duci piciorul mai sus. Mișcă doar din șold.",
+  "guideEzBarSkullCrusherStep1": "Întins pe bancă, ține bara EZ deasupra pieptului, cu brațele întinse.",
+  "@guideEzBarSkullCrusherStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideEzBarSkullCrusherStep2": "Îndoaie doar coatele și coboară bara spre frunte.",
+  "guideEzBarSkullCrusherStep3": "Întinde brațele la loc, cu coatele nemișcate.",
+  "guideEzBarSkullCrusherMistake": "lași coatele să se depărteze. Ține-le îndreptate în sus, la lățimea umerilor.",
+  "guideCableKneelingCrunchStep1": "Îngenunchează în fața scripetelui de sus și ține funia lângă cap.",
+  "@guideCableKneelingCrunchStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideCableKneelingCrunchStep2": "Rulează trunchiul în jos, adunând coastele spre bazin.",
+  "guideCableKneelingCrunchStep3": "Revino lent, fără să lași greutatea să te tragă.",
+  "guideCableKneelingCrunchMistake": "tragi cu brațele și te lași pe călcâie. Ține mâinile lângă cap și îndoaie doar spatele.",
+  "guideAbWheelRolloutKneelingStep1": "Îngenunchează și prinde roata sub umeri.",
+  "@guideAbWheelRolloutKneelingStep1": {
+    "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
+  },
+  "guideAbWheelRolloutKneelingStep2": "Rulează roata în față doar cât poți ține spatele drept și abdomenul strâns.",
+  "guideAbWheelRolloutKneelingStep3": "Trage roata înapoi spre genunchi, din abdomen.",
+  "guideAbWheelRolloutKneelingMistake": "ți se lasă spatele jos spre sol. Mergi mai puțin în față.",
   "workoutClose": "Închide antrenamentul",
   "workoutProgress": "{session} · exercițiul {index} din {total}",
   "@workoutProgress": {

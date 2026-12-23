@@ -6,6 +6,9 @@ import 'start_weight.dart';
 
 /// Catalogul de exerciții, doar variante potrivite pentru începători.
 ///
+/// Exercițiile adăugate la pasul 14E (cele din prompturile pentru clipuri) au prescripțiile și
+/// greutățile de start propuse de noi, de verificat de un antrenor (TODO).
+///
 /// Prescripțiile sunt cele pentru „Prind forță”; cele care apar în Plan.dc.html au exact valorile
 /// de acolo (3 × 10, ramat 3 × 12, fandări 2 × 8 pe picior, plank 3 × 30 s). Greutățile implicite
 /// pentru exercițiile din Forta.dc.html sunt cele din design.
@@ -17,6 +20,10 @@ import 'start_weight.dart';
 abstract final class ExerciseCatalog {
   static const _db = EquipmentGroups.dumbbells;
   static const _cable = EquipmentGroups.cable;
+
+  /// Împinsul și fluturările la scripete cer mânere din ambele părți: scripetele de perete are o
+  /// singură coloană, deci nu ajunge.
+  static const _twoSidedCable = {EquipmentType.cableStation};
 
   static const List<Exercise> bundled = [
     // ── Împins orizontal ────────────────────────────────────────────────
@@ -57,7 +64,7 @@ abstract final class ExerciseCatalog {
     ),
     Exercise(
       id: ExerciseId.cableChestPress,
-      requires: [_cable],
+      requires: [_twoSidedCable],
       gear: EquipmentType.cableStation,
       load: LoadKind.cable,
       prescription: Prescription(3, RepsDose(10)),
@@ -90,7 +97,7 @@ abstract final class ExerciseCatalog {
     ),
     Exercise(
       id: ExerciseId.cableFly,
-      requires: [_cable],
+      requires: [_twoSidedCable],
       gear: EquipmentType.cableStation,
       load: LoadKind.cable,
       prescription: Prescription(3, RepsDose(12)),
@@ -98,6 +105,19 @@ abstract final class ExerciseCatalog {
       primaryMuscles: {Muscle.chest},
       secondaryMuscles: {Muscle.shoulders},
       stresses: {BodyArea.shoulder},
+    ),
+
+    Exercise(
+      id: ExerciseId.barbellBenchPress,
+      // Pe bancă, în rack, cu brațele de siguranță puțin sub piept.
+      requires: [EquipmentGroups.straightBar, EquipmentGroups.anyBench, EquipmentGroups.rack],
+      gear: EquipmentType.barbell,
+      load: LoadKind.barbell,
+      prescription: Prescription(3, RepsDose(8)),
+      defaultLoadKg: 20,
+      primaryMuscles: {Muscle.chest},
+      secondaryMuscles: {Muscle.shoulders, Muscle.triceps},
+      stresses: {BodyArea.shoulder, BodyArea.wrist},
     ),
 
     // ── Împins vertical, umeri ──────────────────────────────────────────
@@ -135,6 +155,18 @@ abstract final class ExerciseCatalog {
       primaryMuscles: {Muscle.shoulders},
       secondaryMuscles: {Muscle.upperBack},
       stresses: {BodyArea.shoulder},
+    ),
+
+    Exercise(
+      id: ExerciseId.barbellOverheadPress,
+      requires: [EquipmentGroups.straightBar],
+      gear: EquipmentType.barbell,
+      load: LoadKind.barbell,
+      prescription: Prescription(3, RepsDose(8)),
+      defaultLoadKg: 20,
+      primaryMuscles: {Muscle.shoulders},
+      secondaryMuscles: {Muscle.triceps, Muscle.chest, Muscle.abs},
+      stresses: {BodyArea.shoulder, BodyArea.lowerBack},
     ),
 
     // ── Tras ────────────────────────────────────────────────────────────
@@ -225,6 +257,28 @@ abstract final class ExerciseCatalog {
       primaryMuscles: {Muscle.upperBack},
       secondaryMuscles: {Muscle.biceps, Muscle.shoulders},
       stresses: {BodyArea.shoulder},
+    ),
+
+    Exercise(
+      id: ExerciseId.cableKneelingPulldown,
+      requires: [_cable],
+      gear: EquipmentType.cableStation,
+      load: LoadKind.cable,
+      prescription: Prescription(3, RepsDose(12)),
+      defaultLoadKg: 15,
+      primaryMuscles: {Muscle.upperBack},
+      secondaryMuscles: {Muscle.biceps, Muscle.shoulders},
+      stresses: {BodyArea.shoulder},
+    ),
+    Exercise(
+      id: ExerciseId.bandAssistedPullUp,
+      requires: [EquipmentGroups.rack, EquipmentGroups.bands],
+      gear: EquipmentType.powerRack,
+      load: LoadKind.bodyweight,
+      prescription: Prescription(3, RepsDose(6)),
+      primaryMuscles: {Muscle.upperBack},
+      secondaryMuscles: {Muscle.biceps, Muscle.forearms, Muscle.abs},
+      stresses: {BodyArea.shoulder, BodyArea.elbow},
     ),
 
     // ── Picioare ────────────────────────────────────────────────────────
@@ -350,6 +404,73 @@ abstract final class ExerciseCatalog {
       stresses: {BodyArea.ankle},
     ),
 
+    Exercise(
+      id: ExerciseId.barbellBackSquat,
+      // În rack, cu brațele de siguranță puțin sub adâncimea genuflexiunii.
+      requires: [EquipmentGroups.straightBar, EquipmentGroups.rack],
+      gear: EquipmentType.barbell,
+      load: LoadKind.barbell,
+      prescription: Prescription(3, RepsDose(8)),
+      defaultLoadKg: 20,
+      primaryMuscles: {Muscle.quads, Muscle.glutes},
+      secondaryMuscles: {Muscle.hamstrings, Muscle.abs, Muscle.lowerBack},
+      stresses: {BodyArea.knee, BodyArea.lowerBack, BodyArea.hip},
+    ),
+    Exercise(
+      id: ExerciseId.barbellHipThrust,
+      requires: [EquipmentGroups.straightBar, EquipmentGroups.anyBench],
+      gear: EquipmentType.barbell,
+      load: LoadKind.barbell,
+      prescription: Prescription(3, RepsDose(10)),
+      defaultLoadKg: 20,
+      primaryMuscles: {Muscle.glutes},
+      secondaryMuscles: {Muscle.hamstrings, Muscle.abs},
+      stresses: {BodyArea.hip, BodyArea.lowerBack},
+    ),
+    Exercise(
+      id: ExerciseId.backExtension45,
+      requires: [EquipmentGroups.romanChair],
+      gear: EquipmentType.romanChair,
+      load: LoadKind.bodyweight,
+      prescription: Prescription(3, RepsDose(12)),
+      primaryMuscles: {Muscle.lowerBack, Muscle.glutes},
+      secondaryMuscles: {Muscle.hamstrings},
+      stresses: {BodyArea.lowerBack},
+    ),
+    Exercise(
+      id: ExerciseId.legExtensionBench,
+      requires: [EquipmentGroups.legAttachment, EquipmentGroups.anyBench],
+      gear: EquipmentType.benchLegAttachment,
+      load: LoadKind.machine,
+      prescription: Prescription(3, RepsDose(12)),
+      defaultLoadKg: 10,
+      primaryMuscles: {Muscle.quads},
+      stresses: {BodyArea.knee},
+    ),
+    Exercise(
+      id: ExerciseId.legCurlBenchLying,
+      requires: [EquipmentGroups.legAttachment, EquipmentGroups.anyBench],
+      gear: EquipmentType.benchLegAttachment,
+      load: LoadKind.machine,
+      prescription: Prescription(3, RepsDose(12)),
+      defaultLoadKg: 10,
+      primaryMuscles: {Muscle.hamstrings},
+      secondaryMuscles: {Muscle.calves},
+      stresses: {BodyArea.knee},
+    ),
+    Exercise(
+      id: ExerciseId.cableGluteKickback,
+      // Cu manșeta pe gleznă, la cablul de jos.
+      requires: [_cable],
+      gear: EquipmentType.cableStation,
+      load: LoadKind.cable,
+      prescription: Prescription(2, RepsDose(12), perSide: true),
+      defaultLoadKg: 5,
+      primaryMuscles: {Muscle.glutes},
+      secondaryMuscles: {Muscle.hamstrings},
+      stresses: {BodyArea.hip, BodyArea.lowerBack},
+    ),
+
     // ── Brațe ───────────────────────────────────────────────────────────
     Exercise(
       id: ExerciseId.cableTricepsPushdown,
@@ -406,6 +527,17 @@ abstract final class ExerciseCatalog {
       stresses: {BodyArea.elbow, BodyArea.wrist},
     ),
 
+    Exercise(
+      id: ExerciseId.ezBarSkullCrusher,
+      requires: [EquipmentGroups.ezBar, EquipmentGroups.anyBench],
+      gear: EquipmentType.ezBar,
+      load: LoadKind.barbell,
+      prescription: Prescription(3, RepsDose(10)),
+      defaultLoadKg: 10,
+      primaryMuscles: {Muscle.triceps},
+      stresses: {BodyArea.elbow},
+    ),
+
     // ── Abdomen ─────────────────────────────────────────────────────────
     Exercise(
       id: ExerciseId.plank,
@@ -434,6 +566,27 @@ abstract final class ExerciseCatalog {
       primaryMuscles: {Muscle.abs},
       secondaryMuscles: {Muscle.shoulders, Muscle.glutes},
       stresses: {BodyArea.shoulder},
+    ),
+
+    Exercise(
+      id: ExerciseId.cableKneelingCrunch,
+      requires: [_cable],
+      gear: EquipmentType.cableStation,
+      load: LoadKind.cable,
+      prescription: Prescription(3, RepsDose(12)),
+      defaultLoadKg: 15,
+      primaryMuscles: {Muscle.abs},
+      stresses: {BodyArea.lowerBack},
+    ),
+    Exercise(
+      id: ExerciseId.abWheelRolloutKneeling,
+      requires: [EquipmentGroups.abWheel],
+      gear: EquipmentType.abWheel,
+      load: LoadKind.bodyweight,
+      prescription: Prescription(3, RepsDose(8)),
+      primaryMuscles: {Muscle.abs},
+      secondaryMuscles: {Muscle.upperBack, Muscle.shoulders},
+      stresses: {BodyArea.lowerBack, BodyArea.shoulder},
     ),
 
     // ── Mobilitate ──────────────────────────────────────────────────────

@@ -114,6 +114,12 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.dumbbells => l.equipmentDumbbells,
     EquipmentType.adjustableDumbbells => l.equipmentAdjustableDumbbells,
     EquipmentType.barbell || EquipmentType.ezBar => l.equipmentBarbell,
+    EquipmentType.powerRack => l.equipmentPowerRack,
+    EquipmentType.wallCable => l.equipmentWallCable,
+    EquipmentType.romanChair => l.equipmentRomanChair,
+    EquipmentType.benchLegAttachment => l.equipmentLegAttachment,
+    EquipmentType.abWheel => l.equipmentAbWheel,
+    EquipmentType.resistanceBands => l.equipmentBands,
     EquipmentType.exerciseBike => l.equipmentBike,
   };
 
@@ -132,6 +138,12 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.adjustableDumbbells => l.equipmentAdjustableDumbbellsDetail,
     EquipmentType.barbell => l.equipmentStraightBar,
     EquipmentType.ezBar => l.equipmentEzBar,
+    EquipmentType.powerRack => l.equipmentPowerRackDetail,
+    EquipmentType.wallCable => l.equipmentWallCableDetail,
+    EquipmentType.romanChair => l.equipmentRomanChairDetail,
+    EquipmentType.benchLegAttachment => l.equipmentLegAttachmentDetail,
+    EquipmentType.abWheel => l.equipmentAbWheelDetail,
+    EquipmentType.resistanceBands => l.equipmentBandsDetail,
     EquipmentType.exerciseBike => l.equipmentBikeDetail,
   };
 
@@ -148,11 +160,24 @@ extension EquipmentTypeL10n on EquipmentType {
     _ => detail(l),
   };
 
-  /// Aparatele cu care poate fi confundat (aceeași familie), inclusiv el însuși.
-  List<EquipmentType> get similar => [
-    for (final t in EquipmentType.values)
-      if (t.icon == icon) t,
-  ];
+  /// Aparatele cu care poate fi confundat (aceeași familie), inclusiv el însuși. Echipamentul
+  /// adăugat la pasul 14E refolosește iconițele existente, dar e o familie separată: un rack nu
+  /// se confundă cu o bară.
+  List<EquipmentType> get similar => _ownFamily.contains(this)
+      ? [this]
+      : [
+          for (final t in EquipmentType.values)
+            if (!_ownFamily.contains(t) && t.icon == icon) t,
+        ];
+
+  static const Set<EquipmentType> _ownFamily = {
+    EquipmentType.powerRack,
+    EquipmentType.wallCable,
+    EquipmentType.romanChair,
+    EquipmentType.benchLegAttachment,
+    EquipmentType.abWheel,
+    EquipmentType.resistanceBands,
+  };
 
   /// Eticheta peste cameră („Presă piept la aparat · sigur 94%”).
   String scanLabel(AppLocalizations l) =>
@@ -168,7 +193,11 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.legCurlMachine => AppIcons.legPress,
     EquipmentType.adjustableBench || EquipmentType.flatBench => AppIcons.bench,
     EquipmentType.dumbbells || EquipmentType.adjustableDumbbells => AppIcons.dumbbell,
-    EquipmentType.barbell || EquipmentType.ezBar => AppIcons.barbell,
+    EquipmentType.barbell || EquipmentType.ezBar || EquipmentType.powerRack => AppIcons.barbell,
+    EquipmentType.wallCable => AppIcons.cableMachine,
+    EquipmentType.romanChair || EquipmentType.benchLegAttachment => AppIcons.bench,
+    // Fără iconiță în design (TODO): cea a greutăților libere.
+    EquipmentType.abWheel || EquipmentType.resistanceBands => AppIcons.dumbbell,
     EquipmentType.exerciseBike => AppIcons.bike,
   };
 }
