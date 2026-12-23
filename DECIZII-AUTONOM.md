@@ -1255,7 +1255,7 @@ Reguli: lucru pe `etapa-5`, câte un commit pe sub-pas, push pe origin; nimic pe
   4. Profil: acordurile retrase (sincronizarea și telemetria se opresc), export, ștergerea contului;
   5. actualizarea obligatorie;
   6. planul flexibil: sari peste, mută, antrenament în plus;
-  7. antrenamentul ghidat complet fără internet: cu clipul din cache și fără clip (manechinul).
+  7. antrenamentul ghidat complet fără internet: cu clipul din cache și fără clip. Fără clip, ecranul Exercițiu arată silueta cu mușchii lucrați (manechinul există doar pentru împinsul de umeri).
 - **16E, testele de așezare** (320×568, text 1,3×, ro și en) pentru ecranele Etapei 5 care nu le au încă: ContNou, Acorduri, Autentificare, Parolă nouă, Profil, Date personale, Avatar și ConfirmaEmail cu linkul expirat.
 - **16F, `LANSARE.md` și TODO:** lista pentru lansare pe secțiuni, cu cine face fiecare punct; răspunsurile propuse pentru Google Play Data safety și etichetele Apple; TODO curățat (punctele de lansare mutate, cele bifate într-o secțiune „Făcute” la final); la final `flutter analyze`, `flutter test`, build APK debug și rezumatul.
 
