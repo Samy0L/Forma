@@ -1340,6 +1340,50 @@ Reguli: lucru pe `etapa-5`, câte un commit pe sub-pas, push pe origin; nimic pe
 6. **Documentele de test rămân la versiunea `test-1`:** nu sunt texte reale, iar o versiune nouă ar cere din nou acordul tuturor conturilor de test. Secțiunea nouă e marcată „DE VERIFICAT DE AVOCAT”.
 7. **Regula „Fii respectuos”** primește la final „Detalii în Termeni, la «Conținut interzis și urmări».”, iar sub reguli apare linkul „Deschide Termenii”, care deschide documentul în vigoare (doar cu server; fără documente, linkul nu apare).
 
+## Rezumat pas 6 (Etapa 6, 23.12.2026, lucru autonom)
+
+**Terminat**, pe `etapa-6` (pornită din `v0.5.0`). Fiecare sub-pas are `flutter analyze` curat, testele verzi, commit și push. **Nimic pe `main`, nimic pe forma-dev sau în vreo consolă.** Serverul local a fost pornit doar pentru 6C și pentru verificarea finală, apoi oprit.
+
+- **Planul** (`7c874f3`).
+- **6A** (`88ba038`), `LANSARE.md`, secțiunea 1:
+  - hotărârile tale (vârsta, ocolirea suspendării, ieșirea din panou, id-ul aplicației);
+  - cerințele Apple pentru Comunitate: ce aveam și ce lipsea;
+  - secțiunile 3, 7 și 8 trimit la ea.
+- **6B** (`9b45588`), „Ajutor și contact” în Profil:
+  - `FORMA_SUPPORT_EMAIL` și `FORMA_SUPPORT_URL`, verificate în `SupportContact`;
+  - „Scrie-ne” (emailul, cu subiectul) și „Pagina de suport”; dacă emailul nu se poate deschide, adresa se copiază;
+  - 9 teste.
+- **6C** (`a10f717`), blocarea care raportează:
+  - migrarea `20261225100000_block_reports`, doar local: motivul `blocked` și funcția `block_message_author`, cu drepturile utilizatorului;
+  - 30 de teste pgTAP;
+  - propoziția în confirmare;
+  - „autor blocat” în panou și în moderarea locală;
+  - `tool/e2e/community.mjs` extins.
+- **6D** (`9cfbe38`), ieșirea automată din panou:
+  - după 30 de minute, cu banda din ultimul minut și „Rămân conectat”;
+  - ecranul de intrare spune de ce;
+  - 5 teste.
+- **6E** (`a9d898d`), Termenii de test:
+  - secțiunea „Conținut interzis și urmări”, marcată pentru avocat;
+  - regula „Fii respectuos” trimite la ea, iar sub reguli apare „Deschide Termenii” (doar cu server);
+  - 2 teste.
+- **Verificarea finală:**
+  - **testul de așezare reparat:** „grupul localității” din `stage5_layout_test.dart` (320×568, ro) atingea „Schimbă localitatea” fără să deruleze întâi; regula mai lungă împinsese butonul în afara ecranului. Acum testul derulează până la buton (`tapVisible`);
+  - **acest rezumat.**
+
+**Verificări:**
+- `flutter analyze` fără probleme;
+- 1330 de teste Flutter verzi;
+- 591 de teste pgTAP (15 fișiere), după `db reset`;
+- toate cele 9 scripturi din `tool/e2e/` trec;
+- `flutter build apk --debug` reușit.
+
+**De știut:**
+1. **Pe forma-dev, „Blochează” face deocamdată doar blocarea simplă.** Funcția nu există acolo, iar aplicația cade pe blocarea simplă la `PGRST202`. Migrarea intră pe forma-dev doar cu aprobarea ta, după dry-run (în TODO).
+2. **Linkul spre Termeni deschide adresa din `legal_documents`.** Pe forma-dev, adresa e cea din `seed.sql` (`blob/etapa-5/legal/test/termeni.md`), deci arată Termenii fără secțiunea nouă până se schimbă adresa sau ramura.
+3. **Termenii de test promit „ștergerea” contului la încălcări grave.** Panoul n-are încă ștergerea unui cont de către administratori, iar nota pentru avocat spune asta.
+4. **Ieșirea automată acoperă doar panoul deschis** (după codul TOTP). Între parolă și cod, sesiunea nu are drepturi de admin.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
