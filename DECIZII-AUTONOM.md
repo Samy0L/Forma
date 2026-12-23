@@ -1101,6 +1101,24 @@ Cerut: fișierul de prompturi în `design/animatii/`; exercițiile și echipamen
 7. **Prescripțiile și greutățile de start** sunt prudente: bara goală (20 kg) la exercițiile mari cu bara, 10 kg la bara EZ și la atașament, 5 kg la fesieri pe parte, 15 kg la scripete. Toate, împreună cu ghidurile, intră la verificarea antrenorului (TODO, „Prioritate mare”); ghidurile sunt marcate în `app_ro.arb`.
 8. **Tempo-ul e cel implicit** (1 s efort, 2 s revenire), ca în prompturi.
 9. **Id-ul `backExtension45`** dă fișierul `back_extension_45.mp4` (cifrele rămân împreună în nume).
+10. **Prompturile pentru cele 4 nepotrivite**: fandarea înapoi a fost rescrisă ca fandare în față (`dumbbell_lunge`, ca ghidul din aplicație). Celelalte trei (tras din genunchi, extensii și flexii la bancă) descriu acum exact exercițiile noi (`cable_kneeling_pulldown`, `leg_extension_bench`, `leg_curl_bench_lying`), deci au rămas; variantele din aplicație (șezând, la aparat) au prompturi noi.
+11. **Prompturile noi folosesc exact textul comun al celor existente** (personajul, scena #0B0C0E, lumina mușchilor, „fără text”), generat din același șablon. Menținerile și întinderile (plank lateral, întinderile) sunt o menținere de 8 s, cu strălucire constantă în loc de „pulsează la punctul cel mai greu al repetării”; am corectat la fel și promptul existent pentru plank. Pisică–cămilă și rotațiile toracice au 2 s + 2 s, ca tempo-ul lor din aplicație.
+12. **Exercițiile pe o singură parte** se generează pe dreapta. Fișierul spunea că aplicația „poate oglindi” clipul; nu poate încă (e în TODO), așa că am corectat textul.
+13. **Pasul 4 și mesajul final din fișierul de prompturi** erau din înainte de pasul 14 (clipurile în `assets/`, plan pentru player). Acum trimit la `CLIPURI.md` (bucket-ul, migrarea cu datele clipului).
+
+### Rezumat pasul 14E (23.12.2026)
+
+**Gata, pe `etapa-5`:**
+- 14E.1, `d2203a4`: fișierul de prompturi mutat în `design/animatii/` (neschimbat); migrarea `20261224100000_exercise_catalog` bifată în TODO, cu verificarea de pe forma-dev.
+- 14E.2, `f6c798f`: 6 tipuri de echipament și 13 exerciții noi în catalogul din cod (mușchi, zone, tempo, animație, ghid ro/en marcat pentru antrenor), locurile lor în sesiuni și în antrenamentul în plus, ReplacementFinder, recunoașterea simulată acasă; 16 teste noi.
+- 14E.3: prompturi pentru toate cele 54 de exerciții (19 noi, fandarea corectată, 14 fișiere redenumite după id), `CLIPURI.md` cu tabelul 1:1, TODO.
+
+**Verificat:** `flutter analyze` curat; `flutter test` verde (1229); pgTAP nerulat: pasul 14E nu schimbă nimic în SQL. Planul din design (varianta 0) e identic; planurile cu variantă > 0 trec testele existente.
+
+**De verificat de tine:**
+1. Deciziile 1–13 de mai sus, mai ales: scripetele de perete fără împins și fluturări (3), rackul obligatoriu la genuflexiuni și împins cu bara (4), locul nou pentru fesieri la sfârșitul sesiunii de picioare (5).
+2. Pe telefon, profilul „Acasă”: scanarea găsește după bicicletă rackul, scripetele de perete, banca romană, atașamentul, roata și benzile (câte unul pe poză); planul folosește exercițiile noi.
+3. Prompturile noi (36–54) și fandarea (15), înainte să generezi clipurile.
 
 ## Întrebări
 

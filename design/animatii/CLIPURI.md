@@ -2,7 +2,7 @@
 
 Clipurile se urcă în bucket-ul Supabase Storage `exercise-clips` (citire publică). Aplicația le descarcă la nevoie și le ține în cache. Un exercițiu fără clip (sau fără internet) arată silueta sau manechinul din aplicație.
 
-Fișierul cu prompturi e în `design/animatii/Prompturi animatii exercitii.md`. Pasul 4 din el („pune-l în `assets/exercise_media/`”) nu mai e valabil: clipurile nu intră în aplicație, ci în bucket.
+Fișierul cu prompturi e în `design/animatii/Prompturi animatii exercitii.md`: un prompt pentru fiecare exercițiu din aplicație (54), cu numele fișierului egal cu id-ul exercițiului.
 
 ## Specificații
 
@@ -53,47 +53,66 @@ on conflict (exercise_id) do update set
 
 ## Corespondența cu fișierul de prompturi
 
-| Prompt | Fișierul de urcat | Observații |
-|---|---|---|
-| `barbell_back_squat` | — | nu e în catalog |
-| `barbell_bench_press` | — | nu e în catalog |
-| `barbell_bent_over_row` | `barbell_row.mp4` | |
-| `barbell_romanian_deadlift` | `barbell_romanian_deadlift.mp4` | același nume |
-| `barbell_overhead_press` | — | nu e în catalog |
-| `barbell_hip_thrust` | — | nu e în catalog |
-| `band_assisted_pull_up` | — | nu e în catalog |
-| `ez_bar_curl` | `barbell_curl.mp4` | de verificat: catalogul are „Flexii biceps cu bara” (bara dreaptă) |
-| `ez_bar_skull_crusher` | — | nu e în catalog |
-| `db_bench_press` | `dumbbell_bench_press.mp4` | |
-| `db_incline_press` | `incline_dumbbell_press.mp4` | |
-| `db_shoulder_press` | `dumbbell_shoulder_press.mp4` | |
-| `db_one_arm_row` | `one_arm_dumbbell_row.mp4` | |
-| `db_goblet_squat` | `goblet_squat.mp4` | |
-| `db_reverse_lunge` | — | nu se potrivește: `dumbbell_lunge` din aplicație e fandare în față |
-| `db_lateral_raise` | `dumbbell_lateral_raise.mp4` | |
-| `db_romanian_deadlift` | `dumbbell_romanian_deadlift.mp4` | |
-| `cable_kneeling_pulldown` | — | nu se potrivește: `cable_lat_pulldown` din aplicație e șezând |
-| `cable_triceps_pushdown` | `cable_triceps_pushdown.mp4` | același nume |
-| `cable_face_pull` | `cable_face_pull.mp4` | același nume |
-| `cable_seated_row_floor` | `seated_cable_row.mp4` | de verificat: în aplicație nu scrie unde stai (pe podea sau pe bancă) |
-| `cable_biceps_curl` | `cable_curl.mp4` | |
-| `cable_glute_kickback` | — | nu e în catalog |
-| `cable_kneeling_crunch` | — | nu e în catalog |
-| `back_extension_45` | — | nu e în catalog |
-| `leg_extension_bench` | — | nu se potrivește: `leg_extension` din aplicație e la aparat |
-| `leg_curl_bench_lying` | — | nu se potrivește: `leg_curl` din aplicație e la aparat |
-| `plank` | `plank.mp4` | același nume |
-| `dead_bug` | `dead_bug.mp4` | același nume |
-| `ab_wheel_rollout_kneeling` | — | nu e în catalog |
-| `kneeling_push_up` | `push_up.mp4` | ghidul din aplicație lasă genunchii pe sol |
-| `machine_chest_press` | `machine_chest_press.mp4` | același nume |
-| `machine_leg_press_45` | `leg_press.mp4` | |
-| `machine_seated_cable_row` | `machine_row.mp4` | |
-| `machine_lat_pulldown` | `machine_lat_pulldown.mp4` | același nume |
+De la pasul 14E, corespondența e 1:1: fiecare exercițiu din aplicație are un prompt, iar numele din „Fișier” e numele de urcat. Lista de mai jos e în ordinea din fișierul de prompturi.
 
-Exerciții din catalog fără prompt potrivit (20): `cable_chest_press`, `dumbbell_floor_press`, `cable_fly`, `machine_shoulder_press`, `prone_y_raise`, `chair_squat`, `dumbbell_lunge`, `bodyweight_lunge`, `cable_lat_pulldown`, `leg_extension`, `leg_curl`, `glute_bridge`, `calf_raise`, `dumbbell_kickback`, `dumbbell_curl`, `side_plank`, `cat_cow`, `hip_flexor_stretch`, `thoracic_rotation`, `hamstring_stretch`.
+| # | Exercițiu | Fișierul de urcat | Format | Observații |
+|---|---|---|---|---|
+| 1 | Genuflexiuni cu bara (în rack) | `barbell_back_squat.mp4` | 9:16 |  |
+| 2 | Împins la piept cu bara | `barbell_bench_press.mp4` | 16:9 |  |
+| 3 | Ramat cu bara din aplecare | `barbell_row.mp4` | 16:9 |  |
+| 4 | Îndreptări românești cu bara | `barbell_romanian_deadlift.mp4` | 9:16 |  |
+| 5 | Împins militar cu bara, în picioare | `barbell_overhead_press.mp4` | 9:16 |  |
+| 6 | Hip thrust cu bara pe bancă | `barbell_hip_thrust.mp4` | 16:9 |  |
+| 7 | Tracțiuni asistate cu bandă elastică | `band_assisted_pull_up.mp4` | 9:16 |  |
+| 8 | Flexii biceps cu bara EZ | `barbell_curl.mp4` | 9:16 | promptul e cu bara EZ, ca echipamentul exercițiului din aplicație |
+| 9 | Extensii triceps culcat cu bara EZ | `ez_bar_skull_crusher.mp4` | 16:9 |  |
+| 10 | Împins cu gantere pe bancă plată | `dumbbell_bench_press.mp4` | 16:9 |  |
+| 11 | Împins cu gantere pe bancă înclinată | `incline_dumbbell_press.mp4` | 16:9 |  |
+| 12 | Împins umeri cu gantere, în picioare | `dumbbell_shoulder_press.mp4` | 9:16 |  |
+| 13 | Ramat cu o mână cu gantera, sprijinit pe bancă | `one_arm_dumbbell_row.mp4` | 16:9 |  |
+| 14 | Genuflexiuni goblet cu gantera | `goblet_squat.mp4` | 9:16 |  |
+| 15 | Fandări în față cu gantere | `dumbbell_lunge.mp4` | 9:16 | corectat la pasul 14E: fandare în față, ca în aplicație (promptul vechi era fandarea înapoi) |
+| 16 | Ridicări laterale cu gantere | `dumbbell_lateral_raise.mp4` | 9:16 |  |
+| 17 | Îndreptări românești cu gantere | `dumbbell_romanian_deadlift.mp4` | 9:16 |  |
+| 18 | Tras de sus la scripete, din genunchi | `cable_kneeling_pulldown.mp4` | 9:16 | exercițiu nou (14E); `cable_lat_pulldown` e varianta șezând |
+| 19 | Extensii triceps la scripete cu frânghie | `cable_triceps_pushdown.mp4` | 9:16 |  |
+| 20 | Face pull cu frânghie | `cable_face_pull.mp4` | 9:16 |  |
+| 21 | Ramat la scripete cu cablul de jos, șezând pe podea | `seated_cable_row.mp4` | 16:9 | promptul e pe podea, la scripetele de perete; în sală merge și pe banca aparatului |
+| 22 | Flexii biceps la scripete, cablul de jos | `cable_curl.mp4` | 9:16 |  |
+| 23 | Extensii fesieri la scripete, cu manșetă | `cable_glute_kickback.mp4` | 9:16 |  |
+| 24 | Abdomene la scripete, din genunchi, cu frânghie | `cable_kneeling_crunch.mp4` | 16:9 |  |
+| 25 | Hiperextensii la banca romană 45° | `back_extension_45.mp4` | 16:9 |  |
+| 26 | Extensii pentru cvadricepși, la bancă | `leg_extension_bench.mp4` | 16:9 | exercițiu nou (14E); `leg_extension` e varianta la aparat |
+| 27 | Flexii pentru femurali, culcat, la bancă | `leg_curl_bench_lying.mp4` | 16:9 | exercițiu nou (14E); `leg_curl` e varianta la aparat |
+| 28 | Plank | `plank.mp4` | 16:9 | menținere, fără repetări |
+| 29 | Dead bug | `dead_bug.mp4` | 16:9 |  |
+| 30 | Roata pentru abdomen, din genunchi | `ab_wheel_rollout_kneeling.mp4` | 16:9 |  |
+| 31 | Flotări cu genunchii sprijiniți | `push_up.mp4` | 16:9 | genunchii pe sol, ca în ghidul din aplicație |
+| 32 | Presă piept la aparat | `machine_chest_press.mp4` | 16:9 |  |
+| 33 | Presă picioare la 45° | `leg_press.mp4` | 16:9 |  |
+| 34 | Ramat la scripete, șezând (aparat) | `machine_row.mp4` | 16:9 |  |
+| 35 | Tras la piept la aparat (helcometru) | `machine_lat_pulldown.mp4` | 9:16 |  |
+| 36 | Împins la piept la scripete, în picioare | `cable_chest_press.mp4` | 9:16 |  |
+| 37 | Fluturări la scripete | `cable_fly.mp4` | 9:16 |  |
+| 38 | Împins umeri la aparat | `machine_shoulder_press.mp4` | 9:16 |  |
+| 39 | Tras la piept la scripete, șezând | `cable_lat_pulldown.mp4` | 9:16 |  |
+| 40 | Extensii picioare la aparat | `leg_extension.mp4` | 16:9 |  |
+| 41 | Flexii picioare la aparat | `leg_curl.mp4` | 16:9 |  |
+| 42 | Împins cu gantere de pe sol | `dumbbell_floor_press.mp4` | 16:9 |  |
+| 43 | Extensii triceps din aplecare, cu gantera | `dumbbell_kickback.mp4` | 16:9 |  |
+| 44 | Flexii biceps cu gantere | `dumbbell_curl.mp4` | 9:16 |  |
+| 45 | Genuflexiuni pe scaun | `chair_squat.mp4` | 9:16 |  |
+| 46 | Fandări fără greutăți | `bodyweight_lunge.mp4` | 9:16 |  |
+| 47 | Pod pentru fesieri | `glute_bridge.mp4` | 16:9 |  |
+| 48 | Ridicări pe vârfuri | `calf_raise.mp4` | 9:16 |  |
+| 49 | Ridicări în Y, pe burtă | `prone_y_raise.mp4` | 16:9 |  |
+| 50 | Plank lateral | `side_plank.mp4` | 16:9 | menținere pe partea dreaptă |
+| 51 | Pisică–cămilă | `cat_cow.mp4` | 16:9 |  |
+| 52 | Întindere flexori șold | `hip_flexor_stretch.mp4` | 16:9 | întindere pe partea dreaptă, fără repetări |
+| 53 | Rotații toracice | `thoracic_rotation.mp4` | 16:9 |  |
+| 54 | Întindere coapsă spate | `hamstring_stretch.mp4` | 16:9 | întindere pe partea dreaptă, fără repetări |
 
-Exercițiile din prompturi care nu sunt în catalog intră doar cu o versiune nouă a aplicației (TODO).
+Exercițiile pe o singură parte se generează pentru partea dreaptă; aplicația arată același clip pentru ambele părți (oglindirea e în TODO).
 
 ## Clipul de probă
 

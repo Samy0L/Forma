@@ -9,14 +9,15 @@ Un prompt pentru fiecare exercițiu, în stilul playerului din aplicație: manec
    - **Rapid:** copiezi doar promptul „Video” și generezi clipul direct.
    - **Mai consecvent (recomandat):** generezi întâi „Imaginea de start” (poți atașa și imaginea personajului ca referință), apoi pornești videoclipul din acea imagine și lipești promptul „Video”. Așa manechinul și echipamentul arată la fel în toate clipurile.
 3. **Verifică fiecare clip înainte să-l păstrezi:** tehnica e corectă, mâinile și picioarele stau pe echipament, nu apar membre în plus, ultimul cadru se leagă de primul. Dacă ceva e greșit, regenerează. Generatoarele video greșesc des la mișcările complexe.
-4. **Salvează clipul cu numele din „Fișier”** (de ex. `barbell_back_squat.mp4`) și pune-l în proiect, în `assets/exercise_media/`.
-5. **Ordinea:** exercițiile sunt puse în ordinea în care apar cel mai des în planuri. Dacă ai o limită zilnică de generări, începe de sus.
+4. **Salvează clipul cu numele din „Fișier”** (de ex. `barbell_back_squat.mp4`). Numele e id-ul exercițiului din aplicație, scris cu `_`; fiecare exercițiu din aplicație are exact un prompt. Clipurile nu intră în proiect: se urcă în bucket-ul `exercise-clips` din Supabase, după specificațiile și pașii din `design/animatii/CLIPURI.md`.
+5. **Ordinea:** exercițiile 1–35 sunt puse în ordinea în care apar cel mai des în planuri; 36–54 sunt completarea pentru exercițiile din aplicație care nu aveau prompt. Dacă ai o limită zilnică de generări, începe de sus.
 
 **De știut:**
 - Fiecare clip are 8 secunde și conține 2 repetări la tempo-ul din aplicație (de regulă 1 s efort, 2 s revenire). Indicațiile din player (tempo, săgeți, „3 × 10”) le desenează aplicația peste clip, de aceea promptul cere explicit „fără text”.
 - Gemini poate adăuga un watermark vizibil pe videoclipuri. Din Setări › Media Watermark poți verifica dacă îl poți opri pe planul tău. Marcajul invizibil SynthID rămâne mereu.
 - Clipurile sunt generate de AI, deci intră și ele la verificarea antrenorului din TODO, împreună cu ghidurile.
-- Exercițiile pe o singură parte (ramat cu o mână, fesieri la scripete) se generează pentru partea dreaptă. Aplicația poate oglindi clipul pentru partea stângă.
+- Exercițiile pe o singură parte (ramat cu o mână, fesieri la scripete, întinderile) se generează pentru partea dreaptă. Deocamdată aplicația arată același clip pentru ambele părți; oglindirea pentru partea stângă e în TODO.
+- Menținerile (plank, plank lateral) și întinderile nu au repetări: clipul arată o menținere de 8 secunde, iar mușchii strălucesc constant.
 
 ## Personajul (imagine de referință)
 
@@ -66,7 +67,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 3. Ramat cu bara din aplecare
 
-Fișier: `barbell_bent_over_row.mp4` · Mușchi: upper back, lats; secundar: biceps, rear shoulders · Format: 16:9
+Fișier: `barbell_row.mp4` · Mușchi: upper back, lats; secundar: biceps, rear shoulders · Format: 16:9
 
 **Imaginea de start** (opțional)
 
@@ -146,7 +147,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 8. Flexii biceps cu bara EZ
 
-Fișier: `ez_bar_curl.mp4` · Mușchi: biceps; secundar: forearms · Format: 9:16
+Fișier: `barbell_curl.mp4` · Mușchi: biceps; secundar: forearms · Format: 9:16
 
 **Imaginea de start** (opțional)
 
@@ -180,7 +181,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 10. Împins cu gantere pe bancă plată
 
-Fișier: `db_bench_press.mp4` · Mușchi: chest; secundar: front shoulders, triceps · Format: 16:9
+Fișier: `dumbbell_bench_press.mp4` · Mușchi: chest; secundar: front shoulders, triceps · Format: 16:9
 
 **Imaginea de start** (opțional)
 
@@ -196,7 +197,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 11. Împins cu gantere pe bancă înclinată
 
-Fișier: `db_incline_press.mp4` · Mușchi: upper chest; secundar: front shoulders, triceps · Format: 16:9
+Fișier: `incline_dumbbell_press.mp4` · Mușchi: upper chest; secundar: front shoulders, triceps · Format: 16:9
 
 **Imaginea de start** (opțional)
 
@@ -212,7 +213,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 12. Împins umeri cu gantere, în picioare
 
-Fișier: `db_shoulder_press.mp4` · Mușchi: shoulders; secundar: triceps, upper back · Format: 9:16
+Fișier: `dumbbell_shoulder_press.mp4` · Mușchi: shoulders; secundar: triceps, upper back · Format: 9:16
 
 **Imaginea de start** (opțional)
 
@@ -228,7 +229,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 13. Ramat cu o mână cu gantera, sprijinit pe bancă
 
-Fișier: `db_one_arm_row.mp4` · Mușchi: lats, upper back; secundar: biceps, rear shoulder · Format: 16:9
+Fișier: `one_arm_dumbbell_row.mp4` · Mușchi: lats, upper back; secundar: biceps, rear shoulder · Format: 16:9
 
 **Imaginea de start** (opțional)
 
@@ -244,7 +245,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 14. Genuflexiuni goblet cu gantera
 
-Fișier: `db_goblet_squat.mp4` · Mușchi: quadriceps, glutes; secundar: core · Format: 9:16
+Fișier: `goblet_squat.mp4` · Mușchi: quadriceps, glutes; secundar: core · Format: 9:16
 
 **Imaginea de start** (opțional)
 
@@ -258,25 +259,25 @@ Clean 3D render for a fitness app. A smooth, matte light-grey 3D mannequin with 
 Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: one dumbbell held vertically. Camera: fixed, three-quarter front view, full body and equipment fully in frame, centered. Start position: the mannequin is standing with feet slightly wider than shoulder-width, holding one dumbbell vertically against the chest with both hands. Action: the mannequin squats down until the thighs are about parallel to the floor, elbows between the knees, then stands back up. Perform exactly 2 slow, controlled repetitions: 2 seconds down, 1 second up. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: chest up, heels flat, knees pushed out over the toes. The working muscles, mainly the quadriceps, glutes, and more dimly the core, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 9:16.
 ```
 
-### 15. Fandări înapoi cu gantere
+### 15. Fandări în față cu gantere
 
-Fișier: `db_reverse_lunge.mp4` · Mușchi: quadriceps, glutes; secundar: hamstrings, core · Format: 9:16
+Fișier: `dumbbell_lunge.mp4` · Mușchi: quadriceps, glutes; secundar: hamstrings, calves · Format: 9:16
 
 **Imaginea de start** (opțional)
 
 ```
-Clean 3D render for a fitness app. A smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown standing tall holding a dumbbell in each hand at the sides. Equipment: a pair of dumbbells. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 9:16.
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown standing tall holding a dumbbell in each hand at the sides. Equipment: a pair of dumbbells. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 9:16.
 ```
 
 **Video**
 
 ```
-Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a pair of dumbbells. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is standing tall holding a dumbbell in each hand at the sides. Action: the mannequin steps back with one leg and lowers until both knees are bent about 90 degrees, then pushes back up to standing; the second repetition uses the other leg. Perform exactly 2 slow, controlled repetitions (one per leg): 2 seconds down, 1 second up. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: torso upright, front knee over the ankle, back knee stops just above the floor. The working muscles, mainly the quadriceps, glutes, and more dimly the hamstrings, core, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 9:16.
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a pair of dumbbells. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is standing tall holding a dumbbell in each hand at the sides. Action: the mannequin takes a long step forward with one leg and lowers until both knees are bent about 90 degrees, then pushes off the front foot back to standing; the second repetition uses the other leg. Perform exactly 2 slow, controlled repetitions (one per leg): 2 seconds down, 1 second up. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: torso upright, the front knee stays over the ankle and does not travel far past the toes, the back knee stops just above the floor. The working muscles, mainly the quadriceps, glutes, and more dimly the hamstrings, calves, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 9:16.
 ```
 
 ### 16. Ridicări laterale cu gantere
 
-Fișier: `db_lateral_raise.mp4` · Mușchi: side shoulders; secundar: upper back · Format: 9:16
+Fișier: `dumbbell_lateral_raise.mp4` · Mușchi: side shoulders; secundar: upper back · Format: 9:16
 
 **Imaginea de start** (opțional)
 
@@ -292,7 +293,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 17. Îndreptări românești cu gantere
 
-Fișier: `db_romanian_deadlift.mp4` · Mușchi: hamstrings, glutes; secundar: lower back · Format: 9:16
+Fișier: `dumbbell_romanian_deadlift.mp4` · Mușchi: hamstrings, glutes; secundar: lower back · Format: 9:16
 
 **Imaginea de start** (opțional)
 
@@ -358,7 +359,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 21. Ramat la scripete cu cablul de jos, șezând pe podea
 
-Fișier: `cable_seated_row_floor.mp4` · Mușchi: upper back, lats; secundar: biceps, rear shoulders · Format: 16:9
+Fișier: `seated_cable_row.mp4` · Mușchi: upper back, lats; secundar: biceps, rear shoulders · Format: 16:9
 
 **Imaginea de start** (opțional)
 
@@ -374,7 +375,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 22. Flexii biceps la scripete, cablul de jos
 
-Fișier: `cable_biceps_curl.mp4` · Mușchi: biceps; secundar: forearms · Format: 9:16
+Fișier: `cable_curl.mp4` · Mușchi: biceps; secundar: forearms · Format: 9:16
 
 **Imaginea de start** (opțional)
 
@@ -485,7 +486,7 @@ Clean 3D render for a fitness app. A smooth, matte light-grey 3D mannequin with 
 **Video**
 
 ```
-Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a simple exercise mat. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is holding a forearm plank on the mat: elbows under the shoulders, body in a straight line from head to heels. Action: the mannequin holds the plank completely still for the whole clip, with only calm, subtle breathing. Perform a steady 8-second hold (no repetitions). The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: hips level, not sagging or piked, neck neutral. The working muscles, mainly the abs, and more dimly the shoulders, glutes, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 16:9.
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a simple exercise mat. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is holding a forearm plank on the mat: elbows under the shoulders, body in a straight line from head to heels. Action: the mannequin holds the plank completely still for the whole clip, with only calm, subtle breathing. Perform a steady 8-second hold (no repetitions). The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: hips level, not sagging or piked, neck neutral. The working muscles, mainly the abs, and more dimly the shoulders, glutes, glow softly and steadily with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6); all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 16:9.
 ```
 
 ### 29. Dead bug
@@ -522,7 +523,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 31. Flotări cu genunchii sprijiniți
 
-Fișier: `kneeling_push_up.mp4` · Mușchi: chest; secundar: triceps, front shoulders · Format: 16:9
+Fișier: `push_up.mp4` · Mușchi: chest; secundar: triceps, front shoulders · Format: 16:9
 
 **Imaginea de start** (opțional)
 
@@ -556,7 +557,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 33. Presă picioare la 45°
 
-Fișier: `machine_leg_press_45.mp4` · Mușchi: quadriceps, glutes; secundar: hamstrings · Format: 16:9
+Fișier: `leg_press.mp4` · Mușchi: quadriceps, glutes; secundar: hamstrings · Format: 16:9
 
 **Imaginea de start** (opțional)
 
@@ -572,7 +573,7 @@ Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, m
 
 ### 34. Ramat la scripete, șezând (aparat)
 
-Fișier: `machine_seated_cable_row.mp4` · Mușchi: upper back, lats; secundar: biceps · Format: 16:9
+Fișier: `machine_row.mp4` · Mușchi: upper back, lats; secundar: biceps · Format: 16:9
 
 **Imaginea de start** (opțional)
 
@@ -602,13 +603,323 @@ Clean 3D render for a fitness app. A smooth, matte light-grey 3D mannequin with 
 Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a lat pulldown machine with a weight stack and a wide bar. Camera: fixed, three-quarter front view, full body and equipment fully in frame, centered. Start position: the mannequin is sitting at the lat pulldown machine, thighs under the pads, holding the wide bar overhead with straight arms. Action: the mannequin pulls the bar down to the upper chest, driving the elbows down, then returns slowly. Perform exactly 2 slow, controlled repetitions: 1 second down, 2 seconds up. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: slight lean back, no swinging. The working muscles, mainly the lats, and more dimly the biceps, upper back, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 9:16.
 ```
 
+## Aparate și scripete de sală (completare)
+
+### 36. Împins la piept la scripete, în picioare
+
+Fișier: `cable_chest_press.mp4` · Mușchi: chest; secundar: front shoulders, triceps · Format: 9:16
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown standing between the two pulleys with the back to the machine, one foot forward in a split stance, holding a handle in each hand at chest level, elbows bent. Equipment: a cable crossover station with two adjustable pulleys set at chest height and two single handles. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: three-quarter front view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 9:16.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a cable crossover station with two adjustable pulleys set at chest height and two single handles. Camera: fixed, three-quarter front view, full body and equipment fully in frame, centered. Start position: the mannequin is standing between the two pulleys with the back to the machine, one foot forward in a split stance, holding a handle in each hand at chest level, elbows bent. Action: the mannequin presses both handles forward until the arms are almost straight, without locking the elbows, then returns them slowly to chest level. Perform exactly 2 slow, controlled repetitions: 1 second press, 2 seconds return. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: torso tall and braced, no leaning far forward, wrists straight. The working muscles, mainly the chest, and more dimly the front shoulders, triceps, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 9:16.
+```
+
+### 37. Fluturări la scripete
+
+Fișier: `cable_fly.mp4` · Mușchi: chest; secundar: front shoulders · Format: 9:16
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown standing one step forward between the pulleys, holding a handle in each hand with the arms open wide to the sides, elbows slightly bent. Equipment: a cable crossover station with two pulleys set at shoulder height and two single handles. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: three-quarter front view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 9:16.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a cable crossover station with two pulleys set at shoulder height and two single handles. Camera: fixed, three-quarter front view, full body and equipment fully in frame, centered. Start position: the mannequin is standing one step forward between the pulleys, holding a handle in each hand with the arms open wide to the sides, elbows slightly bent. Action: the mannequin brings the hands together in front of the chest in a wide hugging arc, then opens the arms slowly until a light stretch is felt in the chest. Perform exactly 2 slow, controlled repetitions: 1 second in, 2 seconds out. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: the elbow angle stays the same throughout, torso still, shoulders down. The working muscles, mainly the chest, and more dimly the front shoulders, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 9:16.
+```
+
+### 38. Împins umeri la aparat
+
+Fișier: `machine_shoulder_press.mp4` · Mușchi: shoulders; secundar: triceps · Format: 9:16
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown sitting with the back against the backrest, holding the handles at shoulder height. Equipment: a seated shoulder press machine with a weight stack and two handles. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: three-quarter front view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 9:16.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a seated shoulder press machine with a weight stack and two handles. Camera: fixed, three-quarter front view, full body and equipment fully in frame, centered. Start position: the mannequin is sitting with the back against the backrest, holding the handles at shoulder height. Action: the mannequin presses the handles up until the arms are almost straight, then lowers them slowly to ear level. Perform exactly 2 slow, controlled repetitions: 1 second up, 2 seconds down. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: the back stays against the backrest without arching, elbows never locked. The working muscles, mainly the shoulders, and more dimly the triceps, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 9:16.
+```
+
+### 39. Tras la piept la scripete, șezând
+
+Fișier: `cable_lat_pulldown.mp4` · Mușchi: lats, upper back; secundar: biceps, rear shoulders · Format: 9:16
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown sitting on the bench under the high pulley, feet flat on the floor, holding the wide bar overhead with straight arms, hands slightly wider than the shoulders. Equipment: an adjustable cable pulley set at the top, a wide straight bar, and a flat bench placed directly under the pulley. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: three-quarter front view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 9:16.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: an adjustable cable pulley set at the top, a wide straight bar, and a flat bench placed directly under the pulley. Camera: fixed, three-quarter front view, full body and equipment fully in frame, centered. Start position: the mannequin is sitting on the bench under the high pulley, feet flat on the floor, holding the wide bar overhead with straight arms, hands slightly wider than the shoulders. Action: the mannequin pulls the bar down to the upper chest, driving the elbows down, then lets the arms straighten slowly. Perform exactly 2 slow, controlled repetitions: 1 second down, 2 seconds up. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: chest up, only a slight lean back, no swinging. The working muscles, mainly the lats, upper back, and more dimly the biceps, rear shoulders, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 9:16.
+```
+
+### 40. Extensii picioare la aparat
+
+Fișier: `leg_extension.mp4` · Mușchi: quadriceps · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown sitting on the machine with the back against the backrest, the pad resting on the front of the ankles, knees bent about 90 degrees, hands on the side handles. Equipment: a seated leg extension machine with a weight stack and an ankle pad. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a seated leg extension machine with a weight stack and an ankle pad. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is sitting on the machine with the back against the backrest, the pad resting on the front of the ankles, knees bent about 90 degrees, hands on the side handles. Action: the mannequin straightens the legs until they are almost straight, pauses briefly at the top, then lowers slowly. Perform exactly 2 slow, controlled repetitions: 1 second up, 2 seconds down. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: no swinging, hips stay on the seat, back against the backrest. The working muscles, mainly the quadriceps, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 16:9.
+```
+
+### 41. Flexii picioare la aparat
+
+Fișier: `leg_curl.mp4` · Mușchi: hamstrings; secundar: calves · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown lying face down on the machine with the roller pad just above the heels, knees just past the end of the bench, hands on the handles. Equipment: a lying leg curl machine with a weight stack and a roller pad. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a lying leg curl machine with a weight stack and a roller pad. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is lying face down on the machine with the roller pad just above the heels, knees just past the end of the bench, hands on the handles. Action: the mannequin bends the knees and pulls the pad toward the glutes, then straightens the legs slowly until they are almost straight. Perform exactly 2 slow, controlled repetitions: 1 second up, 2 seconds down. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: hips stay pressed into the pad, no jerking. The working muscles, mainly the hamstrings, and more dimly the calves, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 16:9.
+```
+
+## Gantere (completare)
+
+### 42. Împins cu gantere de pe sol
+
+Fișier: `dumbbell_floor_press.mp4` · Mușchi: chest; secundar: triceps · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown lying on the back on the mat, knees bent, feet flat, holding the dumbbells above the chest with straight arms. Equipment: a pair of dumbbells and a simple exercise mat. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a pair of dumbbells and a simple exercise mat. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is lying on the back on the mat, knees bent, feet flat, holding the dumbbells above the chest with straight arms. Action: the mannequin lowers the dumbbells until the upper arms lightly touch the floor, then presses them back up without locking the elbows. Perform exactly 2 slow, controlled repetitions: 2 seconds down, 1 second up. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: upper arms at about 45 degrees from the body, the arms touch the floor lightly, no bouncing. The working muscles, mainly the chest, and more dimly the triceps, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 16:9.
+```
+
+### 43. Extensii triceps din aplecare, cu gantera
+
+Fișier: `dumbbell_kickback.mp4` · Mușchi: triceps; secundar: rear shoulders · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown supported with the left hand and left knee on the bench, back flat and parallel to the floor, holding a dumbbell in the right hand with the upper arm close to the body and parallel to the floor, elbow bent 90 degrees. Equipment: a flat bench and one dumbbell. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a flat bench and one dumbbell. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is supported with the left hand and left knee on the bench, back flat and parallel to the floor, holding a dumbbell in the right hand with the upper arm close to the body and parallel to the floor, elbow bent 90 degrees. Action: the mannequin extends the right arm back until it is straight, then returns it slowly, moving only the forearm. Perform exactly 2 slow, controlled repetitions with the right arm: 1 second back, 2 seconds return. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: the upper arm stays still and close to the body, back flat, no swinging. The working muscles, mainly the triceps, and more dimly the rear shoulders, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 16:9.
+```
+
+### 44. Flexii biceps cu gantere
+
+Fișier: `dumbbell_curl.mp4` · Mușchi: biceps; secundar: forearms · Format: 9:16
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown standing tall holding a dumbbell in each hand at the sides, palms facing forward. Equipment: a pair of dumbbells. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: three-quarter front view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 9:16.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a pair of dumbbells. Camera: fixed, three-quarter front view, full body and equipment fully in frame, centered. Start position: the mannequin is standing tall holding a dumbbell in each hand at the sides, palms facing forward. Action: the mannequin curls both dumbbells up toward the shoulders, then lowers them slowly to straight arms. Perform exactly 2 slow, controlled repetitions: 1 second up, 2 seconds down. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: elbows stay at the sides, torso still, no swinging. The working muscles, mainly the biceps, and more dimly the forearms, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 9:16.
+```
+
+## Greutatea corpului (completare)
+
+### 45. Genuflexiuni pe scaun
+
+Fișier: `chair_squat.mp4` · Mușchi: quadriceps, glutes; secundar: core · Format: 9:16
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown standing in front of the chair, feet shoulder-width apart, arms extended forward for balance. Equipment: a sturdy plain chair without armrests. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 9:16.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a sturdy plain chair without armrests. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is standing in front of the chair, feet shoulder-width apart, arms extended forward for balance. Action: the mannequin sits back slowly until the glutes lightly touch the seat, without sitting down, then stands back up without using the hands. Perform exactly 2 slow, controlled repetitions: 2 seconds down, 1 second up. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: chest up, knees tracking over the toes, heels flat, no dropping onto the chair. The working muscles, mainly the quadriceps, glutes, and more dimly the core, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the equipment. Aspect ratio 9:16.
+```
+
+### 46. Fandări fără greutăți
+
+Fișier: `bodyweight_lunge.mp4` · Mușchi: quadriceps, glutes; secundar: hamstrings, calves · Format: 9:16
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown standing tall with the hands on the hips. Equipment: no equipment. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 9:16.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: no equipment. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is standing tall with the hands on the hips. Action: the mannequin takes a long step forward and lowers until the back knee comes close to the floor, then pushes off the front foot back to standing; the second repetition uses the other leg. Perform exactly 2 slow, controlled repetitions (one per leg): 2 seconds down, 1 second up. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: torso upright, the front knee stays over the ankle, the back knee stops just above the floor. The working muscles, mainly the quadriceps, glutes, and more dimly the hamstrings, calves, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the floor. Aspect ratio 9:16.
+```
+
+### 47. Pod pentru fesieri
+
+Fișier: `glute_bridge.mp4` · Mușchi: glutes; secundar: hamstrings, core · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown lying on the back on the mat, knees bent, feet flat on the floor hip-width apart, arms along the body. Equipment: a simple exercise mat. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a simple exercise mat. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is lying on the back on the mat, knees bent, feet flat on the floor hip-width apart, arms along the body. Action: the mannequin lifts the hips by squeezing the glutes until the body forms a straight line from the shoulders to the knees, then lowers them slowly. Perform exactly 2 slow, controlled repetitions: 1 second up, 2 seconds down. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: no arching of the lower back at the top, ribs down, knees in line with the feet. The working muscles, mainly the glutes, and more dimly the hamstrings, core, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the mat. Aspect ratio 16:9.
+```
+
+### 48. Ridicări pe vârfuri
+
+Fișier: `calf_raise.mp4` · Mușchi: calves · Format: 9:16
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown standing tall, feet hip-width apart, hands on the hips. Equipment: no equipment. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 9:16.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: no equipment. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is standing tall, feet hip-width apart, hands on the hips. Action: the mannequin rises onto the toes as high as possible, pauses briefly at the top, then lowers the heels slowly to the floor. Perform exactly 2 slow, controlled repetitions: 1 second up, 2 seconds down. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: body straight, knees straight but not locked, no bouncing. The working muscles, mainly the calves, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the floor. Aspect ratio 9:16.
+```
+
+### 49. Ridicări în Y, pe burtă
+
+Fișier: `prone_y_raise.mp4` · Mușchi: upper back; secundar: shoulders, lower back · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown lying face down on the mat with the arms extended overhead in a Y shape, thumbs pointing up, forehead just above the mat. Equipment: a simple exercise mat. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: three-quarter side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a simple exercise mat. Camera: fixed, three-quarter side view, full body and equipment fully in frame, centered. Start position: the mannequin is lying face down on the mat with the arms extended overhead in a Y shape, thumbs pointing up, forehead just above the mat. Action: the mannequin lifts both arms a few centimetres off the mat by squeezing the shoulder blades together, then lowers them slowly. Perform exactly 2 slow, controlled repetitions: 1 second up, 2 seconds down. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: the head stays down in line with the spine, eyes on the floor, no neck craning, small range of motion. The working muscles, mainly the upper back, and more dimly the shoulders, lower back, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the mat. Aspect ratio 16:9.
+```
+
+### 50. Plank lateral
+
+Fișier: `side_plank.mp4` · Mușchi: abs, obliques; secundar: shoulders, glutes · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown holding a side plank on the right forearm, elbow under the shoulder, legs straight and stacked, hips lifted so the body is in a straight line from head to feet, left hand on the hip. Equipment: a simple exercise mat. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: front view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a simple exercise mat. Camera: fixed, front view, full body and equipment fully in frame, centered. Start position: the mannequin is holding a side plank on the right forearm, elbow under the shoulder, legs straight and stacked, hips lifted so the body is in a straight line from head to feet, left hand on the hip. Action: the mannequin holds the side plank completely still for the whole clip, with only calm, subtle breathing. Perform a steady 8-second hold on the right side (no repetitions). The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: hips lifted, not sagging, body in one line, neck neutral. The working muscles, mainly the abs, obliques, and more dimly the shoulders, glutes, glow softly and steadily with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6); all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the mat. Aspect ratio 16:9.
+```
+
+## Mobilitate
+
+### 51. Pisică–cămilă
+
+Fișier: `cat_cow.mp4` · Mușchi: lower back, upper back; secundar: abs · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown on all fours on the mat, hands under the shoulders, knees under the hips, back flat. Equipment: a simple exercise mat. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a simple exercise mat. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is on all fours on the mat, hands under the shoulders, knees under the hips, back flat. Action: the mannequin slowly rounds the back up toward the ceiling while tucking the chin, then slowly lets the belly drop while lifting the chest and the gaze, and returns to a flat back. Perform exactly 2 slow, controlled repetitions (cycles): 2 seconds rounding, 2 seconds arching. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: the movement comes from the spine, arms straight, hips stay above the knees, smooth and slow. The working muscles, mainly the lower back, upper back, and more dimly the abs, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the mat. Aspect ratio 16:9.
+```
+
+### 52. Întindere flexori șold
+
+Fișier: `hip_flexor_stretch.mp4` · Mușchi: hip flexors; secundar: quadriceps · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown half-kneeling on the mat with the right knee down and the left foot flat in front, both knees bent about 90 degrees, torso upright, hands on the hips. Equipment: a simple exercise mat. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a simple exercise mat. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is half-kneeling on the mat with the right knee down and the left foot flat in front, both knees bent about 90 degrees, torso upright, hands on the hips. Action: the mannequin slowly shifts the hips forward over the first 2 seconds until a stretch is felt at the front of the right hip, holds the stretch still with calm breathing, then slowly returns over the last 2 seconds. Perform one gentle 8-second stretch (no repetitions). The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: torso upright, the glute of the back leg squeezed, no arching of the lower back, the front knee stays over the ankle. The working muscles, mainly the hip flexors, and more dimly the quadriceps, glow softly and steadily with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6); all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the mat. Aspect ratio 16:9.
+```
+
+### 53. Rotații toracice
+
+Fișier: `thoracic_rotation.mp4` · Mușchi: upper back; secundar: shoulders · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown on all fours on the mat, hands under the shoulders, knees under the hips, right hand behind the head. Equipment: a simple exercise mat. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: three-quarter front view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a simple exercise mat. Camera: fixed, three-quarter front view, full body and equipment fully in frame, centered. Start position: the mannequin is on all fours on the mat, hands under the shoulders, knees under the hips, right hand behind the head. Action: the mannequin rotates the right elbow up toward the ceiling, following it with the eyes, then brings it slowly back down toward the left wrist. Perform exactly 2 slow, controlled repetitions on the right side: 2 seconds up, 2 seconds down. The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: hips stay still and square, the movement comes from the upper back. The working muscles, mainly the upper back, and more dimly the shoulders, glow softly with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6) that pulses brighter at the hardest point of each repetition; all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the mat. Aspect ratio 16:9.
+```
+
+### 54. Întindere coapsă spate
+
+Fișier: `hamstring_stretch.mp4` · Mușchi: hamstrings; secundar: calves, lower back · Format: 16:9
+
+**Imaginea de start** (opțional)
+
+```
+Clean 3D render for a fitness app. A a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes, shown sitting on the mat with the right leg straight in front, toes up, the left leg bent with the sole against the inner right thigh, back straight, hands on the right thigh. Equipment: a simple exercise mat. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Camera: side view, full body and equipment fully in frame, centered. Correct, safe exercise form. No text, no logos, no other people. Aspect ratio 16:9.
+```
+
+**Video**
+
+```
+Seamless looping 8-second 3D animation for a fitness app. Character: a smooth, matte light-grey 3D mannequin with gender-neutral athletic proportions, a simple oval head with no facial features, realistic but subtle muscle definition, wearing lime-green shorts (#D6F84A) and plain dark training shoes. Setting: a dark charcoal studio stage (#0B0C0E) with a soft spotlight from above, a faint circular floor reflection under the figure, nothing else in the background. Equipment: a simple exercise mat. Camera: fixed, side view, full body and equipment fully in frame, centered. Start position: the mannequin is sitting on the mat with the right leg straight in front, toes up, the left leg bent with the sole against the inner right thigh, back straight, hands on the right thigh. Action: the mannequin slowly hinges forward from the hips toward the straight leg with a flat back over the first 2 seconds, holds the stretch with calm breathing, then slowly returns upright over the last 2 seconds. Perform one gentle 8-second stretch (no repetitions). The last frame matches the first frame so the clip loops perfectly. Correct, safe technique: the back stays flat, no rounding to reach the toes, no bouncing. The working muscles, mainly the hamstrings, and more dimly the calves, lower back, glow softly and steadily with an iridescent blue-violet-pink holographic light (#7FD6FF to #B9A4FF to #FF9EC6); all other muscles stay matte grey. No text, no captions, no numbers, no arrows, no logos, no music or voice, no other people, no camera shake, no cuts, no extra limbs, hands and feet anatomically correct and firmly on the mat. Aspect ratio 16:9.
+```
+
 ## Mesaj pentru Claude Code (când ai primele clipuri)
 
 ```
-Am generat animații pentru exerciții, în assets/exercise_media/, cu numele din design/animatii/Prompturi animatii exercitii.md.
-1. Potrivește numele fișierelor cu ID-urile din ExerciseCatalog. Spune-mi ce exerciții din catalog nu au încă prompt și scrie-le prompturile în același fișier, cu același șablon (personaj, scenă, strălucirea mușchilor, „fără text”), ca să le generez și pe ele. Adaugă în catalog exercițiile din fișier care lipsesc (de ex. hiperextensii la banca romană, extensii și flexii la atașamentul de picioare, exercițiile la scripetele de perete) și echipamentul lor: rack cu bară de tracțiuni, scripete de perete sus/jos, bancă romană 45°, atașament pentru picioare, roată pentru abdomen, benzi elastice.
-2. Adaugă o implementare ExerciseAnimation care redă clipul în buclă, fără sunet (video_player), cu fallback la silueta actuală când un exercițiu nu are clip. Pentru exercițiile pe o singură parte, oglindește clipul la nevoie.
-3. Cue-urile din ExerciseMedia trebuie să se potrivească cu clipul: durata unei repetări vine din tempo, iar o buclă de 8 s conține 2 repetări. Propune-mi cum sincronizezi indicațiile cu video-ul înainte de implementare.
-4. Respectă Reduce Motion: cu animațiile reduse, clipul stă oprit pe primul cadru.
-Arată-mi planul înainte de cod.
+Am generat clipuri pentru exerciții, cu numele din design/animatii/Prompturi animatii exercitii.md; sunt în <dosarul tău>.
+1. Verifică fiecare clip după specificațiile din design/animatii/CLIPURI.md (ffprobe: H.264, fără sunet, 8 s, 720p, sub 2 MB). Unde nu se potrivește, propune comanda ffmpeg care îl aduce la specificații (fără să schimbe mișcarea).
+2. Uită-te la cadre și scrie, pentru fiecare clip, datele lui într-o migrare nouă: durata buclei, repetările, tempo-ul (sus/jos), faza de început și indicațiile (cheile din CueText, cu intervalele în buclă, fără suprapuneri).
+3. Arată-mi migrarea înainte să o aplici pe forma-dev. Clipurile le urc eu în bucket-ul exercise-clips.
 ```
