@@ -2868,5 +2868,229 @@
   },
   "exportNotCreated": "Fișierul nu s-a creat.",
   "exportSaveFailed": "Fișierul nu s-a putut salva. Încearcă din nou.",
-  "deleteAccountExportFirst": "Exportă-ți întâi datele"
+  "deleteAccountExportFirst": "Exportă-ți întâi datele",
+  "adminWindowTitle": "Forma · Administrare",
+  "adminTitle": "Administrare",
+  "adminNotConfigured": "Panoul nu are configurarea serverului. Pornește-l cu --dart-define-from-file=env/dev.json (vezi README, „Panoul de administrare, local”).",
+  "adminLoading": "Se încarcă…",
+  "adminComingSoon": "Secțiunea vine în pasul următor.",
+  "adminSignInTitle": "Intră în panou",
+  "adminSignInLead": "Doar pentru administratori. După parolă, panoul cere codul din aplicația de autentificare.",
+  "adminEmail": "Email",
+  "adminPassword": "Parola",
+  "adminSignIn": "Intră",
+  "adminSignInMissing": "Scrie emailul și parola.",
+  "adminSignInFailed": "Emailul sau parola nu sunt corecte.",
+  "adminSignInNote": "Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.",
+  "adminRateLimited": "Prea multe încercări. Așteaptă câteva minute.",
+  "adminVerifyTitle": "Codul de verificare",
+  "adminVerifyLead": "Scrie codul de 6 cifre din aplicația de autentificare.",
+  "adminCodeLabel": "Codul de 6 cifre",
+  "adminCodeInvalid": "Codul are 6 cifre.",
+  "adminCodeFailed": "Codul nu e corect sau a expirat. Scrie codul nou din aplicație.",
+  "adminConfirm": "Confirmă",
+  "adminSignOut": "Ieși",
+  "adminEnrollTitle": "Autentificarea în doi pași",
+  "adminEnrollLead": "Panoul cere un cod dintr-o aplicație de autentificare (de exemplu Google Authenticator, Aegis sau 1Password). Fără el, panoul nu arată nimic.",
+  "adminEnrollStepKey": "1. Adaugă un cont nou în aplicație, cu această cheie:",
+  "adminEnrollKeyLabel": "Cheia: {key}",
+  "@adminEnrollKeyLabel": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEnrollCopy": "Copiază cheia",
+  "adminEnrollCopied": "Copiată",
+  "adminEnrollCopyLink": "Copiază linkul",
+  "adminEnrollType": "Tip: bazat pe timp (TOTP), 6 cifre.",
+  "adminEnrollLink": "Sau, dacă aplicația acceptă linkuri:",
+  "adminEnrollStepCode": "2. Scrie primul cod afișat de aplicație:",
+  "adminNoAccessTitle": "Contul nu are acces",
+  "adminNoAccessLead": "Panoul e doar pentru administratori. Rolul se dă doar din consola serverului, nu din aplicație.",
+  "adminSearchLabel": "Caută utilizatori",
+  "adminSearchPlaceholder": "Caută utilizatori (prenume sau email exact)",
+  "adminUserChip": "{name} · Admin",
+  "@adminUserChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminMfaActive": "2FA ACTIV",
+  "adminNavLabel": "Secțiuni",
+  "adminNavCount": "{label}, {count}",
+  "@adminNavCount": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminNavRequests": "Cereri de grupuri",
+  "adminNavReports": "Raportări",
+  "adminNavUsers": "Utilizatori și suspendări",
+  "adminNavAnnouncements": "Anunțuri pe zone",
+  "adminNavModerators": "Moderatori locali",
+  "adminNavAudit": "Jurnalul acțiunilor",
+  "adminNavVersion": "Aplicație · versiune minimă",
+  "adminAuditNote": "Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini.",
+  "adminRequestsLead": "O cerere pe localitate. La aprobare se creează automat General, Începători și Antrenament acasă.",
+  "adminStatPending": "în așteptare",
+  "adminStatApproved": "aprobate în {month}",
+  "@adminStatApproved": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatRejected": "respinse",
+  "adminRequestsEmpty": "Nicio cerere în așteptare.",
+  "adminColLocality": "Localitate",
+  "adminColCounty": "Județ",
+  "adminColRequestedBy": "Cerut de",
+  "adminColDate": "Data",
+  "adminColModerator": "Moderator local",
+  "adminColActions": "Acțiuni",
+  "adminColMessage": "Mesaj",
+  "adminColGroup": "Grup",
+  "adminColReason": "Motiv",
+  "adminColReports": "Raportări",
+  "adminColStatus": "Stare",
+  "adminAccountSince": "cont din {month}",
+  "@adminAccountSince": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "adminYes": "Da",
+  "adminNo": "Nu",
+  "adminApprove": "Aprobă",
+  "adminReject": "Respinge",
+  "adminRejectEllipsis": "Respinge…",
+  "adminActionFor": "{action}: {target}",
+  "@adminActionFor": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRejectTitle": "Respinge cererea pentru {area}",
+  "@adminRejectTitle": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "adminRejectLead": "Motivul îl vede cel care a cerut grupul, în aplicație.",
+  "adminRejectReason": "Motivul",
+  "adminRecentReports": "Raportări recente",
+  "adminReportsNote": "Mesajele cu 3 raportări se ascund automat până la verificare. Se păstrează maximum 90 de zile.",
+  "adminAllReports": "Vezi toate raportările ({count})",
+  "@adminAllReports": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminReportsOpen": "De verificat",
+  "adminReportsHidden": "Ascunse de moderare",
+  "adminReportsEmpty": "Nicio raportare.",
+  "adminReportWorkout": "Antrenament: {title}",
+  "@adminReportWorkout": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "adminReportGroup": "{area} · {group}",
+  "@adminReportGroup": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "adminGroupGeneral": "General",
+  "adminToday": "azi, {time}",
+  "@adminToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminYesterday": "ieri, {time}",
+  "@adminYesterday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "adminStatusAutoHidden": "Ascuns automat",
+  "adminStatusInReview": "În verificare",
+  "adminStatusHidden": "Ascuns",
+  "adminHide": "Ascunde",
+  "adminDismissReport": "Respinge raportul",
+  "adminSuspendAuthor": "Suspendă autorul…",
+  "adminSuspendTitle": "Suspendă pe {name}",
+  "@adminSuspendTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminSuspendLead": "Contul nu mai are acces la Comunitate (nu citește, nu scrie, nu raportează). Planul și antrenamentele merg mai departe.",
+  "adminSuspendLength": "Durata",
+  "adminSuspendDay": "O zi",
+  "adminSuspendWeek": "7 zile",
+  "adminSuspendMonth": "30 de zile",
+  "adminSuspendPermanent": "Definitiv",
+  "adminSuspendReason": "Motivul",
+  "adminSuspendReasonHint": "Îl vede omul suspendat, în aplicație. Cel mult 300 de caractere.",
+  "adminSuspend": "Suspendă",
+  "adminFailureNotAdmin": "Contul nu mai are rolul de admin.",
+  "adminFailureMfa": "Sesiunea cere din nou codul de verificare.",
+  "adminFailureStale": "Între timp s-a schimbat ceva (poate a decis alt admin). Lista s-a actualizat.",
+  "adminFailureReasonRequired": "Scrie motivul.",
+  "adminFailureReasonTooLong": "Motivul are cel mult 300 de caractere.",
+  "adminFailureInvalidUntil": "Data de final trebuie să fie în viitor.",
+  "adminFailureSuspendSelf": "Nu te poți suspenda pe tine.",
+  "adminFailureSuspendAdmin": "Un admin nu poate fi suspendat din panou.",
+  "adminFailureAlreadySuspended": "Contul are deja o suspendare activă.",
+  "adminFailureNoSuspension": "Contul nu are o suspendare activă.",
+  "adminFailureUserNotFound": "Contul nu mai există.",
+  "adminFailureQueryTooShort": "Scrie cel puțin 2 litere.",
+  "adminFailureTitleRequired": "Scrie titlul.",
+  "adminFailureTitleTooLong": "Titlul are cel mult 80 de caractere.",
+  "adminFailureBodyRequired": "Scrie textul anunțului.",
+  "adminFailureBodyTooLong": "Textul are cel mult 500 de caractere.",
+  "adminFailureAreaNotFound": "Zona nu există.",
+  "adminFailureAnnouncementEnded": "Anunțul e deja oprit.",
+  "adminFailureInvalidVersion": "Versiunea are forma 1.3.0 (trei numere).",
+  "adminFailureModeratorAdult": "Moderatorii locali au cel puțin 18 ani.",
+  "adminFailureModeratorArea": "Moderatorul local trebuie să locuiască în zona lui.",
+  "adminFailureGroupMissing": "Zona nu are încă grupuri.",
+  "adminFailureAlreadyModerator": "E deja moderator local în această zonă.",
+  "adminFailureNetwork": "Serverul nu răspunde. Verifică internetul și încearcă din nou."
 }

@@ -4917,4 +4917,428 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get deleteAccountExportFirst => 'Exportă-ți întâi datele';
+
+  @override
+  String get adminWindowTitle => 'Forma · Administrare';
+
+  @override
+  String get adminTitle => 'Administrare';
+
+  @override
+  String get adminNotConfigured =>
+      'Panoul nu are configurarea serverului. Pornește-l cu --dart-define-from-file=env/dev.json (vezi README, „Panoul de administrare, local”).';
+
+  @override
+  String get adminLoading => 'Se încarcă…';
+
+  @override
+  String get adminComingSoon => 'Secțiunea vine în pasul următor.';
+
+  @override
+  String get adminSignInTitle => 'Intră în panou';
+
+  @override
+  String get adminSignInLead =>
+      'Doar pentru administratori. După parolă, panoul cere codul din aplicația de autentificare.';
+
+  @override
+  String get adminEmail => 'Email';
+
+  @override
+  String get adminPassword => 'Parola';
+
+  @override
+  String get adminSignIn => 'Intră';
+
+  @override
+  String get adminSignInMissing => 'Scrie emailul și parola.';
+
+  @override
+  String get adminSignInFailed => 'Emailul sau parola nu sunt corecte.';
+
+  @override
+  String get adminSignInNote =>
+      'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.';
+
+  @override
+  String get adminRateLimited =>
+      'Prea multe încercări. Așteaptă câteva minute.';
+
+  @override
+  String get adminVerifyTitle => 'Codul de verificare';
+
+  @override
+  String get adminVerifyLead =>
+      'Scrie codul de 6 cifre din aplicația de autentificare.';
+
+  @override
+  String get adminCodeLabel => 'Codul de 6 cifre';
+
+  @override
+  String get adminCodeInvalid => 'Codul are 6 cifre.';
+
+  @override
+  String get adminCodeFailed =>
+      'Codul nu e corect sau a expirat. Scrie codul nou din aplicație.';
+
+  @override
+  String get adminConfirm => 'Confirmă';
+
+  @override
+  String get adminSignOut => 'Ieși';
+
+  @override
+  String get adminEnrollTitle => 'Autentificarea în doi pași';
+
+  @override
+  String get adminEnrollLead =>
+      'Panoul cere un cod dintr-o aplicație de autentificare (de exemplu Google Authenticator, Aegis sau 1Password). Fără el, panoul nu arată nimic.';
+
+  @override
+  String get adminEnrollStepKey =>
+      '1. Adaugă un cont nou în aplicație, cu această cheie:';
+
+  @override
+  String adminEnrollKeyLabel(String key) {
+    return 'Cheia: $key';
+  }
+
+  @override
+  String get adminEnrollCopy => 'Copiază cheia';
+
+  @override
+  String get adminEnrollCopied => 'Copiată';
+
+  @override
+  String get adminEnrollCopyLink => 'Copiază linkul';
+
+  @override
+  String get adminEnrollType => 'Tip: bazat pe timp (TOTP), 6 cifre.';
+
+  @override
+  String get adminEnrollLink => 'Sau, dacă aplicația acceptă linkuri:';
+
+  @override
+  String get adminEnrollStepCode => '2. Scrie primul cod afișat de aplicație:';
+
+  @override
+  String get adminNoAccessTitle => 'Contul nu are acces';
+
+  @override
+  String get adminNoAccessLead =>
+      'Panoul e doar pentru administratori. Rolul se dă doar din consola serverului, nu din aplicație.';
+
+  @override
+  String get adminSearchLabel => 'Caută utilizatori';
+
+  @override
+  String get adminSearchPlaceholder =>
+      'Caută utilizatori (prenume sau email exact)';
+
+  @override
+  String adminUserChip(String name) {
+    return '$name · Admin';
+  }
+
+  @override
+  String get adminMfaActive => '2FA ACTIV';
+
+  @override
+  String get adminNavLabel => 'Secțiuni';
+
+  @override
+  String adminNavCount(String label, int count) {
+    return '$label, $count';
+  }
+
+  @override
+  String get adminNavRequests => 'Cereri de grupuri';
+
+  @override
+  String get adminNavReports => 'Raportări';
+
+  @override
+  String get adminNavUsers => 'Utilizatori și suspendări';
+
+  @override
+  String get adminNavAnnouncements => 'Anunțuri pe zone';
+
+  @override
+  String get adminNavModerators => 'Moderatori locali';
+
+  @override
+  String get adminNavAudit => 'Jurnalul acțiunilor';
+
+  @override
+  String get adminNavVersion => 'Aplicație · versiune minimă';
+
+  @override
+  String get adminAuditNote =>
+      'Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini.';
+
+  @override
+  String get adminRequestsLead =>
+      'O cerere pe localitate. La aprobare se creează automat General, Începători și Antrenament acasă.';
+
+  @override
+  String get adminStatPending => 'în așteptare';
+
+  @override
+  String adminStatApproved(String month) {
+    return 'aprobate în $month';
+  }
+
+  @override
+  String get adminStatRejected => 'respinse';
+
+  @override
+  String get adminRequestsEmpty => 'Nicio cerere în așteptare.';
+
+  @override
+  String get adminColLocality => 'Localitate';
+
+  @override
+  String get adminColCounty => 'Județ';
+
+  @override
+  String get adminColRequestedBy => 'Cerut de';
+
+  @override
+  String get adminColDate => 'Data';
+
+  @override
+  String get adminColModerator => 'Moderator local';
+
+  @override
+  String get adminColActions => 'Acțiuni';
+
+  @override
+  String get adminColMessage => 'Mesaj';
+
+  @override
+  String get adminColGroup => 'Grup';
+
+  @override
+  String get adminColReason => 'Motiv';
+
+  @override
+  String get adminColReports => 'Raportări';
+
+  @override
+  String get adminColStatus => 'Stare';
+
+  @override
+  String adminAccountSince(String month) {
+    return 'cont din $month';
+  }
+
+  @override
+  String get adminYes => 'Da';
+
+  @override
+  String get adminNo => 'Nu';
+
+  @override
+  String get adminApprove => 'Aprobă';
+
+  @override
+  String get adminReject => 'Respinge';
+
+  @override
+  String get adminRejectEllipsis => 'Respinge…';
+
+  @override
+  String adminActionFor(String action, String target) {
+    return '$action: $target';
+  }
+
+  @override
+  String adminRejectTitle(String area) {
+    return 'Respinge cererea pentru $area';
+  }
+
+  @override
+  String get adminRejectLead =>
+      'Motivul îl vede cel care a cerut grupul, în aplicație.';
+
+  @override
+  String get adminRejectReason => 'Motivul';
+
+  @override
+  String get adminRecentReports => 'Raportări recente';
+
+  @override
+  String get adminReportsNote =>
+      'Mesajele cu 3 raportări se ascund automat până la verificare. Se păstrează maximum 90 de zile.';
+
+  @override
+  String adminAllReports(int count) {
+    return 'Vezi toate raportările ($count)';
+  }
+
+  @override
+  String get adminReportsOpen => 'De verificat';
+
+  @override
+  String get adminReportsHidden => 'Ascunse de moderare';
+
+  @override
+  String get adminReportsEmpty => 'Nicio raportare.';
+
+  @override
+  String adminReportWorkout(String title) {
+    return 'Antrenament: $title';
+  }
+
+  @override
+  String adminReportGroup(String area, String group) {
+    return '$area · $group';
+  }
+
+  @override
+  String get adminGroupGeneral => 'General';
+
+  @override
+  String adminToday(String time) {
+    return 'azi, $time';
+  }
+
+  @override
+  String adminYesterday(String time) {
+    return 'ieri, $time';
+  }
+
+  @override
+  String get adminStatusAutoHidden => 'Ascuns automat';
+
+  @override
+  String get adminStatusInReview => 'În verificare';
+
+  @override
+  String get adminStatusHidden => 'Ascuns';
+
+  @override
+  String get adminHide => 'Ascunde';
+
+  @override
+  String get adminDismissReport => 'Respinge raportul';
+
+  @override
+  String get adminSuspendAuthor => 'Suspendă autorul…';
+
+  @override
+  String adminSuspendTitle(String name) {
+    return 'Suspendă pe $name';
+  }
+
+  @override
+  String get adminSuspendLead =>
+      'Contul nu mai are acces la Comunitate (nu citește, nu scrie, nu raportează). Planul și antrenamentele merg mai departe.';
+
+  @override
+  String get adminSuspendLength => 'Durata';
+
+  @override
+  String get adminSuspendDay => 'O zi';
+
+  @override
+  String get adminSuspendWeek => '7 zile';
+
+  @override
+  String get adminSuspendMonth => '30 de zile';
+
+  @override
+  String get adminSuspendPermanent => 'Definitiv';
+
+  @override
+  String get adminSuspendReason => 'Motivul';
+
+  @override
+  String get adminSuspendReasonHint =>
+      'Îl vede omul suspendat, în aplicație. Cel mult 300 de caractere.';
+
+  @override
+  String get adminSuspend => 'Suspendă';
+
+  @override
+  String get adminFailureNotAdmin => 'Contul nu mai are rolul de admin.';
+
+  @override
+  String get adminFailureMfa => 'Sesiunea cere din nou codul de verificare.';
+
+  @override
+  String get adminFailureStale =>
+      'Între timp s-a schimbat ceva (poate a decis alt admin). Lista s-a actualizat.';
+
+  @override
+  String get adminFailureReasonRequired => 'Scrie motivul.';
+
+  @override
+  String get adminFailureReasonTooLong =>
+      'Motivul are cel mult 300 de caractere.';
+
+  @override
+  String get adminFailureInvalidUntil =>
+      'Data de final trebuie să fie în viitor.';
+
+  @override
+  String get adminFailureSuspendSelf => 'Nu te poți suspenda pe tine.';
+
+  @override
+  String get adminFailureSuspendAdmin =>
+      'Un admin nu poate fi suspendat din panou.';
+
+  @override
+  String get adminFailureAlreadySuspended =>
+      'Contul are deja o suspendare activă.';
+
+  @override
+  String get adminFailureNoSuspension => 'Contul nu are o suspendare activă.';
+
+  @override
+  String get adminFailureUserNotFound => 'Contul nu mai există.';
+
+  @override
+  String get adminFailureQueryTooShort => 'Scrie cel puțin 2 litere.';
+
+  @override
+  String get adminFailureTitleRequired => 'Scrie titlul.';
+
+  @override
+  String get adminFailureTitleTooLong => 'Titlul are cel mult 80 de caractere.';
+
+  @override
+  String get adminFailureBodyRequired => 'Scrie textul anunțului.';
+
+  @override
+  String get adminFailureBodyTooLong => 'Textul are cel mult 500 de caractere.';
+
+  @override
+  String get adminFailureAreaNotFound => 'Zona nu există.';
+
+  @override
+  String get adminFailureAnnouncementEnded => 'Anunțul e deja oprit.';
+
+  @override
+  String get adminFailureInvalidVersion =>
+      'Versiunea are forma 1.3.0 (trei numere).';
+
+  @override
+  String get adminFailureModeratorAdult =>
+      'Moderatorii locali au cel puțin 18 ani.';
+
+  @override
+  String get adminFailureModeratorArea =>
+      'Moderatorul local trebuie să locuiască în zona lui.';
+
+  @override
+  String get adminFailureGroupMissing => 'Zona nu are încă grupuri.';
+
+  @override
+  String get adminFailureAlreadyModerator =>
+      'E deja moderator local în această zonă.';
+
+  @override
+  String get adminFailureNetwork =>
+      'Serverul nu răspunde. Verifică internetul și încearcă din nou.';
 }

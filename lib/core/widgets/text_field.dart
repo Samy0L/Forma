@@ -36,6 +36,8 @@ class AppTextField extends StatefulWidget {
     this.inputFormatters,
     this.onChanged,
     this.onSubmitted,
+    this.labelVisible = true,
+    this.compact = false,
   }) : assert(!obscure || (showPasswordLabel != null && hidePasswordLabel != null));
 
   final String label;
@@ -71,6 +73,14 @@ class AppTextField extends StatefulWidget {
   final List<TextInputFormatter>? inputFormatters;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
+
+  /// `false`: eticheta nu se vede (rămâne pentru cititorul de ecran), ca la căutarea din bara de sus a
+  /// panoului de administrare.
+  final bool labelVisible;
+
+  /// Câmpul mic din bara de sus a panoului (Admin.dc.html): rază 10, fundal `surfaceSubtle`, text 14,
+  /// 44 înălțime (designul are 40, dar zona de atingere nu coboară sub 44). Fără [leadingIcon].
+  final bool compact;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -125,7 +135,9 @@ class _AppTextFieldState extends State<AppTextField> implements TextSelectionGes
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    final textStyle = AppTypography.inter(size: 15, lineHeight: 20);
+    final textStyle = widget.compact
+        ? AppTypography.inter(size: 14, lineHeight: 20)
+        : AppTypography.inter(size: 15, lineHeight: 20);
     final error = widget.error;
     final below = error ?? widget.hint;
     final borderColor = error != null ? AppColors.danger : (_focus.hasFocus ? p.text : p.lineStrong);
@@ -138,15 +150,15 @@ class _AppTextFieldState extends State<AppTextField> implements TextSelectionGes
       child: _gestures.buildGestureDetector(
         behavior: HitTestBehavior.translucent,
         child: Container(
-          height: 48,
+          height: widget.compact ? AppSizes.minTouchTarget : 48,
           padding: EdgeInsetsDirectional.only(
             start: widget.leadingIcon != null ? 42 : AppSpacing.s14,
             end: widget.obscure ? 52 : AppSpacing.s14,
           ),
           decoration: BoxDecoration(
-            color: p.surface,
+            color: widget.compact ? p.surfaceSubtle : p.surface,
             border: Border.all(color: borderColor),
-            borderRadius: AppRadii.circular(AppRadii.control),
+            borderRadius: AppRadii.circular(widget.compact ? AppRadii.innerLarge : AppRadii.control),
           ),
           alignment: AlignmentDirectional.centerStart,
           child: Stack(
@@ -228,28 +240,32 @@ class _AppTextFieldState extends State<AppTextField> implements TextSelectionGes
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              child: ExcludeSemantics(
-                child: Text.rich(
-                  TextSpan(
-                    text: widget.label,
-                    children: [
-                      if (widget.labelNote case final note?)
-                        TextSpan(text: ' $note', style: AppTypography.inter(size: 13, weight: 500).withColor(p.text3)),
-                    ],
+        if (widget.labelVisible)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: ExcludeSemantics(
+                  child: Text.rich(
+                    TextSpan(
+                      text: widget.label,
+                      children: [
+                        if (widget.labelNote case final note?)
+                          TextSpan(
+                            text: ' $note',
+                            style: AppTypography.inter(size: 13, weight: 500).withColor(p.text3),
+                          ),
+                      ],
+                    ),
+                    style: AppTypography.inter(size: 13, weight: 600).withColor(p.text),
                   ),
-                  style: AppTypography.inter(size: 13, weight: 600).withColor(p.text),
                 ),
               ),
-            ),
-            ?widget.labelAction,
-          ],
-        ),
+              ?widget.labelAction,
+            ],
+          ),
         // Cu [labelAction] rândul are deja 44 (zona de atingere), cu spațiu sub text.
-        if (widget.labelAction == null) const SizedBox(height: AppSpacing.s6),
+        if (widget.labelVisible && widget.labelAction == null) const SizedBox(height: AppSpacing.s6),
         if (widget.prefixText case final prefix?)
           Row(
             children: [

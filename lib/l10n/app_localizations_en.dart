@@ -4882,4 +4882,429 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountExportFirst => 'Export your data first';
+
+  @override
+  String get adminWindowTitle => 'Forma · Admin';
+
+  @override
+  String get adminTitle => 'Admin';
+
+  @override
+  String get adminNotConfigured =>
+      'The panel has no server configuration. Start it with --dart-define-from-file=env/dev.json (see README, “Admin panel, local”).';
+
+  @override
+  String get adminLoading => 'Loading…';
+
+  @override
+  String get adminComingSoon => 'This section comes in the next step.';
+
+  @override
+  String get adminSignInTitle => 'Sign in to the panel';
+
+  @override
+  String get adminSignInLead =>
+      'Administrators only. After the password, the panel asks for the code from your authenticator app.';
+
+  @override
+  String get adminEmail => 'Email';
+
+  @override
+  String get adminPassword => 'Password';
+
+  @override
+  String get adminSignIn => 'Sign in';
+
+  @override
+  String get adminSignInMissing => 'Enter your email and password.';
+
+  @override
+  String get adminSignInFailed => 'The email or password is incorrect.';
+
+  @override
+  String get adminSignInNote =>
+      'The session isn\'t kept in the browser: after reloading the page you sign in again, with the code.';
+
+  @override
+  String get adminRateLimited => 'Too many attempts. Wait a few minutes.';
+
+  @override
+  String get adminVerifyTitle => 'Verification code';
+
+  @override
+  String get adminVerifyLead =>
+      'Enter the 6-digit code from your authenticator app.';
+
+  @override
+  String get adminCodeLabel => '6-digit code';
+
+  @override
+  String get adminCodeInvalid => 'The code has 6 digits.';
+
+  @override
+  String get adminCodeFailed =>
+      'The code is wrong or has expired. Enter the new code from the app.';
+
+  @override
+  String get adminConfirm => 'Confirm';
+
+  @override
+  String get adminSignOut => 'Sign out';
+
+  @override
+  String get adminEnrollTitle => 'Two-step sign-in';
+
+  @override
+  String get adminEnrollLead =>
+      'The panel requires a code from an authenticator app (for example Google Authenticator, Aegis or 1Password). Without it, the panel shows nothing.';
+
+  @override
+  String get adminEnrollStepKey =>
+      '1. Add a new account in the app with this key:';
+
+  @override
+  String adminEnrollKeyLabel(String key) {
+    return 'Key: $key';
+  }
+
+  @override
+  String get adminEnrollCopy => 'Copy key';
+
+  @override
+  String get adminEnrollCopied => 'Copied';
+
+  @override
+  String get adminEnrollCopyLink => 'Copy link';
+
+  @override
+  String get adminEnrollType => 'Type: time-based (TOTP), 6 digits.';
+
+  @override
+  String get adminEnrollLink => 'Or, if the app accepts links:';
+
+  @override
+  String get adminEnrollStepCode => '2. Enter the first code shown by the app:';
+
+  @override
+  String get adminNoAccessTitle => 'This account has no access';
+
+  @override
+  String get adminNoAccessLead =>
+      'The panel is for administrators only. The role is granted only from the server console, not from the app.';
+
+  @override
+  String get adminSearchLabel => 'Search users';
+
+  @override
+  String get adminSearchPlaceholder =>
+      'Search users (first name or exact email)';
+
+  @override
+  String adminUserChip(String name) {
+    return '$name · Admin';
+  }
+
+  @override
+  String get adminMfaActive => '2FA ON';
+
+  @override
+  String get adminNavLabel => 'Sections';
+
+  @override
+  String adminNavCount(String label, int count) {
+    return '$label, $count';
+  }
+
+  @override
+  String get adminNavRequests => 'Group requests';
+
+  @override
+  String get adminNavReports => 'Reports';
+
+  @override
+  String get adminNavUsers => 'Users and suspensions';
+
+  @override
+  String get adminNavAnnouncements => 'Area announcements';
+
+  @override
+  String get adminNavModerators => 'Local moderators';
+
+  @override
+  String get adminNavAudit => 'Action log';
+
+  @override
+  String get adminNavVersion => 'App · minimum version';
+
+  @override
+  String get adminAuditNote =>
+      'Every action is written to the log, with the admin, the date and the reason. The log can\'t be deleted, not even by admins.';
+
+  @override
+  String get adminRequestsLead =>
+      'One request per locality. Approving creates General, Beginners and Home workouts automatically.';
+
+  @override
+  String get adminStatPending => 'pending';
+
+  @override
+  String adminStatApproved(String month) {
+    return 'approved in $month';
+  }
+
+  @override
+  String get adminStatRejected => 'rejected';
+
+  @override
+  String get adminRequestsEmpty => 'No pending requests.';
+
+  @override
+  String get adminColLocality => 'Locality';
+
+  @override
+  String get adminColCounty => 'County';
+
+  @override
+  String get adminColRequestedBy => 'Requested by';
+
+  @override
+  String get adminColDate => 'Date';
+
+  @override
+  String get adminColModerator => 'Local moderator';
+
+  @override
+  String get adminColActions => 'Actions';
+
+  @override
+  String get adminColMessage => 'Message';
+
+  @override
+  String get adminColGroup => 'Group';
+
+  @override
+  String get adminColReason => 'Reason';
+
+  @override
+  String get adminColReports => 'Reports';
+
+  @override
+  String get adminColStatus => 'Status';
+
+  @override
+  String adminAccountSince(String month) {
+    return 'account since $month';
+  }
+
+  @override
+  String get adminYes => 'Yes';
+
+  @override
+  String get adminNo => 'No';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminReject => 'Reject';
+
+  @override
+  String get adminRejectEllipsis => 'Reject…';
+
+  @override
+  String adminActionFor(String action, String target) {
+    return '$action: $target';
+  }
+
+  @override
+  String adminRejectTitle(String area) {
+    return 'Reject the request for $area';
+  }
+
+  @override
+  String get adminRejectLead =>
+      'The person who asked for the group sees the reason in the app.';
+
+  @override
+  String get adminRejectReason => 'Reason';
+
+  @override
+  String get adminRecentReports => 'Recent reports';
+
+  @override
+  String get adminReportsNote =>
+      'Messages with 3 reports are hidden automatically until reviewed. Kept for at most 90 days.';
+
+  @override
+  String adminAllReports(int count) {
+    return 'See all reports ($count)';
+  }
+
+  @override
+  String get adminReportsOpen => 'To review';
+
+  @override
+  String get adminReportsHidden => 'Hidden by moderation';
+
+  @override
+  String get adminReportsEmpty => 'No reports.';
+
+  @override
+  String adminReportWorkout(String title) {
+    return 'Workout: $title';
+  }
+
+  @override
+  String adminReportGroup(String area, String group) {
+    return '$area · $group';
+  }
+
+  @override
+  String get adminGroupGeneral => 'General';
+
+  @override
+  String adminToday(String time) {
+    return 'today, $time';
+  }
+
+  @override
+  String adminYesterday(String time) {
+    return 'yesterday, $time';
+  }
+
+  @override
+  String get adminStatusAutoHidden => 'Auto-hidden';
+
+  @override
+  String get adminStatusInReview => 'In review';
+
+  @override
+  String get adminStatusHidden => 'Hidden';
+
+  @override
+  String get adminHide => 'Hide';
+
+  @override
+  String get adminDismissReport => 'Dismiss report';
+
+  @override
+  String get adminSuspendAuthor => 'Suspend author…';
+
+  @override
+  String adminSuspendTitle(String name) {
+    return 'Suspend $name';
+  }
+
+  @override
+  String get adminSuspendLead =>
+      'The account loses access to Community (can\'t read, post or report). The plan and workouts keep working.';
+
+  @override
+  String get adminSuspendLength => 'Length';
+
+  @override
+  String get adminSuspendDay => '1 day';
+
+  @override
+  String get adminSuspendWeek => '7 days';
+
+  @override
+  String get adminSuspendMonth => '30 days';
+
+  @override
+  String get adminSuspendPermanent => 'Permanent';
+
+  @override
+  String get adminSuspendReason => 'Reason';
+
+  @override
+  String get adminSuspendReasonHint =>
+      'The suspended person sees it in the app. At most 300 characters.';
+
+  @override
+  String get adminSuspend => 'Suspend';
+
+  @override
+  String get adminFailureNotAdmin =>
+      'This account no longer has the admin role.';
+
+  @override
+  String get adminFailureMfa =>
+      'The session needs the verification code again.';
+
+  @override
+  String get adminFailureStale =>
+      'Something changed in the meantime (maybe another admin decided). The list has been updated.';
+
+  @override
+  String get adminFailureReasonRequired => 'Enter the reason.';
+
+  @override
+  String get adminFailureReasonTooLong =>
+      'The reason has at most 300 characters.';
+
+  @override
+  String get adminFailureInvalidUntil => 'The end date must be in the future.';
+
+  @override
+  String get adminFailureSuspendSelf => 'You can\'t suspend yourself.';
+
+  @override
+  String get adminFailureSuspendAdmin =>
+      'An admin can\'t be suspended from the panel.';
+
+  @override
+  String get adminFailureAlreadySuspended =>
+      'The account already has an active suspension.';
+
+  @override
+  String get adminFailureNoSuspension =>
+      'The account has no active suspension.';
+
+  @override
+  String get adminFailureUserNotFound => 'The account no longer exists.';
+
+  @override
+  String get adminFailureQueryTooShort => 'Enter at least 2 letters.';
+
+  @override
+  String get adminFailureTitleRequired => 'Enter the title.';
+
+  @override
+  String get adminFailureTitleTooLong => 'The title has at most 80 characters.';
+
+  @override
+  String get adminFailureBodyRequired => 'Enter the announcement text.';
+
+  @override
+  String get adminFailureBodyTooLong => 'The text has at most 500 characters.';
+
+  @override
+  String get adminFailureAreaNotFound => 'The area doesn\'t exist.';
+
+  @override
+  String get adminFailureAnnouncementEnded =>
+      'The announcement has already ended.';
+
+  @override
+  String get adminFailureInvalidVersion =>
+      'The version looks like 1.3.0 (three numbers).';
+
+  @override
+  String get adminFailureModeratorAdult => 'Local moderators are at least 18.';
+
+  @override
+  String get adminFailureModeratorArea =>
+      'A local moderator must live in their area.';
+
+  @override
+  String get adminFailureGroupMissing => 'The area has no groups yet.';
+
+  @override
+  String get adminFailureAlreadyModerator =>
+      'Already a local moderator in this area.';
+
+  @override
+  String get adminFailureNetwork =>
+      'The server isn\'t responding. Check your internet connection and try again.';
 }

@@ -72,6 +72,7 @@ class ModerationCase {
     this.exerciseCount,
     this.newRecords,
     this.authorName,
+    this.authorId,
     this.openReports = 0,
     this.reasons = const [],
     this.filtered = false,
@@ -94,6 +95,9 @@ class ModerationCase {
 
   /// „Andrei P.”; `null` dacă autorul și-a șters contul.
   final String? authorName;
+
+  /// Id-ul autorului: doar pentru admini (panoul, „Suspendă autorul…”); moderatorii locali nu-l primesc.
+  final String? authorId;
   final int openReports;
 
   /// Motivele raportărilor (fără cele puse de server).
@@ -132,6 +136,7 @@ class ModerationCase {
       other.exerciseCount == exerciseCount &&
       other.newRecords == newRecords &&
       other.authorName == authorName &&
+      other.authorId == authorId &&
       other.openReports == openReports &&
       listEquals(other.reasons, reasons) &&
       other.filtered == filtered &&
@@ -149,6 +154,7 @@ class ModerationCase {
     exerciseCount,
     newRecords,
     authorName,
+    authorId,
     openReports,
     Object.hashAll(reasons),
     filtered,
