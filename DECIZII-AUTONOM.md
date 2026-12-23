@@ -871,6 +871,43 @@ După `Admin.dc.html`. Panoul e o aplicație Flutter web în același repo (`lib
 - **ecranul „Actualizează aplicația” nu are design**: e compus din componentele existente, fără linkuri spre magazine (încă nu există);
 - **sesiunea panoului nu expiră singură după inactivitate**: doar la închiderea sau reîncărcarea paginii; notat în TODO.
 
+### Rezumat pasul 13 (23.12.2026, lucru autonom)
+
+Gata, pe `etapa-5`, în 5 commituri (13A–13E). Analiza e curată, cele 1140 de teste Flutter și cele 485 de teste pgTAP trec.
+
+- **Serverul** (doar local): migrarea `20261223120000_admin_panel.sql`, descrisă mai sus la 13A; 73 de teste pgTAP noi.
+- **Aplicația de pe telefon** (13B):
+  - ecranul „Contul tău e suspendat în Comunitate”, cu motivul;
+  - anunțul zonei deasupra chatului, cu „×”;
+  - ecranul „Actualizează aplicația” când versiunea instalată e sub minim. Fără server sau fără internet, nu blochează nimic.
+- **Panoul web** (13C, 13D), în `lib/admin/`, pornit cu `flutter run -d chrome -t lib/admin/main.dart` (README, „Panoul de administrare, local”):
+  - intrarea cu email și parolă, apoi TOTP obligatoriu (înregistrarea factorului la prima intrare, codul la fiecare intrare);
+  - cele 7 secțiuni: cereri de grupuri, raportări, utilizatori și suspendări, anunțuri pe zone, moderatori locali, jurnalul (doar de citit) și versiunea minimă;
+  - 40 de teste de widget și unitare noi pentru panou, inclusiv așezarea la 1440, 1024 (text 1,3×) și 390 px.
+- **Verificarea cap-coadă** (13E), pe serverul local: 73 de verificări, toate trecute (scriptul `admin_panel_e2e.mjs` din scratchpad, cu aceleași apeluri ca panoul). A verificat:
+  - fără rol: „Contul nu are acces”; fără al doilea pas, niciun apel de admin nu merge; codul TOTP greșit e refuzat;
+  - căutarea: după prenume și după emailul scris exact, **fără email și fără telefon în rezultate**; o bucată de email nu găsește nimic;
+  - suspendarea: motivul obligatoriu, finalul în viitor, fără suspendarea propriei persoane sau a altui admin. Cel suspendat nu mai citește și nu mai scrie în grup și își vede motivul; după ridicare (cu motiv) citește din nou. Exportul lui conține suspendările;
+  - anunțurile: zona A le vede pe ale ei și pe cele pentru toți, zona B doar pe cele pentru toți; aplicația nu primește autorul anunțului; după oprire, anunțul dispare;
+  - versiunea minimă: o citește și cine n-are cont, iar formatul e verificat. La final a fost pusă înapoi pe „fără minim”;
+  - jurnalul: toate acțiunile noi, cu cine și pe cine, fără emailuri, cu pagini. Nu se poate șterge prin API.
+- **O verificare reparată în script, nu în server:** un cont suspendat care cere mesajele grupului primește o listă goală, nu o eroare. `group_messages` rulează cu drepturile celui care cere, iar regulile de acces pe `messages` îl opresc. Comportamentul e cel dorit; scriptul verifică acum că mesajul unui membru din zonă nu se mai vede.
+- **Un test pgTAP depindea de starea bazei:** după verificarea cap-coadă, testul anunțurilor număra și anunțurile lăsate de script în baza locală. Acum golește anunțurile la începutul tranzacției lui, care se anulează oricum la final. Serverul nu s-a schimbat, iar baza locală n-a fost resetată.
+- **Compilarea web:** `flutter build web -t lib/admin/main.dart` merge, fără opțiuni în plus. În `build/web` nu e nicio cheie: configurarea vine doar din `--dart-define-from-file` la rulare.
+- **Pachete noi:** niciunul.
+- **Decizii mici, luate pe parcurs:**
+  - textele panoului stau în ARB-ul aplicației, cu prefixul `admin`. `flutter gen-l10n` folosește un singur `l10n.yaml`, iar separarea ar cere un pachet Dart separat; notat în TODO;
+  - câmpul de căutare din bara de sus are 44 de înălțime (designul are 40), pentru zona de atingere. Butoanele din tabele au 36 vizibili, iar zona de atingere rămâne 44;
+  - sub 900 px meniul trece deasupra secțiunii, iar sub 760 px tabelele derulează pe orizontală;
+  - în „Raportări”, un mesaj „în verificare” are toate trei acțiunile („Ascunde”, „Respinge raportul”, „Suspendă autorul…”), iar unul „ascuns automat” are „Restabilește” și „Suspendă autorul…”;
+  - în „Utilizatori”, butonul „Suspendă…” lipsește la admini și la contul propriu (oricum le refuză serverul);
+  - duratele: suspendarea o zi / 7 zile / 30 de zile / definitiv; anunțul 7 zile / 30 de zile / până la oprire. O dată aleasă din calendar ar cere un selector de dată, care nu are design;
+  - versiunea minimă cere confirmare, cu avertismentul că blochează telefoanele mai vechi și că versiunea trebuie să fie deja în magazin;
+  - jurnalul se încarcă câte 50. Detaliile arată doar ce înțelege un om (motivul, titlul, versiunea, termenul), fără id-uri interne; o acțiune necunoscută apare cu numele de pe server;
+  - `web/index.html` are `noindex` și `no-referrer`. Iconițele web sunt cele implicite din Flutter; notat în TODO;
+  - `flutter create --platforms=web` voia să actualizeze pachetele din `pubspec.lock`. Am păstrat versiunile existente;
+  - câmpul de text are acum și varianta pe mai multe rânduri (`lines`), folosită la textul anunțului.
+
 ## Întrebări
 
 - **Pasul 11: legătura „Între timp, vezi grupul Cluj-Napoca · 8 km” din `CerereGrup` și „Vezi grupul Cluj-Napoca între timp” din `CerereTrimisa`.** Ca să meargă, cine n-are grup ar trebui să poată citi (sau și scrie în) grupul celei mai apropiate zone cu grupuri. Asta schimbă regulile de acces de pe server: acum fiecare vede doar grupurile zonei din profil. Variante:

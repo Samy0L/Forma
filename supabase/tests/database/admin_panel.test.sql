@@ -8,6 +8,10 @@ insert into public.legal_documents (kind, version, url) values
   ('terms', 't1', 'https://forma.invalid/t'),
   ('privacy', 't1', 'https://forma.invalid/p');
 
+-- Testul numără doar anunțurile lui: baza locală poate avea anunțuri din verificările manuale sau
+-- cap-coadă. Tranzacția se anulează la final, deci nu se pierde nimic.
+delete from public.announcements;
+
 create function pg_temp.signup(id uuid, first_name text, locality integer) returns void language sql as $$
   insert into auth.users (id, email, raw_user_meta_data, aud, role)
   values (id, id::text || '@test.ro', jsonb_build_object(
