@@ -1224,6 +1224,52 @@ Scrise la finalul pasului 15. Pasul 16 nu e început.
 8. **Google Play Data safety și etichetele Apple:** scriu eu în `LANSARE.md` un răspuns propus la fiecare întrebare, din ce face codul (ce date, de ce, cu ce acord), pe care îl verifici și îl completezi tu în consolă? Recomand **da**.
 9. **Curățarea TODO:** punctele bifate se mută într-o secțiune „Făcute” la final sau se șterg (rămân în git)? Recomand **„Făcute”, la final, pe scurt**, ca să se vadă ce s-a verificat pe telefon.
 
+## Plan pas 16 (teste de flux, curățarea pe server, LANSARE.md), 23.12.2026
+
+**Răspunsurile tale:** ca recomandarea la toate cele 9 întrebări, cu completările:
+1. testele de flux mai au două drumuri: planul flexibil (sari peste, mută, antrenament în plus) și un antrenament ghidat complet fără internet (cu clip din cache și fără clip);
+2. contul neconfirmat șters de pe server: aplicația spune clar că linkul de confirmare a expirat și oferă crearea din nou a contului; planul și istoricul de pe telefon rămân; cu test;
+3. job-urile de ștergere: migrarea doar pe serverul local; pe forma-dev doar după aprobarea ta, cu dry-run întâi;
+4. `LANSARE.md` conține și: iOS fără Mac (Apple Developer Program, Codemagic, TestFlight; cheia App Store Connect o pui doar tu în Codemagic; valorile din `env/*.json` ca variabile de mediu în Codemagic; `codemagic.yaml` într-un pas separat), clipurile reale și verificarea antrenorului, SMTP propriu și șabloanele în română, pagina web de ștergere a contului, planul Pro și proiectul de producție „forma” în Frankfurt, testul cu două telefoane și testele rămase din panou, Termenii și Politica verificate de un avocat GDPR, regula Sentry pentru crash-urile native și verificarea pe iOS a fișierelor PostHog și Sentry; plus tot ce e deja în TODO pentru lansare.
+
+Reguli: lucru pe `etapa-5`, câte un commit pe sub-pas, push pe origin; nimic pe `main`, nimic pe forma-dev sau în altă consolă. Serverul local îl pornesc eu (cu Docker Desktop) doar pentru 16A–16B și îl opresc după.
+
+### Sub-pași
+
+- **16A, curățarea pe server (migrare nouă, doar local):** o funcție `private.purge_retention()` și un job `pg_cron` zilnic, `forma-retention`, separat de cel al mesajelor raportate:
+  - jurnalul de administrare: intrările mai vechi de **2 ani** se șterg;
+  - suspendările încheiate (ridicate sau expirate) se șterg la **2 ani** de la final; cele active, inclusiv cele definitive, nu se ating;
+  - conturile neconfirmate se șterg (cu profilul și acordurile, prin `on delete cascade`) când **și crearea, și ultimul email de confirmare** au mai mult de **7 zile**. Un cont confirmat nu e atins niciodată;
+  - teste pgTAP (fiecare caz, plus granițele: 6 zile, retrimis ieri, suspendarea definitivă) și drepturile funcției (doar `postgres`).
+- **16B, verificările cap-coadă în repo (`tool/e2e/`):** scripturile din scratchpad, toate în Node (cele în Python rescrise, ca să nu mai trebuiască Python):
+  - un `lib.mjs` comun cu garda „doar `http://127.0.0.1` / `localhost`”, care refuză orice alt server;
+  - cheile luate la rulare din `npx supabase status -o env`, ținute doar în memorie, niciodată afișate sau scrise în fișiere;
+  - un singur `run_all.mjs`, care le rulează pe rând și spune la final câte au trecut;
+  - un script nou pentru curățare (contul neconfirmat vechi dispare, cel nou rămâne);
+  - instrucțiuni în README. Nu intră în `flutter test`, pentru că cer Docker.
+- **16C, contul neconfirmat șters de pe server (în aplicație):** vezi deciziile de mai jos. Test de widget pentru drumul întreg: banner → ecranul cu linkul expirat → „Creează contul din nou” → ContNou cu emailul completat; planul și istoricul rămân.
+- **16D, testele de flux** (`test/features/stage5_flow_test.dart`), prin ecrane, cu depozitele din memorie, fără rețea:
+  1. cont nou → acorduri → confirmare → chestionar → plan → primul antrenament → rezumat;
+  2. telefon nou: „Am deja cont” → planul și istoricul aduse din cont;
+  3. Comunitate: vârstă → localitate → grup → mesaj → raportare; cererea de grup;
+  4. Profil: acordurile retrase (sincronizarea și telemetria se opresc), export, ștergerea contului;
+  5. actualizarea obligatorie;
+  6. planul flexibil: sari peste, mută, antrenament în plus;
+  7. antrenamentul ghidat complet fără internet: cu clipul din cache și fără clip (manechinul).
+- **16E, testele de așezare** (320×568, text 1,3×, ro și en) pentru ecranele Etapei 5 care nu le au încă: ContNou, Acorduri, Autentificare, Parolă nouă, Profil, Date personale, Avatar și ConfirmaEmail cu linkul expirat.
+- **16F, `LANSARE.md` și TODO:** lista pentru lansare pe secțiuni, cu cine face fiecare punct; răspunsurile propuse pentru Google Play Data safety și etichetele Apple; TODO curățat (punctele de lansare mutate, cele bifate într-o secțiune „Făcute” la final); la final `flutter analyze`, `flutter test`, build APK debug și rezumatul.
+
+### Decizii mici (varianta prudentă)
+
+1. **Cum află telefonul că un cont neconfirmat a fost șters.** Fără sesiune, aplicația nu poate întreba serverul despre cont fără un punct de acces anonim de tipul „există un cont neconfirmat pentru …?”. Un asemenea punct ar spune oricui care adrese au deja cont, deci nu îl fac. Telefonul ține minte când a plecat ultimul email de confirmare (la creare și la fiecare „Retrimite”) și, după **8 zile** (cele 7 ale serverului plus o zi pentru jobul de noapte), consideră contul șters. Același ecran apare și când un link de confirmare eșuează după cele 8 zile.
+2. **Un link eșuat cât contul așteaptă confirmarea** (înainte de cele 8 zile) duce acum la ConfirmaEmail, cu „Linkul a expirat sau a fost deja folosit. Cere altul cu Retrimite emailul.” Până acum ducea la Autentificare, cu resetarea parolei deschisă, care nu are legătură cu confirmarea.
+3. **„Creează contul din nou”** uită contul vechi de pe telefon și deschide ContNou cu emailul vechi completat (se poate schimba). Planul, istoricul, pozele și calendarul nu se ating. Contul vechi nu mai există pe server, deci nu se șterge nimic acolo.
+4. **`account_created`** (telemetria) se trimite doar când contul a fost chiar confirmat. Renunțarea la contul vechi nu mai contează drept cont creat.
+5. **Fișierul `account.json`** primește `pendingSince`. Un fișier vechi, fără dată, o primește la prima pornire (data pornirii), deci cele 8 zile se numără de atunci.
+6. **Jurnalul de administrare rămâne „doar adăugare”.** Ștergerea e permisă doar funcției de curățare (un semnal setat de ea, doar în tranzacția ei) și doar pentru intrările mai vechi de 2 ani. Curățarea scrie în jurnal o singură intrare, cu numerele (câte intrări, suspendări și conturi), fără id-uri sau emailuri, și doar dacă a șters ceva.
+7. **Jobul** rulează la 03:47 UTC, după cel al mesajelor raportate (03:17).
+8. **Scripturile cap-coadă lasă date în baza locală**, ca și până acum (conturi cu adrese `@forma.invalid` și `@exemplu.ro`); `npx supabase db reset` le șterge.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
