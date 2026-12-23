@@ -1,7 +1,7 @@
 // Comunitatea (pasul 10): grupul zonei, mesajele prin REST și Realtime, raportările, blocările,
 // filtrul de cuvinte și limitele pentru conturile noi, cu aceleași apeluri ca aplicația.
 // Doar pe serverul local: cheile și garda vin din lib.mjs. Rulare: `node tool/e2e/run_all.mjs`.
-import { KEY, URL, check, claims, finish, insert, psql, refused, req, rpc, sleep, totp } from './lib.mjs';
+import { KEY, URL, check, claims, currentConsents, finish, insert, psql, refused, req, rpc, sleep, totp } from './lib.mjs';
 
 const run = Date.now().toString(36);
 async function user(tag, siruta, age) {
@@ -9,7 +9,7 @@ async function user(tag, siruta, age) {
   const s = await req('POST', '/auth/v1/signup', {
     email, password: 'parola-test-123',
     data: { first_name: `Test${tag}`, last_name: 'Popescu', locality_siruta: siruta,
-      consents: [{ kind: 'terms', version: 'test-1' }, { kind: 'privacy', version: 'test-1' }] },
+      consents: await currentConsents() },
   });
   check(`cont ${tag}`, s.status === 200, s);
   psql(`update auth.users set email_confirmed_at = now() where email = '${email}'`);
