@@ -2,7 +2,7 @@
 -- efectul lor în Comunitate), căutarea fără emailuri, anunțurile, versiunea minimă, jurnalul și exportul.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(73);
+select plan(78);
 
 insert into public.legal_documents (kind, version, url) values
   ('terms', 't1', 'https://forma.invalid/t'),
@@ -196,6 +196,25 @@ select results_eq($$select title, active from public.admin_announcements(true) o
   $$values ('Întâlnire în parc'::text, false), ('Regulile noi'::text, true)$$, 'cu cele oprite: starea fiecăruia');
 select pg_temp.as_user('10000000-0000-0000-0000-000000000002');
 select results_eq($$select title from public.my_announcements()$$, $$values ('Regulile noi'::text)$$, 'Vlad nu mai vede anunțul oprit');
+
+-- Suspendarea permanentă (fără dată de sfârșit): motiv obligatoriu, în jurnal, se poate ridica -----------
+
+select pg_temp.as_user('10000000-0000-0000-0000-000000000005', 'aal2');
+select throws_ok($$select public.admin_suspend_user('10000000-0000-0000-0000-000000000003', '  ', null)$$,
+  '23514', 'reason_required', 'permanentă fără motiv: refuzată');
+select lives_ok($$select public.admin_lift_suspension('10000000-0000-0000-0000-000000000004', 'Contestație acceptată')$$,
+  'permanentă: ridicată cu motiv');
+select pg_temp.as_user('10000000-0000-0000-0000-000000000004');
+select is(public.my_suspension(), null, 'după ridicarea celei permanente: nicio suspendare');
+select isnt(public.my_moderation(), null, 'după ridicare: Mara moderează din nou');
+reset role;
+select results_eq(
+  $$select action, details ->> 'reason', details ? 'until' and details ->> 'until' is null from private.audit_log
+    where target_user_id = '10000000-0000-0000-0000-000000000004' and action like 'user.%' order by id$$,
+  $$values ('user.suspended'::text, 'Abuz de moderare'::text, true),
+           ('user.unsuspended', 'Contestație acceptată', false)$$,
+  'jurnalul: suspendarea permanentă (fără final) și ridicarea, cu motivele');
+set local role authenticated;
 
 -- Versiunea minimă ---------------------------------------------------------------------------------------
 

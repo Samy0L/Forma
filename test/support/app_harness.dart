@@ -44,6 +44,8 @@ import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/photos/data/reminder_notifications.dart';
+import 'package:forma/features/profile/domain/support_contact.dart';
+import 'package:forma/features/profile/presentation/profile_screen.dart' show supportContactProvider;
 import 'package:forma/features/sync/data/health_sync_owner_repository.dart';
 import 'package:forma/features/sync/data/health_sync_repository.dart';
 import 'package:forma/features/telemetry/data/telemetry_clients.dart';
@@ -411,6 +413,9 @@ Future<ProviderContainer> pumpForma(
 
   /// `null`: fără chei, deci telemetria nu pornește (ca într-un build fără `env`).
   TestTelemetry? telemetry,
+
+  /// Adresa și pagina de suport („Ajutor și contact” din Profil); implicit niciuna.
+  SupportContact support = SupportContact.none,
 }) async {
   final s = services ?? TestServices();
   if (catalog != CatalogCorrections.none) {
@@ -468,6 +473,7 @@ Future<ProviderContainer> pumpForma(
       ),
       if (emailApp != null) emailAppProvider.overrideWithValue(emailApp),
       if (linkOpener != null) linkOpenerProvider.overrideWithValue(linkOpener),
+      supportContactProvider.overrideWithValue(support),
       if (calendarGateway != null) calendarGatewayProvider.overrideWithValue(calendarGateway),
       healthSyncRepositoryProvider.overrideWithValue(healthSyncRepository),
       healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner)),

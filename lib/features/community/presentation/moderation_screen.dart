@@ -118,6 +118,7 @@ String _caseReasons(AppLocalizations l10n, ModerationCase item) => [
   [
     for (final reason in item.reasons) reportReasonLabel(l10n, reason),
     if (item.filtered) l10n.moderationFiltered,
+    if (item.blocked) l10n.moderationBlocked,
   ].join(', '),
 ].where((part) => part.isNotEmpty).join(' · ');
 

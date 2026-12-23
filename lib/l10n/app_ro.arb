@@ -2036,6 +2036,7 @@
     }
   },
   "moderationFiltered": "cuvânt din listă",
+  "moderationBlocked": "autor blocat",
   "moderationAuthorDeleted": "Cont șters",
   "moderationMeta": "{author} · {time} · {group}",
   "@moderationMeta": {
@@ -2135,7 +2136,8 @@
   "communityGroupBeginners": "Începători",
   "communityGroupHome": "Antrenament acasă",
   "communityRulesTitle": "Regulile grupului",
-  "communityRuleRespect": "Fii respectuos: fără insulte, hărțuire sau discriminare.",
+  "communityRuleRespect": "Fii respectuos: fără insulte, hărțuire sau discriminare. Detalii în Termeni, la „Conținut interzis și urmări”.",
+  "communityRulesTerms": "Deschide Termenii",
   "communityRuleNoSpam": "Fără reclame, spam sau vânzări.",
   "communityRulePrivacy": "Nu publica date personale, nici ale tale, nici ale altora.",
   "communityRuleHealth": "Sfaturile din grup nu înlocuiesc un medic sau un antrenor.",
@@ -2180,7 +2182,7 @@
       }
     }
   },
-  "communityBlockBody": "Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului.",
+  "communityBlockBody": "Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului. Mesajul ajunge și la moderatori.",
   "communityBlockConfirm": "Blochează",
   "communityShareTitle": "Partajează ultimul antrenament",
   "communityShareLead": "Grupul vede doar numele antrenamentului, câte exerciții ai făcut și recordurile noi. Fără poze, fără locație.",
@@ -2263,6 +2265,18 @@
   "localityLocationFailed": "Nu am putut afla locația. Încearcă din nou sau caută după nume.",
   "profileDataSources": "Surse de date",
   "profileDataSourcesValue": "SIRUTA, Wikidata",
+  "profileGroupHelp": "Ajutor și contact",
+  "profileSupportEmail": "Scrie-ne",
+  "profileSupportPage": "Pagina de suport",
+  "profileSupportSubject": "Forma: ajutor",
+  "profileSupportCopied": "Nu am găsit o aplicație de email. Am copiat adresa: {email}",
+  "@profileSupportCopied": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "dataSourcesTitle": "Surse de date",
   "dataSourcesLead": "Forma folosește aceste date publice. Mulțumim celor care le întrețin.",
   "dataSourcesLocalitiesLabel": "Lista localităților",
@@ -3030,7 +3044,18 @@
   "adminSignIn": "Intră",
   "adminSignInMissing": "Scrie emailul și parola.",
   "adminSignInFailed": "Emailul sau parola nu sunt corecte.",
-  "adminSignInNote": "Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.",
+  "adminSignInNote": "Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul. După 30 de minute fără activitate, panoul te deconectează.",
+  "adminIdleWarning": "Nicio activitate de aproape 30 de minute. Te deconectăm în {seconds} s.",
+  "@adminIdleWarning": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "adminIdleAnnounce": "Nicio activitate de aproape 30 de minute. Te deconectăm într-un minut.",
+  "adminIdleStay": "Rămân conectat",
+  "adminIdleSignedOut": "Te-am deconectat după 30 de minute fără activitate. Intră din nou, cu codul.",
   "adminRateLimited": "Prea multe încercări. Așteaptă câteva minute.",
   "adminVerifyTitle": "Codul de verificare",
   "adminVerifyLead": "Scrie codul de 6 cifre din aplicația de autentificare.",

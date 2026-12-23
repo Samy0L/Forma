@@ -76,6 +76,7 @@ class ModerationCase {
     this.openReports = 0,
     this.reasons = const [],
     this.filtered = false,
+    this.blocked = false,
     this.lastReportedAt,
   });
 
@@ -105,6 +106,9 @@ class ModerationCase {
 
   /// Oprit de lista de cuvinte a serverului.
   final bool filtered;
+
+  /// Raportat prin „Blochează” (cineva l-a blocat pe autor din acest mesaj).
+  final bool blocked;
   final DateTime? lastReportedAt;
 
   bool get authorDeleted => authorName == null;
@@ -140,6 +144,7 @@ class ModerationCase {
       other.openReports == openReports &&
       listEquals(other.reasons, reasons) &&
       other.filtered == filtered &&
+      other.blocked == blocked &&
       other.lastReportedAt == lastReportedAt;
 
   @override
@@ -158,6 +163,7 @@ class ModerationCase {
     openReports,
     Object.hashAll(reasons),
     filtered,
+    blocked,
     lastReportedAt,
   );
 }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +9,7 @@ import 'package:intl/intl.dart';
 
 import '../../../app/debug_tools.dart';
 import '../../../app/router.dart';
+import '../../../core/device/email_app.dart';
 import '../../../core/device/notification_permission.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -31,9 +33,14 @@ import '../../plan/presentation/saved_plan_controller.dart';
 import '../../sync/presentation/account_binding.dart';
 import '../../sync/presentation/health_sync_controller.dart';
 import '../../sync/presentation/local_data_sheet.dart';
+import '../domain/support_contact.dart';
+
+/// Adresa și pagina de suport din `env/<mediu>.json`; în teste se dau direct.
+final supportContactProvider = Provider<SupportContact>((ref) => SupportContact.fromEnvironment());
 
 /// Tabul Profil (Profil.dc.html). Cu cont: avatarul, „Andrei P.”, localitatea și grupurile Cont,
-/// Antrenament, Confidențialitate, apoi „Deconectează-te” / „Șterge contul”. Fără cont (designul
+/// Antrenament, Confidențialitate, Ajutor și contact (doar cu adresa sau pagina de suport, vezi
+/// [SupportContact]), apoi „Deconectează-te” / „Șterge contul”. Fără cont (designul
 /// nu are starea asta): titlul „Profil”, intrările spre cont (doar cu server) și setările de pe
 /// telefon.
 class ProfileScreen extends ConsumerWidget {
@@ -249,6 +256,7 @@ class ProfileScreen extends ConsumerWidget {
         if (accountRows.isNotEmpty) _ProfileGroup(title: l10n.profileGroupAccount, rows: accountRows),
         _ProfileGroup(title: l10n.profileGroupTraining, rows: trainingRows),
         if (privacyRows.isNotEmpty) _ProfileGroup(title: l10n.profileGroupPrivacy, rows: privacyRows),
+        const _SupportGroup(),
       ],
     );
   }
@@ -403,6 +411,66 @@ class _ProfileRow extends StatelessWidget {
       semanticLabel: value == null || value!.isEmpty ? label : '$label, $value',
       excludeChildSemantics: true,
       builder: (context, pressed) => row(pressed),
+    );
+  }
+}
+
+/// „Ajutor și contact”: „Scrie-ne” (aplicația de email, cu subiectul) și „Pagina de suport” (browserul).
+/// Fiecare rând apare doar cu valoarea lui validă; fără niciunul, grupul lipsește. Dacă emailul nu se
+/// poate deschide, adresa se copiază, iar sub grup apare nota.
+class _SupportGroup extends ConsumerStatefulWidget {
+  const _SupportGroup();
+
+  @override
+  ConsumerState<_SupportGroup> createState() => _SupportGroupState();
+}
+
+class _SupportGroupState extends ConsumerState<_SupportGroup> {
+  bool _copied = false;
+
+  Future<void> _writeUs(SupportContact contact, AppLocalizations l10n) async {
+    final opened = await ref.read(linkOpenerProvider).open(contact.mailto(l10n.profileSupportSubject)!);
+    if (opened || !mounted) return;
+    await Clipboard.setData(ClipboardData(text: contact.email!));
+    if (mounted) setState(() => _copied = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final contact = ref.watch(supportContactProvider);
+    if (contact.isEmpty) return const SizedBox.shrink();
+    final chevron = AppIcon(AppIcons.chevronRight, size: 16, color: context.palette.text3);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _ProfileGroup(
+          title: l10n.profileGroupHelp,
+          rows: [
+            if (contact.email != null)
+              _ProfileRow(
+                label: l10n.profileSupportEmail,
+                value: contact.email,
+                trailing: chevron,
+                onTap: () => unawaited(_writeUs(contact, l10n)),
+              ),
+            if (contact.page != null)
+              _ProfileRow(
+                label: l10n.profileSupportPage,
+                value: contact.pageLabel,
+                trailing: chevron,
+                onTap: () => unawaited(ref.read(linkOpenerProvider).open(contact.page!)),
+              ),
+          ],
+        ),
+        if (_copied) ...[
+          const SizedBox(height: AppSpacing.s8),
+          Semantics(
+            liveRegion: true,
+            child: InlineNote(icon: AppIcons.info, text: l10n.profileSupportCopied(contact.email!)),
+          ),
+        ],
+      ],
     );
   }
 }

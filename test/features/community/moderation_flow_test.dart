@@ -28,6 +28,7 @@ void main() {
     ModerationStatus status, {
     String text = 'Cumpărați suplimente aici',
     String? author = 'Ana P.',
+    bool blocked = false,
   }) => ModerationCase(
     messageId: id,
     groupKind: GroupKind.beginners,
@@ -38,6 +39,7 @@ void main() {
     authorName: author,
     openReports: status == ModerationStatus.hiddenByModerator ? 0 : 2,
     reasons: const [ReportReason.spam],
+    blocked: blocked,
   );
 
   Future<void> openModeration(WidgetTester tester, InMemoryModerationRepository moderation) => pumpForma(
@@ -90,7 +92,7 @@ void main() {
       summary: cluj,
       open: [
         item('m1', ModerationStatus.inReview),
-        item('m2', ModerationStatus.autoHidden, text: 'Alt mesaj'),
+        item('m2', ModerationStatus.autoHidden, text: 'Alt mesaj', blocked: true),
       ],
     );
     await openModeration(tester, moderation);
@@ -99,7 +101,8 @@ void main() {
     expect(find.text('ÎN VERIFICARE'), findsOneWidget);
     expect(find.text('ASCUNS AUTOMAT'), findsOneWidget);
     expect(find.text('Ana P. · 09:30 · Începători'), findsNWidgets(2));
-    expect(find.text('2 raportări · Spam sau reclamă'), findsNWidgets(2));
+    expect(find.text('2 raportări · Spam sau reclamă'), findsOneWidget);
+    expect(find.text('2 raportări · Spam sau reclamă, autor blocat'), findsOneWidget, reason: 'și prin „Blochează”');
     expect(find.text('Niciun mesaj ascuns de moderare.'), findsOneWidget);
     expect(find.textContaining('Nu vezi cine a raportat'), findsOneWidget);
   });

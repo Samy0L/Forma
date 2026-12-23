@@ -1,8 +1,12 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/device/email_app.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/domain/account_models.dart';
+import '../../account/presentation/account_providers.dart';
 import '../domain/community.dart';
 import '../domain/community_notices.dart';
 import '../domain/community_settings.dart';
@@ -49,6 +53,29 @@ Future<int?> showBirthYearPicker(BuildContext context, {required List<int> years
       },
     );
 
+/// „Deschide Termenii” sub reguli: regula „Fii respectuos” trimite la secțiunea „Conținut interzis și
+/// urmări”. Doar cu server (Termenii în vigoare vin de acolo); altfel nu apare.
+class CommunityTermsLink extends ConsumerWidget {
+  const CommunityTermsLink({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final documents = ref.watch(legalDocumentsProvider).value ?? const <LegalDocument>[];
+    final terms = documents.where((d) => d.kind == ConsentKind.terms).firstOrNull;
+    if (terms == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.s4),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: GhostLink(
+          label: AppLocalizations.of(context).communityRulesTerms,
+          onPressed: () => ref.read(linkOpenerProvider).open(terms.url),
+        ),
+      ),
+    );
+  }
+}
+
 /// Regulile grupului. Cu [accept], foaia cere acceptarea (înainte de primul mesaj): `true` =
 /// „Accept regulile”.
 Future<bool> showRulesSheet(BuildContext context, {bool accept = false}) async =>
@@ -75,7 +102,13 @@ Future<bool> showRulesSheet(BuildContext context, {bool accept = false}) async =
           child: Flexible(
             child: SingleChildScrollView(
               padding: const EdgeInsets.only(top: AppSpacing.s12),
-              child: StepList(steps: communityRules(l10n)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  StepList(steps: communityRules(l10n)),
+                  const CommunityTermsLink(),
+                ],
+              ),
             ),
           ),
         );

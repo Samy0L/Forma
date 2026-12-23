@@ -3544,6 +3544,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moderationFiltered => 'word from the list';
 
   @override
+  String get moderationBlocked => 'author blocked';
+
+  @override
   String get moderationAuthorDeleted => 'Deleted account';
 
   @override
@@ -3734,7 +3737,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityRuleRespect =>
-      'Be respectful: no insults, harassment or discrimination.';
+      'Be respectful: no insults, harassment or discrimination. Details in the Terms, under “Prohibited content and consequences”.';
+
+  @override
+  String get communityRulesTerms => 'Open the Terms';
 
   @override
   String get communityRuleNoSpam => 'No ads, spam or selling.';
@@ -3818,7 +3824,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get communityBlockBody =>
-      'You won\'t see their messages or workouts anymore. You can unblock them anytime from the group details.';
+      'You won\'t see their messages or workouts anymore. You can unblock them anytime from the group details. The message also goes to the moderators.';
 
   @override
   String get communityBlockConfirm => 'Block';
@@ -4026,6 +4032,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileDataSourcesValue => 'SIRUTA, Wikidata';
+
+  @override
+  String get profileGroupHelp => 'Help and contact';
+
+  @override
+  String get profileSupportEmail => 'Email us';
+
+  @override
+  String get profileSupportPage => 'Support page';
+
+  @override
+  String get profileSupportSubject => 'Forma: help';
+
+  @override
+  String profileSupportCopied(String email) {
+    return 'We couldn\'t find an email app. We copied the address: $email';
+  }
 
   @override
   String get dataSourcesTitle => 'Data sources';
@@ -5250,7 +5273,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminSignInNote =>
-      'The session isn\'t kept in the browser: after reloading the page you sign in again, with the code.';
+      'The session isn\'t kept in the browser: after reloading the page you sign in again, with the code. After 30 minutes without activity, the panel signs you out.';
+
+  @override
+  String adminIdleWarning(int seconds) {
+    return 'No activity for almost 30 minutes. Signing you out in $seconds s.';
+  }
+
+  @override
+  String get adminIdleAnnounce =>
+      'No activity for almost 30 minutes. Signing you out in a minute.';
+
+  @override
+  String get adminIdleStay => 'Stay signed in';
+
+  @override
+  String get adminIdleSignedOut =>
+      'We signed you out after 30 minutes without activity. Sign in again, with the code.';
 
   @override
   String get adminRateLimited => 'Too many attempts. Wait a few minutes.';

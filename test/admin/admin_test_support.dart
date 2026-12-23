@@ -23,6 +23,7 @@ Future<ProviderContainer> pumpAdmin(
   required InMemoryAdminRepository repository,
   Size size = adminScreen,
   double textScale = 1,
+  Clock? clock,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -38,7 +39,7 @@ Future<ProviderContainer> pumpAdmin(
     overrides: [
       adminAuthProvider.overrideWithValue(auth),
       adminRepositoryProvider.overrideWithValue(repository),
-      clockProvider.overrideWithValue(() => designNow),
+      clockProvider.overrideWithValue(clock ?? () => designNow),
     ],
   );
   addTearDown(container.dispose);
@@ -123,6 +124,7 @@ InMemoryAdminRepository designAdminData() => InMemoryAdminRepository(
       authorId: 'u-cosmin',
       openReports: 2,
       reasons: const [ReportReason.harassment],
+      blocked: true,
     ),
     ModerationCase(
       messageId: 'm3',

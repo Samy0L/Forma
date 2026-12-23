@@ -1307,6 +1307,106 @@ Reguli: lucru pe `etapa-5`, câte un commit pe sub-pas, push pe origin; nimic pe
 - **migrarea `20261224110000_retention` pe forma-dev**: doar cu aprobarea ta, după un `db push --dry-run` care arată doar această migrare;
 - **restul**, în `LANSARE.md`.
 
+## Plan pas 6 (Etapa 6: Comunitatea pentru Apple, contactul, panoul), 23.12.2026
+
+**Ce ai cerut:** cele trei puncte despre Comunitate trecute în `LANSARE.md`, pe ramura nouă `etapa-6` (pornită din `main`, `v0.5.0`; `etapa-5` rămâne cum e), plus hotărârile tale din secțiunea 1. Reguli: câte un commit pe sub-pas, push pe `origin/etapa-6`; nimic pe `main`, nimic pe forma-dev sau în vreo consolă. Serverul local îl pornesc eu doar pentru 6C și îl opresc după.
+
+### Sub-pași
+
+- **6A, `LANSARE.md`, secțiunea 1:**
+  - cele trei puncte despre Comunitate (contactul publicat, blocarea care anunță moderatorii, toleranța zero în Termeni), cu ce avem deja (filtrare, raportare, blocare);
+  - hotărârile tale: vârsta (declarația de 16+, fără acte; la chestionarele de clasificare, „utilizatorii pot comunica între ei”), ocolirea suspendării (acceptată pentru prima versiune; opțional, mai târziu, emailul unui cont suspendat blocat la înscriere), ieșirea automată din panou (30 de minute, la 6D), id-ul aplicației (îl alegi tu).
+- **6B, „Ajutor și contact” în Profil:** `FORMA_SUPPORT_EMAIL` și `FORMA_SUPPORT_URL` din `env/*.json`, verificate într-o clasă pură cu teste; un grup nou la finalul Profilului, cu rândurile existente; texte ro/en; teste de widget și de așezare.
+- **6C, blocarea care raportează:** migrare nouă (doar local) cu motivul `blocked` și funcția `block_message_author(message_id)`; teste pgTAP; aplicația o folosește la „Blochează” dintr-un mesaj; propoziția „Mesajul ajunge și la moderatori.” în confirmare; motivul nou în panou și în moderarea locală; teste Flutter; verificarea cap-coadă din `tool/e2e/community.mjs` extinsă.
+- **6D, ieșirea automată din panou:** după 30 de minute fără activitate, cu avertizare cu un minut înainte; teste.
+- **6E, documentele de test:** secțiunea „Conținut interzis și urmări” în `legal/test/termeni.md`, marcată pentru avocat; regula „Fii respectuos” trimite la ea.
+- La final: `flutter analyze`, `flutter test`, testele pgTAP, APK debug, rezumatul.
+
+### Decizii mici (varianta prudentă)
+
+1. **„Ajutor și contact” e un grup nou, ultimul din Profil**, cu două rânduri din cele existente:
+   - „Scrie-ne”, cu adresa ca valoare, care deschide aplicația de email cu subiectul „Forma”;
+   - „Pagina de suport”, cu domeniul ca valoare, care deschide browserul.
+   
+   Fiecare rând apare doar dacă valoarea lui e validă (emailul de forma `nume@domeniu.tld`; adresa paginii doar `https://`, cu domeniu, fără nume și parolă în ea); fără niciunul, grupul nu apare. Grupul apare și fără cont: și cine n-are cont poate avea nevoie de ajutor. Dacă telefonul nu poate deschide emailul, adresa se copiază și apare mesajul „Am copiat adresa”.
+2. **Blocarea dintr-un mesaj e o singură funcție pe server**, `public.block_message_author(message_id)`, cu drepturile utilizatorului (regulile RLS se aplică la fel ca la raportare și blocare):
+   - întâi raportarea mesajului cu motivul `blocked`, apoi blocarea autorului, în aceeași tranzacție;
+   - raportarea se numără la pragul de 3 ca oricare alta (cu aceeași regulă a conturilor mai vechi de 7 zile), iar indexul unic `(mesaj, persoană)` face ca raportare + blocare să conteze o singură dată (`on conflict do nothing`);
+   - motivul `blocked` e rezervat acestei funcții: o raportare directă cu el e refuzată, ca la `word_filter`;
+   - mesajul propriu și mesajul unui cont șters sunt refuzate.
+3. **Motivul nou apare ca „autor blocat”** (în listă, lângă „cuvânt din listă”), atât în panou, cât și în moderarea locală. Nu e un motiv de ales în foaia „Raportează”.
+4. **Telemetria nu se schimbă:** blocarea n-a fost niciodată un eveniment, iar lista celor 17 evenimente din README rămâne aceeași.
+5. **Ieșirea automată din panou** numără ca activitate un clic, o tastă sau derularea (nu și simpla mișcare a mouse-ului). La 29 de minute apare o bandă cu numărătoarea inversă și „Rămân conectat”; la 30, panoul închide sesiunea, iar ecranul de intrare spune de ce. Totul ține de ceasurile din pagină: nimic nu se scrie în browser.
+6. **Documentele de test rămân la versiunea `test-1`:** nu sunt texte reale, iar o versiune nouă ar cere din nou acordul tuturor conturilor de test. Secțiunea nouă e marcată „DE VERIFICAT DE AVOCAT”.
+7. **Regula „Fii respectuos”** primește la final „Detalii în Termeni, la «Conținut interzis și urmări».”, iar sub reguli apare linkul „Deschide Termenii”, care deschide documentul în vigoare (doar cu server; fără documente, linkul nu apare).
+
+## Rezumat pas 6 (Etapa 6, 23.12.2026, lucru autonom)
+
+**Terminat**, pe `etapa-6` (pornită din `v0.5.0`). Fiecare sub-pas are `flutter analyze` curat, testele verzi, commit și push. **Nimic pe `main`, nimic pe forma-dev sau în vreo consolă.** Serverul local a fost pornit doar pentru 6C și pentru verificarea finală, apoi oprit.
+
+- **Planul** (`7c874f3`).
+- **6A** (`88ba038`), `LANSARE.md`, secțiunea 1:
+  - hotărârile tale (vârsta, ocolirea suspendării, ieșirea din panou, id-ul aplicației);
+  - cerințele Apple pentru Comunitate: ce aveam și ce lipsea;
+  - secțiunile 3, 7 și 8 trimit la ea.
+- **6B** (`9b45588`), „Ajutor și contact” în Profil:
+  - `FORMA_SUPPORT_EMAIL` și `FORMA_SUPPORT_URL`, verificate în `SupportContact`;
+  - „Scrie-ne” (emailul, cu subiectul) și „Pagina de suport”; dacă emailul nu se poate deschide, adresa se copiază;
+  - 9 teste.
+- **6C** (`a10f717`), blocarea care raportează:
+  - migrarea `20261225100000_block_reports`, doar local: motivul `blocked` și funcția `block_message_author`, cu drepturile utilizatorului;
+  - 30 de teste pgTAP;
+  - propoziția în confirmare;
+  - „autor blocat” în panou și în moderarea locală;
+  - `tool/e2e/community.mjs` extins.
+- **6D** (`9cfbe38`), ieșirea automată din panou:
+  - după 30 de minute, cu banda din ultimul minut și „Rămân conectat”;
+  - ecranul de intrare spune de ce;
+  - 5 teste.
+- **6E** (`a9d898d`), Termenii de test:
+  - secțiunea „Conținut interzis și urmări”, marcată pentru avocat;
+  - regula „Fii respectuos” trimite la ea, iar sub reguli apare „Deschide Termenii” (doar cu server);
+  - 2 teste.
+- **Verificarea finală:**
+  - **testul de așezare reparat:** „grupul localității” din `stage5_layout_test.dart` (320×568, ro) atingea „Schimbă localitatea” fără să deruleze întâi; regula mai lungă împinsese butonul în afara ecranului. Acum testul derulează până la buton (`tapVisible`);
+  - **acest rezumat.**
+
+**Verificări:**
+- `flutter analyze` fără probleme;
+- 1330 de teste Flutter verzi;
+- 591 de teste pgTAP (15 fișiere), după `db reset`;
+- toate cele 9 scripturi din `tool/e2e/` trec;
+- `flutter build apk --debug` reușit.
+
+**De știut:**
+1. **Pe forma-dev, „Blochează” face deocamdată doar blocarea simplă.** Funcția nu există acolo, iar aplicația cade pe blocarea simplă la `PGRST202`. Migrarea intră pe forma-dev doar cu aprobarea ta, după dry-run (în TODO).
+2. **Linkul spre Termeni deschide adresa din `legal_documents`.** Pe forma-dev, adresa e cea din `seed.sql` (`blob/etapa-5/legal/test/termeni.md`), deci arată Termenii fără secțiunea nouă până se schimbă adresa sau ramura.
+3. **Termenii de test promit „ștergerea” contului la încălcări grave.** Panoul n-are încă ștergerea unui cont de către administratori, iar nota pentru avocat spune asta.
+4. **Ieșirea automată acoperă doar panoul deschis** (după codul TOTP). Între parolă și cod, sesiunea nu are drepturi de admin.
+
+## Plan pas 6, completări (după aprobare), 23.12.2026
+
+Hotărârile tale: fără ștergerea contului de către admin în prima versiune; Termenii `test-2` pe forma-dev printr-un fișier SQL pe care îl rulezi tu; migrarea de la 6C pe forma-dev, cu dry-run; apoi unirea în `main` cu tag `v0.6.0`.
+
+- **6F, Termenii și suspendarea permanentă:**
+  - panoul are deja suspendarea fără dată de sfârșit (pasul 13: „Definitiv” în fereastra de suspendare, motiv obligatoriu, `user.suspended` în jurnal cu `until` gol, ridicare cu motiv și `user.unsuspended`). Nu e nevoie de migrare nouă;
+  - adaug teste pgTAP explicite pentru varianta permanentă (fără motiv refuzată, jurnalul fără final, ridicarea redă accesul și rolul de moderator);
+  - Termenii de test: „Ștergere” iese, „Suspendare permanentă” intră; nota pentru avocat rămâne, rescrisă; versiunea devine `test-2`.
+- **6G, `tool/legal/forma_dev_terms_test2.sql`:** ca la clipul de probă, adaugă `terms` / `test-2` cu adresa fixată pe tag-ul `v0.6.0` (textul nu se mai schimbă sub aceeași versiune). Se rulează după ce tag-ul e pe GitHub.
+- **Mici decizii:**
+  1. Panoul și aplicația păstrează cuvântul „definitiv” (deja în teste și pe ecrane); Termenii spun „suspendare permanentă”, ca în cererea ta.
+  2. O versiune nouă a Termenilor **nu** cere azi o nouă acceptare: aplicația citește doar dacă acordul e dat, nu și versiunea. Trec în LANSARE.md hotărârea pentru versiunile reale.
+  3. `seed.sql` (serverul local) rămâne cu `test-1`: testele pgTAP și cap-coadă folosesc versiunea lui.
+
+**Rezumat completări (23.12.2026):**
+- **6F** (`dea88e4`): Termenii `test-2`; 5 teste pgTAP noi pentru suspendarea permanentă (596 în total).
+- **6G** (`62a8c91`): `tool/legal/forma_dev_terms_test2.sql`, verificat local într-o tranzacție anulată.
+- **forma-dev:** dry-run-ul a arătat doar `20261225100000_block_reports`, apoi am aplicat-o. Verificarea read-only arată:
+  - motivul `blocked` există;
+  - funcția e „security invoker” și o pot apela doar conturile autentificate;
+  - motivul e rezervat funcției.
+- **Neverificat pe forma-dev:** blocarea propriu-zisă. CLI-ul cere o confirmare separată (`--yes`) chiar și pentru testele pgTAP anulate la final, așa că nu le-am rulat. Notele 1 și 3 din rezumatul pasului 6 nu mai sunt de actualitate.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

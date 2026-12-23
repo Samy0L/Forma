@@ -17,9 +17,11 @@ sealed class AdminStage {
   const AdminStage();
 }
 
-/// Emailul și parola.
+/// Emailul și parola. [idle]: panoul a închis singur sesiunea, după 30 de minute fără activitate.
 class AdminSignedOut extends AdminStage {
-  const AdminSignedOut();
+  const AdminSignedOut({this.idle = false});
+
+  final bool idle;
 }
 
 /// Contul nu are încă un factor TOTP: panoul cere înregistrarea lui.
@@ -52,7 +54,10 @@ class AdminSessionController extends Notifier<AdminStage> {
   @override
   AdminStage build() {
     final auth = ref.watch(adminAuthProvider);
-    final subscription = auth.sessionEnded.listen((_) => state = const AdminSignedOut());
+    // Ieșirea cerută de panou e deja în stare (cu motivul ei); evenimentul de la server nu o rescrie.
+    final subscription = auth.sessionEnded.listen((_) {
+      if (state is! AdminSignedOut) state = const AdminSignedOut();
+    });
     ref.onDispose(subscription.cancel);
     return const AdminSignedOut();
   }
@@ -73,9 +78,14 @@ class AdminSessionController extends Notifier<AdminStage> {
     await _advance();
   }
 
-  Future<void> signOut() async {
-    await _auth.signOut();
-    state = const AdminSignedOut();
+  /// [idle]: ieșirea automată ([AdminIdle]); ecranul de intrare spune de ce.
+  Future<void> signOut({bool idle = false}) async {
+    state = AdminSignedOut(idle: idle);
+    try {
+      await _auth.signOut();
+    } on Object {
+      // Fără rețea, sesiunea din pagină se închide oricum.
+    }
   }
 
   /// O acțiune a fost refuzată pentru rol sau pentru al doilea pas (rol luat, sesiune schimbată):

@@ -31,6 +31,14 @@ Pentru serverul local din Docker (Supabase CLI), URL-ul poate fi `http://127.0.0
 (`http://10.0.2.2:54321` din emulatorul Android, adresa calculatorului din rețea de pe un
 telefon). Adresele `http` sunt acceptate doar în debug și doar pentru servere locale.
 
+**„Ajutor și contact” din Profil** (Etapa 6), tot din `env/<mediu>.json`. Fiecare rând apare doar
+cu valoarea lui validă; fără niciuna, grupul lipsește:
+
+| Variabila | Ce e | Implicit |
+|---|---|---|
+| `FORMA_SUPPORT_EMAIL` | adresa de suport, de forma `nume@domeniu.tld` („Scrie-ne” deschide aplicația de email) | gol = fără rând |
+| `FORMA_SUPPORT_URL` | pagina de suport, doar `https://` („Pagina de suport” deschide browserul) | gol = fără rând |
+
 ## Serverul local (Docker)
 
 Schema bazei de date stă în `supabase/migrations/`, iar testele regulilor de acces în
@@ -109,7 +117,9 @@ Securitate:
 - toate acțiunile trec prin funcțiile de pe server (`admin_*`, `moderation_cases`, `moderate_*`),
   care verifică rolul de admin și autentificarea în doi pași (`aal2`) și scriu în jurnal;
 - sesiunea stă doar în memoria paginii: la reîncărcare sau la închiderea paginii intri din nou,
-  cu codul.
+  cu codul;
+- după 30 de minute fără activitate (clic, tastă, derulare), panoul închide singur sesiunea; cu un
+  minut înainte apare o bandă cu numărătoarea inversă și „Rămân conectat”.
 
 Pe serverul local, autentificarea în doi pași (TOTP) e pornită din `supabase/config.jsonc`
 (`auth.mfa.totp`). Pe un proiect Supabase din cloud, verifică în Authentication → Multi-Factor

@@ -185,6 +185,8 @@ void main() {
       await signInAdmin(tester);
       await tapAdmin(tester, find.bySemanticsLabel('Raportări, 3'));
       expect(find.text('De verificat'), findsOneWidget);
+      expect(find.text('Hărțuire sau insulte, autor blocat'), findsOneWidget, reason: 'raportat și prin „Blochează”');
+      expect(find.text('Spam sau reclamă'), findsOneWidget);
 
       await tapAdmin(tester, find.bySemanticsLabel('Ascunde: „Comentariu jignitor la adresa unui membru”'));
       await tapAdmin(tester, find.bySemanticsLabel('Restabilește: „Vând suplimente ieftine, scrie-mi în privat…”'));

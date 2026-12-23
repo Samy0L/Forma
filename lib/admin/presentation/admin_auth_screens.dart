@@ -136,10 +136,15 @@ class _AdminSignInScreenState extends ConsumerState<AdminSignInScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final error = _error;
+    final idle = switch (ref.watch(adminSessionProvider)) {
+      AdminSignedOut(:final idle) => idle,
+      _ => false,
+    };
     return _AuthFrame(
       title: l10n.adminSignInTitle,
       lead: l10n.adminSignInLead,
       children: [
+        if (idle) ...[AdminShieldNote(l10n.adminIdleSignedOut), const SizedBox(height: AppSpacing.s20)],
         AutofillGroup(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

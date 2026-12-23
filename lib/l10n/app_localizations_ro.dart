@@ -3572,6 +3572,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get moderationFiltered => 'cuvânt din listă';
 
   @override
+  String get moderationBlocked => 'autor blocat';
+
+  @override
   String get moderationAuthorDeleted => 'Cont șters';
 
   @override
@@ -3763,7 +3766,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get communityRuleRespect =>
-      'Fii respectuos: fără insulte, hărțuire sau discriminare.';
+      'Fii respectuos: fără insulte, hărțuire sau discriminare. Detalii în Termeni, la „Conținut interzis și urmări”.';
+
+  @override
+  String get communityRulesTerms => 'Deschide Termenii';
 
   @override
   String get communityRuleNoSpam => 'Fără reclame, spam sau vânzări.';
@@ -3846,7 +3852,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get communityBlockBody =>
-      'Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului.';
+      'Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului. Mesajul ajunge și la moderatori.';
 
   @override
   String get communityBlockConfirm => 'Blochează';
@@ -4055,6 +4061,23 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get profileDataSourcesValue => 'SIRUTA, Wikidata';
+
+  @override
+  String get profileGroupHelp => 'Ajutor și contact';
+
+  @override
+  String get profileSupportEmail => 'Scrie-ne';
+
+  @override
+  String get profileSupportPage => 'Pagina de suport';
+
+  @override
+  String get profileSupportSubject => 'Forma: ajutor';
+
+  @override
+  String profileSupportCopied(String email) {
+    return 'Nu am găsit o aplicație de email. Am copiat adresa: $email';
+  }
 
   @override
   String get dataSourcesTitle => 'Surse de date';
@@ -5286,7 +5309,23 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get adminSignInNote =>
-      'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.';
+      'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul. După 30 de minute fără activitate, panoul te deconectează.';
+
+  @override
+  String adminIdleWarning(int seconds) {
+    return 'Nicio activitate de aproape 30 de minute. Te deconectăm în $seconds s.';
+  }
+
+  @override
+  String get adminIdleAnnounce =>
+      'Nicio activitate de aproape 30 de minute. Te deconectăm într-un minut.';
+
+  @override
+  String get adminIdleStay => 'Rămân conectat';
+
+  @override
+  String get adminIdleSignedOut =>
+      'Te-am deconectat după 30 de minute fără activitate. Intră din nou, cu codul.';
 
   @override
   String get adminRateLimited =>

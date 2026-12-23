@@ -9,6 +9,7 @@ import '../../core/widgets/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../domain/admin_models.dart';
 import 'admin_auth_screens.dart';
+import 'admin_idle_guard.dart';
 import 'admin_providers.dart';
 import 'admin_widgets.dart';
 import 'sections/announcements_section.dart';
@@ -29,7 +30,7 @@ class AdminRoot extends ConsumerWidget {
     AdminEnroll() => const AdminEnrollScreen(),
     AdminVerify(:final factorId) => AdminVerifyScreen(key: ValueKey(factorId), factorId: factorId),
     AdminNoAccess() => const AdminNoAccessScreen(),
-    AdminReady(:final identity) => AdminShell(identity: identity),
+    AdminReady(:final identity) => AdminIdleGuard(child: AdminShell(identity: identity)),
   };
 }
 

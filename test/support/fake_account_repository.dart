@@ -269,11 +269,15 @@ class FakeEmailApp implements EmailApp {
 }
 
 class FakeLinkOpener implements LinkOpener {
+  FakeLinkOpener({this.opens = true});
+
+  /// `false`: telefonul n-are o aplicație pentru link (de ex. niciun client de email).
+  bool opens;
   final List<Uri> opened = [];
 
   @override
   Future<bool> open(Uri url) async {
     opened.add(url);
-    return true;
+    return opens;
   }
 }

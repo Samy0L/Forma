@@ -5825,6 +5825,12 @@ abstract class AppLocalizations {
   /// **'cuvânt din listă'**
   String get moderationFiltered;
 
+  /// No description provided for @moderationBlocked.
+  ///
+  /// In ro, this message translates to:
+  /// **'autor blocat'**
+  String get moderationBlocked;
+
   /// No description provided for @moderationAuthorDeleted.
   ///
   /// In ro, this message translates to:
@@ -6134,8 +6140,14 @@ abstract class AppLocalizations {
   /// No description provided for @communityRuleRespect.
   ///
   /// In ro, this message translates to:
-  /// **'Fii respectuos: fără insulte, hărțuire sau discriminare.'**
+  /// **'Fii respectuos: fără insulte, hărțuire sau discriminare. Detalii în Termeni, la „Conținut interzis și urmări”.'**
   String get communityRuleRespect;
+
+  /// No description provided for @communityRulesTerms.
+  ///
+  /// In ro, this message translates to:
+  /// **'Deschide Termenii'**
+  String get communityRulesTerms;
 
   /// No description provided for @communityRuleNoSpam.
   ///
@@ -6278,7 +6290,7 @@ abstract class AppLocalizations {
   /// No description provided for @communityBlockBody.
   ///
   /// In ro, this message translates to:
-  /// **'Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului.'**
+  /// **'Nu-i vei mai vedea mesajele și antrenamentele. Îl poți debloca oricând din detaliile grupului. Mesajul ajunge și la moderatori.'**
   String get communityBlockBody;
 
   /// No description provided for @communityBlockConfirm.
@@ -6646,6 +6658,36 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'SIRUTA, Wikidata'**
   String get profileDataSourcesValue;
+
+  /// No description provided for @profileGroupHelp.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ajutor și contact'**
+  String get profileGroupHelp;
+
+  /// No description provided for @profileSupportEmail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scrie-ne'**
+  String get profileSupportEmail;
+
+  /// No description provided for @profileSupportPage.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pagina de suport'**
+  String get profileSupportPage;
+
+  /// No description provided for @profileSupportSubject.
+  ///
+  /// In ro, this message translates to:
+  /// **'Forma: ajutor'**
+  String get profileSupportSubject;
+
+  /// No description provided for @profileSupportCopied.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am găsit o aplicație de email. Am copiat adresa: {email}'**
+  String profileSupportCopied(String email);
 
   /// No description provided for @dataSourcesTitle.
   ///
@@ -8720,8 +8762,32 @@ abstract class AppLocalizations {
   /// No description provided for @adminSignInNote.
   ///
   /// In ro, this message translates to:
-  /// **'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul.'**
+  /// **'Sesiunea nu se păstrează în browser: la reîncărcarea paginii intri din nou, cu codul. După 30 de minute fără activitate, panoul te deconectează.'**
   String get adminSignInNote;
+
+  /// No description provided for @adminIdleWarning.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio activitate de aproape 30 de minute. Te deconectăm în {seconds} s.'**
+  String adminIdleWarning(int seconds);
+
+  /// No description provided for @adminIdleAnnounce.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nicio activitate de aproape 30 de minute. Te deconectăm într-un minut.'**
+  String get adminIdleAnnounce;
+
+  /// No description provided for @adminIdleStay.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămân conectat'**
+  String get adminIdleStay;
+
+  /// No description provided for @adminIdleSignedOut.
+  ///
+  /// In ro, this message translates to:
+  /// **'Te-am deconectat după 30 de minute fără activitate. Intră din nou, cu codul.'**
+  String get adminIdleSignedOut;
 
   /// No description provided for @adminRateLimited.
   ///

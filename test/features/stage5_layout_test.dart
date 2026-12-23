@@ -101,8 +101,8 @@ void main() {
       testWidgets('grupul localității și schimbarea localității · $tag', (tester) async {
         await open(tester, community: adult, account: signedIn());
         await _scrollAndCheck(tester, 'grupul localității, cu cont');
-        await tester.tap(find.text(ro ? 'Schimbă localitatea' : 'Change town'));
-        await tester.pumpAndSettle();
+        // Regula „Fii respectuos” și „Deschide Termenii” (Etapa 6) lungesc ecranul: butonul poate fi deasupra.
+        await tapVisible(tester, find.text(ro ? 'Schimbă localitatea' : 'Change town'));
         expect(find.byType(LocalitySearchSheet), findsOneWidget);
         await _scrollAndCheck(tester, 'căutarea localității');
         await _closeSheet(tester);
