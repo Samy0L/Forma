@@ -1120,6 +1120,32 @@ Cerut: fișierul de prompturi în `design/animatii/`; exercițiile și echipamen
 2. Pe telefon, profilul „Acasă”: scanarea găsește după bicicletă rackul, scripetele de perete, banca romană, atașamentul, roata și benzile (câte unul pe poză); planul folosește exercițiile noi.
 3. Prompturile noi (36–54) și fandarea (15), înainte să generezi clipurile.
 
+## Plan pas 15 (PostHog și Sentry, în UE, doar cu acord), 23.12.2026
+
+Răspunsurile tale: ca recomandarea mea la întrebările 1–11, cu completările A–E. Lucru autonom, fără chei: fără `FORMA_POSTHOG_KEY` / `FORMA_SENTRY_DSN` în `env/dev.json`, telemetria nu pornește, iar aplicația merge ca acum.
+
+**A. Ordinea reală la prima instalare** (verificată în cod, fluxul nu se schimbă): pe Bun venit sunt două drumuri. „Creează cont” duce la ContNou → Acorduri → ConfirmaEmail → chestionar; „Începe” duce direct la chestionar, fără cont. Pe drumul cu cont, sesiunea există abia după confirmarea emailului. „Continuă cu planul” de pe ConfirmaEmail duce la chestionar înainte de confirmare, deci fără sesiune: acordul nu se poate citi de pe server, iar primul plan nu se trimite. Primul plan se trimite (`first_plan: true`) doar dacă emailul e confirmat înainte de „Salvează și începe”.
+
+**Sub-pașii:**
+- **15A. Domeniul (clase pure, cu teste):**
+  - `TelemetrySetup`: citește `FORMA_POSTHOG_KEY`, `FORMA_POSTHOG_HOST` (gol = `https://eu.i.posthog.com`), `FORMA_SENTRY_DSN`, `FORMA_TELEMETRY_IN_DEBUG`. Acceptă doar gazda PostHog din UE și DSN-uri `https://<cheie>@o<nr>.ingest.de.sentry.io/<proiect>`; refuză cheia personală PostHog (`phx_…`) și DSN-urile vechi cu parte secretă;
+  - `TelemetryGate`: configurare + build (debug doar cu `FORMA_TELEMETRY_IN_DEBUG=true`) + cont conectat + acordul `analytics` confirmat de server în rularea curentă → pornit; orice necunoscut (fără internet, eroare) → oprit;
+  - `TelemetryEvent`: cele 17 evenimente aprobate, cu proprietăți tipizate (enum-uri, numere, da/nu), plus lista albă a proprietăților implicite PostHog;
+  - `PrivacyScrubber`: emailuri, telefoane, UUID-uri, tokenuri și query-uri din URL-uri scoase din texte; rutele fără parametri.
+- **15B. Clienții și pornirea:** pachetele `posthog_flutter` și `sentry_flutter`; `AnalyticsClient` și `CrashReporter` (interfețe, implementările reale și cele din memorie pentru teste); `TelemetryController` urmărește poarta: la pornire inițializează, la oprire (retragere, deconectare, ștergerea contului) oprește și resetează id-urile; auto-init dezactivat în `AndroidManifest`/`Info.plist`; filtrele Sentry (`beforeSend`, `beforeBreadcrumb`).
+- **15C. Evenimentele în aplicație și textul acordului:** apelurile din ecrane prin `telemetryProvider` (nu pleacă nimic dacă poarta e închisă); textul de sub „Statistici anonime” menționează rapoartele de erori; teste de widget (fără acord nu se inițializează nimic; la retragere totul se oprește).
+- **15D. README, TODO (ce ai tu de făcut), build APK debug, rezumatul și întrebările pentru pasul 16.**
+
+**Decizii luate singur (varianta prudentă):**
+1. **Acordul se citește de pe server la fiecare pornire**, ca la sincronizarea datelor de sănătate. Fără internet la pornire, telemetria rămâne oprită în rularea aceea (inclusiv antrenamentele făcute offline nu apar). Fără copie locală a acordului.
+2. **Id-urile se resetează la orice trecere din „pornit” în „oprit”**: PostHog (`reset` + `optOut` + `close`, apoi coada de pe disc ștearsă) și Sentry (`close`, apoi fișierul `INSTALLATION` și rapoartele salvate șterse). SDK-ul nativ Sentry ține id-ul în memorie până la închiderea aplicației, deci **după o oprire, telemetria repornește abia la următoarea pornire a aplicației**, chiar dacă acordul e dat din nou între timp. Așa, id-ul nou e sigur altul.
+3. **Pornirea e și ea resetată dacă poarta e închisă la pornire, dar telemetria a fost pornită data trecută** (de exemplu acord retras de pe alt telefon): un semn local („a fost pornită”) declanșează ștergerea id-urilor fără să pornească nimic din rețea.
+4. **Sentry pornește din Dart, după acord**; erorile de dinainte (inclusiv cele de la pornirea aplicației) se pierd.
+5. **Erorile Supabase** (`PostgrestException`, `AuthException`, `StorageException`, `FunctionException`) ajung în Sentry doar cu tipul și codul; mesajul și detaliile se scot. Celelalte mesaje trec prin `PrivacyScrubber`.
+6. **Sentry:** fără `user`; modelul și sistemul rămân (B); numele dispozitivului, fusul orar (din `device` și `culture`) și tipul conexiunii se scot în `beforeSend`. Crash-urile native (Java/Kotlin/Swift) nu trec prin filtrul din Dart: pentru ele, în TODO, o regulă „Advanced Data Scrubbing” în consola Sentry care scoate aceleași câmpuri.
+7. **`plan_created.focus`** (D): `TrainingFocus` are doar `balanced`, `lowerBody`, `upperBody` (preferința de grupă musculară), nu zone cu durere; rămâne.
+8. **Nimic în panoul web.** Telemetria e doar în aplicația de pe telefon.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
