@@ -14,6 +14,7 @@ import tempfile
 import unittest
 from collections import Counter
 from contextlib import redirect_stderr, redirect_stdout
+from datetime import date
 from pathlib import Path
 from unittest import mock
 
@@ -202,6 +203,78 @@ class DatasetTest(TempFolder):
         dataset.ensure_outside_repo(self.dir, 'Dosarul')
 
 
+class FolderLabelsTest(TempFolder):
+    def put(self, *parts: str) -> Path:
+        path = self.dir.joinpath(*parts)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        make_photo(path, size=(40, 30))
+        return path
+
+    def test_structura_buna_scrie_etichetele(self):
+        self.put('acasa', 'romanChair', 'IMG_1.jpg')
+        self.put('acasa', 'nimic', 'camera.png')
+        self.put('Sala', 'latPulldownMachine', 'sala 04.JPG')
+        (self.dir / 'Sala' / '.DS_Store').write_bytes(b'0')
+        (self.dir / 'acasa' / 'romanChair' / 'Thumbs.db').write_bytes(b'0')
+        generated = dataset.labels_from_folders(self.dir)
+        self.assertEqual((generated.rows, generated.written, generated.previous), (3, True, None))
+        csv_text = (self.dir / dataset.LABELS_FILE).read_bytes().decode('utf-8')
+        self.assertEqual(csv_text, 'fisier,tip,profil\n'
+                                   'acasa/nimic/camera.png,nimic,acasa\n'
+                                   'acasa/romanChair/IMG_1.jpg,romanChair,acasa\n'
+                                   'Sala/latPulldownMachine/sala 04.JPG,latPulldownMachine,sala\n')
+        samples = dataset.load_dataset(self.dir)
+        self.assertEqual([(s.label, s.profile) for s in samples],
+                         [('nimic', 'acasa'), ('romanChair', 'acasa'), ('latPulldownMachine', 'sala')])
+
+    def test_a_doua_oara_nu_rescrie(self):
+        self.put('sala', 'abWheel', 'a.jpg')
+        dataset.labels_from_folders(self.dir)
+        again = dataset.labels_from_folders(self.dir)
+        self.assertEqual((again.written, again.previous), (False, None))
+
+    def test_csv_diferit_e_pastrat_in_vechi(self):
+        self.put('sala', 'abWheel', 'a.jpg')
+        self.write_csv('fisier,tip,profil\nx.jpg,barbell,\n')
+        generated = dataset.labels_from_folders(self.dir)
+        self.assertEqual(generated.previous, self.dir / dataset.PREVIOUS_LABELS_FILE)
+        self.assertIn('x.jpg,barbell', generated.previous.read_text(encoding='utf-8'))
+        self.assertIn('sala/abWheel/a.jpg,abWheel,sala', (self.dir / dataset.LABELS_FILE).read_text(encoding='utf-8'))
+
+    def test_fara_foldere_de_profil_ramane_csv_ul_scris_de_mana(self):
+        make_photo(self.dir / 'a.jpg')
+        self.write_csv('fisier,tip,profil\na.jpg,romanChair,acasa\n')
+        self.assertIsNone(dataset.labels_from_folders(self.dir))
+        self.assertEqual(dataset.load_dataset(self.dir)[0].label, 'romanChair')
+
+    def test_nume_necunoscute_opresc_cu_toate_problemele(self):
+        self.put('acasa', 'romanChair', 'a.jpg')
+        self.put('birou', 'abWheel', 'b.jpg')
+        self.put('sala', 'banca_romana', 'c.jpg')
+        self.put('sala', 'abWheel', 'mai_adanc', 'd.jpg')
+        self.put('e.jpg')
+        self.put('acasa', 'f.jpg')
+        (self.dir / 'sala' / 'abWheel' / 'g.heic').write_bytes(b'0')
+        with self.assertRaises(dataset.DatasetError) as e:
+            dataset.labels_from_folders(self.dir)
+        message = str(e.exception)
+        for part in ('folder necunoscut „birou”', 'folder necunoscut „sala/banca_romana”',
+                     'folder neașteptat „sala/abWheel/mai_adanc”', '„e.jpg” stă direct în folder',
+                     '„acasa/f.jpg” stă direct în folderul profilului', '„sala/abWheel/g.heic” nu e JPEG',
+                     'Tipurile valide: nimic, chestPressMachine,', 'exerciseBike.'):
+            self.assertIn(part, message)
+        self.assertFalse((self.dir / dataset.LABELS_FILE).exists())
+
+    def test_foldere_fara_poze(self):
+        (self.dir / 'acasa' / 'abWheel').mkdir(parents=True)
+        with self.assertRaisesRegex(dataset.DatasetError, 'nicio poză'):
+            dataset.labels_from_folders(self.dir)
+
+    def test_folderul_din_repo_e_refuzat(self):
+        with self.assertRaisesRegex(dataset.DatasetError, 'e în repo'):
+            dataset.labels_from_folders(REPO / 'tool')
+
+
 class ImagesTest(TempFolder):
     def test_micsorata_fara_exif_cu_orientarea_aplicata(self):
         from PIL import Image
@@ -274,8 +347,20 @@ class GuardsTest(unittest.TestCase):
 class PricingTest(unittest.TestCase):
     def test_cost(self):
         self.assertAlmostEqual(pricing.cost_usd('claude-haiku-5-5', 1_000_000, 1_000_000), 0.66)
-        self.assertAlmostEqual(pricing.cost_usd('claude-sonnet-5-5', 2_000, 500), (2_000 * 2.2 + 500 * 11) / 1e6)
+        self.assertAlmostEqual(pricing.cost_usd('claude-sonnet-5-6', 2_000, 500), (2_000 * 2.2 + 500 * 11) / 1e6)
         self.assertEqual(set(pricing.PRICES), set(clients.MODELS.values()))
+        self.assertEqual(clients.MODELS['sonnet'], 'claude-sonnet-5-6')
+
+    def test_gemini_introductiv_apoi_standard(self):
+        intro = pricing.prices_for(date(2026, 12, 31))['gemini-3.8-flash']
+        standard = pricing.prices_for(date(2027, 1, 1))['gemini-3.8-flash']
+        self.assertEqual((intro.input_per_m, intro.output_per_m), (0.825, 4.125))
+        self.assertEqual((standard.input_per_m, standard.output_per_m), (1.65, 8.25))
+        self.assertIn('introductiv', intro.note)
+        for day in (date(2026, 12, 23), date(2027, 3, 1)):
+            prices = pricing.prices_for(day)
+            self.assertEqual(set(prices), set(clients.MODELS.values()))
+            self.assertTrue(all(p.source.startswith('https://cloud.google.com/') for p in prices.values()))
 
 
 def sample(file, label, profile=None):
@@ -333,7 +418,9 @@ class EvaluationTest(unittest.TestCase):
         self.assertEqual(by['gemini-3.8-flash', 'd.jpg'].outcome, evaluation.UNSURE_MISS)
         self.assertEqual(by['gemini-3.8-flash', 'e.jpg'].outcome, evaluation.WRONG)
         self.assertAlmostEqual(by['claude-haiku-5-5', 'a.jpg'].seconds, 1.0)
-        self.assertAlmostEqual(by['gemini-3.8-flash', 'a.jpg'].cost, (1200 * 0.82 + 50 * 4.13) / 1e6)
+        gemini = pricing.PRICES['gemini-3.8-flash']  # depinde de zi: introductiv sau standard
+        self.assertAlmostEqual(by['gemini-3.8-flash', 'a.jpg'].cost,
+                               (1200 * gemini.input_per_m + 50 * gemini.output_per_m) / 1e6)
         self.assertEqual(by['gemini-3.8-flash', 'c.jpg'].cost, 0.0)
         line = by['claude-haiku-5-5', 'b.jpg'].to_json()
         self.assertEqual((line['rezultat'], line['variante'], line['profil']), ('nesigur_cu_varianta_buna', ['barbell', 'ezBar'], 'sala'))
@@ -375,14 +462,16 @@ class ReportTest(unittest.TestCase):
     def test_raportul(self):
         results, *_ = run_fake()
         stats = [evaluation.summarize(results, m) for m in ('claude-haiku-5-5', 'gemini-3.8-flash')]
-        text = report.render_report(stats, when='23.12.2026 21:00', region='eu', effort='low', photos=5,
-                                    profiles=Counter({'acasa': 3, 'sala': 1, None: 1}), interrupted=True)
+        with mock.patch.object(report, 'PRICES', pricing.prices_for(date(2026, 12, 23))):
+            text = report.render_report(stats, when='23.12.2026 21:00', region='eu', effort='low', photos=5,
+                                        profiles=Counter({'acasa': 3, 'sala': 1, None: 1}), interrupted=True)
         for part in ('# Recunoașterea aparatelor', 'multi-regiunea „eu”', 'acasa: 3', 'fără profil: 1',
                      'Rulare oprită', '| claude-haiku-5-5 | 3/5 (60%) | 1/5 (20%) | 1/5 (20%) | 1/1 (100%)',
                      'Bancă romană 45° (`romanChair`)', '### Cu ce confundă',
                      '| Bancă reglabilă (`adjustableBench`) | Bancă plată (`flatBench`) | 1 |',
                      'nesigur: dumbbells / adjustableDumbbells', '`b.jpg`: refuz, blocat (SAFETY)',
-                     '`c.jpg`: eroare, RuntimeError: 503 indisponibil', '| gemini-3.8-flash | $0.82 | $4.13 |'):
+                     '`c.jpg`: eroare, RuntimeError: 503 indisponibil', '| claude-haiku-5-5 | $0.11 | $0.55 |',
+                     '| gemini-3.8-flash | $0.825 | $4.125 |', 'preț introductiv, până la 31.12.2026'):
             self.assertIn(part, text)
 
 
@@ -398,6 +487,22 @@ class RunEvalTest(TempFolder):
         with redirect_stdout(out), redirect_stderr(err):
             code = run_eval.main([str(self.dir), *args])
         return code, out.getvalue(), err.getvalue()
+
+    def test_rularea_din_foldere(self):
+        shutil.rmtree(self.dir)
+        self.dir.mkdir()
+        for parts in (('acasa', 'romanChair', 'a.jpg'), ('sala', 'nimic', 'b.jpg')):
+            path = self.dir.joinpath(*parts)
+            path.parent.mkdir(parents=True)
+            make_photo(path, size=(40, 30))
+        code, out, _ = self.run_main('--dry-run')
+        self.assertEqual(code, 0)
+        self.assertIn('Etichetele din foldere: am scris etichete.csv (2 poze).', out)
+        self.assertIn('Apeluri: 6.', out)
+        (self.dir / 'sala' / 'bicicleta').mkdir()
+        code, _, err = self.run_main('--dry-run')
+        self.assertEqual(code, 2)
+        self.assertIn('folder necunoscut „sala/bicicleta”', err)
 
     def test_verificarea_fara_apeluri(self):
         with mock.patch.object(run_eval, 'build_clients') as build:

@@ -1,6 +1,6 @@
 """Măsurătoarea recunoașterii aparatelor pe poze reale (Etapa 7, pasul 7A).
 
-Compară, pe aceleași poze și cu același prompt, Claude Haiku 5.5, Claude Sonnet 5.5 și Gemini 3.8 Flash,
+Compară, pe aceleași poze și cu același prompt, Claude Haiku 5.5, Claude Sonnet 5.6 și Gemini 3.8 Flash,
 toate pe Vertex AI, endpoint-ul multi-regiune „eu”. Pașii de pregătire sunt în README.md.
 
     python tool/vision_eval/run_eval.py D:\\poze-aparate --project forma-vision-eval --dry-run
@@ -18,7 +18,9 @@ from datetime import datetime
 from pathlib import Path
 
 from clients import ALLOWED_REGION, EFFORTS, MODELS, SetupError, build_clients, check_region
-from dataset import DatasetError, ensure_outside_repo, load_dataset
+from dataset import (
+    LABELS_FILE, PREVIOUS_LABELS_FILE, DatasetError, ensure_outside_repo, labels_from_folders, load_dataset,
+)
 from evaluation import evaluate, summarize
 from images import prepare_image
 from pricing import estimate_usd
@@ -27,7 +29,8 @@ from report import render_report
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description='Măsoară recunoașterea aparatelor pe poze reale (Vertex AI, UE).')
-    parser.add_argument('folder', type=Path, help='folderul cu poze și etichete.csv (în afara repo-ului)')
+    parser.add_argument('folder', type=Path,
+                        help='folderul cu poze (în afara repo-ului): <profil>/<tip>/poze sau poze + etichete.csv')
     parser.add_argument('--project', default=os.environ.get('GOOGLE_CLOUD_PROJECT'),
                         help='ID-ul proiectului Google Cloud (sau GOOGLE_CLOUD_PROJECT)')
     parser.add_argument('--region', default=ALLOWED_REGION, help='doar „eu”; orice altceva e refuzat')
@@ -56,6 +59,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         region = check_region(args.region, os.environ)
         names = model_names(args.models)
+        generated = labels_from_folders(args.folder)
+        if generated is not None:
+            if generated.previous is not None:
+                print(f'{LABELS_FILE} era diferit de foldere: l-am mutat în {PREVIOUS_LABELS_FILE}.')
+            state = 'am scris' if generated.written else 'neschimbat,'
+            print(f'Etichetele din foldere: {state} {LABELS_FILE} ({generated.rows} poze).')
         samples = load_dataset(args.folder)
         if args.limit:
             samples = samples[: args.limit]

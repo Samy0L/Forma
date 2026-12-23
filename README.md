@@ -84,7 +84,7 @@ node tool/e2e/run_all.mjs community  # doar cele care conțin „community” î
 
 ### Măsurătoarea recunoașterii aparatelor (`tool/vision_eval/`)
 
-Script Python care compară Claude Haiku 5.5, Claude Sonnet 5.5 și Gemini 3.8 Flash pe poze reale cu
+Script Python care compară Claude Haiku 5.5, Claude Sonnet 5.6 și Gemini 3.8 Flash pe poze reale cu
 aparate, pe Vertex AI, doar pe endpoint-ul „eu” și doar cu autentificarea gcloud. Pozele stau în afara
 repo-ului. Pașii (proiectul Google Cloud, modelele, alerta de buget, rularea) sunt în
 `tool/vision_eval/README.md`. Testele, cu un client fals:

@@ -7,6 +7,13 @@ răspuns × aceste prețuri; gândirea modelului se plătește ca ieșire.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
+
+PARTNER_PRICING = 'https://cloud.google.com/model-garden/partner-models/pricing'
+GEMINI_PRICING = 'https://cloud.google.com/model-garden/pricing'
+CHECKED = '23.12.2026'
+# Gemini 3.8 Flash are preț introductiv până la această zi inclusiv, apoi prețul standard.
+GEMINI_INTRO_UNTIL = date(2026, 12, 31)
 
 
 @dataclass(frozen=True)
@@ -15,16 +22,23 @@ class Price:
     output_per_m: float
     source: str
     checked: str
+    note: str = ''
 
 
-PRICES: dict[str, Price] = {
-    # Vertex AI, „Partner Models Pricing”: multi-regiune / regional = global + 10%.
-    'claude-haiku-5-5': Price(0.11, 0.55, 'https://cloud.google.com/model-garden/partner-models/pricing', '23.12.2026'),
-    'claude-sonnet-5-5': Price(2.20, 11.00, 'https://cloud.google.com/model-garden/partner-models/pricing', '23.12.2026'),
-    # Prețul standard (text, sub 200K tokeni), preluat de pe modelavailability.com din pagina de
-    # prețuri Google; de confirmat pe https://cloud.google.com/vertex-ai/generative-ai/pricing.
-    'gemini-3.8-flash': Price(0.82, 4.13, 'https://modelavailability.com/models/google/gemini-3-8-flash', '23.12.2026'),
-}
+def prices_for(day: date) -> dict[str, Price]:
+    """Prețurile valabile în ziua `day`, pe „eu” (Google: „Non-global”, adică global + 10%)."""
+    if day <= GEMINI_INTRO_UNTIL:
+        gemini = Price(0.825, 4.125, GEMINI_PRICING, CHECKED, 'preț introductiv, până la 31.12.2026')
+    else:
+        gemini = Price(1.65, 8.25, GEMINI_PRICING, CHECKED, 'preț standard, de la 1.01.2027')
+    return {
+        'claude-haiku-5-5': Price(0.11, 0.55, PARTNER_PRICING, CHECKED),
+        'claude-sonnet-5-6': Price(2.20, 11.00, PARTNER_PRICING, CHECKED),
+        'gemini-3.8-flash': gemini,
+    }
+
+
+PRICES: dict[str, Price] = prices_for(date.today())
 
 
 def cost_usd(model: str, input_tokens: int, output_tokens: int) -> float:

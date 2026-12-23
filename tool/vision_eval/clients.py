@@ -34,7 +34,7 @@ REGION_ENV = ('CLOUD_ML_REGION', 'GOOGLE_CLOUD_LOCATION')
 
 MODELS = {
     'haiku': 'claude-haiku-5-5',
-    'sonnet': 'claude-sonnet-5-5',
+    'sonnet': 'claude-sonnet-5-6',
     'gemini': 'gemini-3.8-flash',
 }
 EFFORTS = ('low', 'medium', 'high')

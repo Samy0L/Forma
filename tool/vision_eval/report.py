@@ -136,9 +136,16 @@ def render_report(
     add('|---|---|---|---|---|')
     for s in stats:
         p = PRICES[s.model]
-        add(f'| {s.model} | ${p.input_per_m:.2f} | ${p.output_per_m:.2f} | {p.source} | {p.checked} |')
+        note = f' ({p.note})' if p.note else ''
+        add(f'| {s.model} | {_usd(p.input_per_m)} | {_usd(p.output_per_m)} | {p.source}{note} | {p.checked} |')
     add('')
     add('Costul vine din tokenii raportați de fiecare răspuns (inclusiv cele invalide sau refuzate, care se plătesc '
         'și ele). Timpul e măsurat de la trimitere până la răspuns, de pe calculatorul tău, deci include rețeaua.')
     add('')
     return '\n'.join(out)
+
+
+def _usd(value: float) -> str:
+    """$2.20, $0.825: două zecimale, trei doar când prețul le are."""
+    text = f'{value:.3f}'
+    return '$' + (text[:-1] if text.endswith('0') else text)

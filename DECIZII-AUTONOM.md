@@ -1444,6 +1444,25 @@ Ramura `etapa-7`, pornită din `main` (`v0.6.0`). Nimic pe `main`, pe forma-dev 
   - 1330 de teste Flutter;
   - testele Python ale unealtei.
 
+**7A, completări (23.12.2026):**
+- **Etichetele din foldere:**
+  - forma: `<folder>/<profil>/<tip>/poza.jpg`, cu profilul `acasa` sau `sala` și tipul unul din cele 21 de id-uri sau `nimic`; scriptul scrie singur `etichete.csv`;
+  - regula de alegere: dacă există folderul `acasa` sau `sala`, etichetele vin din foldere; altfel, din CSV-ul scris de mână, care rămâne opțional;
+  - `etichete.csv` se rescrie la fiecare rulare; unul diferit nu se pierde, e mutat în `etichete.vechi.csv`;
+  - orice nume necunoscut (de profil sau de tip), o poză pusă la un nivel greșit, un subfolder în folderul unui tip sau un fișier care nu e poză opresc rularea înainte de orice apel; mesajul le arată pe toate odată, cu lista tipurilor valide;
+  - literele mari și mici nu contează (pe Windows nu se deosebesc), iar `Thumbs.db`, `desktop.ini` și fișierele cu punct sunt ignorate;
+  - README: tabelul cu cele 21 de id-uri și numele din aplicație, plus un exemplu de structură.
+- **Sonnet 5.6 în locul lui 5.5:**
+  - pe pagina modelului din documentația Vertex (`claude-sonnet-5-6`, GA), „eu (Europe multi-region)” apare la disponibilitate;
+  - prețul, de pe pagina Partner Models Pricing: $2,20 / $11 pe „eu”, la fel ca 5.5;
+  - Sonnet 5.6 are doar gândire adaptivă; scriptul nu trimite parametrul `thinking`, deci cererea rămâne aceeași.
+- **Gemini 3.8 Flash, pe pagina Google** („Gemini platform model pricing”, cloud.google.com/model-garden/pricing):
+  - preț introductiv până la 31.12.2026: $0,825 / $4,125 pe 1M tokeni, non-global;
+  - de la 1.01.2027: $1,65 / $8,25;
+  - `pricing.prices_for(zi)` alege prețul după ziua rulării, iar raportul notează care s-a folosit;
+  - sursa terță (modelavailability.com, $0,82 / $4,13) nu se mai folosește; ea arăta doar prețul introductiv, rotunjit.
+- **Teste:** 41, cu client fals.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
