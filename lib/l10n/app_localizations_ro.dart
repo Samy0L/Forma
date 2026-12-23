@@ -5368,7 +5368,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get adminAuditNote =>
-      'Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini.';
+      'Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.';
 
   @override
   String get adminRequestsLead =>
@@ -5926,7 +5926,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get adminAuditLead =>
-      'Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini.';
+      'Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.';
 
   @override
   String get adminAuditEmpty => 'Jurnalul e gol.';
@@ -5992,6 +5992,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get adminAuditMinVersion => 'Versiune minimă schimbată';
 
   @override
+  String get adminAuditRetentionPurged => 'Curățare automată';
+
+  @override
   String adminDetailReason(String reason) {
     return 'motiv: $reason';
   }
@@ -6014,6 +6017,11 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String adminDetailVersion(String platform, String version) {
     return '$platform: $version';
+  }
+
+  @override
+  String adminDetailRetention(int log, int suspensions, int accounts) {
+    return 'Jurnal: $log · suspendări: $suspensions · conturi neconfirmate: $accounts';
   }
 
   @override

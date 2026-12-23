@@ -5331,7 +5331,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminAuditNote =>
-      'Every action is written to the log, with the admin, the date and the reason. The log can\'t be deleted, not even by admins.';
+      'Every action is written to the log, with the admin, the date and the reason. The log can\'t be deleted, not even by admins; entries older than 2 years are deleted automatically.';
 
   @override
   String get adminRequestsLead =>
@@ -5892,7 +5892,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminAuditLead =>
-      'Read-only: who, what, to whom and when. The log can’t be deleted, not even by admins.';
+      'Read-only: who, what, to whom and when. The log can’t be deleted, not even by admins; entries older than 2 years are deleted automatically.';
 
   @override
   String get adminAuditEmpty => 'The log is empty.';
@@ -5958,6 +5958,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminAuditMinVersion => 'Minimum version changed';
 
   @override
+  String get adminAuditRetentionPurged => 'Automatic clean-up';
+
+  @override
   String adminDetailReason(String reason) {
     return 'reason: $reason';
   }
@@ -5980,6 +5983,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String adminDetailVersion(String platform, String version) {
     return '$platform: $version';
+  }
+
+  @override
+  String adminDetailRetention(int log, int suspensions, int accounts) {
+    return 'Log: $log · suspensions: $suspensions · unconfirmed accounts: $accounts';
   }
 
   @override

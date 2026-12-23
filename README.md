@@ -43,6 +43,12 @@ npx supabase db reset     # baza de la zero: migrările și supabase/seed.sql
 npx supabase stop
 ```
 
+Două joburi `pg_cron` zilnice curăță datele vechi:
+- `forma-purge-moderation` (03:17 UTC) șterge mesajele păstrate pentru moderare după 90 de zile;
+- `forma-retention` (03:47 UTC) șterge jurnalul de administrare mai vechi de 2 ani, suspendările încheiate de peste 2 ani și conturile neconfirmate de peste 7 zile.
+
+Le poți rula și de mână pe serverul local: `select private.purge_retention();`.
+
 `npx supabase status` arată URL-ul și cheile locale (doar pentru calculatorul tău). Lista
 localităților se regenerează cu `tool/siruta/build_siruta.py` (instrucțiunile sunt în fișier).
 

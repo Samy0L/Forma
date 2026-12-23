@@ -308,6 +308,9 @@ enum AuditAction {
   announcementCreated('announcement.created'),
   announcementEnded('announcement.ended'),
   minVersion('app.min_version'),
+
+  /// Curățarea zilnică (`private.purge_retention`), doar cu numerele.
+  retentionPurged('retention.purged'),
   other('');
 
   const AuditAction(this.serverName);

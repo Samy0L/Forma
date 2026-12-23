@@ -27,6 +27,7 @@ String _actionText(AppLocalizations l10n, AuditEntry entry) => switch (AuditActi
   AuditAction.announcementCreated => l10n.adminAuditAnnouncementCreated,
   AuditAction.announcementEnded => l10n.adminAuditAnnouncementEnded,
   AuditAction.minVersion => l10n.adminAuditMinVersion,
+  AuditAction.retentionPurged => l10n.adminAuditRetentionPurged,
   AuditAction.other => entry.action,
 };
 
@@ -50,8 +51,12 @@ String _detailsText(AppLocalizations l10n, AuditEntry entry) {
         adminPlatformName(l10n, '${d['platform']}'),
         d['version'] is String ? d['version']! as String : l10n.adminVersionNone,
       ),
+    if (action == AuditAction.retentionPurged)
+      l10n.adminDetailRetention(_count(d['audit_log']), _count(d['suspensions']), _count(d['unconfirmed_accounts'])),
   ].join(' · ');
 }
+
+int _count(Object? value) => value is num ? value.toInt() : 0;
 
 /// „Jurnalul acțiunilor”, doar de citit: cele mai noi întâi, câte [pageSize], cu „Mai vechi”.
 class AdminAuditSection extends ConsumerStatefulWidget {

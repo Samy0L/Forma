@@ -274,6 +274,26 @@ void main() {
       expect(find.text('Începutul jurnalului.'), findsOneWidget);
       expect(find.text('Mai vechi'), findsNothing);
     });
+
+    testWidgets('curățarea automată: doar numerele, fără admin', (tester) async {
+      final repository = designAdminData();
+      repository.audit
+        ..clear()
+        ..add(
+          AuditEntry(
+            id: 1,
+            at: designNow,
+            action: 'retention.purged',
+            details: const {'audit_log': 12, 'suspensions': 1, 'unconfirmed_accounts': 3},
+          ),
+        );
+      await pumpAdmin(tester, auth: InMemoryAdminAuth(hasFactor: true), repository: repository);
+      await signInAdmin(tester);
+      await openSection(tester, 'Jurnalul acțiunilor');
+      expect(find.text('Curățare automată'), findsOneWidget);
+      expect(find.textContaining('Jurnal: 12 · suspendări: 1 · conturi neconfirmate: 3'), findsOneWidget);
+      expect(find.textContaining('intrările mai vechi de 2 ani se șterg automat'), findsOneWidget);
+    });
   });
 
   group('versiunea minimă', () {

@@ -8870,7 +8870,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminAuditNote.
   ///
   /// In ro, this message translates to:
-  /// **'Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini.'**
+  /// **'Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.'**
   String get adminAuditNote;
 
   /// No description provided for @adminRequestsLead.
@@ -9848,7 +9848,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminAuditLead.
   ///
   /// In ro, this message translates to:
-  /// **'Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini.'**
+  /// **'Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.'**
   String get adminAuditLead;
 
   /// No description provided for @adminAuditEmpty.
@@ -9977,6 +9977,12 @@ abstract class AppLocalizations {
   /// **'Versiune minimă schimbată'**
   String get adminAuditMinVersion;
 
+  /// No description provided for @adminAuditRetentionPurged.
+  ///
+  /// In ro, this message translates to:
+  /// **'Curățare automată'**
+  String get adminAuditRetentionPurged;
+
   /// No description provided for @adminDetailReason.
   ///
   /// In ro, this message translates to:
@@ -10006,6 +10012,12 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'{platform}: {version}'**
   String adminDetailVersion(String platform, String version);
+
+  /// No description provided for @adminDetailRetention.
+  ///
+  /// In ro, this message translates to:
+  /// **'Jurnal: {log} · suspendări: {suspensions} · conturi neconfirmate: {accounts}'**
+  String adminDetailRetention(int log, int suspensions, int accounts);
 
   /// No description provided for @adminVersionLead.
   ///

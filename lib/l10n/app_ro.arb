@@ -3065,7 +3065,7 @@
   "adminNavModerators": "Moderatori locali",
   "adminNavAudit": "Jurnalul acțiunilor",
   "adminNavVersion": "Aplicație · versiune minimă",
-  "adminAuditNote": "Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini.",
+  "adminAuditNote": "Fiecare acțiune se scrie în jurnal, cu adminul, data și motivul. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.",
   "adminRequestsLead": "O cerere pe localitate. La aprobare se creează automat General, Începători și Antrenament acasă.",
   "adminStatPending": "în așteptare",
   "adminStatApproved": "aprobate în {month}",
@@ -3403,7 +3403,7 @@
   "adminUserSearchLabel": "Caută contul (prenume sau email exact)",
   "adminUserRequired": "Alege contul.",
   "adminGrant": "Dă rolul",
-  "adminAuditLead": "Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini.",
+  "adminAuditLead": "Doar de citit: cine, ce, cui și când. Jurnalul nu poate fi șters, nici de admini; intrările mai vechi de 2 ani se șterg automat.",
   "adminAuditEmpty": "Jurnalul e gol.",
   "adminAuditSystem": "Sistemul",
   "adminAuditOlder": "Mai vechi",
@@ -3425,6 +3425,7 @@
   "adminAuditAnnouncementCreated": "Anunț publicat",
   "adminAuditAnnouncementEnded": "Anunț oprit",
   "adminAuditMinVersion": "Versiune minimă schimbată",
+  "adminAuditRetentionPurged": "Curățare automată",
   "adminDetailReason": "motiv: {reason}",
   "@adminDetailReason": {
     "placeholders": {
@@ -3458,6 +3459,20 @@
     }
   },
   "adminDetailVersion": "{platform}: {version}",
+  "adminDetailRetention": "Jurnal: {log} · suspendări: {suspensions} · conturi neconfirmate: {accounts}",
+  "@adminDetailRetention": {
+    "placeholders": {
+      "log": {
+        "type": "int"
+      },
+      "suspensions": {
+        "type": "int"
+      },
+      "accounts": {
+        "type": "int"
+      }
+    }
+  },
   "@adminDetailVersion": {
     "placeholders": {
       "platform": {
