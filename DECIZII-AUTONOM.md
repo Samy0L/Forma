@@ -1307,6 +1307,39 @@ Reguli: lucru pe `etapa-5`, câte un commit pe sub-pas, push pe origin; nimic pe
 - **migrarea `20261224110000_retention` pe forma-dev**: doar cu aprobarea ta, după un `db push --dry-run` care arată doar această migrare;
 - **restul**, în `LANSARE.md`.
 
+## Plan pas 6 (Etapa 6: Comunitatea pentru Apple, contactul, panoul), 23.12.2026
+
+**Ce ai cerut:** cele trei puncte despre Comunitate trecute în `LANSARE.md`, pe ramura nouă `etapa-6` (pornită din `main`, `v0.5.0`; `etapa-5` rămâne cum e), plus hotărârile tale din secțiunea 1. Reguli: câte un commit pe sub-pas, push pe `origin/etapa-6`; nimic pe `main`, nimic pe forma-dev sau în vreo consolă. Serverul local îl pornesc eu doar pentru 6C și îl opresc după.
+
+### Sub-pași
+
+- **6A, `LANSARE.md`, secțiunea 1:**
+  - cele trei puncte despre Comunitate (contactul publicat, blocarea care anunță moderatorii, toleranța zero în Termeni), cu ce avem deja (filtrare, raportare, blocare);
+  - hotărârile tale: vârsta (declarația de 16+, fără acte; la chestionarele de clasificare, „utilizatorii pot comunica între ei”), ocolirea suspendării (acceptată pentru prima versiune; opțional, mai târziu, emailul unui cont suspendat blocat la înscriere), ieșirea automată din panou (30 de minute, la 6D), id-ul aplicației (îl alegi tu).
+- **6B, „Ajutor și contact” în Profil:** `FORMA_SUPPORT_EMAIL` și `FORMA_SUPPORT_URL` din `env/*.json`, verificate într-o clasă pură cu teste; un grup nou la finalul Profilului, cu rândurile existente; texte ro/en; teste de widget și de așezare.
+- **6C, blocarea care raportează:** migrare nouă (doar local) cu motivul `blocked` și funcția `block_message_author(message_id)`; teste pgTAP; aplicația o folosește la „Blochează” dintr-un mesaj; propoziția „Mesajul ajunge și la moderatori.” în confirmare; motivul nou în panou și în moderarea locală; teste Flutter; verificarea cap-coadă din `tool/e2e/community.mjs` extinsă.
+- **6D, ieșirea automată din panou:** după 30 de minute fără activitate, cu avertizare cu un minut înainte; teste.
+- **6E, documentele de test:** secțiunea „Conținut interzis și urmări” în `legal/test/termeni.md`, marcată pentru avocat; regula „Fii respectuos” trimite la ea.
+- La final: `flutter analyze`, `flutter test`, testele pgTAP, APK debug, rezumatul.
+
+### Decizii mici (varianta prudentă)
+
+1. **„Ajutor și contact” e un grup nou, ultimul din Profil**, cu două rânduri din cele existente:
+   - „Scrie-ne”, cu adresa ca valoare, care deschide aplicația de email cu subiectul „Forma”;
+   - „Pagina de suport”, cu domeniul ca valoare, care deschide browserul.
+   
+   Fiecare rând apare doar dacă valoarea lui e validă (emailul de forma `nume@domeniu.tld`; adresa paginii doar `https://`, cu domeniu, fără nume și parolă în ea); fără niciunul, grupul nu apare. Grupul apare și fără cont: și cine n-are cont poate avea nevoie de ajutor. Dacă telefonul nu poate deschide emailul, adresa se copiază și apare mesajul „Am copiat adresa”.
+2. **Blocarea dintr-un mesaj e o singură funcție pe server**, `public.block_message_author(message_id)`, cu drepturile utilizatorului (regulile RLS se aplică la fel ca la raportare și blocare):
+   - întâi raportarea mesajului cu motivul `blocked`, apoi blocarea autorului, în aceeași tranzacție;
+   - raportarea se numără la pragul de 3 ca oricare alta (cu aceeași regulă a conturilor mai vechi de 7 zile), iar indexul unic `(mesaj, persoană)` face ca raportare + blocare să conteze o singură dată (`on conflict do nothing`);
+   - motivul `blocked` e rezervat acestei funcții: o raportare directă cu el e refuzată, ca la `word_filter`;
+   - mesajul propriu și mesajul unui cont șters sunt refuzate.
+3. **Motivul nou apare ca „autor blocat”** (în listă, lângă „cuvânt din listă”), atât în panou, cât și în moderarea locală. Nu e un motiv de ales în foaia „Raportează”.
+4. **Telemetria nu se schimbă:** blocarea n-a fost niciodată un eveniment, iar lista celor 17 evenimente din README rămâne aceeași.
+5. **Ieșirea automată din panou** numără ca activitate un clic, o tastă sau derularea (nu și simpla mișcare a mouse-ului). La 29 de minute apare o bandă cu numărătoarea inversă și „Rămân conectat”; la 30, panoul închide sesiunea, iar ecranul de intrare spune de ce. Totul ține de ceasurile din pagină: nimic nu se scrie în browser.
+6. **Documentele de test rămân la versiunea `test-1`:** nu sunt texte reale, iar o versiune nouă ar cere din nou acordul tuturor conturilor de test. Secțiunea nouă e marcată „DE VERIFICAT DE AVOCAT”.
+7. **Regula „Fii respectuos”** primește la final „Detalii în Termeni, la «Conținut interzis și urmări».”, iar sub reguli apare linkul „Deschide Termenii”, care deschide documentul în vigoare (doar cu server; fără documente, linkul nu apare).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
