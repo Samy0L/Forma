@@ -798,6 +798,79 @@ Gata, pe `etapa-5`, în 4 commituri (12A–12D). Analiza e curată, cele 1078 de
   - ora din listă folosește ceasul aplicației; în altă zi, apare și data („18 dec., 09:30”);
   - numărul din rândul „Moderare” se încarcă odată cu chatul și se reîmprospătează la fiecare deschidere a foii ⓘ.
 
+## Plan pas 13 (panoul web de administrare), lucru autonom, 23.12.2026
+
+După `Admin.dc.html`. Panoul e o aplicație Flutter web în același repo (`lib/admin/`, cu intrarea `lib/admin/main.dart`), rulată doar local (instrucțiuni în README). Nu se publică nicăieri. Migrarea nouă rămâne doar locală.
+
+**Securitatea panoului:**
+- panoul primește doar cheia publică, ca aplicația. Configurarea trece prin `BackendSetup.parse`, care refuză cheile secrete (`sb_secret_…` / `service_role`);
+- intrarea se face cu emailul și parola contului, apoi **TOTP obligatoriu**:
+  - fără factor TOTP, panoul cere înregistrarea lui (cheia de introdus în aplicația de autentificare);
+  - fără codul de 6 cifre (`aal2`), panoul nu arată nicio secțiune;
+  - un cont fără rolul `admin` vede doar „Contul nu are acces”;
+- toate acțiunile trec prin funcțiile de pe server, care verifică rolul și `aal2` (`private.assert_admin`) și scriu în jurnal;
+- **sesiunea panoului nu se păstrează în browser** (fără `localStorage`). La reîncărcarea paginii, adminul intră din nou, cu TOTP.
+
+**13A. Serverul** (migrarea `20261223120000_admin_panel.sql`, cu teste pgTAP):
+- **suspendările** (`private.suspensions`):
+  - temporare (cu data de final) sau definitive, cu motiv obligatoriu (cel mult 300 de caractere);
+  - un cont suspendat pierde accesul la Comunitate: `community_area()` întoarce `null`, deci nu citește, nu scrie, nu raportează, nu cere grupuri și nu moderează. Restul aplicației merge;
+  - `my_suspension()` îi spune aplicației până când și de ce;
+  - `admin_suspend_user`, `admin_lift_suspension` (cu motiv) și `admin_user_suspensions`. Un admin nu se poate suspenda pe sine și nu poate suspenda alt admin;
+- **utilizatorii:** `admin_search_users(query)` caută după prenume sau după emailul scris exact. Întoarce numele scurt, localitatea, de când are cont, categoria de vârstă, suspendarea activă și rolurile. **Fără email și fără telefon în rezultate**;
+- **anunțurile pe zone** (`public.announcements`):
+  - titlul, textul, zona (sau toate zonele), perioada;
+  - `my_announcements()` pentru aplicație; `admin_announcements`, `admin_create_announcement` și `admin_end_announcement` pentru panou;
+- **versiunea minimă a aplicației** (`private.app_config`):
+  - `app_requirements()`, pe care o poate citi oricine, și fără cont;
+  - `admin_set_min_version(platform, version)`;
+- **jurnalul, doar de citit:** `admin_audit_log(before_id, max_results)`, cu numele scurte ale celui care a acționat și ale omului vizat;
+- **cifrele din meniu:** `admin_overview()` (cereri în așteptare, raportări deschise) și `admin_me()` (numele adminului, pentru „Sami · Admin”);
+- `admin_search_areas(query)` alege zona pentru anunțuri și pentru moderatori;
+- **exportul datelor** (`export_my_data`) primește:
+  - cererile de grup proprii;
+  - zonele moderate;
+  - suspendările proprii (datele și motivul);
+  - acțiunile proprii de moderare;
+- fiecare acțiune scrie în jurnal.
+
+**13B. Aplicația de pe telefon:**
+- suspendat: tabul Comunitate arată „Contul tău e suspendat în Comunitate până pe …”, cu motivul (sau „definitiv”);
+- anunțul activ al zonei apare deasupra chatului, cu „×” (anunțurile ascunse se țin minte pe telefon);
+- versiunea minimă: dacă versiunea instalată e mai mică, ecranul „Actualizează aplicația” blochează aplicația. Fără server sau fără internet, nu blochează nimic. Comparația versiunilor e o clasă pură din `domain/`, cu teste;
+- teste de ecran și de așezare.
+
+**13C. Panoul, intrarea și primele secțiuni:**
+- `web/` (prin `flutter create --platforms=web .`) și `lib/admin/`;
+- intrarea (email și parolă), înregistrarea TOTP, codul TOTP;
+- bara de sus, cu „Nume · Admin” și „2FA ACTIV”, și meniul lateral;
+- „Cereri de grupuri” (tabelul, cifrele, „Aprobă”, „Respinge…” cu motiv obligatoriu);
+- „Raportări” („Ascunde”, „Restabilește”, „Respinge raportul”, „Suspendă autorul…”).
+
+**13D. Panoul, restul secțiunilor:**
+- „Utilizatori și suspendări” (căutarea, suspendarea temporară sau definitivă cu motiv, ridicarea ei);
+- „Anunțuri pe zone”;
+- „Moderatori locali” (lista, dat și luat rolul);
+- „Jurnalul acțiunilor”, doar de citit;
+- „Aplicație · versiune minimă”.
+
+**13E. Verificarea:**
+- teste de widget pentru panou (cu un depozit în memorie);
+- test cap-coadă pe serverul local;
+- compilarea web (`flutter build web -t lib/admin/main.dart`);
+- README („Panoul de administrare, local”);
+- rezumatul și lista migrărilor de aprobat.
+
+**Decizii mici, cu varianta prudentă:**
+- **codul QR pentru TOTP nu se desenează.** Supabase îl dă ca SVG, iar desenarea lui ar cere un pachet nou; panoul arată cheia (de introdus manual în aplicația de autentificare) și linkul `otpauth://`;
+- **adminii nu văd emailurile și telefoanele în panou.** Căutarea după email merge doar cu adresa scrisă exact;
+- căutarea din bara de sus duce la „Utilizatori și suspendări”;
+- **suspendarea oprește doar Comunitatea**, nu contul. Blocarea contului ar cere cheia `service_role`, interzisă în panou;
+- ștergerea contului șterge și suspendările lui. O suspendare se poate ocoli deci cu un cont nou; notat în TODO;
+- jurnalul ține id-ul omului și la suspendări, nu doar la roluri: istoricul suspendărilor are nevoie de el;
+- **ecranul „Actualizează aplicația” nu are design**: e compus din componentele existente, fără linkuri spre magazine (încă nu există);
+- **sesiunea panoului nu expiră singură după inactivitate**: doar la închiderea sau reîncărcarea paginii; notat în TODO.
+
 ## Întrebări
 
 - **Pasul 11: legătura „Între timp, vezi grupul Cluj-Napoca · 8 km” din `CerereGrup` și „Vezi grupul Cluj-Napoca între timp” din `CerereTrimisa`.** Ca să meargă, cine n-are grup ar trebui să poată citi (sau și scrie în) grupul celei mai apropiate zone cu grupuri. Asta schimbă regulile de acces de pe server: acum fiecare vede doar grupurile zonei din profil. Variante:
