@@ -1398,6 +1398,15 @@ Hotărârile tale: fără ștergerea contului de către admin în prima versiune
   2. O versiune nouă a Termenilor **nu** cere azi o nouă acceptare: aplicația citește doar dacă acordul e dat, nu și versiunea. Trec în LANSARE.md hotărârea pentru versiunile reale.
   3. `seed.sql` (serverul local) rămâne cu `test-1`: testele pgTAP și cap-coadă folosesc versiunea lui.
 
+**Rezumat completări (23.12.2026):**
+- **6F** (`dea88e4`): Termenii `test-2`; 5 teste pgTAP noi pentru suspendarea permanentă (596 în total).
+- **6G** (`62a8c91`): `tool/legal/forma_dev_terms_test2.sql`, verificat local într-o tranzacție anulată.
+- **forma-dev:** dry-run-ul a arătat doar `20261225100000_block_reports`, apoi am aplicat-o. Verificarea read-only arată:
+  - motivul `blocked` există;
+  - funcția e „security invoker” și o pot apela doar conturile autentificate;
+  - motivul e rezervat funcției.
+- **Neverificat pe forma-dev:** blocarea propriu-zisă. CLI-ul cere o confirmare separată (`--yes`) chiar și pentru testele pgTAP anulate la final, așa că nu le-am rulat. Notele 1 și 3 din rezumatul pasului 6 nu mai sunt de actualitate.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

@@ -50,7 +50,7 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
   - **Avocatul:** adresa intră și în Termeni, și în Politică.
 - [ ] **Blocarea anunță moderatorii.**
   - **Eu (Etapa 6, pasul 6C, făcut):** blocarea pornită dintr-un mesaj trimite și o raportare a mesajului, cu motivul „blocat”. Se numără la pragul de 3, dar o persoană contează o singură dată pentru același mesaj (raportare + blocare = 1). Motivul apare în panou și în moderarea locală.
-  - **Împreună:** migrarea pe forma-dev, doar cu aprobarea ta, după dry-run; în producție, odată cu celelalte.
+  - **Împreună:** migrarea e pe forma-dev (23.12.2026, după dry-run); în producție, odată cu celelalte.
 - [ ] **Toleranța zero în Termeni.**
   - **Eu (Etapa 6, pasul 6E, făcut):** secțiunea „Conținut interzis și urmări” (ascundere, suspendare temporară sau permanentă) în Termenii de test, marcată pentru avocat; regula „Fii respectuos” din aplicație trimite la ea.
   - **Hotărârea ta (23.12.2026):** în prima versiune administratorii nu șterg conturi; cea mai aspră urmare e suspendarea permanentă din Comunitate (motiv obligatoriu, în jurnal, se poate ridica). Termenii de test sunt la versiunea `test-2`.
