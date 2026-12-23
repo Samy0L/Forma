@@ -2,7 +2,7 @@
 
 Clipurile se urcă în bucket-ul Supabase Storage `exercise-clips` (citire publică). Aplicația le descarcă la nevoie și le ține în cache. Un exercițiu fără clip (sau fără internet) arată silueta sau manechinul din aplicație.
 
-Fișierul cu prompturi e acum în `d:\Proiecte personale\Prompturi animatii exercitii.md`, în afara repo-ului. Pasul 4 din el („pune-l în `assets/exercise_media/`”) nu mai e valabil: clipurile nu intră în aplicație, ci în bucket.
+Fișierul cu prompturi e în `design/animatii/Prompturi animatii exercitii.md`. Pasul 4 din el („pune-l în `assets/exercise_media/`”) nu mai e valabil: clipurile nu intră în aplicație, ci în bucket.
 
 ## Specificații
 
