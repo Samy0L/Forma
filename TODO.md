@@ -29,6 +29,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 
 ## Amânate
 
+- [ ] **Tu: Termenii `test-2` pe forma-dev.** Rulezi `tool/legal/forma_dev_terms_test2.sql` în SQL Editor, după ce tag-ul `v0.6.0` e pe GitHub. Conturile existente nu trebuie să accepte din nou (LANSARE.md, secțiunea 3).
 - [ ] **Migrarea `20261225100000_block_reports` pe forma-dev** (Etapa 6, pasul 6C: „Blochează” dintr-un mesaj îl trimite și la moderare, cu motivul `blocked`): doar cu aprobarea ta, după o rulare de probă (`db push --dry-run`) care arată doar această migrare. Până atunci, pe forma-dev „Blochează” face doar blocarea simplă (aplicația vede că funcția lipsește, `PGRST202`), fără raportare.
 - [ ] **Text mărit peste 1,3×** (ex. 2× din Accesibilitate): netestat. La 1,3× totul încape; la valori mai mari, rândurile cu înălțime fixă din design (ex. butoanele de 44) pot tăia textul.
 - [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
