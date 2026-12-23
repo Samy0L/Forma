@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/device/approximate_location.dart';
+import 'package:forma/core/widgets/exercise_player/exercise_animation.dart';
 import 'package:forma/core/device/installed_version.dart';
 import 'package:forma/core/domain/app_version.dart';
 import 'package:forma/features/app_update/data/app_requirements_repository.dart';
@@ -57,6 +58,8 @@ import 'package:forma/features/workout/presentation/workout_screen.dart' show re
 import 'package:forma/features/catalog/domain/catalog_corrections.dart';
 import 'package:forma/features/catalog/presentation/catalog_providers.dart';
 import 'package:forma/features/plan/domain/exercise_catalog.dart';
+import 'package:forma/features/exercise/data/clip_cache.dart';
+import 'package:forma/features/exercise/presentation/clip_providers.dart';
 
 import 'fake_file_saver.dart';
 import 'fake_locality_atlas.dart';
@@ -369,6 +372,12 @@ Future<ProviderContainer> pumpForma(
 
   /// Corecturile de pe server aplicate „la pornire” (și în `ExerciseCatalog`, până la finalul testului).
   CatalogCorrections catalog = CatalogCorrections.none,
+
+  /// `null`: fără server, deci fără clipuri.
+  ClipRepository? clipRepository,
+
+  /// Cum se „redă” un clip în test (fără video); `null`: animația adevărată.
+  ExerciseAnimation Function(File file, ExerciseAnimation fallback)? clipAnimation,
 }) async {
   final s = services ?? TestServices();
   if (catalog != CatalogCorrections.none) {
@@ -396,6 +405,8 @@ Future<ProviderContainer> pumpForma(
       keepScreenOnProvider.overrideWithValue(s.screen),
       initialSavedPlanProvider.overrideWithValue(savedPlan),
       catalogCorrectionsProvider.overrideWithValue(catalog),
+      clipRepositoryProvider.overrideWithValue(clipRepository),
+      if (clipAnimation != null) clipAnimationFactoryProvider.overrideWithValue(clipAnimation),
       planRepositoryProvider.overrideWithValue(planRepository ?? InMemoryPlanRepository(savedPlan)),
       initialWorkoutHistoryProvider.overrideWithValue(history ?? WorkoutHistory.empty),
       workoutHistoryRepositoryProvider.overrideWithValue(

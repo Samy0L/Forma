@@ -1040,6 +1040,14 @@
       }
     }
   },
+  "playerClipDescription": "Clip în buclă care arată mișcarea. Mușchii lucrați: {muscles}.",
+  "@playerClipDescription": {
+    "placeholders": {
+      "muscles": {
+        "type": "String"
+      }
+    }
+  },
   "positionStanding": "în picioare",
   "positionSeated": "așezat",
   "positionLying": "culcat",

@@ -12,6 +12,7 @@ import 'exercise_animation.dart';
 export 'exercise_animation.dart';
 export 'muscle_silhouette.dart';
 export 'shoulder_press_mannequin.dart';
+export 'video_clip_animation.dart';
 
 /// Playerul de exercițiu (DESIGN.md §4, ModelExercitiu.dc.html): animație în buclă, peste care
 /// se desenează indicații sincronizate cu timpul.
@@ -34,6 +35,7 @@ class ExercisePlayer extends StatefulWidget {
     this.angleMarkers = const [],
     this.showTempo = true,
     this.doseCaption,
+    this.clipLoop,
   });
 
   final ExerciseAnimation animation;
@@ -59,15 +61,20 @@ class ExercisePlayer extends StatefulWidget {
   /// Sub „3 × 10”. Implicit „SERII × REPETĂRI”.
   final String? doseCaption;
 
+  /// Cu un clip: bucla durează cât clipul, iar [tempo] e al fiecărei repetări din el.
+  final PlayerClipLoop? clipLoop;
+
   @override
   State<ExercisePlayer> createState() => _ExercisePlayerState();
 }
 
 class _ExercisePlayerState extends State<ExercisePlayer> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: widget.tempo.total,
-  );
+  late final AnimationController _controller = AnimationController(vsync: this, duration: _loopDuration);
+
+  /// Cât de departe poate rămâne desenul de clip până îl aducem la poziția lui (din buclă).
+  static const double _maxDrift = 0.02;
+
+  Duration get _loopDuration => widget.clipLoop?.duration ?? widget.tempo.total;
   bool _playing = true;
   bool? _reduceMotion;
 
@@ -88,9 +95,21 @@ class _ExercisePlayerState extends State<ExercisePlayer> with SingleTickerProvid
   @override
   void didUpdateWidget(ExercisePlayer oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.tempo != widget.tempo) {
-      _controller.duration = widget.tempo.total;
+    if (oldWidget.tempo != widget.tempo || oldWidget.clipLoop != widget.clipLoop) {
+      _controller.duration = _loopDuration;
       _sync();
+    }
+  }
+
+  /// Poziția clipului: dacă desenul a rămas în urmă sau a luat-o înainte, îl aducem acolo.
+  void _onClipPosition(Duration position) {
+    final loop = widget.clipLoop;
+    if (loop == null || !_playing) return;
+    final target = (position.inMicroseconds / loop.duration.inMicroseconds) % 1;
+    final drift = (_controller.value - target).abs();
+    if (drift > _maxDrift && 1 - drift > _maxDrift) {
+      _controller.value = target;
+      _controller.repeat();
     }
   }
 
@@ -116,7 +135,13 @@ class _ExercisePlayerState extends State<ExercisePlayer> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final loop = ExerciseLoop(progress: _controller, tempo: widget.tempo);
+    final loop = ExerciseLoop(
+      progress: _controller,
+      tempo: widget.tempo,
+      clip: widget.clipLoop,
+      playing: _playing,
+      onClipPosition: _onClipPosition,
+    );
     final labels = _OverlayLabels(
       tempo: l10n.playerTempo.toUpperCase(),
       up: l10n.playerPhaseUp.toUpperCase(),
@@ -195,8 +220,7 @@ class _ExercisePlayerState extends State<ExercisePlayer> with SingleTickerProvid
           final scale = constraints.maxWidth / kPlayerCanvasSize.width;
           final visual = _playButtonSize * scale;
           // Butonul vizual e centrat în zona de 44: compensăm ca să rămână la 12 de margini.
-          final inset =
-              AppSpacing.s12 * scale - math.max(0, (AppSizes.minTouchTarget - visual) / 2);
+          final inset = AppSpacing.s12 * scale - math.max(0, (AppSizes.minTouchTarget - visual) / 2);
           return Stack(
             children: [
               Positioned.fill(child: stage),
@@ -247,10 +271,7 @@ class _IndexTag extends StatelessWidget {
       height: 24,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.volt,
-        borderRadius: AppRadii.circular(AppRadii.tag),
-      ),
+      decoration: BoxDecoration(color: AppColors.volt, borderRadius: AppRadii.circular(AppRadii.tag)),
       child: Text(text, style: AppTypography.indexTag.withColor(AppColors.ink)),
     );
   }
@@ -277,19 +298,12 @@ class _StageTag extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (withIcon) ...[
-            AppIcon(icon!, size: 12, color: AppColors.onDark2),
-            const SizedBox(width: 5),
-          ],
+          if (withIcon) ...[AppIcon(icon!, size: 12, color: AppColors.onDark2), const SizedBox(width: 5)],
           Text(
             label,
             style: withIcon
                 ? AppTypography.inter(size: 11, weight: 600).withColor(AppColors.onDark2)
-                : AppTypography.inter(
-                    size: 11,
-                    weight: 700,
-                    letterSpacingEm: 0.06,
-                  ).withColor(AppColors.onDark),
+                : AppTypography.inter(size: 11, weight: 700, letterSpacingEm: 0.06).withColor(AppColors.onDark),
           ),
         ],
       ),
@@ -317,10 +331,7 @@ class _StagePainter extends CustomPainter {
         ..shader = ui.Gradient.radial(
           Offset.zero,
           120,
-          [
-            AppColors.stageLight.withValues(alpha: AppOpacity.stageLight),
-            AppColors.stageLight.withValues(alpha: 0),
-          ],
+          [AppColors.stageLight.withValues(alpha: AppOpacity.stageLight), AppColors.stageLight.withValues(alpha: 0)],
           const [0, 0.7],
         ),
     );
@@ -399,8 +410,10 @@ class _OverlayPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final t = loop.progress.value;
-    final now = loop.tempo.total * t;
-    final upPhase = t < loop.tempo.upFraction;
+    final clip = loop.clip;
+    final now = (clip?.duration ?? loop.tempo.total) * t;
+    final rep = clip?.repAt(now, loop.tempo) ?? (progress: t, up: t < loop.tempo.upFraction);
+    final upPhase = rep.up;
 
     canvas.save();
     canvas.scale(size.width / kPlayerCanvasSize.width, size.height / kPlayerCanvasSize.height);
@@ -446,7 +459,7 @@ class _OverlayPainter extends CustomPainter {
       _text(canvas, m.label, AppTypography.playerMark.withColor(AppColors.volt), m.labelOrigin);
     }
 
-    if (showTempo) _paintTempo(canvas, t, upPhase);
+    if (showTempo) _paintTempo(canvas, rep.progress, upPhase);
 
     // Dozaj.
     _text(
@@ -544,13 +557,7 @@ class _OverlayPainter extends CustomPainter {
   }
 
   /// Scrie [text] cu linia de bază la [origin] (ca `<text x y>` din SVG).
-  static void _text(
-    Canvas canvas,
-    String text,
-    TextStyle style,
-    Offset origin, {
-    TextAlign align = TextAlign.start,
-  }) {
+  static void _text(Canvas canvas, String text, TextStyle style, Offset origin, {TextAlign align = TextAlign.start}) {
     final tp = TextPainter(
       text: TextSpan(text: text, style: style),
       textDirection: TextDirection.ltr,

@@ -1,7 +1,7 @@
 -- Pasul 14: corecturile catalogului, versiunea lui, clipurile (bucket-ul) și linkurile spre magazine.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(46);
+select plan(48);
 
 create function pg_temp.as_anon() returns void language sql as $$
   select set_config('request.jwt.claims', json_build_object('role', 'anon')::text, true)
@@ -44,7 +44,7 @@ values ('dumbbell_shoulder_press',
   '{"ro": {"steps": ["Unu", "Doi", "Trei"], "mistake": "Greșeala"}, "en": {"steps": ["One", "Two", "Three"], "mistake": "Mistake"}}',
   4, 3, 12, 'test',
   1, 8000, 2, 1000, 2000, 'up',
-  '[{"text": "exhaleOnPush", "start_ms": 0, "end_ms": 1000}, {"text": "controlDown", "start_ms": 7500, "end_ms": 500}]');
+  '[{"text": "exhaleOnPush", "start_ms": 500, "end_ms": 1000}, {"text": "controlDown", "start_ms": 7500, "end_ms": 500}]');
 
 select is((public.exercise_catalog() ->> 'version')::bigint, (select version + 1 from seen where label = 'start'),
   'o corectură nouă crește versiunea');
@@ -62,7 +62,7 @@ select is(public.exercise_catalog(0) #> '{exercises,0,default_load_kg}', '4.00':
 select is(public.exercise_catalog(0) #> '{exercises,0,hold_seconds}', 'null'::jsonb, 'câmpurile fără corectură sunt null');
 select is(public.exercise_catalog(0) #> '{exercises,0,clip}',
   '{"revision": 1, "loop_ms": 8000, "reps": 2, "up_ms": 1000, "down_ms": 2000, "first_phase": "up",
-    "cues": [{"text": "exhaleOnPush", "start_ms": 0, "end_ms": 1000}, {"text": "controlDown", "start_ms": 7500, "end_ms": 500}]}'::jsonb,
+    "cues": [{"text": "exhaleOnPush", "start_ms": 500, "end_ms": 1000}, {"text": "controlDown", "start_ms": 7500, "end_ms": 500}]}'::jsonb,
   'datele clipului');
 select throws_ok($$insert into public.exercise_catalog (exercise_id, sets) values ('plank', 2)$$, '42501', null,
   'fără cont nu se scrie în catalog');
@@ -120,6 +120,12 @@ select throws_ok($$insert into public.exercise_catalog (exercise_id, clip_revisi
   'intervalul indicației nu e gol');
 select throws_ok($$insert into public.exercise_catalog (exercise_id, clip_revision, clip_loop_ms, clip_reps, clip_up_ms, clip_down_ms, clip_first_phase, clip_cues)
   values ('plank', 1, 8000, 2, 1000, 2000, 'sideways', '[]')$$, '23514', null, 'faza de început: sus sau jos');
+select throws_ok($$insert into public.exercise_catalog (exercise_id, clip_revision, clip_loop_ms, clip_reps, clip_up_ms, clip_down_ms, clip_first_phase, clip_cues)
+  values ('plank', 1, 8000, 2, 1000, 2000, 'up', '[{"text": "coreTight", "start_ms": 7000, "end_ms": 500}, {"text": "chestUp", "start_ms": 200, "end_ms": 900}]')$$,
+  '23514', null, 'două indicații nu se suprapun (nici peste capătul buclei)');
+select lives_ok($$insert into public.exercise_catalog (exercise_id, clip_revision, clip_loop_ms, clip_reps, clip_up_ms, clip_down_ms, clip_first_phase, clip_cues)
+  values ('plank', 1, 8000, 2, 1000, 2000, 'up', '[{"text": "coreTight", "start_ms": 7000, "end_ms": 500}, {"text": "chestUp", "start_ms": 500, "end_ms": 900}]')$$,
+  'una după alta, fără suprapunere');
 
 -- Clipurile ---------------------------------------------------------------------------------------------
 

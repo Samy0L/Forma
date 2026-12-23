@@ -1689,6 +1689,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String playerClipDescription(String muscles) {
+    return 'Looping clip showing the movement. Worked muscles: $muscles.';
+  }
+
+  @override
   String get positionStanding => 'standing';
 
   @override

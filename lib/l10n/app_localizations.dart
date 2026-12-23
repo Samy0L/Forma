@@ -2933,6 +2933,12 @@ abstract class AppLocalizations {
   /// **'Silueta cu mușchii lucrați evidențiați: {muscles}.'**
   String playerSilhouetteDescription(String muscles);
 
+  /// No description provided for @playerClipDescription.
+  ///
+  /// In ro, this message translates to:
+  /// **'Clip în buclă care arată mișcarea. Mușchii lucrați: {muscles}.'**
+  String playerClipDescription(String muscles);
+
   /// No description provided for @positionStanding.
   ///
   /// In ro, this message translates to:

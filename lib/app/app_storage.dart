@@ -15,6 +15,7 @@ import '../features/community/data/community_settings_codec.dart';
 import '../features/community/data/community_settings_repository.dart';
 import '../features/community/domain/community_settings.dart';
 import '../features/community/presentation/community_providers.dart';
+import '../features/exercise/presentation/clip_providers.dart';
 import '../features/photos/data/photo_key_store.dart';
 import '../features/photos/data/photo_repository.dart';
 import '../features/photos/presentation/photo_providers.dart';
@@ -36,11 +37,14 @@ import 'data_loss_notice.dart';
 /// criptate în `<Application Support>/photos/` (excluse din backup-ul Android, vezi
 /// `android/app/src/main/res/xml/`).
 class AppStorage {
-  AppStorage(this.directory, {required this.photosDirectory, PhotoKeyStore? photoKeys})
+  AppStorage(this.directory, {required this.photosDirectory, this.clipsDirectory, PhotoKeyStore? photoKeys})
     : _photoKeys = photoKeys ?? SecurePhotoKeyStore();
 
   final Directory directory;
   final Directory photosDirectory;
+
+  /// Clipurile exercițiilor descărcate (în cache: sistemul le poate șterge oricând).
+  final Directory? clipsDirectory;
   final PhotoKeyStore _photoKeys;
 
   /// Documentele care n-au putut fi citite de la pornire (copiile lor sunt păstrate).
@@ -48,8 +52,13 @@ class AppStorage {
 
   static Future<AppStorage> open() async {
     final base = await getApplicationSupportDirectory();
+    final cache = await getApplicationCacheDirectory();
     String folder(String name) => '${base.path}${Platform.pathSeparator}$name';
-    return AppStorage(Directory(folder('data')), photosDirectory: Directory(folder('photos')));
+    return AppStorage(
+      Directory(folder('data')),
+      photosDirectory: Directory(folder('photos')),
+      clipsDirectory: Directory('${cache.path}${Platform.pathSeparator}exercise_clips'),
+    );
   }
 
   late final JsonDocumentStore plan = _store('plan', SavedPlanCodec.schemaVersion, SavedPlanCodec.migrations);
@@ -167,6 +176,7 @@ class AppStorage {
     return [
       catalogStoreProvider.overrideWithValue(catalogStore),
       catalogCorrectionsProvider.overrideWithValue(corrections),
+      clipDirectoryProvider.overrideWithValue(clipsDirectory),
       planRepositoryProvider.overrideWithValue(planRepository),
       initialSavedPlanProvider.overrideWithValue(savedPlan),
       workoutHistoryRepositoryProvider.overrideWithValue(historyRepository),

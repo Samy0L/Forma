@@ -5,13 +5,19 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../plan/domain/exercise.dart';
 import '../../plan/presentation/body_figure_provider.dart';
+import '../../catalog/presentation/catalog_providers.dart';
 import '../../plan/presentation/plan_l10n.dart';
+import '../domain/clip_timing.dart';
 import '../domain/exercise_media.dart';
 import '../domain/exercise_media_catalog.dart';
+import 'clip_providers.dart';
 import 'exercise_l10n.dart';
 
 /// Playerul pentru un exercițiu, construit din [ExerciseMedia]: animația, indicațiile și
 /// tempo-ul vin din date, nu sunt scrise în ecran.
+///
+/// Dacă serverul are un clip cu date valide ([ClipTiming]) și clipul e pe telefon, playerul îl
+/// arată cu bucla, tempo-ul și indicațiile lui (doar text). Până atunci, media din cod.
 class ExercisePlayerView extends ConsumerWidget {
   const ExercisePlayerView({super.key, required this.exercise, required this.prescription, required this.index});
 
@@ -28,18 +34,40 @@ class ExercisePlayerView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final media = ExerciseMediaCatalog.of(exercise.id);
-    final tempo = PlayerTempo(up: exercise.tempo.up, down: exercise.tempo.down);
     final hold = prescription.dose is HoldDose;
+    final drawn = animationFor(media.animation, exercise, ref.watch(bodyFigureProvider));
+    final timing = ref.watch(catalogCorrectionsProvider).clips[exercise.id];
+    final file = timing == null ? null : ref.watch(exerciseClipProvider(exercise.id)).value;
+    if (timing != null && file != null) {
+      return ExercisePlayer(
+        animation: ref.watch(clipAnimationFactoryProvider)(file, drawn),
+        index: index.toString().padLeft(2, '0'),
+        title: exercise.id.shortName(l10n),
+        dose: doseLabel(l10n, prescription),
+        semanticLabel: l10n.playerClipDescription(_muscles(l10n)),
+        tempo: PlayerTempo(up: timing.up, down: timing.down),
+        clipLoop: PlayerClipLoop(duration: timing.loop, reps: timing.reps, startsUp: timing.firstPhase == LoopPhase.up),
+        cues: [
+          for (final cue in timing.cues)
+            PlayerCue(
+              text: cue.text.label(l10n),
+              window: PlayerWindow(cue.start, cue.end),
+              textOrigin: _defaultCueOrigin,
+            ),
+        ],
+        showTempo: !hold,
+        doseCaption: hold ? l10n.playerDoseCaptionHold : null,
+      );
+    }
+    final tempo = PlayerTempo(up: exercise.tempo.up, down: exercise.tempo.down);
     return ExercisePlayer(
-      animation: animationFor(media.animation, exercise, ref.watch(bodyFigureProvider)),
+      animation: drawn,
       index: index.toString().padLeft(2, '0'),
       title: exercise.id.shortName(l10n),
       dose: doseLabel(l10n, prescription),
       semanticLabel: switch (media.animation) {
         MannequinSource(kind: MannequinKind.shoulderPress) => l10n.playerShoulderPressDescription,
-        SilhouetteSource() => l10n.playerSilhouetteDescription(
-          [...exercise.primaryMuscles, ...exercise.secondaryMuscles].map((m) => m.label(l10n)).join(', '),
-        ),
+        SilhouetteSource() => l10n.playerSilhouetteDescription(_muscles(l10n)),
       },
       tempo: tempo,
       cues: [
@@ -69,6 +97,9 @@ class ExercisePlayerView extends ConsumerWidget {
       doseCaption: hold ? l10n.playerDoseCaptionHold : null,
     );
   }
+
+  String _muscles(AppLocalizations l10n) =>
+      [...exercise.primaryMuscles, ...exercise.secondaryMuscles].map((m) => m.label(l10n)).join(', ');
 
   static Offset? _offset(StagePoint? p) => p == null ? null : Offset(p.x, p.y);
 }

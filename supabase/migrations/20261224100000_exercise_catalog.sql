@@ -46,6 +46,7 @@ $$;
 
 -- Indicațiile clipului: `[{"text": "controlDown", "start_ms": 0, "end_ms": 900}]`, cel mult 8.
 -- Textul e cheia din aplicație (ARB); intervalul e în buclă, iar start > end trece peste capătul ei.
+-- Intervalele nu se suprapun: toate indicațiile apar în același loc pe ecran.
 create function private.exercise_cues_valid(cues jsonb, loop_ms integer)
 returns boolean
 language plpgsql
@@ -69,6 +70,19 @@ begin
       return false;
     end if;
   end loop;
+  if exists (
+    with c as (
+      select t.ord, (t.value ->> 'start_ms')::integer as s, (t.value ->> 'end_ms')::integer as e
+      from jsonb_array_elements(cues) with ordinality as t (value, ord)
+    ), seg as (
+      select ord, s, e from c where s < e
+      union all select ord, s, loop_ms from c where s > e
+      union all select ord, 0, e from c where s > e
+    )
+    select 1 from seg a join seg b on a.ord < b.ord and a.s < b.e and b.s < a.e
+  ) then
+    return false;
+  end if;
   return true;
 end;
 $$;

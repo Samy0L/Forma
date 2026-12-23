@@ -66,6 +66,9 @@ dependencies:
   # Pachet oficial (flutter.dev); venea deja cu supabase_flutter.
   url_launcher: ^6.3.3
   file_picker: ^13.6.3
+  # Clipurile exercițiilor (Etapa 5, pasul 14): MP4 scurte, în buclă, fără sunet, descărcate de pe
+  # server. Pachet oficial (flutter.dev). Folosit doar în VideoClipAnimation.
+  video_player: ^2.14.1
 
 dev_dependencies:
   flutter_test:

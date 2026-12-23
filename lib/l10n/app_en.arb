@@ -473,6 +473,7 @@
   "exerciseStepsLabel": "Steps",
   "playerDoseCaptionHold": "Sets × seconds",
   "playerSilhouetteDescription": "Silhouette with the worked muscles highlighted: {muscles}.",
+  "playerClipDescription": "Looping clip showing the movement. Worked muscles: {muscles}.",
   "positionStanding": "standing",
   "positionSeated": "seated",
   "positionLying": "lying down",

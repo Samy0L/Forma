@@ -1698,6 +1698,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String playerClipDescription(String muscles) {
+    return 'Clip în buclă care arată mișcarea. Mușchii lucrați: $muscles.';
+  }
+
+  @override
   String get positionStanding => 'în picioare';
 
   @override

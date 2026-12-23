@@ -10,7 +10,7 @@ Map<String, Object?> _clip([Map<String, Object?> changes = const {}]) => {
   'down_ms': 2000,
   'first_phase': 'down',
   'cues': [
-    {'text': 'controlDown', 'start_ms': 0, 'end_ms': 2000},
+    {'text': 'controlDown', 'start_ms': 400, 'end_ms': 2000},
     {'text': 'exhaleOnPush', 'start_ms': 7600, 'end_ms': 400},
   ],
   ...changes,
@@ -26,7 +26,7 @@ void main() {
     expect((clip.up, clip.down), (const Duration(seconds: 1), const Duration(seconds: 2)));
     expect(clip.firstPhase, LoopPhase.down);
     expect(clip.cues, [
-      const ClipCue(CueText.controlDown, Duration.zero, Duration(seconds: 2)),
+      const ClipCue(CueText.controlDown, Duration(milliseconds: 400), Duration(seconds: 2)),
       const ClipCue(CueText.exhaleOnPush, Duration(milliseconds: 7600), Duration(milliseconds: 400)),
     ]);
   });
@@ -71,6 +71,18 @@ void main() {
     'un interval gol': {
       'cues': [
         {'text': 'coreTight', 'start_ms': 500, 'end_ms': 500},
+      ],
+    },
+    'două indicații în același timp': {
+      'cues': [
+        {'text': 'coreTight', 'start_ms': 0, 'end_ms': 1000},
+        {'text': 'chestUp', 'start_ms': 900, 'end_ms': 2000},
+      ],
+    },
+    'o indicație peste capătul buclei suprapusă peste alta': {
+      'cues': [
+        {'text': 'coreTight', 'start_ms': 7000, 'end_ms': 500},
+        {'text': 'chestUp', 'start_ms': 200, 'end_ms': 900},
       ],
     },
     'un câmp în plus la indicație': {

@@ -60,4 +60,29 @@ void main() {
       expect(musclePulse(1, up), closeTo(0.45, 1e-9));
     });
   });
+
+  group('PlayerClipLoop', () {
+    // 8 s, 2 repetări de 1 + 2 s: câte 4 s pe repetare, ultima secundă e pauză.
+    const clip = PlayerClipLoop(duration: Duration(seconds: 8), reps: 2);
+    Duration ms(int v) => Duration(milliseconds: v);
+
+    test('fiecare repetare începe cu faza sus și se umple pe durata mișcării', () {
+      expect(clip.repAt(Duration.zero, tempo), (progress: 0.0, up: true));
+      expect(clip.repAt(ms(999), tempo).up, isTrue);
+      expect(clip.repAt(ms(1500), tempo), (progress: 0.5, up: false));
+      expect(clip.repAt(ms(4000), tempo), (progress: 0.0, up: true), reason: 'a doua repetare');
+    });
+
+    test('în pauza de după mișcare repetarea rămâne încheiată, la faza a doua', () {
+      expect(clip.repAt(ms(3000), tempo), (progress: 1.0, up: false));
+      expect(clip.repAt(ms(7999), tempo), (progress: 1.0, up: false));
+    });
+
+    test('cu „jos” întâi (genuflexiuni): 2 s jos, apoi 1 s sus', () {
+      const squat = PlayerClipLoop(duration: Duration(seconds: 8), reps: 2, startsUp: false);
+      expect(squat.repAt(ms(500), tempo).up, isFalse);
+      expect(squat.repAt(ms(2500), tempo).up, isTrue);
+      expect(squat.repAt(ms(3500), tempo), (progress: 1.0, up: true));
+    });
+  });
 }

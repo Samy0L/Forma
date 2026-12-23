@@ -50,8 +50,9 @@ class ClipTiming {
   Duration get slot => loop ~/ reps;
 
   /// Datele din `exercise_catalog()` (`clip`), validate. `null` dacă ceva nu e valid: revizia,
-  /// limitele, repetările care nu încap în buclă, o indicație în afara buclei sau cu o cheie
-  /// pe care aplicația n-o are. Atunci exercițiul rămâne cu media din cod.
+  /// limitele, repetările care nu încap în buclă, o indicație în afara buclei, cu o cheie pe care
+  /// aplicația n-o are sau suprapusă peste alta (toate apar în același loc, stânga sus). Atunci
+  /// exercițiul rămâne cu media din cod.
   static ClipTiming? parse(Object? json) {
     if (json is! Map) return null;
     final revision = _int(json['revision']);
@@ -83,6 +84,7 @@ class ClipTiming {
       if (start < 0 || end < 0 || start > loopMs || end > loopMs || start == end) return null;
       cues.add(ClipCue(text, Duration(milliseconds: start), Duration(milliseconds: end)));
     }
+    if (_overlap(cues, loop)) return null;
     return ClipTiming(
       revision: revision,
       loop: loop,
@@ -95,6 +97,20 @@ class ClipTiming {
   }
 
   static bool _phaseOk(Duration d) => d >= minPhase && d <= maxPhase;
+
+  /// Două indicații vizibile în același timp. Un interval peste capătul buclei e împărțit în două.
+  static bool _overlap(List<ClipCue> cues, Duration loop) {
+    final segments = [
+      for (final (i, c) in cues.indexed)
+        if (c.start < c.end) (i, c.start, c.end) else ...[(i, c.start, loop), (i, Duration.zero, c.end)],
+    ];
+    for (final (i, aStart, aEnd) in segments) {
+      for (final (j, bStart, bEnd) in segments) {
+        if (i < j && aStart < bEnd && bStart < aEnd) return true;
+      }
+    }
+    return false;
+  }
 
   static final Map<String, CueText> _cueTexts = {for (final t in CueText.values) t.name: t};
 
