@@ -76,6 +76,9 @@ dependencies:
   # Rapoartele de erori (pasul 15): Sentry cu datele în UE, pachetul oficial al firmei Sentry.
   # Sub același acord; fără date personale (filtrele din lib/features/telemetry/).
   sentry_flutter: ^10.9.0
+  # Codul QR al cheii TOTP în panoul de administrare (Etapa 9): doar matricea de module, desenată de noi.
+  # BSD-3-Clause, editor verificat (kevmoo.com), întreținut; o singură dependență (meta).
+  qr: ^4.0.1
 
 dev_dependencies:
   flutter_test:

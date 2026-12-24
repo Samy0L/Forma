@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/admin/data/admin_auth.dart';
 import 'package:forma/admin/domain/admin_models.dart';
+import 'package:forma/admin/domain/qr_matrix.dart';
+import 'package:forma/admin/presentation/admin_qr_code.dart';
 
 import '../support/app_harness.dart';
 import 'admin_test_support.dart';
@@ -37,6 +39,15 @@ void main() {
       await enterPassword(tester, 'parola-buna');
       expect(find.text('AUTENTIFICAREA ÎN DOI PAȘI'), findsOneWidget);
       expect(find.text('JBSW Y3DP EHPK 3PXP'), findsOneWidget);
+      expect(find.bySemanticsLabel('Cod QR cu cheia, pentru aplicația de autentificare'), findsOneWidget);
+      final qr = tester.widget<AdminQrCode>(find.byType(AdminQrCode));
+      final expected = QrMatrix.encode(InMemoryAdminAuth.enrollUri);
+      expect(qr.matrix.size, expected.size);
+      for (var r = 0; r < expected.size; r++) {
+        for (var c = 0; c < expected.size; c++) {
+          expect(qr.matrix.isDark(r, c), expected.isDark(r, c), reason: 'codul QR e al linkului otpauth://');
+        }
+      }
       expect(auth.enrollments, 1);
       expect(find.text('Florești'), findsNothing);
 

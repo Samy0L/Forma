@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Cheia TOTP nouă: se introduce manual în aplicația de autentificare (codul QR nu se desenează).
+/// Cheia TOTP nouă: scanată din codul QR al lui [uri] sau introdusă de mână în aplicația de autentificare.
 @immutable
 class TotpSetup {
   const TotpSetup({required this.factorId, required this.secret, required this.uri});
@@ -11,7 +11,7 @@ class TotpSetup {
   final String factorId;
   final String secret;
 
-  /// `otpauth://totp/…`, pentru aplicațiile care îl acceptă ca link.
+  /// `otpauth://totp/…`: conținutul codului QR, sau link pentru aplicațiile care îl acceptă.
   final String uri;
 }
 
@@ -176,12 +176,11 @@ class InMemoryAdminAuth implements AdminAuth {
   Future<TotpSetup> enrollTotp() async {
     _check();
     enrollments++;
-    return const TotpSetup(
-      factorId: 'factor-nou',
-      secret: 'JBSWY3DPEHPK3PXP',
-      uri: 'otpauth://totp/Forma%20Admin:sami?secret=JBSWY3DPEHPK3PXP&issuer=Forma%20Admin',
-    );
+    return const TotpSetup(factorId: 'factor-nou', secret: 'JBSWY3DPEHPK3PXP', uri: enrollUri);
   }
+
+  /// Linkul factorului nou (o cheie de exemplu, nu una reală).
+  static const enrollUri = 'otpauth://totp/Forma%20Admin:sami?secret=JBSWY3DPEHPK3PXP&issuer=Forma%20Admin';
 
   @override
   Future<void> verifyTotp(String factorId, String code) async {

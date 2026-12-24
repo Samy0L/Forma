@@ -1767,6 +1767,18 @@ Regulile stratului:
 - auditul de accesibilitate are un grup nou: ecranele principale și foile lor, în ro și en, pe 390 și 320 px, la toate pozițiile de derulare. Verifică zonele (48, atingerea la margini, fără suprapuneri) și dreptunghiurile citite de cititorul de ecran. Excepțiile sunt numite în test;
 - teste de componentă pentru strat: banda de sub un rând de 44, vecinul atins direct, butonul din card, marginea listei, alinierea zonei, − / +.
 
+### Decizii 9.3: codul QR pentru TOTP
+
+- **Pachetul:** `qr` 4.0.1 (BSD-3-Clause, editor verificat kevmoo.com, ultima versiune 29.10.2026, o singură dependență: `meta`). Din el folosim doar matricea de module (`QrMatrix`, în `lib/admin/domain/`); desenul e al nostru (`AdminQrCode`), cu `ink` pe `surface`.
+- **Conținutul:** linkul `otpauth://` primit de la Supabase, nu SVG-ul lui. Așa nu avem nevoie de `flutter_svg`.
+- **Corecția de erori:** medie (~15%), cea implicită. Codul nu crește mult, dar se citește și de pe un ecran cu reflexii.
+- **Desenul:** zona liberă de 4 module cerută de standard, cu un număr întreg de pixeli pe modul. Latura e de cel mult 232 px. Linkul lung de la Supabase (cheie de 32 de caractere, email lung) încape cu cel puțin 4 px pe modul.
+- **Textele:** „1. Scanează codul cu aplicația de autentificare:”, apoi codul. Cheia apare dedesubt, cu „Sau adaugă contul de mână, cu această cheie:”. Cititorul de ecran spune „Cod QR cu cheia, pentru aplicația de autentificare”, fără să citească cheia; cheia se citește din câmpul ei, ca până acum.
+- **Verificare:** o captură a ecranului, citită cu OpenCV (`QRCodeDetector`), a dat exact linkul. Testele verifică:
+  - versiunea, cele trei repere și liniile de sincronizare;
+  - că același link dă același cod;
+  - că ecranul arată codul linkului.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

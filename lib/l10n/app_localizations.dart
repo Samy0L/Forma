@@ -9281,10 +9281,22 @@ abstract class AppLocalizations {
   /// **'Panoul cere un cod dintr-o aplicație de autentificare (de exemplu Google Authenticator, Aegis sau 1Password). Fără el, panoul nu arată nimic.'**
   String get adminEnrollLead;
 
+  /// No description provided for @adminEnrollStepScan.
+  ///
+  /// In ro, this message translates to:
+  /// **'1. Scanează codul cu aplicația de autentificare:'**
+  String get adminEnrollStepScan;
+
+  /// No description provided for @adminEnrollQrLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cod QR cu cheia, pentru aplicația de autentificare'**
+  String get adminEnrollQrLabel;
+
   /// No description provided for @adminEnrollStepKey.
   ///
   /// In ro, this message translates to:
-  /// **'1. Adaugă un cont nou în aplicație, cu această cheie:'**
+  /// **'Sau adaugă contul de mână, cu această cheie:'**
   String get adminEnrollStepKey;
 
   /// No description provided for @adminEnrollKeyLabel.

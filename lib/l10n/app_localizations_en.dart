@@ -5563,8 +5563,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The panel requires a code from an authenticator app (for example Google Authenticator, Aegis or 1Password). Without it, the panel shows nothing.';
 
   @override
-  String get adminEnrollStepKey =>
-      '1. Add a new account in the app with this key:';
+  String get adminEnrollStepScan =>
+      '1. Scan the code with your authenticator app:';
+
+  @override
+  String get adminEnrollQrLabel =>
+      'QR code with the key, for your authenticator app';
+
+  @override
+  String get adminEnrollStepKey => 'Or add the account manually with this key:';
 
   @override
   String adminEnrollKeyLabel(String key) {
