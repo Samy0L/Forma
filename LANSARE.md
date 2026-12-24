@@ -258,16 +258,19 @@ Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Et
   - o pui **doar tu** în Codemagic (Team settings › Integrations › Developer Portal);
   - nu mi-o trimiți și nu intră în repo.
 - [ ] **Tu:** **contul Codemagic**, legat de repo. Valorile din `env/dev.json` și `env/prod.json` intră ca **variabile de mediu** în Codemagic: un grup pentru dev, unul pentru prod, cu cele secrete marcate „Secure”. Build-ul le transformă în `--dart-define`.
-- [ ] **Eu (pas separat):** **`codemagic.yaml`**: build-ul iOS, semnarea automată prin integrarea de mai sus și trimiterea în TestFlight. În același pas, ce s-ar fi făcut pe Mac:
-  - **Permisiunile din `ios/Podfile`** (fișierul apare la primul build). `permission_handler` cere permisiunile folosite în `GCC_PREPROCESSOR_DEFINITIONS`; fără ele, pe iOS dialogul nu apare și starea e mereu „refuzată”. Se adaugă:
-    - `PERMISSION_CAMERA=1`;
-    - `PERMISSION_NOTIFICATIONS=1`;
-    - `PERMISSION_LOCATION_WHENINUSE=1` (pentru Comunitate).
-  - **Textele permisiunilor în engleză și română.** Acum `ios/Runner/Info.plist` are doar textele în română. Fără Xcode, se scriu direct în fișiere:
-    - `InfoPlist.strings` pentru `en` și `ro`, cu cele șase chei: `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSFaceIDUsageDescription`, `NSLocationWhenInUseUsageDescription`, `NSCalendarsUsageDescription`, `NSCalendarsFullAccessUsageDescription`;
-    - `ro` în lista de localizări a proiectului.
-  - **Folderul `Application Support/photos/` exclus din backup-ul iCloud** (`isExcludedFromBackup`, cod nativ mic). Copiile din backup oricum nu pot fi deschise, pentru că cheia e `first_unlock_this_device` și nu trece pe alt telefon. Dar ocupă loc și ar reveni ca fișiere ilizibile după o restaurare.
-  - **Criptarea, pentru export compliance:** `ITSAppUsesNonExemptEncryption` = false. Aplicația folosește doar criptare standard: HTTPS, plus AES-256-GCM pentru pozele de pe telefon. Tu confirmi în App Store Connect.
+- [ ] **Eu (pas separat):** **`codemagic.yaml`**: build-ul iOS, semnarea automată prin integrarea de mai sus și trimiterea în TestFlight. Îl scriu după ce există contul și grupurile de variabile, ca numele să se potrivească.
+- [x] **Eu (Etapa 10C): ce s-ar fi făcut pe Mac și se poate scrie ca fișier:**
+  - **`ios/Runner/PrivacyInfo.xcprivacy`**, inclus în ținta Runner. Are API-ul cu motiv folosit de codul nostru (data fișierelor din cache-ul clipurilor, `C617.1`) și datele colectate, aceleași ca la App Privacy (secțiunea 10). Pluginurile au manifestele lor.
+  - **Textele permisiunilor în română și engleză:** `ro.lproj/` și `en.lproj/InfoPlist.strings`, cu `ro` în lista de localizări a proiectului și `CFBundleLocalizations` (ro, en) în `Info.plist`. Fără `CFBundleLocalizations`, iOS ar da aplicației doar engleza.
+  - **Permisiunile pentru `permission_handler`:** fără Podfile. Flutter 3.50 folosește Swift Package Manager, iar `posthog_flutter` și `sentry_flutter` există doar așa, deci build-ul iOS nu poate trece pe CocoaPods. Cu Swift Package Manager, `permission_handler` 9.7 pornește singur permisiunile ale căror texte există în `Info.plist`: cameră, galerie, locație, calendar. Notificările sunt pornite implicit.
+  - **Folderul pozelor exclus din backup-ul iCloud:** `AppDelegate.swift`, la fiecare pornire.
+  - **`ITSAppUsesNonExemptEncryption` = false** în `Info.plist`: doar HTTPS și AES pentru fișierele de pe telefon. Tu confirmi la prima trimitere în App Store Connect.
+- [ ] **Împreună, la primul build pe Codemagic** (nu se poate verifica pe Windows):
+  - build-ul trece, inclusiv `project.pbxproj` editat de mână (fișierele noi din `ios/Runner`);
+  - în jurnalul build-ului: `PERMISSION_HANDLER_VERBOSE=1` arată `PERMISSION_CAMERA`, `PERMISSION_LOCATION_WHENINUSE` și `PERMISSION_NOTIFICATIONS` = 1;
+  - raportul de confidențialitate din Xcode (Organizer › Generate Privacy Report) conține manifestul aplicației și pe cele ale pluginurilor;
+  - pe iPhone, dialogurile de permisiuni apar în română și în engleză, după limba telefonului;
+  - dacă emailul de după încărcare (ITMS-90683) cere `NSMicrophoneUsageDescription` (pluginul camerei leagă și API-uri audio, deși Forma nu înregistrează sunet), se adaugă textul: „Forma nu înregistrează sunet. Camera e folosită doar pentru poze.” / „Forma never records audio. The camera is used only for photos.”
 - [ ] **Tu:** **TestFlight pe iPhone**: testerii interni, apoi testele de la secțiunea 9.
 - [ ] **Tu:** **App Store Connect:**
   - fișa aplicației și capturile de ecran;

@@ -1897,6 +1897,26 @@ Am scanat 154 de commit-uri, pe toate ramurile: numele fișierelor comise vreoda
 - **`supabase/config.jsonc`:** doar `env(...)`, fără valori. Scripturile e2e iau cheile locale din `supabase status`, la rulare.
 - **Pentru data viitoare:** `tool/secrets_scan.sh` face aceeași căutare și ascunde valorile în rezultat. L-am trecut în LANSARE.md §11.
 
+### Decizii 10C: iOS fără Mac
+
+- **PrivacyInfo.xcprivacy:**
+  - Am verificat cele 19 pluginuri iOS. Toate au manifest propriu, cu două excepții:
+    - `path_provider_foundation` 2.6, care nu mai are cod nativ (merge prin FFI);
+    - `sentry_flutter`, care aduce SDK-ul Sentry Cocoa, cu manifestul lui.
+  - **API-uri cu motiv:** în codul nostru, singurul e data fișierelor (`stat`) din cache-ul clipurilor → `C617.1`. UserDefaults îl declară `shared_preferences_foundation`, care vine indirect.
+  - **Date colectate:** exact lista din LANSARE.md §10, cu o excepție: pozele trimise la recunoașterea aparatelor. Nu le declar până la hotărârea din §4b (dacă Google le păstrează).
+- **Textele permisiunilor:**
+  - **ro:** aceleași ca în `Info.plist`.
+  - **en:** traduse firesc, cu numele din `app_en.arb` („Forma · Workout”, „Suggest free days”).
+  - Am adăugat `CFBundleLocalizations` (ro, en): fără el, iOS nu dă aplicației Flutter limba română chiar dacă telefonul e în română.
+- **Podfile: nu.** `posthog_flutter` și `sentry_flutter` au doar `Package.swift`, deci build-ul iOS merge numai cu Swift Package Manager (implicit în Flutter 3.50). Acolo, `permission_handler` 9.7 își alege permisiunile din cheile `NS…UsageDescription`. Un Podfile n-ar fi folosit și ar sugera greșit că permisiunile se configurează acolo.
+- **`project.pbxproj`, editat de mână:** `PrivacyInfo.xcprivacy` și `InfoPlist.strings` (grup de variante en / ro) în resursele țintei Runner, plus `ro` în `knownRegions`. Am verificat doar că acoladele și parantezele se închid. Primul build pe Codemagic confirmă restul (LANSARE.md §8).
+- **Backup-ul iCloud:** `AppDelegate` creează `Application Support/photos` și îl marchează `isExcludedFromBackup` la fiecare pornire. „Șterge pozele” șterge folderul cu tot cu marcaj, iar o poză nouă îl creează fără marcaj până la pornirea următoare. Accept: copia din backup oricum n-ar putea fi deschisă, pentru că cheia nu pleacă de pe telefon.
+- **`ITSAppUsesNonExemptEncryption` = false.**
+- **Hotărâri pe care nu le iau singur:**
+  - **iPad:** proiectul are `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone și iPad), iar `Info.plist` permite și ecranul culcat. Designul e doar pentru telefon, în portret. Pe iPad, App Store cere capturi de iPad, iar aplicația trebuie să arate bine și pe ecran mare. **Recomand:** doar iPhone (`"1"`) și doar portret, pe iOS și pe Android, la prima versiune. Nu am schimbat; e o decizie de produs.
+  - **`NSMicrophoneUsageDescription`:** nu l-am adăugat, pentru că Forma nu înregistrează sunet. Dacă Apple îl cere la încărcare, textul e pregătit în LANSARE.md §8.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

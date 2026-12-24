@@ -10,6 +10,11 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ro</string>
+		<string>en</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Forma</string>
 	<key>CFBundleExecutable</key>
@@ -99,6 +104,8 @@
 	<array>
 		<string>message</string>
 	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Forma poate recunoaște un aparat dintr-o poză pe care o alegi din galerie.</string>
 </dict>
