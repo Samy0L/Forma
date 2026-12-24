@@ -32,11 +32,6 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **Tu: Termenii `test-2` pe forma-dev.** Rulezi `tool/legal/forma_dev_terms_test2.sql` în SQL Editor (linkul e fixat pe commit-ul de la pasul 7.1, deja pe GitHub). Conturile existente nu trebuie să accepte din nou (LANSARE.md, secțiunea 3).
 - [ ] **Tu: documentul acordului „Recunoaștere aparate în cloud” pe forma-dev.** Rulezi `tool/legal/forma_dev_equipment_recognition_test1.sql` în SQL Editor (linkul e fixat pe commit-ul 7G). Fără el, „Accept” din foaia de acord nu se poate salva, iar scanarea rămâne pe alegerea din listă. Funcția `recognize-equipment` se publică după măsurătoare, cu cheia pusă de tine (LANSARE.md 4b).
 - [ ] **Tu: verifică „Blochează” pe forma-dev, în aplicație.** Migrarea e aplicată, structura e verificată, dar n-am rulat nimic care scrie pe forma-dev. Doi membri din aceeași zonă: unul blochează autorul unui mesaj, iar în panou (Raportări) mesajul apare cu „autor blocat”. Sau, cu aprobarea ta, rulez pe forma-dev testul `block_reports.test.sql` (într-o tranzacție anulată la final; CLI-ul cere `--yes`).
-- [ ] **Tu: ținte sub 48 rămase (Etapa 9).** Toate zonele de atingere și dreptunghiurile citite de TalkBack / VoiceOver au 48×48, fără schimbări pe ecran, cu patru excepții. Fiecare ar cere o schimbare de design:
-  - „Ai uitat parola?” (Autentificare): 44 de înălțime; dedesubt e direct câmpul parolei, cu „Arată parola”. 48 ar cere +4 între etichetă și câmp;
-  - motivele din Înlocuire și zonele din Accidentări: 44 de înălțime, pentru că rândurile de pastile se ating. 48 ar cere +4 între rânduri, ca la accent;
-  - zilele din „Zile” pe ecranele înguste: pe 320 px, ~39 de lățime (7 × 44 nu încap în rând; era așa și înainte);
-  - zilele din calendar pe ecranele înguste: cel puțin 44, cum ai hotărât.
 - [ ] **Accesibilitatea pe telefon, cu TalkBack și VoiceOver** (după 8C): dublul tap pe „Înapoi” și pe taburi; în Ghidat se citește „Greutate, 20 kg”, apoi − / +, iar valoarea nouă se anunță la apăsare; pe Azi, cardurile cu recorduri și antrenamente se citesc întregi; navigarea pe titluri (CONT, ANTRENAMENT…) în Profil; mesajele tale din chat încep cu „Tu”. După Etapa 9: chenarul de focus al butoanelor mici (Înapoi, săgețile calendarului, pastilele) are 48×48; o atingere la 1–2 px lângă un buton mic (sub antet, între pastile) ajunge la el. În Comunitate, apăsarea lungă pe un cuvânt din câmpul de mesaj: mânerele se trag și măresc selecția; meniul copiere / lipire apare deasupra.
 - [ ] **Pornirea pe un telefon (după 8D):** `flutter run --profile --trace-startup --dart-define-from-file=env/dev.json` pe telefon, de 3 ori; valorile sunt în `build/start_up_info.json`. Pe emulator, primul cadru a venit la ~3,4 s de la pornirea procesului, din care ~2 s înainte de Dart (clase, providerii Android, plugin-urile). Dacă pe telefon partea asta trece de ~1 s, merită discutat ce plugin-uri pot porni mai târziu (decizia ta).
 - [ ] **Text mărit peste 1,3×** (ex. 2× din Accesibilitate): netestat. La 1,3× totul încape; la valori mai mari, rândurile cu înălțime fixă din design (ex. butoanele de 44) pot tăia textul.
@@ -105,12 +100,14 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **Moderarea: notificări pentru raportări noi.** Moderatorii locali văd numărul doar în foaia ⓘ; un punct pe tab sau o notificare ar ajuta la grupurile mari. Recomandarea: un punct pe tabul Comunitate.
 - [ ] **Iconițele panoului web** (`web/favicon.png`, `web/icons/`) sunt cele implicite din Flutter; de înlocuit cu sigla Forma. Panoul rulează doar local, deci nu e urgent.
 - [ ] **Iconița aplicației** (Android și iOS), de la designer.
+- [ ] **Zilele din „Zile” pe ecranele înguste** (hotărârea din 25.12.2026): pe 320 px, cele 7 zile au ~39 de lățime (7 × 44 nu încap în rând; era așa și înainte). Recomandarea: două rânduri (4 + 3) sub ~360 px, cu zone de 48.
 
 ## Hotărâte: rămân cum sunt (24.12.2026)
 
 - **Durata antrenamentului**: rămâne cea a planului; nu există alegerea 30 / 45 / 60.
 - **Calendarul** se prelungește la fiecare deschidere a aplicației, fără lucru în fundal.
 - **Textele panoului** rămân în ARB-ul aplicației.
+- **Zilele din calendar pe ecranele înguste**: 48 pe 390 px, cel puțin 44 pe ecranele mai înguste, fără alt aranjament.
 
 ## Idei pentru versiuni viitoare
 
@@ -146,6 +143,7 @@ Pe scurt; detaliile sunt în `DECIZII-AUTONOM.md` și în istoricul git.
 - [x] Etapa 8, 8B.3: nume scurte (ro și en) pentru cele 31 de exerciții cu nume de peste 21 de caractere; restul rămân întregi. De recitit de tine: lista e în `app_ro.arb` / `app_en.arb`, cheile `exercise…Short`.
 - [x] Etapa 8, 8B.4: în chat, mesajele mai vechi se încarcă la derulare, câte 100, până la primul mesaj al grupului.
 - [x] Etapa 8, 8C: auditul de accesibilitate (etichete, ordinea de citire, contrast, text 1,3× pe ecranul mic), cu un test care rulează pe ecranele principale.
+- [x] Etapa 9, 9.5: țintele rămase la 48: +4 între rânduri la motivele din Înlocuire și la zonele din Accidentări, +4 sub „Ai uitat parola?” (zona crește doar în jos). Autentificarea intră în auditul de accesibilitate.
 - [x] Etapa 9, 9.4: mânerele de selecție ale sistemului în câmpul de mesaj din Comunitate (iOS și Android, culoarea `ink` din temă); excepția aprobată. Tot aici, reparat meniul nostru copiere / lipire de pe Android (câmpul de mesaj și câmpurile de text): se întindea pe toată înălțimea și ieșea din ecran; acum are 44, stă la 8 px de margini și se derulează pe ecranele înguste.
 - [x] Etapa 9, 9.3: codul QR la înregistrarea TOTP în panou, cu pachetul `qr` (BSD-3-Clause); pătratele le desenăm noi, cu culorile din temă. Verificat: OpenCV citește din captură exact linkul `otpauth://`. Cheia și linkul rămân dedesubt, pentru adăugarea de mână. La prima intrare reală în panou, scanează codul cu aplicația ta.
 - [x] Etapa 9, 9.2: ținte de atingere de 48 și dreptunghiurile pentru TalkBack / VoiceOver de 48, fără schimbări pe ecran (în afara celor două spații din chestionar și a calendarului, aprobate); butoanele − / + din Ghidat cu zona de 48×48. Test pe ecranele principale și foile lor.

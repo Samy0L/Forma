@@ -185,14 +185,13 @@ class _InjuriesSheetState extends ConsumerState<InjuriesSheet> {
           label: l10n.injuriesGroupLabel,
           container: true,
           explicitChildNodes: true,
+          // Între rânduri, 4 px în plus față de design (hotărârea din 25.12.2026), ca la accent.
           child: Wrap(
             spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s4,
             children: [
               for (final area in BodyArea.values)
                 AppChip(
-                  // Rândurile se ating (fără spațiu între locurile de 44): zona rămâne de 44 în înălțime;
-                  // 48 ar cere 4 px între rânduri (TODO, ținte de 48).
-                  touchZone: const Size(AppSizes.touchZone, 0),
                   label: area.label(l10n),
                   role: AppChipRole.toggle,
                   selected: _selected.contains(area),

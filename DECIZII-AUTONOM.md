@@ -1798,6 +1798,13 @@ Regulile stratului:
   - tastatura nu le arată;
   - meniul are 44, încape între margini pe 320 px și stă deasupra rândului.
 
+### Decizii 9.5: țintele rămase (hotărârea din 25.12.2026)
+
+- **Înlocuire și Accidentări:** `runSpacing: 4` între rândurile de pastile, ca la accent. Zona e de 48 pe ambele laturi.
+- **„Ai uitat parola?”:** 4 px sub rândul etichetei. Zona de 48 crește doar în jos (`touchZoneAlignment: Alignment.topCenter`), pentru că deasupra e direct câmpul emailului. Măsurat pe 320 px: zona se oprește la 2 px deasupra lui „Arată parola”.
+- **Testul:** Autentificarea intră în auditul de accesibilitate. Excepția pentru pastilele din `Wrap` a fost scoasă.
+- **Zilele din „Zile” pe 320 px:** așteaptă designul tău (TODO).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

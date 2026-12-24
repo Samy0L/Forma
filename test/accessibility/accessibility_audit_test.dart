@@ -52,6 +52,14 @@ void main() {
         pumpForma(t, route: AppRoutes.welcome, size: size, locale: locale, textScale: scale),
     'Chestionar': (t, size, locale, scale) =>
         pumpForma(t, route: AppRoutes.goal, size: size, locale: locale, textScale: scale),
+    'Autentificare': (t, size, locale, scale) => pumpForma(
+      t,
+      route: AppRoutes.accountSignIn,
+      size: size,
+      locale: locale,
+      textScale: scale,
+      accountRepository: FakeAccountRepository(),
+    ),
     'Echipament': (t, size, locale, scale) =>
         pumpForma(t, route: AppRoutes.equipment, size: size, locale: locale, textScale: scale),
     'Forță': (t, size, locale, scale) =>
@@ -415,15 +423,10 @@ double _contrast(Color a, Color b) {
 }
 
 /// Elementele cu zona cerută explicit „cât locul din layout” pe o latură (44 în loc de 48), din
-/// lipsă de loc fără o schimbare de design (TODO, ținte de 48):
-/// - zilele din calendar, în lățime, pe ecranele sub ~350 px;
-/// - zilele din „Zile”, în lățime, pe ecranele sub ~380 px (pe 320 au ~39, sub 44: TODO);
-/// - motivele din Înlocuire și zonele din Accidentări: rândurile de pastile se ating.
-const _narrowTargets = {
-  'Pressable ← _DayCell ← Expanded',
-  'Pressable ← DayToggle ← Expanded',
-  'Pressable ← AppChip ← Wrap',
-};
+/// lipsă de loc fără o schimbare de design:
+/// - zilele din calendar, în lățime, pe ecranele sub ~350 px (hotărârea din 24.12.2026);
+/// - zilele din „Zile”, în lățime, pe ecranele sub ~380 px (pe 320 au ~39, sub 44: așteaptă designul, TODO).
+const _narrowTargets = {'Pressable ← _DayCell ← Expanded', 'Pressable ← DayToggle ← Expanded'};
 
 /// Fiecare nod apăsabil vizibil are cel puțin 48×48 (44 pe latura pe care zona lui e cerută
 /// „cât locul din layout”). Întoarce creatorii zonelor mai înguste de 48.
