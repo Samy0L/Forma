@@ -27,12 +27,10 @@ Finder field(String label) =>
 
 const signedIn = AccountUser(id: 'u1', email: 'andrei@exemplu.ro', emailConfirmed: true);
 
-ConsentState consentsWith({required bool health}) => ConsentState({
-  ConsentKind.terms: true,
-  ConsentKind.privacy: true,
-  ConsentKind.healthData: health,
-  ConsentKind.analytics: false,
-});
+ConsentState consentsWith({required bool health, bool outdated = false}) => ConsentState(
+  {ConsentKind.terms: true, ConsentKind.privacy: true, ConsentKind.healthData: health, ConsentKind.analytics: false},
+  outdated: {if (outdated) ConsentKind.healthData},
+);
 
 void main() {
   setUpAll(loadAppFonts);
@@ -48,9 +46,14 @@ void main() {
   final done = workoutOn(DateTime(2026, 12, 14), [exerciseLog(ExerciseId.legPress, weightKg: 40)], id: 'w1');
   final open = workoutOn(DateTime(2026, 12, 18), [exerciseLog(ExerciseId.legPress)], id: 'w2', open: true);
 
-  Future<ProviderContainer> pumpSignedIn(WidgetTester tester, {required bool health, String? route}) async {
+  Future<ProviderContainer> pumpSignedIn(
+    WidgetTester tester, {
+    required bool health,
+    bool outdated = false,
+    String? route,
+  }) async {
     account
-      ..consents = consentsWith(health: health)
+      ..consents = consentsWith(health: health, outdated: outdated)
       ..emitUser(signedIn);
     final container = await pumpForma(
       tester,
@@ -70,6 +73,46 @@ void main() {
     expect(remote.calls, isEmpty);
     expect(find.text('Datele de antrenament'), findsOneWidget);
     expect(find.text('Doar pe telefon'), findsOneWidget);
+  });
+
+  testWidgets('„da” pentru un text vechi: sincronizarea se oprește, datele de pe telefon rămân', (tester) async {
+    final container = await pumpSignedIn(tester, health: true, outdated: true, route: AppRoutes.profile);
+    expect(remote.calls, isEmpty);
+    expect(container.read(healthSyncProvider).state, HealthSyncState.localOnly);
+    expect(find.text('Oprite: textul acordului s-a schimbat'), findsOneWidget);
+    expect(container.read(savedPlanProvider), isNotNull);
+    expect(container.read(workoutHistoryProvider).workouts, hasLength(2));
+  });
+
+  testWidgets('Azi: bannerul pentru datele de sănătate; „Accept” repornește sincronizarea', (tester) async {
+    final container = await pumpSignedIn(tester, health: true, outdated: true);
+    expect(currentPath(container), AppRoutes.today);
+    await tapVisible(tester, find.text('Sincronizarea datelor de sănătate e oprită'));
+    expect(
+      find.text('La „Nu accept”, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Accept'));
+    await tester.pumpAndSettle();
+    expect(account.recorded.single, {ConsentKind.healthData: true});
+    expect(find.text('Sincronizarea datelor de sănătate e oprită'), findsNothing);
+    await tester.pump(healthSyncDebounce);
+    await tester.pumpAndSettle();
+    expect(remote.workouts.keys, ['w1']);
+    expect(container.read(healthSyncProvider).state, HealthSyncState.synced);
+  });
+
+  testWidgets('Azi: „Nu accept” la textul nou scrie refuzul; pe telefon rămâne tot', (tester) async {
+    final container = await pumpSignedIn(tester, health: true, outdated: true);
+    await tapVisible(tester, find.text('Sincronizarea datelor de sănătate e oprită'));
+    await tester.tap(find.text('Nu accept'));
+    await tester.pumpAndSettle();
+    await tester.pump(healthSyncDebounce);
+    await tester.pumpAndSettle();
+    expect(account.recorded.single, {ConsentKind.healthData: false});
+    expect(remote.calls, isEmpty);
+    expect(container.read(healthSyncProvider).state, HealthSyncState.localOnly);
+    expect(container.read(workoutHistoryProvider).workouts, hasLength(2));
   });
 
   testWidgets('fără cont: nimic nu pleacă de pe telefon', (tester) async {

@@ -4278,21 +4278,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get analyticsRenewalBanner => 'Anonymous statistics are off';
 
   @override
-  String get analyticsRenewalBannerDetail =>
-      'We\'ve changed the consent text. Tap to choose again.';
-
-  @override
   String get analyticsRenewalLead =>
       'We\'ve changed the text of this consent. Until you choose again, statistics stay off.';
 
   @override
-  String get analyticsRenewalDetails => 'Details in the Privacy Policy';
+  String get consentRenewalBannerDetail =>
+      'We\'ve changed the consent text. Tap to choose again.';
 
   @override
-  String get analyticsRenewalAccept => 'Accept';
+  String get consentRenewalDetails => 'Details in the Privacy Policy';
 
   @override
-  String get analyticsRenewalDecline => 'I don\'t agree';
+  String get consentRenewalAccept => 'Accept';
+
+  @override
+  String get consentRenewalDecline => 'I don\'t agree';
+
+  @override
+  String get healthRenewalBanner => 'Health data sync is off';
+
+  @override
+  String get healthRenewalLead =>
+      'We\'ve changed the text of this consent. Until you choose again, health data isn\'t synced. What\'s on your phone stays.';
+
+  @override
+  String get healthRenewalDeclineNote =>
+      'If you choose “I don\'t agree”, the account copy of your health data is deleted. Everything stays on your phone.';
+
+  @override
+  String get marketingRenewalBanner => 'News notifications are off';
+
+  @override
+  String get marketingRenewalLead =>
+      'We\'ve changed the text of this consent. Until you choose again, you won\'t get news.';
+
+  @override
+  String get profileHealthRenewal => 'Paused: the consent text changed';
 
   @override
   String get consentsCreate => 'Create account';

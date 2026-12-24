@@ -2,13 +2,14 @@
 -- `begin_equipment_recognition()` după publicarea unei versiuni noi.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(13);
+select plan(20);
 
 -- Versiunile vechi sunt publicate cu o clipă înainte (dar după seed); cele noi, mai jos, „acum”.
 insert into public.legal_documents (kind, version, url, published_at) values
   ('terms', 'cv1', 'https://forma.invalid/t', now() - interval '1 millisecond'),
   ('privacy', 'cv1', 'https://forma.invalid/p', now() - interval '1 millisecond'),
   ('analytics', 'cv1', 'https://forma.invalid/a', now() - interval '1 millisecond'),
+  ('health_data', 'cv1', 'https://forma.invalid/h', now() - interval '1 millisecond'),
   ('equipment_recognition', 'cv1', 'https://forma.invalid/r', now() - interval '1 millisecond');
 
 insert into auth.users (id, email, raw_user_meta_data, aud, role)
@@ -24,6 +25,7 @@ from (values
 
 insert into public.consents (user_id, kind, version, granted) values
   ('51111111-1111-1111-1111-111111111111', 'analytics', 'cv1', true),
+  ('51111111-1111-1111-1111-111111111111', 'health_data', 'cv1', true),
   ('51111111-1111-1111-1111-111111111111', 'equipment_recognition', 'cv1', true),
   ('52222222-2222-2222-2222-222222222222', 'equipment_recognition', 'cv1', false);
 
@@ -40,10 +42,13 @@ set local role authenticated;
 select pg_temp.as_user('51111111-1111-1111-1111-111111111111');
 select is(
   (select array_agg(kind::text || ':' || is_current order by kind::text) from public.my_consents),
-  array['analytics:true', 'equipment_recognition:true', 'privacy:true', 'terms:true'],
+  array['analytics:true', 'equipment_recognition:true', 'health_data:true', 'privacy:true', 'terms:true'],
   'toate răspunsurile sunt date pentru textul în vigoare'
 );
 select is(public.begin_equipment_recognition(), 29, 'cu acord pentru textul în vigoare: scanarea trece');
+select is(public.health_sync_allowed(), true, 'datele de sănătate: sincronizarea e permisă');
+insert into public.health_documents (user_id, kind, schema_version, payload)
+values ('51111111-1111-1111-1111-111111111111', 'plan', 1, '{"zile": 3}');
 
 -- Versiunea nouă a celor două texte de prelucrare și a Termenilor ------------------------------------
 
@@ -51,7 +56,8 @@ reset role;
 insert into public.legal_documents (kind, version, url) values
   ('analytics', 'cv2', 'https://forma.invalid/a2'),
   ('equipment_recognition', 'cv2', 'https://forma.invalid/r2'),
-  ('terms', 'cv2', 'https://forma.invalid/t2');
+  ('terms', 'cv2', 'https://forma.invalid/t2'),
+  ('health_data', 'cv2', 'https://forma.invalid/h2');
 
 set local role authenticated;
 select pg_temp.as_user('51111111-1111-1111-1111-111111111111');
@@ -82,6 +88,26 @@ insert into public.consents (user_id, kind, version, granted)
 values ('51111111-1111-1111-1111-111111111111', 'equipment_recognition', 'cv2', true);
 select is(pg_temp.current_of('equipment_recognition'), true, 'acordul dat pentru textul nou');
 select is(public.begin_equipment_recognition(), 28, 'scanarea trece din nou; numărătoarea zilei continuă');
+
+-- Datele de sănătate cu „da” pentru textul vechi: sincronizarea oprită, copia rămâne ----------------
+
+select is(public.health_sync_allowed(), false, 'sănătatea: „da” pentru textul vechi, sincronizarea e oprită');
+select is((select count(*)::int from public.health_documents), 0, 'copia din cont nu se mai citește din aplicație');
+select throws_ok(
+  $$insert into public.health_documents (user_id, kind, schema_version, payload)
+    values ('51111111-1111-1111-1111-111111111111', 'schedule', 1, '{}')$$,
+  '42501', null,
+  'și nici nu se mai scrie'
+);
+reset role;
+select is((select count(*)::int from public.health_documents where user_id = '51111111-1111-1111-1111-111111111111'), 1,
+  'copia din cont nu se șterge (doar un „nu” o șterge)');
+set local role authenticated;
+select pg_temp.as_user('51111111-1111-1111-1111-111111111111');
+insert into public.consents (user_id, kind, version, granted)
+values ('51111111-1111-1111-1111-111111111111', 'health_data', 'cv2', true);
+select is(public.health_sync_allowed(), true, 'acordul dat pentru textul nou: sincronizarea pornește din nou');
+select is((select count(*)::int from public.health_documents), 1, 'copia din cont se vede din nou');
 
 -- Un refuz vechi rămâne refuz -------------------------------------------------------------------------
 

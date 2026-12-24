@@ -72,7 +72,9 @@ class HealthSyncController extends Notifier<HealthSyncStatus> {
       debugPrint('Forma: acordurile nu s-au citit ($error)');
       return _set(HealthSyncState.failed);
     }
-    if (consents.granted[ConsentKind.healthData] != true) return _set(HealthSyncState.localOnly);
+    // Fără acord sau cu „da” pentru un text vechi: totul rămâne pe telefon până la un răspuns nou
+    // (copia din cont nu se atinge; serverul o refuză oricum, `health_sync_allowed`).
+    if (!consents.isGranted(ConsentKind.healthData)) return _set(HealthSyncState.localOnly);
     // Datele de pe telefon trebuie să fie ale acestui cont (vezi AccountBindingController).
     final AccountBinding binding;
     try {
@@ -144,7 +146,7 @@ const Duration healthSyncDebounce = Duration(seconds: 3);
 final healthAutoSyncProvider = Provider<void>((ref) {
   if (ref.watch(healthSyncRepositoryProvider) == null) return;
   ref.watch(accountUserProvider.select((user) => (user.value?.id, user.value?.emailConfirmed)));
-  ref.watch(accountConsentsProvider.select((c) => c.value?.granted[ConsentKind.healthData]));
+  ref.watch(accountConsentsProvider.select((c) => c.value?.isGranted(ConsentKind.healthData)));
   ref.watch(savedPlanProvider);
   ref.watch(scheduleChangesProvider);
   ref.watch(workoutHistoryProvider.select(_finishedSignature));

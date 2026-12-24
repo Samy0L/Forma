@@ -7073,35 +7073,71 @@ abstract class AppLocalizations {
   /// **'Statisticile anonime sunt oprite'**
   String get analyticsRenewalBanner;
 
-  /// No description provided for @analyticsRenewalBannerDetail.
-  ///
-  /// In ro, this message translates to:
-  /// **'Am schimbat textul acordului. Atinge ca să alegi din nou.'**
-  String get analyticsRenewalBannerDetail;
-
   /// No description provided for @analyticsRenewalLead.
   ///
   /// In ro, this message translates to:
   /// **'Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.'**
   String get analyticsRenewalLead;
 
-  /// No description provided for @analyticsRenewalDetails.
+  /// No description provided for @consentRenewalBannerDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acordului. Atinge ca să alegi din nou.'**
+  String get consentRenewalBannerDetail;
+
+  /// No description provided for @consentRenewalDetails.
   ///
   /// In ro, this message translates to:
   /// **'Detalii în Politica de confidențialitate'**
-  String get analyticsRenewalDetails;
+  String get consentRenewalDetails;
 
-  /// No description provided for @analyticsRenewalAccept.
+  /// No description provided for @consentRenewalAccept.
   ///
   /// In ro, this message translates to:
   /// **'Accept'**
-  String get analyticsRenewalAccept;
+  String get consentRenewalAccept;
 
-  /// No description provided for @analyticsRenewalDecline.
+  /// No description provided for @consentRenewalDecline.
   ///
   /// In ro, this message translates to:
   /// **'Nu accept'**
-  String get analyticsRenewalDecline;
+  String get consentRenewalDecline;
+
+  /// No description provided for @healthRenewalBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sincronizarea datelor de sănătate e oprită'**
+  String get healthRenewalBanner;
+
+  /// No description provided for @healthRenewalLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acestui acord. Până alegi din nou, datele de sănătate nu se mai sincronizează. Cele de pe telefon rămân.'**
+  String get healthRenewalLead;
+
+  /// No description provided for @healthRenewalDeclineNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'La „Nu accept”, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.'**
+  String get healthRenewalDeclineNote;
+
+  /// No description provided for @marketingRenewalBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Noutățile prin notificări sunt oprite'**
+  String get marketingRenewalBanner;
+
+  /// No description provided for @marketingRenewalLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acestui acord. Până alegi din nou, nu primești noutăți.'**
+  String get marketingRenewalLead;
+
+  /// No description provided for @profileHealthRenewal.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprite: textul acordului s-a schimbat'**
+  String get profileHealthRenewal;
 
   /// No description provided for @consentsCreate.
   ///

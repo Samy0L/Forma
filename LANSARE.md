@@ -98,10 +98,13 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
   - Consimțămintele din aplicație se leagă de versiunea documentelor.
   - Termenii au nevoie de secțiunea „Conținut interzis și urmări” (toleranță zero, cu ascundere și suspendare temporară sau definitivă) și de adresa de contact (secțiunea 1).
   - [ ] **Tu, cu avocatul:** **o versiune nouă cere din nou acceptarea?** Azi, nu: fiecare acord se salvează cu versiunea în vigoare atunci, dar aplicația verifică doar dacă acordul e dat, nu și versiunea. Conturile vechi rămân pe versiunea acceptată, iar cele noi acceptă versiunea nouă. Dacă avocatul cere reacceptarea la schimbări importante, construiesc un ecran care apare la pornire până la acceptare (eu, după hotărâre).
-    - Întrebarea rămâne deschisă doar pentru Termeni și Politică (și, deocamdată, pentru datele de sănătate și noutăți).
-  - **Hotărât (24.12.2026): acordurile de prelucrare „Statistici anonime” și „Recunoaștere aparate în cloud” sunt legate de versiunea textului.** Un „da” e valabil doar pentru versiunea la care s-a dat (`my_consents.is_current`, migrarea `20261227100000_consent_versions`).
-    - O versiune nouă a unuia dintre texte (alt furnizor, altă regiune, alte date) oprește prelucrarea pentru toți cei care au acceptat versiunea veche, până răspund din nou: statisticile se opresc în aplicație, iar funcția `recognize-equipment` refuză scanarea (403).
-    - Aplicația cere din nou acordul: pentru statistici, un banner pe Azi cu foaia „Accept / Nu accept”; pentru recunoaștere, foaia de la Scanare. Un refuz vechi rămâne refuz și nu se cere din nou.
+    - Întrebarea rămâne deschisă doar pentru Termeni și Politică.
+  - **Hotărât (24.12.2026): toate acordurile de prelucrare sunt legate de versiunea textului:** „Datele de sănătate în cont”, „Statistici anonime”, „Noutăți prin notificări” și „Recunoaștere aparate în cloud”. Un „da” e valabil doar pentru versiunea la care s-a dat (`my_consents.is_current`; migrările `20261227100000_consent_versions` și `20261228100000_health_consent_version`).
+    - O versiune nouă a unuia dintre texte (alt furnizor, altă regiune, alte date) oprește prelucrarea pentru toți cei care au acceptat versiunea veche, până răspund din nou:
+      - datele de sănătate nu se mai sincronizează (serverul refuză citirea și scrierea copiei, `health_sync_allowed`); copia din cont nu se șterge, iar datele de pe telefon rămân;
+      - statisticile se opresc în aplicație; noutățile nu se trimit;
+      - funcția `recognize-equipment` refuză scanarea (403).
+    - Aplicația cere din nou acordul: pentru sănătate, statistici și noutăți, câte un banner pe Azi cu foaia „Accept / Nu accept” (la sănătate, „Nu accept” șterge copia din cont, ca retragerea); pentru recunoaștere, foaia de la Scanare. Un refuz vechi rămâne refuz și nu se cere din nou.
     - De aceea, o versiune nouă a acestor texte se publică doar pentru o schimbare reală, nu pentru corecturi.
   - Ce trebuie să conțină Politica, din deciziile Etapei 5:
     - **Unde stau datele.** Toate datele sunt în UE:

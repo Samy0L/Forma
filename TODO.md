@@ -54,10 +54,10 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - rândul opțional nou din Profil › Acordurile tale, cu nota la retragere;
   - linia „Fotografiază doar aparatul, fără oameni.” sub indicația camerei (13 px, `onDark3`).
 - [ ] **Tu: verificarea de design pentru acordurile cu textul schimbat** (fără ecran în `design/`), compuse din componentele existente:
-  - pe Azi, bannerul „Statisticile anonime sunt oprite” (ca bannerul de confirmare a emailului), cu foaia „Statistici anonime”: textul acordului, „Detalii în Politica de confidențialitate”, „Accept” și „Nu accept”;
+  - pe Azi, bannerele „Sincronizarea datelor de sănătate e oprită”, „Statisticile anonime sunt oprite” și „Noutățile prin notificări sunt oprite” (rânduri într-un card, ca bannerul de confirmare a emailului), cu foaia acordului: textul lui, „Detalii în Politica de confidențialitate”, „Accept” și „Nu accept”; la sănătate, și nota că „Nu accept” șterge copia din cont;
   - la Scanare, foaia de acord cu alt subtitlu („Am schimbat textul acestui acord…”);
-  - în Profil › Acordurile tale, nota „Textul s-a schimbat. Activează din nou dacă ești de acord.” sub rândul oprit (12/16, `text2`).
-  Hotărârea (24.12.2026): la „Statistici anonime” și „Recunoaștere în cloud”, un „da” e valabil doar pentru versiunea textului. Pentru Termeni și Politică rămâne întrebarea din LANSARE.md §3.
+  - în Profil › Acordurile tale, nota „Textul s-a schimbat. Activează din nou dacă ești de acord.” sub rândul oprit (12/16, `text2`) și în cardul închis al datelor de sănătate (12/16, `onDark`); în Profil, „Datele de antrenament” arată „Oprite: textul acordului s-a schimbat”.
+  Hotărârile (24.12.2026): la toate acordurile de prelucrare (sănătate, statistici, noutăți, recunoaștere), un „da” e valabil doar pentru versiunea textului. Pentru Termeni și Politică rămâne întrebarea din LANSARE.md §3.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
 - [ ] **Tu: verificarea iconițelor noi** (pasul 7F): rackul, scripetele de perete, banca romană 45°, atașamentul pentru picioare, roata pentru abdomen și benzile elastice sunt desenate în `AppIcons`, pe grila aparatelor (viewBox 32, linie 1,8). Toate, lângă cele 7 existente, la 64 și 24 px, pe fond deschis și închis: `design/png/iconite-noi.png`.
 - [ ] **Editor de catalog în panou**: acum corecturile intră doar prin migrări (se văd în git). Un editor ar cere funcții noi de admin cu jurnal, cu aceleași validări.

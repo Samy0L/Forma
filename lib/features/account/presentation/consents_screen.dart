@@ -208,6 +208,13 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
             style: AppTypography.inter(size: 14, lineHeight: 20).withColor(AppColors.onDark2),
           ),
           const SizedBox(height: AppSpacing.s8),
+          if (_renewals.contains(ConsentKind.healthData) && !_choices.healthData) ...[
+            Text(
+              l10n.consentsRenewalNote,
+              style: AppTypography.inter(size: 12, weight: 600, lineHeight: 16).withColor(AppColors.onDark),
+            ),
+            const SizedBox(height: AppSpacing.s8),
+          ],
           Row(
             children: [
               const AppIcon(AppIcons.lock, size: 13, color: AppColors.volt, strokeWidth: 2.2),
@@ -301,6 +308,7 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
         _OptionalRow(
           title: l10n.consentsMarketingTitle,
           subtitle: l10n.consentsMarketingBody,
+          note: _renewals.contains(ConsentKind.marketing) && !_choices.marketing ? l10n.consentsRenewalNote : null,
           value: _choices.marketing,
           onChanged: (value) => setState(() => _choices = _choices.copyWith(marketing: value)),
         ),

@@ -1599,6 +1599,19 @@ Pe `etapa-7`, un commit pe sub-pas, toate trimise pe `origin/etapa-7`: 7D `66d65
 - **Verificat doar prin citire** (`db query --remote --read-only`): enum-ul are `equipment_recognition`; `my_consents` are `is_current`; codul celor trei funcții și vederea au același md5 ca pe serverul local; `begin_equipment_recognition` e „security definer”, `authenticated` o poate chema, `anon` nu; curățarea nu e la îndemâna conturilor; `forma-recognition-usage` e programat la `7 4 * * *`. Documentul `equipment_recognition` lipsește (îl rulezi tu). Lista funcțiilor Edge de pe forma-dev e goală.
 - **Fără funcție, aplicația ajunge curat la listă:** un test cu clientul Supabase real și un server local care răspunde ca gateway-ul (404 `NOT_FOUND`) arată că cererea pleacă cu sesiunea, iar rezultatul e alegerea manuală cu „Recunoașterea n-a mers acum”. Pe ecran, la fel, fără excepții, iar aparatul se alege din listă. Fără documentul acordului, „Accept” e refuzat de server și scanarea trece tot la listă.
 
+## Etapa 8 (ramura `etapa-8`, din `v0.7.0`), 24.12.2026
+
+### Decizii 8A: și datele de sănătate și noutățile, legate de versiunea textului
+
+- **Regula e aceeași** (`ConsentState.versionBound` are acum toate cele patru acorduri de prelucrare). Termenii și Politica rămân pe hotărârea din LANSARE.md §3.
+- **Datele de sănătate cu un „da” vechi:**
+  - aplicația nu mai sincronizează (starea „doar pe telefon”); Profil arată „Oprite: textul acordului s-a schimbat”;
+  - pe server, `health_sync_allowed()` cere „da” pentru versiunea în vigoare (migrarea locală `20261228100000_health_consent_version`), deci politicile RLS refuză citirea și scrierea copiei;
+  - **copia din cont nu se șterge** (ai cerut doar oprirea sincronizării); se vede în „Exportă datele mele” și pleacă odată cu contul. Un „Nu accept” la textul nou o șterge, ca orice retragere, iar foaia spune asta înainte.
+- **Noutățile** nu se trimit încă; regula e doar în aplicație (banner, notă).
+- **Cererea din nou, ca la statistici:** câte un rând pe Azi, în același card, în ordinea sănătate, statistici, noutăți. Foaia de la statistici a devenit una generală (`consent_renewal_sheet.dart`); cheile de text comune au nume generale (`consentRenewal…`).
+- **La deconectare**, foaia „Ștergi datele de pe telefon?” consideră copia din cont la zi doar cu acordul valabil (varianta mai sigură: nu promite o copie care poate fi veche).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

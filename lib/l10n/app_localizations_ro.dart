@@ -4311,22 +4311,44 @@ class AppLocalizationsRo extends AppLocalizations {
   String get analyticsRenewalBanner => 'Statisticile anonime sunt oprite';
 
   @override
-  String get analyticsRenewalBannerDetail =>
-      'Am schimbat textul acordului. Atinge ca să alegi din nou.';
-
-  @override
   String get analyticsRenewalLead =>
       'Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.';
 
   @override
-  String get analyticsRenewalDetails =>
+  String get consentRenewalBannerDetail =>
+      'Am schimbat textul acordului. Atinge ca să alegi din nou.';
+
+  @override
+  String get consentRenewalDetails =>
       'Detalii în Politica de confidențialitate';
 
   @override
-  String get analyticsRenewalAccept => 'Accept';
+  String get consentRenewalAccept => 'Accept';
 
   @override
-  String get analyticsRenewalDecline => 'Nu accept';
+  String get consentRenewalDecline => 'Nu accept';
+
+  @override
+  String get healthRenewalBanner =>
+      'Sincronizarea datelor de sănătate e oprită';
+
+  @override
+  String get healthRenewalLead =>
+      'Am schimbat textul acestui acord. Până alegi din nou, datele de sănătate nu se mai sincronizează. Cele de pe telefon rămân.';
+
+  @override
+  String get healthRenewalDeclineNote =>
+      'La „Nu accept”, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.';
+
+  @override
+  String get marketingRenewalBanner => 'Noutățile prin notificări sunt oprite';
+
+  @override
+  String get marketingRenewalLead =>
+      'Am schimbat textul acestui acord. Până alegi din nou, nu primești noutăți.';
+
+  @override
+  String get profileHealthRenewal => 'Oprite: textul acordului s-a schimbat';
 
   @override
   String get consentsCreate => 'Creează contul';
