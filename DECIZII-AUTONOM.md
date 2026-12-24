@@ -1550,6 +1550,29 @@ Pe `etapa-7`. Nimic pe `main`, pe forma-dev, în Google Cloud sau în vreo conso
 - **Politica de test** primește secțiunea `#recunoasterea-aparatelor`, la care trimite documentul `equipment_recognition` din `seed.sql` (pe ramura `etapa-7`). Păstrarea la Google e marcată „de verificat”, nu presupusă.
 - **Formularele magazinelor:** la Google Play, pozele din scanare devin „Photos”, opționale și procesate pe loc. La Apple rămân nedeclarate doar dacă Google nu le păstrează după cerere. Ambele sunt de reverificat după condițiile Google (LANSARE.md, 4b).
 
+## Rezumat pasul 7 (noapte, 24.12.2026, lucru autonom)
+
+Pe `etapa-7`, un commit pe sub-pas, toate trimise pe `origin/etapa-7`: 7D `66d65c6`, 7E `5716e2b`, 7F `a6ad3e5`, 7G `6e29336` (7B `b19dbbf` și 7C `59ea4fc` erau deja trimise). Nimic pe `main`, pe forma-dev sau în Google Cloud. Nicio funcție publicată, niciun apel spre un model. Supabase a rulat doar local și e oprit.
+
+**Verificarea finală:**
+- `flutter analyze`: fără probleme;
+- `flutter test`: 1362 de teste trec;
+- pgTAP, după `db reset` cu seed-ul: 17 fișiere, 621 de teste, PASS;
+- Python (`tool/vision_eval`): 45 de teste trec;
+- funcția: 37 de teste Deno trec, iar `deno lint` și `deno fmt --check` sunt curate;
+- `flutter build apk --debug` reușește; permisiunile sunt aceleași ca înainte.
+
+**De verificat de tine** (în TODO):
+- foaia de acord „Recunoaștere aparate în cloud”;
+- alegerea manuală ajutată de poză;
+- iconițele noi (`design/png/iconite-noi.png`).
+
+**Pașii următori, cu aprobarea ta** (LANSARE.md 4b):
+- raportul măsurătorii, apoi modelul ales ca secret;
+- migrările și documentul nou pe forma-dev;
+- publicarea funcției pe forma-dev, cu cheia contului de serviciu pusă de tine;
+- testul pe telefon.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
