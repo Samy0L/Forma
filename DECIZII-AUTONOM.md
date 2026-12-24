@@ -1674,6 +1674,25 @@ Ecranele: Bun venit, chestionarul (obiectiv, echipament, forță, zile, planul),
 
 **Pentru tine (în TODO):** țintele de 48 cer spațiu în layout, deci o schimbare de design; acum toate au cel puțin 44. Și verificarea pe telefon cu TalkBack / VoiceOver.
 
+### Decizii 8D: pornirea aplicației
+
+**Cum am măsurat:** build de profilare pe emulatorul Android local (API 37, x86_64, randare software), fără server (fără fișierul de mediu, ca să nu trimit cereri spre forma-dev). Datele goale, deci primul ecran e Bun venit. `flutter run --profile --trace-startup`, plus 6 porniri reci (`am start -W`) cu cronometre temporare în `main` (scoase după măsurătoare). Pe emulator, valorile absolute sunt mult mai mari decât pe un telefon; contează proporțiile.
+
+**Ce încetinește (pe emulator):**
+
+1. **Înainte de Dart (~2 s din ~3,4 s):** încărcarea claselor aplicației (multe fișiere dex: plugin-urile, Sentry, PostHog), providerii Android care rulează înaintea aplicației (PostHog își scrie mesajul „AUTO_INIT is disabled” încă de aici), apoi motorul Flutter și înregistrarea celor ~25 de plugin-uri. Geolocator își pornește serviciul de locație la înregistrare, fără să ceară locația. Nu le-am atins: scoaterea unui provider sau a unui plugin schimbă comportamentul.
+2. **În `main`, până la primul ecran (~0,3 s):** citirea versiunii instalate (`package_info_plus`, o întrebare la Android) ținea singură 175–300 ms, mai mult decât restul la un loc. Deschiderea stocării: 10–30 ms. Fișierele salvate: 25–70 ms. Construirea primului cadru: 40–110 ms.
+3. **Desenarea primului cadru (~0,5 s după construire):** randarea software a emulatorului (Impeller pe OpenGL ES emulat). Pe un telefon e mult mai rapidă; nu e ceva de reparat în cod.
+
+**Reparat (sigur, fără schimbare de comportament):** versiunea instalată se citește în paralel cu stocarea, serverul și fișierele, în loc de după ele. Tot se așteaptă înainte de primul ecran, deci „Actualizează aplicația” funcționează la fel. Rezultat, media pe 5 porniri reci: până la `runApp` de la 279 la 220 ms (−21%), primul cadru construit de la 351 la 281 ms. Cu `--trace-startup`: de la framework la primul cadru, de la 658 la 545 ms.
+
+**Nefăcut, pentru că schimbă comportamentul:**
+
+- primul ecran fără să aștepte versiunea (ar câștiga încă ~0,2 s, dar „Actualizează aplicația” ar putea apărea cu o clipă după primul ecran);
+- citirea fișierelor salvate în paralel (câștig de câteva milisecunde, nu merită riscul).
+
+Pe telefon trebuie măsurat din nou, inclusiv cu serverul (`Supabase.initialize`, care acum se suprapune cu citirea versiunii). E notat în TODO.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
