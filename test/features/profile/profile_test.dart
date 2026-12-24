@@ -212,6 +212,20 @@ void main() {
     expect(find.text('1 din 5 active'), findsOneWidget);
   });
 
+  testWidgets('acordurile: după un refuz, recunoașterea în cloud se pornește din Profil', (tester) async {
+    account.consents = const ConsentState({
+      ConsentKind.terms: true,
+      ConsentKind.privacy: true,
+      ConsentKind.equipmentRecognition: false,
+    });
+    await pumpProfile(tester);
+    await tapVisible(tester, find.bySemanticsLabel('Acorduri, 1 din 5 active'));
+    await tapVisible(tester, find.bySemanticsLabel('Recunoaștere aparate în cloud'));
+    await tapVisible(tester, find.text('Salvează acordurile'));
+    expect(account.recorded.single, {ConsentKind.equipmentRecognition: true});
+    expect(find.text('2 din 5 active'), findsOneWidget);
+  });
+
   testWidgets('deconectarea și ștergerea contului (ecranul „Șterge contul”)', (tester) async {
     final container = await pumpProfile(tester);
     await tapVisible(tester, find.text('Șterge contul'));

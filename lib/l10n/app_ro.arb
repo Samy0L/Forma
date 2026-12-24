@@ -618,6 +618,7 @@
   "recognitionPickerVariants": "Variante",
   "recognitionPickerAll": "Toate aparatele",
   "recognitionPickerEmpty": "Niciun aparat nu se potrivește. Încearcă alt cuvânt.",
+  "recognitionPickerEnable": "Recunoaștere automată: activează",
   "scanPeopleHint": "Fotografiază doar aparatul, fără oameni.",
   "recognitionConsentTitle": "Recunoaștere aparate în cloud",
   "recognitionConsentLead": "Ca să recunoască aparatul, Forma trimite poza la un model din cloud. Acordul e separat de celelalte.",

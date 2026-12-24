@@ -986,6 +986,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recognitionPickerEmpty => 'No machine matches. Try another word.';
 
   @override
+  String get recognitionPickerEnable => 'Automatic recognition: turn on';
+
+  @override
   String get scanPeopleHint => 'Photograph only the machine, no people.';
 
   @override

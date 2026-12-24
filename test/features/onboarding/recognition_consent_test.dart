@@ -89,6 +89,62 @@ void main() {
     expect(gateway.calls, isEmpty);
   });
 
+  testWidgets('după refuz, linkul din alegerea manuală cere acordul și recunoaște aceeași poză', (tester) async {
+    account.consents = const ConsentState({ConsentKind.equipmentRecognition: false});
+    final container = await scan(tester);
+    await shoot(tester);
+    expect(find.text('CE APARAT E?'), findsOneWidget);
+    expect(gateway.calls, isEmpty);
+
+    await tester.tap(find.text('Recunoaștere automată: activează'));
+    await tester.pumpAndSettle();
+    expect(find.text('CE APARAT E?'), findsNothing);
+    expect(find.text('RECUNOAȘTERE APARATE ÎN CLOUD'), findsOneWidget);
+    await tester.tap(find.text('Accept'));
+    await tester.pumpAndSettle();
+    expect(account.recorded.single, {ConsentKind.equipmentRecognition: true});
+    expect(gateway.calls, hasLength(1), reason: 'aceeași poză, fără o a doua fotografie');
+    expect(container.read(onboardingProvider).items, [const EquipmentItem.confirmed(EquipmentType.romanChair)]);
+
+    // De acum, direct în cloud.
+    await shoot(tester);
+    expect(find.text('CE APARAT E?'), findsNothing);
+    expect(gateway.calls, hasLength(2));
+  });
+
+  testWidgets('linkul de activare: „Aleg manual” redeschide lista, fără un răspuns nou', (tester) async {
+    account.consents = const ConsentState({ConsentKind.equipmentRecognition: false});
+    final container = await scan(tester);
+    await shoot(tester);
+    await tester.tap(find.text('Recunoaștere automată: activează'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Aleg manual'));
+    await tester.pumpAndSettle();
+    expect(account.recorded, isEmpty);
+    expect(gateway.calls, isEmpty);
+    expect(find.text('CE APARAT E?'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText), 'plata');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bancă plată'));
+    await tester.pumpAndSettle();
+    expect(container.read(onboardingProvider).items, [const EquipmentItem.confirmed(EquipmentType.flatBench)]);
+  });
+
+  testWidgets('linkul de activare: acordul nu se poate scrie, lista revine cu „Fără internet”', (tester) async {
+    account.consents = const ConsentState({ConsentKind.equipmentRecognition: false});
+    await scan(tester);
+    await shoot(tester);
+    await tester.tap(find.text('Recunoaștere automată: activează'));
+    await tester.pumpAndSettle();
+    account.failNext = AccountFailure.network;
+    await tester.tap(find.text('Accept'));
+    await tester.pumpAndSettle();
+    expect(find.text('CE APARAT E?'), findsOneWidget);
+    expect(find.text('Fără internet. Alege aparatul din listă.'), findsWidgets);
+    expect(find.text('Recunoaștere automată: activează'), findsNothing);
+    expect(gateway.calls, isEmpty);
+  });
+
   testWidgets('acordul retras din Profil: fără foaie, alegerea manuală', (tester) async {
     account.consents = const ConsentState({
       ConsentKind.terms: true,
@@ -107,6 +163,7 @@ void main() {
     await shoot(tester);
     expect(find.text('RECUNOAȘTERE APARATE ÎN CLOUD'), findsNothing);
     expect(find.text('Recunoașterea automată merge doar cu un cont. Alege aparatul din listă.'), findsWidgets);
+    expect(find.text('Recunoaștere automată: activează'), findsNothing);
     expect(gateway.calls, isEmpty);
   });
 
@@ -126,6 +183,7 @@ void main() {
     await scan(tester);
     await shoot(tester);
     expect(find.text('Ai folosit toate scanările de azi. Alege aparatul din listă.'), findsWidgets);
+    expect(find.text('Recunoaștere automată: activează'), findsNothing);
     expect(gateway.calls, hasLength(1));
   });
 }

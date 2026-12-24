@@ -47,6 +47,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - câmpul de căutare din foaia localității;
   - „Variante” (rândurile evidențiate, ca un aparat nesigur în Echipament) și „Toate aparatele” (rândurile din „Adaugă manual”).
   Apare la Scanare când poza nu se poate recunoaște automat (fără cont, acord sau internet, limita zilnică, eroare) sau când rezultatul e nesigur.
+  Fără acord (refuzat, retras sau dat pentru un text vechi), sub listă apare linkul discret „Recunoaștere automată: activează” (`GhostLink` compact): deschide foaia de acord, iar după „Accept” aceeași poză pleacă spre recunoaștere.
 - [ ] **Tu: verificarea de design pentru acordul „Recunoaștere aparate în cloud”** (pasul 7D, fără ecran în `design/`):
   - foaia de la prima scanare: titlu, lista numerotată a regulilor (ca la regulile grupului), „Detalii în Politica de confidențialitate”, „Accept” și „Aleg manual”;
   - rândul opțional nou din Profil › Acordurile tale, cu nota la retragere;

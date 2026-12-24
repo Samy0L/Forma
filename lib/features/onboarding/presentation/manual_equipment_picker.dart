@@ -13,6 +13,8 @@ import 'onboarding_l10n.dart';
 ///
 /// [lead]: de ce se alege manual (fără internet, limita zilnică…). [variants]: la un rezultat
 /// nesigur, variantele modelului, primele. [owned]: aparatele deja în profil (bifate).
+/// [onEnableRecognition]: fără acordul pentru cloud, linkul discret „Recunoaștere automată:
+/// activează”; foaia se închide fără alegere, apoi se cheamă funcția.
 /// Întoarce tipul ales sau `null` dacă foaia e închisă.
 Future<EquipmentType?> showManualEquipmentPicker(
   BuildContext context, {
@@ -20,9 +22,16 @@ Future<EquipmentType?> showManualEquipmentPicker(
   required String lead,
   List<EquipmentType> variants = const [],
   Set<EquipmentType> owned = const {},
+  VoidCallback? onEnableRecognition,
 }) => showAppBottomSheet<EquipmentType>(
   context: context,
-  builder: (context) => ManualEquipmentPicker(photo: photo, lead: lead, variants: variants, owned: owned),
+  builder: (context) => ManualEquipmentPicker(
+    photo: photo,
+    lead: lead,
+    variants: variants,
+    owned: owned,
+    onEnableRecognition: onEnableRecognition,
+  ),
 );
 
 class ManualEquipmentPicker extends StatefulWidget {
@@ -32,12 +41,14 @@ class ManualEquipmentPicker extends StatefulWidget {
     required this.lead,
     this.variants = const [],
     this.owned = const {},
+    this.onEnableRecognition,
   });
 
   final Uint8List photo;
   final String lead;
   final List<EquipmentType> variants;
   final Set<EquipmentType> owned;
+  final VoidCallback? onEnableRecognition;
 
   @override
   State<ManualEquipmentPicker> createState() => _ManualEquipmentPickerState();
@@ -157,6 +168,18 @@ class _ManualEquipmentPickerState extends State<ManualEquipmentPicker> {
                   ),
                 ),
               ),
+              if (widget.onEnableRecognition case final enable?)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.s4),
+                  child: GhostLink(
+                    label: l10n.recognitionPickerEnable,
+                    compact: true,
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      enable();
+                    },
+                  ),
+                ),
             ],
           ),
         ),

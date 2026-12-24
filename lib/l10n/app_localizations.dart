@@ -1733,6 +1733,12 @@ abstract class AppLocalizations {
   /// **'Niciun aparat nu se potrivește. Încearcă alt cuvânt.'**
   String get recognitionPickerEmpty;
 
+  /// No description provided for @recognitionPickerEnable.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoaștere automată: activează'**
+  String get recognitionPickerEnable;
+
   /// No description provided for @scanPeopleHint.
   ///
   /// In ro, this message translates to:

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -179,11 +180,46 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   }
 
   /// Fără recunoaștere automată. Închisă fără alegere: rămâne motivul pe ecran, nimic nu se adaugă.
+  /// Fără acord (refuzat, retras sau dat pentru un text vechi), cu cont: linkul discret
+  /// „Recunoaștere automată: activează”.
   Future<void> _chooseManually(CapturedPhoto photo, String lead) async {
-    final picked = await showManualEquipmentPicker(context, photo: photo.bytes, lead: lead, owned: _owned);
+    final canEnable = _manualReason == ManualReason.noConsent && ref.read(accountRepositoryProvider) != null;
+    final picked = await showManualEquipmentPicker(
+      context,
+      photo: photo.bytes,
+      lead: lead,
+      owned: _owned,
+      onEnableRecognition: canEnable ? () => unawaited(_enableRecognition(photo)) : null,
+    );
     if (!mounted || picked == null) return;
     ref.read(onboardingProvider.notifier).addEquipment(picked);
     setState(() => _status = _Status.idle);
+  }
+
+  /// „Recunoaștere automată: activează”: foaia de acord, apoi aceeași poză pleacă spre recunoaștere.
+  /// „Aleg manual” redeschide lista, fără să scrie un răspuns nou.
+  Future<void> _enableRecognition(CapturedPhoto photo) async {
+    final repository = ref.read(accountRepositoryProvider);
+    if (repository == null || _askingConsent || !mounted) return;
+    _askingConsent = true;
+    final accepted = await showRecognitionConsentSheet(context);
+    _askingConsent = false;
+    if (!mounted) return;
+    if (accepted) {
+      ManualReason? failure;
+      try {
+        await repository.recordConsents({ConsentKind.equipmentRecognition: true}, await repository.currentDocuments());
+        ref.invalidate(accountConsentsProvider);
+      } on AccountException catch (e) {
+        failure = e.failure == AccountFailure.network ? ManualReason.offline : ManualReason.failed;
+      } on Object {
+        failure = ManualReason.failed;
+      }
+      if (!mounted) return;
+      if (failure == null) return _recognize(() async => photo);
+      setState(() => _manualReason = failure!);
+    }
+    await _chooseManually(photo, manualReasonText(AppLocalizations.of(context), _manualReason));
   }
 
   void _capture() {

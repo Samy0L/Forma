@@ -988,6 +988,9 @@ class AppLocalizationsRo extends AppLocalizations {
       'Niciun aparat nu se potrivește. Încearcă alt cuvânt.';
 
   @override
+  String get recognitionPickerEnable => 'Recunoaștere automată: activează';
+
+  @override
   String get scanPeopleHint => 'Fotografiază doar aparatul, fără oameni.';
 
   @override
