@@ -141,12 +141,44 @@ extension ExerciseIdL10n on ExerciseId {
     ExerciseId.abWheelRolloutKneeling => l.exerciseAbWheelRolloutKneeling,
   };
 
-  /// Numele scurt din Forță („Presă piept”, „Ramat la scripete”, „Împins umeri”).
+  /// Numele scurt (Forță, butonul din Înlocuire, recordurile): doar pentru numele de peste 21 de
+  /// caractere; celelalte rămân întregi. Variantele aceluiași exercițiu rămân deosebite.
   String shortName(AppLocalizations l) => switch (this) {
     ExerciseId.machineChestPress => l.exerciseChestPressShort,
     ExerciseId.seatedCableRow => l.exerciseSeatedCableRowShort,
     ExerciseId.dumbbellShoulderPress => l.exerciseShoulderPressShort,
     ExerciseId.dumbbellBenchPress => l.exerciseDumbbellBenchPressShort,
+    ExerciseId.inclineDumbbellPress => l.exerciseInclineDumbbellPressShort,
+    ExerciseId.cableChestPress => l.exerciseCableChestPressShort,
+    ExerciseId.dumbbellFloorPress => l.exerciseDumbbellFloorPressShort,
+    ExerciseId.machineShoulderPress => l.exerciseMachineShoulderPressShort,
+    ExerciseId.dumbbellLateralRaise => l.exerciseDumbbellLateralRaiseShort,
+    ExerciseId.oneArmDumbbellRow => l.exerciseOneArmDumbbellRowShort,
+    ExerciseId.proneYRaise => l.exerciseProneYRaiseShort,
+    ExerciseId.cableFacePull => l.exerciseCableFacePullShort,
+    ExerciseId.machineLatPulldown => l.exerciseMachineLatPulldownShort,
+    ExerciseId.cableLatPulldown => l.exerciseCableLatPulldownShort,
+    ExerciseId.legExtension => l.exerciseLegExtensionShort,
+    ExerciseId.legCurl => l.exerciseLegCurlShort,
+    ExerciseId.dumbbellRomanianDeadlift => l.exerciseDumbbellRomanianDeadliftShort,
+    ExerciseId.barbellRomanianDeadlift => l.exerciseBarbellRomanianDeadliftShort,
+    ExerciseId.cableTricepsPushdown => l.exerciseCableTricepsPushdownShort,
+    ExerciseId.dumbbellKickback => l.exerciseDumbbellKickbackShort,
+    ExerciseId.dumbbellCurl => l.exerciseDumbbellCurlShort,
+    ExerciseId.cableCurl => l.exerciseCableCurlShort,
+    ExerciseId.hipFlexorStretch => l.exerciseHipFlexorStretchShort,
+    ExerciseId.hamstringStretch => l.exerciseHamstringStretchShort,
+    ExerciseId.barbellBenchPress => l.exerciseBarbellBenchPressShort,
+    ExerciseId.barbellOverheadPress => l.exerciseBarbellOverheadPressShort,
+    ExerciseId.cableKneelingPulldown => l.exerciseCableKneelingPulldownShort,
+    ExerciseId.bandAssistedPullUp => l.exerciseBandAssistedPullUpShort,
+    ExerciseId.barbellHipThrust => l.exerciseBarbellHipThrustShort,
+    ExerciseId.legExtensionBench => l.exerciseLegExtensionBenchShort,
+    ExerciseId.legCurlBenchLying => l.exerciseLegCurlBenchLyingShort,
+    ExerciseId.cableGluteKickback => l.exerciseCableGluteKickbackShort,
+    ExerciseId.ezBarSkullCrusher => l.exerciseEzBarSkullCrusherShort,
+    ExerciseId.cableKneelingCrunch => l.exerciseCableKneelingCrunchShort,
+    ExerciseId.abWheelRolloutKneeling => l.exerciseAbWheelRolloutKneelingShort,
     _ => name(l),
   };
 }
