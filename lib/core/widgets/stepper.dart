@@ -86,45 +86,56 @@ class AppStepper extends StatelessWidget {
 
   Widget _buildCard(BuildContext context) {
     final p = context.palette;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s14),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: AppRadii.circular(AppRadii.cardLarge),
-        border: Border.all(color: p.line),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(label!, style: AppTypography.inter(size: 13).withColor(p.text3)),
-          const SizedBox(height: AppSpacing.s8),
-          Semantics(
-            liveRegion: true,
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: valueText),
-                  if (unit != null)
-                    TextSpan(
-                      text: ' $unit',
-                      style: AppTypography.numberXL.copyWith(fontSize: 20, color: p.text3),
-                    ),
-                ],
+    final unit = this.unit;
+    // Cititorul de ecran parcurge cardul întreg (etichetă, valoare, butoane) înainte de cardul vecin,
+    // iar eticheta și valoarea se citesc împreună: „Greutate, 20 kg”.
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s14),
+        decoration: BoxDecoration(
+          color: p.surface,
+          borderRadius: AppRadii.circular(AppRadii.cardLarge),
+          border: Border.all(color: p.line),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ExcludeSemantics(child: Text(label!, style: AppTypography.inter(size: 13).withColor(p.text3))),
+            const SizedBox(height: AppSpacing.s8),
+            Semantics(
+              container: true,
+              liveRegion: true,
+              label: label,
+              value: unit == null ? valueText : '$valueText $unit',
+              excludeSemantics: true,
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(text: valueText),
+                    if (unit != null)
+                      TextSpan(
+                        text: ' $unit',
+                        style: AppTypography.numberXL.copyWith(fontSize: 20, color: p.text3),
+                      ),
+                  ],
+                ),
+                maxLines: 1,
+                style: AppTypography.numberXL.withColor(p.text),
               ),
-              maxLines: 1,
-              style: AppTypography.numberXL.withColor(p.text),
             ),
-          ),
-          const SizedBox(height: AppSpacing.s8),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _CardButton(glyph: AppGlyphs.minus, label: decrementLabel, onTap: onDecrement),
-              const SizedBox(width: AppSpacing.s8),
-              _CardButton(glyph: AppGlyphs.plus, label: incrementLabel, onTap: onIncrement),
-            ],
-          ),
-        ],
+            const SizedBox(height: AppSpacing.s8),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _CardButton(glyph: AppGlyphs.minus, label: decrementLabel, onTap: onDecrement),
+                const SizedBox(width: AppSpacing.s8),
+                _CardButton(glyph: AppGlyphs.plus, label: incrementLabel, onTap: onIncrement),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

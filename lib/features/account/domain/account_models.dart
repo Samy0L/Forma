@@ -295,10 +295,29 @@ class ConsentState {
   /// Acordurile al căror ultim răspuns e dat pentru o versiune mai veche a textului.
   final Set<ConsentKind> outdated;
 
-  /// Acordurile de prelucrare legate de versiunea textului (hotărârea din 24.12.2026): un „da” e
+  /// Acordurile de prelucrare legate de versiunea textului (hotărârile din 24.12.2026): un „da” e
   /// valabil doar pentru textul la care s-a dat. Termenii și Politica rămân acceptate și după o
-  /// versiune nouă (LANSARE.md §3); datele de sănătate și noutățile, la fel, deocamdată.
-  static const Set<ConsentKind> versionBound = {ConsentKind.analytics, ConsentKind.equipmentRecognition};
+  /// versiune nouă (LANSARE.md §3).
+  static const Set<ConsentKind> versionBound = {
+    ConsentKind.healthData,
+    ConsentKind.analytics,
+    ConsentKind.marketing,
+    ConsentKind.equipmentRecognition,
+  };
+
+  /// Acordurile cerute din nou de pe Azi (banner și foaie), în ordinea asta. Recunoașterea se cere
+  /// la Scanare, unde e folosită.
+  static const List<ConsentKind> renewedFromToday = [
+    ConsentKind.healthData,
+    ConsentKind.analytics,
+    ConsentKind.marketing,
+  ];
+
+  /// Acordurile de pe Azi care așteaptă un răspuns la textul nou.
+  List<ConsentKind> get pendingRenewals => [
+    for (final kind in renewedFromToday)
+      if (needsRenewal(kind)) kind,
+  ];
 
   /// „Da” pentru un text care s-a schimbat de atunci: prelucrarea e oprită până la un răspuns nou.
   bool needsRenewal(ConsentKind kind) =>

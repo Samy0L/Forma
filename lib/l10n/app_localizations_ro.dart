@@ -1403,6 +1403,99 @@ class AppLocalizationsRo extends AppLocalizations {
   String get exerciseSeatedCableRowShort => 'Ramat la scripete';
 
   @override
+  String get exerciseInclineDumbbellPressShort => 'Împins înclinat';
+
+  @override
+  String get exerciseCableChestPressShort => 'Împins la scripete';
+
+  @override
+  String get exerciseDumbbellFloorPressShort => 'Împins de pe podea';
+
+  @override
+  String get exerciseMachineShoulderPressShort => 'Umeri la aparat';
+
+  @override
+  String get exerciseDumbbellLateralRaiseShort => 'Ridicări laterale';
+
+  @override
+  String get exerciseOneArmDumbbellRowShort => 'Ramat cu un braț';
+
+  @override
+  String get exerciseProneYRaiseShort => 'Ridicări în Y';
+
+  @override
+  String get exerciseCableFacePullShort => 'Tras la față';
+
+  @override
+  String get exerciseMachineLatPulldownShort => 'Tras la aparat';
+
+  @override
+  String get exerciseCableLatPulldownShort => 'Tras la scripete';
+
+  @override
+  String get exerciseLegExtensionShort => 'Extensii picioare';
+
+  @override
+  String get exerciseLegCurlShort => 'Flexii picioare';
+
+  @override
+  String get exerciseDumbbellRomanianDeadliftShort => 'Îndreptări cu gantere';
+
+  @override
+  String get exerciseBarbellRomanianDeadliftShort => 'Îndreptări cu bara';
+
+  @override
+  String get exerciseCableTricepsPushdownShort => 'Triceps la scripete';
+
+  @override
+  String get exerciseDumbbellKickbackShort => 'Triceps cu gantera';
+
+  @override
+  String get exerciseDumbbellCurlShort => 'Biceps cu gantere';
+
+  @override
+  String get exerciseCableCurlShort => 'Biceps la scripete';
+
+  @override
+  String get exerciseHipFlexorStretchShort => 'Întindere șold';
+
+  @override
+  String get exerciseHamstringStretchShort => 'Întindere coapsă';
+
+  @override
+  String get exerciseBarbellBenchPressShort => 'Împins cu bara';
+
+  @override
+  String get exerciseBarbellOverheadPressShort => 'Împins umeri cu bara';
+
+  @override
+  String get exerciseCableKneelingPulldownShort => 'Tras din genunchi';
+
+  @override
+  String get exerciseBandAssistedPullUpShort => 'Tracțiuni cu bandă';
+
+  @override
+  String get exerciseBarbellHipThrustShort => 'Hip thrust cu bara';
+
+  @override
+  String get exerciseLegExtensionBenchShort => 'Extensii la bancă';
+
+  @override
+  String get exerciseLegCurlBenchLyingShort => 'Flexii la bancă';
+
+  @override
+  String get exerciseCableGluteKickbackShort => 'Fesieri la scripete';
+
+  @override
+  String get exerciseEzBarSkullCrusherShort => 'Triceps cu bara EZ';
+
+  @override
+  String get exerciseCableKneelingCrunchShort => 'Abdomene la scripete';
+
+  @override
+  String get exerciseAbWheelRolloutKneelingShort => 'Roata pentru abdomen';
+
+  @override
   String get exerciseInclineDumbbellPress => 'Împins înclinat cu gantere';
 
   @override
@@ -4311,22 +4404,44 @@ class AppLocalizationsRo extends AppLocalizations {
   String get analyticsRenewalBanner => 'Statisticile anonime sunt oprite';
 
   @override
-  String get analyticsRenewalBannerDetail =>
-      'Am schimbat textul acordului. Atinge ca să alegi din nou.';
-
-  @override
   String get analyticsRenewalLead =>
       'Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.';
 
   @override
-  String get analyticsRenewalDetails =>
+  String get consentRenewalBannerDetail =>
+      'Am schimbat textul acordului. Atinge ca să alegi din nou.';
+
+  @override
+  String get consentRenewalDetails =>
       'Detalii în Politica de confidențialitate';
 
   @override
-  String get analyticsRenewalAccept => 'Accept';
+  String get consentRenewalAccept => 'Accept';
 
   @override
-  String get analyticsRenewalDecline => 'Nu accept';
+  String get consentRenewalDecline => 'Nu accept';
+
+  @override
+  String get healthRenewalBanner =>
+      'Sincronizarea datelor de sănătate e oprită';
+
+  @override
+  String get healthRenewalLead =>
+      'Am schimbat textul acestui acord. Până alegi din nou, datele de sănătate nu se mai sincronizează. Cele de pe telefon rămân.';
+
+  @override
+  String get healthRenewalDeclineNote =>
+      'La „Nu accept”, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.';
+
+  @override
+  String get marketingRenewalBanner => 'Noutățile prin notificări sunt oprite';
+
+  @override
+  String get marketingRenewalLead =>
+      'Am schimbat textul acestui acord. Până alegi din nou, nu primești noutăți.';
+
+  @override
+  String get profileHealthRenewal => 'Oprite: textul acordului s-a schimbat';
 
   @override
   String get consentsCreate => 'Creează contul';

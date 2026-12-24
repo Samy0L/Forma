@@ -34,6 +34,7 @@ void main() {
     CommunitySettings community = CommunitySettings.initial,
     TestServices? services,
     WorkoutHistory? history,
+    ChatRepository? chat,
   }) => pumpForma(
     tester,
     route: AppRoutes.community,
@@ -41,6 +42,7 @@ void main() {
     community: community,
     services: services,
     history: history,
+    chatRepository: chat,
   );
 
   CommunitySettings settings(ProviderContainer c) => c.read(communitySettingsProvider);
@@ -283,6 +285,34 @@ void main() {
       expect(find.text('Mara a terminat Corp întreg A'), findsOneWidget);
       expect(find.text('6 exerciții · 2 recorduri noi'), findsOneWidget);
       expect(find.text('Bravo · 12'), findsOneWidget);
+    });
+
+    testWidgets('sus în listă vin mesajele mai vechi, o pagină odată', (tester) async {
+      final chat = InMemoryChatRepository(now: () => designNow, pageSize: 10);
+      const group = CommunityTestData.designGroupId;
+      chat.seedOlder(group, [
+        for (var i = 0; i < 60; i++)
+          ChatMessage(
+            id: 'old-$i',
+            groupId: group,
+            author: CommunityTestData.radu,
+            sentAt: DateTime(2026, 12, 10, 8).add(Duration(minutes: i)),
+            text: 'Mesaj vechi $i',
+          ),
+      ]);
+      final c = await open(tester, community: inChat, chat: chat);
+      int loaded() => c.read(chatItemsProvider(group)).value!.length;
+      final first = loaded();
+      expect(first, lessThan(64), reason: 'la început, doar paginile care umplu ecranul');
+      expect(find.text('Mesaj vechi 0'), findsNothing);
+      for (var i = 0; i < 40 && find.text('Mesaj vechi 0').evaluate().isEmpty; i++) {
+        // Chatul e ultima listă de pe ecran.
+        await tester.drag(find.byType(ListView).last, const Offset(0, 600));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('Mesaj vechi 0'), findsOneWidget);
+      expect(loaded(), 64, reason: 'cele 4 din design + 60 mai vechi, fiecare o dată');
+      expect(await chat.loadOlder(group), isFalse, reason: 'nu mai sunt mesaje mai vechi');
     });
 
     testWidgets('primul mesaj cere regulile; după acceptare, mesajul apare', (tester) async {

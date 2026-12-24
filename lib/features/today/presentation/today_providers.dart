@@ -10,6 +10,8 @@ import '../domain/today_summary.dart';
 /// Ce arată Azi; `null` fără plan salvat. Se recalculează când se schimbă planul, programul
 /// săptămânii sau istoricul.
 final todaySummaryProvider = Provider<TodaySummary?>((ref) {
+  // Și la schimbarea zilei (aplicația deschisă peste miezul nopții sau revenită a doua zi).
+  ref.watch(currentDayProvider);
   final saved = ref.watch(savedPlanProvider);
   final plan = ref.watch(savedWeeklyPlanProvider);
   if (saved == null || plan == null) return null;

@@ -45,9 +45,9 @@ class ChatBubble extends StatelessWidget {
     this.onLongPress,
   }) : _outgoing = false;
 
-  const ChatBubble.outgoing({super.key, required this.text, required this.time, this.onLongPress})
-    : author = null,
-      initials = null,
+  /// [author] e doar pentru cititorul de ecran (ex. „Tu”): pe ecran, mesajul tău nu are nume.
+  const ChatBubble.outgoing({super.key, required this.text, required this.time, this.onLongPress, this.author})
+    : initials = null,
       mentorLabel = null,
       _outgoing = true;
 
@@ -75,6 +75,7 @@ class ChatBubble extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
+            if (author case final author?) Semantics(label: author, child: const SizedBox.shrink()),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 260),
               child: Container(

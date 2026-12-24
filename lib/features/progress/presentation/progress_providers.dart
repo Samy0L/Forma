@@ -26,6 +26,7 @@ final progressSummaryProvider = Provider<ProgressSummary?>((ref) {
   final saved = ref.watch(savedPlanProvider);
   final plan = ref.watch(savedWeeklyPlanProvider);
   if (saved == null || plan == null) return null;
+  ref.watch(currentDayProvider);
   final now = ref.watch(clockProvider)();
   return ProgressSummary.compute(
     saved: saved,

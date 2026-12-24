@@ -1599,6 +1599,133 @@ Pe `etapa-7`, un commit pe sub-pas, toate trimise pe `origin/etapa-7`: 7D `66d65
 - **Verificat doar prin citire** (`db query --remote --read-only`): enum-ul are `equipment_recognition`; `my_consents` are `is_current`; codul celor trei funcții și vederea au același md5 ca pe serverul local; `begin_equipment_recognition` e „security definer”, `authenticated` o poate chema, `anon` nu; curățarea nu e la îndemâna conturilor; `forma-recognition-usage` e programat la `7 4 * * *`. Documentul `equipment_recognition` lipsește (îl rulezi tu). Lista funcțiilor Edge de pe forma-dev e goală.
 - **Fără funcție, aplicația ajunge curat la listă:** un test cu clientul Supabase real și un server local care răspunde ca gateway-ul (404 `NOT_FOUND`) arată că cererea pleacă cu sesiunea, iar rezultatul e alegerea manuală cu „Recunoașterea n-a mers acum”. Pe ecran, la fel, fără excepții, iar aparatul se alege din listă. Fără documentul acordului, „Accept” e refuzat de server și scanarea trece tot la listă.
 
+## Etapa 8 (ramura `etapa-8`, din `v0.7.0`), 24.12.2026
+
+### Decizii 8A: și datele de sănătate și noutățile, legate de versiunea textului
+
+- **Regula e aceeași** (`ConsentState.versionBound` are acum toate cele patru acorduri de prelucrare). Termenii și Politica rămân pe hotărârea din LANSARE.md §3.
+- **Datele de sănătate cu un „da” vechi:**
+  - aplicația nu mai sincronizează (starea „doar pe telefon”); Profil arată „Oprite: textul acordului s-a schimbat”;
+  - pe server, `health_sync_allowed()` cere „da” pentru versiunea în vigoare (migrarea locală `20261228100000_health_consent_version`), deci politicile RLS refuză citirea și scrierea copiei;
+  - **copia din cont nu se șterge** (ai cerut doar oprirea sincronizării); se vede în „Exportă datele mele” și pleacă odată cu contul. Un „Nu accept” la textul nou o șterge, ca orice retragere, iar foaia spune asta înainte.
+- **Noutățile** nu se trimit încă; regula e doar în aplicație (banner, notă).
+- **Cererea din nou, ca la statistici:** câte un rând pe Azi, în același card, în ordinea sănătate, statistici, noutăți. Foaia de la statistici a devenit una generală (`consent_renewal_sheet.dart`); cheile de text comune au nume generale (`consentRenewal…`).
+- **La deconectare**, foaia „Ștergi datele de pe telefon?” consideră copia din cont la zi doar cu acordul valabil (varianta mai sigură: nu promite o copie care poate fi veche).
+
+## Plan pas 8 (lucru autonom, 24.12.2026)
+
+Am trecut prin tot TODO.md. Reguli: migrări doar locale; nimic pe `main`, în consolă sau în Google Cloud; nicio funcție în afara TODO; fără schimbări de design la ecranele cu design.
+
+**De făcut singur, în ordinea importanței pentru utilizator** (câte un commit pe punct):
+
+1. **8B.1, Azi la schimbarea zilei.** Dacă aplicația stă deschisă peste miezul nopții sau revine din fundal a doua zi, Azi arată ziua de ieri până la o schimbare. Remediul: un „ceas al zilei” care se reîmprospătează la miezul nopții și la revenirea în aplicație; Azi, Progres și programul îl urmăresc. Fără schimbări vizuale.
+2. **8B.2, atingerea notificării pozelor deschide Comparatorul.** Acum deschide Azi. Notificarea primește o destinație (`payload`), iar aplicația o urmează și la pornirea din notificare. Doar reminderul pozelor; notificarea pauzei rămâne cum e (revine în antrenament).
+3. **8B.3, nume scurte pentru exercițiile cu nume lungi** (ro și en), ca butonul din Înlocuire să spună „Înlocuiește cu …” în loc de doar „Înlocuiește”. Doar unde numele întreg nu încape; restul rămân cu numele întreg.
+4. **8B.4, Comunitatea: mesajele mai vechi la derulare.** Serverul primește deja `older_than`; chatul încarcă următoarele 100 când ajungi sus. Fără element vizual nou (doar indicatorul de încărcare existent, dacă există; altfel nimic).
+
+Apoi **8C** (accesibilitatea) și **8D** (pornirea aplicației), cum ai cerut.
+
+**Cer o hotărâre de-a ta, nu le fac** (cu varianta mea recomandată):
+
+- **„Anulează” la „Sari peste”**: recomand un rând „Ai sărit peste ziua asta · Anulează” pe Azi până la miezul nopții. Cere design.
+- **Durata antrenamentului** (designul arată 40 min): recomand să rămână durata planului; o alegere 30 / 45 / 60 ar schimba planul și cere design.
+- **Zilele libere la alegerea zilelor** (calendarul în chestionar): recomand să vină odată cu schimbarea zilelor din Profil, nu în chestionar (mai puține permisiuni la prima pornire).
+- **Schimbarea emailului**: cere șablonul „Change email” în consolă și un ecran fără design. Recomand după SMTP-ul propriu (LANSARE.md).
+- **„Refă planul” și „Schimbarea echipamentului” din Profil**: recomand un singur flux, „Refă planul”, cu confirmare, care reia chestionarul de la echipament și păstrează istoricul. Cere design pentru confirmare.
+- **Două telefoane cu același cont**: recomand „Adu planul din cont” în Profil › Datele de antrenament. Cere design.
+- **Mânerele de selecție în câmpul de mesaj**: elemente vizuale noi; recomand mânerele sistemului (Cupertino pe iOS, cele din Android pe Android), dar asta aduce stiluri implicite pe care regulile le interzic fără acordul tău.
+- **Codul QR pentru TOTP în panou**: cere un pachet nou (`flutter_svg` sau `qr`). Recomand `qr` (desenăm noi pătratele, fără SVG).
+- **Notificări pentru raportări noi (moderatori)**: recomand un punct pe tabul Comunitate; cere design.
+- **Indicațiile vocale** (pachet `flutter_tts`) și **Favoritele** (un loc unde se văd): cer design și, la prima, un pachet.
+- **Calendarul care se prelungește fără deschiderea aplicației**: ar cere lucru în fundal (`workmanager`); recomand să rămână cum e (se prelungește la fiecare deschidere).
+- **Iconițele panoului web**: cer sigla de la designer.
+- **Textele panoului într-un pachet separat**: recomand să așteptăm până crește panoul.
+- **Editor de catalog în panou**: funcții noi de admin; recomand după lansare.
+
+**Nu sunt de dezvoltare** (le faci tu sau cer cloud ori telefon): PostHog și Sentry, documentele pe forma-dev, testele pe telefon (galerie, reminder, calendar, Comunitate, sincronizare, ștergere cont), clipul de probă, TOTP și hook-ul pe forma-dev, push, email, Realtime la scară, lista de localități, sincronizarea pozelor (Etapa 6, cu hotărârea ta despre criptare).
+
+### Decizii 8B (în timpul lucrului)
+
+- **8B.4, mesajele mai vechi**:
+  - câte 100 pe pagină (cât era deja prima pagină; serverul acceptă cel mult 200);
+  - pagina următoare se cere când mai sunt sub 600 px până sus. Se cere și când prima pagină nu umple ecranul;
+  - o singură cerere odată. Fără rețea nu apare nimic nou: se reîncearcă la următoarea derulare;
+  - fără element vizual nou, pentru că chatul nu avea un indicator de încărcare;
+  - la fiecare schimbare se reîncarcă doar pagina cea mai nouă, ca înainte. Mesajele care ies din ea pentru că au venit altele mai noi rămân în listă. Cele scoase de server din mijlocul ei (șterse, autor blocat) dispar. Regula e o clasă pură, `ChatPages`, cu teste.
+
+### Decizii 8C: auditul de accesibilitate
+
+Ecranele: Bun venit, chestionarul (obiectiv, echipament, forță, zile, planul), Azi (și cu bannerele de reînnoire), Ghidat (încălzire, serie, pauză), sumarul, Progres, Comunitate, Profil. Testul nou e `test/accessibility/accessibility_audit_test.dart`.
+
+**Reparat, fără schimbări vizuale:**
+
+1. **Dublul tap cu TalkBack / VoiceOver** pe butoanele care își ascund copiii din arborele de accesibilitate: „Înapoi”, taburile, zilele din chestionar, iconițele din antete. Acțiunea „tap” se pierdea odată cu copiii; acum `Pressable` o dă direct (și apăsarea lungă).
+2. **Ordinea de citire în Ghidat**: se citea „Greutate, Repetări, 20 kg, 10”, apoi butoanele. Acum fiecare card se citește întreg: „Greutate, 20 kg”, − / +, apoi „Repetări, 10”. Valoarea anunță schimbarea, ca înainte.
+3. **Cardurile de pe Azi** (recorduri, antrenamente) erau butoane fără etichetă, cu textul într-un nod separat. Acum sunt un singur nod, citit întreg.
+4. **Etichetele de secțiune** (CONT, ANTRENAMENT…) sunt titluri pentru navigarea pe titluri și se citesc cu literele lor, nu cu majuscule. În chestionar nu se mai citesc de două ori (grupul de sub ele are deja eticheta).
+5. **Mesajele tale din chat** se citesc cu „Tu” la început (pe ecran rămân fără nume, ca în design).
+6. **Pauza din Ghidat** ieșea cu 4 px din ecran la 320 px cu text 1,3×. Acum „Pauză 01:30” se micșorează doar cât să încapă lângă „Sari peste”; la mărimea normală e la fel.
+
+**Verificat, fără probleme:**
+
+- **Contrastul**: toate textele folosesc culorile temei, cu cel puțin 4,5:1. Pe lime: ink 15:1, ink2 7:1, ink3 5,1:1. Pe închis: onDark3 6,9:1. Portocaliul „muscle” (2,7:1 pe deschis) colorează doar liniuța din legendă, nu text. Testul compară culoarea din cod cu fundalul de sub text, nu pixelii: ghidul din Flutter raporta valori false (1,4:1 la „Profil”) din cauza marginilor netezite ale literelor.
+- **Etichete**: niciun element apăsabil fără etichetă pe ecranele de mai sus.
+- **Text 1,3×**: toate ecranele încap, în ro și en, pe 390×844 și 320×568.
+
+**Pentru tine (în TODO):** țintele de 48 cer spațiu în layout, deci o schimbare de design; acum toate au cel puțin 44. Și verificarea pe telefon cu TalkBack / VoiceOver.
+
+### Decizii 8D: pornirea aplicației
+
+**Cum am măsurat:** build de profilare pe emulatorul Android local (API 37, x86_64, randare software), fără server (fără fișierul de mediu, ca să nu trimit cereri spre forma-dev). Datele goale, deci primul ecran e Bun venit. `flutter run --profile --trace-startup`, plus 6 porniri reci (`am start -W`) cu cronometre temporare în `main` (scoase după măsurătoare). Pe emulator, valorile absolute sunt mult mai mari decât pe un telefon; contează proporțiile.
+
+**Ce încetinește (pe emulator):**
+
+1. **Înainte de Dart (~2 s din ~3,4 s):** încărcarea claselor aplicației (multe fișiere dex: plugin-urile, Sentry, PostHog), providerii Android care rulează înaintea aplicației (PostHog își scrie mesajul „AUTO_INIT is disabled” încă de aici), apoi motorul Flutter și înregistrarea celor ~25 de plugin-uri. Geolocator își pornește serviciul de locație la înregistrare, fără să ceară locația. Nu le-am atins: scoaterea unui provider sau a unui plugin schimbă comportamentul.
+2. **În `main`, până la primul ecran (~0,3 s):** citirea versiunii instalate (`package_info_plus`, o întrebare la Android) ținea singură 175–300 ms, mai mult decât restul la un loc. Deschiderea stocării: 10–30 ms. Fișierele salvate: 25–70 ms. Construirea primului cadru: 40–110 ms.
+3. **Desenarea primului cadru (~0,5 s după construire):** randarea software a emulatorului (Impeller pe OpenGL ES emulat). Pe un telefon e mult mai rapidă; nu e ceva de reparat în cod.
+
+**Reparat (sigur, fără schimbare de comportament):** versiunea instalată se citește în paralel cu stocarea, serverul și fișierele, în loc de după ele. Tot se așteaptă înainte de primul ecran, deci „Actualizează aplicația” funcționează la fel. Rezultat, media pe 5 porniri reci: până la `runApp` de la 279 la 220 ms (−21%), primul cadru construit de la 351 la 281 ms. Cu `--trace-startup`: de la framework la primul cadru, de la 658 la 545 ms.
+
+**Nefăcut, pentru că schimbă comportamentul:**
+
+- primul ecran fără să aștepte versiunea (ar câștiga încă ~0,2 s, dar „Actualizează aplicația” ar putea apărea cu o clipă după primul ecran);
+- citirea fișierelor salvate în paralel (câștig de câteva milisecunde, nu merită riscul).
+
+Pe telefon trebuie măsurat din nou, inclusiv cu serverul (`Supabase.initialize`, care acum se suprapune cu citirea versiunii). E notat în TODO.
+
+### Rezumat pasul 8 (24.12.2026, lucru autonom)
+
+**Terminat**, pe `etapa-8` (din `v0.7.0`), câte un commit pe sub-pas, toate publicate pe `origin/etapa-8`. Nimic pe `main`, în consolă, în Google Cloud sau pe forma-dev:
+
+- **8A** (`4928e87`): acordul pentru datele de sănătate și cel pentru noutăți, legate de versiunea textului. Migrarea `20261228100000` e doar locală;
+- **8B** (`b2e683a`): planul;
+- **8B.1** (`43c860c`): Azi trece singur la ziua nouă;
+- **8B.2** (`7ea6cfa`): notificarea pozelor deschide Comparatorul;
+- **8B.3** (`8a68cfe`): nume scurte pentru exerciții;
+- **8B.4** (`71cbdfe`): mesajele mai vechi din chat;
+- **8C** (`125679c`): auditul de accesibilitate;
+- **8D** (`d98d5e9`): pornirea aplicației.
+
+**Verificări la final:**
+
+| Verificare | Rezultat |
+|---|---|
+| `flutter analyze` | curat |
+| `flutter test` | 1419 trec |
+| pgTAP, după `db reset` | 641 trec |
+| Deno | 37 trec |
+| Python | 45 OK |
+| `flutter build apk --debug` | construit |
+
+Supabase local și emulatorul sunt oprite.
+
+**De făcut de tine** (detaliile sunt în TODO.md):
+
+1. migrarea `20261228100000` pe forma-dev, cu dry-run;
+2. hotărârile din „Plan pas 8”;
+3. țintele de 48 (schimbare de design);
+4. TalkBack / VoiceOver și pornirea, pe telefon.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

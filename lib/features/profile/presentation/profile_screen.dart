@@ -149,7 +149,9 @@ class ProfileScreen extends ConsumerWidget {
       if (user != null && consents != null)
         _ProfileRow(
           label: l10n.profileHealthData,
-          value: consents.granted[ConsentKind.healthData] != true
+          value: consents.needsRenewal(ConsentKind.healthData)
+              ? l10n.profileHealthRenewal
+              : !consents.isGranted(ConsentKind.healthData)
               ? l10n.profileHealthLocal
               : switch (healthSync) {
                   HealthSyncState.syncing => l10n.profileHealthSyncing,
@@ -484,7 +486,7 @@ Future<void> _signOut(BuildContext context, WidgetRef ref) async {
   var choice = LocalDataChoice.keep;
   if (!data.isEmpty) {
     if (!context.mounted) return;
-    final health = ref.read(accountConsentsProvider).value?.granted[ConsentKind.healthData] == true;
+    final health = ref.read(accountConsentsProvider).value?.isGranted(ConsentKind.healthData) == true;
     final picked = await showAppBottomSheet<LocalDataChoice>(
       context: context,
       builder: (context) => LocalDataSheet(mode: LocalDataSheetMode.signOut, data: data, accountCopy: health),

@@ -1,5 +1,6 @@
 import 'dart:ui' show CheckedState, SemanticsAction, Tristate;
 
+import 'package:flutter/semantics.dart' show DebugSemanticsDumpOrder, SemanticsNode;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -671,5 +672,107 @@ void main() {
     await tester.pump();
     expect(tester.getSemantics(find.bySemanticsLabel('Comparator')).value, '70%');
     handle.dispose();
+  });
+
+  group('Cititorul de ecran (Etapa 8, pasul 8C)', () {
+    testWidgets('un buton care își ascunde copiii păstrează dublul tap (TalkBack / VoiceOver)', (tester) async {
+      final handle = tester.ensureSemantics();
+      var taps = 0;
+      var holds = 0;
+      await tester.pumpWidget(
+        _host(
+          Pressable(
+            semanticLabel: 'Înapoi',
+            excludeChildSemantics: true,
+            onTap: () => taps++,
+            onLongPress: () => holds++,
+            child: const SizedBox(width: 24, height: 24),
+          ),
+        ),
+      );
+      tester.semantics.tap(find.semantics.byLabel('Înapoi'));
+      tester.semantics.longPress(find.semantics.byLabel('Înapoi'));
+      expect((taps, holds), (1, 1));
+      handle.dispose();
+    });
+
+    testWidgets('pasul din Ghidat: eticheta și valoarea împreună, apoi butoanele lui', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        _host(
+          Row(
+            children: [
+              Expanded(
+                child: AppStepper.card(
+                  label: 'Greutate',
+                  valueText: '20',
+                  unit: 'kg',
+                  decrementLabel: 'Scade greutatea',
+                  incrementLabel: 'Crește greutatea',
+                  onDecrement: () {},
+                  onIncrement: () {},
+                ),
+              ),
+              Expanded(
+                child: AppStepper.card(
+                  label: 'Repetări',
+                  valueText: '10',
+                  decrementLabel: 'Mai puține repetări',
+                  incrementLabel: 'Mai multe repetări',
+                  onDecrement: () {},
+                  onIncrement: () {},
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+      final weight = tester.getSemantics(find.bySemanticsLabel('Greutate'));
+      expect(weight.value, '20 kg');
+      expect(weight.flagsCollection.isLiveRegion, isTrue);
+      expect(find.bySemanticsLabel('Repetări'), findsOneWidget);
+      final order = <String>[];
+      void visit(SemanticsNode node) {
+        if (node.label.isNotEmpty) order.add(node.label);
+        node.debugListChildrenInOrder(DebugSemanticsDumpOrder.traversalOrder).forEach(visit);
+      }
+
+      visit(tester.binding.renderViews.first.owner!.semanticsOwner!.rootSemanticsNode!);
+      expect(order, [
+        'Greutate',
+        'Scade greutatea',
+        'Crește greutatea',
+        'Repetări',
+        'Mai puține repetări',
+        'Mai multe repetări',
+      ]);
+      handle.dispose();
+    });
+
+    testWidgets('eticheta de secțiune: titlu, cu literele ei; ascunsă când grupul o are deja', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        _host(
+          const Column(
+            children: [
+              SectionLabel('Cont'),
+              SectionLabel('Timp pe antrenament', semantics: false),
+            ],
+          ),
+        ),
+      );
+      expect(find.text('CONT'), findsOneWidget);
+      expect(tester.getSemantics(find.bySemanticsLabel('Cont')).flagsCollection.isHeader, isTrue);
+      expect(find.bySemanticsLabel(RegExp('antrenament', caseSensitive: false)), findsNothing);
+      handle.dispose();
+    });
+
+    testWidgets('mesajul tău din chat se citește cu „Tu”, fără nume pe ecran', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_host(const ChatBubble.outgoing(text: 'Vin și eu', time: '08:24', author: 'Tu')));
+      expect(find.text('Tu'), findsNothing);
+      expect(find.bySemanticsLabel(RegExp(r'^Tu\nVin și eu\n08:24$')), findsOneWidget);
+      handle.dispose();
+    });
   });
 }

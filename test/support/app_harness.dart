@@ -28,7 +28,9 @@ import 'package:forma/app/app.dart';
 import 'package:forma/app/data_loss_notice.dart';
 import 'package:forma/app/debug_tools.dart';
 import 'package:forma/app/locale_provider.dart';
+import 'package:forma/app/notification_navigation.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/core/device/local_notifications.dart';
 import 'package:forma/features/calendar/data/calendar_gateway.dart';
 import 'package:forma/core/device/keep_screen_on.dart';
 import 'package:forma/core/device/notification_permission.dart';
@@ -218,6 +220,22 @@ class FakeNotificationPermission implements NotificationPermission {
   }
 }
 
+/// Atingerile notificărilor: [tap] (aplicația pornită) și [launch] (notificarea care a pornit-o).
+class FakeNotificationTaps implements NotificationTaps {
+  final StreamController<String> _taps = StreamController.broadcast();
+
+  /// Destinația notificării care a pornit aplicația.
+  String? launch;
+
+  void tap(String target) => _taps.add(target);
+
+  @override
+  Stream<String> get taps => _taps.stream;
+
+  @override
+  Future<String?> launchTarget() async => launch;
+}
+
 /// Notificările reminderului lunar: ține minte ce e programat acum.
 class FakeReminderNotifications implements ReminderNotifications {
   /// Momentele programate acum (gol = niciun reminder).
@@ -344,6 +362,7 @@ class TestServices {
   final FakeNotificationPermission notifications = FakeNotificationPermission();
   final FakeReminderNotifications reminders = FakeReminderNotifications();
   final FakeRestNotifications rest = FakeRestNotifications();
+  final FakeNotificationTaps notificationTaps = FakeNotificationTaps();
   final FakeApproximateLocation location = FakeApproximateLocation();
   final EquipmentRecognizer recognizer;
 
@@ -477,6 +496,7 @@ Future<ProviderContainer> pumpForma(
       notificationPermissionProvider.overrideWithValue(s.notifications),
       reminderNotificationsProvider.overrideWithValue(s.reminders),
       restNotificationsProvider.overrideWithValue(s.rest),
+      notificationTapsProvider.overrideWithValue(s.notificationTaps),
       clockProvider.overrideWithValue(clock ?? () => designNow),
       initialDataLossProvider.overrideWithValue(dataLoss),
       debugToolsEnabledProvider.overrideWithValue(debugTools),

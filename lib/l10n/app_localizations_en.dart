@@ -1395,6 +1395,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseSeatedCableRowShort => 'Cable row';
 
   @override
+  String get exerciseInclineDumbbellPressShort => 'Incline press';
+
+  @override
+  String get exerciseCableChestPressShort => 'Cable chest press';
+
+  @override
+  String get exerciseDumbbellFloorPressShort => 'Floor press';
+
+  @override
+  String get exerciseMachineShoulderPressShort => 'Shoulder machine';
+
+  @override
+  String get exerciseDumbbellLateralRaiseShort => 'Lateral raise';
+
+  @override
+  String get exerciseOneArmDumbbellRowShort => 'One-arm row';
+
+  @override
+  String get exerciseProneYRaiseShort => 'Prone Y raise';
+
+  @override
+  String get exerciseCableFacePullShort => 'Face pull';
+
+  @override
+  String get exerciseMachineLatPulldownShort => 'Lat pulldown';
+
+  @override
+  String get exerciseCableLatPulldownShort => 'Cable pulldown';
+
+  @override
+  String get exerciseLegExtensionShort => 'Leg extension';
+
+  @override
+  String get exerciseLegCurlShort => 'Leg curl';
+
+  @override
+  String get exerciseDumbbellRomanianDeadliftShort => 'Dumbbell RDL';
+
+  @override
+  String get exerciseBarbellRomanianDeadliftShort => 'Barbell RDL';
+
+  @override
+  String get exerciseCableTricepsPushdownShort => 'Triceps pushdown';
+
+  @override
+  String get exerciseDumbbellKickbackShort => 'Dumbbell kickback';
+
+  @override
+  String get exerciseDumbbellCurlShort => 'Dumbbell curl';
+
+  @override
+  String get exerciseCableCurlShort => 'Cable curl';
+
+  @override
+  String get exerciseHipFlexorStretchShort => 'Hip flexor stretch';
+
+  @override
+  String get exerciseHamstringStretchShort => 'Hamstring stretch';
+
+  @override
+  String get exerciseBarbellBenchPressShort => 'Bench press';
+
+  @override
+  String get exerciseBarbellOverheadPressShort => 'Overhead press';
+
+  @override
+  String get exerciseCableKneelingPulldownShort => 'Kneeling pulldown';
+
+  @override
+  String get exerciseBandAssistedPullUpShort => 'Assisted pull-up';
+
+  @override
+  String get exerciseBarbellHipThrustShort => 'Barbell hip thrust';
+
+  @override
+  String get exerciseLegExtensionBenchShort => 'Bench leg extension';
+
+  @override
+  String get exerciseLegCurlBenchLyingShort => 'Lying leg curl';
+
+  @override
+  String get exerciseCableGluteKickbackShort => 'Glute kickback';
+
+  @override
+  String get exerciseEzBarSkullCrusherShort => 'Skull crusher';
+
+  @override
+  String get exerciseCableKneelingCrunchShort => 'Cable crunch';
+
+  @override
+  String get exerciseAbWheelRolloutKneelingShort => 'Ab wheel rollout';
+
+  @override
   String get exerciseInclineDumbbellPress => 'Incline dumbbell press';
 
   @override
@@ -4278,21 +4371,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get analyticsRenewalBanner => 'Anonymous statistics are off';
 
   @override
-  String get analyticsRenewalBannerDetail =>
-      'We\'ve changed the consent text. Tap to choose again.';
-
-  @override
   String get analyticsRenewalLead =>
       'We\'ve changed the text of this consent. Until you choose again, statistics stay off.';
 
   @override
-  String get analyticsRenewalDetails => 'Details in the Privacy Policy';
+  String get consentRenewalBannerDetail =>
+      'We\'ve changed the consent text. Tap to choose again.';
 
   @override
-  String get analyticsRenewalAccept => 'Accept';
+  String get consentRenewalDetails => 'Details in the Privacy Policy';
 
   @override
-  String get analyticsRenewalDecline => 'I don\'t agree';
+  String get consentRenewalAccept => 'Accept';
+
+  @override
+  String get consentRenewalDecline => 'I don\'t agree';
+
+  @override
+  String get healthRenewalBanner => 'Health data sync is off';
+
+  @override
+  String get healthRenewalLead =>
+      'We\'ve changed the text of this consent. Until you choose again, health data isn\'t synced. What\'s on your phone stays.';
+
+  @override
+  String get healthRenewalDeclineNote =>
+      'If you choose “I don\'t agree”, the account copy of your health data is deleted. Everything stays on your phone.';
+
+  @override
+  String get marketingRenewalBanner => 'News notifications are off';
+
+  @override
+  String get marketingRenewalLead =>
+      'We\'ve changed the text of this consent. Until you choose again, you won\'t get news.';
+
+  @override
+  String get profileHealthRenewal => 'Paused: the consent text changed';
 
   @override
   String get consentsCreate => 'Create account';

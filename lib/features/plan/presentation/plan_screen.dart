@@ -135,6 +135,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final plan = _onboarding ? ref.watch(generatedPlanProvider) : ref.watch(savedWeeklyPlanProvider);
     // Tabul Plan e accesibil doar cu un plan salvat (vezi redirect-ul din router).
     if (plan == null) return const SizedBox.shrink();
+    ref.watch(currentDayProvider);
     final week = saved?.weekOn(ref.watch(clockProvider)()) ?? 1;
     final sessions = plan.sessions;
     final day = sessions.isEmpty ? 0 : _day.clamp(0, sessions.length - 1);

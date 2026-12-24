@@ -201,6 +201,10 @@ class _PressableState extends State<Pressable> {
         inMutuallyExclusiveGroup: widget.inMutuallyExclusiveGroup ? true : null,
         label: widget.semanticLabel,
         excludeSemantics: widget.excludeChildSemantics,
+        // Fără copii în arborele de accesibilitate, acțiunile GestureDetector-ului dispar odată cu ei:
+        // le dăm direct, ca dublul tap din TalkBack / VoiceOver să le găsească.
+        onTap: widget.excludeChildSemantics && tappable ? _handleTap : null,
+        onLongPress: widget.excludeChildSemantics ? widget.onLongPress : null,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapDown: tappable ? _handleTapDown : null,

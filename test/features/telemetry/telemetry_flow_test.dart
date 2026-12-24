@@ -111,6 +111,26 @@ void main() {
     expect(t.analytics.calls, isEmpty);
   });
 
+  testWidgets('noutățile cu textul schimbat: bannerul lor, alături de cel al statisticilor', (tester) async {
+    account.consents = ConsentState(
+      {ConsentKind.terms: true, ConsentKind.privacy: true, ConsentKind.analytics: true, ConsentKind.marketing: true},
+      outdated: {ConsentKind.analytics, ConsentKind.marketing},
+    );
+    account.emitUser(_user);
+    await pumpForma(tester, savedPlan: designSavedPlan(), accountRepository: account, telemetry: TestTelemetry());
+    await _settle(tester);
+    expect(find.text('Statisticile anonime sunt oprite'), findsOneWidget);
+    expect(find.text('Noutățile prin notificări sunt oprite'), findsOneWidget);
+    await tester.tap(find.text('Noutățile prin notificări sunt oprite'));
+    await tester.pumpAndSettle();
+    expect(find.text('Am schimbat textul acestui acord. Până alegi din nou, nu primești noutăți.'), findsOneWidget);
+    await tester.tap(find.text('Accept'));
+    await tester.pumpAndSettle();
+    expect(account.recorded.single, {ConsentKind.marketing: true});
+    expect(find.text('Noutățile prin notificări sunt oprite'), findsNothing);
+    expect(find.text('Statisticile anonime sunt oprite'), findsOneWidget);
+  });
+
   testWidgets('fără cont sau fără server nu se inițializează nimic, chiar cu chei', (tester) async {
     final noAccount = await start(tester, signedIn: false);
     expect(noAccount.analytics.calls, isEmpty);

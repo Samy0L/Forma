@@ -2417,6 +2417,192 @@ abstract class AppLocalizations {
   /// **'Ramat la scripete'**
   String get exerciseSeatedCableRowShort;
 
+  /// No description provided for @exerciseInclineDumbbellPressShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins înclinat'**
+  String get exerciseInclineDumbbellPressShort;
+
+  /// No description provided for @exerciseCableChestPressShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins la scripete'**
+  String get exerciseCableChestPressShort;
+
+  /// No description provided for @exerciseDumbbellFloorPressShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins de pe podea'**
+  String get exerciseDumbbellFloorPressShort;
+
+  /// No description provided for @exerciseMachineShoulderPressShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Umeri la aparat'**
+  String get exerciseMachineShoulderPressShort;
+
+  /// No description provided for @exerciseDumbbellLateralRaiseShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări laterale'**
+  String get exerciseDumbbellLateralRaiseShort;
+
+  /// No description provided for @exerciseOneArmDumbbellRowShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ramat cu un braț'**
+  String get exerciseOneArmDumbbellRowShort;
+
+  /// No description provided for @exerciseProneYRaiseShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări în Y'**
+  String get exerciseProneYRaiseShort;
+
+  /// No description provided for @exerciseCableFacePullShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tras la față'**
+  String get exerciseCableFacePullShort;
+
+  /// No description provided for @exerciseMachineLatPulldownShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tras la aparat'**
+  String get exerciseMachineLatPulldownShort;
+
+  /// No description provided for @exerciseCableLatPulldownShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tras la scripete'**
+  String get exerciseCableLatPulldownShort;
+
+  /// No description provided for @exerciseLegExtensionShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii picioare'**
+  String get exerciseLegExtensionShort;
+
+  /// No description provided for @exerciseLegCurlShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Flexii picioare'**
+  String get exerciseLegCurlShort;
+
+  /// No description provided for @exerciseDumbbellRomanianDeadliftShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îndreptări cu gantere'**
+  String get exerciseDumbbellRomanianDeadliftShort;
+
+  /// No description provided for @exerciseBarbellRomanianDeadliftShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îndreptări cu bara'**
+  String get exerciseBarbellRomanianDeadliftShort;
+
+  /// No description provided for @exerciseCableTricepsPushdownShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Triceps la scripete'**
+  String get exerciseCableTricepsPushdownShort;
+
+  /// No description provided for @exerciseDumbbellKickbackShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Triceps cu gantera'**
+  String get exerciseDumbbellKickbackShort;
+
+  /// No description provided for @exerciseDumbbellCurlShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Biceps cu gantere'**
+  String get exerciseDumbbellCurlShort;
+
+  /// No description provided for @exerciseCableCurlShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Biceps la scripete'**
+  String get exerciseCableCurlShort;
+
+  /// No description provided for @exerciseHipFlexorStretchShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Întindere șold'**
+  String get exerciseHipFlexorStretchShort;
+
+  /// No description provided for @exerciseHamstringStretchShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Întindere coapsă'**
+  String get exerciseHamstringStretchShort;
+
+  /// No description provided for @exerciseBarbellBenchPressShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins cu bara'**
+  String get exerciseBarbellBenchPressShort;
+
+  /// No description provided for @exerciseBarbellOverheadPressShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Împins umeri cu bara'**
+  String get exerciseBarbellOverheadPressShort;
+
+  /// No description provided for @exerciseCableKneelingPulldownShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tras din genunchi'**
+  String get exerciseCableKneelingPulldownShort;
+
+  /// No description provided for @exerciseBandAssistedPullUpShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Tracțiuni cu bandă'**
+  String get exerciseBandAssistedPullUpShort;
+
+  /// No description provided for @exerciseBarbellHipThrustShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Hip thrust cu bara'**
+  String get exerciseBarbellHipThrustShort;
+
+  /// No description provided for @exerciseLegExtensionBenchShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Extensii la bancă'**
+  String get exerciseLegExtensionBenchShort;
+
+  /// No description provided for @exerciseLegCurlBenchLyingShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Flexii la bancă'**
+  String get exerciseLegCurlBenchLyingShort;
+
+  /// No description provided for @exerciseCableGluteKickbackShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fesieri la scripete'**
+  String get exerciseCableGluteKickbackShort;
+
+  /// No description provided for @exerciseEzBarSkullCrusherShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Triceps cu bara EZ'**
+  String get exerciseEzBarSkullCrusherShort;
+
+  /// No description provided for @exerciseCableKneelingCrunchShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Abdomene la scripete'**
+  String get exerciseCableKneelingCrunchShort;
+
+  /// No description provided for @exerciseAbWheelRolloutKneelingShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Roata pentru abdomen'**
+  String get exerciseAbWheelRolloutKneelingShort;
+
   /// No description provided for @exerciseInclineDumbbellPress.
   ///
   /// In ro, this message translates to:
@@ -7073,35 +7259,71 @@ abstract class AppLocalizations {
   /// **'Statisticile anonime sunt oprite'**
   String get analyticsRenewalBanner;
 
-  /// No description provided for @analyticsRenewalBannerDetail.
-  ///
-  /// In ro, this message translates to:
-  /// **'Am schimbat textul acordului. Atinge ca să alegi din nou.'**
-  String get analyticsRenewalBannerDetail;
-
   /// No description provided for @analyticsRenewalLead.
   ///
   /// In ro, this message translates to:
   /// **'Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.'**
   String get analyticsRenewalLead;
 
-  /// No description provided for @analyticsRenewalDetails.
+  /// No description provided for @consentRenewalBannerDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acordului. Atinge ca să alegi din nou.'**
+  String get consentRenewalBannerDetail;
+
+  /// No description provided for @consentRenewalDetails.
   ///
   /// In ro, this message translates to:
   /// **'Detalii în Politica de confidențialitate'**
-  String get analyticsRenewalDetails;
+  String get consentRenewalDetails;
 
-  /// No description provided for @analyticsRenewalAccept.
+  /// No description provided for @consentRenewalAccept.
   ///
   /// In ro, this message translates to:
   /// **'Accept'**
-  String get analyticsRenewalAccept;
+  String get consentRenewalAccept;
 
-  /// No description provided for @analyticsRenewalDecline.
+  /// No description provided for @consentRenewalDecline.
   ///
   /// In ro, this message translates to:
   /// **'Nu accept'**
-  String get analyticsRenewalDecline;
+  String get consentRenewalDecline;
+
+  /// No description provided for @healthRenewalBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sincronizarea datelor de sănătate e oprită'**
+  String get healthRenewalBanner;
+
+  /// No description provided for @healthRenewalLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acestui acord. Până alegi din nou, datele de sănătate nu se mai sincronizează. Cele de pe telefon rămân.'**
+  String get healthRenewalLead;
+
+  /// No description provided for @healthRenewalDeclineNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'La „Nu accept”, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.'**
+  String get healthRenewalDeclineNote;
+
+  /// No description provided for @marketingRenewalBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Noutățile prin notificări sunt oprite'**
+  String get marketingRenewalBanner;
+
+  /// No description provided for @marketingRenewalLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acestui acord. Până alegi din nou, nu primești noutăți.'**
+  String get marketingRenewalLead;
+
+  /// No description provided for @profileHealthRenewal.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprite: textul acordului s-a schimbat'**
+  String get profileHealthRenewal;
 
   /// No description provided for @consentsCreate.
   ///
