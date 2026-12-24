@@ -54,7 +54,8 @@ npx supabase stop
 
 Două joburi `pg_cron` zilnice curăță datele vechi:
 - `forma-purge-moderation` (03:17 UTC) șterge mesajele păstrate pentru moderare după 90 de zile;
-- `forma-retention` (03:47 UTC) șterge jurnalul de administrare mai vechi de 2 ani, suspendările încheiate de peste 2 ani și conturile neconfirmate de peste 7 zile.
+- `forma-retention` (03:47 UTC) șterge jurnalul de administrare mai vechi de 2 ani, suspendările încheiate de peste 2 ani și conturile neconfirmate de peste 7 zile;
+- `forma-recognition-usage` (04:07 UTC) șterge contorul scanărilor mai vechi de ieri.
 
 Le poți rula și de mână pe serverul local: `select private.purge_retention();`.
 
@@ -81,6 +82,32 @@ node tool/e2e/run_all.mjs community  # doar cele care conțin „community” î
 - Serverul trebuie pornit cu Realtime și Storage (comanda de mai sus, nu cea scurtă de la început).
 - Fiecare script își șterge conturile la final. Dacă unul se oprește la jumătate, conturile lui
   (`…@forma.invalid`, `…@example.com`) rămân; `npx supabase db reset` le șterge.
+
+### Măsurătoarea recunoașterii aparatelor (`tool/vision_eval/`)
+
+Script Python care compară Claude Haiku 5.5, Claude Sonnet 5.6 și Gemini 3.8 Flash pe poze reale cu
+aparate, pe Vertex AI, doar pe endpoint-ul „eu” și doar cu autentificarea gcloud. Pozele stau în afara
+repo-ului. Pașii (proiectul Google Cloud, modelele, alerta de buget, rularea) sunt în
+`tool/vision_eval/README.md`. Testele, cu un client fals:
+`python -m unittest discover -s tool/vision_eval/tests`.
+
+### Funcția `recognize-equipment` (`supabase/functions/`)
+
+Edge Function (Deno/TypeScript, fără dependențe) care primește poza pregătită pe telefon și întoarce
+tipul aparatului. Verifică configurarea (doar regiunea „eu”), sesiunea, poza (JPEG ≤ 1024 px, fără
+metadate), apoi acordul și limita de 30 pe zi prin `begin_equipment_recognition()`, cu tokenul
+utilizatorului. Abia apoi cheamă modelul pe Vertex AI și verifică răspunsul. Promptul și regulile stau
+în `supabase/functions/_shared/equipment_recognition.json`, împreună cu `tool/vision_eval`.
+
+```
+npm run test:functions   # testele Deno, cu model și fetch false, fără rețea
+npm run lint:functions   # deno lint și deno fmt --check
+```
+
+Deno e în `package.json`, doar pentru teste. **Funcția nu e publicată** (nici pe forma-dev): secretele
+(`RECOGNITION_MODEL`, `RECOGNITION_REGION=eu`, `RECOGNITION_EFFORT`, `GOOGLE_CLOUD_PROJECT`,
+`GOOGLE_SERVICE_ACCOUNT_JSON`) și publicarea sunt în LANSARE.md. Fără configurare răspunde
+`not_configured`, iar aplicația trece la alegerea din listă.
 
 ## Panoul de administrare, local
 
@@ -219,4 +246,6 @@ până la următoarea pornire a aplicației, iar atunci are id-uri noi.
 flutter analyze
 flutter test
 npx supabase test db
+npm run test:functions
+python -m unittest discover -s tool/vision_eval/tests
 ```

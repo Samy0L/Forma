@@ -70,13 +70,66 @@ class RecognitionResult {
   ];
 }
 
+/// De ce poza nu poate fi recunoscută în cloud: utilizatorul alege aparatul singur (7C).
+enum ManualReason {
+  /// Fără cont: recunoașterea în cloud cere un cont (acordul și limita zilnică stau în cont).
+  noAccount,
+
+  /// Fără acordul „Recunoaștere aparate în cloud” (necerut încă, refuzat sau retras).
+  noConsent,
+
+  /// Fără internet (sau serverul nu răspunde deloc).
+  offline,
+
+  /// Limita zilnică de scanări a contului e atinsă.
+  dailyLimit,
+
+  /// Serverul sau modelul a dat o eroare, a depășit timpul ori a trimis un răspuns invalid.
+  failed,
+}
+
+/// Ce a ieșit din recunoașterea unei poze.
+sealed class Recognition {
+  const Recognition();
+}
+
+/// Aparatul sigur (cu eticheta volt) sau nimic recunoscut („N-am recunoscut”), ca până acum.
+final class RecognitionFound extends Recognition {
+  const RecognitionFound(this.result);
+
+  static const RecognitionFound nothing = RecognitionFound(
+    RecognitionResult.empty,
+  );
+
+  final RecognitionResult result;
+}
+
+/// Nesigur: 2–3 variante între care alege utilizatorul („Confirmă”).
+final class RecognitionUnsure extends Recognition {
+  const RecognitionUnsure(this.detection);
+
+  /// [Detection.alternatives] are 2–3 variante; [Detection.type] e cea mai probabilă.
+  final Detection detection;
+}
+
+/// Poza nu a fost recunoscută automat; utilizatorul alege aparatul din listă.
+final class RecognitionManual extends Recognition {
+  const RecognitionManual(this.reason);
+
+  final ManualReason reason;
+}
+
 /// Recunoașterea aparatelor dintr-o poză.
 ///
-/// Implementarea de acum e un mock (`MockEquipmentRecognizer`). Un serviciu real (model pe
-/// dispozitiv sau API) implementează aceeași interfață și se schimbă doar provider-ul.
+/// Implementări: `CloudEquipmentRecognizer` (funcția de pe server, cu acord), `ManualEquipmentRecognizer`
+/// (fără cont, acord sau server) și `MockEquipmentRecognizer` (teste și build-uri fără configurare).
+/// `equipmentRecognizerProvider` alege implementarea după starea contului.
 abstract interface class EquipmentRecognizer {
   /// Pragul de la care o detectare e afișată ca sigură.
   static const double confidentThreshold = 0.6;
 
-  Future<RecognitionResult> recognize(CapturedPhoto photo, {required EquipmentProfileKind profile});
+  Future<Recognition> recognize(
+    CapturedPhoto photo, {
+    required EquipmentProfileKind profile,
+  });
 }

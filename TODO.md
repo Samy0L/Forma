@@ -29,7 +29,8 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 
 ## Amânate
 
-- [ ] **Tu: Termenii `test-2` pe forma-dev.** Rulezi `tool/legal/forma_dev_terms_test2.sql` în SQL Editor, după ce tag-ul `v0.6.0` e pe GitHub. Conturile existente nu trebuie să accepte din nou (LANSARE.md, secțiunea 3).
+- [ ] **Tu: Termenii `test-2` pe forma-dev.** Rulezi `tool/legal/forma_dev_terms_test2.sql` în SQL Editor (linkul e fixat pe commit-ul de la pasul 7.1, deja pe GitHub). Conturile existente nu trebuie să accepte din nou (LANSARE.md, secțiunea 3).
+- [ ] **Tu: documentul acordului „Recunoaștere aparate în cloud” pe forma-dev.** Rulezi `tool/legal/forma_dev_equipment_recognition_test1.sql` în SQL Editor (linkul e fixat pe commit-ul 7G). Fără el, „Accept” din foaia de acord nu se poate salva, iar scanarea rămâne pe alegerea din listă. Funcția `recognize-equipment` se publică după măsurătoare, cu cheia pusă de tine (LANSARE.md 4b).
 - [ ] **Tu: verifică „Blochează” pe forma-dev, în aplicație.** Migrarea e aplicată, structura e verificată, dar n-am rulat nimic care scrie pe forma-dev. Doi membri din aceeași zonă: unul blochează autorul unui mesaj, iar în panou (Raportări) mesajul apare cu „autor blocat”. Sau, cu aprobarea ta, rulez pe forma-dev testul `block_reports.test.sql` (într-o tranzacție anulată la final; CLI-ul cere `--yes`).
 - [ ] **Text mărit peste 1,3×** (ex. 2× din Accesibilitate): netestat. La 1,3× totul încape; la valori mai mari, rândurile cu înălțime fixă din design (ex. butoanele de 44) pot tăia textul.
 - [ ] **Azi la schimbarea zilei**: dacă aplicația stă deschisă peste miezul nopții, ziua de azi se actualizează abia la următoarea schimbare în plan sau istoric (ori la repornire).
@@ -41,9 +42,24 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **Etapa 6: sincronizarea pozelor în cloud** (mutată din Etapa 5, decizia din 22.12.2026) (criptate, cu cheia rămasă pe telefon; nu pentru cine a ales „doar pe acest telefon”). Abia atunci textul de pe Poze poate spune din nou „Criptate pe telefon și în cloud”; acum spune „Criptate pe telefon”.
 - [ ] **Comunitatea pe un telefon Android** (grupul de pe forma-dev merge, testat pe 23.12.2026; testul cu două dispozitive simultan e în `LANSARE.md`): tastatura (bara de taburi se ascunde, câmpul rămâne deasupra); lipirea textului în câmp (meniul nostru, cu „Lipește”); apăsarea lungă pe mesaje. Din pasul 10: dialogul de locație (doar „aproximativă”) apare în foaia localității, la „Localitatea din apropiere”, cu refuzul și „Deschide Setările”; „Ascuns până la verificare” la un mesaj cu un cuvânt din listă.
 - [ ] **Câmpul de mesaj: mânerele de selecție.** E construit pe `EditableText` (fără Material) și are meniul copiere / lipire, dar nu are mânerele care se trag pentru a mări selecția. Pe iOS meniul e cel al sistemului.
-- [ ] **Serviciul real de recunoaștere a aparatelor**, care înlocuiește `MockEquipmentRecognizer` prin `equipmentRecognizerProvider`.
+- [ ] **Serviciul real de recunoaștere a aparatelor**, care înlocuiește `MockEquipmentRecognizer` prin `equipmentRecognizerProvider`. Hotărârea ta (23.12.2026): model în cloud pe Vertex AI, endpoint-ul „eu”, plus alegerea manuală ajutată de poză. Întâi măsurătoarea (Etapa 7, pasul 7A): **tu** pregătești proiectul Google Cloud și pozele și rulezi `tool/vision_eval/` (pașii în README-ul ei); apoi alegem modelul după raport.
+- [ ] **Tu: verificarea de design pentru alegerea manuală a aparatului** (pasul 7C, fără ecran în `design/`). Foaia „Ce aparat e?” e compusă din componentele existente:
+  - poza deasupra, cu colțurile cardurilor (96–148 px înălțime, după ecran);
+  - câmpul de căutare din foaia localității;
+  - „Variante” (rândurile evidențiate, ca un aparat nesigur în Echipament) și „Toate aparatele” (rândurile din „Adaugă manual”).
+  Apare la Scanare când poza nu se poate recunoaște automat (fără cont, acord sau internet, limita zilnică, eroare) sau când rezultatul e nesigur.
+  Fără acord (refuzat, retras sau dat pentru un text vechi), sub listă apare linkul discret „Recunoaștere automată: activează” (`GhostLink` compact): deschide foaia de acord, iar după „Accept” aceeași poză pleacă spre recunoaștere.
+- [ ] **Tu: verificarea de design pentru acordul „Recunoaștere aparate în cloud”** (pasul 7D, fără ecran în `design/`):
+  - foaia de la prima scanare: titlu, lista numerotată a regulilor (ca la regulile grupului), „Detalii în Politica de confidențialitate”, „Accept” și „Aleg manual”;
+  - rândul opțional nou din Profil › Acordurile tale, cu nota la retragere;
+  - linia „Fotografiază doar aparatul, fără oameni.” sub indicația camerei (13 px, `onDark3`).
+- [ ] **Tu: verificarea de design pentru acordurile cu textul schimbat** (fără ecran în `design/`), compuse din componentele existente:
+  - pe Azi, bannerul „Statisticile anonime sunt oprite” (ca bannerul de confirmare a emailului), cu foaia „Statistici anonime”: textul acordului, „Detalii în Politica de confidențialitate”, „Accept” și „Nu accept”;
+  - la Scanare, foaia de acord cu alt subtitlu („Am schimbat textul acestui acord…”);
+  - în Profil › Acordurile tale, nota „Textul s-a schimbat. Activează din nou dacă ești de acord.” sub rândul oprit (12/16, `text2`).
+  Hotărârea (24.12.2026): la „Statistici anonime” și „Recunoaștere în cloud”, un „da” e valabil doar pentru versiunea textului. Pentru Termeni și Politică rămâne întrebarea din LANSARE.md §3.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
-- [ ] **Iconițele echipamentului nou** (pasul 14E): rackul, scripetele de perete, banca romană, atașamentul pentru picioare, roata pentru abdomen și benzile elastice folosesc acum iconițele apropiate din design (bara, scripetele, banca, ganterele). De desenat în stilul celorlalte și de pus în `onboarding_l10n.dart` (`EquipmentTypeL10n.icon`).
+- [ ] **Tu: verificarea iconițelor noi** (pasul 7F): rackul, scripetele de perete, banca romană 45°, atașamentul pentru picioare, roata pentru abdomen și benzile elastice sunt desenate în `AppIcons`, pe grila aparatelor (viewBox 32, linie 1,8). Toate, lângă cele 7 existente, la 64 și 24 px, pe fond deschis și închis: `design/png/iconite-noi.png`.
 - [ ] **Editor de catalog în panou**: acum corecturile intră doar prin migrări (se văd în git). Un editor ar cere funcții noi de admin cu jurnal, cu aceleași validări.
 - [ ] **Indicațiile vocale în Ghidat** (butonul din design e ascuns; ar cere un pachet text-to-speech, de ex. `flutter_tts`).
 - [ ] **Favoritele** („Salvează la favorite” pe ecranul Exercițiu e ascuns până există un loc unde se văd favoritele).
@@ -112,4 +128,5 @@ Pe scurt; detaliile sunt în `DECIZII-AUTONOM.md` și în istoricul git.
 - [x] Migrările pe forma-dev, aprobate: primele 7 cu documentele de test (22.12.2026), `20261222170000` (22.12.2026), `20261224100000_exercise_catalog` (23.12.2026); grupul pentru Baia de Criș.
 - [x] Pasul 16: conturile neconfirmate șterse după 7 zile (jobul `forma-retention`), cu „Linkul a expirat” și „Creează contul din nou” pe telefon; punctele de lansare mutate în `LANSARE.md` (inclusiv PostHog și Sentry în textele legale).
 - [x] Migrarea `20261224110000_retention` pe forma-dev (23.12.2026, aprobată, după o rulare de probă care a arătat doar această migrare): `forma-retention` la 03:47 UTC, lângă `forma-purge-moderation` (03:17), ambele active; funcțiile nu pot fi apelate de `anon` / `authenticated`; jurnalul rămâne „doar adăugare”.
+- [x] Migrările Etapei 7 pe forma-dev (24.12.2026, aprobate, după o rulare de probă care a arătat doar aceste trei): `20261226100000_equipment_recognition_consent`, `20261226110000_equipment_recognition_usage`, `20261227100000_consent_versions`. Verificat în modul read-only: codul funcțiilor și vederea `my_consents` sunt identice cu serverul local (md5), `begin_equipment_recognition` e „security definer” și o pot apela doar conturile autentificate, `forma-recognition-usage` e programat la 04:07 UTC; nicio funcție Edge publicată.
 - [x] Migrarea `20261225100000_block_reports` pe forma-dev (23.12.2026, aprobată, după o rulare de probă care a arătat doar această migrare): motivul `blocked` există, `block_message_author` e „security invoker”, o pot apela doar conturile autentificate, iar motivul e rezervat funcției (verificat în modul read-only).

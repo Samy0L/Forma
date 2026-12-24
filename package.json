@@ -1,7 +1,12 @@
 {
   "private": true,
-  "description": "Unelte de dezvoltare pentru Forma (nu face parte din aplicație): Supabase CLI, rulat cu npx supabase.",
+  "description": "Unelte de dezvoltare pentru Forma (nu fac parte din aplicație): Supabase CLI (npx supabase) și Deno, doar pentru testele funcțiilor (npm run test:functions).",
+  "scripts": {
+    "test:functions": "deno test --no-prompt --node-modules-dir=none --allow-read=supabase/functions supabase/functions",
+    "lint:functions": "deno lint supabase/functions && deno fmt --check --line-width=120 supabase/functions"
+  },
   "devDependencies": {
+    "deno": "2.9.10",
     "supabase": "3.7.0"
   }
 }

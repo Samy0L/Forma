@@ -940,6 +940,93 @@ class AppLocalizationsRo extends AppLocalizations {
   String get scanAddManually => 'Adaugă aparatele manual';
 
   @override
+  String get scanUnsure =>
+      'Nu sunt sigur ce aparat e. L-am pus în listă, cu „Confirmă”.';
+
+  @override
+  String get recognitionManualNoAccount =>
+      'Recunoașterea automată merge doar cu un cont. Alege aparatul din listă.';
+
+  @override
+  String get recognitionManualNoConsent =>
+      'Fără acordul pentru recunoașterea în cloud, alegi tu aparatul din listă.';
+
+  @override
+  String get recognitionManualOffline =>
+      'Fără internet. Alege aparatul din listă.';
+
+  @override
+  String get recognitionManualDailyLimit =>
+      'Ai folosit toate scanările de azi. Alege aparatul din listă.';
+
+  @override
+  String get recognitionManualFailed =>
+      'Recunoașterea n-a mers acum. Alege aparatul din listă.';
+
+  @override
+  String get recognitionPickerUnsure =>
+      'Nu sunt sigur ce aparat e. Alege varianta potrivită sau caută-l în listă.';
+
+  @override
+  String get recognitionPickerPhoto => 'Poza aparatului';
+
+  @override
+  String get recognitionPickerSearch => 'Caută aparatul';
+
+  @override
+  String get recognitionPickerSearchPlaceholder =>
+      'ex. bancă, scripete, gantere';
+
+  @override
+  String get recognitionPickerVariants => 'Variante';
+
+  @override
+  String get recognitionPickerAll => 'Toate aparatele';
+
+  @override
+  String get recognitionPickerEmpty =>
+      'Niciun aparat nu se potrivește. Încearcă alt cuvânt.';
+
+  @override
+  String get recognitionPickerEnable => 'Recunoaștere automată: activează';
+
+  @override
+  String get scanPeopleHint => 'Fotografiază doar aparatul, fără oameni.';
+
+  @override
+  String get recognitionConsentTitle => 'Recunoaștere aparate în cloud';
+
+  @override
+  String get recognitionConsentLead =>
+      'Ca să recunoască aparatul, Forma trimite poza la un model din cloud. Acordul e separat de celelalte.';
+
+  @override
+  String get recognitionConsentWhat =>
+      'Ce pleacă: doar poza, micșorată, fără locație și fără numele tău.';
+
+  @override
+  String get recognitionConsentWhere =>
+      'Unde: Google Vertex AI, cu procesarea în Uniunea Europeană.';
+
+  @override
+  String get recognitionConsentKept =>
+      'Poza nu se păstrează la noi: nu se salvează pe serverul Forma și nu apare în jurnale.';
+
+  @override
+  String get recognitionConsentWithdraw =>
+      'Îl retragi oricând din Profil › Acordurile tale. Fără el, alegi aparatul din listă.';
+
+  @override
+  String get recognitionConsentDetails =>
+      'Detalii în Politica de confidențialitate';
+
+  @override
+  String get recognitionConsentAccept => 'Accept';
+
+  @override
+  String get recognitionConsentManual => 'Aleg manual';
+
+  @override
   String get equipmentTitle => 'Echipamentul tău';
 
   @override
@@ -3729,7 +3816,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get communitySuspendedPermanentLead =>
-      'Contul tău e suspendat definitiv în Comunitate.';
+      'Contul tău are o suspendare definitivă în Comunitate.';
 
   @override
   String get communitySuspendedReason => 'Motivul';
@@ -4200,6 +4287,46 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get consentsMarketingBody =>
       'Funcții noi și provocări din comunitate.';
+
+  @override
+  String get consentsRecognitionTitle => 'Recunoaștere aparate în cloud';
+
+  @override
+  String get consentsRecognitionBody =>
+      'Poza aparatului, micșorată și fără locație, e analizată de Google Vertex AI, în UE. Nu se păstrează la noi.';
+
+  @override
+  String get consentsRecognitionWithdrawNote =>
+      'Fără acord, la Scanare alegi aparatul din listă, iar pozele nu mai pleacă din telefon.';
+
+  @override
+  String get recognitionConsentRenewLead =>
+      'Am schimbat textul acestui acord. Până răspunzi din nou, poza nu pleacă din telefon.';
+
+  @override
+  String get consentsRenewalNote =>
+      'Textul s-a schimbat. Activează din nou dacă ești de acord.';
+
+  @override
+  String get analyticsRenewalBanner => 'Statisticile anonime sunt oprite';
+
+  @override
+  String get analyticsRenewalBannerDetail =>
+      'Am schimbat textul acordului. Atinge ca să alegi din nou.';
+
+  @override
+  String get analyticsRenewalLead =>
+      'Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.';
+
+  @override
+  String get analyticsRenewalDetails =>
+      'Detalii în Politica de confidențialitate';
+
+  @override
+  String get analyticsRenewalAccept => 'Accept';
+
+  @override
+  String get analyticsRenewalDecline => 'Nu accept';
 
   @override
   String get consentsCreate => 'Creează contul';
@@ -5615,7 +5742,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get adminSuspendMonth => '30 de zile';
 
   @override
-  String get adminSuspendPermanent => 'Definitiv';
+  String get adminSuspendPermanent => 'Definitivă';
 
   @override
   String get adminSuspendReason => 'Motivul';
@@ -5809,7 +5936,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get adminSuspendedPermanent => 'definitiv';
+  String get adminSuspendedPermanent => 'suspendare definitivă';
 
   @override
   String adminModeratorIn(String areas) {

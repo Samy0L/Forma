@@ -1,0 +1,12 @@
+# Pozele, etichetele și rezultatele stau în afara repo-ului (scriptul refuză un folder din repo).
+# Dacă ajung totuși aici din greșeală, nu intră în git.
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.csv
+*.jsonl
+raport-*.md
+__pycache__/
+.venv/

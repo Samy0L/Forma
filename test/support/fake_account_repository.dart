@@ -212,7 +212,10 @@ class FakeAccountRepository implements AccountRepository {
     calls.add('recordConsents');
     _maybeFail();
     recorded.add(changes);
-    consents = ConsentState({...consents.granted, ...changes});
+    consents = ConsentState(
+      {...consents.granted, ...changes},
+      outdated: consents.outdated.difference(changes.keys.toSet()),
+    );
   }
 
   @override

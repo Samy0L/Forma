@@ -39,10 +39,11 @@ final telemetryServiceProvider = Provider<TelemetryService>((ref) {
   );
 });
 
-/// Decizia porții, din cont și din acordul „Statistici anonime” citit de pe server.
+/// Decizia porții, din cont și din acordul „Statistici anonime” citit de pe server. Un „da” dat
+/// pentru un text vechi oprește statisticile până la un răspuns nou.
 final telemetryDecisionProvider = Provider<TelemetryDecision>((ref) {
   final userId = ref.watch(accountUserProvider.select((user) => user.value?.id));
-  final consent = ref.watch(accountConsentsProvider.select((c) => c.value?.granted[ConsentKind.analytics]));
+  final consent = ref.watch(accountConsentsProvider.select((c) => c.value?.isGranted(ConsentKind.analytics)));
   return TelemetryGate.decide(
     setup: ref.watch(telemetrySetupProvider),
     isDebugBuild: ref.watch(telemetryDebugBuildProvider),

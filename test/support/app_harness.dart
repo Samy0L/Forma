@@ -34,6 +34,7 @@ import 'package:forma/core/device/keep_screen_on.dart';
 import 'package:forma/core/device/notification_permission.dart';
 import 'package:forma/core/device/secure_screen.dart';
 import 'package:forma/core/time/clock.dart';
+import 'package:forma/features/onboarding/data/cloud_equipment_recognizer.dart';
 import 'package:forma/features/onboarding/data/device_access.dart';
 import 'package:forma/features/onboarding/data/mock_equipment_recognizer.dart';
 import 'package:forma/features/onboarding/data/scan_camera.dart';
@@ -322,10 +323,17 @@ class TestTelemetry {
 }
 
 class TestServices {
-  TestServices({SimulatedScanCamera? camera, FakeCameraPermission? permission, FakePhotoPicker? picker})
-    : camera = camera ?? SimulatedScanCamera(),
-      permission = permission ?? FakeCameraPermission(),
-      picker = picker ?? FakePhotoPicker();
+  TestServices({
+    SimulatedScanCamera? camera,
+    FakeCameraPermission? permission,
+    FakePhotoPicker? picker,
+    EquipmentRecognizer? recognizer,
+    this.realRecognizer = false,
+    this.recognitionGateway,
+  }) : camera = camera ?? SimulatedScanCamera(),
+       permission = permission ?? FakeCameraPermission(),
+       picker = picker ?? FakePhotoPicker(),
+       recognizer = recognizer ?? MockEquipmentRecognizer(latency: Duration.zero);
 
   final SimulatedScanCamera camera;
   final FakeCameraPermission permission;
@@ -337,7 +345,13 @@ class TestServices {
   final FakeReminderNotifications reminders = FakeReminderNotifications();
   final FakeRestNotifications rest = FakeRestNotifications();
   final FakeApproximateLocation location = FakeApproximateLocation();
-  final MockEquipmentRecognizer recognizer = MockEquipmentRecognizer(latency: Duration.zero);
+  final EquipmentRecognizer recognizer;
+
+  /// `true`: alegerea recunoașterii din aplicație (după cont și acord), nu [recognizer].
+  final bool realRecognizer;
+
+  /// Funcția `recognize-equipment` (`null`: ca fără server). Doar cu [realRecognizer].
+  final RecognitionGateway? recognitionGateway;
 }
 
 /// Pornește aplicația pe [route], pe un ecran de [size], cu animațiile reduse
@@ -439,7 +453,12 @@ Future<ProviderContainer> pumpForma(
       scanCameraFactoryProvider.overrideWithValue(() => s.camera),
       cameraPermissionProvider.overrideWithValue(s.permission),
       photoPickerProvider.overrideWithValue(s.picker),
-      equipmentRecognizerProvider.overrideWithValue(s.recognizer),
+      if (!s.realRecognizer) equipmentRecognizerProvider.overrideWith((ref) async => s.recognizer),
+      if (s.realRecognizer) recognitionGatewayProvider.overrideWithValue(s.recognitionGateway),
+      // Un isolate nu se termină în timpul fals al testelor de widget.
+      recognitionPhotoPreparerProvider.overrideWithValue(
+        (bytes) async => preparePhotoSync(bytes, maxSide: CloudEquipmentRecognizer.maxSide),
+      ),
       keepScreenOnProvider.overrideWithValue(s.screen),
       initialSavedPlanProvider.overrideWithValue(savedPlan),
       catalogCorrectionsProvider.overrideWithValue(catalog),

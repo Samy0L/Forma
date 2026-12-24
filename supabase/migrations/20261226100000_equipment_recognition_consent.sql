@@ -1,0 +1,14 @@
+-- Forma, Etapa 7, pasul 7D: acordul separat „Recunoaștere aparate în cloud”.
+--
+-- Doar pe serverul local până la aprobare (nu pe forma-dev, nu în producție).
+--
+-- - Se cere la prima scanare, nu la crearea contului. „Aleg manual” se scrie ca refuz (granted =
+--   false), ca foaia să nu revină. Se dă sau se retrage din Profil › Acordurile tale.
+-- - Ca la celelalte acorduri: un rând nou la fiecare răspuns, cu versiunea documentului în vigoare
+--   (secțiunea din Politica de confidențialitate, publicată din consolă în `legal_documents`).
+-- - Funcția `recognize-equipment` citește ultimul răspuns la fiecare scanare
+--   (`begin_equipment_recognition`, migrarea următoare), deci o retragere are efect imediat.
+--
+-- Valoarea nouă a enum-ului e într-o migrare separată: Postgres nu o lasă folosită în aceeași
+-- tranzacție în care a fost adăugată.
+alter type public.consent_kind add value if not exists 'equipment_recognition';

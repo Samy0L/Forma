@@ -939,6 +939,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanAddManually => 'Add machines manually';
 
   @override
+  String get scanUnsure =>
+      'I\'m not sure which machine this is. I added it to the list with “Confirm”.';
+
+  @override
+  String get recognitionManualNoAccount =>
+      'Automatic recognition needs an account. Pick the machine from the list.';
+
+  @override
+  String get recognitionManualNoConsent =>
+      'Without consent for cloud recognition, you pick the machine from the list.';
+
+  @override
+  String get recognitionManualOffline =>
+      'No internet. Pick the machine from the list.';
+
+  @override
+  String get recognitionManualDailyLimit =>
+      'You\'ve used all of today\'s scans. Pick the machine from the list.';
+
+  @override
+  String get recognitionManualFailed =>
+      'Recognition didn\'t work right now. Pick the machine from the list.';
+
+  @override
+  String get recognitionPickerUnsure =>
+      'I\'m not sure which machine this is. Pick the right option or search the list.';
+
+  @override
+  String get recognitionPickerPhoto => 'Photo of the machine';
+
+  @override
+  String get recognitionPickerSearch => 'Search for the machine';
+
+  @override
+  String get recognitionPickerSearchPlaceholder =>
+      'e.g. bench, cable, dumbbells';
+
+  @override
+  String get recognitionPickerVariants => 'Options';
+
+  @override
+  String get recognitionPickerAll => 'All machines';
+
+  @override
+  String get recognitionPickerEmpty => 'No machine matches. Try another word.';
+
+  @override
+  String get recognitionPickerEnable => 'Automatic recognition: turn on';
+
+  @override
+  String get scanPeopleHint => 'Photograph only the machine, no people.';
+
+  @override
+  String get recognitionConsentTitle => 'Cloud machine recognition';
+
+  @override
+  String get recognitionConsentLead =>
+      'To recognise the machine, Forma sends the photo to a cloud model. This consent is separate from the others.';
+
+  @override
+  String get recognitionConsentWhat =>
+      'What is sent: only the photo, downsized, without location or your name.';
+
+  @override
+  String get recognitionConsentWhere =>
+      'Where: Google Vertex AI, processed in the European Union.';
+
+  @override
+  String get recognitionConsentKept =>
+      'We don\'t keep the photo: it isn\'t saved on the Forma server and doesn\'t appear in logs.';
+
+  @override
+  String get recognitionConsentWithdraw =>
+      'Withdraw it any time in Profile › Your consents. Without it, you pick the machine from the list.';
+
+  @override
+  String get recognitionConsentDetails => 'Details in the Privacy Policy';
+
+  @override
+  String get recognitionConsentAccept => 'Accept';
+
+  @override
+  String get recognitionConsentManual => 'I\'ll pick manually';
+
+  @override
   String get equipmentTitle => 'Your equipment';
 
   @override
@@ -4171,6 +4256,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentsMarketingBody => 'New features and community challenges.';
 
   @override
+  String get consentsRecognitionTitle => 'Cloud machine recognition';
+
+  @override
+  String get consentsRecognitionBody =>
+      'The photo of the machine, downsized and without location, is analysed by Google Vertex AI in the EU. We don\'t keep it.';
+
+  @override
+  String get consentsRecognitionWithdrawNote =>
+      'Without consent, you pick the machine from the list when scanning, and photos no longer leave your phone.';
+
+  @override
+  String get recognitionConsentRenewLead =>
+      'We\'ve changed the text of this consent. Until you answer again, the photo doesn\'t leave your phone.';
+
+  @override
+  String get consentsRenewalNote =>
+      'The text has changed. Turn it on again if you agree.';
+
+  @override
+  String get analyticsRenewalBanner => 'Anonymous statistics are off';
+
+  @override
+  String get analyticsRenewalBannerDetail =>
+      'We\'ve changed the consent text. Tap to choose again.';
+
+  @override
+  String get analyticsRenewalLead =>
+      'We\'ve changed the text of this consent. Until you choose again, statistics stay off.';
+
+  @override
+  String get analyticsRenewalDetails => 'Details in the Privacy Policy';
+
+  @override
+  String get analyticsRenewalAccept => 'Accept';
+
+  @override
+  String get analyticsRenewalDecline => 'I don\'t agree';
+
+  @override
   String get consentsCreate => 'Create account';
 
   @override
@@ -5774,7 +5898,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adminSuspendedPermanent => 'permanently';
+  String get adminSuspendedPermanent => 'permanent suspension';
 
   @override
   String adminModeratorIn(String areas) {

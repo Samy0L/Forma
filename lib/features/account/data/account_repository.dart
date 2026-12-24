@@ -260,8 +260,16 @@ class SupabaseAccountRepository implements AccountRepository {
 
   @override
   Future<ConsentState> fetchConsents() => _guard(() async {
-    final rows = await _client.from('my_consents').select('kind, granted');
-    return ConsentState({for (final row in rows) ?ConsentKind.fromWire(row['kind'] as String): row['granted'] as bool});
+    final rows = await _client.from('my_consents').select('kind, granted, is_current');
+    final granted = <ConsentKind, bool>{};
+    final outdated = <ConsentKind>{};
+    for (final row in rows) {
+      final kind = ConsentKind.fromWire(row['kind'] as String);
+      if (kind == null) continue;
+      granted[kind] = row['granted'] as bool;
+      if (row['is_current'] == false) outdated.add(kind);
+    }
+    return ConsentState(granted, outdated: outdated);
   });
 
   @override

@@ -1,6 +1,7 @@
 import '../../../core/widgets/icons/app_icons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/equipment.dart';
+import '../domain/equipment_recognizer.dart';
 import '../domain/onboarding_answers.dart';
 
 /// Textele pentru enum-urile din onboarding.
@@ -193,11 +194,13 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.legCurlMachine => AppIcons.legPress,
     EquipmentType.adjustableBench || EquipmentType.flatBench => AppIcons.bench,
     EquipmentType.dumbbells || EquipmentType.adjustableDumbbells => AppIcons.dumbbell,
-    EquipmentType.barbell || EquipmentType.ezBar || EquipmentType.powerRack => AppIcons.barbell,
-    EquipmentType.wallCable => AppIcons.cableMachine,
-    EquipmentType.romanChair || EquipmentType.benchLegAttachment => AppIcons.bench,
-    // Fără iconiță în design (TODO): cea a greutăților libere.
-    EquipmentType.abWheel || EquipmentType.resistanceBands => AppIcons.dumbbell,
+    EquipmentType.barbell || EquipmentType.ezBar => AppIcons.barbell,
+    EquipmentType.powerRack => AppIcons.powerRack,
+    EquipmentType.wallCable => AppIcons.wallCable,
+    EquipmentType.romanChair => AppIcons.romanChair,
+    EquipmentType.benchLegAttachment => AppIcons.benchLegAttachment,
+    EquipmentType.abWheel => AppIcons.abWheel,
+    EquipmentType.resistanceBands => AppIcons.resistanceBands,
     EquipmentType.exerciseBike => AppIcons.bike,
   };
 }
@@ -213,3 +216,12 @@ String unsureDetail(AppLocalizations l, List<EquipmentType> alternatives) {
     alternatives[1].variantName(l).toLowerCase(),
   );
 }
+
+/// De ce aparatul se alege din listă (Scanare și alegerea manuală).
+String manualReasonText(AppLocalizations l, ManualReason reason) => switch (reason) {
+  ManualReason.noAccount => l.recognitionManualNoAccount,
+  ManualReason.noConsent => l.recognitionManualNoConsent,
+  ManualReason.offline => l.recognitionManualOffline,
+  ManualReason.dailyLimit => l.recognitionManualDailyLimit,
+  ManualReason.failed => l.recognitionManualFailed,
+};

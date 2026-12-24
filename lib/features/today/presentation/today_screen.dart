@@ -10,6 +10,9 @@ import '../../../core/theme/theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../account/domain/account_models.dart';
+import '../../account/presentation/account_providers.dart';
+import '../../account/presentation/analytics_renewal_sheet.dart';
 import '../../account/presentation/pending_confirmation.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
@@ -77,6 +80,22 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                 leading: AppIcon(AppIcons.mail, size: 20, color: context.palette.text),
                 trailing: AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3),
                 onTap: () => context.push(AppRoutes.accountConfirm),
+              ),
+            ],
+          ),
+        ],
+        // „Da”-ul pentru statistici e dat pentru un text vechi: oprite până la un răspuns nou.
+        if (ref.watch(accountConsentsProvider.select((c) => c.value?.needsRenewal(ConsentKind.analytics) == true))) ...[
+          const SizedBox(height: AppSpacing.s16),
+          ListCard(
+            children: [
+              ListRow(
+                title: l10n.analyticsRenewalBanner,
+                subtitle: l10n.analyticsRenewalBannerDetail,
+                subtitleSize: 12,
+                leading: AppIcon(AppIcons.alert, size: 20, color: context.palette.text),
+                trailing: AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3),
+                onTap: () => showAnalyticsRenewalSheet(context),
               ),
             ],
           ),

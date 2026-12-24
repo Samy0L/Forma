@@ -10,12 +10,10 @@ import '../../support/plan_fixtures.dart';
 
 const _user = AccountUser(id: 'u1', email: 'andrei@exemplu.ro', emailConfirmed: true);
 
-ConsentState _consents({required bool analytics}) => ConsentState({
-  ConsentKind.terms: true,
-  ConsentKind.privacy: true,
-  ConsentKind.healthData: false,
-  ConsentKind.analytics: analytics,
-});
+ConsentState _consents({required bool analytics, bool outdated = false}) => ConsentState(
+  {ConsentKind.terms: true, ConsentKind.privacy: true, ConsentKind.healthData: false, ConsentKind.analytics: analytics},
+  outdated: {if (outdated) ConsentKind.analytics},
+);
 
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 5; i++) {
@@ -37,10 +35,11 @@ void main() {
     TestTelemetry? telemetry,
     bool signedIn = true,
     bool analytics = true,
+    bool outdated = false,
     bool withServer = true,
   }) async {
     final t = telemetry ?? TestTelemetry();
-    account.consents = _consents(analytics: analytics);
+    account.consents = _consents(analytics: analytics, outdated: outdated);
     if (signedIn) account.emitUser(_user);
     container = await pumpForma(
       tester,
@@ -65,6 +64,51 @@ void main() {
     expect(t.analytics.calls, isEmpty);
     expect(t.crashes.calls, isEmpty);
     expect(t.analytics.events, isEmpty);
+  });
+
+  testWidgets('„da” pentru un text vechi: oprite; bannerul de pe Azi cere din nou acordul', (tester) async {
+    final t = await start(tester, outdated: true);
+    expect(t.analytics.calls, isEmpty);
+    expect(t.crashes.calls, isEmpty);
+    expect(find.text('Statisticile anonime sunt oprite'), findsOneWidget);
+
+    await tester.tap(find.text('Statisticile anonime sunt oprite'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Accept'));
+    await _settle(tester);
+    await tester.pumpAndSettle();
+    expect(account.recorded.single, {ConsentKind.analytics: true});
+    expect(t.analytics.calls, ['start']);
+    expect(t.eventNames, ['app_opened']);
+    expect(find.text('Statisticile anonime sunt oprite'), findsNothing);
+  });
+
+  testWidgets('„Nu accept” la textul nou: refuzul se scrie, statisticile rămân oprite', (tester) async {
+    final t = await start(tester, outdated: true);
+    await tester.tap(find.text('Statisticile anonime sunt oprite'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nu accept'));
+    await _settle(tester);
+    await tester.pumpAndSettle();
+    expect(account.recorded.single, {ConsentKind.analytics: false});
+    expect(t.analytics.calls, isEmpty);
+    expect(find.text('Statisticile anonime sunt oprite'), findsNothing);
+  });
+
+  testWidgets('răspunsul nu se poate scrie: eroarea în foaie, bannerul rămâne', (tester) async {
+    final t = await start(tester, outdated: true);
+    await tester.tap(find.text('Statisticile anonime sunt oprite'));
+    await tester.pumpAndSettle();
+    account.failNext = AccountFailure.network;
+    await tester.tap(find.text('Accept'));
+    await tester.pumpAndSettle();
+    expect(account.recorded, isEmpty);
+    expect(find.text('Accept'), findsOneWidget, reason: 'foaia rămâne deschisă');
+    expect(t.analytics.calls, isEmpty);
   });
 
   testWidgets('fără cont sau fără server nu se inițializează nimic, chiar cu chei', (tester) async {

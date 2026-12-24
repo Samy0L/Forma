@@ -1405,7 +1405,199 @@ Hotărârile tale: fără ștergerea contului de către admin în prima versiune
   - motivul `blocked` există;
   - funcția e „security invoker” și o pot apela doar conturile autentificate;
   - motivul e rezervat funcției.
-- **Neverificat pe forma-dev:** blocarea propriu-zisă. CLI-ul cere o confirmare separată (`--yes`) chiar și pentru testele pgTAP anulate la final, așa că nu le-am rulat. Notele 1 și 3 din rezumatul pasului 6 nu mai sunt de actualitate.
+- **Neverificat pe forma-dev:** blocarea propriu-zisă (o verifici tu din aplicație, cu al doilea cont; hotărârea ta din 23.12.2026). CLI-ul cere o confirmare separată (`--yes`) chiar și pentru testele pgTAP anulate la final, așa că nu le-am rulat. Notele 1 și 3 din rezumatul pasului 6 nu mai sunt de actualitate.
+
+## Plan pas 7 (Etapa 7: „definitivă” peste tot, Termenii test-2, măsurătoarea recunoașterii), 23.12.2026
+
+Ramura `etapa-7`, pornită din `main` (`v0.6.0`). Nimic pe `main`, pe forma-dev sau în vreo consolă.
+
+- **7.1, „definitivă” peste tot** (doar în română; engleza rămâne „permanent”):
+  - panoul: durata „Definitivă”; în lista utilizatorilor și în jurnal, „suspendare definitivă” (după „SUSPENDAT” sau „Cont suspendat”, „definitivă” singur n-ar fi acordat); istoricul rămâne „definitivă”;
+  - aplicația: „Contul tău are o suspendare definitivă în Comunitate.”;
+  - Termenii de test, LANSARE.md: „permanentă” devine „definitivă”.
+- **7.2, `tool/legal/forma_dev_terms_test2.sql`:** linkul fixat pe commit-ul de la 7.1 (`blob/<sha>/…`), nu pe tag; fișierul SQL intră în commit-ul următor, pentru că un commit nu-și poate conține propriul hash.
+- **7A, `tool/vision_eval/`** (Python, ca `tool/siruta`; nimic în aplicație):
+  - pozele și `etichete.csv` (`fisier,tip[,profil]`) stau într-un folder din afara repo-ului; scriptul refuză un folder sau un dosar de rezultate din repo. Raportul și rezultatele brute se scriu tot acolo;
+  - autentificare doar prin ADC de la gcloud: refuză variabilele cu chei (`GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`) și credențialele de cont de serviciu dintr-un fișier; refuză orice regiune în afară de „eu”, inclusiv din `CLOUD_ML_REGION` / `GOOGLE_CLOUD_LOCATION`;
+  - modele: `claude-haiku-5-5`, `claude-sonnet-5-5` (Vertex, `region="eu"`) și `gemini-3.8-flash` (GA, disponibil pe „eu”); același prompt de sistem și același text pentru toate; efort „low” la toate (se poate schimba din linie de comandă), ca să fie comparabile și apropiate de ce ar rula în aplicație;
+  - poza se pregătește ca în aplicație: orientarea din EXIF aplicată, apoi micșorată la 1024 px pe latura lungă, JPEG fără EXIF;
+  - răspunsul: JSON cu schemă (`confident` / `unsure` cu 2–3 variante / `none`), cerut prin schema fiecărui furnizor **și** validat de script (un răspuns care nu respectă regulile e numărat „invalid”). La refuz nu trecem la alt model, ca măsurătoarea să rămână curată;
+  - raportul (Markdown, în română): pe fiecare tip, sigur-corect, nesigur (și dacă varianta bună era printre ele), nimic, greșit; precizia fiecărui tip prezis; confuziile cele mai dese; costul mediu pe poză (tokenii raportați × prețurile UE din `pricing.py`, cu sursa și data); timpul de răspuns (medie, mediană, p90);
+  - `--dry-run` verifică pozele și etichetele fără niciun apel; fără `--yes`, scriptul arată numărul de apeluri și o estimare de cost și cere confirmare;
+  - teste `unittest` cu un client fals; SDK-urile se importă doar la rularea reală, deci testele merg fără ele;
+  - pachete (doar pentru unealtă, nu pentru aplicație): `anthropic[vertex]` și `google-genai` (SDK-urile oficiale pentru Claude și Gemini pe Vertex), `pillow` (micșorarea și scoaterea EXIF), în `requirements.txt`, fixate pe versiunile cu care am verificat;
+  - `.gitignore` în `tool/vision_eval/` pentru poze, CSV și rapoarte;
+  - README cu pașii pentru Google Cloud: proiectul, facturarea, Vertex AI, modelele din Model Garden, alerta de buget, gcloud și ADC.
+
+**Rezumat pas 7 (23.12.2026):**
+- **7.1** (`ea40a55`): „suspendare definitivă” peste tot; testele panoului și ale Comunității, actualizate.
+- **7.2** (`6f2e6fd`): `forma_dev_terms_test2.sql` cu linkul `blob/ea40a55…/legal/test/termeni.md`; verificat că pagina are „Suspendare definitivă”.
+- **7A:** `tool/vision_eval/`:
+  - 32 de teste cu client fals;
+  - o probă fără rețea cu SDK-urile reale (`anthropic` 2.25.0, `google-genai` 3.12.0, într-un mediu separat din scratchpad): ambele cereri merg la `aiplatform.eu.rep.googleapis.com` (`…/locations/eu/…`), cu poza, schema și efortul „low”; răspunsurile (inclusiv tokenii de gândire și un răspuns blocat) se citesc corect.
+- **Prețuri:**
+  - Claude pe „eu”: global + 10% (Haiku 5.5: $0,11 / $0,55; Sonnet 5.5: $2,20 / $11), din pagina de prețuri Vertex;
+  - Gemini 3.8 Flash: $0,82 / $4,13, dintr-o sursă terță, de verificat înainte de rulare;
+  - pe pagina Vertex apar deja și Claude Sonnet 5.6 și Opus 5.6; măsurătoarea rămâne pe modelele cerute de tine.
+- **Verificări:**
+  - `flutter analyze` fără probleme;
+  - 1330 de teste Flutter;
+  - testele Python ale unealtei.
+
+**7A, completări (23.12.2026):**
+- **Etichetele din foldere:**
+  - forma: `<folder>/<profil>/<tip>/poza.jpg`, cu profilul `acasa` sau `sala` și tipul unul din cele 21 de id-uri sau `nimic`; scriptul scrie singur `etichete.csv`;
+  - regula de alegere: dacă există folderul `acasa` sau `sala`, etichetele vin din foldere; altfel, din CSV-ul scris de mână, care rămâne opțional;
+  - `etichete.csv` se rescrie la fiecare rulare; unul diferit nu se pierde, e mutat în `etichete.vechi.csv`;
+  - orice nume necunoscut (de profil sau de tip), o poză pusă la un nivel greșit, un subfolder în folderul unui tip sau un fișier care nu e poză opresc rularea înainte de orice apel; mesajul le arată pe toate odată, cu lista tipurilor valide;
+  - literele mari și mici nu contează (pe Windows nu se deosebesc), iar `Thumbs.db`, `desktop.ini` și fișierele cu punct sunt ignorate;
+  - README: tabelul cu cele 21 de id-uri și numele din aplicație, plus un exemplu de structură.
+- **Sonnet 5.6 în locul lui 5.5:**
+  - pe pagina modelului din documentația Vertex (`claude-sonnet-5-6`, GA), „eu (Europe multi-region)” apare la disponibilitate;
+  - prețul, de pe pagina Partner Models Pricing: $2,20 / $11 pe „eu”, la fel ca 5.5;
+  - Sonnet 5.6 are doar gândire adaptivă; scriptul nu trimite parametrul `thinking`, deci cererea rămâne aceeași.
+- **Gemini 3.8 Flash, pe pagina Google** („Gemini platform model pricing”, cloud.google.com/model-garden/pricing):
+  - preț introductiv până la 31.12.2026: $0,825 / $4,125 pe 1M tokeni, non-global;
+  - de la 1.01.2027: $1,65 / $8,25;
+  - `pricing.prices_for(zi)` alege prețul după ziua rulării, iar raportul notează care s-a folosit;
+  - sursa terță (modelavailability.com, $0,82 / $4,13) nu se mai folosește; ea arăta doar prețul introductiv, rotunjit.
+- **Teste:** 41, cu client fals.
+
+## Plan pas 7 (noapte): recunoașterea reală a aparatelor, fără alegerea modelului, 24.12.2026
+
+Pe `etapa-7`. Nimic pe `main`, pe forma-dev, în Google Cloud sau în vreo consolă; niciun deploy și niciun apel real spre un model. Supabase doar local. Un commit pe sub-pas, cu push pe `origin/etapa-7`. Modelul rămâne o setare (secretul funcției), completată după măsurătoare.
+
+- **7B, interfața** (`lib/features/onboarding/domain/equipment_recognizer.dart`):
+  - `recognize` întoarce un rezultat închis (`sealed`):
+    - `RecognitionFound`: sigur, sau „N-am recunoscut” (listă goală), ca acum;
+    - `RecognitionUnsure`: nesigur, cu 2–3 variante;
+    - `RecognitionManual(motiv)`: fără cont, fără acord, fără internet, limita zilnică, eroare sau timp depășit.
+  - Trei implementări:
+    - `CloudEquipmentRecognizer`: pregătește poza pe telefon (1024 px, JPEG, fără EXIF, cu `preparePhoto` existent), apelează funcția prin `RecognitionGateway` și verifică răspunsul încă o dată pe telefon;
+    - `ManualEquipmentRecognizer(motiv)`;
+    - `MockEquipmentRecognizer`: rămâne pentru teste și pentru build-urile fără `env/<mediu>.json`.
+  - Providerul alege după starea contului:
+    - fără server, simulatul;
+    - fără cont, manual;
+    - acordurile necitite din lipsă de rețea, manual cu motivul „fără internet”;
+    - fără acord, manual;
+    - cu acord, cloud.
+  - Sigur: aparatul intră în listă cu eticheta volt, ca acum. „Sigur” de la model cu încredere sub prag e afișat la prag, ca să nu dispară.
+  - Nesigur: se deschide alegerea manuală (7C) cu variantele primele. Dacă e închisă fără alegere, aparatul intră în listă ca nesigur, cu „Confirmă”, ca acum.
+- **7C, alegerea manuală:**
+  - foaie (`AppBottomSheet`) cu poza deasupra, câmpul de căutare (`AppTextField`) și lista celor 21 de tipuri (`ListCard`, `ListRow`, `ListRowIcon`);
+  - căutarea nu ține cont de diacritice și caută în nume și în detaliu;
+  - deasupra apare o linie cu motivul (fără internet, limită atinsă etc.); la nesigur, „Variante” vin primele;
+  - totul local, fără rețea.
+  - Notată în TODO pentru verificarea ta de design.
+- **7D, acordul „Recunoaștere aparate în cloud”:**
+  - tip nou de acord pe server: `equipment_recognition`. Migrarea doar locală; documentul în seed trimite la secțiunea nouă din Politica de test;
+  - foaia de acord apare la prima scanare, doar cu cont: ce pleacă (poza micșorată, fără locație, fără nume), unde (Google Vertex AI, UE) și faptul că poza nu se păstrează la noi;
+  - „Accept” scrie acordul pe server. „Aleg manual” deschide alegerea manuală și ține minte pe telefon refuzul, ca foaia să nu revină la fiecare poză; acordul se poate da oricând din „Acordurile tale”;
+  - pe ecranul camerei, sub indicație: „Fotografiază doar aparatul, fără oameni.”;
+  - în „Acordurile tale” (doar în Profil, nu la crearea contului): un rând opțional nou. Retragerea invalidează acordurile, iar providerul trece imediat la manual; serverul refuză și el.
+  - `ConsentState.total` crește la 5.
+- **7E, Edge Function `recognize-equipment`** (`supabase/functions/`, Deno/TypeScript):
+  - fără dependențe externe, doar `fetch` și WebCrypto. Motivul: se testează complet fără rețea, iar autentificarea Google (JWT RS256 din cheia contului de serviciu) are câteva zeci de rânduri;
+  - ordinea:
+    1. sesiunea (`/auth/v1/user` cu tokenul utilizatorului);
+    2. configurarea (modelul, proiectul, cheia; regiunea doar „eu”, altfel 503);
+    3. poza: doar JPEG, cel mult 1024 px, fără segmente EXIF/XMP, cel mult 1,5 MB; verificată din octeți, fără bibliotecă;
+    4. RPC-ul `begin_equipment_recognition()` cu tokenul utilizatorului: verifică acordul și numără scanarea, atomic;
+    5. modelul (Claude prin `rawPredict` sau Gemini prin `generateContent`, pe `aiplatform.eu.rep.googleapis.com`, `locations/eu`);
+    6. validarea JSON-ului.
+  - Funcția nu folosește cheia `service_role`: RPC-ul e `security definer` și citește `auth.uid()` din tokenul utilizatorului.
+  - Limita: 30 de scanări pe zi și pe cont (ziua după ora României), numărate la începerea apelului spre model. O eroare a modelului nu dă scanarea înapoi, ca să nu se poată ocoli limita. Tabelul păstrează doar ziua de azi și de ieri; restul se șterge la scrierea următoare.
+  - Poza nu se scrie nicăieri. Jurnalul primește doar coduri (`consent_required`, `model_error` etc.), fără corpul cererii sau al răspunsului; erorile spre aplicație sunt coduri fixe. Un test cu un model fals care aruncă o eroare cu poza în mesaj verifică că poza nu apare nici în răspuns, nici în jurnal.
+  - **O singură sursă pentru prompt și validare:** `supabase/functions/_shared/equipment_recognition.json` are cele 21 de tipuri (cu descrierile din prompt), promptul de sistem, textele pe profil, schema JSON și regulile (stări, 2–3 variante). `tool/vision_eval` îl citește de acolo, în loc de `catalog.py` / `answer.py` cu texte proprii. Validarea e scrisă în Python și în TypeScript, dar amândouă trec același set de cazuri din `equipment_recognition_cases.json`. Testul Dart verifică lista de tipuri față de enum.
+  - Teste Deno cu un model fals și un `fetch` fals. Deno lipsește pe calculator; îl adaug ca unealtă de dezvoltare în `package.json` (pachetul npm `deno`, ca `supabase`), doar pentru teste.
+- **7F, iconițele:**
+  - 6 iconițe noi în `AppIcons`, în stilul aparatelor: `viewBox` 32, linie 1,8, capete și colțuri rotunjite, dreptunghiuri cu `rx` 1–2, coordonate întregi;
+  - previzualizarea: `design/png/iconite-noi.png`, cu cele 7 existente lângă cele 6 noi, la 64 și la 24 px, pe fond deschis și închis.
+- **7G, documentele:**
+  - Politica de test: secțiunea „Recunoașterea aparatelor”, cu operatorul (Google Vertex AI, UE) și păstrarea de verificat la Google;
+  - Termenii de test: o propoziție despre funcția opțională;
+  - LANSARE.md: contul Google Cloud de producție, cheia contului de serviciu doar în secretele funcției, alerta de buget, condițiile de păstrare la Google, documentul nou pe forma-dev și în producție.
+- **Hotărâri după varianta mai sigură pentru date:**
+  - fără cont nu există scanare în cloud;
+  - acordurile necitite înseamnă manual;
+  - orice răspuns neverificat înseamnă manual;
+  - poza pleacă doar după acord și doar pregătită pe telefon;
+  - telefonul nu păstrează poza după alegere.
+
+### Decizii 7D (față de plan)
+
+- **Refuzul se scrie pe server, nu pe telefon.** „Aleg manual” înregistrează acordul ca refuzat (`granted = false`), în jurnalul de acorduri, ca orice altă alegere. Foaia apare doar cât timp tipul de acord lipsește cu totul din răspunsurile contului, deci un refuz ține pe toate telefoanele și după reinstalare. Pe lângă asta, un semn în memorie oprește a doua întrebare în aceeași pornire, dacă scrierea pe server nu reușește.
+- **Scrierea eșuată nu trimite poza.** Dacă „Accept” nu ajunge pe server (fără internet, eroare), poza nu pleacă: se deschide alegerea manuală, cu motivul potrivit.
+- **Indicația „Fotografiază doar aparatul, fără oameni.”** apare mereu pe ecranul camerei, nu doar cu acord: se aplică și la alegerea manuală, iar poza rămâne pe telefon până la alegere.
+- **Rândul din „Acordurile tale”** apare doar în Profil. La crearea contului nu se cere: acordul se cere la prima scanare, cu contextul lui.
+
+### Decizii 7E (față de plan)
+
+- **Ordinea:** configurarea se verifică înaintea sesiunii, pentru că adresa serverului și cheia publică vin din ea. Fără configurare, răspunsul e același „not_configured” pentru oricine, fără niciun apel.
+- **Acordul în vigoare = ultimul răspuns „da”, indiferent de versiune**, ca la celelalte acorduri. Aplicația nu cere încă din nou un acord când apare o versiune nouă a documentului; notat în TODO ca hotărâre de luat înainte de lansare, pentru toate acordurile.
+- **Poza se verifică înainte de numărare:** o poză refuzată (EXIF, prea mare, nu e JPEG) nu consumă din cele 30. Se numără doar cererile care ajung la model; o eroare a modelului nu dă scanarea înapoi.
+- **Metadatele permise în JPEG:** doar APP0 (JFIF), APP2 (profil de culoare) și APP14 (Adobe). Orice alt APPn și comentariile sunt refuzate oriunde apar; datele după sfârșitul imaginii la fel.
+- **Efortul** e și el o setare (`RECOGNITION_EFFORT`, implicit `low`, ca în măsurătoare).
+- **Contorul în export:** `export_my_data` are cheia nouă `equipment_recognition` (zi și număr), copiată din ultima versiune a funcției, ca la pașii anteriori. Un job zilnic (`forma-recognition-usage`, 04:07 UTC) șterge ce e mai vechi de ieri.
+- **Deno** e în `package.json` (pachetul oficial `deno`, versiune fixă), doar pentru `npm run test:functions` / `lint:functions`. Scriptul lui de după instalare nu a fost aprobat: nu e necesar, binarul vine din pachetul pe platformă.
+- **Testele rulează fără rețea și fără mediu** (`--allow-read` doar pe `supabase/functions`). Pozele de test sunt sintetice (un gradient de 1024×51 px pregătit de `preparePhoto` și o miniatură cu EXIF fals), nu poze reale.
+- **Proba locală** (funcția servită local, cont local, cheie Google falsă care eșuează înainte de orice apel): fără token 401, fără acord 403, EXIF 422 fără numărare, cu acord 502 cu scanarea numărată, a 31-a 429, după retragere 403, după deconectare 401. Jurnalul a avut doar coduri.
+
+### Decizii 7G
+
+- **Termenii de test** primesc o propoziție despre recunoașterea opțională, fără o versiune nouă: pe forma-dev Termenii sunt `test-2`, iar o versiune nouă ar cere SQL în consolă, interzis la noapte. Sunt texte de test; versiunea reală se scrie cu avocatul.
+- **Politica de test** primește secțiunea `#recunoasterea-aparatelor`, la care trimite documentul `equipment_recognition` din `seed.sql` (pe ramura `etapa-7`). Păstrarea la Google e marcată „de verificat”, nu presupusă.
+- **Formularele magazinelor:** la Google Play, pozele din scanare devin „Photos”, opționale și procesate pe loc. La Apple rămân nedeclarate doar dacă Google nu le păstrează după cerere. Ambele sunt de reverificat după condițiile Google (LANSARE.md, 4b).
+
+## Rezumat pasul 7 (noapte, 24.12.2026, lucru autonom)
+
+Pe `etapa-7`, un commit pe sub-pas, toate trimise pe `origin/etapa-7`: 7D `66d65c6`, 7E `5716e2b`, 7F `a6ad3e5`, 7G `6e29336` (7B `b19dbbf` și 7C `59ea4fc` erau deja trimise). Nimic pe `main`, pe forma-dev sau în Google Cloud. Nicio funcție publicată, niciun apel spre un model. Supabase a rulat doar local și e oprit.
+
+**Verificarea finală:**
+- `flutter analyze`: fără probleme;
+- `flutter test`: 1362 de teste trec;
+- pgTAP, după `db reset` cu seed-ul: 17 fișiere, 621 de teste, PASS;
+- Python (`tool/vision_eval`): 45 de teste trec;
+- funcția: 37 de teste Deno trec, iar `deno lint` și `deno fmt --check` sunt curate;
+- `flutter build apk --debug` reușește; permisiunile sunt aceleași ca înainte.
+
+**De verificat de tine** (în TODO):
+- foaia de acord „Recunoaștere aparate în cloud”;
+- alegerea manuală ajutată de poză;
+- iconițele noi (`design/png/iconite-noi.png`).
+
+**Pașii următori, cu aprobarea ta** (LANSARE.md 4b):
+- raportul măsurătorii, apoi modelul ales ca secret;
+- migrările și documentul nou pe forma-dev;
+- publicarea funcției pe forma-dev, cu cheia contului de serviciu pusă de tine;
+- testul pe telefon.
+
+## Pasul 7, completări (24.12.2026, după „Pas 7: foarte bine”)
+
+### Decizii 7H: pornirea recunoașterii după un refuz
+
+- **Din Profil › Acordurile tale** exista deja (rândul opțional apare mereu cu cont); am adăugat doar testul.
+- **Linkul din alegerea manuală** apare doar când motivul e „fără acord” și există server cu cont. După „Accept”, aceeași poză pleacă spre recunoaștere, fără o a doua fotografie. „Aleg manual” redeschide lista și nu scrie un refuz nou (refuzul era deja pe server). Dacă acordul nu se poate scrie, lista revine cu motivul („Fără internet”), fără link.
+
+### Decizii 7I: acordurile de prelucrare legate de versiunea textului
+
+- **Unde se hotărăște:** pe server, în `my_consents.is_current` (ultimul răspuns e pentru versiunea în vigoare), iar `begin_equipment_recognition()` cere „da” pentru versiunea în vigoare. Aplicația doar citește coloana, deci regula e într-un singur loc.
+- **Ce acorduri:** doar „Statistici anonime” și „Recunoaștere aparate în cloud” (`ConsentState.versionBound`), cum ai cerut. Datele de sănătate și noutățile rămân ca azi; le adaug la o vorbă.
+- **Un refuz vechi rămâne refuz:** aplicația nu cere din nou acordul celor care au spus „nu” la textul vechi (varianta mai sigură pentru date: nimic nu pornește fără un „da” nou). Acordul se dă oricând din Profil sau din linkul alegerii manuale.
+- **Cum se cere din nou:**
+  - recunoașterea: foaia de la Scanare, cu subtitlul „Am schimbat textul acestui acord…”; „Aleg manual” scrie refuzul pentru textul nou;
+  - statisticile: un banner pe Azi (nu o foaie care apare singură), cu foaia „Accept / Nu accept”; închisă fără răspuns, nu scrie nimic și bannerul rămâne;
+  - în Acordurile tale, rândul apare oprit, cu nota „Textul s-a schimbat…”.
+- **Dacă serverul vede textul nou înaintea aplicației** (versiune publicată cât aplicația e deschisă): funcția răspunde 403, aplicația trece la listă și citește din nou acordurile, iar la poza următoare apare foaia.
+- **Migrarea** `20261227100000_consent_versions` e doar locală până la aprobarea ta (dry-run pe forma-dev). Adaugă o coloană la `my_consents` (aplicațiile vechi o ignoră) și înlocuiește funcția.
+- **Documentul de pe forma-dev:** `tool/legal/forma_dev_equipment_recognition_test1.sql`, cu adresa fixată pe commit-ul 7G. Îl rulezi tu în SQL Editor, ca la Termenii `test-2`.
+
+### forma-dev și funcția nepublicată (7J)
+
+- **Dry-run:** exact cele trei migrări ale etapei 7 (`20261226100000`, `20261226110000`, `20261227100000`), fără seed și fără roluri; aplicate apoi cu `db push --remote --yes`, cum ai aprobat.
+- **Verificat doar prin citire** (`db query --remote --read-only`): enum-ul are `equipment_recognition`; `my_consents` are `is_current`; codul celor trei funcții și vederea au același md5 ca pe serverul local; `begin_equipment_recognition` e „security definer”, `authenticated` o poate chema, `anon` nu; curățarea nu e la îndemâna conturilor; `forma-recognition-usage` e programat la `7 4 * * *`. Documentul `equipment_recognition` lipsește (îl rulezi tu). Lista funcțiilor Edge de pe forma-dev e goală.
+- **Fără funcție, aplicația ajunge curat la listă:** un test cu clientul Supabase real și un server local care răspunde ca gateway-ul (404 `NOT_FOUND`) arată că cererea pleacă cu sesiunea, iar rezultatul e alegerea manuală cu „Recunoașterea n-a mers acum”. Pe ecran, la fel, fără excepții, iar aparatul se alege din listă. Fără documentul acordului, „Accept” e refuzat de server și scanarea trece tot la listă.
 
 ## Întrebări
 

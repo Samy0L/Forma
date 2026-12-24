@@ -1655,6 +1655,150 @@ abstract class AppLocalizations {
   /// **'Adaugă aparatele manual'**
   String get scanAddManually;
 
+  /// No description provided for @scanUnsure.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu sunt sigur ce aparat e. L-am pus în listă, cu „Confirmă”.'**
+  String get scanUnsure;
+
+  /// No description provided for @recognitionManualNoAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoașterea automată merge doar cu un cont. Alege aparatul din listă.'**
+  String get recognitionManualNoAccount;
+
+  /// No description provided for @recognitionManualNoConsent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acordul pentru recunoașterea în cloud, alegi tu aparatul din listă.'**
+  String get recognitionManualNoConsent;
+
+  /// No description provided for @recognitionManualOffline.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără internet. Alege aparatul din listă.'**
+  String get recognitionManualOffline;
+
+  /// No description provided for @recognitionManualDailyLimit.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai folosit toate scanările de azi. Alege aparatul din listă.'**
+  String get recognitionManualDailyLimit;
+
+  /// No description provided for @recognitionManualFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoașterea n-a mers acum. Alege aparatul din listă.'**
+  String get recognitionManualFailed;
+
+  /// No description provided for @recognitionPickerUnsure.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu sunt sigur ce aparat e. Alege varianta potrivită sau caută-l în listă.'**
+  String get recognitionPickerUnsure;
+
+  /// No description provided for @recognitionPickerPhoto.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poza aparatului'**
+  String get recognitionPickerPhoto;
+
+  /// No description provided for @recognitionPickerSearch.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută aparatul'**
+  String get recognitionPickerSearch;
+
+  /// No description provided for @recognitionPickerSearchPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'ex. bancă, scripete, gantere'**
+  String get recognitionPickerSearchPlaceholder;
+
+  /// No description provided for @recognitionPickerVariants.
+  ///
+  /// In ro, this message translates to:
+  /// **'Variante'**
+  String get recognitionPickerVariants;
+
+  /// No description provided for @recognitionPickerAll.
+  ///
+  /// In ro, this message translates to:
+  /// **'Toate aparatele'**
+  String get recognitionPickerAll;
+
+  /// No description provided for @recognitionPickerEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Niciun aparat nu se potrivește. Încearcă alt cuvânt.'**
+  String get recognitionPickerEmpty;
+
+  /// No description provided for @recognitionPickerEnable.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoaștere automată: activează'**
+  String get recognitionPickerEnable;
+
+  /// No description provided for @scanPeopleHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fotografiază doar aparatul, fără oameni.'**
+  String get scanPeopleHint;
+
+  /// No description provided for @recognitionConsentTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoaștere aparate în cloud'**
+  String get recognitionConsentTitle;
+
+  /// No description provided for @recognitionConsentLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ca să recunoască aparatul, Forma trimite poza la un model din cloud. Acordul e separat de celelalte.'**
+  String get recognitionConsentLead;
+
+  /// No description provided for @recognitionConsentWhat.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce pleacă: doar poza, micșorată, fără locație și fără numele tău.'**
+  String get recognitionConsentWhat;
+
+  /// No description provided for @recognitionConsentWhere.
+  ///
+  /// In ro, this message translates to:
+  /// **'Unde: Google Vertex AI, cu procesarea în Uniunea Europeană.'**
+  String get recognitionConsentWhere;
+
+  /// No description provided for @recognitionConsentKept.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poza nu se păstrează la noi: nu se salvează pe serverul Forma și nu apare în jurnale.'**
+  String get recognitionConsentKept;
+
+  /// No description provided for @recognitionConsentWithdraw.
+  ///
+  /// In ro, this message translates to:
+  /// **'Îl retragi oricând din Profil › Acordurile tale. Fără el, alegi aparatul din listă.'**
+  String get recognitionConsentWithdraw;
+
+  /// No description provided for @recognitionConsentDetails.
+  ///
+  /// In ro, this message translates to:
+  /// **'Detalii în Politica de confidențialitate'**
+  String get recognitionConsentDetails;
+
+  /// No description provided for @recognitionConsentAccept.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accept'**
+  String get recognitionConsentAccept;
+
+  /// No description provided for @recognitionConsentManual.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aleg manual'**
+  String get recognitionConsentManual;
+
   /// No description provided for @equipmentTitle.
   ///
   /// In ro, this message translates to:
@@ -6074,7 +6218,7 @@ abstract class AppLocalizations {
   /// No description provided for @communitySuspendedPermanentLead.
   ///
   /// In ro, this message translates to:
-  /// **'Contul tău e suspendat definitiv în Comunitate.'**
+  /// **'Contul tău are o suspendare definitivă în Comunitate.'**
   String get communitySuspendedPermanentLead;
 
   /// No description provided for @communitySuspendedReason.
@@ -6892,6 +7036,72 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Funcții noi și provocări din comunitate.'**
   String get consentsMarketingBody;
+
+  /// No description provided for @consentsRecognitionTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoaștere aparate în cloud'**
+  String get consentsRecognitionTitle;
+
+  /// No description provided for @consentsRecognitionBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poza aparatului, micșorată și fără locație, e analizată de Google Vertex AI, în UE. Nu se păstrează la noi.'**
+  String get consentsRecognitionBody;
+
+  /// No description provided for @consentsRecognitionWithdrawNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acord, la Scanare alegi aparatul din listă, iar pozele nu mai pleacă din telefon.'**
+  String get consentsRecognitionWithdrawNote;
+
+  /// No description provided for @recognitionConsentRenewLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acestui acord. Până răspunzi din nou, poza nu pleacă din telefon.'**
+  String get recognitionConsentRenewLead;
+
+  /// No description provided for @consentsRenewalNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Textul s-a schimbat. Activează din nou dacă ești de acord.'**
+  String get consentsRenewalNote;
+
+  /// No description provided for @analyticsRenewalBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Statisticile anonime sunt oprite'**
+  String get analyticsRenewalBanner;
+
+  /// No description provided for @analyticsRenewalBannerDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acordului. Atinge ca să alegi din nou.'**
+  String get analyticsRenewalBannerDetail;
+
+  /// No description provided for @analyticsRenewalLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.'**
+  String get analyticsRenewalLead;
+
+  /// No description provided for @analyticsRenewalDetails.
+  ///
+  /// In ro, this message translates to:
+  /// **'Detalii în Politica de confidențialitate'**
+  String get analyticsRenewalDetails;
+
+  /// No description provided for @analyticsRenewalAccept.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accept'**
+  String get analyticsRenewalAccept;
+
+  /// No description provided for @analyticsRenewalDecline.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu accept'**
+  String get analyticsRenewalDecline;
 
   /// No description provided for @consentsCreate.
   ///
@@ -9290,7 +9500,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSuspendPermanent.
   ///
   /// In ro, this message translates to:
-  /// **'Definitiv'**
+  /// **'Definitivă'**
   String get adminSuspendPermanent;
 
   /// No description provided for @adminSuspendReason.
@@ -9644,7 +9854,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSuspendedPermanent.
   ///
   /// In ro, this message translates to:
-  /// **'definitiv'**
+  /// **'suspendare definitivă'**
   String get adminSuspendedPermanent;
 
   /// No description provided for @adminModeratorIn.

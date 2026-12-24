@@ -1,0 +1,5 @@
+# Doar pentru tool/vision_eval (nu pentru aplicație), într-un mediu Python separat.
+# Versiunile cu care a fost verificat scriptul (23.12.2026).
+anthropic[vertex]==2.25.0
+google-genai==3.12.0
+pillow==13.0.0

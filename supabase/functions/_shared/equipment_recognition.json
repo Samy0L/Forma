@@ -1,0 +1,138 @@
+{
+  "$comment": "Sursa unică pentru recunoașterea aparatelor: tipurile, promptul și regulile răspunsului. O citesc funcția recognize-equipment (TypeScript) și tool/vision_eval (Python); testul Dart verifică tipurile față de EquipmentType. Validarea din ambele limbaje trece cazurile din equipment_recognition_cases.json.",
+  "version": 1,
+  "types": [
+    {
+      "id": "chestPressMachine",
+      "name_ro": "Presă piept",
+      "prompt": "seated chest press machine (selectorized weight stack, push handles forward)"
+    },
+    {
+      "id": "shoulderPressMachine",
+      "name_ro": "Presă umeri",
+      "prompt": "seated shoulder press machine (weight stack, push handles overhead)"
+    },
+    {
+      "id": "latPulldownMachine",
+      "name_ro": "Aparat tras la piept",
+      "prompt": "lat pulldown machine (seat with thigh pads, long bar pulled down from above)"
+    },
+    {
+      "id": "seatedRowMachine",
+      "name_ro": "Aparat ramat",
+      "prompt": "seated row machine (seat with chest pad, handles pulled towards the torso)"
+    },
+    {
+      "id": "cableStation",
+      "name_ro": "Scripete cu cablu",
+      "prompt": "gym cable station / cable crossover with adjustable pulleys and weight stacks"
+    },
+    {
+      "id": "legPressMachine",
+      "name_ro": "Presă picioare",
+      "prompt": "leg press machine (45° sled or horizontal, feet push a platform)"
+    },
+    {
+      "id": "legExtensionMachine",
+      "name_ro": "Aparat extensii picioare",
+      "prompt": "leg extension machine (seated, pad in front of the shins)"
+    },
+    {
+      "id": "legCurlMachine",
+      "name_ro": "Aparat flexii picioare",
+      "prompt": "leg curl machine (lying or seated, pad behind the ankles)"
+    },
+    {
+      "id": "adjustableBench",
+      "name_ro": "Bancă reglabilă",
+      "prompt": "adjustable weight bench (backrest can incline)"
+    },
+    {
+      "id": "flatBench",
+      "name_ro": "Bancă plată",
+      "prompt": "flat fixed weight bench (no adjustable backrest)"
+    },
+    {
+      "id": "dumbbells",
+      "name_ro": "Gantere",
+      "prompt": "fixed-weight dumbbells (one or several pairs, often on a rack)"
+    },
+    {
+      "id": "adjustableDumbbells",
+      "name_ro": "Gantere reglabile",
+      "prompt": "adjustable dumbbells (spin-lock handles with plates, or selector dumbbells in a cradle)"
+    },
+    {
+      "id": "barbell",
+      "name_ro": "Bară dreaptă",
+      "prompt": "straight barbell (Olympic or standard), with or without plates"
+    },
+    {
+      "id": "ezBar",
+      "name_ro": "Bară EZ",
+      "prompt": "EZ curl bar (zig-zag bent handle), with or without plates"
+    },
+    {
+      "id": "powerRack",
+      "name_ro": "Rack cu bară de tracțiuni",
+      "prompt": "power rack / half rack with J-hooks, safety arms and a pull-up bar on top"
+    },
+    {
+      "id": "wallCable",
+      "name_ro": "Scripete de perete",
+      "prompt": "wall-mounted cable pulley for home use, high and low pulley, plates loaded on a pin"
+    },
+    {
+      "id": "romanChair",
+      "name_ro": "Bancă romană 45°",
+      "prompt": "roman chair / 45° hyperextension bench (hip pad and ankle rollers)"
+    },
+    {
+      "id": "benchLegAttachment",
+      "name_ro": "Atașament picioare la bancă",
+      "prompt": "leg extension/curl attachment fitted to the end of a home bench, plates loaded on a pin"
+    },
+    {
+      "id": "abWheel",
+      "name_ro": "Roată pentru abdomen",
+      "prompt": "ab wheel / ab roller (a small wheel with two handles)"
+    },
+    {
+      "id": "resistanceBands",
+      "name_ro": "Benzi elastice",
+      "prompt": "resistance bands / loop bands (e.g. for assisted pull-ups)"
+    },
+    {
+      "id": "exerciseBike",
+      "name_ro": "Bicicletă",
+      "prompt": "stationary exercise bike (upright, recumbent or spin bike)"
+    }
+  ],
+  "type_line": "- {id}: {prompt}",
+  "system_prompt": [
+    "You identify fitness equipment in a photo taken by a beginner with a phone, so a training app can plan exercises for the equipment they have.",
+    "",
+    "Answer for the ONE main piece of equipment: the one the photo is clearly about (usually centered and largest). Use only these types:",
+    "{types}",
+    "",
+    "Rules:",
+    "- \"confident\": you are sure which type it is. Set \"type\" to it, \"alternatives\" to [] and \"confidence\" between 0.6 and 1.",
+    "- \"unsure\": the equipment is one of the types above but you cannot tell which of 2 or 3 of them (for example barbell vs ezBar, or flatBench vs adjustableBench). Put those types in \"alternatives\", most likely first, set \"type\" to the first one and \"confidence\" below 0.6.",
+    "- \"none\": there is no equipment from the list (an empty room, a person only, or equipment the list does not contain). Set \"type\" to null, \"alternatives\" to [] and \"confidence\" to your certainty that nothing from the list is shown.",
+    "- Never invent a type that is not in the list. Do not guess from the room: judge only the equipment you can see.",
+    "",
+    "Reply with the JSON object only."
+  ],
+  "user_prompt": {
+    "sala": "Photo taken in a gym. Which equipment is it?",
+    "acasa": "Photo taken at home. Which equipment is it?",
+    "default": "Which equipment is it?"
+  },
+  "statuses": [
+    "confident",
+    "unsure",
+    "none"
+  ],
+  "max_alternatives": 3,
+  "confident_threshold": 0.6
+}

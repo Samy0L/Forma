@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -12,10 +13,17 @@ import '../../../l10n/app_localizations.dart';
 import '../data/scan_camera.dart';
 import '../domain/equipment.dart';
 import '../domain/equipment_recognizer.dart';
+import '../../account/data/account_repository.dart';
+import '../../account/domain/account_models.dart';
+import '../../account/presentation/account_providers.dart';
+import '../data/cloud_equipment_recognizer.dart';
+import '../data/manual_equipment_recognizer.dart';
 import 'camera_session.dart';
+import 'manual_equipment_picker.dart';
 import 'onboarding_controller.dart';
 import 'onboarding_l10n.dart';
 import 'onboarding_services.dart';
+import 'recognition_consent_sheet.dart';
 
 /// Scanare aparate (Scanare.dc.html): camera din spate, recunoașterea prin
 /// [EquipmentRecognizer] și aparatele salvate în profilul ales.
@@ -26,7 +34,7 @@ class ScanScreen extends ConsumerStatefulWidget {
   ConsumerState<ScanScreen> createState() => _ScanScreenState();
 }
 
-enum _Status { idle, analyzing, nothingFound }
+enum _Status { idle, analyzing, nothingFound, unsure, manual }
 
 class _ScanScreenState extends ConsumerState<ScanScreen> {
   late final CameraSession _session = CameraSession(
@@ -36,6 +44,13 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   );
 
   _Status _status = _Status.idle;
+  ManualReason _manualReason = ManualReason.failed;
+
+  /// Foaia de acord e deschisă (o a doua atingere a declanșatorului nu mai face nimic).
+  bool _askingConsent = false;
+
+  /// Acordul nu s-a putut scrie pe server: motivul afișat la poza asta în locul lui „fără acord”.
+  ManualReason? _consentFailure;
   Detection? _detected;
   List<Detection> _hints = const [];
 
@@ -56,28 +71,160 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   }
 
   Future<void> _recognize(Future<CapturedPhoto?> Function() source) async {
-    if (_status == _Status.analyzing) return;
+    if (_status == _Status.analyzing || _askingConsent) return;
+    _consentFailure = null;
+    await _askConsentIfNeeded();
+    if (!mounted) return;
     setState(() {
       _status = _Status.analyzing;
       _hints = const [];
     });
     var status = _Status.idle;
+    CapturedPhoto? photo;
+    Recognition? recognition;
     try {
-      final photo = await source();
+      photo = await source();
       if (photo == null || !mounted) return;
       final profile = ref.read(onboardingProvider).activeProfile;
-      final result = await ref.read(equipmentRecognizerProvider).recognize(photo, profile: profile);
+      final recognizer = await ref.read(equipmentRecognizerProvider.future);
+      recognition = await recognizer.recognize(photo, profile: profile);
       if (!mounted) return;
-      final primary = result.primary;
-      if (primary != null) ref.read(onboardingProvider.notifier).addDetection(primary);
-      _detected = primary;
-      _hints = result.hints;
-      if (primary == null) status = _Status.nothingFound;
+      switch (recognition) {
+        case RecognitionFound(:final result):
+          final primary = result.primary;
+          if (primary != null) ref.read(onboardingProvider.notifier).addDetection(primary);
+          _detected = primary;
+          _hints = result.hints;
+          if (primary == null) status = _Status.nothingFound;
+        case RecognitionUnsure():
+          _detected = null;
+          status = _Status.unsure;
+        case RecognitionManual(:final reason):
+          _detected = null;
+          // Serverul nu găsește acordul (retras de pe alt telefon): acordurile se citesc din nou.
+          if (reason == ManualReason.noConsent && recognizer is CloudEquipmentRecognizer) {
+            ref.invalidate(accountConsentsProvider);
+          }
+          _manualReason = reason == ManualReason.noConsent ? (_consentFailure ?? reason) : reason;
+          status = _Status.manual;
+      }
     } on Exception {
       status = _Status.nothingFound;
     } finally {
       if (mounted) setState(() => _status = status);
     }
+    // Nesigur sau fără recunoaștere automată: utilizatorul alege aparatul, cu poza deasupra.
+    if (!mounted || photo == null) return;
+    switch (recognition) {
+      case RecognitionUnsure(:final detection):
+        await _chooseUnsure(photo, detection);
+      case RecognitionManual():
+        await _chooseManually(photo, manualReasonText(AppLocalizations.of(context), _manualReason));
+      case RecognitionFound() || null:
+        break;
+    }
+  }
+
+  /// La prima scanare cu cont: acordul „Recunoaștere aparate în cloud”, dacă n-a primit niciodată un
+  /// răspuns sau dacă „da”-ul e pentru un text care s-a schimbat de atunci. Un refuz („Aleg manual”)
+  /// sau o retragere din Profil rămân pe server, deci foaia nu revine; acordul se poate da oricând
+  /// din Profil › Acordurile tale sau din linkul de sub alegerea manuală.
+  Future<void> _askConsentIfNeeded() async {
+    final EquipmentRecognizer recognizer;
+    try {
+      recognizer = await ref.read(equipmentRecognizerProvider.future);
+    } on Object {
+      return;
+    }
+    if (recognizer is! ManualEquipmentRecognizer || recognizer.reason != ManualReason.noConsent) return;
+    final consents = ref.read(accountConsentsProvider).value;
+    final repository = ref.read(accountRepositoryProvider);
+    if (consents == null || repository == null) return;
+    if (!consents.awaitsAnswer(ConsentKind.equipmentRecognition)) return;
+    if (ref.read(recognitionConsentAskedProvider)) return;
+    if (!mounted) return;
+    _askingConsent = true;
+    final accepted = await showRecognitionConsentSheet(
+      context,
+      renewal: consents.needsRenewal(ConsentKind.equipmentRecognition),
+    );
+    _askingConsent = false;
+    ref.read(recognitionConsentAskedProvider.notifier).markAsked();
+    try {
+      final documents = await repository.currentDocuments();
+      await repository.recordConsents({ConsentKind.equipmentRecognition: accepted}, documents);
+      ref.invalidate(accountConsentsProvider);
+    } on AccountException catch (e) {
+      if (accepted) _consentFailure = e.failure == AccountFailure.network ? ManualReason.offline : ManualReason.failed;
+    } on Object {
+      if (accepted) _consentFailure = ManualReason.failed;
+    }
+  }
+
+  Set<EquipmentType> get _owned => {for (final i in ref.read(onboardingProvider).items) ...[i.type, ...i.alternatives]};
+
+  /// Variantele modelului primele. Închisă fără alegere: aparatul intră în listă cu „Confirmă”.
+  Future<void> _chooseUnsure(CapturedPhoto photo, Detection detection) async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await showManualEquipmentPicker(
+      context,
+      photo: photo.bytes,
+      lead: l10n.recognitionPickerUnsure,
+      variants: detection.alternatives,
+      owned: _owned,
+    );
+    if (!mounted) return;
+    final notifier = ref.read(onboardingProvider.notifier);
+    if (picked != null) {
+      notifier.addEquipment(picked);
+      setState(() => _status = _Status.idle);
+    } else {
+      notifier.addDetection(detection);
+    }
+  }
+
+  /// Fără recunoaștere automată. Închisă fără alegere: rămâne motivul pe ecran, nimic nu se adaugă.
+  /// Fără acord (refuzat, retras sau dat pentru un text vechi), cu cont: linkul discret
+  /// „Recunoaștere automată: activează”.
+  Future<void> _chooseManually(CapturedPhoto photo, String lead) async {
+    final canEnable = _manualReason == ManualReason.noConsent && ref.read(accountRepositoryProvider) != null;
+    final picked = await showManualEquipmentPicker(
+      context,
+      photo: photo.bytes,
+      lead: lead,
+      owned: _owned,
+      onEnableRecognition: canEnable ? () => unawaited(_enableRecognition(photo)) : null,
+    );
+    if (!mounted || picked == null) return;
+    ref.read(onboardingProvider.notifier).addEquipment(picked);
+    setState(() => _status = _Status.idle);
+  }
+
+  /// „Recunoaștere automată: activează”: foaia de acord, apoi aceeași poză pleacă spre recunoaștere.
+  /// „Aleg manual” redeschide lista, fără să scrie un răspuns nou.
+  Future<void> _enableRecognition(CapturedPhoto photo) async {
+    final repository = ref.read(accountRepositoryProvider);
+    if (repository == null || _askingConsent || !mounted) return;
+    _askingConsent = true;
+    final renewal = ref.read(accountConsentsProvider).value?.needsRenewal(ConsentKind.equipmentRecognition) ?? false;
+    final accepted = await showRecognitionConsentSheet(context, renewal: renewal);
+    _askingConsent = false;
+    if (!mounted) return;
+    if (accepted) {
+      ManualReason? failure;
+      try {
+        await repository.recordConsents({ConsentKind.equipmentRecognition: true}, await repository.currentDocuments());
+        ref.invalidate(accountConsentsProvider);
+      } on AccountException catch (e) {
+        failure = e.failure == AccountFailure.network ? ManualReason.offline : ManualReason.failed;
+      } on Object {
+        failure = ManualReason.failed;
+      }
+      if (!mounted) return;
+      if (failure == null) return _recognize(() async => photo);
+      setState(() => _manualReason = failure!);
+    }
+    await _chooseManually(photo, manualReasonText(AppLocalizations.of(context), _manualReason));
   }
 
   void _capture() {
@@ -95,6 +242,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(onboardingProvider);
+    // Ascultat cât e deschisă Scanarea: alegerea recunoașterii e gata la prima poză și urmează
+    // contul și acordul (fără ascultători, Riverpod ar pune providerul pe pauză).
+    ref.watch(equipmentRecognizerProvider);
     final items = state.items;
     final padding = MediaQuery.paddingOf(context);
     final trayBottom = math.max(padding.bottom, AppSpacing.s16) + 9;
@@ -140,10 +290,21 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                                       _Status.idle => l10n.scanHint,
                                       _Status.analyzing => l10n.scanAnalyzing,
                                       _Status.nothingFound => l10n.scanNothingFound,
+                                      _Status.unsure => l10n.scanUnsure,
+                                      _Status.manual => manualReasonText(l10n, _manualReason),
                                     },
                                     textAlign: TextAlign.center,
                                     style: AppTypography.inter(size: 15, lineHeight: 21).withColor(AppColors.scanHint),
                                   ),
+                                ),
+                              ),
+                              const SizedBox(height: AppSpacing.s4),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.pageOnboarding),
+                                child: Text(
+                                  l10n.scanPeopleHint,
+                                  textAlign: TextAlign.center,
+                                  style: AppTypography.inter(size: 13, lineHeight: 18).withColor(AppColors.onDark3),
                                 ),
                               ),
                               const SizedBox(height: AppSpacing.s2),

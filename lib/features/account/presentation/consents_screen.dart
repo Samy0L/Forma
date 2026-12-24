@@ -39,6 +39,9 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
 
   /// Acordurile de pe server, la deschiderea ecranului (doar cu [ConsentsScreen.manage]).
   ConsentChoices? _saved;
+
+  /// Acordurile cu „da” pentru un text vechi: apar oprite, cu o notă (doar cu [ConsentsScreen.manage]).
+  Set<ConsentKind> _renewals = const {};
   bool _busy = false;
   String? _error;
   late final TapGestureRecognizer _termsTap = TapGestureRecognizer();
@@ -122,6 +125,7 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
       if (state != null) {
         _saved = state.choices;
         _choices = state.choices;
+        _renewals = {for (final kind in ConsentState.versionBound) if (state.needsRenewal(kind)) kind};
       }
     }
     final saved = _saved;
@@ -242,6 +246,13 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
             ),
             const SizedBox(height: AppSpacing.s12),
           ],
+          if (manage && saved?.equipmentRecognition == true && !_choices.equipmentRecognition) ...[
+            Semantics(
+              liveRegion: true,
+              child: InlineNote(icon: AppIcons.alert, text: l10n.consentsRecognitionWithdrawNote),
+            ),
+            const SizedBox(height: AppSpacing.s12),
+          ],
           if (manage)
             PrimaryButton.centered(
               label: l10n.consentsManageSave,
@@ -283,6 +294,7 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
         _OptionalRow(
           title: l10n.consentsAnalyticsTitle,
           subtitle: l10n.consentsAnalyticsBody,
+          note: _renewals.contains(ConsentKind.analytics) && !_choices.analytics ? l10n.consentsRenewalNote : null,
           value: _choices.analytics,
           onChanged: (value) => setState(() => _choices = _choices.copyWith(analytics: value)),
         ),
@@ -292,6 +304,17 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
           value: _choices.marketing,
           onChanged: (value) => setState(() => _choices = _choices.copyWith(marketing: value)),
         ),
+        // Cerut la prima scanare (nu la crearea contului); aici se retrage sau se dă din nou.
+        if (manage)
+          _OptionalRow(
+            title: l10n.consentsRecognitionTitle,
+            subtitle: l10n.consentsRecognitionBody,
+            note: _renewals.contains(ConsentKind.equipmentRecognition) && !_choices.equipmentRecognition
+                ? l10n.consentsRenewalNote
+                : null,
+            value: _choices.equipmentRecognition,
+            onChanged: (value) => setState(() => _choices = _choices.copyWith(equipmentRecognition: value)),
+          ),
       ],
     );
   }
@@ -324,11 +347,19 @@ class _ConsentCard extends StatelessWidget {
 }
 
 /// Rândul unui acord opțional: min 60, padding 6, linie `line` jos, titlu 15/600, text 13/18.
+/// [note]: „da”-ul de până acum e pentru un text vechi (12/16, `text2`, sub text).
 class _OptionalRow extends StatelessWidget {
-  const _OptionalRow({required this.title, required this.subtitle, required this.value, required this.onChanged});
+  const _OptionalRow({
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+    this.note,
+  });
 
   final String title;
   final String subtitle;
+  final String? note;
   final bool value;
   final ValueChanged<bool> onChanged;
 
@@ -344,14 +375,24 @@ class _OptionalRow extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: ExcludeSemantics(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: AppTypography.bodyStrong.withColor(p.text)),
-                  Text(subtitle, style: AppTypography.inter(size: 13, lineHeight: 18).withColor(p.text3)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ExcludeSemantics(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(title, style: AppTypography.bodyStrong.withColor(p.text)),
+                      Text(subtitle, style: AppTypography.inter(size: 13, lineHeight: 18).withColor(p.text3)),
+                    ],
+                  ),
+                ),
+                // Nota se citește (titlul îl spune deja comutatorul).
+                if (note case final note?) ...[
+                  const SizedBox(height: AppSpacing.s4),
+                  Text(note, style: AppTypography.inter(size: 12, weight: 600, lineHeight: 16).withColor(p.text2)),
                 ],
-              ),
+              ],
             ),
           ),
           const SizedBox(width: AppSpacing.s12),

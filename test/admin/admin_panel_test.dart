@@ -210,7 +210,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Scrie motivul.'), findsOneWidget);
 
-      await tester.tap(find.text('Definitiv'));
+      await tester.tap(find.text('Definitivă'));
       await tester.enterText(find.byType(EditableText).last, 'Spam repetat');
       await tester.tap(find.text('Suspendă'));
       await tester.pumpAndSettle();
