@@ -1917,6 +1917,24 @@ Am scanat 154 de commit-uri, pe toate ramurile: numele fișierelor comise vreoda
   - **iPad:** proiectul are `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone și iPad), iar `Info.plist` permite și ecranul culcat. Designul e doar pentru telefon, în portret. Pe iPad, App Store cere capturi de iPad, iar aplicația trebuie să arate bine și pe ecran mare. **Recomand:** doar iPhone (`"1"`) și doar portret, pe iOS și pe Android, la prima versiune. Nu am schimbat; e o decizie de produs.
   - **`NSMicrophoneUsageDescription`:** nu l-am adăugat, pentru că Forma nu înregistrează sunet. Dacă Apple îl cere la încărcare, textul e pregătit în LANSARE.md §8.
 
+### Decizii 10F: textele pentru magazine
+
+- **Fișierele:** `design/magazine/ro.md` și `en.md`. Fiecare câmp e un bloc `text` sub un titlu „(max N)”, cu limitele magazinelor. `test/store_texts_test.dart` verifică:
+  - lungimile;
+  - cuvintele cheie (fără spații, fără repetări);
+  - o listă de cuvinte interzise: „garantat”, „vindecă”, „slăbești”, „cure”, „weight loss”, „clinically” etc.
+- **Numele:** „Forma: antrenament în sală” / „Forma: Gym Workout Planner”. „Forma” singur e probabil deja luat în magazine, iar numele cu descriere ajută la căutare. **De hotărât de tine** (cu id-ul aplicației, LANSARE.md §1). Recomand varianta de aici.
+- **Fără promisiuni:** fără kilograme pierdute, fără „rezultate” și fără termene. Descrierea lungă se încheie cu nota că Forma nu e un serviciu medical (aceeași idee ca în aplicație, la accidentări).
+- **Recunoașterea aparatelor din poză:** funcția nu e publicată (aștepți măsurătoarea). Descrierea o menționează, iar deasupra e varianta de paragraf fără ea, pentru o lansare fără funcție. Aplicația spune oricum „Fotografiezi aparatele” pe ecranul de bun venit; dacă funcția nu e pornită la lansare, trebuie schimbat și acolo.
+- **Notele pentru reviewer:** în engleză (recenzorii citesc în engleză) și aceeași informație în română. Conțin:
+  - contul de test;
+  - aplicația fără cont;
+  - Comunitatea: grupul pe localitate, vârsta de 16+ și toți pașii de moderare, cu etichetele exacte din aplicație;
+  - ștergerea contului: Profil › Cont › „Șterge contul”;
+  - datele de sănătate, cu acordul separat.
+
+  Ele promit un cont de test pregătit, membru al grupului „Forma Review”. L-am trecut la tine, în LANSARE.md §7.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

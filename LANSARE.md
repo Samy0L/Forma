@@ -242,12 +242,18 @@ Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Et
   - cheia finală o păstrează Google Play App Signing.
 - [ ] **Eu:** **build-ul de lansare semnat** cu această cheie. Acum `release` folosește cheia de debug. Datele vin din `android/key.properties`, ignorat de git, pe care îl completezi tu.
 - [ ] **Tu:** **contul de dezvoltator Google Play** și aplicația în Play Console:
-  - fișa magazinului, în română și engleză, cu capturile de ecran;
+  - fișa magazinului, în română și engleză, cu capturile de ecran. Textele sunt în `design/magazine/ro.md` și `en.md` (Etapa 10F): numele, descrierile, cuvintele cheie, notele pentru reviewer;
   - chestionarul de clasificare a conținutului: utilizatorii pot comunica între ei (chat în grupuri, cu filtrare, raportare și blocare); vârsta e declarată (16+), fără verificare cu acte (secțiunea 1);
   - publicul țintă: 16+;
   - **Data safety**, cu răspunsurile propuse în secțiunea 10;
   - linkul Politicii de confidențialitate și linkul paginii de ștergere a contului (secțiunea 5);
-  - accesul pentru recenzori: un cont de test confirmat, cu instrucțiuni.
+  - accesul pentru recenzori: un cont de test confirmat, cu instrucțiuni (notele din `design/magazine/en.md`).
+- [ ] **Tu:** **contul de test pentru recenzori** (Google și Apple), pe serverul de producție. Notele din `design/magazine/` promit trei lucruri:
+  - contul e confirmat și are un plan salvat (cu acordul pentru datele de sănătate);
+  - e membru al unui grup de test „Forma Review”, cu câteva mesaje;
+  - emailul și parola sunt în câmpurile „Sign-in information” / „App access”.
+
+  Grupul se creează din panou, ca orice grup. Dacă schimbi numele grupului, schimbă-l și în note.
 - [ ] **Tu:** **testarea internă** în Play Console înainte de producție, cu un AAB din `flutter build appbundle --dart-define-from-file=env/prod.json`.
 
 ## 8. iOS fără Mac (Apple Developer, Codemagic, TestFlight)
