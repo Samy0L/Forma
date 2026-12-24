@@ -1805,6 +1805,84 @@ Regulile stratului:
 - **Testul:** Autentificarea intră în auditul de accesibilitate. Excepția pentru pastilele din `Wrap` a fost scoasă.
 - **Zilele din „Zile” pe 320 px:** așteaptă designul tău (TODO).
 
+## Plan pas 10 (lucru autonom, noaptea de 25.12.2026): pregătirea tehnică pentru lansare
+
+Ramura `etapa-10`, din `main` (`v0.9.0`). Reguli: nimic pe `main`, pe forma-dev, în consolă sau în Google Cloud; fără conturi și fără chei noi. Câte un commit pe sub-pas, push pe `origin/etapa-10`. Ce nu pot hotărî singur notez aici, cu varianta mea recomandată, și merg mai departe.
+
+**10A. Secretele în istoricul git.**
+- Caut în toate commit-urile, pe toate ramurile, cu `git log -p --all` și expresii regulate:
+  - cheile Supabase (`sb_secret_`, `service_role`, JWT-uri `eyJ…`);
+  - cheile private (`-----BEGIN`), cheile Google (`AIza`, conturile de serviciu), AWS (`AKIA`);
+  - tokenurile GitHub, Sentry și PostHog (personal API key `phx_`);
+  - parolele scrise în cod (`password=`) și URL-urile `postgresql://` cu parolă.
+- Caut fișierele comise vreodată: `.env*`, `env/*.json` (în afară de `example.json`), `*.jks`, `*.keystore`, `key.properties`, `*.p8`, `*.p12`, `google-services.json`, `GoogleService-Info.plist`, credențialele gcloud.
+- **Fără unelte noi** (gitleaks ar fi un binar descărcat): doar git și grep.
+- Dacă găsesc ceva, nu rescriu istoricul și nu fac force push. Îți spun ce și unde.
+- Ce e public prin natura lui (cheia publishable / anon, cheia de proiect PostHog `phc_`, DSN-ul Sentry) nu e secret, dar îl notez dacă apare în git.
+
+**10B. Build-ul de release Android.**
+- Rulez `flutter build appbundle --release`, cu semnarea de debug din `build.gradle.kts`, doar pentru verificare. Verific:
+  - **R8:** Flutter pornește micșorarea codului și a resurselor în release. Regulile pluginurilor vin în AAR-urile lor (`consumer-rules`). Adaug `proguard-rules.pro` doar dacă R8 cere ceva (avertismente „Missing class”) sau dacă aplicația pică pe build-ul de release.
+  - **Obfuscarea:** cu `--obfuscate --split-debug-info=build/symbols`. Simbolurile rămân doar local (sunt deja ignorate în `.gitignore`), pentru încărcarea ulterioară în Sentry. Notez comanda în LANSARE.md. Încărcarea o face pluginul `sentry_dart_plugin` sau CLI-ul Sentry, cu tokenul tău, deci nu acum.
+  - **Backup-ul:** `allowBackup` rămâne pornit, pentru plan și istoric. Regulile există din pașii 6 și 15; le verific față de căile reale de pe telefon:
+    - pozele criptate (`files/photos/`);
+    - cheia din secure storage (`shared_prefs/FlutterSecureStorage.xml`);
+    - id-urile Sentry și PostHog, plus `telemetry_state.json`.
+
+    Verific și ce ar mai trebui exclus: coada PostHog, sesiunea Supabase.
+  - **Doar HTTPS:** `network_security_config.xml` cu `cleartextTrafficPermitted="false"`. În debug păstrez excepția pentru serverul local (`10.0.2.2`, `127.0.0.1`), printr-un fișier separat în `src/debug`.
+  - **Mărimea AAB-ului:** notez dimensiunea și ce ocupă cel mai mult (`--analyze-size`, pe arm64).
+  - **Manifestul final:** îl citesc din build și îl compar cu lista de permisiuni (10E).
+- **Testele de flux pe profile:** testele de flux sunt teste de widget (`test/features/...flow`); rulează pe mașina locală, nu pe un build. Pe build-ul de profile, pe emulatorul local, le rulez cu `flutter drive --profile`, prin `integration_test`, fără server (fără env).
+  - `integration_test` vine cu Flutter SDK, ca `flutter_test`, deci nu e un pachet nou de pe pub.dev. Adaug un `integration_test/` care rulează aceleași fluxuri principale: chestionar → plan → antrenament ghidat → sumar.
+  - Dacă emulatorul nu pornește sau `flutter drive` nu merge pe Windows, notez și merg mai departe.
+
+**10C. iOS fără Mac.**
+- **`ios/Runner/PrivacyInfo.xcprivacy`**, inclus în ținta Runner prin `project.pbxproj`, scris de mână:
+  - API-urile cu motiv cerute de Apple: UserDefaults, data fișierelor, timpul de la pornire, spațiul de pe disc. Le declar pe cele folosite de codul nostru sau de pluginuri care nu au manifest propriu; verific fiecare plugin din pub cache.
+  - Datele colectate, aliniate cu răspunsurile din LANSARE.md §10 (App Privacy): email, id de utilizator, conținutul scris de utilizator, zona aproximativă, rapoartele de erori și interacțiunea cu aplicația (doar cu acord), fără tracking.
+- **Textele permisiunilor în ro și en:** `ro.lproj/InfoPlist.strings` și `en.lproj/InfoPlist.strings`, cu `PBXVariantGroup` în proiect și `ro` în `knownRegions`. `Info.plist` păstrează textele în română ca rezervă.
+- **Podfile pentru permission_handler:**
+  - Flutter 3.50 folosește implicit Swift Package Manager. permission_handler 9.7 își ia acolo permisiunile din cheile `NS…UsageDescription` din `Info.plist`, deci nu mai e nevoie de nimic.
+  - Scriu totuși `ios/Podfile` (șablonul Flutter, cu `platform :ios` la versiunea minimă cerută de pluginuri). Are macro-urile `PERMISSION_CAMERA`, `PERMISSION_LOCATION_WHENINUSE` și `PERMISSION_NOTIFICATIONS`, pentru cazul în care build-ul trece pe CocoaPods (un plugin fără Swift Package Manager).
+- **Restul de „pe Mac” care se poate scrie ca fișier:**
+  - **Folderul pozelor exclus din backup-ul iCloud:** un apel mic în `AppDelegate.swift`, la pornire, cu `isExcludedFromBackup` pe `Application Support/photos`.
+  - **`ITSAppUsesNonExemptEncryption` = false** în `Info.plist`. Folosim doar HTTPS și AES pentru fișiere locale, deci intrăm la excepție. Tu confirmi la prima trimitere.
+  - **Orientarea:** aplicația e gândită doar pentru portret (pe Android, `MainActivity` nu blochează). Verific ce face codul Dart.
+  - **`codemagic.yaml`:** recomand să-l scriu în pasul cu Codemagic, după ce există contul și grupurile de variabile, ca numele să se potrivească. Nu-l scriu acum.
+- **Ce se poate verifica doar pe Mac sau pe Codemagic** rămâne în LANSARE.md §8:
+  - că build-ul trece;
+  - că raportul de confidențialitate generat de Xcode conține manifestele;
+  - că dialogurile de permisiuni apar în ambele limbi.
+
+**10D. Dependențele.**
+- `flutter pub outdated`, apoi vulnerabilitățile cunoscute:
+  - pentru pub, întreb baza publică osv.dev, cu numele și versiunile pachetelor din `pubspec.lock` (fără alte date);
+  - pentru npm (CLI-ul Supabase), rulez `npm audit`.
+- Actualizez doar versiunile patch și minor compatibile, cu toate testele trecute. Versiunile majore le listez în raport, cu recomandarea mea, fără să le schimb.
+
+**10E. Permisiunile.**
+- Lista finală, în LANSARE.md: Android din manifestul unit al build-ului de release, iOS din `Info.plist`. Fiecare are motivul și ecranul care o cere. Scot ce nu folosim (dacă un plugin aduce o permisiune nefolosită, `tools:node="remove"`).
+
+**10F. Textele pentru magazine, în ro și en**, în `design/magazine/`:
+- numele;
+- descrierea scurtă (Play, 80 de caractere) și subtitlul (App Store, 30);
+- descrierea lungă;
+- cuvintele cheie (App Store, 100 de caractere);
+- notele pentru reviewer: contul de test, ce e Comunitatea, cum se moderează, unde e ștergerea contului.
+
+Fără promisiuni medicale și fără „rezultate garantate”. Pentru conținut, din DESIGN.md și din aplicație.
+
+**10G. Engleza.** Trec prin `app_en.arb` (și textele en din catalog, dacă au aceeași problemă). Repar ce sună tradus din română, fără să schimb cheile ARB sau sensul. Mai verific:
+- textele lungi, prin testele de încadrare (en, 320 px);
+- textele legale, pe care nu le ating (au versiune și le hotărăști tu).
+
+**La final:** analyze, toate testele, AAB-ul de release, raportul.
+
+**Hotărâri pe care nu le iau singur** (cu varianta recomandată; le completez pe parcurs):
+- **Id-ul aplicației** (`ro.numeletau.forma`, pe ambele platforme): rămâne până îl alegi tu (LANSARE.md §1). Recomand să-l alegi înainte de prima încărcare în Play Console, pentru că nu se mai poate schimba.
+- **`codemagic.yaml`:** în pasul cu Codemagic (vezi 10C).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
