@@ -1883,6 +1883,20 @@ Fără promisiuni medicale și fără „rezultate garantate”. Pentru conținu
 - **Id-ul aplicației** (`ro.numeletau.forma`, pe ambele platforme): rămâne până îl alegi tu (LANSARE.md §1). Recomand să-l alegi înainte de prima încărcare în Play Console, pentru că nu se mai poate schimba.
 - **`codemagic.yaml`:** în pasul cu Codemagic (vezi 10C).
 
+### Decizii 10A: secretele în istoricul git (curat)
+
+Am scanat 154 de commit-uri, pe toate ramurile: numele fișierelor comise vreodată și fiecare linie adăugată.
+- **Fișiere:** singurul fișier din `env/` comis vreodată e `env/example.json`, cu valori goale în toate cele trei versiuni. Nu apar `.env`, keystore-uri, `key.properties`, `.p8` / `.p12`, `google-services.json` sau chei de cont de serviciu. `env/dev.json`, `android/local.properties` și `android/key.properties` sunt ignorate de git.
+- **Conținut:** fără chei Supabase (`sb_secret_`, JWT-uri, adresele reale `<ref>.supabase.co`), fără chei private reale, chei Google / AWS, tokenuri GitHub, chei PostHog personale sau tokenuri Sentry. Fără URL-uri Postgres cu parolă.
+- **Potriviri false, verificate una câte una:**
+  - `phc_abcd…` / `phx_abcd…` și DSN-ul `0123…@o4508000000000000` din testele telemetriei;
+  - PEM-urile „fals” / „AAAA” și cheia generată în testele funcției `recognize-equipment`;
+  - domeniile-exemplu `abcdefgh.supabase.co` și `x.supabase.co`;
+  - cheia TOTP de exemplu `JBSWY3DPEHPK3PXP`;
+  - `forma-dev.supabase.co` în testul codului QR (numele proiectului, nu o cheie).
+- **`supabase/config.jsonc`:** doar `env(...)`, fără valori. Scripturile e2e iau cheile locale din `supabase status`, la rulare.
+- **Pentru data viitoare:** `tool/secrets_scan.sh` face aceeași căutare și ascunde valorile în rezultat. L-am trecut în LANSARE.md §11.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
