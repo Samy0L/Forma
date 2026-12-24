@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Doar HTTPS, cu certificatele sistemului (fără certificatele adăugate de utilizator).
+     Se aplică rețelei din codul nativ: clipurile exercițiilor (video_player), Sentry, PostHog.
+     Cererile din Dart (Supabase) nu trec pe aici; acolo, BackendSetup refuză `http://`
+     în afara build-ului de debug. În debug, src/debug/res/xml/ are excepția pentru serverul local. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

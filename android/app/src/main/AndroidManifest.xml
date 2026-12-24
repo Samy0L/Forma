@@ -29,6 +29,9 @@
     <!-- Serverul (conturi, Comunitate, catalog). Flutter o pune implicit doar în debug;
          fără ea, versiunea release nu ar putea ajunge la server. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Adusă de ExoPlayer (clipurile exercițiilor), folosită doar cu setWakeMode, pe care
+         video_player nu-l apelează. Ecranul rămâne aprins prin wakelock_plus, fără permisiune. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" tools:node="remove" />
     <!-- Antrenamentele în calendarul telefonului („Forma · Antrenament”), cerute doar când
          utilizatorul pornește sincronizarea. Scrierea mută și șterge doar evenimentele Forma;
          citirea dă doar orele ocupate (fără titluri), dacă e pornit „Sugerează zile libere”. -->
@@ -40,6 +43,8 @@
         android:icon="@mipmap/ic_launcher"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="false"
         tools:targetApi="31">
         <!-- PostHog (statistici anonime) pornește doar din aplicație, după acord (pasul 15). -->
         <meta-data

@@ -241,6 +241,19 @@ Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Et
   - o păstrezi în afara repo-ului, cu o copie de rezervă;
   - cheia finală o păstrează Google Play App Signing.
 - [ ] **Eu:** **build-ul de lansare semnat** cu această cheie. Acum `release` folosește cheia de debug. Datele vin din `android/key.properties`, ignorat de git, pe care îl completezi tu.
+- [x] **Eu (Etapa 10B): build-ul de release verificat**, deocamdată semnat cu cheia de debug:
+  - comanda: `flutter build appbundle --release --obfuscate --split-debug-info=build/symbols` (la lansare, plus `--dart-define-from-file=env/prod.json`);
+  - **R8** (minify + shrink) rulează cu regulile aduse de pluginuri, fără clase lipsă. Fișierul de corespondență e în `build/app/outputs/mapping/release/mapping.txt`;
+  - **obfuscarea Dart:** simbolurile rămân local în `build/symbols/` (ignorat de git). Fără ele, erorile din Sentry arată nume ascunse. Codul nu depinde nicăieri de numele claselor (`runtimeType`), deci obfuscarea nu schimbă comportamentul;
+  - **AAB-ul are ~66 MB,** dar cea mai mare parte (simbolurile de depanare ~32 MB, mapping ~5 MB) rămâne la Google Play și nu ajunge pe telefoane. Descărcarea estimată pe un telefon arm64 e de ~13–14 MB;
+  - **rețeaua:** `network_security_config.xml` permite doar HTTPS în release; build-ul de debug permite HTTP doar către emulator / localhost, pentru Supabase local. Partea de Dart refuza deja `http` în afara debug (`BackendSetup`, `TelemetrySetup`);
+  - **backup-ul Android** (cloud și transfer pe telefon nou) exclude: pozele criptate, cheile din secure storage, id-urile de telemetrie (PostHog, Sentry, `telemetry_state.json`), preferințele notificărilor și, nou, `calendar.json` (id-urile evenimentelor din calendar sunt locale telefonului; după restaurare, sincronizarea ar putea muta sau șterge evenimente străine);
+  - **testele de flux pe telefon** (build de profile): `flutter drive --profile -d <telefon> --driver=test_driver/integration_test.dart --target=integration_test/flows_test.dart`. Refolosesc testele din `test/features/` (chestionarul, Etapa 4, Etapa 5).
+- [ ] **Tu (la lansare): simbolurile în Sentry**, cu tokenul tău, după fiecare build trimis în magazin (eu nu am și nu cer tokenul):
+  - `sentry-cli debug-files upload --org <org> --project <proiect> build/symbols`;
+  - `sentry-cli upload-proguard --org <org> --project <proiect> build/app/outputs/mapping/release/mapping.txt`.
+
+  Păstrează `build/symbols/` și `mapping.txt` pentru fiecare versiune publicată: fără ele, erorile acelei versiuni nu mai pot fi citite.
 - [ ] **Tu:** **contul de dezvoltator Google Play** și aplicația în Play Console:
   - fișa magazinului, în română și engleză, cu capturile de ecran. Textele sunt în `design/magazine/ro.md` și `en.md` (Etapa 10F): numele, descrierile, cuvintele cheie, notele pentru reviewer;
   - chestionarul de clasificare a conținutului: utilizatorii pot comunica între ei (chat în grupuri, cu filtrare, raportare și blocare); vârsta e declarată (16+), fără verificare cu acte (secțiunea 1);
@@ -254,7 +267,7 @@ Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Et
   - emailul și parola sunt în câmpurile „Sign-in information” / „App access”.
 
   Grupul se creează din panou, ca orice grup. Dacă schimbi numele grupului, schimbă-l și în note.
-- [ ] **Tu:** **testarea internă** în Play Console înainte de producție, cu un AAB din `flutter build appbundle --dart-define-from-file=env/prod.json`.
+- [ ] **Tu:** **testarea internă** în Play Console înainte de producție, cu un AAB din `flutter build appbundle --release --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env/prod.json`.
 
 ## 8. iOS fără Mac (Apple Developer, Codemagic, TestFlight)
 

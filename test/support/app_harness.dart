@@ -152,13 +152,19 @@ class FakePhotoAuthenticator implements PhotoAuthenticator {
   }
 }
 
+/// Adevărat când testele rulează pe telefon (`integration_test/`), nu cu `flutter test`.
+/// Pe telefon, cât timp aplicația e „paused”, nu se desenează cadre: `tester.pump()` ar aștepta mereu.
+final bool onDevice = !Platform.environment.containsKey('FLUTTER_TEST');
+
 /// Încarcă Archivo și Inter Tight, ca măsurătorile textului să fie cele reale
 /// (fontul implicit din teste are toate literele pătrate și mult mai late).
+/// Pe telefon (`integration_test/`) fonturile sunt deja în aplicație, iar fișierele nu există.
 Future<void> loadAppFonts() async {
   for (final (family, file) in [
     ('Archivo', 'assets/fonts/Archivo-Variable.ttf'),
     ('InterTight', 'assets/fonts/InterTight-Variable.ttf'),
   ]) {
+    if (!File(file).existsSync()) continue;
     final bytes = File(file).readAsBytesSync();
     final loader = FontLoader(family)..addFont(Future.value(ByteData.sublistView(bytes)));
     await loader.load();

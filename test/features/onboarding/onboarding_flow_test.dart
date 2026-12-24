@@ -275,7 +275,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(services.camera.isOpen, isTrue);
       expect(find.bySemanticsLabel('Fotografiază'), findsOneWidget);
-    });
+    }, skip: onDevice); // pe telefon nu există cadre cât timp aplicația e „paused”
 
     testWidgets('fără cameră se pot adăuga aparatele manual', (tester) async {
       await pumpForma(tester, route: AppRoutes.scan, services: TestServices(camera: UnavailableCamera()));

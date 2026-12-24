@@ -1935,6 +1935,24 @@ Am scanat 154 de commit-uri, pe toate ramurile: numele fișierelor comise vreoda
 
   Ele promit un cont de test pregătit, membru al grupului „Forma Review”. L-am trecut la tine, în LANSARE.md §7.
 
+### Decizii 10B: build-ul de release Android
+
+- **Build-ul de release** (`flutter build appbundle --release --obfuscate --split-debug-info=build/symbols`, semnat cu cheia de debug, doar pentru verificare) trece:
+  - **R8** micșorează și ascunde codul Java/Kotlin cu regulile aduse de pluginuri. Nu lipsește nicio clasă, iar `mapping.txt` se generează;
+  - **simbolurile Dart** rămân local, în `build/symbols/`. Încărcarea în Sentry o faci tu, cu tokenul tău (LANSARE §7). În cod nu există `runtimeType` sau comparații pe numele claselor, care s-ar strica la obfuscare;
+  - **mărimea:** AAB-ul are 66 MB, din care ~37 MB sunt simbolurile de depanare și mapping-ul, care rămân la Google Play. Pe un telefon arm64 se descarcă ~13–14 MB.
+- **`network_security_config`:**
+  - release: doar HTTPS, doar certificatele sistemului, plus `usesCleartextTraffic="false"`;
+  - debug: în plus, HTTP către `10.0.2.2` / `127.0.0.1` / `localhost`, pentru Supabase local pe emulator.
+
+  Cererile din Dart nu țin cont de configul Android, dar codul refuza deja `http` în afara debug. Configul acoperă partea nativă (playerul video, Sentry, PostHog).
+- **Backup-ul:** `allowBackup` rămâne pornit, pentru că planul și istoricul merită restaurate pe un telefon nou. Regulile existente excludeau deja pozele, secure storage, preferințele și id-urile de telemetrie. Am găsit și închis o problemă: `data/calendar.json` intra în backup. Pe Android, id-urile evenimentelor sunt numere de rând locale, deci pe alt telefon ar fi putut indica evenimente străine, pe care sincronizarea le-ar fi mutat sau șters. Acum e exclus din ambele reguli (Android ≤ 11 și 12+). După restaurare, sincronizarea calendarului pornește de la zero. Pe iOS id-urile EventKit sunt unice, deci riscul e mic; n-am schimbat nimic acolo.
+- **`WAKE_LOCK` scos din manifest** (`tools:node="remove"`). O aduce ExoPlayer, dar `video_player` nu cere niciodată să țină telefonul treaz. Ecranul rămâne aprins în antrenament prin `wakelock_plus`, care folosește un flag al ferestrei, fără permisiune.
+- **Testele de flux pe telefon:** `integration_test/flows_test.dart` refolosește testele din `test/features/` (chestionarul, Etapa 4, Etapa 5), fără copii. Au intrat `integration_test` și `flutter_driver`, ca `dev_dependencies` din SDK-ul Flutter, deci nu sunt pachete noi de pe pub. Pe build-ul de profile, pe emulator (API 37), **toate trec; unul e sărit pe telefon.** Pe drum am reparat două lucruri, ambele din teste, nu din aplicație:
+  - binding-ul de integrare nu înregistrează tastatura simulată, așa că `enterText` nu scria nimic și picau cele 4 fluxuri cu formulare. Acum o înregistrăm în `flows_test.dart`;
+  - testul „după refuz trimite în Setări” trimite aplicația în „paused”. Pe telefon nu se mai desenează cadre în starea asta, iar `tester.pump()` aștepta la nesfârșit. Testul e sărit doar pe telefon (`onDevice`); cu `flutter test` rulează ca înainte;
+  - `loadAppFonts` sare peste fișierele de font care nu există pe telefon, unde fonturile sunt deja în aplicație.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

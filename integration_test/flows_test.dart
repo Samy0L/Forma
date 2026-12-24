@@ -1,0 +1,22 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+
+import '../test/features/onboarding/onboarding_flow_test.dart' as onboarding;
+import '../test/features/stage4_flow_test.dart' as stage4;
+import '../test/features/stage5_flow_test.dart' as stage5;
+
+/// Testele de flux din `test/`, rulate pe telefon sau emulator (Etapa 10B), ca să prindă ce nu se
+/// vede pe mașina de test: codul compilat AOT (profile / release), fonturile din aplicație,
+/// motorul grafic al telefonului. Serviciile rămân cele false din teste (fără server, fără cameră).
+///
+/// `flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/flows_test.dart`
+void main() {
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  // Pe telefon, `enterText` scrie în câmpuri doar cu tastatura simulată înregistrată; binding-ul de
+  // integrare n-o înregistrează (`registerTestTextInput` e fals), ca să lase tastatura reală.
+  setUp(binding.testTextInput.register);
+  tearDown(binding.testTextInput.unregister);
+  group('chestionarul', onboarding.main);
+  group('Etapa 4', stage4.main);
+  group('Etapa 5', stage5.main);
+}
