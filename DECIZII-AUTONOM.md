@@ -1985,6 +1985,26 @@ Am scanat 154 de commit-uri, pe toate ramurile: numele fișierelor comise vreoda
   Schimbate în `Info.plist`, `ro.lproj` și `en.lproj`.
 - **`NSPhotoLibraryUsageDescription` rămâne,** deși selectorul sistemului (PHPicker) nu cere acces la galerie: `image_picker` îl cere în documentație, iar fără el unele căi vechi din plugin ar opri aplicația.
 
+### Decizii 10G: engleza
+
+- **Am citit toate cele 1763 de texte din `app_en.arb`,** cu originalul în română alături unde sensul nu era clar. Am schimbat 26 de valori și nicio cheie. Textele legale (Termenii, Politica) nu sunt în ARB și nu le-am atins.
+- **Ortografia americană, peste tot la fel.** Aplicația scria deja „recognize” în majoritatea textelor, dar câteva aveau forma britanică: „recognise”, „analysed”, „Licence”, „grey”. Acum toate sunt americane.
+- **Ce suna tradus, cu exemple:**
+  - „Permanently in plan” → „Permanently in the plan”;
+  - „In 4 weeks you compare them with new ones. Progress shows better than on the scale.” → „In 4 weeks, compare them with new ones. Progress shows up better in photos than on the scale.”;
+  - „I add 2.5 kg” → „the weight goes up by 2.5 kg” (Forma nu vorbește la persoana întâi în plan);
+  - „We left out exercises for your {areas}” → „We've left out exercises that load your {areas}”;
+  - „Squat to a chair” → „Chair squat”;
+  - „Worked muscles” → „Muscles worked”;
+  - „Looping mannequin” → „Looping figure” (celelalte descrieri spun „figure” / „silhouette”);
+  - „marching on the spot” → „marching in place”;
+  - „Tick Terms and privacy” → „Check Terms and privacy”;
+  - „applies for every member” → „applies to every member”;
+  - „changed upwards” → „changed to an older one”;
+  - „until Sunday” → „through Sunday” (duminica e inclusă, ca în română).
+- **Ce n-am schimbat:** formulările scurte și directe, care sunt alese ca în design („Got it”, „Not now”), și textele de 2–3 cuvinte care nu sună nefiresc. Câteva texte noi sunt puțin mai lungi. Testele de așezare în engleză, la 320 px și cu textul mărit, trec cu ele.
+- **Textele de permisiuni iOS în engleză:** schimbate la 10E, cu aceeași grijă.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
