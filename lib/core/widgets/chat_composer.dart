@@ -1,5 +1,8 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show cupertinoTextSelectionHandleControls;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show materialTextSelectionHandleControls;
 
 import '../theme/theme.dart';
 import 'icon_button.dart';
@@ -11,6 +14,8 @@ import 'pressable.dart';
 ///
 /// Câmpul e construit pe `EditableText` (fără Material): 44 de înălțime, crește până la
 /// [maxLines] rânduri; meniul copiere / lipire e cel al sistemului pe iOS, al nostru în rest.
+/// Mânerele de selecție sunt ale sistemului (iOS / Android), în culoarea `ink` din tema
+/// aplicației: excepție aprobată de la regula fără stiluri implicite (Etapa 9).
 class ChatComposer extends StatefulWidget {
   const ChatComposer({
     super.key,
@@ -61,6 +66,31 @@ class _ChatComposerState extends State<ChatComposer> implements TextSelectionGes
   FocusNode? _ownFocus;
 
   FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode());
+
+  /// Mânerele se văd după o atingere (nu după tastatură), ca la câmpul standard din Flutter.
+  bool _showHandles = false;
+
+  static TextSelectionControls get _handleControls => defaultTargetPlatform == TargetPlatform.iOS
+      ? cupertinoTextSelectionHandleControls
+      : materialTextSelectionHandleControls;
+
+  bool _shouldShowHandles(SelectionChangedCause? cause) {
+    if (!_gestures.shouldShowSelectionToolbar || !_gestures.shouldShowSelectionHandles) return false;
+    if (cause == SelectionChangedCause.keyboard) return false;
+    if (cause == SelectionChangedCause.longPress || cause == SelectionChangedCause.stylusHandwriting) return true;
+    return widget.controller.text.isNotEmpty;
+  }
+
+  void _selectionChanged(TextSelection selection, SelectionChangedCause? cause) {
+    final show = _shouldShowHandles(cause);
+    if (show != _showHandles) setState(() => _showHandles = show);
+    if (cause == SelectionChangedCause.longPress) editableTextKey.currentState?.bringIntoView(selection.extent);
+  }
+
+  /// O atingere pe mânerul cursorului deschide sau închide meniul, ca în sistem.
+  void _handleTapped() {
+    if (widget.controller.selection.isCollapsed) editableTextKey.currentState?.toggleToolbar();
+  }
 
   @override
   void initState() {
@@ -138,7 +168,10 @@ class _ChatComposerState extends State<ChatComposer> implements TextSelectionGes
                           cursorColor: p.text,
                           backgroundCursorColor: p.text3,
                           selectionColor: AppColors.volt,
-                          selectionControls: emptyTextSelectionControls,
+                          selectionControls: _handleControls,
+                          showSelectionHandles: _showHandles,
+                          onSelectionChanged: _selectionChanged,
+                          onSelectionHandleTapped: _handleTapped,
                           keyboardType: TextInputType.multiline,
                           textInputAction: TextInputAction.newline,
                           textCapitalization: TextCapitalization.sentences,
@@ -207,29 +240,39 @@ class ChatContextMenu extends StatelessWidget {
     ];
     if (buttons.isEmpty) return const SizedBox.shrink();
     const gap = 8.0;
-    return CustomSingleChildLayout(
-      delegate: TextSelectionToolbarLayoutDelegate(
-        anchorAbove: anchors.primaryAnchor - const Offset(0, gap),
-        anchorBelow: (anchors.secondaryAnchor ?? anchors.primaryAnchor) + const Offset(0, gap),
-      ),
-      child: Container(
-        decoration: BoxDecoration(color: AppColors.ink, borderRadius: AppRadii.circular(AppRadii.control)),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final (label, onPressed) in buttons)
-              Pressable(
-                onTap: onPressed,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
-                  child: Center(
-                    widthFactor: 1,
-                    child: Text(label, style: AppTypography.label.withColor(AppColors.onDark)),
+    // La 8 px de marginile ecranului; dacă butoanele nu încap (ecrane înguste, texte mari),
+    // pastila se derulează pe orizontală.
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: gap),
+      child: CustomSingleChildLayout(
+        delegate: TextSelectionToolbarLayoutDelegate(
+          anchorAbove: anchors.primaryAnchor - const Offset(gap, gap),
+          anchorBelow: (anchors.secondaryAnchor ?? anchors.primaryAnchor) + const Offset(-gap, gap),
+        ),
+        child: Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(color: AppColors.ink, borderRadius: AppRadii.circular(AppRadii.control)),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (label, onPressed) in buttons)
+                  Pressable(
+                    onTap: onPressed,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12),
+                      child: Center(
+                        widthFactor: 1,
+                        heightFactor: 1,
+                        child: Text(label, style: AppTypography.label.withColor(AppColors.onDark)),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-          ],
+              ],
+            ),
+          ),
         ),
       ),
     );

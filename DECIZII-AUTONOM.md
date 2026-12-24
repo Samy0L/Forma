@@ -1779,6 +1779,25 @@ Regulile stratului:
   - că același link dă același cod;
   - că ecranul arată codul linkului.
 
+### Decizii 9.4: mânerele de selecție în câmpul de mesaj
+
+- **Mânerele:** `cupertinoTextSelectionHandleControls` pe iOS și `materialTextSelectionHandleControls` în rest. Vin din `cupertino_ui` și `material_ui`, deja în proiect. Culoarea e `ink`, din `textSelectionTheme` al temei (o aveam deja). Meniul nu se schimbă: pe iOS e al sistemului, pe Android e al nostru.
+- **Când apar:** ca la câmpul standard din Flutter:
+  - după apăsarea lungă;
+  - după o atingere pe un text care nu e gol;
+  - niciodată după mutarea cursorului de pe tastatură.
+
+  O atingere pe mânerul cursorului deschide sau închide meniul.
+- **Doar câmpul de mesaj** (cum ai hotărât). Câmpurile din formulare (`AppTextField`) rămân fără mânere.
+- **Reparat pe drum:** meniul nostru copiere / lipire de pe Android, folosit de câmpul de mesaj și de `AppTextField`.
+  - **Problema:** `Center`-ul din butoane nu avea `heightFactor`, așa că pastila se întindea pe toată înălțimea și apărea sub câmp, în afara ecranului. Pe 320 px, butoanele mai depășeau și lățimea cu 12 px.
+  - **Acum:** pastila are 44 și stă la 8 px de marginile ecranului. Dacă butoanele nu încap, se derulează pe orizontală.
+  - **Verificat:** pe capturi, pe 390 și 320 px, cu Android și iOS.
+- **Teste** (`test/core/chat_composer_test.dart`):
+  - apăsarea lungă arată mânerele potrivite platformei, în `ink`;
+  - tastatura nu le arată;
+  - meniul are 44, încape între margini pe 320 px și stă deasupra rândului.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
