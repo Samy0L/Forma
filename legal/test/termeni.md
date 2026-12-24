@@ -4,7 +4,7 @@
 
 > Acest document e un **înlocuitor pentru teste**. Nu e un text juridic, nu a fost verificat de un jurist și **nu se publică**. Versiunea reală se scrie înainte de lansare (vezi LANSARE.md, secțiunea 3).
 
-1. Forma e o aplicație de antrenament pentru începători. Nu înlocuiește sfatul unui medic sau al unui antrenor.
+1. Forma e o aplicație de antrenament pentru începători. Nu înlocuiește sfatul unui medic sau al unui antrenor. Recunoașterea aparatelor din poze e opțională, cu acord separat și cel mult 30 de scanări pe zi; rezultatul e o sugestie, pe care o confirmi sau o schimbi tu.
 2. Contul e personal. Îți alegi o parolă de cel puțin 8 caractere și n-o dai altcuiva.
 3. În Comunitate apari cu avatarul, prenumele și inițiala numelui. Mesajele trebuie să respecte regulile grupului; cele raportate sunt verificate de moderatori.
 4. Poți șterge contul oricând din Profil.

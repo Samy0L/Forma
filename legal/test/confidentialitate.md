@@ -21,3 +21,14 @@ Doar cu acord: statistici despre folosirea aplicației, găzduite în UE. Oprite
 ## Noutăți prin notificări {#noutati}
 
 Doar cu acord: funcții noi și provocări din comunitate. Oprite implicit.
+
+## Recunoașterea aparatelor {#recunoasterea-aparatelor}
+
+Opțională, doar cu cont și doar cu acordul separat „Recunoaștere aparate în cloud”, cerut la prima scanare. Fără acord, alegi aparatul din listă; alegerea merge și fără internet.
+
+- **Ce pleacă:** poza aparatului, micșorată pe telefon la cel mult 1024 px, ca JPEG fără EXIF (fără locație, dată sau modelul telefonului), și dacă scanezi la sală sau acasă. Nu pleacă numele, emailul sau locația ta. Serverul verifică încă o dată poza și refuză una cu metadate.
+- **Unde:** la Google Vertex AI (Google Cloud), în regiunea UE, ca împuternicit. Poza trece prin serverul Forma din UE (Supabase, Frankfurt) doar cât durează recunoașterea.
+- **Ce păstrăm:** poza nu se păstrează la noi: nu se salvează pe server, nu apare în jurnale sau în erori. Păstrăm doar numărul de scanări pe zi (azi și ieri), pentru limita de 30 de scanări pe zi; apare în „Exportă datele mele” și se șterge odată cu contul.
+- **Cât păstrează Google:** de verificat la Google înainte de lansare (condițiile Vertex AI pentru păstrarea datelor și folosirea lor).
+- **Fotografiază doar aparatul, fără oameni.**
+- Acordul se retrage oricând din Profil › Acordurile tale; după retragere, scanarea trece imediat la alegerea din listă.

@@ -10,8 +10,8 @@ Fiecare punct spune cine îl face:
 - **Împreună**: eu pregătesc, tu verifici și aprobi.
 
 Reguli care rămân valabile și aici:
-- Proiectele și conturile (Supabase, PostHog, Sentry, Google Play, Apple, Codemagic) le creezi tu. Eu nu creez nimic în conturile tale.
-- Cheile secrete nu trec prin mine și nu intră în repo: cheia `service_role`, parola bazei de date, tokenurile, cheia App Store Connect, keystore-ul Android.
+- Proiectele și conturile (Supabase, PostHog, Sentry, Google Cloud, Google Play, Apple, Codemagic) le creezi tu. Eu nu creez nimic în conturile tale.
+- Cheile secrete nu trec prin mine și nu intră în repo: cheia `service_role`, parola bazei de date, tokenurile, cheia contului de serviciu Google Cloud, cheia App Store Connect, keystore-ul Android.
 - Orice schimbare în cloud se face doar cu aprobarea ta, de fiecare dată, cu o rulare de probă (`--dry-run`) înainte.
 
 ## 1. Hotărâri și cerințe înainte de lansare
@@ -119,6 +119,11 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
       - conturile neconfirmate: 7 zile de la ultimul email de confirmare, cu profilul și acordurile lor.
     - **Dreptul de acces.** „Exportă datele mele” din Profil dă un fișier JSON cu datele din cont și de pe telefon. Pozele de progres nu sunt incluse, pentru că stau doar pe telefon (criptate; sincronizarea lor vine abia în Etapa 6).
     - **Ștergerea contului**, din aplicație și de pe pagina web (secțiunea 5).
+    - **Recunoașterea aparatelor** (Etapa 7; textul de test e în `legal/test/confidentialitate.md#recunoasterea-aparatelor`):
+      - **operatorul:** Google Vertex AI (Google Cloud), regiunea UE, ca împuternicit; acordul separat, cerut la prima scanare și retras din Profil;
+      - **ce pleacă:** poza micșorată (≤ 1024 px, JPEG fără EXIF) și „sală” / „acasă”; fără nume, email sau locație;
+      - **ce păstrăm:** poza nu se păstrează la noi (nici în Storage, nici în jurnale); doar numărul de scanări pe zi, azi și ieri, pentru limita de 30;
+      - **ce păstrează Google:** după verificarea de mai jos (secțiunea 4b).
     - **Calendarul:**
       - evenimentele au titlul neutru „Forma · Antrenament”, fără greutăți, exerciții sau accidentări;
       - intervalele ocupate (fără titluri) se citesc doar cu bifa separată și doar pe telefon;
@@ -165,6 +170,30 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
 
   Cheia secretă nu se pune nicăieri: aplicația o refuză.
 - [ ] **Împreună:** **migrarea de curățare** (`20261224110000_retention`). E aplicată pe forma-dev (23.12.2026, după dry-run). În producție intră odată cu celelalte.
+
+## 4b. Recunoașterea aparatelor (Google Cloud, Vertex AI)
+
+Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Etapa 7). Modelul se alege după măsurătoare (`tool/vision_eval/`) și e doar o setare.
+
+- [ ] **Tu:** **contul și proiectul Google Cloud de producție**, separat de proiectul măsurătorii:
+  - facturarea pe contul firmei sau al tău;
+  - API-ul Vertex AI pornit;
+  - accesul la modelul ales, în regiunea **„eu”** (multi-regiunea UE). Funcția refuză orice altă regiune.
+- [ ] **Tu:** **alerta de buget** pe proiect (de exemplu, la 50%, 90% și 100% dintr-o sumă lunară), cu email către tine. Opțional, o cotă de cereri pe minut pentru Vertex AI. Limita din aplicație e de 30 de scanări pe zi și pe cont.
+- [ ] **Tu:** **contul de serviciu** doar pentru funcție, cu un singur rol: **Vertex AI User** (`roles/aiplatform.user`).
+  - Cheia JSON o creezi tu și o pui **doar în secretele funcției** (Supabase › Edge Functions › Secrets, sau `npx supabase secrets set` rulat de tine). Niciodată în repo, în aplicație, în panou sau în chat.
+  - La nevoie o rotești din consola Google (o cheie nouă, apoi o ștergi pe cea veche).
+- [ ] **Tu, cu avocatul:** **condițiile Google pentru date.**
+  - Cât păstrează Google pozele trimise la Vertex AI (cache, jurnalele pentru abuz) și dacă le folosește la antrenarea modelelor. Acolo unde se poate, păstrarea zero.
+  - Cloud Data Processing Addendum acceptat în contul Google Cloud.
+  - Rezultatul intră în Politică (secțiunea 3) și în formularele magazinelor (secțiunea 10).
+- [ ] **Împreună:** **migrările** `20261226100000_equipment_recognition_consent` și `20261226110000_equipment_recognition_usage`: întâi pe forma-dev, apoi în producție, cu dry-run și aprobarea ta (secțiunea 4). A doua programează jobul zilnic `forma-recognition-usage`.
+- [ ] **Împreună:** **documentul nou în `legal_documents`** (`equipment_recognition`, secțiunea din Politică), pe forma-dev și în producție. Eu pregătesc comanda SQL, tu o rulezi în consolă. Fără el acordul nu se poate salva, iar scanarea rămâne pe alegerea din listă.
+- [ ] **Împreună:** **publicarea funcției**, întâi pe forma-dev, după aprobarea ta:
+  - secretele: `RECOGNITION_MODEL` (după măsurătoare), `RECOGNITION_REGION=eu`, `RECOGNITION_EFFORT`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_SERVICE_ACCOUNT_JSON`;
+  - verificarea JWT pornită (implicit);
+  - funcția nu folosește cheia `service_role`.
+- [ ] **Tu:** **testul pe telefon**, pe forma-dev: prima scanare cere acordul; cu acord, aparatul e recunoscut; „Aleg manual” și retragerea din Profil trec la alegerea din listă; fără internet, alegerea merge.
 
 ## 5. Pagina web pentru ștergerea contului (cerută de Google Play)
 
@@ -318,7 +347,7 @@ Scrise din ce face codul acum. **Tu** le verifici, și cu avocatul, odată cu Po
 ### Google Play: Data safety
 
 - **Se colectează date?** Da.
-- **Se partajează cu terți?** Nu. Supabase, PostHog și Sentry sunt furnizori de servicii (împuterniciți), ceea ce Google nu socotește partajare.
+- **Se partajează cu terți?** Nu. Supabase, PostHog, Sentry și Google Cloud (Vertex AI, pentru recunoașterea aparatelor) sunt furnizori de servicii (împuterniciți), ceea ce Google nu socotește partajare.
 - **Criptate în tranzit?** Da (HTTPS).
 - **Utilizatorii pot cere ștergerea datelor?** Da, din aplicație (Profil › Șterge contul) și de pe pagina web.
 
@@ -336,9 +365,10 @@ Scrise din ce face codul acum. **Tu** le verifici, și cu avocatul, odată cu Po
 | App activity › App interactions | evenimentele din README, fără date personale | opțional, doar cu „Statistici anonime” | statistici |
 | App info and performance › Crash logs, Diagnostics | rapoartele de erori, fără date personale | opțional, doar cu „Statistici anonime” | stabilitatea aplicației |
 | Device or other IDs | id-ul anonim de instalare (PostHog, Sentry), șters la retragerea acordului | opțional, doar cu „Statistici anonime” | statistici, rapoarte de erori |
+| Photos and videos › Photos | poza aparatului, micșorată și fără EXIF, trimisă spre recunoaștere; procesată pe loc („processed ephemerally”), nepăstrată la noi | opțional, doar cu „Recunoaștere aparate în cloud” | recunoașterea aparatelor (de reverificat după condițiile Google, secțiunea 4b) |
 
 **Nu se colectează** (rămân doar pe telefon):
-- pozele de progres și cele din scanarea aparatelor;
+- pozele de progres; cele din scanare, fără acordul „Recunoaștere aparate în cloud”;
 - calendarul;
 - coordonatele;
 - anul nașterii;
@@ -352,6 +382,7 @@ Scrise din ce face codul acum. **Tu** le verifici, și cu avocatul, odată cu Po
   - Location: Coarse Location (doar codul localității, la „Localitatea din apropiere”);
   - Health & Fitness: Health, Fitness (doar cu acordul pentru datele de sănătate);
   - User Content: Other User Content (mesajele din Comunitate);
+  - User Content: Photos or Videos, doar dacă Google păstrează pozele mai mult decât durează cererea (Apple nu socotește colectare o poză procesată doar pe loc). De hotărât după secțiunea 4b.
   - Identifiers: User ID (id-ul contului).
 - **Data Not Linked to You**, doar cu „Statistici anonime”, fără cont asociat și fără profil de persoană, cu scopurile Analytics și App Functionality:
   - Usage Data: Product Interaction;

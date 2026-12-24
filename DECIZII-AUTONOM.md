@@ -1544,6 +1544,12 @@ Pe `etapa-7`. Nimic pe `main`, pe forma-dev, în Google Cloud sau în vreo conso
 - **Testele rulează fără rețea și fără mediu** (`--allow-read` doar pe `supabase/functions`). Pozele de test sunt sintetice (un gradient de 1024×51 px pregătit de `preparePhoto` și o miniatură cu EXIF fals), nu poze reale.
 - **Proba locală** (funcția servită local, cont local, cheie Google falsă care eșuează înainte de orice apel): fără token 401, fără acord 403, EXIF 422 fără numărare, cu acord 502 cu scanarea numărată, a 31-a 429, după retragere 403, după deconectare 401. Jurnalul a avut doar coduri.
 
+### Decizii 7G
+
+- **Termenii de test** primesc o propoziție despre recunoașterea opțională, fără o versiune nouă: pe forma-dev Termenii sunt `test-2`, iar o versiune nouă ar cere SQL în consolă, interzis la noapte. Sunt texte de test; versiunea reală se scrie cu avocatul.
+- **Politica de test** primește secțiunea `#recunoasterea-aparatelor`, la care trimite documentul `equipment_recognition` din `seed.sql` (pe ramura `etapa-7`). Păstrarea la Google e marcată „de verificat”, nu presupusă.
+- **Formularele magazinelor:** la Google Play, pozele din scanare devin „Photos”, opționale și procesate pe loc. La Apple rămân nedeclarate doar dacă Google nu le păstrează după cerere. Ambele sunt de reverificat după condițiile Google (LANSARE.md, 4b).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
