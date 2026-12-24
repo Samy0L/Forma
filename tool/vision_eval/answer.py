@@ -1,8 +1,9 @@
 """Promptul comun, schema răspunsului și validarea lui.
 
-Toate modelele primesc exact același text de sistem și același text lângă poză. Schema e cerută
-fiecărui furnizor (răspuns JSON cu schemă), dar scriptul o verifică oricum: un răspuns care nu
-respectă regulile de mai jos e numărat „invalid”, nu ghicit.
+Toate modelele primesc exact același text de sistem și același text lângă poză, din fișierul comun
+cu funcția `recognize-equipment` (vezi `spec.py`). Schema e cerută fiecărui furnizor (răspuns JSON
+cu schemă), dar scriptul o verifică oricum: un răspuns care nu respectă regulile e numărat
+„invalid”, nu ghicit. Funcția aplică aceleași reguli; amândouă trec cazurile din fișierul comun.
 """
 
 from __future__ import annotations
@@ -12,13 +13,15 @@ import math
 from dataclasses import dataclass, field
 
 from catalog import KINDS, TYPES
+from spec import SPEC
 
 CONFIDENT = 'confident'
 UNSURE = 'unsure'
 NONE = 'none'
 STATUSES = (CONFIDENT, UNSURE, NONE)
+assert list(STATUSES) == SPEC['statuses']
 
-MAX_ALTERNATIVES = 3
+MAX_ALTERNATIVES: int = SPEC['max_alternatives']
 
 SCHEMA: dict = {
     'type': 'object',
@@ -32,29 +35,15 @@ SCHEMA: dict = {
     'additionalProperties': False,
 }
 
-_TYPE_LINES = '\n'.join(f'- {k.wire}: {k.prompt}' for k in KINDS)
+_TYPE_LINES = '\n'.join(SPEC['type_line'].replace('{id}', k.wire).replace('{prompt}', k.prompt) for k in KINDS)
 
-SYSTEM_PROMPT = f"""You identify fitness equipment in a photo taken by a beginner with a phone, so a training app can plan exercises for the equipment they have.
-
-Answer for the ONE main piece of equipment: the one the photo is clearly about (usually centered and largest). Use only these types:
-{_TYPE_LINES}
-
-Rules:
-- "confident": you are sure which type it is. Set "type" to it, "alternatives" to [] and "confidence" between 0.6 and 1.
-- "unsure": the equipment is one of the types above but you cannot tell which of 2 or 3 of them (for example barbell vs ezBar, or flatBench vs adjustableBench). Put those types in "alternatives", most likely first, set "type" to the first one and "confidence" below 0.6.
-- "none": there is no equipment from the list (an empty room, a person only, or equipment the list does not contain). Set "type" to null, "alternatives" to [] and "confidence" to your certainty that nothing from the list is shown.
-- Never invent a type that is not in the list. Do not guess from the room: judge only the equipment you can see.
-
-Reply with the JSON object only."""
+SYSTEM_PROMPT = '\n'.join(SPEC['system_prompt']).replace('{types}', _TYPE_LINES)
 
 
 def user_prompt(profile: str | None) -> str:
     """Textul de lângă poză. Profilul (sală / acasă) e cunoscut în aplicație, deci îl dăm și aici."""
-    if profile == 'sala':
-        return 'Photo taken in a gym. Which equipment is it?'
-    if profile == 'acasa':
-        return 'Photo taken at home. Which equipment is it?'
-    return 'Which equipment is it?'
+    texts = SPEC['user_prompt']
+    return texts[profile] if profile in ('sala', 'acasa') else texts['default']
 
 
 @dataclass(frozen=True)

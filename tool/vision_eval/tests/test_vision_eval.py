@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import re
@@ -29,6 +30,7 @@ import images  # noqa: E402
 import pricing  # noqa: E402
 import report  # noqa: E402
 import run_eval  # noqa: E402
+import spec  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[3]
 
@@ -151,6 +153,40 @@ class AnswerTest(unittest.TestCase):
         for name, text in cases.items():
             with self.subTest(name), self.assertRaises(answer.InvalidAnswer):
                 answer.parse_answer(text)
+
+
+class SharedCasesTest(unittest.TestCase):
+    """Aceleași cazuri le trece și funcția `recognize-equipment` (TypeScript)."""
+
+    def setUp(self):
+        self.cases = json.loads(spec.CASES_FILE.read_text(encoding='utf-8'))
+
+    def test_cazurile_valide(self):
+        for case in self.cases['valid']:
+            with self.subTest(case['name']):
+                a = answer.parse_answer(case['text'])
+                want = case['answer']
+                self.assertEqual(
+                    (a.status, a.type, list(a.alternatives), a.confidence),
+                    (want['status'], want['type'], want['alternatives'], want['confidence']),
+                )
+
+    def test_cazurile_invalide(self):
+        for case in self.cases['invalid']:
+            with self.subTest(case['name']), self.assertRaises(answer.InvalidAnswer):
+                answer.parse_answer(case['text'])
+
+    def test_fisierul_comun_e_sursa_textelor(self):
+        self.assertEqual(spec.SPEC['version'], 1)
+        self.assertEqual([t['id'] for t in spec.SPEC['types']], list(catalog.TYPES))
+        self.assertEqual(answer.MAX_ALTERNATIVES, spec.SPEC['max_alternatives'])
+        self.assertTrue(answer.SYSTEM_PROMPT.startswith(spec.SPEC['system_prompt'][0]))
+        self.assertNotIn('{types}', answer.SYSTEM_PROMPT)
+        self.assertEqual(answer.user_prompt('acasa'), spec.SPEC['user_prompt']['acasa'])
+
+    def test_promptul_compus_e_acelasi_ca_in_functie(self):
+        digest = hashlib.sha256(answer.SYSTEM_PROMPT.encode('utf-8')).hexdigest()
+        self.assertEqual(digest, self.cases['system_prompt_sha256'])
 
 
 class DatasetTest(TempFolder):

@@ -1532,6 +1532,18 @@ Pe `etapa-7`. Nimic pe `main`, pe forma-dev, în Google Cloud sau în vreo conso
 - **Indicația „Fotografiază doar aparatul, fără oameni.”** apare mereu pe ecranul camerei, nu doar cu acord: se aplică și la alegerea manuală, iar poza rămâne pe telefon până la alegere.
 - **Rândul din „Acordurile tale”** apare doar în Profil. La crearea contului nu se cere: acordul se cere la prima scanare, cu contextul lui.
 
+### Decizii 7E (față de plan)
+
+- **Ordinea:** configurarea se verifică înaintea sesiunii, pentru că adresa serverului și cheia publică vin din ea. Fără configurare, răspunsul e același „not_configured” pentru oricine, fără niciun apel.
+- **Acordul în vigoare = ultimul răspuns „da”, indiferent de versiune**, ca la celelalte acorduri. Aplicația nu cere încă din nou un acord când apare o versiune nouă a documentului; notat în TODO ca hotărâre de luat înainte de lansare, pentru toate acordurile.
+- **Poza se verifică înainte de numărare:** o poză refuzată (EXIF, prea mare, nu e JPEG) nu consumă din cele 30. Se numără doar cererile care ajung la model; o eroare a modelului nu dă scanarea înapoi.
+- **Metadatele permise în JPEG:** doar APP0 (JFIF), APP2 (profil de culoare) și APP14 (Adobe). Orice alt APPn și comentariile sunt refuzate oriunde apar; datele după sfârșitul imaginii la fel.
+- **Efortul** e și el o setare (`RECOGNITION_EFFORT`, implicit `low`, ca în măsurătoare).
+- **Contorul în export:** `export_my_data` are cheia nouă `equipment_recognition` (zi și număr), copiată din ultima versiune a funcției, ca la pașii anteriori. Un job zilnic (`forma-recognition-usage`, 04:07 UTC) șterge ce e mai vechi de ieri.
+- **Deno** e în `package.json` (pachetul oficial `deno`, versiune fixă), doar pentru `npm run test:functions` / `lint:functions`. Scriptul lui de după instalare nu a fost aprobat: nu e necesar, binarul vine din pachetul pe platformă.
+- **Testele rulează fără rețea și fără mediu** (`--allow-read` doar pe `supabase/functions`). Pozele de test sunt sintetice (un gradient de 1024×51 px pregătit de `preparePhoto` și o miniatură cu EXIF fals), nu poze reale.
+- **Proba locală** (funcția servită local, cont local, cheie Google falsă care eșuează înainte de orice apel): fără token 401, fără acord 403, EXIF 422 fără numărare, cu acord 502 cu scanarea numărată, a 31-a 429, după retragere 403, după deconectare 401. Jurnalul a avut doar coduri.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

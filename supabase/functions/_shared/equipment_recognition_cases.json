@@ -1,0 +1,199 @@
+{
+  "$comment": "Cazuri comune pentru validarea răspunsului modelului: le trec atât answer.parse_answer (Python, tool/vision_eval), cât și parseModelAnswer (TypeScript, funcția recognize-equipment). „answer” e rezultatul așteptat după validare. „system_prompt_sha256” e amprenta promptului compus (UTF-8): ambele limbaje trebuie să-l compună identic; se actualizează când se schimbă promptul.",
+  "system_prompt_sha256": "2a7c4a74ab0472933fa426664ac841aeed38c327488e37140c1241d11f177265",
+  "valid": [
+    {
+      "name": "sigur",
+      "text": "{\"status\": \"confident\", \"type\": \"romanChair\", \"alternatives\": [], \"confidence\": 0.93}",
+      "answer": {
+        "status": "confident",
+        "type": "romanChair",
+        "alternatives": [],
+        "confidence": 0.93
+      }
+    },
+    {
+      "name": "sigur, încredere întreagă",
+      "text": "{\"status\": \"confident\", \"type\": \"barbell\", \"alternatives\": [], \"confidence\": 1}",
+      "answer": {
+        "status": "confident",
+        "type": "barbell",
+        "alternatives": [],
+        "confidence": 1.0
+      }
+    },
+    {
+      "name": "sigur, încredere sub prag (acceptat; aplicația o ridică la prag)",
+      "text": "{\"status\": \"confident\", \"type\": \"flatBench\", \"alternatives\": [], \"confidence\": 0.4}",
+      "answer": {
+        "status": "confident",
+        "type": "flatBench",
+        "alternatives": [],
+        "confidence": 0.4
+      }
+    },
+    {
+      "name": "nesigur, ia prima variantă când lipsește tipul",
+      "text": "{\"status\": \"unsure\", \"type\": null, \"alternatives\": [\"barbell\", \"ezBar\"], \"confidence\": 0.4}",
+      "answer": {
+        "status": "unsure",
+        "type": "barbell",
+        "alternatives": [
+          "barbell",
+          "ezBar"
+        ],
+        "confidence": 0.4
+      }
+    },
+    {
+      "name": "nesigur cu trei variante",
+      "text": "{\"status\": \"unsure\", \"type\": \"adjustableBench\", \"alternatives\": [\"flatBench\", \"adjustableBench\", \"romanChair\"], \"confidence\": 0.3}",
+      "answer": {
+        "status": "unsure",
+        "type": "adjustableBench",
+        "alternatives": [
+          "flatBench",
+          "adjustableBench",
+          "romanChair"
+        ],
+        "confidence": 0.3
+      }
+    },
+    {
+      "name": "nimic",
+      "text": "{\"status\": \"none\", \"type\": null, \"alternatives\": [], \"confidence\": 0.8}",
+      "answer": {
+        "status": "none",
+        "type": null,
+        "alternatives": [],
+        "confidence": 0.8
+      }
+    },
+    {
+      "name": "JSON între ghilimele de cod",
+      "text": "```json\n{\"status\": \"confident\", \"type\": \"abWheel\", \"alternatives\": [], \"confidence\": 0.9}\n```",
+      "answer": {
+        "status": "confident",
+        "type": "abWheel",
+        "alternatives": [],
+        "confidence": 0.9
+      }
+    },
+    {
+      "name": "spații în jur",
+      "text": "  \n{\"status\": \"none\", \"type\": null, \"alternatives\": [], \"confidence\": 0}\n ",
+      "answer": {
+        "status": "none",
+        "type": null,
+        "alternatives": [],
+        "confidence": 0.0
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "gol",
+      "text": ""
+    },
+    {
+      "name": "doar spații",
+      "text": "   "
+    },
+    {
+      "name": "nu e JSON",
+      "text": "banca romana"
+    },
+    {
+      "name": "listă",
+      "text": "[]"
+    },
+    {
+      "name": "text",
+      "text": "\"barbell\""
+    },
+    {
+      "name": "câmp în plus",
+      "text": "{\"status\": \"none\", \"type\": null, \"alternatives\": [], \"confidence\": 1, \"x\": 1}"
+    },
+    {
+      "name": "câmp lipsă",
+      "text": "{\"status\": \"none\", \"type\": null, \"alternatives\": []}"
+    },
+    {
+      "name": "tip necunoscut",
+      "text": "{\"status\": \"confident\", \"type\": \"treadmill\", \"alternatives\": [], \"confidence\": 0.9}"
+    },
+    {
+      "name": "tip ca număr",
+      "text": "{\"status\": \"confident\", \"type\": 3, \"alternatives\": [], \"confidence\": 0.9}"
+    },
+    {
+      "name": "sigur fără tip",
+      "text": "{\"status\": \"confident\", \"type\": null, \"alternatives\": [], \"confidence\": 0.9}"
+    },
+    {
+      "name": "sigur cu variante",
+      "text": "{\"status\": \"confident\", \"type\": \"barbell\", \"alternatives\": [\"barbell\", \"ezBar\"], \"confidence\": 0.9}"
+    },
+    {
+      "name": "nesigur cu o variantă",
+      "text": "{\"status\": \"unsure\", \"type\": \"barbell\", \"alternatives\": [\"barbell\"], \"confidence\": 0.3}"
+    },
+    {
+      "name": "nesigur cu patru",
+      "text": "{\"status\": \"unsure\", \"type\": \"barbell\", \"alternatives\": [\"barbell\", \"ezBar\", \"dumbbells\", \"flatBench\"], \"confidence\": 0.3}"
+    },
+    {
+      "name": "nesigur, tip în afara variantelor",
+      "text": "{\"status\": \"unsure\", \"type\": \"abWheel\", \"alternatives\": [\"barbell\", \"ezBar\"], \"confidence\": 0.3}"
+    },
+    {
+      "name": "variante repetate",
+      "text": "{\"status\": \"unsure\", \"type\": \"barbell\", \"alternatives\": [\"barbell\", \"barbell\"], \"confidence\": 0.3}"
+    },
+    {
+      "name": "variantă necunoscută",
+      "text": "{\"status\": \"unsure\", \"type\": \"barbell\", \"alternatives\": [\"barbell\", \"kettlebell\"], \"confidence\": 0.3}"
+    },
+    {
+      "name": "variante care nu sunt listă",
+      "text": "{\"status\": \"unsure\", \"type\": \"barbell\", \"alternatives\": \"barbell,ezBar\", \"confidence\": 0.3}"
+    },
+    {
+      "name": "nimic cu tip",
+      "text": "{\"status\": \"none\", \"type\": \"barbell\", \"alternatives\": [], \"confidence\": 0.9}"
+    },
+    {
+      "name": "nimic cu variante",
+      "text": "{\"status\": \"none\", \"type\": null, \"alternatives\": [\"barbell\", \"ezBar\"], \"confidence\": 0.9}"
+    },
+    {
+      "name": "încredere peste 1",
+      "text": "{\"status\": \"confident\", \"type\": \"barbell\", \"alternatives\": [], \"confidence\": 1.5}"
+    },
+    {
+      "name": "încredere negativă",
+      "text": "{\"status\": \"confident\", \"type\": \"barbell\", \"alternatives\": [], \"confidence\": -0.1}"
+    },
+    {
+      "name": "încredere booleană",
+      "text": "{\"status\": \"confident\", \"type\": \"barbell\", \"alternatives\": [], \"confidence\": true}"
+    },
+    {
+      "name": "încredere text",
+      "text": "{\"status\": \"confident\", \"type\": \"barbell\", \"alternatives\": [], \"confidence\": \"0.9\"}"
+    },
+    {
+      "name": "încredere NaN",
+      "text": "{\"status\": \"confident\", \"type\": \"barbell\", \"alternatives\": [], \"confidence\": NaN}"
+    },
+    {
+      "name": "încredere infinită",
+      "text": "{\"status\": \"confident\", \"type\": \"barbell\", \"alternatives\": [], \"confidence\": 1e400}"
+    },
+    {
+      "name": "status necunoscut",
+      "text": "{\"status\": \"maybe\", \"type\": \"barbell\", \"alternatives\": [], \"confidence\": 0.9}"
+    }
+  ]
+}

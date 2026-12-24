@@ -51,6 +51,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - foaia de la prima scanare: titlu, lista numerotată a regulilor (ca la regulile grupului), „Detalii în Politica de confidențialitate”, „Accept” și „Aleg manual”;
   - rândul opțional nou din Profil › Acordurile tale, cu nota la retragere;
   - linia „Fotografiază doar aparatul, fără oameni.” sub indicația camerei (13 px, `onDark3`).
+- [ ] **Acordurile la o versiune nouă a documentului** (înainte de lansare): acum, ultimul răspuns „da” rămâne valabil și după o versiune nouă, la toate acordurile (și la recunoașterea în cloud). De hotărât dacă aplicația cere din nou acordul și cum.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
 - [ ] **Iconițele echipamentului nou** (pasul 14E): rackul, scripetele de perete, banca romană, atașamentul pentru picioare, roata pentru abdomen și benzile elastice folosesc acum iconițele apropiate din design (bara, scripetele, banca, ganterele). De desenat în stilul celorlalte și de pus în `onboarding_l10n.dart` (`EquipmentTypeL10n.icon`).
 - [ ] **Editor de catalog în panou**: acum corecturile intră doar prin migrări (se văd în git). Un editor ar cere funcții noi de admin cu jurnal, cu aceleași validări.

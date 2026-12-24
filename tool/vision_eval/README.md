@@ -17,6 +17,8 @@ Scriptul verifică fiecare răspuns. Raportul arată:
 - precizia fiecărui tip spus „sigur” și confuziile cele mai dese;
 - costul mediu pe poză și timpul de răspuns (medie, mediană, p90).
 
+**Promptul și regulile** (cele 21 de tipuri, textul de sistem, textul de lângă poză, 2–3 variante) sunt în `supabase/functions/_shared/equipment_recognition.json`, același fișier pe care îl citește funcția `recognize-equipment`. Măsurătoarea și aplicația trimit deci exact aceleași cuvinte. O schimbare de prompt se face doar acolo, iar testele de aici și ale funcției trec aceleași cazuri (`equipment_recognition_cases.json`).
+
 **Ce pleacă spre Google:** doar poza, micșorată la 1024 px pe latura lungă, ca JPEG fără EXIF (fără GPS, dată sau modelul telefonului). Lângă ea pleacă și textul „sală” sau „acasă”, din folder sau din CSV. Numele fișierelor rămân la tine.
 
 **Unde se scriu rezultatele:** raportul (`raport-….md`) și rezultatele pe fiecare poză (`rezultate-….jsonl`) se scriu lângă poze, în afara repo-ului.
