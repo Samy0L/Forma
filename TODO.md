@@ -53,7 +53,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - linia „Fotografiază doar aparatul, fără oameni.” sub indicația camerei (13 px, `onDark3`).
 - [ ] **Acordurile la o versiune nouă a documentului** (înainte de lansare): acum, ultimul răspuns „da” rămâne valabil și după o versiune nouă, la toate acordurile (și la recunoașterea în cloud). De hotărât dacă aplicația cere din nou acordul și cum.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
-- [ ] **Iconițele echipamentului nou** (pasul 14E): rackul, scripetele de perete, banca romană, atașamentul pentru picioare, roata pentru abdomen și benzile elastice folosesc acum iconițele apropiate din design (bara, scripetele, banca, ganterele). De desenat în stilul celorlalte și de pus în `onboarding_l10n.dart` (`EquipmentTypeL10n.icon`).
+- [ ] **Tu: verificarea iconițelor noi** (pasul 7F): rackul, scripetele de perete, banca romană 45°, atașamentul pentru picioare, roata pentru abdomen și benzile elastice sunt desenate în `AppIcons`, pe grila aparatelor (viewBox 32, linie 1,8). Toate, lângă cele 7 existente, la 64 și 24 px, pe fond deschis și închis: `design/png/iconite-noi.png`.
 - [ ] **Editor de catalog în panou**: acum corecturile intră doar prin migrări (se văd în git). Un editor ar cere funcții noi de admin cu jurnal, cu aceleași validări.
 - [ ] **Indicațiile vocale în Ghidat** (butonul din design e ascuns; ar cere un pachet text-to-speech, de ex. `flutter_tts`).
 - [ ] **Favoritele** („Salvează la favorite” pe ecranul Exercițiu e ascuns până există un loc unde se văd favoritele).

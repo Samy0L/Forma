@@ -272,6 +272,56 @@ abstract final class AppIcons {
     IconRect(22, 9, 4, 14, 1),
   ], viewBox: 32, strokeWidth: 1.8);
 
+  // Cele 6 tipuri din Etapa 7 (nu sunt în design; aceeași grilă, linie și colțuri ca aparatele de mai sus).
+
+  /// Rack cu bară de tracțiuni: doi stâlpi, bara de sus, bara cu discuri pe suporți.
+  static const powerRack = AppIconData([
+    IconPath('M4 4h24M8 4v24M24 4v24M5 28h6M21 28h6'),
+    IconPath('M2 14h28'),
+    IconRect(3, 10, 3, 8, 1),
+    IconRect(26, 10, 3, 8, 1),
+  ], viewBox: 32, strokeWidth: 1.8);
+
+  /// Scripete de perete: scripetele sus, discurile pe bolț de o parte, mânerul de cealaltă.
+  static const wallCable = AppIconData([
+    IconPath('M5 3v26'),
+    IconCircle(11, 6, 2),
+    IconPath('M9 6v10M13 6h9v14M19 20h6'),
+    IconRect(8, 16, 6, 3, 1),
+    IconRect(8, 20, 6, 3, 1),
+  ], viewBox: 32, strokeWidth: 1.8);
+
+  /// Bancă romană 45°: cadrul înclinat, perna pentru șold, rolele pentru glezne.
+  static const romanChair = AppIconData([
+    IconPath('M4 27h24M7 27L21 13M21 13v14'),
+    IconPath('M18 10l6 6 2-2-6-6z'),
+    IconPath('M11 23l-2-2'),
+    IconCircle(7, 19, 2),
+  ], viewBox: 32, strokeWidth: 1.8);
+
+  /// Atașament pentru picioare la capătul băncii: brațul cu rola.
+  static const benchLegAttachment = AppIconData([
+    IconRect(3, 11, 16, 4, 1.5),
+    IconPath('M6 15v12M16 15v12M3 27h25'),
+    IconPath('M19 13h4v14M23 18l3 3'),
+    IconCircle(28, 23, 2),
+  ], viewBox: 32, strokeWidth: 1.8);
+
+  /// Roată pentru abdomen: roata pe podea, cu mânerele pe ax.
+  static const abWheel = AppIconData([
+    IconCircle(16, 17, 8),
+    IconCircle(16, 17, 2),
+    IconPath('M8 17h6M18 17h6M4 25h24'),
+    IconRect(3, 15, 5, 4, 2),
+    IconRect(24, 15, 5, 4, 2),
+  ], viewBox: 32, strokeWidth: 1.8);
+
+  /// Benzi elastice: banda prinsă de bară, ca la tracțiunile asistate.
+  static const resistanceBands = AppIconData([
+    IconPath('M4 6h24'),
+    IconPath('M13 6v17a3 3 0 0 0 6 0V6'),
+  ], viewBox: 32, strokeWidth: 1.8);
+
   /// Bicicletă de încălzire (nu e în design; același stil ca aparatele).
   static const bike = AppIconData([
     IconPath('M6 28h20M10 28l3-10h8l1-8M12 10h6'),

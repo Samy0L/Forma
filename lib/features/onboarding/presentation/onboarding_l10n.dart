@@ -194,11 +194,13 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.legCurlMachine => AppIcons.legPress,
     EquipmentType.adjustableBench || EquipmentType.flatBench => AppIcons.bench,
     EquipmentType.dumbbells || EquipmentType.adjustableDumbbells => AppIcons.dumbbell,
-    EquipmentType.barbell || EquipmentType.ezBar || EquipmentType.powerRack => AppIcons.barbell,
-    EquipmentType.wallCable => AppIcons.cableMachine,
-    EquipmentType.romanChair || EquipmentType.benchLegAttachment => AppIcons.bench,
-    // Fără iconiță în design (TODO): cea a greutăților libere.
-    EquipmentType.abWheel || EquipmentType.resistanceBands => AppIcons.dumbbell,
+    EquipmentType.barbell || EquipmentType.ezBar => AppIcons.barbell,
+    EquipmentType.powerRack => AppIcons.powerRack,
+    EquipmentType.wallCable => AppIcons.wallCable,
+    EquipmentType.romanChair => AppIcons.romanChair,
+    EquipmentType.benchLegAttachment => AppIcons.benchLegAttachment,
+    EquipmentType.abWheel => AppIcons.abWheel,
+    EquipmentType.resistanceBands => AppIcons.resistanceBands,
     EquipmentType.exerciseBike => AppIcons.bike,
   };
 }
