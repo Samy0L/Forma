@@ -15,6 +15,7 @@ import '../l10n/app_localizations.dart';
 import 'account_links.dart';
 import 'app_theme.dart';
 import 'locale_provider.dart';
+import 'notification_navigation.dart';
 import '../features/telemetry/presentation/telemetry_providers.dart';
 import 'router.dart';
 
@@ -59,6 +60,8 @@ class _FormaAppState extends ConsumerState<FormaApp> {
     ref.watch(accountLinkNavigationProvider);
     // Statistici anonime și rapoarte de erori, doar cu acord (pasul 15).
     ref.watch(telemetryRunnerProvider);
+    // Atingerea reminderului pentru poze deschide Comparatorul.
+    ref.watch(notificationNavigationProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,

@@ -87,6 +87,7 @@ class LocalReminderNotifications implements ReminderNotifications {
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         title: texts.title,
         body: texts.body,
+        payload: NotificationTargets.comparator,
       );
     }
   }
@@ -94,7 +95,13 @@ class LocalReminderNotifications implements ReminderNotifications {
   @override
   Future<void> showNow(ReminderTexts texts) async {
     await _initialize();
-    await _plugin.show(id: nowId, title: texts.title, body: texts.body, notificationDetails: _details(texts));
+    await _plugin.show(
+      id: nowId,
+      title: texts.title,
+      body: texts.body,
+      notificationDetails: _details(texts),
+      payload: NotificationTargets.comparator,
+    );
   }
 
   static NotificationDetails _details(ReminderTexts texts) => NotificationDetails(
