@@ -759,19 +759,25 @@ class _RestCard extends StatelessWidget {
       child: Row(
         children: [
           // Fără `liveRegion`: cititorul de ecran ar anunța fiecare secundă.
-          Semantics(
-            container: true,
-            label: l10n.workoutRestLabel(remaining),
-            excludeSemantics: true,
-            child: Row(
-              children: [
-                Text(l10n.workoutRest, style: AppTypography.inter(size: 14).withColor(p.text3)),
-                const SizedBox(width: AppSpacing.s12),
-                Text(remaining, style: AppTypography.numberTimer.withColor(p.text)),
-              ],
+          // Cu text mărit pe ecranul mic, „Pauză 01:30” se micșorează cât să încapă lângă buton.
+          Expanded(
+            child: Semantics(
+              container: true,
+              label: l10n.workoutRestLabel(remaining),
+              excludeSemantics: true,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Row(
+                  children: [
+                    Text(l10n.workoutRest, style: AppTypography.inter(size: 14).withColor(p.text3)),
+                    const SizedBox(width: AppSpacing.s12),
+                    Text(remaining, style: AppTypography.numberTimer.withColor(p.text)),
+                  ],
+                ),
+              ),
             ),
           ),
-          const Spacer(),
           SecondaryButton(
             label: l10n.workoutSkipRest,
             variant: SecondaryButtonVariant.subtle,

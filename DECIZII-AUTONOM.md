@@ -1653,6 +1653,27 @@ Apoi **8C** (accesibilitatea) și **8D** (pornirea aplicației), cum ai cerut.
   - fără element vizual nou, pentru că chatul nu avea un indicator de încărcare;
   - la fiecare schimbare se reîncarcă doar pagina cea mai nouă, ca înainte. Mesajele care ies din ea pentru că au venit altele mai noi rămân în listă. Cele scoase de server din mijlocul ei (șterse, autor blocat) dispar. Regula e o clasă pură, `ChatPages`, cu teste.
 
+### Decizii 8C: auditul de accesibilitate
+
+Ecranele: Bun venit, chestionarul (obiectiv, echipament, forță, zile, planul), Azi (și cu bannerele de reînnoire), Ghidat (încălzire, serie, pauză), sumarul, Progres, Comunitate, Profil. Testul nou e `test/accessibility/accessibility_audit_test.dart`.
+
+**Reparat, fără schimbări vizuale:**
+
+1. **Dublul tap cu TalkBack / VoiceOver** pe butoanele care își ascund copiii din arborele de accesibilitate: „Înapoi”, taburile, zilele din chestionar, iconițele din antete. Acțiunea „tap” se pierdea odată cu copiii; acum `Pressable` o dă direct (și apăsarea lungă).
+2. **Ordinea de citire în Ghidat**: se citea „Greutate, Repetări, 20 kg, 10”, apoi butoanele. Acum fiecare card se citește întreg: „Greutate, 20 kg”, − / +, apoi „Repetări, 10”. Valoarea anunță schimbarea, ca înainte.
+3. **Cardurile de pe Azi** (recorduri, antrenamente) erau butoane fără etichetă, cu textul într-un nod separat. Acum sunt un singur nod, citit întreg.
+4. **Etichetele de secțiune** (CONT, ANTRENAMENT…) sunt titluri pentru navigarea pe titluri și se citesc cu literele lor, nu cu majuscule. În chestionar nu se mai citesc de două ori (grupul de sub ele are deja eticheta).
+5. **Mesajele tale din chat** se citesc cu „Tu” la început (pe ecran rămân fără nume, ca în design).
+6. **Pauza din Ghidat** ieșea cu 4 px din ecran la 320 px cu text 1,3×. Acum „Pauză 01:30” se micșorează doar cât să încapă lângă „Sari peste”; la mărimea normală e la fel.
+
+**Verificat, fără probleme:**
+
+- **Contrastul**: toate textele folosesc culorile temei, cu cel puțin 4,5:1. Pe lime: ink 15:1, ink2 7:1, ink3 5,1:1. Pe închis: onDark3 6,9:1. Portocaliul „muscle” (2,7:1 pe deschis) colorează doar liniuța din legendă, nu text. Testul compară culoarea din cod cu fundalul de sub text, nu pixelii: ghidul din Flutter raporta valori false (1,4:1 la „Profil”) din cauza marginilor netezite ale literelor.
+- **Etichete**: niciun element apăsabil fără etichetă pe ecranele de mai sus.
+- **Text 1,3×**: toate ecranele încap, în ro și en, pe 390×844 și 320×568.
+
+**Pentru tine (în TODO):** țintele de 48 cer spațiu în layout, deci o schimbare de design; acum toate au cel puțin 44. Și verificarea pe telefon cu TalkBack / VoiceOver.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

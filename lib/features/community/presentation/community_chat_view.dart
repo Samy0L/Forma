@@ -525,7 +525,7 @@ class _ChatListState extends ConsumerState<_ChatList> {
             ChatMessage(mine: true) => Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                ChatBubble.outgoing(text: item.text, time: time),
+                ChatBubble.outgoing(text: item.text, time: time, author: l10n.communityYouInitials),
                 if (item.hidden) const _HiddenNote(),
               ],
             ),

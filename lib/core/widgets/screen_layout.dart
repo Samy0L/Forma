@@ -161,13 +161,20 @@ class ScreenTitle extends StatelessWidget {
 
 /// Eticheta unei secțiuni: 13/600, MAJUSCULE, ls 0.06em, `ink3`
 /// („Cât de des te-ai antrenat până acum”).
+///
+/// Pentru cititorul de ecran: titlu de secțiune (navigare pe titluri), citit cu literele lui, nu cu
+/// majusculele afișate. [semantics] `false` când grupul de sub el are deja aceeași etichetă (altfel
+/// s-ar citi de două ori).
 class SectionLabel extends StatelessWidget {
-  const SectionLabel(this.text, {super.key});
+  const SectionLabel(this.text, {super.key, this.semantics = true});
 
   final String text;
+  final bool semantics;
 
   @override
   Widget build(BuildContext context) {
-    return Text(text.toUpperCase(), style: AppTypography.eyebrow.withColor(context.palette.text3));
+    final label = Text(text.toUpperCase(), style: AppTypography.eyebrow.withColor(context.palette.text3));
+    if (!semantics) return ExcludeSemantics(child: label);
+    return Semantics(header: true, label: text, excludeSemantics: true, child: label);
   }
 }

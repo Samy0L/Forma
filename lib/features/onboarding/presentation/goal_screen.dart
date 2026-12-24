@@ -48,7 +48,7 @@ class GoalScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.s18),
-        SectionLabel(l10n.levelQuestion),
+        SectionLabel(l10n.levelQuestion, semantics: false),
         const SizedBox(height: AppSpacing.s8),
         SegmentedControl<ExperienceLevel>(
           semanticLabel: l10n.levelQuestion,
@@ -59,7 +59,7 @@ class GoalScreen extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.s14),
-        SectionLabel(l10n.sexQuestion),
+        SectionLabel(l10n.sexQuestion, semantics: false),
         const SizedBox(height: AppSpacing.s8),
         _ChoicePills<Sex>(
           semanticLabel: l10n.sexQuestion,
@@ -72,7 +72,7 @@ class GoalScreen extends ConsumerWidget {
         const SizedBox(height: AppSpacing.s2),
         Text(l10n.sexNote, style: AppTypography.caption.withColor(context.palette.text2)),
         const SizedBox(height: AppSpacing.s14),
-        SectionLabel(l10n.focusQuestion),
+        SectionLabel(l10n.focusQuestion, semantics: false),
         const SizedBox(height: AppSpacing.s8),
         _ChoicePills<TrainingFocus>(
           semanticLabel: l10n.focusQuestion,
@@ -81,7 +81,7 @@ class GoalScreen extends ConsumerWidget {
           options: {for (final focus in TrainingFocus.values) focus: focus.label(l10n)},
         ),
         const SizedBox(height: AppSpacing.s14),
-        SectionLabel(l10n.sessionLengthLabel),
+        SectionLabel(l10n.sessionLengthLabel, semantics: false),
         const SizedBox(height: AppSpacing.s8),
         Semantics(
           label: l10n.sessionLengthLabel,

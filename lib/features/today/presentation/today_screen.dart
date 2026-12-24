@@ -533,8 +533,10 @@ class _StatCard extends StatelessWidget {
   final VoidCallback onTap;
   final Widget child;
 
+  /// Un singur nod pentru cititorul de ecran: „Recorduri în decembrie, 0, încă niciunul, buton”
+  /// (altfel butonul rămâne fără etichetă, iar textul lui e un nod separat).
   @override
-  Widget build(BuildContext context) => Pressable(onTap: onTap, child: AppCard(child: child));
+  Widget build(BuildContext context) => MergeSemantics(child: Pressable(onTap: onTap, child: AppCard(child: child)));
 }
 
 /// „Următoarele poze: duminică, 3 ianuarie / Peste 14 zile · doar tu le vezi”. Duce la Comparator ([onTap]).
