@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart' show MaterialApp;
 
 import '../core/theme/theme.dart';
 import '../core/time/clock.dart';
+import '../core/widgets/pressable.dart';
 import '../features/account/presentation/pending_confirmation.dart';
 import '../features/app_update/presentation/app_update_gate.dart';
 import '../features/calendar/presentation/calendar_controller.dart';
@@ -72,10 +73,13 @@ class _FormaAppState extends ConsumerState<FormaApp> {
       routerConfig: router,
       // Stilul de text implicit și paleta deschisă pentru tot arborele (fără Scaffold/Material).
       // Peste tot, „Actualizează aplicația” când versiunea e sub minimul de pe server.
-      builder: (context, child) => AppPaletteScope.light(
-        child: DefaultTextStyle(
-          style: AppTypography.body.withColor(AppColors.ink),
-          child: AppUpdateGate(child: child ?? const SizedBox.shrink()),
+      // Zonele de atingere de 48 trec peste locul din layout (vezi `TouchZoneScope`).
+      builder: (context, child) => TouchZoneScope(
+        child: AppPaletteScope.light(
+          child: DefaultTextStyle(
+            style: AppTypography.body.withColor(AppColors.ink),
+            child: AppUpdateGate(child: child ?? const SizedBox.shrink()),
+          ),
         ),
       ),
     );

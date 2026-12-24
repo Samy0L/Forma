@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart' show MaterialApp;
 import '../app/app_theme.dart';
 import '../app/locale_provider.dart';
 import '../core/theme/theme.dart';
+import '../core/widgets/pressable.dart';
 import '../l10n/app_localizations.dart';
 import 'presentation/admin_shell.dart';
 import 'presentation/admin_widgets.dart';
@@ -25,10 +26,12 @@ class AdminApp extends ConsumerWidget {
     locale: AppLocales.ro,
     supportedLocales: AppLocales.supported,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
-    builder: (context, child) => AppPaletteScope.light(
-      child: DefaultTextStyle(
-        style: AppTypography.body.withColor(AppColors.ink),
-        child: child ?? const SizedBox.shrink(),
+    builder: (context, child) => TouchZoneScope(
+      child: AppPaletteScope.light(
+        child: DefaultTextStyle(
+          style: AppTypography.body.withColor(AppColors.ink),
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
     ),
     home: configured ? const AdminRoot() : const _NotConfigured(),

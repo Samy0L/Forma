@@ -31,8 +31,9 @@ enum AppChipRole {
 /// Chip / Pill selectabil. Selectat: fundal `ink`, text `bg` (pe închis: `volt` cu `ink`).
 ///
 /// Apăsat: neselectat → fundal `pressedFill`; selectat → opacitate 85%.
-/// Pastilele de 32 și 36 au zona de atingere de 44 de înălțime, care ocupă loc în layout:
-/// într-un `Wrap`, `runSpacing` se socotește între zonele de 44, nu între pastile.
+/// Pastilele de 32 și 36 ocupă 44 de înălțime în layout: într-un `Wrap`, `runSpacing` se socotește
+/// între locurile de 44, nu între pastile. Zona de atingere are 48 (2 px peste locul de 44): între
+/// rânduri trebuie `runSpacing` de cel puțin 4, altfel zonele se suprapun (vezi [touchZone]).
 class AppChip extends StatelessWidget {
   const AppChip({
     super.key,
@@ -42,6 +43,7 @@ class AppChip extends StatelessWidget {
     this.size = AppChipSize.medium,
     this.role = AppChipRole.radio,
     this.icon,
+    this.touchZone = const Size.square(AppSizes.touchZone),
   });
 
   final String label;
@@ -50,6 +52,10 @@ class AppChip extends StatelessWidget {
   final AppChipSize size;
   final AppChipRole role;
   final AppIconData? icon;
+
+  /// Zona de atingere (vezi [Pressable.touchZone]). Într-un `Wrap` fără spațiu între rânduri,
+  /// `Size(AppSizes.touchZone, 0)` o ține la 44 de înălțime, ca să nu se suprapună.
+  final Size touchZone;
 
   @override
   Widget build(BuildContext context) {
@@ -69,6 +75,7 @@ class AppChip extends StatelessWidget {
 
     return Pressable.builder(
       onTap: onTap,
+      touchZone: touchZone,
       feedback: selected ? PressFeedback.fade : PressFeedback.none,
       checked: role == AppChipRole.radio ? selected : null,
       inMutuallyExclusiveGroup: role == AppChipRole.radio,

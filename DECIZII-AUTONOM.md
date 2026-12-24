@@ -1726,6 +1726,85 @@ Supabase local și emulatorul sunt oprite.
 3. țintele de 48 (schimbare de design);
 4. TalkBack / VoiceOver și pornirea, pe telefon.
 
+## Etapa 9 (24.12.2026): răspunsurile la „Plan pas 8”
+
+Ramura `etapa-9`, din `main` (`v0.8.0`). Hotărârile tale sunt în TODO.md (secțiunile „Așteaptă designul tău”, „Hotărâte: rămân cum sunt” și „Idei pentru versiuni viitoare”).
+
+### Decizii 9.2: ținte de atingere de 48
+
+**Cum, fără să se miște nimic pe ecran.** În raport propusesem ca elementul să crească la 48 în aranjare, iar spațiul de lângă el să scadă cu tot atât. Am făcut altfel, cu același rezultat pentru tine, dar mai sigur:
+- **Aranjarea rămâne exact cea de acum** (locul minim tot 44, `AppSizes.minTouchTarget`).
+- **Zona de atingere are 48** (`AppSizes.touchZone`) și trece cu 2 px peste loc, în spațiul liber din jur.
+- **Atingerile din banda în plus** ajung la element printr-un strat de la rădăcina aplicației (`TouchZoneScope`), ca `TouchDelegate` pe Android. Fără el, părinții (rândul de 44 al antetului, bara de taburi) ar respinge atingerea; asta încercasem în 8C și nu mersese.
+- **Dreptunghiul citit de TalkBack / VoiceOver** e chiar zona de atingere (48×48), nu partea vizibilă.
+
+Regulile stratului:
+- o atingere care nimerește direct alt element apăsabil rămâne a lui (excepție: elementul care îl conține, ex. cardul din jurul unui buton);
+- elementul trebuie să fie vizibil (atingerea în centrul lui ajunge la el);
+- punctul nu trebuie să fie tăiat de lista sau foaia care conține elementul;
+- derularea pornită din bandă merge ca înainte.
+
+**Verificat pixel cu pixel.** Am comparat 132 de capturi, înainte și după, pe 390 și 320 px: 46 de ecrane și foi, la toate pozițiile de derulare. Diferă doar ce ai aprobat:
+- chestionarul: +4 între rândurile de pastile, +3 deasupra linkului de accidentări;
+- calendarul din Progres: rânduri de 48; coloane de 48 pe 390 px, cel puțin 44 pe ecranele înguste.
+
+**Ajustări fără efect vizibil** (ca zona să nu fie tăiată de o listă):
+- rândul grupurilor din Comunitate are acum 48, iar spațiile de deasupra și de dedesubt scad cu 2 fiecare;
+- în Ghidat, 2 din cei 22 px de sub antet stau deasupra listei, ca zona lui X să nu intre peste ce derulează sub antet (la derulare, conținutul dispare cu 2 px mai jos).
+
+**Săgețile lunii din calendar.** Zonele lor de 44 stau lipite. Cea de 48 a fiecărei săgeți crește spre exterior: cea din stânga spre titlu, cea din dreapta spre marginea cardului (`MinTouchTarget.zoneAlignment`). În raportul de la 8C le trecusem greșit cu „0”: în măsurătoare era activă doar „Luna următoare”.
+
+**Butoanele − / + din Ghidat.** Pe ecran rămân 48×44, cum e în design; zona și nodul au 48×48. Nu mai e nevoie să schimb spațiile cardului (8→6, 14→12), pentru că aranjarea nu se mai modifică.
+
+**Excepții, cu zona „cât locul din layout” pe o latură** (`zone` cu latura 0; TODO, „Ținte sub 48”):
+- „Ai uitat parola?”: 44 de înălțime. Dedesubt e direct câmpul parolei, cu „Arată parola”;
+- motivele din Înlocuire și zonele din Accidentări: 44 de înălțime, pentru că rândurile de pastile se ating. 48 ar cere +4 între rânduri, ca la accent;
+- zilele din „Zile”: cât coloana, 48 pe ecranul din design. Pe 320 px au ~39 (și înainte erau sub 44, dar zonele de 44 se suprapuneau);
+- zilele din calendar: cât coloana (cum ai hotărât).
+
+**Teste:**
+- `checkTouchTargets` cere 48×48 peste tot (44 doar pe latura „cât locul din layout”);
+- auditul de accesibilitate are un grup nou: ecranele principale și foile lor, în ro și en, pe 390 și 320 px, la toate pozițiile de derulare. Verifică zonele (48, atingerea la margini, fără suprapuneri) și dreptunghiurile citite de cititorul de ecran. Excepțiile sunt numite în test;
+- teste de componentă pentru strat: banda de sub un rând de 44, vecinul atins direct, butonul din card, marginea listei, alinierea zonei, − / +.
+
+### Decizii 9.3: codul QR pentru TOTP
+
+- **Pachetul:** `qr` 4.0.1 (BSD-3-Clause, editor verificat kevmoo.com, ultima versiune 29.10.2026, o singură dependență: `meta`). Din el folosim doar matricea de module (`QrMatrix`, în `lib/admin/domain/`); desenul e al nostru (`AdminQrCode`), cu `ink` pe `surface`.
+- **Conținutul:** linkul `otpauth://` primit de la Supabase, nu SVG-ul lui. Așa nu avem nevoie de `flutter_svg`.
+- **Corecția de erori:** medie (~15%), cea implicită. Codul nu crește mult, dar se citește și de pe un ecran cu reflexii.
+- **Desenul:** zona liberă de 4 module cerută de standard, cu un număr întreg de pixeli pe modul. Latura e de cel mult 232 px. Linkul lung de la Supabase (cheie de 32 de caractere, email lung) încape cu cel puțin 4 px pe modul.
+- **Textele:** „1. Scanează codul cu aplicația de autentificare:”, apoi codul. Cheia apare dedesubt, cu „Sau adaugă contul de mână, cu această cheie:”. Cititorul de ecran spune „Cod QR cu cheia, pentru aplicația de autentificare”, fără să citească cheia; cheia se citește din câmpul ei, ca până acum.
+- **Verificare:** o captură a ecranului, citită cu OpenCV (`QRCodeDetector`), a dat exact linkul. Testele verifică:
+  - versiunea, cele trei repere și liniile de sincronizare;
+  - că același link dă același cod;
+  - că ecranul arată codul linkului.
+
+### Decizii 9.4: mânerele de selecție în câmpul de mesaj
+
+- **Mânerele:** `cupertinoTextSelectionHandleControls` pe iOS și `materialTextSelectionHandleControls` în rest. Vin din `cupertino_ui` și `material_ui`, deja în proiect. Culoarea e `ink`, din `textSelectionTheme` al temei (o aveam deja). Meniul nu se schimbă: pe iOS e al sistemului, pe Android e al nostru.
+- **Când apar:** ca la câmpul standard din Flutter:
+  - după apăsarea lungă;
+  - după o atingere pe un text care nu e gol;
+  - niciodată după mutarea cursorului de pe tastatură.
+
+  O atingere pe mânerul cursorului deschide sau închide meniul.
+- **Doar câmpul de mesaj** (cum ai hotărât). Câmpurile din formulare (`AppTextField`) rămân fără mânere.
+- **Reparat pe drum:** meniul nostru copiere / lipire de pe Android, folosit de câmpul de mesaj și de `AppTextField`.
+  - **Problema:** `Center`-ul din butoane nu avea `heightFactor`, așa că pastila se întindea pe toată înălțimea și apărea sub câmp, în afara ecranului. Pe 320 px, butoanele mai depășeau și lățimea cu 12 px.
+  - **Acum:** pastila are 44 și stă la 8 px de marginile ecranului. Dacă butoanele nu încap, se derulează pe orizontală.
+  - **Verificat:** pe capturi, pe 390 și 320 px, cu Android și iOS.
+- **Teste** (`test/core/chat_composer_test.dart`):
+  - apăsarea lungă arată mânerele potrivite platformei, în `ink`;
+  - tastatura nu le arată;
+  - meniul are 44, încape între margini pe 320 px și stă deasupra rândului.
+
+### Decizii 9.5: țintele rămase (hotărârea din 25.12.2026)
+
+- **Înlocuire și Accidentări:** `runSpacing: 4` între rândurile de pastile, ca la accent. Zona e de 48 pe ambele laturi.
+- **„Ai uitat parola?”:** 4 px sub rândul etichetei. Zona de 48 crește doar în jos (`touchZoneAlignment: Alignment.topCenter`), pentru că deasupra e direct câmpul emailului. Măsurat pe 320 px: zona se oprește la 2 px deasupra lui „Arată parola”.
+- **Testul:** Autentificarea intră în auditul de accesibilitate. Excepția pentru pastilele din `Wrap` a fost scoasă.
+- **Zilele din „Zile” pe 320 px:** așteaptă designul tău (TODO).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

@@ -172,7 +172,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             error: fieldProblemText(l10n, SignUpField.email, emailProblem),
             onChanged: (_) => setState(() {}),
           ),
-          // Rândul etichetei are 44 (zona de atingere a „Ai uitat parola?”): fără spațiul de 12.
+          // Rândul etichetei are 48 („Ai uitat parola?” și 4 px dedesubt): fără spațiul de 12.
           AppTextField(
             label: l10n.accountPassword,
             labelAction: _ForgotToggle(
@@ -231,7 +231,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 }
 
 /// „Ai uitat parola?”: 13/600 subliniat. În design are 32 de înălțime cu margin -8; aici are
-/// zona de atingere întreagă (44), iar rândul etichetei crește în locul spațiilor din jur.
+/// locul întreg (44) plus 4 px dedesubt, iar rândul etichetei crește în locul spațiilor din jur.
 class _ForgotToggle extends StatelessWidget {
   const _ForgotToggle({required this.label, required this.expanded, required this.onPressed});
 
@@ -244,19 +244,25 @@ class _ForgotToggle extends StatelessWidget {
     final p = context.palette;
     return Semantics(
       expanded: expanded,
-      child: Pressable(
-        onTap: onPressed,
-        child: Padding(
-          padding: const EdgeInsets.only(left: AppSpacing.s8),
-          child: SizedBox(
-            height: AppSizes.minTouchTarget,
-            child: Center(
-              child: Text(
-                label,
-                style: AppTypography.inter(
-                  size: 13,
-                  weight: 600,
-                ).withColor(p.text).copyWith(decoration: TextDecoration.underline, decorationColor: p.text),
+      // Sub rând, 4 px în plus față de design (hotărârea din 25.12.2026). Zona de 48 crește doar în
+      // jos, în spațiul acesta: deasupra e direct câmpul emailului, dedesubt câmpul parolei.
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.s4),
+        child: Pressable(
+          onTap: onPressed,
+          touchZoneAlignment: Alignment.topCenter,
+          child: Padding(
+            padding: const EdgeInsets.only(left: AppSpacing.s8),
+            child: SizedBox(
+              height: AppSizes.minTouchTarget,
+              child: Center(
+                child: Text(
+                  label,
+                  style: AppTypography.inter(
+                    size: 13,
+                    weight: 600,
+                  ).withColor(p.text).copyWith(decoration: TextDecoration.underline, decorationColor: p.text),
+                ),
               ),
             ),
           ),

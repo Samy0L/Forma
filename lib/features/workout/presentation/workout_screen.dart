@@ -372,6 +372,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     );
   }
 
+  /// Cât trece zona de atingere de 48 a lui X sub rândul de 44 al antetului.
+  static const double _headerZoneGap = (AppSizes.touchZone - AppSizes.minTouchTarget) / 2;
+
   Widget _header(BuildContext context, GuidedWorkout w, {required String progress, required int filled}) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
@@ -409,12 +412,14 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _header(context, w, progress: l10n.workoutWarmupProgress(w.log.session.label(l10n)), filled: 0),
+        // 2 din cei 22 px stau deasupra listei: zona de 48 a lui X nu intră în ce derulează sub antet.
+        const SizedBox(height: _headerZoneGap),
         Expanded(
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: AppSpacing.s22),
+                const SizedBox(height: AppSpacing.s22 - _headerZoneGap),
                 Semantics(
                   header: true,
                   child: Text(l10n.workoutWarmupTitle.toUpperCase(), style: AppTypography.displayWorkout.withColor(p.text)),
@@ -486,12 +491,13 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
           progress: l10n.workoutProgress(w.log.session.label(l10n), w.current + 1, w.log.exercises.length),
           filled: w.current + 1,
         ),
+        const SizedBox(height: _headerZoneGap),
         Expanded(
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: AppSpacing.s22),
+                const SizedBox(height: AppSpacing.s22 - _headerZoneGap),
                 Semantics(
                   header: true,
                   child: Text(exercise.id.name(l10n).toUpperCase(), style: AppTypography.displayWorkout.withColor(p.text)),

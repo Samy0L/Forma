@@ -34,8 +34,8 @@ class ProgressCalendar extends StatelessWidget {
   /// Între coloane, ca în design (benzile de ~46 depășesc oricum 44).
   static const double _columnGap = AppSpacing.s4;
 
-  /// Între rânduri: rândul are 44, zona minimă de atingere (în design 4, deci rânduri de 42).
-  static const double _rowGap = AppSizes.minTouchTarget - _cellHeight;
+  /// Între rânduri: rândul are 48, zona de atingere (în design 4, deci rânduri de 42).
+  static const double _rowGap = AppSizes.touchZone - _cellHeight;
 
   /// Lățimea minimă a cardului: 7 coloane de 44 și conturul.
   static const double minWidth = DateTime.daysPerWeek * AppSizes.minTouchTarget + 2;
@@ -45,9 +45,14 @@ class ProgressCalendar extends StatelessWidget {
   static double marginFor(double screenWidth) =>
       ((screenWidth - minWidth) / 2).clamp(0, AppSpacing.pageTabs).toDouble();
 
+  /// Lățimea cardului de la care coloanele au 48, zona de atingere întreagă.
+  static const double _fullWidth = DateTime.daysPerWeek * AppSizes.touchZone + 2;
+
   /// Padding-ul orizontal al grilei într-un card lat de [width]: ca în design (14, minus jumătatea
-  /// de spațiu dintre coloane), sau mai puțin, ca benzile coloanelor să aibă cel puțin 44.
-  static double _gridPadding(double width) => ((width - minWidth) / 2).clamp(0, _padding - _columnGap / 2).toDouble();
+  /// de spațiu dintre coloane), sau mai puțin, ca benzile coloanelor să aibă 48; pe ecranele înguste
+  /// rămân cel puțin 44.
+  static double _gridPadding(double width) =>
+      ((width - _fullWidth) / 2).clamp(0, _padding - _columnGap / 2).toDouble();
 
   /// Săgețile au 36 în design, dar zona lor de atingere are 44: ies cu 4 px în padding.
   static const double _arrowInset = (AppSizes.minTouchTarget - 36) / 2;
@@ -168,12 +173,15 @@ class _MonthArrows extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    Widget arrow(AppIconData icon, String label, VoidCallback? onPressed) => AppIconButton(
+    // Zonele de 44 stau una lângă alta; cea de 48 a fiecărei săgeți crește spre exterior
+    // (spre titlu, respectiv spre marginea cardului), ca să nu se suprapună.
+    Widget arrow(AppIconData icon, String label, VoidCallback? onPressed, Alignment zone) => AppIconButton(
       icon: icon,
       semanticLabel: label,
       variant: AppIconButtonVariant.ghostOutlined,
       size: _size,
       iconSize: 16,
+      touchZoneAlignment: zone,
       onPressed: onPressed,
     );
     return SizedBox(
@@ -184,12 +192,12 @@ class _MonthArrows extends StatelessWidget {
           PositionedDirectional(
             start: 0,
             top: 0,
-            child: arrow(AppIcons.chevronLeft, l10n.actionPreviousMonth, onPrevious),
+            child: arrow(AppIcons.chevronLeft, l10n.actionPreviousMonth, onPrevious, Alignment.centerRight),
           ),
           PositionedDirectional(
             start: _target,
             top: 0,
-            child: arrow(AppIcons.chevronRight, l10n.actionNextMonth, onNext),
+            child: arrow(AppIcons.chevronRight, l10n.actionNextMonth, onNext, Alignment.centerLeft),
           ),
         ],
       ),
@@ -241,7 +249,15 @@ class _DayCell extends StatelessWidget {
     if (onTap == null) {
       return Semantics(container: true, label: label, excludeSemantics: true, child: padded);
     }
-    return Pressable(onTap: onTap, semanticLabel: label, excludeChildSemantics: true, child: padded);
+    // Zona: rândul întreg (48) și coloana întreagă (48 pe ecranele obișnuite, cel puțin 44 pe cele
+    // înguste), fără să intre în zilele vecine.
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: label,
+      excludeChildSemantics: true,
+      touchZone: const Size(0, AppSizes.touchZone),
+      child: padded,
+    );
   }
 }
 

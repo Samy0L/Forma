@@ -179,6 +179,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
         Text(l10n.galleryTodayWorkout.toUpperCase(), style: AppTypography.displayToday.withColor(p.text)),
         Wrap(
           spacing: AppSpacing.s16,
+          runSpacing: AppSpacing.s4,
           crossAxisAlignment: WrapCrossAlignment.end,
           children: [
             Text(l10n.planSetsReps(3, 10), style: AppTypography.numberXL.withColor(p.text)),
@@ -277,7 +278,11 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
             CompactButton(label: l10n.actionConfirm, onPressed: noop),
           ],
         ),
-        GhostLink(label: l10n.welcomeHaveAccount, onPressed: noop),
+        // 4 px în plus: zonele de atingere de 48 ale butoanelor de deasupra și ale linkului nu se suprapun.
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.s4),
+          child: GhostLink(label: l10n.welcomeHaveAccount, onPressed: noop),
+        ),
         GhostLink(label: l10n.workoutSeeExercises, compact: true, onPressed: noop),
         _Labeled(
           label: l10n.galleryStatePressed,
@@ -299,6 +304,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                     CompactButton(label: l10n.actionConfirm, onPressed: noop),
                   ],
                 ),
+                const SizedBox(height: AppSpacing.s4),
                 GhostLink(label: l10n.photosSkip, onPressed: noop),
               ],
             ),
@@ -629,9 +635,10 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
       children: [
         _Labeled(
           label: l10n.galleryStateSelected,
-          // Pastilele de 36 stau în zone de 44: fără runSpacing, între pastile rămân 8 ca în design.
+          // Pastilele de 36 stau în locuri de 44; runSpacing 4 ține zonele de 48 fără suprapuneri.
           child: Wrap(
             spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s4,
             children: [
               for (var i = 0; i < reasons.length; i++)
                 AppChip(label: reasons[i], selected: _reason == i, onTap: () => setState(() => _reason = i)),
@@ -643,6 +650,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
           label: l10n.communityGroupsLabel,
           child: Wrap(
             spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s4,
             children: [
               for (var i = 0; i < groups.length; i++)
                 AppChip(
@@ -693,6 +701,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
           child: PressablePreview(
             child: Wrap(
               spacing: AppSpacing.s8,
+              runSpacing: AppSpacing.s4,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 AppChip(label: reasons[0], selected: true, onTap: () {}),
@@ -716,6 +725,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
           label: l10n.galleryStateDisabled,
           child: Wrap(
             spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s4,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               AppChip(label: reasons[0], selected: true, onTap: null),
@@ -1289,6 +1299,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
             const SizedBox(height: AppSpacing.s8),
             Wrap(
               spacing: AppSpacing.s8,
+              runSpacing: AppSpacing.s4,
               children: [
                 for (var i = 0; i < reasons.length; i++)
                   AppChip(label: reasons[i], selected: reason == i, onTap: () => onReason(i)),

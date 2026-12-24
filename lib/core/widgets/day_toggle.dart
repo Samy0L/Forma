@@ -37,6 +37,9 @@ class DayToggle extends StatelessWidget {
       toggled: selected,
       semanticLabel: fullLabel,
       excludeChildSemantics: true,
+      // Zilele stau una lângă alta: zona e cât coloana (48 pe ecranul din design, mai puțin pe
+      // ecranele înguste), fără să intre în ziua vecină.
+      touchZone: const Size(0, AppSizes.touchZone),
       feedback: selected ? PressFeedback.fade : PressFeedback.none,
       builder: (context, pressed) => Padding(padding: margin, child: _buildDay(p, pressed)),
     );

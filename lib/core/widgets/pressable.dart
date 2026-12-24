@@ -36,7 +36,8 @@ abstract final class AppHaptics {
 ///   și anunțată ca dezactivată de cititorul de ecran.
 /// - Apăsată: efectul din [feedback] sau, cu [Pressable.builder], cel ales de element.
 ///   Starea apăsată rămâne vizibilă cel puțin [AppMotion.press].
-/// - Zona de atingere are cel puțin 44×44 ([MinTouchTarget]).
+/// - Ocupă în layout cel puțin 44×44, iar zona de atingere și dreptunghiul citit de TalkBack /
+///   VoiceOver au cel puțin 48×48 ([MinTouchTarget], [TouchZoneScope]).
 /// - Expune rolul de buton și starea (selectat / bifat / comutat) în `Semantics`.
 class Pressable extends StatefulWidget {
   const Pressable({
@@ -54,6 +55,8 @@ class Pressable extends StatefulWidget {
     this.dimWhenDisabled = true,
     this.feedback = PressFeedback.fade,
     this.haptic = false,
+    this.touchZone = const Size.square(AppSizes.touchZone),
+    this.touchZoneAlignment = Alignment.center,
   }) : builder = null;
 
   /// Pentru elementele care își schimbă fundalul când sunt apăsate.
@@ -72,6 +75,8 @@ class Pressable extends StatefulWidget {
     this.dimWhenDisabled = true,
     this.feedback = PressFeedback.none,
     this.haptic = false,
+    this.touchZone = const Size.square(AppSizes.touchZone),
+    this.touchZoneAlignment = Alignment.center,
   }) : child = null;
 
   final Widget? child;
@@ -102,6 +107,12 @@ class Pressable extends StatefulWidget {
 
   /// Vibrație ușoară la atingere ([AppHaptics.light]).
   final bool haptic;
+
+  /// Zona de atingere și dreptunghiul de accesibilitate (vezi [MinTouchTarget.zone]).
+  final Size touchZone;
+
+  /// Unde crește zona față de element (vezi [MinTouchTarget.zoneAlignment]).
+  final Alignment touchZoneAlignment;
 
   bool get enabled => onTap != null || onLongPress != null;
 
@@ -191,7 +202,10 @@ class _PressableState extends State<Pressable> {
     // MinTouchTarget e cel mai din afară: orice render box de deasupra lui cu aceeași
     // mărime ar respinge atingerile din zona extinsă înainte să ajungă la el.
     return MinTouchTarget(
-      child: Semantics(
+      zone: widget.touchZone,
+      zoneAlignment: widget.touchZoneAlignment,
+      child: _ZoneSemantics(
+        zone: widget.touchZone,
         container: true,
         button: widget.isButton,
         enabled: enabled,
@@ -239,27 +253,78 @@ class PressablePreview extends InheritedWidget {
 /// Astfel nicio zonă nu e tăiată de părinte și zonele vecine nu se suprapun.
 /// Când părintele impune o mărime mai mică (ex. 7 zile într-un rând îngust), zona se
 /// extinde peste margini, centrată pe copil.
+///
+/// Zona de atingere are cel puțin [zone] (48×48), centrată pe copil. Partea care trece de locul din
+/// layout ajunge la element prin [TouchZoneScope], de la rădăcina aplicației, ca să nu fie respinsă
+/// de părinți; spațiul din jur rămâne neschimbat pe ecran.
 class MinTouchTarget extends SingleChildRenderObjectWidget {
   const MinTouchTarget({
     super.key,
     this.minSize = const Size.square(AppSizes.minTouchTarget),
+    this.zone = const Size.square(AppSizes.touchZone),
+    this.zoneAlignment = Alignment.center,
     required super.child,
   });
 
   final Size minSize;
 
+  /// Unde stă elementul în zona lui, când zona e mai mare: implicit la mijloc (zona crește la fel
+  /// în toate părțile). Ex. `Alignment.centerRight`: zona crește doar spre stânga, ca lângă un
+  /// vecin apăsabil din dreapta.
+  final Alignment zoneAlignment;
+
+  /// Zona de atingere minimă. O latură de 0 înseamnă „cât locul din layout” (ex. coloanele
+  /// calendarului pe ecranele înguste, care nu au loc de 48).
+  final Size zone;
+
   @override
-  RenderObject createRenderObject(BuildContext context) => RenderMinTouchTarget(minSize);
+  RenderObject createRenderObject(BuildContext context) =>
+      RenderMinTouchTarget(minSize, zone)..zoneAlignment = zoneAlignment;
 
   @override
   void updateRenderObject(BuildContext context, RenderMinTouchTarget renderObject) {
-    renderObject.minSize = minSize;
+    renderObject
+      ..minSize = minSize
+      ..zone = zone
+      ..zoneAlignment = zoneAlignment;
   }
 }
 
 /// Render object pentru [MinTouchTarget].
 class RenderMinTouchTarget extends RenderShiftedBox {
-  RenderMinTouchTarget(this._minSize, [RenderBox? child]) : super(child);
+  RenderMinTouchTarget(this._minSize, [this._zone = const Size.square(AppSizes.touchZone), RenderBox? child])
+    : super(child);
+
+  /// Zonele atașate acum, pentru [RenderTouchZoneScope].
+  static final Set<RenderMinTouchTarget> _attached = {};
+
+  Size get zone => _zone;
+  Size _zone;
+  set zone(Size value) {
+    if (_zone == value) return;
+    _zone = value;
+    markNeedsSemanticsUpdate();
+  }
+
+  Alignment get zoneAlignment => _zoneAlignment;
+  Alignment _zoneAlignment = Alignment.center;
+  set zoneAlignment(Alignment value) {
+    if (_zoneAlignment == value) return;
+    _zoneAlignment = value;
+    markNeedsSemanticsUpdate();
+  }
+
+  @override
+  void attach(PipelineOwner owner) {
+    super.attach(owner);
+    _attached.add(this);
+  }
+
+  @override
+  void detach() {
+    _attached.remove(this);
+    super.detach();
+  }
 
   Size get minSize => _minSize;
   Size _minSize;
@@ -275,10 +340,17 @@ class RenderMinTouchTarget extends RenderShiftedBox {
     final center = child == null
         ? size.center(Offset.zero)
         : (child.parentData! as BoxParentData).offset + child.size.center(Offset.zero);
+    // O latură de 0 în [zone]: exact locul din layout, chiar sub 44 (elemente puse unul lângă altul
+    // de părinte, ca zilele dintr-un rând îngust), ca zonele să nu se suprapună.
+    final width = zone.width == 0 ? size.width : math.max(size.width, math.max(minSize.width, zone.width));
+    final height = zone.height == 0 ? size.height : math.max(size.height, math.max(minSize.height, zone.height));
     return Rect.fromCenter(
-      center: center,
-      width: math.max(size.width, minSize.width),
-      height: math.max(size.height, minSize.height),
+      center: center.translate(
+        -zoneAlignment.x * math.max(0, width - size.width) / 2,
+        -zoneAlignment.y * math.max(0, height - size.height) / 2,
+      ),
+      width: width,
+      height: height,
     );
   }
 
@@ -351,5 +423,175 @@ class RenderMinTouchTarget extends RenderShiftedBox {
     );
     if (hit) result.add(BoxHitTestEntry(this, position));
     return hit;
+  }
+}
+
+/// Nodul de accesibilitate al unui [Pressable], cu dreptunghiul cel puțin cât zona de atingere
+/// (48×48, centrat), chiar dacă partea vizibilă e mai mică.
+class _ZoneSemantics extends Semantics {
+  _ZoneSemantics({
+    required this.zone,
+    super.container,
+    super.button,
+    super.enabled,
+    super.selected,
+    super.checked,
+    super.toggled,
+    super.inMutuallyExclusiveGroup,
+    super.label,
+    super.excludeSemantics,
+    super.onTap,
+    super.onLongPress,
+    super.child,
+  });
+
+  final Size zone;
+
+  @override
+  RenderSemanticsAnnotations createRenderObject(BuildContext context) => _RenderZoneSemantics(
+    zone,
+    container: container,
+    explicitChildNodes: explicitChildNodes,
+    excludeSemantics: excludeSemantics,
+    blockUserActions: blockUserActions,
+    properties: properties,
+    localeForSubtree: localeForSubtree,
+    textDirection: properties.textDirection ?? Directionality.maybeOf(context),
+  );
+
+  @override
+  void updateRenderObject(BuildContext context, RenderSemanticsAnnotations renderObject) {
+    super.updateRenderObject(context, renderObject);
+    (renderObject as _RenderZoneSemantics).zone = zone;
+  }
+}
+
+class _RenderZoneSemantics extends RenderSemanticsAnnotations {
+  _RenderZoneSemantics(
+    this._zone, {
+    super.container,
+    super.explicitChildNodes,
+    super.excludeSemantics,
+    super.blockUserActions,
+    required super.properties,
+    super.localeForSubtree,
+    super.textDirection,
+  });
+
+  Size _zone;
+  set zone(Size value) {
+    if (_zone == value) return;
+    _zone = value;
+    markNeedsSemanticsUpdate();
+  }
+
+  /// Exact zona de atingere a [MinTouchTarget]-ului din jur, în coordonatele acestui nod.
+  @override
+  Rect get semanticBounds {
+    final parent = this.parent;
+    if (parent is RenderMinTouchTarget && parentData is BoxParentData) {
+      return parent.touchRect.shift(-(parentData! as BoxParentData).offset);
+    }
+    return Rect.fromCenter(
+      center: size.center(Offset.zero),
+      width: math.max(size.width, _zone.width),
+      height: math.max(size.height, _zone.height),
+    );
+  }
+}
+
+/// Duce la elementul apăsabil atingerile din partea zonei lui care trece de locul din layout
+/// (vezi [MinTouchTarget]), ca `TouchDelegate` pe Android. Se pune o dată, la rădăcina aplicației.
+///
+/// O atingere merge la o zonă extinsă doar dacă nu a nimerit direct alt element apăsabil (în afară
+/// de unul care îl conține, ex. cardul din jurul unui buton), dacă elementul e vizibil (atingerea
+/// în centrul lui ajunge la el) și dacă punctul nu e tăiat de o listă sau de o foaie care îl conține.
+/// Restul atingerii (derularea, de exemplu) merge ca înainte.
+class TouchZoneScope extends SingleChildRenderObjectWidget {
+  const TouchZoneScope({super.key, required super.child});
+
+  @override
+  RenderTouchZoneScope createRenderObject(BuildContext context) => RenderTouchZoneScope();
+}
+
+/// Render object pentru [TouchZoneScope].
+class RenderTouchZoneScope extends RenderProxyBox {
+  RenderTouchZoneScope([super.child]);
+
+  @override
+  bool hitTest(BoxHitTestResult result, {required Offset position}) {
+    if (!size.contains(position)) return false;
+    final target = _extendedTargetAt(position);
+    if (target != null) {
+      result.addWithPaintTransform(
+        transform: target.getTransformTo(this),
+        position: position,
+        hitTest: (BoxHitTestResult result, Offset local) => target.hitTest(result, position: local),
+      );
+    }
+    return super.hitTest(result, position: position) || target != null;
+  }
+
+  bool _contains(RenderObject node) {
+    for (RenderObject? r = node.parent; r != null; r = r.parent) {
+      if (identical(r, this)) return true;
+    }
+    return false;
+  }
+
+  static bool _isAncestor(RenderObject ancestor, RenderObject node) {
+    for (RenderObject? r = node.parent; r != null; r = r.parent) {
+      if (identical(r, ancestor)) return true;
+    }
+    return false;
+  }
+
+  /// Punctul e în interiorul fiecărei liste / tăieturi care conține [target].
+  bool _insideClips(RenderMinTouchTarget target, Offset position) {
+    for (RenderObject? r = target.parent; r != null && !identical(r, this); r = r.parent) {
+      final clips = r is RenderAbstractViewport ||
+          r is RenderClipRect ||
+          r is RenderClipRRect ||
+          r is RenderClipRSuperellipse ||
+          r is RenderClipPath ||
+          r is RenderClipOval;
+      if (!clips || r is! RenderBox || !r.hasSize) continue;
+      final bounds = MatrixUtils.transformRect(r.getTransformTo(this), Offset.zero & r.size);
+      if (!bounds.contains(position)) return false;
+    }
+    return true;
+  }
+
+  RenderMinTouchTarget? _extendedTargetAt(Offset position) {
+    final candidates = <(RenderMinTouchTarget, double)>[];
+    for (final target in RenderMinTouchTarget._attached) {
+      final child = target.child;
+      if (!target.hasSize || child == null || !child.hasSize || !_contains(target)) continue;
+      final transform = target.getTransformTo(this);
+      if (!MatrixUtils.transformRect(transform, target.touchRect).contains(position)) continue;
+      final childOffset = (child.parentData! as BoxParentData).offset;
+      final visible = MatrixUtils.transformRect(transform, childOffset & child.size);
+      final dx = math.max(0.0, math.max(visible.left - position.dx, position.dx - visible.right));
+      final dy = math.max(0.0, math.max(visible.top - position.dy, position.dy - visible.bottom));
+      candidates.add((target, dx * dx + dy * dy));
+    }
+    if (candidates.isEmpty) return null;
+    final direct = BoxHitTestResult();
+    super.hitTest(direct, position: position);
+    final hit = direct.path.map((e) => e.target).whereType<RenderMinTouchTarget>().firstOrNull;
+    candidates.removeWhere((c) => identical(c.$1, hit) || (hit != null && !_isAncestor(hit, c.$1)));
+    candidates.sort((a, b) => a.$2.compareTo(b.$2));
+    for (final (target, _) in candidates) {
+      if (!_insideClips(target, position)) continue;
+      final child = target.child!;
+      final center = MatrixUtils.transformPoint(
+        target.getTransformTo(this),
+        (child.parentData! as BoxParentData).offset + child.size.center(Offset.zero),
+      );
+      final probe = BoxHitTestResult();
+      super.hitTest(probe, position: center);
+      if (probe.path.any((e) => identical(e.target, target))) return target;
+    }
+    return null;
   }
 }

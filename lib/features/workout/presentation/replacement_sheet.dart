@@ -122,8 +122,11 @@ class _ReplacementSheetState extends State<_ReplacementSheet> {
                   Semantics(
                     container: true,
                     label: l10n.replaceReasonLabel,
+                    // Între rânduri, 4 px în plus față de design (hotărârea din 25.12.2026): zonele de 48
+                    // ale pastilelor se ating, fără să se suprapună.
                     child: Wrap(
                       spacing: AppSpacing.s8,
+                      runSpacing: AppSpacing.s4,
                       children: [
                         for (final reason in ReplacementReason.values)
                           AppChip(

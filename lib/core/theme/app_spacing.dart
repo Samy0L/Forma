@@ -24,8 +24,13 @@ abstract final class AppSpacing {
 
 /// Dimensiuni fixe ale componentelor (DESIGN.md §1).
 abstract final class AppSizes {
-  /// Țintă minimă de atingere.
+  /// Locul minim pe care îl ocupă în layout un element apăsabil (iOS, WCAG AAA): 44×44.
   static const double minTouchTarget = 44;
+
+  /// Zona de atingere și dreptunghiul citit de TalkBack / VoiceOver (recomandarea Android): 48×48.
+  /// Trece peste locul din layout în spațiul liber din jur, fără să mute nimic pe ecran
+  /// (`MinTouchTarget`, `TouchZoneScope`).
+  static const double touchZone = 48;
 
   static const double primaryButton = 56;
 

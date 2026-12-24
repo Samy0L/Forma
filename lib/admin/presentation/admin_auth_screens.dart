@@ -8,6 +8,8 @@ import '../../core/theme/theme.dart';
 import '../../core/widgets/widgets.dart';
 import '../../l10n/app_localizations.dart';
 import '../data/admin_auth.dart';
+import '../domain/qr_matrix.dart';
+import 'admin_qr_code.dart';
 import 'admin_providers.dart';
 import 'admin_widgets.dart';
 
@@ -282,8 +284,8 @@ class AdminVerifyScreen extends StatelessWidget {
   }
 }
 
-/// Primul factor TOTP: cheia de introdus în aplicația de autentificare, apoi primul cod.
-/// Codul QR nu se desenează (ar cere un pachet nou): cheia și linkul `otpauth://`.
+/// Primul factor TOTP: codul QR (sau cheia, de mână, ori linkul `otpauth://`) pentru aplicația de
+/// autentificare, apoi primul cod.
 class AdminEnrollScreen extends ConsumerStatefulWidget {
   const AdminEnrollScreen({super.key});
 
@@ -348,7 +350,24 @@ class _AdminEnrollScreenState extends ConsumerState<AdminEnrollScreen> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(l10n.adminEnrollStepKey, style: AdminText.bodyStrong.withColor(AppColors.ink)),
+                Text(l10n.adminEnrollStepScan, style: AdminText.bodyStrong.withColor(AppColors.ink)),
+                const SizedBox(height: AppSpacing.s8),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: DecoratedBox(
+                    position: DecorationPosition.foreground,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.lineStrong),
+                      borderRadius: AppRadii.circular(AppRadii.innerLarge),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: AppRadii.circular(AppRadii.innerLarge),
+                      child: AdminQrCode(matrix: QrMatrix.encode(setup.uri), semanticLabel: l10n.adminEnrollQrLabel),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.s16),
+                Text(l10n.adminEnrollStepKey, style: AdminText.body.withColor(AppColors.ink2)),
                 const SizedBox(height: AppSpacing.s8),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14, vertical: AppSpacing.s12),

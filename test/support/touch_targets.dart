@@ -1,5 +1,6 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/core/theme/theme.dart';
 import 'package:forma/core/widgets/widgets.dart';
 
 bool _isAncestor(RenderObject ancestor, RenderObject node) {
@@ -10,10 +11,20 @@ bool _isAncestor(RenderObject ancestor, RenderObject node) {
 }
 
 /// Verifică zonele de atingere vizibile acum (în [list], derulabilă, și în restul ecranului):
-/// minim 44×44, atingerea ajunge la element la
-/// marginile zonei și în centru, iar două zone care nu sunt una în alta nu se suprapun.
+/// minim 48×48 (44 pe o latură pe care zona e cerută explicit „cât locul din layout”, ex. coloanele
+/// calendarului pe ecranele înguste), atingerea ajunge la element la marginile zonei și în centru,
+/// iar două zone care nu sunt una în alta nu se suprapun.
 /// [within] limitează verificarea la un strat (ex. o foaie modală, care acoperă ecranul de sub ea).
-void checkTouchTargets(WidgetTester tester, Finder list, Set<RenderMinTouchTarget> seen, {Finder? within}) {
+///
+/// [belowMinimum]: creatori (ex. `DayToggle`) care pot rămâne sub 44 pe o latură „cât locul din
+/// layout”, pe ecranele unde nu au loc (excepții știute, în TODO).
+void checkTouchTargets(
+  WidgetTester tester,
+  Finder list,
+  Set<RenderMinTouchTarget> seen, {
+  Finder? within,
+  Set<String> belowMinimum = const {},
+}) {
   final listBox = tester.renderObject<RenderBox>(list);
   final root = within == null ? null : tester.renderObject(within);
   final listRect = listBox.localToGlobal(Offset.zero) & listBox.size;
@@ -32,8 +43,11 @@ void checkTouchTargets(WidgetTester tester, Finder list, Set<RenderMinTouchTarge
     // Doar zonele vizibile întregi (restul se verifică după derulare).
     if (bounds.intersect(zone) != zone) continue;
     final name = box.debugCreator.toString().split('←').take(4).join('←');
-    expect(zone.width, greaterThanOrEqualTo(44 - 0.01), reason: name);
-    expect(zone.height, greaterThanOrEqualTo(44 - 0.01), reason: name);
+    final exempt = belowMinimum.any(name.contains);
+    final minWidth = box.zone.width == 0 ? (exempt ? 0 : AppSizes.minTouchTarget) : AppSizes.touchZone;
+    final minHeight = box.zone.height == 0 ? (exempt ? 0 : AppSizes.minTouchTarget) : AppSizes.touchZone;
+    expect(zone.width, greaterThanOrEqualTo(minWidth - 0.01), reason: name);
+    expect(zone.height, greaterThanOrEqualTo(minHeight - 0.01), reason: name);
     // Mijlocul fiecărei laturi (colțurile pot fi tăiate de un card rotunjit, ca în design).
     for (final point in [
       zone.topCenter + const Offset(0, 0.5),

@@ -314,14 +314,14 @@ void main() {
     expect(en.repsDecreaseFor('Chest press'), 'Fewer reps for Chest press');
   });
 
-  group('Zona de atingere de minim 44×44', () {
+  group('Locul de minim 44×44 și zona de atingere de 48×48', () {
     testWidgets('butonul înapoi are etichetă accesibilă și 44×44', (tester) async {
       await tester.pumpWidget(_host(Center(child: AppBackButton(onPressed: () {}))));
       expect(find.bySemanticsLabel('Înapoi'), findsOneWidget);
       expect(tester.getSize(find.byType(AppBackButton)), const Size(44, 44));
     });
 
-    testWidgets('butonul de 36 (calendar) ocupă 44×44, cu vizualul centrat', (tester) async {
+    testWidgets('butonul de 36 (calendar) ocupă 44×44, cu vizualul centrat, iar zona are 48×48', (tester) async {
       var taps = 0;
       await tester.pumpWidget(
         _host(
@@ -341,10 +341,12 @@ void main() {
       expect(zone.size, const Size(44, 44));
       expect(visual.size, const Size(36, 36));
       expect(visual.center, zone.center);
-      await tester.tapAt(zone.topLeft + const Offset(1, 1));
-      await tester.tapAt(zone.bottomRight - const Offset(1, 1));
+      // Zona de 48 trece cu 2 px peste locul de 44.
+      final touch = zone.inflate(2);
+      await tester.tapAt(touch.topLeft + const Offset(0.5, 0.5));
+      await tester.tapAt(touch.bottomRight - const Offset(0.5, 0.5));
       expect(taps, 2);
-      await tester.tapAt(zone.centerLeft - const Offset(2, 0));
+      await tester.tapAt(touch.centerLeft - const Offset(1, 0));
       expect(taps, 2);
       await tester.pump(AppMotion.press);
     });
@@ -772,6 +774,183 @@ void main() {
       await tester.pumpWidget(_host(const ChatBubble.outgoing(text: 'Vin și eu', time: '08:24', author: 'Tu')));
       expect(find.text('Tu'), findsNothing);
       expect(find.bySemanticsLabel(RegExp(r'^Tu\nVin și eu\n08:24$')), findsOneWidget);
+      handle.dispose();
+    });
+  });
+
+  group('Zona de atingere de 48 (Etapa 9)', () {
+    /// [child] sus în stânga, sub un [TouchZoneScope] (ca în aplicație) dacă [scope].
+    Widget zoneHost(Widget child, {bool scope = true}) {
+      final content = Align(alignment: Alignment.topLeft, child: child);
+      return _host(SizedBox(height: 400, child: scope ? TouchZoneScope(child: content) : content));
+    }
+
+    Widget button(String label, VoidCallback onTap, {Alignment zone = Alignment.center}) => AppIconButton(
+      icon: AppIcons.plus,
+      semanticLabel: label,
+      onPressed: onTap,
+      touchZoneAlignment: zone,
+    );
+
+    testWidgets('banda de 2 px sub un rând de 44 ajunge la buton prin TouchZoneScope', (tester) async {
+      for (final scope in [true, false]) {
+        var taps = 0;
+        await tester.pumpWidget(
+          zoneHost(
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(height: 44, child: Row(children: [button('Adaugă', () => taps++)])),
+                const SizedBox(height: 20, width: 100, child: Text('sub rând')),
+              ],
+            ),
+            scope: scope,
+          ),
+        );
+        final layout = tester.getRect(find.byType(AppIconButton));
+        expect(layout.size, const Size(44, 44));
+        await tester.tapAt(layout.bottomCenter + const Offset(0, 1.5));
+        await tester.pump(AppMotion.press);
+        expect(taps, scope ? 1 : 0, reason: 'cu TouchZoneScope: $scope');
+        await tester.tapAt(layout.bottomCenter + const Offset(0, 2.5));
+        await tester.pump(AppMotion.press);
+        expect(taps, scope ? 1 : 0, reason: 'în afara zonei de 48');
+      }
+    });
+
+    testWidgets('între doi vecini lipiți câștigă cel atins direct', (tester) async {
+      final taps = <String>[];
+      await tester.pumpWidget(
+        zoneHost(
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [button('A', () => taps.add('A')), button('B', () => taps.add('B'))],
+          ),
+        ),
+      );
+      final a = tester.getRect(find.bySemanticsLabel('A'));
+      // 1 px în B, dar în zona de 48 a lui A.
+      await tester.tapAt(Offset(a.right - 2 + 1, a.center.dy));
+      await tester.pump(AppMotion.press);
+      expect(taps, ['B']);
+    });
+
+    testWidgets('butonul dintr-un card apăsabil câștigă în banda lui, în fața cardului', (tester) async {
+      final taps = <String>[];
+      await tester.pumpWidget(
+        zoneHost(
+          Pressable(
+            onTap: () => taps.add('card'),
+            child: Container(
+              width: 200,
+              padding: const EdgeInsets.all(20),
+              alignment: Alignment.centerLeft,
+              child: SizedBox(height: 44, child: Row(children: [button('Buton', () => taps.add('buton'))])),
+            ),
+          ),
+        ),
+      );
+      final b = tester.getRect(find.byType(AppIconButton));
+      await tester.tapAt(b.topCenter - const Offset(0, 1.5));
+      await tester.pump(AppMotion.press);
+      await tester.tapAt(b.topCenter - const Offset(0, 4));
+      await tester.pump(AppMotion.press);
+      expect(taps, ['buton', 'card']);
+    });
+
+    testWidgets('marginea unei liste taie zona: deasupra listei, atingerea nu ajunge la primul rând', (tester) async {
+      var taps = 0;
+      await tester.pumpWidget(
+        zoneHost(
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(height: 30, width: 100, child: Text('antet')),
+              SizedBox(
+                width: 200,
+                height: 120,
+                child: ListView(
+                  padding: EdgeInsets.zero,
+                  children: [
+                    Row(children: [button('Primul', () => taps++)]),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+      final b = tester.getRect(find.byType(AppIconButton));
+      await tester.tapAt(b.topCenter - const Offset(0, 1.5));
+      await tester.pump(AppMotion.press);
+      expect(taps, 0);
+      await tester.tapAt(b.bottomCenter + const Offset(0, 1.5));
+      await tester.pump(AppMotion.press);
+      expect(taps, 1);
+    });
+
+    testWidgets('nodul citit de TalkBack / VoiceOver are zona întreagă, inclusiv cu zona aliniată', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        zoneHost(
+          SizedBox(
+            width: 88,
+            height: 44,
+            child: Stack(
+              children: [
+                Positioned(left: 0, top: 0, child: button('Înapoi', () {}, zone: Alignment.centerRight)),
+                Positioned(left: 44, top: 0, child: button('Înainte', () {}, zone: Alignment.centerLeft)),
+              ],
+            ),
+          ),
+        ),
+      );
+      final back = tester.getSemantics(find.bySemanticsLabel('Înapoi')).rect;
+      final next = tester.getSemantics(find.bySemanticsLabel('Înainte')).rect;
+      expect(back.size, const Size(48, 48));
+      expect(next.size, const Size(48, 48));
+      // Zonele cresc spre exterior: cea din stânga spre stânga, cea din dreapta spre dreapta.
+      final backBox = tester.getRect(find.byType(AppIconButton).first);
+      final nextBox = tester.getRect(find.byType(AppIconButton).last);
+      // Dreptunghiurile sunt în coordonatele fiecărui buton.
+      expect(back.right, moreOrLessEquals(backBox.width, epsilon: 0.01));
+      expect(next.left, moreOrLessEquals(0, epsilon: 0.01));
+      expect(nextBox.left - backBox.right, 0);
+      handle.dispose();
+    });
+
+    testWidgets('butoanele − / + din antrenament: 48×44 pe ecran, zona și nodul 48×48', (tester) async {
+      final handle = tester.ensureSemantics();
+      var plus = 0;
+      await tester.pumpWidget(
+        zoneHost(
+          AppStepper.card(
+            label: 'Greutate',
+            valueText: '20',
+            unit: 'kg',
+            decrementLabel: 'Scade greutatea',
+            incrementLabel: 'Crește greutatea',
+            onDecrement: () {},
+            onIncrement: () => plus++,
+          ),
+        ),
+      );
+      for (final label in ['Scade greutatea', 'Crește greutatea']) {
+        final target = find.ancestor(of: find.bySemanticsLabel(label), matching: find.byType(MinTouchTarget)).first;
+        final visual = find.descendant(of: target, matching: find.byType(Container)).first;
+        expect(tester.getSize(visual), const Size(48, 44), reason: label);
+        expect(tester.getSemantics(find.bySemanticsLabel(label)).rect.size, const Size(48, 48), reason: label);
+      }
+      final plusTarget = find.ancestor(
+        of: find.bySemanticsLabel('Crește greutatea'),
+        matching: find.byType(MinTouchTarget),
+      );
+      final plusBox = tester.getRect(find.descendant(of: plusTarget.first, matching: find.byType(Container)).first);
+      await tester.tapAt(plusBox.topCenter - const Offset(0, 1.5));
+      await tester.pump(AppMotion.press);
+      await tester.tapAt(plusBox.bottomCenter + const Offset(0, 1.5));
+      await tester.pump(AppMotion.press);
+      expect(plus, 2);
       handle.dispose();
     });
   });

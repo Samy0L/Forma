@@ -5604,8 +5604,16 @@ class AppLocalizationsRo extends AppLocalizations {
       'Panoul cere un cod dintr-o aplicație de autentificare (de exemplu Google Authenticator, Aegis sau 1Password). Fără el, panoul nu arată nimic.';
 
   @override
+  String get adminEnrollStepScan =>
+      '1. Scanează codul cu aplicația de autentificare:';
+
+  @override
+  String get adminEnrollQrLabel =>
+      'Cod QR cu cheia, pentru aplicația de autentificare';
+
+  @override
   String get adminEnrollStepKey =>
-      '1. Adaugă un cont nou în aplicație, cu această cheie:';
+      'Sau adaugă contul de mână, cu această cheie:';
 
   @override
   String adminEnrollKeyLabel(String key) {
