@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/onboarding/data/cloud_equipment_recognizer.dart';
+import 'package:forma/features/onboarding/data/supabase_recognition_gateway.dart';
 import 'package:forma/features/onboarding/domain/equipment.dart';
 import 'package:forma/features/onboarding/presentation/onboarding_controller.dart';
 
@@ -217,6 +218,36 @@ void main() {
     await tester.tap(find.text('Accept'));
     await tester.pumpAndSettle();
     expect(find.text('Fără internet. Alege aparatul din listă.'), findsWidgets);
+    expect(gateway.calls, isEmpty);
+  });
+
+  testWidgets('funcția nepublicată (404): cu acord, poza ajunge curat la alegerea manuală', (tester) async {
+    account.consents = const ConsentState({ConsentKind.equipmentRecognition: true});
+    gateway.failure = SupabaseRecognitionGateway.failureFor(404);
+    final container = await scan(tester);
+    await shoot(tester);
+    expect(tester.takeException(), isNull);
+    expect(gateway.calls, hasLength(1));
+    expect(find.text('CE APARAT E?'), findsOneWidget);
+    expect(find.text('Recunoașterea n-a mers acum. Alege aparatul din listă.'), findsWidgets);
+    expect(find.text('Recunoaștere automată: activează'), findsNothing, reason: 'acordul e dat');
+    await tester.enterText(find.byType(EditableText), 'plata');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bancă plată'));
+    await tester.pumpAndSettle();
+    expect(container.read(onboardingProvider).items, [const EquipmentItem.confirmed(EquipmentType.flatBench)]);
+    expect(find.text('Recunoașterea n-a mers acum. Alege aparatul din listă.'), findsNothing);
+  });
+
+  testWidgets('documentul acordului lipsește pe server: „Accept” nu se poate scrie, alegerea manuală', (tester) async {
+    await scan(tester);
+    await shoot(tester);
+    account.failNext = AccountFailure.rejected;
+    await tester.tap(find.text('Accept'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('CE APARAT E?'), findsOneWidget);
+    expect(find.text('Recunoașterea n-a mers acum. Alege aparatul din listă.'), findsWidgets);
     expect(gateway.calls, isEmpty);
   });
 

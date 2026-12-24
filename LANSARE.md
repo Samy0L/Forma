@@ -178,7 +178,7 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
 
 ## 4b. Recunoașterea aparatelor (Google Cloud, Vertex AI)
 
-Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Etapa 7). Modelul se alege după măsurătoare (`tool/vision_eval/`) și e doar o setare.
+Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Etapa 7) și nu e publicată nicăieri. Fără ea, aplicația trece curat la alegerea din listă (testat: serverul răspunde 404). Modelul se alege după măsurătoare (`tool/vision_eval/`) și e doar o setare.
 
 - [ ] **Tu:** **contul și proiectul Google Cloud de producție**, separat de proiectul măsurătorii:
   - facturarea pe contul firmei sau al tău;
@@ -192,7 +192,7 @@ Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Et
   - Cât păstrează Google pozele trimise la Vertex AI (cache, jurnalele pentru abuz) și dacă le folosește la antrenarea modelelor. Acolo unde se poate, păstrarea zero.
   - Cloud Data Processing Addendum acceptat în contul Google Cloud.
   - Rezultatul intră în Politică (secțiunea 3) și în formularele magazinelor (secțiunea 10).
-- [ ] **Împreună:** **migrările** `20261226100000_equipment_recognition_consent`, `20261226110000_equipment_recognition_usage` și `20261227100000_consent_versions`: întâi pe forma-dev, apoi în producție, cu dry-run și aprobarea ta (secțiunea 4). A doua programează jobul zilnic `forma-recognition-usage`.
+- [ ] **Împreună:** **migrările** `20261226100000_equipment_recognition_consent`, `20261226110000_equipment_recognition_usage` și `20261227100000_consent_versions`. Sunt aplicate pe forma-dev (24.12.2026, după dry-run); în producție intră odată cu celelalte, cu dry-run și aprobarea ta (secțiunea 4). A doua programează jobul zilnic `forma-recognition-usage`.
 - [ ] **Împreună:** **documentul nou în `legal_documents`** (`equipment_recognition`, secțiunea din Politică), pe forma-dev și în producție. Eu pregătesc comanda SQL, tu o rulezi în consolă (pentru forma-dev: `tool/legal/forma_dev_equipment_recognition_test1.sql`). Fără el acordul nu se poate salva, iar scanarea rămâne pe alegerea din listă.
 - [ ] **Împreună:** **publicarea funcției**, întâi pe forma-dev, după aprobarea ta:
   - secretele: `RECOGNITION_MODEL` (după măsurătoare), `RECOGNITION_REGION=eu`, `RECOGNITION_EFFORT`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_SERVICE_ACCOUNT_JSON`;

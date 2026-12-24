@@ -1593,6 +1593,12 @@ Pe `etapa-7`, un commit pe sub-pas, toate trimise pe `origin/etapa-7`: 7D `66d65
 - **Migrarea** `20261227100000_consent_versions` e doar locală până la aprobarea ta (dry-run pe forma-dev). Adaugă o coloană la `my_consents` (aplicațiile vechi o ignoră) și înlocuiește funcția.
 - **Documentul de pe forma-dev:** `tool/legal/forma_dev_equipment_recognition_test1.sql`, cu adresa fixată pe commit-ul 7G. Îl rulezi tu în SQL Editor, ca la Termenii `test-2`.
 
+### forma-dev și funcția nepublicată (7J)
+
+- **Dry-run:** exact cele trei migrări ale etapei 7 (`20261226100000`, `20261226110000`, `20261227100000`), fără seed și fără roluri; aplicate apoi cu `db push --remote --yes`, cum ai aprobat.
+- **Verificat doar prin citire** (`db query --remote --read-only`): enum-ul are `equipment_recognition`; `my_consents` are `is_current`; codul celor trei funcții și vederea au același md5 ca pe serverul local; `begin_equipment_recognition` e „security definer”, `authenticated` o poate chema, `anon` nu; curățarea nu e la îndemâna conturilor; `forma-recognition-usage` e programat la `7 4 * * *`. Documentul `equipment_recognition` lipsește (îl rulezi tu). Lista funcțiilor Edge de pe forma-dev e goală.
+- **Fără funcție, aplicația ajunge curat la listă:** un test cu clientul Supabase real și un server local care răspunde ca gateway-ul (404 `NOT_FOUND`) arată că cererea pleacă cu sesiunea, iar rezultatul e alegerea manuală cu „Recunoașterea n-a mers acum”. Pe ecran, la fel, fără excepții, iar aparatul se alege din listă. Fără documentul acordului, „Accept” e refuzat de server și scanarea trece tot la listă.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
