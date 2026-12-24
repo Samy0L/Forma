@@ -1726,6 +1726,47 @@ Supabase local și emulatorul sunt oprite.
 3. țintele de 48 (schimbare de design);
 4. TalkBack / VoiceOver și pornirea, pe telefon.
 
+## Etapa 9 (24.12.2026): răspunsurile la „Plan pas 8”
+
+Ramura `etapa-9`, din `main` (`v0.8.0`). Hotărârile tale sunt în TODO.md (secțiunile „Așteaptă designul tău”, „Hotărâte: rămân cum sunt” și „Idei pentru versiuni viitoare”).
+
+### Decizii 9.2: ținte de atingere de 48
+
+**Cum, fără să se miște nimic pe ecran.** În raport propusesem ca elementul să crească la 48 în aranjare, iar spațiul de lângă el să scadă cu tot atât. Am făcut altfel, cu același rezultat pentru tine, dar mai sigur:
+- **Aranjarea rămâne exact cea de acum** (locul minim tot 44, `AppSizes.minTouchTarget`).
+- **Zona de atingere are 48** (`AppSizes.touchZone`) și trece cu 2 px peste loc, în spațiul liber din jur.
+- **Atingerile din banda în plus** ajung la element printr-un strat de la rădăcina aplicației (`TouchZoneScope`), ca `TouchDelegate` pe Android. Fără el, părinții (rândul de 44 al antetului, bara de taburi) ar respinge atingerea; asta încercasem în 8C și nu mersese.
+- **Dreptunghiul citit de TalkBack / VoiceOver** e chiar zona de atingere (48×48), nu partea vizibilă.
+
+Regulile stratului:
+- o atingere care nimerește direct alt element apăsabil rămâne a lui (excepție: elementul care îl conține, ex. cardul din jurul unui buton);
+- elementul trebuie să fie vizibil (atingerea în centrul lui ajunge la el);
+- punctul nu trebuie să fie tăiat de lista sau foaia care conține elementul;
+- derularea pornită din bandă merge ca înainte.
+
+**Verificat pixel cu pixel.** Am comparat 132 de capturi, înainte și după, pe 390 și 320 px: 46 de ecrane și foi, la toate pozițiile de derulare. Diferă doar ce ai aprobat:
+- chestionarul: +4 între rândurile de pastile, +3 deasupra linkului de accidentări;
+- calendarul din Progres: rânduri de 48; coloane de 48 pe 390 px, cel puțin 44 pe ecranele înguste.
+
+**Ajustări fără efect vizibil** (ca zona să nu fie tăiată de o listă):
+- rândul grupurilor din Comunitate are acum 48, iar spațiile de deasupra și de dedesubt scad cu 2 fiecare;
+- în Ghidat, 2 din cei 22 px de sub antet stau deasupra listei, ca zona lui X să nu intre peste ce derulează sub antet (la derulare, conținutul dispare cu 2 px mai jos).
+
+**Săgețile lunii din calendar.** Zonele lor de 44 stau lipite. Cea de 48 a fiecărei săgeți crește spre exterior: cea din stânga spre titlu, cea din dreapta spre marginea cardului (`MinTouchTarget.zoneAlignment`). În raportul de la 8C le trecusem greșit cu „0”: în măsurătoare era activă doar „Luna următoare”.
+
+**Butoanele − / + din Ghidat.** Pe ecran rămân 48×44, cum e în design; zona și nodul au 48×48. Nu mai e nevoie să schimb spațiile cardului (8→6, 14→12), pentru că aranjarea nu se mai modifică.
+
+**Excepții, cu zona „cât locul din layout” pe o latură** (`zone` cu latura 0; TODO, „Ținte sub 48”):
+- „Ai uitat parola?”: 44 de înălțime. Dedesubt e direct câmpul parolei, cu „Arată parola”;
+- motivele din Înlocuire și zonele din Accidentări: 44 de înălțime, pentru că rândurile de pastile se ating. 48 ar cere +4 între rânduri, ca la accent;
+- zilele din „Zile”: cât coloana, 48 pe ecranul din design. Pe 320 px au ~39 (și înainte erau sub 44, dar zonele de 44 se suprapuneau);
+- zilele din calendar: cât coloana (cum ai hotărât).
+
+**Teste:**
+- `checkTouchTargets` cere 48×48 peste tot (44 doar pe latura „cât locul din layout”);
+- auditul de accesibilitate are un grup nou: ecranele principale și foile lor, în ro și en, pe 390 și 320 px, la toate pozițiile de derulare. Verifică zonele (48, atingerea la margini, fără suprapuneri) și dreptunghiurile citite de cititorul de ecran. Excepțiile sunt numite în test;
+- teste de componentă pentru strat: banda de sub un rând de 44, vecinul atins direct, butonul din card, marginea listei, alinierea zonei, − / +.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

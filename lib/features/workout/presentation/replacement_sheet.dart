@@ -127,6 +127,9 @@ class _ReplacementSheetState extends State<_ReplacementSheet> {
                       children: [
                         for (final reason in ReplacementReason.values)
                           AppChip(
+                            // Rândurile de motive se ating (fără spațiu între locurile de 44): zona rămâne de 44
+                            // în înălțime; 48 ar cere 4 px între rânduri (TODO, ținte de 48).
+                            touchZone: const Size(AppSizes.touchZone, 0),
                             label: switch (reason) {
                               ReplacementReason.busy => l10n.replaceReasonBusy,
                               ReplacementReason.dislike => l10n.replaceReasonDislike,

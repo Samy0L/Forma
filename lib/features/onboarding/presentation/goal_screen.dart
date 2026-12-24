@@ -103,8 +103,9 @@ class GoalScreen extends ConsumerWidget {
             ],
           ),
         ),
-        // 12 în design; zona de atingere de 44 a rândului de 22 adaugă 11 deasupra.
-        const SizedBox(height: AppSpacing.s12 - 11),
+        // 12 în design, plus 3 (hotărârea din 24.12.2026): zona de 48 a rândului de 22 trece cu 13
+        // deasupra lui, iar cea a duratei cu 2 sub ea; zona de 44 din layout adaugă deja 11.
+        const SizedBox(height: AppSpacing.s12 + 3 - 11),
         InlineAction(
           label: state.injuries.isEmpty
               ? l10n.injuriesAdd
@@ -140,8 +141,11 @@ class _ChoicePills<T> extends StatelessWidget {
     label: semanticLabel,
     container: true,
     explicitChildNodes: true,
+    // Între rânduri, 4 px în plus față de design (hotărârea din 24.12.2026): zonele de 48 ale
+    // pastilelor de 36 se ating, fără să se suprapună.
     child: Wrap(
       spacing: AppSpacing.s8,
+      runSpacing: AppSpacing.s4,
       children: [
         for (final MapEntry(key: option, value: label) in options.entries)
           AppChip(label: label, selected: option == value, onTap: () => onChanged(option)),
@@ -186,6 +190,9 @@ class _InjuriesSheetState extends ConsumerState<InjuriesSheet> {
             children: [
               for (final area in BodyArea.values)
                 AppChip(
+                  // Rândurile se ating (fără spațiu între locurile de 44): zona rămâne de 44 în înălțime;
+                  // 48 ar cere 4 px între rânduri (TODO, ținte de 48).
+                  touchZone: const Size(AppSizes.touchZone, 0),
                   label: area.label(l10n),
                   role: AppChipRole.toggle,
                   selected: _selected.contains(area),

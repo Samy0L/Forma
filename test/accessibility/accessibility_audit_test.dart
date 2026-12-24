@@ -4,24 +4,26 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/theme/theme.dart';
+import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
+import 'package:forma/l10n/app_localizations.dart';
 
 import '../support/app_harness.dart';
 import '../support/fake_account_repository.dart';
 import '../support/plan_fixtures.dart';
+import '../support/touch_targets.dart';
 import '../support/workout_fixtures.dart';
 
 /// Auditul de accesibilitate al ecranelor principale (Etapa 8, pasul 8C):
 /// - fiecare element apăsabil are o etichetă pentru TalkBack / VoiceOver;
 /// - contrastul textului față de fundalul de sub el (WCAG AA: 4,5:1, 3:1 la textul mare), din
 ///   culorile din cod, nu din pixeli (marginile netezite ale literelor dau valori false);
-/// - textul mărit la 1,3× încape pe ecranul din design și pe cel mic, în ambele limbi.
-///
-/// Zonele de atingere (cel puțin 44×44, fără suprapuneri) le verifică `checkTouchTargets` în
-/// testele fiecărui ecran.
+/// - textul mărit la 1,3× încape pe ecranul din design și pe cel mic, în ambele limbi;
+/// - zonele de atingere și dreptunghiurile citite de TalkBack / VoiceOver au 48×48, fără suprapuneri,
+///   pe ecrane și pe foile deschise de pe ele (Etapa 9); excepțiile sunt numite în [_narrowTargets].
 void main() {
   setUpAll(loadAppFonts);
 
@@ -154,6 +156,97 @@ void main() {
       accountRepository: account(outdated: {ConsentKind.healthData}),
     ),
   };
+
+  /// Foile deschise de pe ecranele principale.
+  final sheets = <String, Future<void> Function(WidgetTester, Size, Locale)>{
+    'Chestionar, Accidentări': (t, size, locale) async {
+      await screens['Chestionar']!(t, size, locale, 1);
+      final text = find.text(lookupAppLocalizations(locale).injuriesAdd);
+      await t.scrollUntilVisible(text, 200, scrollable: find.byType(Scrollable).first);
+      await tap(t, lookupAppLocalizations(locale).injuriesAdd);
+    },
+    'Azi, Mută sau sari peste': (t, size, locale) async {
+      await screens['Azi']!(t, size, locale, 1);
+      final text = find.text(lookupAppLocalizations(locale).todayOptionsLink);
+      await t.scrollUntilVisible(text, 200, scrollable: find.byType(Scrollable).first);
+      await tap(t, lookupAppLocalizations(locale).todayOptionsLink);
+    },
+    'Ghidat, Aparat ocupat?': (t, size, locale) async {
+      await screens['Ghidat, seria']!(t, size, locale, 1);
+      final text = find.text(lookupAppLocalizations(locale).workoutMachineBusy);
+      await t.scrollUntilVisible(text, 200, scrollable: find.byType(Scrollable).first);
+      await tap(t, lookupAppLocalizations(locale).workoutMachineBusy);
+    },
+    'Comunitate, Detalii grup': (t, size, locale) async {
+      await pumpForma(
+        t,
+        route: AppRoutes.community,
+        size: size,
+        locale: locale,
+        savedPlan: designSavedPlan(),
+        community: inChat,
+      );
+      await t.tap(find.bySemanticsLabel(lookupAppLocalizations(locale).communityInfo));
+      await t.pump(const Duration(milliseconds: 400));
+    },
+  };
+
+  group('zone de atingere de 48', () {
+    for (final locale in AppLocales.supported) {
+      for (final (sizeName, size) in [('390×844', designScreen), ('320×568', smallScreen)]) {
+        testWidgets('ecranele și foile · ${locale.languageCode} · $sizeName', (tester) async {
+          final semantics = tester.ensureSemantics();
+          final narrow = <String>{};
+          final states = <String, Future<void> Function()>{
+            for (final MapEntry(key: name, value: open) in screens.entries) name: () => open(tester, size, locale, 1),
+            for (final MapEntry(key: name, value: open) in sheets.entries) name: () => open(tester, size, locale),
+          };
+          // Pe 320, cele 7 zile din „Zile” au coloane de ~39 (TODO): 7×44 nu încap în rând.
+          final belowMinimum = size == smallScreen ? {'DayToggle'} : const <String>{};
+          for (final MapEntry(key: name, value: open) in states.entries) {
+            try {
+              await open();
+            } catch (e) {
+              fail('$name: nu s-a deschis: $e');
+            }
+            final sheet = find.byType(AppBottomSheet);
+            final within = sheet.evaluate().isEmpty ? null : sheet;
+            final scrollables = within == null
+                ? find.byType(Scrollable)
+                : find.descendant(of: sheet, matching: find.byType(Scrollable));
+            // Lista verticală cea mai mare (Comunitatea are și rândul orizontal al grupurilor); o foaie
+            // fără listă se verifică întreagă.
+            final vertical =
+                scrollables.evaluate().where((e) => (e.widget as Scrollable).axisDirection.index.isEven).toList()
+                  ..sort((a, b) => (b.size!.width * b.size!.height).compareTo(a.size!.width * a.size!.height));
+            final list = vertical.isEmpty ? sheet : find.byElementPredicate((e) => e == vertical.first);
+            Future<void> check() async {
+              try {
+                checkTouchTargets(tester, list, {}, within: within, belowMinimum: belowMinimum);
+              } on TestFailure catch (e) {
+                fail('$name: $e');
+              }
+              narrow.addAll(_expectSemanticZones(tester, name, within: within, belowMinimum: belowMinimum));
+            }
+
+            await check();
+            final state = vertical.isEmpty ? null : tester.state<ScrollableState>(list);
+            while (state != null &&
+                state.position.axis == Axis.vertical &&
+                state.position.pixels < state.position.maxScrollExtent) {
+              state.position.jumpTo((state.position.pixels + 300).clamp(0, state.position.maxScrollExtent));
+              await tester.pump(const Duration(milliseconds: 400));
+              await check();
+            }
+            await tester.pumpWidget(const SizedBox.shrink());
+          }
+          // Doar excepțiile știute rămân sub 48 pe o latură (vezi [_narrowTargets]).
+          expect(narrow.difference(_narrowTargets), isEmpty);
+          semantics.dispose();
+        });
+      }
+    }
+  });
 
   group('verificarea contrastului', () {
     Widget onVolt(Color text) => Directionality(
@@ -319,4 +412,96 @@ double _contrast(Color a, Color b) {
   final la = a.computeLuminance();
   final lb = b.computeLuminance();
   return (la > lb ? la + 0.05 : lb + 0.05) / (la > lb ? lb + 0.05 : la + 0.05);
+}
+
+/// Elementele cu zona cerută explicit „cât locul din layout” pe o latură (44 în loc de 48), din
+/// lipsă de loc fără o schimbare de design (TODO, ținte de 48):
+/// - zilele din calendar, în lățime, pe ecranele sub ~350 px;
+/// - zilele din „Zile”, în lățime, pe ecranele sub ~380 px (pe 320 au ~39, sub 44: TODO);
+/// - motivele din Înlocuire și zonele din Accidentări: rândurile de pastile se ating.
+const _narrowTargets = {
+  'Pressable ← _DayCell ← Expanded',
+  'Pressable ← DayToggle ← Expanded',
+  'Pressable ← AppChip ← Wrap',
+};
+
+/// Fiecare nod apăsabil vizibil are cel puțin 48×48 (44 pe latura pe care zona lui e cerută
+/// „cât locul din layout”). Întoarce creatorii zonelor mai înguste de 48.
+Set<String> _expectSemanticZones(
+  WidgetTester tester,
+  String screen, {
+  Finder? within,
+  Set<String> belowMinimum = const {},
+}) {
+  final dpr = tester.view.devicePixelRatio;
+  final view = Offset.zero & tester.view.physicalSize / dpr;
+  final layer = within == null ? null : tester.renderObject(within);
+  final zones = <(RenderMinTouchTarget, Rect)>[
+    for (final box in tester.allRenderObjects.whereType<RenderMinTouchTarget>().toSet())
+      if (box.attached && box.hasSize) (box, box.localToGlobal(box.touchRect.topLeft) & box.touchRect.size),
+  ];
+  final narrow = <String>{};
+  final problems = <String>[];
+  final root = tester.binding.renderViews.first.owner!.semanticsOwner!.rootSemanticsNode!;
+  void visit(SemanticsNode node, Matrix4 parent) {
+    final transform = parent.clone();
+    if (node.transform != null) transform.multiply(node.transform!);
+    final data = node.getSemanticsData();
+    if (!node.isInvisible &&
+        !node.isMergedIntoParent &&
+        (data.hasAction(SemanticsAction.tap) || data.hasAction(SemanticsAction.longPress))) {
+      final r = MatrixUtils.transformRect(transform, node.rect);
+      final rect = Rect.fromLTRB(r.left / dpr, r.top / dpr, r.right / dpr, r.bottom / dpr);
+      // Doar nodurile întregi pe ecran (cele tăiate de marginea listei se verifică după derulare).
+      if (view.intersect(rect) == rect && rect.top > 0.5) {
+        RenderMinTouchTarget? owner;
+        for (final (box, zone) in zones) {
+          if (zone.contains(rect.center) && (owner == null || zone.width * zone.height < _area(owner))) owner = box;
+        }
+        final inLayer = layer == null || owner == null || _isUnder(layer, owner);
+        if (inLayer && (owner == null || _wholeInViewport(owner))) {
+          final name = owner?.debugCreator.toString().split(' ← ').skip(1).take(3).join(' ← ') ?? 'fără MinTouchTarget';
+          final exempt = belowMinimum.any(name.contains);
+          final layoutOnly = exempt ? 0.0 : AppSizes.minTouchTarget;
+          final minWidth = owner?.zone.width == 0 ? layoutOnly : AppSizes.touchZone;
+          final minHeight = owner?.zone.height == 0 ? layoutOnly : AppSizes.touchZone;
+          if (rect.width < minWidth - 0.01 || rect.height < minHeight - 0.01) {
+            problems.add('„${data.label}” ($name): ${rect.size}');
+          } else if (rect.width < AppSizes.touchZone - 0.01 || rect.height < AppSizes.touchZone - 0.01) {
+            narrow.add(name);
+          }
+        }
+      }
+    }
+    node.visitChildren((child) {
+      visit(child, transform);
+      return true;
+    });
+  }
+
+  visit(root, Matrix4.identity());
+  expect(problems, isEmpty, reason: '$screen:\n${problems.join('\n')}');
+  return narrow;
+}
+
+double _area(RenderMinTouchTarget box) => box.touchRect.width * box.touchRect.height;
+
+bool _isUnder(RenderObject ancestor, RenderObject node) {
+  for (RenderObject? r = node.parent; r != null; r = r.parent) {
+    if (identical(r, ancestor)) return true;
+  }
+  return false;
+}
+
+/// Zona lui [box] e întreagă în lista (sau foaia derulabilă) care îl conține.
+bool _wholeInViewport(RenderMinTouchTarget box) {
+  final zone = box.localToGlobal(box.touchRect.topLeft) & box.touchRect.size;
+  for (RenderObject? r = box.parent; r != null; r = r.parent) {
+    if (r is RenderAbstractViewport) {
+      final viewport = r as RenderBox;
+      final bounds = viewport.localToGlobal(Offset.zero) & viewport.size;
+      return bounds.intersect(zone) == zone;
+    }
+  }
+  return true;
 }

@@ -246,6 +246,9 @@ class _ForgotToggle extends StatelessWidget {
       expanded: expanded,
       child: Pressable(
         onTap: onPressed,
+        // Sub rândul etichetei vine direct câmpul parolei, cu „Arată parola”: zona rămâne cât
+        // rândul (44) în înălțime, ca să nu intre peste butonul din câmp (TODO, ținte de 48).
+        touchZone: const Size(AppSizes.touchZone, 0),
         child: Padding(
           padding: const EdgeInsets.only(left: AppSpacing.s8),
           child: SizedBox(

@@ -69,7 +69,7 @@ void main() {
   });
 
   testWidgets(
-    'în galerie, orice element apăsabil are o zonă de minim 44×44 care primește atingerea, '
+    'în galerie, orice element apăsabil are o zonă de 48×48 care primește atingerea, '
     'fără suprapuneri, pe fundal deschis și închis',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844) * 3;

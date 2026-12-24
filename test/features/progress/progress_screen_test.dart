@@ -243,25 +243,35 @@ void main() {
   });
 
   group('layout', () {
-    testWidgets('zilele calendarului au rânduri de 44: zona de atingere a unei zile e de cel puțin 44×44', (
+    testWidgets('zilele calendarului au rânduri și coloane de 48: zona și nodul unei zile au 48×48', (
       tester,
     ) async {
       await _pump(tester);
       for (final day in ['Miercuri, 2', 'Luni, 14', 'Miercuri, 16']) {
-        final zone = tester.getSize(find.bySemanticsLabel('$day decembrie, antrenament făcut'));
-        expect(zone.width, greaterThanOrEqualTo(44), reason: day);
-        expect(zone.height, greaterThanOrEqualTo(44), reason: day);
+        final zone = tester.getSemantics(find.bySemanticsLabel('$day decembrie, antrenament făcut')).rect;
+        expect(zone.width, moreOrLessEquals(48, epsilon: 0.01), reason: day);
+        expect(zone.height, moreOrLessEquals(48, epsilon: 0.01), reason: day);
       }
-      // Rândurile sunt la 44 px unul de altul (în design 42).
+      // Rândurile sunt la 48 px unul de altul (în design 42; hotărârea din 24.12.2026).
       final row1 = tester.getCenter(find.bySemanticsLabel('Miercuri, 2 decembrie, antrenament făcut'));
       final row2 = tester.getCenter(find.bySemanticsLabel('Miercuri, 9 decembrie'));
-      expect(row2.dy - row1.dy, 44);
+      expect(row2.dy - row1.dy, 48);
+    });
+
+    testWidgets('pe un ecran îngust, coloanele calendarului rămân de cel puțin 44', (tester) async {
+      await _pump(tester, size: smallScreen);
+      final zone = tester.getSemantics(find.bySemanticsLabel('Luni, 14 decembrie, antrenament făcut')).rect;
+      expect(zone.width, greaterThanOrEqualTo(44));
+      expect(zone.width, lessThan(48));
+      expect(zone.height, moreOrLessEquals(48, epsilon: 0.01));
     });
 
     // 360 e lățimea obișnuită pe Android; la 320 calendarul intră în marginea paginii.
     for (final size in [designScreen, const Size(360, 740), smallScreen]) {
       final tag = '${size.width.toInt()}×${size.height.toInt()}';
-      testWidgets('orice element apăsabil are o zonă de minim 44×44, fără suprapuneri · $tag', (tester) async {
+      testWidgets('orice element apăsabil are o zonă de 48×48 (coloanele înguste: 44), fără suprapuneri · $tag', (
+        tester,
+      ) async {
         await _pump(tester, size: size);
         // 6 zile făcute, 2 săgeți, „Toate”, „Compară pozele” și cele 5 taburi.
         expect(await _checkAllTargets(tester), greaterThanOrEqualTo(15));

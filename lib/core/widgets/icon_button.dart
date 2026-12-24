@@ -47,6 +47,7 @@ class AppIconButton extends StatelessWidget {
     this.size = AppSizes.control,
     this.iconSize = 18,
     this.iconStrokeWidth,
+    this.touchZoneAlignment = Alignment.center,
   });
 
   final AppIconData icon;
@@ -59,6 +60,9 @@ class AppIconButton extends StatelessWidget {
   final double size;
   final double iconSize;
   final double? iconStrokeWidth;
+
+  /// Unde crește zona de atingere de 48 (vezi [MinTouchTarget.zoneAlignment]).
+  final Alignment touchZoneAlignment;
 
   @override
   Widget build(BuildContext context) {
@@ -93,6 +97,7 @@ class AppIconButton extends StatelessWidget {
       onTap: onPressed,
       semanticLabel: semanticLabel,
       excludeChildSemantics: true,
+      touchZoneAlignment: touchZoneAlignment,
       feedback: highlight ? PressFeedback.none : PressFeedback.fade,
       builder: (context, pressed) => Container(
         width: size,

@@ -289,8 +289,9 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
   }
 }
 
-/// Cât e rândul pastilelor mai înalt decât pastilele (36): zona de atingere are 44.
-const double _pillsExtra = (AppSizes.minTouchTarget - AppSizes.chipMedium) / 2;
+/// Cât e rândul pastilelor mai înalt decât pastilele (36): lista e cât zona de atingere (48),
+/// ca zona să nu fie tăiată de marginile listei; spațiile de deasupra și de dedesubt scad cu tot atât.
+const double _pillsExtra = (AppSizes.touchZone - AppSizes.chipMedium) / 2;
 
 /// „COMUNITATE” + ⓘ; „Cluj-Napoca · 128 membri”; „Grupul localității din profilul tău.”.
 class _Header extends StatelessWidget {
@@ -372,7 +373,7 @@ class _GroupPills extends StatelessWidget {
       label: l10n.communityGroupsLabel,
       container: true,
       child: SizedBox(
-        height: AppSizes.minTouchTarget,
+        height: AppSizes.touchZone,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.pageTabs),
