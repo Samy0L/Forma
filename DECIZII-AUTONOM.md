@@ -1968,6 +1968,23 @@ Am scanat 154 de commit-uri, pe toate ramurile: numele fișierelor comise vreoda
   - **`geolocator` 14.0 → 14.2 (minor), dar nu se poate rezolva.** 14.2 aduce `geolocator_linux` 0.3, care cere `dbus` 0.7, iar `wakelock_plus` 1.8 cere `dbus` 0.8. Conflictul vine din pachetele pentru Linux, pe care nu le folosim. **Recomand** să așteptăm o versiune nouă a `geolocator_linux`. 14.2 nu are nimic important pentru noi.
   - **`cross_file` 0.4, `geolocator_windows` 0.3, `material_color_utilities` 0.13.1:** indirecte, blocate de pachetele care le folosesc (sau de SDK-ul Flutter). Se rezolvă singure când acele pachete se actualizează.
 
+### Decizii 10E: permisiunile
+
+- **Lista finală:** LANSARE.md §8b, cu motivul și ecranul pentru fiecare permisiune, Android și iOS. Pe Android am luat-o din manifestul final al build-ului de release, după ce s-au unit manifestele pluginurilor.
+- **Nicio permisiune nefolosită:**
+  - `WAKE_LOCK` e scoasă (10B);
+  - `ACCESS_FINE_LOCATION` era deja scoasă;
+  - galeria nu cere permisiune pe Android (selectorul de poze al sistemului).
+
+  Cele rămase fără dialog le aduc pluginurile și sunt folosite. `RECEIVE_BOOT_COMPLETED` și `VIBRATE` vin cu notificările (mementoul trebuie să rămână după repornirea telefonului), iar `USE_FINGERPRINT` e pentru deblocarea pozelor pe Android 7–8.
+- **Textele iOS aliniate cu ce face aplicația.** Apple respinge textele care nu descriu folosirea reală:
+  - **locația:** spunea „orașul și cartierul, ca să-ți arate grupul local”. Aplicația folosește locația o singură dată, ca să sugereze localitățile din apropiere, iar grupul vine din localitatea din profil. Textul nou spune asta.
+  - **galeria:** pomenea doar aparatele. Din galerie se pot alege și pozele de progres.
+  - **camera:** „pozele de start” → „pozele de progres”, pentru că și mementoul cere poze noi.
+
+  Schimbate în `Info.plist`, `ro.lproj` și `en.lproj`.
+- **`NSPhotoLibraryUsageDescription` rămâne,** deși selectorul sistemului (PHPicker) nu cere acces la galerie: `image_picker` îl cere în documentație, iar fără el unele căi vechi din plugin ar opri aplicația.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

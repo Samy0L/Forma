@@ -300,6 +300,45 @@ Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Et
 
   Cerințele Apple pentru aplicațiile cu chat (filtrare, raportare, blocare, contact publicat) sunt în secțiunea 1.
 
+## 8b. Permisiunile: lista finală (Etapa 10E)
+
+Fiecare permisiune e cerută abia pe ecranul care o folosește, după un ecran al nostru care explică de ce. Refuzul nu blochează restul aplicației.
+
+### Android (din manifestul final al build-ului de release)
+
+| Permisiune | De ce | Unde e cerută |
+|---|---|---|
+| `CAMERA` | Recunoașterea aparatelor și pozele de progres | Chestionar › Scanare (și Profil › Echipament), Pozele de start, Înainte / după › poze noi. Dialog al sistemului, după explicația noastră |
+| `ACCESS_COARSE_LOCATION` | O singură dată, ca să sugerăm localitățile din apropiere. Calculul se face pe telefon | Localitatea ta › „Folosește locația aproximativă” (la crearea contului și din Profil). Dialog al sistemului. Fără `ACCESS_FINE_LOCATION` |
+| `READ_CALENDAR`, `WRITE_CALENDAR` | Antrenamentele în calendar; orele ocupate (fără titluri) pentru „Sugerează zile libere” | Profil › Calendar, după ecranul „Antrenamentele tale, în calendar”. Dialog al sistemului |
+| `POST_NOTIFICATIONS` | Mementoul pentru pozele de progres | Înainte / după › memento, după ecranul „Memento pentru poze”. Dialog al sistemului (Android 13+) |
+| `RECEIVE_BOOT_COMPLETED` | Mementoul programat rămâne după repornirea telefonului (`flutter_local_notifications`) | Fără dialog |
+| `VIBRATE` | Notificarea mementoului poate vibra (`flutter_local_notifications`) | Fără dialog |
+| `USE_BIOMETRIC`, `USE_FINGERPRINT` | Deschiderea pozelor private cu amprenta sau fața (`local_auth`). `USE_FINGERPRINT` e pentru Android 7–8 | Înainte / după, când pozele sunt blocate. Fără dialog de permisiune |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Contul, sincronizarea, Comunitatea, statisticile cu acord. Starea rețelei: PostHog și playerul clipurilor | Fără dialog |
+| `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | Internă (androidx.core), de semnătură: doar aplicația noastră o are | Fără dialog |
+
+Scoase sau neadăugate:
+- `WAKE_LOCK`: o adaugă playerul video (ExoPlayer), dar nu o folosim. Ecranul rămâne aprins în antrenament prin `wakelock_plus`, care nu are nevoie de ea. E scoasă din manifest cu `tools:node="remove"`.
+- Galeria: fără `READ_MEDIA_IMAGES` sau `READ_EXTERNAL_STORAGE`. `image_picker` folosește selectorul de poze al sistemului, care nu cere permisiune.
+- `ACCESS_FINE_LOCATION`: o aduce `geolocator`; e scoasă la fel, cu `tools:node="remove"`.
+- Fără locația în fundal, fără microfon, fără `SCHEDULE_EXACT_ALARM`.
+
+Data safety (secțiunea 10) și fișa din Play Console trebuie să rămână în acord cu tabelul. La orice plugin nou: `build/app/intermediates/merged_manifests/release/` arată ce permisiuni aduce.
+
+### iOS (`Info.plist`, cu textele în `ro.lproj` și `en.lproj`)
+
+| Cheie | De ce | Unde e cerută |
+|---|---|---|
+| `NSCameraUsageDescription` | Recunoașterea aparatelor și pozele de progres | Aceleași ecrane ca la Android |
+| `NSPhotoLibraryUsageDescription` | O poză aleasă din galerie: un aparat de recunoscut sau o poză de progres | Butonul „Alege din galerie”. Selectorul sistemului (PHPicker) nu cere acces la toată galeria; textul rămâne pentru că `image_picker` îl cere |
+| `NSLocationWhenInUseUsageDescription` (+ `NSLocationDefaultAccuracyReduced`) | Localitățile din apropiere, o singură dată, cu precizie redusă | Localitatea ta › „Folosește locația aproximativă” |
+| `NSCalendarsUsageDescription` (iOS 16 și mai vechi), `NSCalendarsFullAccessUsageDescription` (iOS 17+) | Ca la Android | Profil › Calendar |
+| `NSFaceIDUsageDescription` | Deschiderea pozelor private cu Face ID | Înainte / după, când pozele sunt blocate |
+| Notificările (fără cheie în `Info.plist`) | Mementoul pentru poze | Înainte / după › memento, după ecranul nostru |
+
+Fără microfon. Dacă Apple cere totuși `NSMicrophoneUsageDescription` la încărcare, textul e pregătit în secțiunea 8.
+
 ## 9. Testele rămase pe telefon
 
 - [ ] **Tu:** **testul cu două dispozitive simultan** (cu emulatorul sau cu un al doilea telefon), cu două conturi din aceeași zonă:
