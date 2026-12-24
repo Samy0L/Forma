@@ -1612,6 +1612,38 @@ Pe `etapa-7`, un commit pe sub-pas, toate trimise pe `origin/etapa-7`: 7D `66d65
 - **Cererea din nou, ca la statistici:** câte un rând pe Azi, în același card, în ordinea sănătate, statistici, noutăți. Foaia de la statistici a devenit una generală (`consent_renewal_sheet.dart`); cheile de text comune au nume generale (`consentRenewal…`).
 - **La deconectare**, foaia „Ștergi datele de pe telefon?” consideră copia din cont la zi doar cu acordul valabil (varianta mai sigură: nu promite o copie care poate fi veche).
 
+## Plan pas 8 (lucru autonom, 24.12.2026)
+
+Am trecut prin tot TODO.md. Reguli: migrări doar locale; nimic pe `main`, în consolă sau în Google Cloud; nicio funcție în afara TODO; fără schimbări de design la ecranele cu design.
+
+**De făcut singur, în ordinea importanței pentru utilizator** (câte un commit pe punct):
+
+1. **8B.1, Azi la schimbarea zilei.** Dacă aplicația stă deschisă peste miezul nopții sau revine din fundal a doua zi, Azi arată ziua de ieri până la o schimbare. Remediul: un „ceas al zilei” care se reîmprospătează la miezul nopții și la revenirea în aplicație; Azi, Progres și programul îl urmăresc. Fără schimbări vizuale.
+2. **8B.2, atingerea notificării pozelor deschide Comparatorul.** Acum deschide Azi. Notificarea primește o destinație (`payload`), iar aplicația o urmează și la pornirea din notificare. Doar reminderul pozelor; notificarea pauzei rămâne cum e (revine în antrenament).
+3. **8B.3, nume scurte pentru exercițiile cu nume lungi** (ro și en), ca butonul din Înlocuire să spună „Înlocuiește cu …” în loc de doar „Înlocuiește”. Doar unde numele întreg nu încape; restul rămân cu numele întreg.
+4. **8B.4, Comunitatea: mesajele mai vechi la derulare.** Serverul primește deja `older_than`; chatul încarcă următoarele 100 când ajungi sus. Fără element vizual nou (doar indicatorul de încărcare existent, dacă există; altfel nimic).
+
+Apoi **8C** (accesibilitatea) și **8D** (pornirea aplicației), cum ai cerut.
+
+**Cer o hotărâre de-a ta, nu le fac** (cu varianta mea recomandată):
+
+- **„Anulează” la „Sari peste”**: recomand un rând „Ai sărit peste ziua asta · Anulează” pe Azi până la miezul nopții. Cere design.
+- **Durata antrenamentului** (designul arată 40 min): recomand să rămână durata planului; o alegere 30 / 45 / 60 ar schimba planul și cere design.
+- **Zilele libere la alegerea zilelor** (calendarul în chestionar): recomand să vină odată cu schimbarea zilelor din Profil, nu în chestionar (mai puține permisiuni la prima pornire).
+- **Schimbarea emailului**: cere șablonul „Change email” în consolă și un ecran fără design. Recomand după SMTP-ul propriu (LANSARE.md).
+- **„Refă planul” și „Schimbarea echipamentului” din Profil**: recomand un singur flux, „Refă planul”, cu confirmare, care reia chestionarul de la echipament și păstrează istoricul. Cere design pentru confirmare.
+- **Două telefoane cu același cont**: recomand „Adu planul din cont” în Profil › Datele de antrenament. Cere design.
+- **Mânerele de selecție în câmpul de mesaj**: elemente vizuale noi; recomand mânerele sistemului (Cupertino pe iOS, cele din Android pe Android), dar asta aduce stiluri implicite pe care regulile le interzic fără acordul tău.
+- **Codul QR pentru TOTP în panou**: cere un pachet nou (`flutter_svg` sau `qr`). Recomand `qr` (desenăm noi pătratele, fără SVG).
+- **Notificări pentru raportări noi (moderatori)**: recomand un punct pe tabul Comunitate; cere design.
+- **Indicațiile vocale** (pachet `flutter_tts`) și **Favoritele** (un loc unde se văd): cer design și, la prima, un pachet.
+- **Calendarul care se prelungește fără deschiderea aplicației**: ar cere lucru în fundal (`workmanager`); recomand să rămână cum e (se prelungește la fiecare deschidere).
+- **Iconițele panoului web**: cer sigla de la designer.
+- **Textele panoului într-un pachet separat**: recomand să așteptăm până crește panoul.
+- **Editor de catalog în panou**: funcții noi de admin; recomand după lansare.
+
+**Nu sunt de dezvoltare** (le faci tu sau cer cloud ori telefon): PostHog și Sentry, documentele pe forma-dev, testele pe telefon (galerie, reminder, calendar, Comunitate, sincronizare, ștergere cont), clipul de probă, TOTP și hook-ul pe forma-dev, push, email, Realtime la scară, lista de localități, sincronizarea pozelor (Etapa 6, cu hotărârea ta despre criptare).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
