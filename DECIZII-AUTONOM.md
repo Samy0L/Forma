@@ -1693,6 +1693,39 @@ Ecranele: Bun venit, chestionarul (obiectiv, echipament, forță, zile, planul),
 
 Pe telefon trebuie măsurat din nou, inclusiv cu serverul (`Supabase.initialize`, care acum se suprapune cu citirea versiunii). E notat în TODO.
 
+### Rezumat pasul 8 (24.12.2026, lucru autonom)
+
+**Terminat**, pe `etapa-8` (din `v0.7.0`), câte un commit pe sub-pas, toate publicate pe `origin/etapa-8`. Nimic pe `main`, în consolă, în Google Cloud sau pe forma-dev:
+
+- **8A** (`4928e87`): acordul pentru datele de sănătate și cel pentru noutăți, legate de versiunea textului. Migrarea `20261228100000` e doar locală;
+- **8B** (`b2e683a`): planul;
+- **8B.1** (`43c860c`): Azi trece singur la ziua nouă;
+- **8B.2** (`7ea6cfa`): notificarea pozelor deschide Comparatorul;
+- **8B.3** (`8a68cfe`): nume scurte pentru exerciții;
+- **8B.4** (`71cbdfe`): mesajele mai vechi din chat;
+- **8C** (`125679c`): auditul de accesibilitate;
+- **8D** (`d98d5e9`): pornirea aplicației.
+
+**Verificări la final:**
+
+| Verificare | Rezultat |
+|---|---|
+| `flutter analyze` | curat |
+| `flutter test` | 1419 trec |
+| pgTAP, după `db reset` | 641 trec |
+| Deno | 37 trec |
+| Python | 45 OK |
+| `flutter build apk --debug` | construit |
+
+Supabase local și emulatorul sunt oprite.
+
+**De făcut de tine** (detaliile sunt în TODO.md):
+
+1. migrarea `20261228100000` pe forma-dev, cu dry-run;
+2. hotărârile din „Plan pas 8”;
+3. țintele de 48 (schimbare de design);
+4. TalkBack / VoiceOver și pornirea, pe telefon.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
