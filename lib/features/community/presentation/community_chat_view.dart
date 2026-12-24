@@ -217,7 +217,7 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
                           ),
                         ),
                       ),
-                      AsyncData(value: final list) => _ChatList(items: list, onReport: _report),
+                      AsyncData(value: final list) => _ChatList(groupId: group.id, items: list, onReport: _report),
                       // Pe ecranul mic cu text mare, locul dintre bara de sus și cea de scris e mic: derulează.
                       AsyncError() => Center(
                         child: SingleChildScrollView(
@@ -452,17 +452,66 @@ class _AnnouncementBanner extends ConsumerWidget {
   }
 }
 
-/// Mesajele, de jos în sus: lista pornește de la cel mai nou.
-class _ChatList extends ConsumerWidget {
-  const _ChatList({required this.items, required this.onReport});
+/// Mesajele, de jos în sus: lista pornește de la cel mai nou. Aproape de capătul de sus se cer
+/// mesajele mai vechi (o pagină odată, până nu mai sunt), fără element vizual nou.
+class _ChatList extends ConsumerStatefulWidget {
+  const _ChatList({required this.groupId, required this.items, required this.onReport});
 
+  final String groupId;
   final List<ChatItem> items;
   final void Function(ChatItem item) onReport;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_ChatList> createState() => _ChatListState();
+}
+
+class _ChatListState extends ConsumerState<_ChatList> {
+  /// Cât mai e până sus când se cere pagina următoare.
+  static const double _olderThreshold = 600;
+
+  bool _loadingOlder = false;
+  bool _noMoreOlder = false;
+
+  @override
+  void didUpdateWidget(_ChatList old) {
+    super.didUpdateWidget(old);
+    if (old.groupId != widget.groupId) _noMoreOlder = false;
+  }
+
+  /// La derulare și când se schimbă lungimea listei (și o primă pagină care nu umple ecranul).
+  bool _onScroll(Notification notification) {
+    final metrics = switch (notification) {
+      ScrollNotification(:final metrics) || ScrollMetricsNotification(:final metrics) => metrics,
+      _ => null,
+    };
+    // Lista e întoarsă: „după” înseamnă spre mesajele mai vechi, sus.
+    if (metrics != null && metrics.axis == Axis.vertical && metrics.extentAfter < _olderThreshold) {
+      unawaited(_loadOlder());
+    }
+    return false;
+  }
+
+  Future<void> _loadOlder() async {
+    if (_loadingOlder || _noMoreOlder) return;
+    _loadingOlder = true;
+    try {
+      final more = await ref.read(chatRepositoryProvider).loadOlder(widget.groupId);
+      if (!more) _noMoreOlder = true;
+    } on Object {
+      // Fără rețea: se reîncearcă la următoarea derulare.
+    } finally {
+      _loadingOlder = false;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return ListView.separated(
+    final items = widget.items;
+    final onReport = widget.onReport;
+    return NotificationListener<Notification>(
+      onNotification: _onScroll,
+      child: ListView.separated(
       reverse: true,
       padding: const EdgeInsets.fromLTRB(AppSpacing.pageTabs, AppSpacing.s14, AppSpacing.pageTabs, AppSpacing.s14),
       itemCount: items.length,
@@ -495,6 +544,7 @@ class _ChatList extends ConsumerWidget {
           },
         );
       },
+      ),
     );
   }
 
@@ -510,7 +560,7 @@ class _ChatList extends ConsumerWidget {
         ? l10n.communityBravoTake(item.author.firstName, item.bravoCount)
         : l10n.communityBravoGive(item.author.firstName, item.bravoCount),
     onAction: item.mine ? null : () => unawaited(ref.read(chatRepositoryProvider).toggleBravo(item.id)),
-    onLongPress: item.mine ? null : () => onReport(item),
+    onLongPress: item.mine ? null : () => widget.onReport(item),
   );
 }
 

@@ -1644,6 +1644,15 @@ Apoi **8C** (accesibilitatea) și **8D** (pornirea aplicației), cum ai cerut.
 
 **Nu sunt de dezvoltare** (le faci tu sau cer cloud ori telefon): PostHog și Sentry, documentele pe forma-dev, testele pe telefon (galerie, reminder, calendar, Comunitate, sincronizare, ștergere cont), clipul de probă, TOTP și hook-ul pe forma-dev, push, email, Realtime la scară, lista de localități, sincronizarea pozelor (Etapa 6, cu hotărârea ta despre criptare).
 
+### Decizii 8B (în timpul lucrului)
+
+- **8B.4, mesajele mai vechi**:
+  - câte 100 pe pagină (cât era deja prima pagină; serverul acceptă cel mult 200);
+  - pagina următoare se cere când mai sunt sub 600 px până sus. Se cere și când prima pagină nu umple ecranul;
+  - o singură cerere odată. Fără rețea nu apare nimic nou: se reîncearcă la următoarea derulare;
+  - fără element vizual nou, pentru că chatul nu avea un indicator de încărcare;
+  - la fiecare schimbare se reîncarcă doar pagina cea mai nouă, ca înainte. Mesajele care ies din ea pentru că au venit altele mai noi rămân în listă. Cele scoase de server din mijlocul ei (șterse, autor blocat) dispar. Regula e o clasă pură, `ChatPages`, cu teste.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

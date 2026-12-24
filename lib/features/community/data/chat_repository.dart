@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../domain/chat_pages.dart';
 import '../domain/community.dart';
 import '../domain/community_settings.dart';
 import 'community_test_data.dart';
@@ -12,8 +13,12 @@ import 'community_test_data.dart';
 /// și se transmit serverului, care le aplică și el (mesajele raportate și cele ale oamenilor
 /// blocați nu mai ajung la utilizator).
 abstract interface class ChatRepository {
-  /// Mesajele grupului, de la cel mai vechi; un nou eveniment la fiecare schimbare.
+  /// Mesajele grupului, de la cel mai vechi; un nou eveniment la fiecare schimbare. La început, doar
+  /// cele mai noi; cele dinainte vin cu [loadOlder].
   Stream<List<ChatItem>> watch(String groupId);
+
+  /// Adaugă în lista urmărită ([watch]) mesajele dinaintea celor încărcate. `false` când nu mai sunt.
+  Future<bool> loadOlder(String groupId);
 
   /// [text] trebuie să treacă de `ChatText.normalize`, altfel [ArgumentError]. Dacă serverul nu-l
   /// primește, [ChatSendException].
@@ -53,7 +58,12 @@ abstract interface class ChatRepository {
 /// Chatul în memorie, pornit cu datele de test. Nimeni nu răspunde. [rejects] și [hides]
 /// simulează regulile serverului (limitele, filtrul de cuvinte).
 class InMemoryChatRepository implements ChatRepository {
-  InMemoryChatRepository({DateTime Function()? now, this.rejects, this.hides}) : _now = now ?? DateTime.now;
+  InMemoryChatRepository({DateTime Function()? now, this.rejects, this.hides, this.pageSize})
+    : _now = now ?? DateTime.now;
+
+  /// Câte mesaje arată [watch] la început (`null`: toate), ca pe server; restul vin cu [loadOlder].
+  final int? pageSize;
+  final Map<String, int> _shown = {};
 
   final DateTime Function() _now;
 
@@ -77,16 +87,42 @@ class InMemoryChatRepository implements ChatRepository {
 
   List<ChatItem> _items(String groupId) => _groups.putIfAbsent(groupId, () => CommunityTestData.seed(groupId, _now()));
 
+  /// Ce vede [watch]: cele mai noi [pageSize] (plus paginile cerute cu [loadOlder]) și tot ce a venit după.
+  List<ChatItem> _visible(String groupId) {
+    final all = _items(groupId);
+    final size = pageSize;
+    if (size == null) return List.unmodifiable(all);
+    final shown = _shown.putIfAbsent(groupId, () => size);
+    return List.unmodifiable(all.length <= shown ? all : all.sublist(all.length - shown));
+  }
+
+  /// Mesaje vechi pentru teste (înaintea celor din datele de test).
+  void seedOlder(String groupId, List<ChatItem> items) {
+    _items(groupId).insertAll(0, items);
+    _changes.add(groupId);
+  }
+
+  @override
+  Future<bool> loadOlder(String groupId) async {
+    final size = pageSize;
+    if (size == null) return false;
+    final all = _items(groupId);
+    final shown = (_shown[groupId] ?? size) + size;
+    _shown[groupId] = shown;
+    _changes.add(groupId);
+    return all.length > shown;
+  }
+
   @override
   Stream<List<ChatItem>> watch(String groupId) {
     late final StreamController<List<ChatItem>> controller;
     StreamSubscription<String>? subscription;
     controller = StreamController<List<ChatItem>>(
       onListen: () {
-        controller.add(List.unmodifiable(_items(groupId)));
+        controller.add(_visible(groupId));
         subscription = _changes.stream
             .where((changed) => changed == groupId)
-            .listen((_) => controller.add(List.unmodifiable(_items(groupId))));
+            .listen((_) => controller.add(_visible(groupId)));
       },
       onCancel: () => subscription?.cancel(),
     );
@@ -95,6 +131,8 @@ class InMemoryChatRepository implements ChatRepository {
 
   void _add(ChatItem item) {
     _items(item.groupId).add(item);
+    // Mesajele noi se văd mereu, ca pe server (pagina cea mai nouă se mută odată cu ele).
+    if (_shown[item.groupId] case final shown?) _shown[item.groupId] = shown + 1;
     _changes.add(item.groupId);
   }
 
@@ -191,7 +229,7 @@ class SupabaseChatRepository implements ChatRepository {
 
   final SupabaseClient _client;
 
-  /// Cele mai noi mesaje ale grupului (cele mai vechi vin într-un pas următor).
+  /// Câte mesaje are o pagină: întâi cele mai noi, apoi câte o pagină la [loadOlder].
   static const int pageSize = 100;
 
   /// Evenimentele apropiate (de ex. un mesaj și „Bravo”-ul lui) dau o singură reîncărcare.
@@ -208,7 +246,7 @@ class SupabaseChatRepository implements ChatRepository {
     late final StreamController<List<ChatItem>> controller;
     controller = StreamController<List<ChatItem>>(
       onListen: () {
-        feed = _GroupFeed(groupId, () => _load(groupId), controller);
+        feed = _GroupFeed(groupId, ({olderThan}) => _load(groupId, olderThan: olderThan), controller);
         _feeds.add(feed);
         feed.channel = _client
             .channel('forma-group-$groupId-${identityHashCode(feed)}')
@@ -248,10 +286,23 @@ class SupabaseChatRepository implements ChatRepository {
     }
   }
 
-  Future<List<ChatItem>> _load(String groupId) async {
+  @override
+  Future<bool> loadOlder(String groupId) async {
+    var more = false;
+    for (final feed in _feeds.toList()) {
+      if (feed.groupId == groupId && await feed.loadOlder()) more = true;
+    }
+    return more;
+  }
+
+  Future<List<ChatItem>> _load(String groupId, {DateTime? olderThan}) async {
     final rows = await _client.rpc<List<dynamic>>(
       'group_messages',
-      params: {'target_group': int.parse(groupId), 'older_than': null, 'max_results': pageSize},
+      params: {
+        'target_group': int.parse(groupId),
+        'older_than': olderThan?.toUtc().toIso8601String(),
+        'max_results': pageSize,
+      },
     );
     final me = _me;
     final unknown = {
@@ -515,11 +566,26 @@ class _GroupFeed {
   _GroupFeed(this.groupId, this._load, this._controller);
 
   final String groupId;
-  final Future<List<ChatItem>> Function() _load;
+  final Future<List<ChatItem>> Function({DateTime? olderThan}) _load;
   final StreamController<List<ChatItem>> _controller;
+  final ChatPages _pages = ChatPages(pageSize: SupabaseChatRepository.pageSize);
   RealtimeChannel? channel;
   Timer? _timer;
   bool _closed = false;
+  Future<bool>? _loadingOlder;
+
+  /// O pagină mai veche (una singură odată); `false` când nu mai sunt mesaje mai vechi.
+  Future<bool> loadOlder() => _loadingOlder ??= _fetchOlder().whenComplete(() => _loadingOlder = null);
+
+  Future<bool> _fetchOlder() async {
+    final cursor = _pages.olderThan;
+    if (!_pages.mayHaveOlder || cursor == null) return false;
+    final page = await _load(olderThan: cursor);
+    if (_closed) return false;
+    _pages.addOlder(page);
+    _controller.add(_pages.items);
+    return _pages.mayHaveOlder;
+  }
 
   void refreshSoon() {
     _timer?.cancel();
@@ -529,7 +595,9 @@ class _GroupFeed {
   Future<void> refresh() async {
     try {
       final items = await _load();
-      if (!_closed) _controller.add(List.unmodifiable(items));
+      if (_closed) return;
+      _pages.replaceNewest(items);
+      _controller.add(_pages.items);
     } on Object catch (error, stack) {
       if (!_closed) _controller.addError(error, stack);
     }

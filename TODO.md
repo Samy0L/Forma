@@ -63,7 +63,6 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **Notificarea pauzei pe telefon (Android și iPhone)**: ieși din aplicație în timpul pauzei → „Pauza s-a terminat · Urmează seria 2 din 3: …” apare la final (pe Android poate întârzia puțin, mai ales cu ecranul stins); revenind în aplicație, notificarea dispare; cu aplicația deschisă, vibrația se simte (pe Android depinde de setarea „Vibrații la atingere”). În Setări → Aplicații → Forma → Notificări canalul se numește „Pauza dintre serii”.
 - [ ] **Etapa 5: criteriile insignei „Mentor”** (acum vine din datele de test).
 - [ ] **Comunitatea: Realtime la scară mare** (pasul 10). Mesajele noi vin prin `postgres_changes`, iar serverul verifică regula de acces pentru fiecare abonat și fiecare mesaj. Merge pentru grupuri mici; la mulți utilizatori activi, trecerea la Realtime Broadcast trimis din baza de date. Tot acolo: un mesaj ascuns dispare pentru ceilalți abia la următoarea reîncărcare, pentru că regula de acces oprește și evenimentul de ascundere.
-- [ ] **Comunitatea: mesajele mai vechi** (pasul 10). Chatul încarcă ultimele 100 de mesaje ale grupului (`group_messages` primește deja `older_than`); încărcarea celor mai vechi la derulare vine într-un pas următor.
 - [ ] **Etapa 5: proiectul din cloud (forma-dev)** (după pasul 0; pentru producție, `LANSARE.md`, secțiunea 4): `npx supabase link` și `npx supabase db push` (doar cu acordul tău, de fiecare dată); apoi, din consolă:
   - Authentication → Hooks → Custom Access Token: funcția `private.custom_access_token_hook` (rolul `app_role` în token);
   - versiunile reale ale Termenilor, Politicii și textelor de consimțământ în `legal_documents` (fără ele nu se pot crea conturi);
@@ -130,3 +129,4 @@ Pe scurt; detaliile sunt în `DECIZII-AUTONOM.md` și în istoricul git.
 - [x] Etapa 8, 8B.1: Azi (și Progres, programul, pozele) trece singur la ziua nouă: la miezul nopții, cu aplicația deschisă, și la revenirea din fundal.
 - [x] Etapa 8, 8B.2: atingerea reminderului pentru poze deschide Comparatorul (și când notificarea pornește aplicația). De verificat pe telefon, odată cu reminderul.
 - [x] Etapa 8, 8B.3: nume scurte (ro și en) pentru cele 31 de exerciții cu nume de peste 21 de caractere; restul rămân întregi. De recitit de tine: lista e în `app_ro.arb` / `app_en.arb`, cheile `exercise…Short`.
+- [x] Etapa 8, 8B.4: în chat, mesajele mai vechi se încarcă la derulare, câte 100, până la primul mesaj al grupului.
