@@ -45,10 +45,10 @@ packages:
     dependency: transitive
     description:
       name: archive
-      sha256: "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0"
+      sha256: "57670d6054bd89d25a1ad52c56ffb8e126e2bef28302e0d36c9a1368a7e74cce"
       url: "https://pub.dev"
     source: hosted
-    version: "4.7.1"
+    version: "4.8.0"
   args:
     dependency: transitive
     description:
@@ -85,10 +85,10 @@ packages:
     dependency: transitive
     description:
       name: camera_android_camerax
-      sha256: "5fc27a4825281bbd42120041900542bcb6c1c33a2668c22620c372c6a45713cb"
+      sha256: "1d45d09227a5e7eb07a488f13bee5870ccad2503773558427f4d1f70124cf638"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.6+4"
+    version: "0.7.6+5"
   camera_avfoundation:
     dependency: transitive
     description:
@@ -444,10 +444,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_riverpod
-      sha256: "2b7f9d2a3c730ac1a98221b420cef966b990fca7ab546ede324642ca57a533e3"
+      sha256: "2ae1a93a868ae5f2d5358f521a4bfae0da7a3bfe77a60515ab5c28953b50557f"
       url: "https://pub.dev"
     source: hosted
-    version: "3.4.3"
+    version: "3.5.0"
   flutter_secure_storage:
     dependency: "direct main"
     description:
@@ -579,10 +579,10 @@ packages:
     dependency: transitive
     description:
       name: gotrue
-      sha256: cca816226824160e40d149816fd89740cc64dda1eaa3d9161e334330b18bba89
+      sha256: "259cba0243c5db8f24d4e32baab919cc3a47ce373fd90e8ca318e174339ee0f5"
       url: "https://pub.dev"
     source: hosted
-    version: "2.27.3"
+    version: "2.27.4"
   hooks:
     dependency: transitive
     description:
@@ -619,10 +619,10 @@ packages:
     dependency: "direct main"
     description:
       name: image
-      sha256: bc13f61f0f5cb77936e78ae5dae3800f442718dac5d2bc4654f03c239230ed0c
+      sha256: c67d4eaad33702d3f0a9fb4becd90bc770ef2b9ffd10410a73335d8ce00b0b05
       url: "https://pub.dev"
     source: hosted
-    version: "4.13.1"
+    version: "4.14.0"
   image_picker:
     dependency: "direct main"
     description:
@@ -635,10 +635,10 @@ packages:
     dependency: transitive
     description:
       name: image_picker_android
-      sha256: "8a7823d5d3e884f7780829d85d92110d072bdcd9ed48e2be158d2abe91a912d4"
+      sha256: a66f212eb1513e09e90dacb52fb9c6bc58c66ede42005f71f4fb1324a6b11d49
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.13+25"
+    version: "0.8.13+26"
   image_picker_for_web:
     dependency: transitive
     description:
@@ -1104,26 +1104,26 @@ packages:
     dependency: transitive
     description:
       name: riverpod
-      sha256: "484dfc873ea4c4f4240e5635444fa066f87b07862b7279ebd004a2b71fba4b7a"
+      sha256: "24cbce92e87088cae0dd06caac3876c0b3abfd084901e7a93a3254d6daf4937d"
       url: "https://pub.dev"
     source: hosted
-    version: "3.4.3"
+    version: "3.5.0"
   sentry:
     dependency: transitive
     description:
       name: sentry
-      sha256: df62acaf0e380f79d3a6ded2b7d181cd99d8b9066acf89ce67f65daeb8fc1934
+      sha256: "594cb9e4a3f9836755aa63cf49895a79f3da7d039a8582ad83fb1401c8f22adc"
       url: "https://pub.dev"
     source: hosted
-    version: "10.9.0"
+    version: "10.10.0"
   sentry_flutter:
     dependency: "direct main"
     description:
       name: sentry_flutter
-      sha256: "499de825a0a997db93eefa76e49b7c24c1704ad9bf298b616d991f403ef690aa"
+      sha256: "36c1a5c0e1e660845dbf61d9afaf8f6d0a630c67d8924015d05bbd524131dd8a"
       url: "https://pub.dev"
     source: hosted
-    version: "10.9.0"
+    version: "10.10.0"
   shared_preferences:
     dependency: transitive
     description:
@@ -1245,10 +1245,10 @@ packages:
     dependency: transitive
     description:
       name: supabase
-      sha256: c8ecf972d446f45aaf9431920d8d55e6b404d40a6b0a94549665585ac0cf6fd6
+      sha256: "1913b718736449f6fb6d4858fda4d14f27bd6a45432a54e2d891100960896961"
       url: "https://pub.dev"
     source: hosted
-    version: "2.16.6"
+    version: "2.16.7"
   supabase_common:
     dependency: transitive
     description:
@@ -1261,10 +1261,10 @@ packages:
     dependency: "direct main"
     description:
       name: supabase_flutter
-      sha256: "32a677e518840e9add0ddf6b44425809ff69bbb73c310187dfe56c5764afe8a9"
+      sha256: "7cc7471da6ca36e705f6b9913a0831f53d76dea45d2b6bcc00ce22525218df7a"
       url: "https://pub.dev"
     source: hosted
-    version: "2.18.5"
+    version: "2.18.6"
   sync_http:
     dependency: transitive
     description:
@@ -1381,10 +1381,10 @@ packages:
     dependency: transitive
     description:
       name: vector_math
-      sha256: "92b9910f66ed1057fd4da7b040ae7c74cafacf885bdc81be496928d5049b032d"
+      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.3"
+    version: "2.4.4"
   video_player:
     dependency: "direct main"
     description:

@@ -1953,6 +1953,21 @@ Am scanat 154 de commit-uri, pe toate ramurile: numele fișierelor comise vreoda
   - testul „după refuz trimite în Setări” trimite aplicația în „paused”. Pe telefon nu se mai desenează cadre în starea asta, iar `tester.pump()` aștepta la nesfârșit. Testul e sărit doar pe telefon (`onDevice`); cu `flutter test` rulează ca înainte;
   - `loadAppFonts` sare peste fișierele de font care nu există pe telefon, unde fonturile sunt deja în aplicație.
 
+### Decizii 10D: dependențele
+
+- **Vulnerabilități cunoscute: niciuna.**
+  - Am verificat toate pachetele pub din `pubspec.lock` în baza OSV (osv.dev, ecosistemul „Pub”), înainte și după actualizare: 183, apoi 186, cu cele aduse de `integration_test`. Interogarea e validă: același API găsește avertismentele cunoscute pentru `http` și `dio`.
+  - `npm audit`, pentru uneltele Node din repo: 0.
+- **Actualizate (doar minor și patch, în limitele din `pubspec.yaml`), cu `flutter pub upgrade`:**
+  - directe: `flutter_riverpod` 3.4.3 → 3.5.0, `sentry_flutter` 10.9.0 → 10.10.0, `supabase_flutter` 2.18.5 → 2.18.6, `image` 4.13.1 → 4.14.0;
+  - indirecte: `riverpod`, `sentry`, `supabase`, `gotrue`, `archive`, `camera_android_camerax`, `image_picker_android`, `vector_math`.
+
+  Analiza și toate testele trec după actualizare.
+- **Rămase în urmă, cu recomandarea mea:**
+  - **`go_router` 17.5 → 18.2 (versiune majoră).** 18.0 mută widgeturile Material/Cupertino în pachetele noi `material_ui` / `cupertino_ui` și cere Flutter 3.44. Avem Flutter 3.50, deci merge. Din 18.x ne interesează 18.1.4: repară butonul Înapoi al sistemului după ce schimbi fila dintr-un `StatefulShellRoute` care are o rută deschisă, iar noi folosim `StatefulShellRoute`. **Recomand** un pas separat înainte de lansare: actualizarea, apoi testele de flux pe telefon și o verificare de mână a butonului Înapoi pe Android, între file. Nu l-am făcut acum, pentru că regula e „doar patch sau minor”.
+  - **`geolocator` 14.0 → 14.2 (minor), dar nu se poate rezolva.** 14.2 aduce `geolocator_linux` 0.3, care cere `dbus` 0.7, iar `wakelock_plus` 1.8 cere `dbus` 0.8. Conflictul vine din pachetele pentru Linux, pe care nu le folosim. **Recomand** să așteptăm o versiune nouă a `geolocator_linux`. 14.2 nu are nimic important pentru noi.
+  - **`cross_file` 0.4, `geolocator_windows` 0.3, `material_color_utilities` 0.13.1:** indirecte, blocate de pachetele care le folosesc (sau de SDK-ul Flutter). Se rezolvă singure când acele pachete se actualizează.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
