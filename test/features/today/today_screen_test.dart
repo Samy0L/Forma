@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/locale_provider.dart';
@@ -43,6 +44,33 @@ void main() {
     // Planul a început luni, 14 decembrie, fără poze: următoarele, peste 4 săptămâni, tot luni.
     expect(find.text('Următoarele poze: luni, 11\u00A0ianuarie'), findsOneWidget);
     expect(find.text('Peste 24 de zile · doar tu le vezi'), findsOneWidget);
+  });
+
+  testWidgets('ziua se schimbă singură: la miezul nopții și la revenirea în aplicație', (tester) async {
+    var now = DateTime(2026, 12, 18, 23, 59);
+    await pumpForma(tester, savedPlan: designSavedPlan(), history: designHistory(), clock: () => now);
+    expect(find.text('Vineri, 18 decembrie'), findsOneWidget);
+
+    // Aplicația deschisă peste miezul nopții.
+    now = DateTime(2026, 12, 19, 0, 0, 2);
+    await tester.pump(const Duration(minutes: 1, seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('Sâmbătă, 19 decembrie'), findsOneWidget);
+
+    // În fundal toată ziua (temporizatorul nu rulează), apoi înapoi în aplicație.
+    now = DateTime(2026, 12, 21, 8, 0);
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Luni, 21 decembrie'), findsOneWidget);
   });
 
   testWidgets('fără istoric: fără serie, fără recorduri, 0 / 12', (tester) async {

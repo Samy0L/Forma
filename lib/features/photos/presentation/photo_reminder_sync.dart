@@ -37,6 +37,7 @@ final photoScheduleInputsProvider = Provider<PhotoScheduleInputs?>((ref) {
 final nextPhotoDayProvider = Provider<DateTime?>((ref) {
   final inputs = ref.watch(photoScheduleInputsProvider);
   if (inputs == null) return null;
+  ref.watch(currentDayProvider);
   return PhotoSchedule.nextDay(
     today: ref.watch(clockProvider)(),
     lastSession: inputs.lastSession,

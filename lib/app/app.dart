@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart' show MaterialApp;
 
 import '../core/theme/theme.dart';
+import '../core/time/clock.dart';
 import '../features/account/presentation/pending_confirmation.dart';
 import '../features/app_update/presentation/app_update_gate.dart';
 import '../features/calendar/presentation/calendar_controller.dart';
@@ -17,11 +18,32 @@ import 'locale_provider.dart';
 import '../features/telemetry/presentation/telemetry_providers.dart';
 import 'router.dart';
 
-class FormaApp extends ConsumerWidget {
+class FormaApp extends ConsumerStatefulWidget {
   const FormaApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FormaApp> createState() => _FormaAppState();
+}
+
+class _FormaAppState extends ConsumerState<FormaApp> {
+  // La revenirea în aplicație, ziua de azi se citește din nou (telefonul poate fi stat noaptea
+  // cu aplicația în fundal, când temporizatorul de la miezul nopții nu rulează).
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: () => ref.read(currentDayProvider.notifier).refresh());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(localeProvider);
     // Reminderele pentru poze se refac la pornire, la o sesiune nouă și la fiecare schimbare din plan.

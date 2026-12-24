@@ -84,6 +84,7 @@ final scheduleChangesProvider = NotifierProvider<ScheduleController, ScheduleCha
 final currentWeekScheduleProvider = Provider<WeekSchedule?>((ref) {
   final plan = ref.watch(savedWeeklyPlanProvider);
   if (plan == null) return null;
+  ref.watch(currentDayProvider);
   return weekScheduleOf(
     plan: plan,
     changes: ref.watch(scheduleChangesProvider),
