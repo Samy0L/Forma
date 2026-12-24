@@ -4267,6 +4267,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'Without consent, you pick the machine from the list when scanning, and photos no longer leave your phone.';
 
   @override
+  String get recognitionConsentRenewLead =>
+      'We\'ve changed the text of this consent. Until you answer again, the photo doesn\'t leave your phone.';
+
+  @override
+  String get consentsRenewalNote =>
+      'The text has changed. Turn it on again if you agree.';
+
+  @override
+  String get analyticsRenewalBanner => 'Anonymous statistics are off';
+
+  @override
+  String get analyticsRenewalBannerDetail =>
+      'We\'ve changed the consent text. Tap to choose again.';
+
+  @override
+  String get analyticsRenewalLead =>
+      'We\'ve changed the text of this consent. Until you choose again, statistics stay off.';
+
+  @override
+  String get analyticsRenewalDetails => 'Details in the Privacy Policy';
+
+  @override
+  String get analyticsRenewalAccept => 'Accept';
+
+  @override
+  String get analyticsRenewalDecline => 'I don\'t agree';
+
+  @override
   String get consentsCreate => 'Create account';
 
   @override

@@ -287,11 +287,29 @@ class AccountProfile {
 
 /// Acordurile date acum (ultimul răspuns pentru fiecare), ca în „Acordurile tale”.
 class ConsentState {
-  const ConsentState(this.granted);
+  const ConsentState(this.granted, {this.outdated = const {}});
 
+  /// Ultimul răspuns la fiecare acord, așa cum a fost dat.
   final Map<ConsentKind, bool> granted;
 
-  bool isGranted(ConsentKind kind) => granted[kind] ?? false;
+  /// Acordurile al căror ultim răspuns e dat pentru o versiune mai veche a textului.
+  final Set<ConsentKind> outdated;
+
+  /// Acordurile de prelucrare legate de versiunea textului (hotărârea din 24.12.2026): un „da” e
+  /// valabil doar pentru textul la care s-a dat. Termenii și Politica rămân acceptate și după o
+  /// versiune nouă (LANSARE.md §3); datele de sănătate și noutățile, la fel, deocamdată.
+  static const Set<ConsentKind> versionBound = {ConsentKind.analytics, ConsentKind.equipmentRecognition};
+
+  /// „Da” pentru un text care s-a schimbat de atunci: prelucrarea e oprită până la un răspuns nou.
+  bool needsRenewal(ConsentKind kind) =>
+      granted[kind] == true && versionBound.contains(kind) && outdated.contains(kind);
+
+  /// Acordul e valabil acum.
+  bool isGranted(ConsentKind kind) => (granted[kind] ?? false) && !needsRenewal(kind);
+
+  /// Aplicația trebuie să ceară acordul: n-a primit niciodată un răspuns sau „da”-ul e pentru un
+  /// text vechi. Un refuz rămâne refuz și la un text nou (acordul se poate da oricând din Profil).
+  bool awaitsAnswer(ConsentKind kind) => !granted.containsKey(kind) || needsRenewal(kind);
 
   ConsentChoices get choices => ConsentChoices(
     termsAndPrivacy: isGranted(ConsentKind.terms) && isGranted(ConsentKind.privacy),

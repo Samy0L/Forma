@@ -1573,6 +1573,26 @@ Pe `etapa-7`, un commit pe sub-pas, toate trimise pe `origin/etapa-7`: 7D `66d65
 - publicarea funcției pe forma-dev, cu cheia contului de serviciu pusă de tine;
 - testul pe telefon.
 
+## Pasul 7, completări (24.12.2026, după „Pas 7: foarte bine”)
+
+### Decizii 7H: pornirea recunoașterii după un refuz
+
+- **Din Profil › Acordurile tale** exista deja (rândul opțional apare mereu cu cont); am adăugat doar testul.
+- **Linkul din alegerea manuală** apare doar când motivul e „fără acord” și există server cu cont. După „Accept”, aceeași poză pleacă spre recunoaștere, fără o a doua fotografie. „Aleg manual” redeschide lista și nu scrie un refuz nou (refuzul era deja pe server). Dacă acordul nu se poate scrie, lista revine cu motivul („Fără internet”), fără link.
+
+### Decizii 7I: acordurile de prelucrare legate de versiunea textului
+
+- **Unde se hotărăște:** pe server, în `my_consents.is_current` (ultimul răspuns e pentru versiunea în vigoare), iar `begin_equipment_recognition()` cere „da” pentru versiunea în vigoare. Aplicația doar citește coloana, deci regula e într-un singur loc.
+- **Ce acorduri:** doar „Statistici anonime” și „Recunoaștere aparate în cloud” (`ConsentState.versionBound`), cum ai cerut. Datele de sănătate și noutățile rămân ca azi; le adaug la o vorbă.
+- **Un refuz vechi rămâne refuz:** aplicația nu cere din nou acordul celor care au spus „nu” la textul vechi (varianta mai sigură pentru date: nimic nu pornește fără un „da” nou). Acordul se dă oricând din Profil sau din linkul alegerii manuale.
+- **Cum se cere din nou:**
+  - recunoașterea: foaia de la Scanare, cu subtitlul „Am schimbat textul acestui acord…”; „Aleg manual” scrie refuzul pentru textul nou;
+  - statisticile: un banner pe Azi (nu o foaie care apare singură), cu foaia „Accept / Nu accept”; închisă fără răspuns, nu scrie nimic și bannerul rămâne;
+  - în Acordurile tale, rândul apare oprit, cu nota „Textul s-a schimbat…”.
+- **Dacă serverul vede textul nou înaintea aplicației** (versiune publicată cât aplicația e deschisă): funcția răspunde 403, aplicația trece la listă și citește din nou acordurile, iar la poza următoare apare foaia.
+- **Migrarea** `20261227100000_consent_versions` e doar locală până la aprobarea ta (dry-run pe forma-dev). Adaugă o coloană la `my_consents` (aplicațiile vechi o ignoră) și înlocuiește funcția.
+- **Documentul de pe forma-dev:** `tool/legal/forma_dev_equipment_recognition_test1.sql`, cu adresa fixată pe commit-ul 7G. Îl rulezi tu în SQL Editor, ca la Termenii `test-2`.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

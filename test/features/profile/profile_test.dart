@@ -76,6 +76,48 @@ void main() {
     );
   });
 
+  test('acordurile de prelucrare: „da” valabil doar pentru versiunea textului', () {
+    const state = ConsentState(
+      {
+        ConsentKind.terms: true,
+        ConsentKind.privacy: true,
+        ConsentKind.healthData: true,
+        ConsentKind.analytics: true,
+        ConsentKind.equipmentRecognition: true,
+      },
+      outdated: {
+        ConsentKind.terms,
+        ConsentKind.privacy,
+        ConsentKind.healthData,
+        ConsentKind.analytics,
+        ConsentKind.equipmentRecognition,
+      },
+    );
+    expect(ConsentState.versionBound, {ConsentKind.analytics, ConsentKind.equipmentRecognition});
+    for (final kind in [ConsentKind.analytics, ConsentKind.equipmentRecognition]) {
+      expect(state.isGranted(kind), isFalse, reason: '$kind: textul s-a schimbat');
+      expect(state.needsRenewal(kind), isTrue);
+      expect(state.awaitsAnswer(kind), isTrue);
+    }
+    // Termenii și Politica (LANSARE.md §3) și datele de sănătate rămân valabile.
+    expect(state.choices.termsAndPrivacy, isTrue);
+    expect(state.isGranted(ConsentKind.healthData), isTrue);
+    expect(state.needsRenewal(ConsentKind.terms), isFalse);
+    expect(state.activeCount, 2);
+
+    // Un refuz vechi rămâne refuz: nu se cere din nou.
+    const refused = ConsentState(
+      {ConsentKind.equipmentRecognition: false},
+      outdated: {ConsentKind.equipmentRecognition},
+    );
+    expect(refused.needsRenewal(ConsentKind.equipmentRecognition), isFalse);
+    expect(refused.awaitsAnswer(ConsentKind.equipmentRecognition), isFalse);
+    // Fără niciun răspuns: se cere; cu „da” pentru textul în vigoare: nu.
+    expect(const ConsentState({}).awaitsAnswer(ConsentKind.equipmentRecognition), isTrue);
+    expect(const ConsentState({ConsentKind.analytics: true}).awaitsAnswer(ConsentKind.analytics), isFalse);
+    expect(const ConsentState({ConsentKind.analytics: true}).isGranted(ConsentKind.analytics), isTrue);
+  });
+
   late FakeAccountRepository account;
   setUp(() => account = FakeAccountRepository());
   tearDown(() => account.dispose());
@@ -221,6 +263,26 @@ void main() {
     await pumpProfile(tester);
     await tapVisible(tester, find.bySemanticsLabel('Acorduri, 1 din 5 active'));
     await tapVisible(tester, find.bySemanticsLabel('Recunoaștere aparate în cloud'));
+    await tapVisible(tester, find.text('Salvează acordurile'));
+    expect(account.recorded.single, {ConsentKind.equipmentRecognition: true});
+    expect(find.text('2 din 5 active'), findsOneWidget);
+  });
+
+  testWidgets('acordurile: „da” pentru un text vechi apare oprit, cu notă; activat, se scrie din nou', (tester) async {
+    account.consents = const ConsentState(
+      {
+        ConsentKind.terms: true,
+        ConsentKind.privacy: true,
+        ConsentKind.analytics: true,
+        ConsentKind.equipmentRecognition: true,
+      },
+      outdated: {ConsentKind.analytics, ConsentKind.equipmentRecognition},
+    );
+    await pumpProfile(tester);
+    await tapVisible(tester, find.bySemanticsLabel('Acorduri, 1 din 5 active'));
+    expect(find.text('Textul s-a schimbat. Activează din nou dacă ești de acord.'), findsNWidgets(2));
+    await tapVisible(tester, find.bySemanticsLabel('Recunoaștere aparate în cloud'));
+    expect(find.text('Textul s-a schimbat. Activează din nou dacă ești de acord.'), findsOneWidget);
     await tapVisible(tester, find.text('Salvează acordurile'));
     expect(account.recorded.single, {ConsentKind.equipmentRecognition: true});
     expect(find.text('2 din 5 active'), findsOneWidget);

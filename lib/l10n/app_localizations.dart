@@ -7055,6 +7055,54 @@ abstract class AppLocalizations {
   /// **'Fără acord, la Scanare alegi aparatul din listă, iar pozele nu mai pleacă din telefon.'**
   String get consentsRecognitionWithdrawNote;
 
+  /// No description provided for @recognitionConsentRenewLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acestui acord. Până răspunzi din nou, poza nu pleacă din telefon.'**
+  String get recognitionConsentRenewLead;
+
+  /// No description provided for @consentsRenewalNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Textul s-a schimbat. Activează din nou dacă ești de acord.'**
+  String get consentsRenewalNote;
+
+  /// No description provided for @analyticsRenewalBanner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Statisticile anonime sunt oprite'**
+  String get analyticsRenewalBanner;
+
+  /// No description provided for @analyticsRenewalBannerDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acordului. Atinge ca să alegi din nou.'**
+  String get analyticsRenewalBannerDetail;
+
+  /// No description provided for @analyticsRenewalLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.'**
+  String get analyticsRenewalLead;
+
+  /// No description provided for @analyticsRenewalDetails.
+  ///
+  /// In ro, this message translates to:
+  /// **'Detalii în Politica de confidențialitate'**
+  String get analyticsRenewalDetails;
+
+  /// No description provided for @analyticsRenewalAccept.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accept'**
+  String get analyticsRenewalAccept;
+
+  /// No description provided for @analyticsRenewalDecline.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu accept'**
+  String get analyticsRenewalDecline;
+
   /// No description provided for @consentsCreate.
   ///
   /// In ro, this message translates to:

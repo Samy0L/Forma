@@ -10,11 +10,18 @@ import '../../account/presentation/account_providers.dart';
 
 /// Acordul separat „Recunoaștere aparate în cloud”, cerut la prima scanare: ce pleacă, unde și că
 /// poza nu se păstrează la noi. `true` = „Accept”; `false` = „Aleg manual” sau foaia închisă.
-Future<bool> showRecognitionConsentSheet(BuildContext context) async =>
-    await showAppBottomSheet<bool>(context: context, builder: (context) => const RecognitionConsentSheet()) ?? false;
+/// Cu [renewal]: „da”-ul de până acum e pentru un text vechi, iar foaia spune că s-a schimbat.
+Future<bool> showRecognitionConsentSheet(BuildContext context, {bool renewal = false}) async =>
+    await showAppBottomSheet<bool>(
+      context: context,
+      builder: (context) => RecognitionConsentSheet(renewal: renewal),
+    ) ??
+    false;
 
 class RecognitionConsentSheet extends ConsumerWidget {
-  const RecognitionConsentSheet({super.key});
+  const RecognitionConsentSheet({super.key, this.renewal = false});
+
+  final bool renewal;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,7 +30,7 @@ class RecognitionConsentSheet extends ConsumerWidget {
     final policy = documents.where((d) => d.kind == ConsentKind.equipmentRecognition).firstOrNull;
     return AppBottomSheet(
       title: l10n.recognitionConsentTitle,
-      subtitle: l10n.recognitionConsentLead,
+      subtitle: renewal ? l10n.recognitionConsentRenewLead : l10n.recognitionConsentLead,
       footer: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

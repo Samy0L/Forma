@@ -145,6 +145,49 @@ void main() {
     expect(gateway.calls, isEmpty);
   });
 
+  testWidgets('„da” pentru un text vechi: poza nu pleacă, foaia cere din nou acordul', (tester) async {
+    account.consents = const ConsentState(
+      {ConsentKind.equipmentRecognition: true},
+      outdated: {ConsentKind.equipmentRecognition},
+    );
+    await scan(tester);
+    await shoot(tester);
+    expect(
+      find.text('Am schimbat textul acestui acord. Până răspunzi din nou, poza nu pleacă din telefon.'),
+      findsOneWidget,
+    );
+    expect(gateway.calls, isEmpty);
+    await tester.tap(find.text('Accept'));
+    await tester.pumpAndSettle();
+    expect(account.recorded.single, {ConsentKind.equipmentRecognition: true});
+    expect(gateway.calls, hasLength(1));
+  });
+
+  testWidgets('„da” pentru un text vechi, apoi „Aleg manual”: refuzul se scrie, foaia nu revine', (tester) async {
+    account.consents = const ConsentState(
+      {ConsentKind.equipmentRecognition: true},
+      outdated: {ConsentKind.equipmentRecognition},
+    );
+    await scan(tester);
+    await shoot(tester);
+    await tester.tap(find.text('Aleg manual'));
+    await tester.pumpAndSettle();
+    expect(account.recorded.single, {ConsentKind.equipmentRecognition: false});
+    expect(find.text('CE APARAT E?'), findsOneWidget);
+    expect(gateway.calls, isEmpty);
+  });
+
+  testWidgets('serverul refuză un acord vechi (403): lista, apoi acordurile se citesc din nou', (tester) async {
+    account.consents = const ConsentState({ConsentKind.equipmentRecognition: true});
+    gateway.failure = RecognitionFailure.consentRequired;
+    await scan(tester);
+    final reads = account.calls.where((c) => c == 'fetchConsents').length;
+    await shoot(tester);
+    expect(find.text('CE APARAT E?'), findsOneWidget);
+    expect(find.text('Recunoaștere automată: activează'), findsOneWidget);
+    expect(account.calls.where((c) => c == 'fetchConsents').length, greaterThan(reads));
+  });
+
   testWidgets('acordul retras din Profil: fără foaie, alegerea manuală', (tester) async {
     account.consents = const ConsentState({
       ConsentKind.terms: true,

@@ -126,8 +126,9 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   }
 
   /// La prima scanare cu cont: acordul „Recunoaștere aparate în cloud”, dacă n-a primit niciodată un
-  /// răspuns. Un refuz („Aleg manual”) sau o retragere din Profil rămân pe server, deci foaia nu
-  /// revine; acordul se poate da oricând din Profil › Acordurile tale.
+  /// răspuns sau dacă „da”-ul e pentru un text care s-a schimbat de atunci. Un refuz („Aleg manual”)
+  /// sau o retragere din Profil rămân pe server, deci foaia nu revine; acordul se poate da oricând
+  /// din Profil › Acordurile tale sau din linkul de sub alegerea manuală.
   Future<void> _askConsentIfNeeded() async {
     final EquipmentRecognizer recognizer;
     try {
@@ -139,11 +140,14 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     final consents = ref.read(accountConsentsProvider).value;
     final repository = ref.read(accountRepositoryProvider);
     if (consents == null || repository == null) return;
-    if (consents.granted.containsKey(ConsentKind.equipmentRecognition)) return;
+    if (!consents.awaitsAnswer(ConsentKind.equipmentRecognition)) return;
     if (ref.read(recognitionConsentAskedProvider)) return;
     if (!mounted) return;
     _askingConsent = true;
-    final accepted = await showRecognitionConsentSheet(context);
+    final accepted = await showRecognitionConsentSheet(
+      context,
+      renewal: consents.needsRenewal(ConsentKind.equipmentRecognition),
+    );
     _askingConsent = false;
     ref.read(recognitionConsentAskedProvider.notifier).markAsked();
     try {
@@ -202,7 +206,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     final repository = ref.read(accountRepositoryProvider);
     if (repository == null || _askingConsent || !mounted) return;
     _askingConsent = true;
-    final accepted = await showRecognitionConsentSheet(context);
+    final renewal = ref.read(accountConsentsProvider).value?.needsRenewal(ConsentKind.equipmentRecognition) ?? false;
+    final accepted = await showRecognitionConsentSheet(context, renewal: renewal);
     _askingConsent = false;
     if (!mounted) return;
     if (accepted) {

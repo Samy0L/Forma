@@ -4300,6 +4300,35 @@ class AppLocalizationsRo extends AppLocalizations {
       'Fără acord, la Scanare alegi aparatul din listă, iar pozele nu mai pleacă din telefon.';
 
   @override
+  String get recognitionConsentRenewLead =>
+      'Am schimbat textul acestui acord. Până răspunzi din nou, poza nu pleacă din telefon.';
+
+  @override
+  String get consentsRenewalNote =>
+      'Textul s-a schimbat. Activează din nou dacă ești de acord.';
+
+  @override
+  String get analyticsRenewalBanner => 'Statisticile anonime sunt oprite';
+
+  @override
+  String get analyticsRenewalBannerDetail =>
+      'Am schimbat textul acordului. Atinge ca să alegi din nou.';
+
+  @override
+  String get analyticsRenewalLead =>
+      'Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.';
+
+  @override
+  String get analyticsRenewalDetails =>
+      'Detalii în Politica de confidențialitate';
+
+  @override
+  String get analyticsRenewalAccept => 'Accept';
+
+  @override
+  String get analyticsRenewalDecline => 'Nu accept';
+
+  @override
   String get consentsCreate => 'Creează contul';
 
   @override
