@@ -51,6 +51,24 @@ void main() {
     });
   });
 
+  test('IconRotated rotește ca transform="rotate(deg cx cy)" din SVG', () {
+    // Un pătrat 2×2 centrat în (5, 5), rotit cu 45° în jurul centrului: un romb cu diagonala 2√2.
+    final p = Path();
+    const IconRotated(45, 5, 5, IconRect(4, 4, 2, 2)).addTo(p);
+    final b = p.getBounds();
+    const half = 1.41421356;
+    expect(b.left, closeTo(5 - half, 1e-6));
+    expect(b.right, closeTo(5 + half, 1e-6));
+    expect(b.top, closeTo(5 - half, 1e-6));
+    expect(b.bottom, closeTo(5 + half, 1e-6));
+    // -45° în jurul altui punct mută centrul formei ca în SVG: (6, 4) în jurul (4, 4) ajunge la (4+√2, 4-√2).
+    final q = Path();
+    const IconRotated(-45, 4, 4, IconCircle(6, 4, 0.5)).addTo(q);
+    final c = q.getBounds().center;
+    expect(c.dx, closeTo(4 + half, 1e-6));
+    expect(c.dy, closeTo(4 - half, 1e-6));
+  });
+
   test('toate iconițele din AppIcons se pot desena', () {
     const icons = [
       AppIcons.arrowRight, AppIcons.chevronLeft, AppIcons.chevronRight, AppIcons.chevronDown,
@@ -59,8 +77,8 @@ void main() {
       AppIcons.info, AppIcons.alert, AppIcons.lock, AppIcons.shield, AppIcons.bell, AppIcons.mapPin,
       AppIcons.flame, AppIcons.cooldown, AppIcons.trendingUp, AppIcons.volume, AppIcons.camera,
       AppIcons.flash, AppIcons.image, AppIcons.compare, AppIcons.home, AppIcons.calendar, AppIcons.calendarMove, AppIcons.skip, AppIcons.star,
-      AppIcons.message, AppIcons.user, AppIcons.chestPress, AppIcons.cableMachine, AppIcons.bench,
-      AppIcons.dumbbell, AppIcons.legPress, AppIcons.barbell,
+      AppIcons.message, AppIcons.user,
+      // Aparatele: test/core/equipment_icons_test.dart (față de design/iconita/aparate/*.svg).
     ];
     for (final icon in icons) {
       final b = icon.path.getBounds();

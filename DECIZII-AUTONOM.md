@@ -2155,6 +2155,19 @@ Tot pe `etapa-12`. Hotărârile: sincronizarea nouă rămâne; banner pe Azi pen
 - **Anunțul:** rândul era deja o regiune live (`role="status"`). Motorul Flutter anunță o regiune live nouă doar dacă are text: pe Android cu un eveniment de schimbare a conținutului, pe iOS mutând focusul VoiceOver pe ea. Rândul are text, iar testul o verifică. Problema era alta: lista de pe Azi e leneșă, deci un rând în afara ecranului nici nu exista, și n-avea ce anunța. Derulat în ecran, rândul se construiește și se anunță. N-am folosit `SemanticsService.sendAnnouncement`, pentru că Android a scos din uz anunțurile directe, iar pe iPhone ar fi dublat anunțul.
 - **De încercat pe telefon** (TODO, la accesibilitate): TalkBack și VoiceOver citesc „Ai sărit peste ziua asta. Poți anula până la miezul nopții.” după închiderea foii.
 
+## Etapa 13: ecranele făcute fără design, verificate de designer (25.12.2026)
+
+Pe `etapa-13`, din `main`. Sursa: `design/DESIGN-ajustari-2.md` și ecranele `AziBannerAcorduri`, `AcorduriTextNou`, `AlegereManuala320`, `IconiteAparate`, plus cele 21 de SVG-uri din `design/iconita/aparate/`. Fără unire în `main`.
+
+**Sub-pași:** 13A iconițele pe tip, 13B bannerul unic pentru acorduri, 13C Acordurile tale cu „Au text nou”, 13D alegerea manuală compactă sub 700 px, 13E umbra din foile de acord.
+
+### Decizii 13A: iconițele celor 21 de aparate
+
+- **Corespondența** fișier → id din catalog e în `design/iconita/aparate/README.md`. Id-ul e numele din `EquipmentType`, același ca în `equipment_recognition.json`. Testul `test/core/equipment_icons_test.dart` citește tabelul și verifică faptul că fiecare iconiță din aplicație desenează exact SVG-ul ei: chenarul și lungimea fiecărui contur. Numele diferă doar la `bara_dreapta.svg` (`barbell`) și `bicicleta.svg` (`exerciseBike`).
+- **Copiate în `AppIcons`**, nu încărcate ca fișiere SVG: aplicația desenează deja iconițele din path-uri. Un pachet SVG nou ar fi fost o dependență în plus. Singura completare e `IconRotated`, pentru `transform="rotate(-45 22.5 8.75)"` de la banca romană.
+- **Cele 13 iconițe vechi de aparate au fost scoase**, inclusiv cele 6 din Etapa 7. În Galerie, rândurile folosesc acum `dumbbells` și `straightBar`. Bicicleta de pe „Antrenament în plus” (încălzirea) e acum cea nouă.
+- **Familiile pentru „Nu sunt sigur”** (variantele propuse în Echipament) se calculau din iconița comună. Cu o iconiță pe tip, fiecare aparat ar fi rămas singur în familia lui și ar fi dispărut alegerea între presă piept și presă umeri. Varianta mai sigură: familiile sunt acum scrise explicit și sunt exact cele de dinainte (presele; tras/ramat/scripete; cele trei pentru picioare; băncile; ganterele; barele). Echipamentul din Etapa 7 rămâne fiecare singur în familia lui. Un test le fixează.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

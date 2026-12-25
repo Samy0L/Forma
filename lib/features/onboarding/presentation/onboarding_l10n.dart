@@ -161,40 +161,40 @@ extension EquipmentTypeL10n on EquipmentType {
     _ => detail(l),
   };
 
-  /// Aparatele cu care poate fi confundat (aceeași familie), inclusiv el însuși. Echipamentul
-  /// adăugat la pasul 14E refolosește iconițele existente, dar e o familie separată: un rack nu
-  /// se confundă cu o bară.
-  List<EquipmentType> get similar => _ownFamily.contains(this)
-      ? [this]
-      : [
-          for (final t in EquipmentType.values)
-            if (!_ownFamily.contains(t) && t.icon == icon) t,
-        ];
+  /// Aparatele cu care poate fi confundat (aceeași familie), inclusiv el însuși. Familiile erau
+  /// tipurile care împărțeau o iconiță până la iconițele pe tip (Etapa 13); echipamentul de la
+  /// pasul 14E e fiecare familia lui: un rack nu se confundă cu o bară.
+  List<EquipmentType> get similar => _families.firstWhere((f) => f.contains(this), orElse: () => [this]);
 
-  static const Set<EquipmentType> _ownFamily = {
-    EquipmentType.powerRack,
-    EquipmentType.wallCable,
-    EquipmentType.romanChair,
-    EquipmentType.benchLegAttachment,
-    EquipmentType.abWheel,
-    EquipmentType.resistanceBands,
-  };
+  static const List<List<EquipmentType>> _families = [
+    [EquipmentType.chestPressMachine, EquipmentType.shoulderPressMachine],
+    [EquipmentType.latPulldownMachine, EquipmentType.seatedRowMachine, EquipmentType.cableStation],
+    [EquipmentType.legPressMachine, EquipmentType.legExtensionMachine, EquipmentType.legCurlMachine],
+    [EquipmentType.adjustableBench, EquipmentType.flatBench],
+    [EquipmentType.dumbbells, EquipmentType.adjustableDumbbells],
+    [EquipmentType.barbell, EquipmentType.ezBar],
+  ];
 
   /// Eticheta peste cameră („Presă piept la aparat · sigur 94%”).
   String scanLabel(AppLocalizations l) =>
       this == EquipmentType.chestPressMachine ? l.equipmentChestPressLong : name(l);
 
+  /// Iconița lui, din `design/iconita/aparate/` (corespondența în README.md de acolo).
   AppIconData get icon => switch (this) {
-    EquipmentType.chestPressMachine || EquipmentType.shoulderPressMachine => AppIcons.chestPress,
-    EquipmentType.latPulldownMachine ||
-    EquipmentType.seatedRowMachine ||
-    EquipmentType.cableStation => AppIcons.cableMachine,
-    EquipmentType.legPressMachine ||
-    EquipmentType.legExtensionMachine ||
-    EquipmentType.legCurlMachine => AppIcons.legPress,
-    EquipmentType.adjustableBench || EquipmentType.flatBench => AppIcons.bench,
-    EquipmentType.dumbbells || EquipmentType.adjustableDumbbells => AppIcons.dumbbell,
-    EquipmentType.barbell || EquipmentType.ezBar => AppIcons.barbell,
+    EquipmentType.chestPressMachine => AppIcons.chestPress,
+    EquipmentType.shoulderPressMachine => AppIcons.shoulderPress,
+    EquipmentType.latPulldownMachine => AppIcons.latPulldown,
+    EquipmentType.seatedRowMachine => AppIcons.seatedRow,
+    EquipmentType.cableStation => AppIcons.cableStation,
+    EquipmentType.legPressMachine => AppIcons.legPress,
+    EquipmentType.legExtensionMachine => AppIcons.legExtension,
+    EquipmentType.legCurlMachine => AppIcons.legCurl,
+    EquipmentType.adjustableBench => AppIcons.adjustableBench,
+    EquipmentType.flatBench => AppIcons.flatBench,
+    EquipmentType.dumbbells => AppIcons.dumbbells,
+    EquipmentType.adjustableDumbbells => AppIcons.adjustableDumbbells,
+    EquipmentType.barbell => AppIcons.straightBar,
+    EquipmentType.ezBar => AppIcons.ezBar,
     EquipmentType.powerRack => AppIcons.powerRack,
     EquipmentType.wallCable => AppIcons.wallCable,
     EquipmentType.romanChair => AppIcons.romanChair,
@@ -203,6 +203,7 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.resistanceBands => AppIcons.resistanceBands,
     EquipmentType.exerciseBike => AppIcons.bike,
   };
+
 }
 
 /// Detaliul unui aparat nesigur („Nu sunt sigur: bară dreaptă sau EZ?”).
