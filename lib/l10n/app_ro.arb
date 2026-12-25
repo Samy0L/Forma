@@ -2598,7 +2598,16 @@
   "twoPlansUseAccount": "Folosește planul din cont",
   "twoPlansKeepPhone": "Păstrează planul de pe telefon",
   "twoPlansFailed": "Alegerea nu s-a salvat. Verifică internetul și încearcă din nou.",
-  "twoPlansCardSemantics": "{where}, {saved}. {plan}, {meta}. {workouts} {workoutsLabel}, {records} {recordsLabel}, {lastLabel}: {last}",
+  "twoPlansSince": "de la {date}",
+  "@twoPlansSince": {
+    "description": "Sub cifrele de pe carduri: de când se numără antrenamentele și recordurile (data de start a planului).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "twoPlansCardSemantics": "{where}, {saved}. {plan}, {meta}. {workouts} {workoutsLabel}, {records} {recordsLabel}, {since}, {lastLabel}: {last}",
   "@twoPlansCardSemantics": {
     "description": "Ce citește cititorul de ecran pentru un card.",
     "placeholders": {
@@ -2624,6 +2633,9 @@
         "type": "String"
       },
       "recordsLabel": {
+        "type": "String"
+      },
+      "since": {
         "type": "String"
       },
       "lastLabel": {

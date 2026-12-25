@@ -4735,6 +4735,11 @@ class AppLocalizationsRo extends AppLocalizations {
       'Alegerea nu s-a salvat. Verifică internetul și încearcă din nou.';
 
   @override
+  String twoPlansSince(String date) {
+    return 'de la $date';
+  }
+
+  @override
   String twoPlansCardSemantics(
     String where,
     String saved,
@@ -4744,10 +4749,11 @@ class AppLocalizationsRo extends AppLocalizations {
     String workoutsLabel,
     String records,
     String recordsLabel,
+    String since,
     String lastLabel,
     String last,
   ) {
-    return '$where, $saved. $plan, $meta. $workouts $workoutsLabel, $records $recordsLabel, $lastLabel: $last';
+    return '$where, $saved. $plan, $meta. $workouts $workoutsLabel, $records $recordsLabel, $since, $lastLabel: $last';
   }
 
   @override

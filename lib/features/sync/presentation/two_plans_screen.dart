@@ -199,13 +199,16 @@ class _PlanCard extends StatelessWidget {
     final meta = l10n.twoPlansMeta(plan.input.days.length, profile);
     final number = AppTypography.archivo(size: 22, weight: 850, width: 72, height: 1).withColor(p.text);
     final label = AppTypography.micro.withColor(p.text2);
-    Widget stat(Widget value, String caption) => Expanded(
+    // Antrenamentele și recordurile se numără de la începutul planului ([PlanUsage]).
+    final since = l10n.twoPlansSince(DateFormat('d MMM', l10n.localeName).format(plan.startedOn));
+    Widget stat(Widget value, String caption, {bool counted = false}) => Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           value,
           const SizedBox(height: 2),
           Text(caption, style: label),
+          if (counted) Text(since, style: AppTypography.micro.withColor(p.text3)),
         ],
       ),
     );
@@ -223,6 +226,7 @@ class _PlanCard extends StatelessWidget {
         l10n.twoPlansWorkouts,
         '${usage.records}',
         l10n.twoPlansRecords,
+        since,
         l10n.twoPlansLast,
         last,
       ),
@@ -275,9 +279,9 @@ class _PlanCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                stat(Text('${usage.workouts}', style: number), l10n.twoPlansWorkouts),
+                stat(Text('${usage.workouts}', style: number), l10n.twoPlansWorkouts, counted: true),
                 const SizedBox(width: AppSpacing.s8),
-                stat(Text('${usage.records}', style: number), l10n.twoPlansRecords),
+                stat(Text('${usage.records}', style: number), l10n.twoPlansRecords, counted: true),
                 const SizedBox(width: AppSpacing.s8),
                 stat(
                   Text(last, style: AppTypography.inter(size: 14, weight: 600, lineHeight: 22).withColor(p.text)),

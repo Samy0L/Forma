@@ -2130,6 +2130,11 @@ Tot pe `etapa-12`. Hotărârile: sincronizarea nouă rămâne; banner pe Azi pen
 - **Tot rândul e butonul** (56 de înălțime), citit „Ai două planuri, Din cont și de pe telefon, Alege”. Deschide `/profile/two-plans` peste Azi; Înapoi (sau butonul din antet) se întoarce pe Azi.
 - **Dispare** când conflictul se rezolvă: după alegere (de pe Azi sau din Profil) sau după o sincronizare fără conflict. Dacă alegerea nu se salvează (fără internet), bannerul rămâne.
 
+### Decizii 12H: „de la …” pe cardurile din „Ai două planuri”
+
+- **Sub „antrenamente” și sub „recorduri”**, pe un al treilea rând (11, `ink3`): „de la 1 dec.”, data de start a planului de pe card (în engleză „since 1 Dec”). Sub „ultimul” nu, pentru că acolo e deja o dată.
+- **Cititorul de ecran** spune „3 antrenamente, 2 recorduri, de la 1 dec., ultimul: 15 dec.”.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

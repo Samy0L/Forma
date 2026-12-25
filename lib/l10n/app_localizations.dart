@@ -7811,10 +7811,16 @@ abstract class AppLocalizations {
   /// **'Alegerea nu s-a salvat. Verifică internetul și încearcă din nou.'**
   String get twoPlansFailed;
 
+  /// Sub cifrele de pe carduri: de când se numără antrenamentele și recordurile (data de start a planului).
+  ///
+  /// In ro, this message translates to:
+  /// **'de la {date}'**
+  String twoPlansSince(String date);
+
   /// Ce citește cititorul de ecran pentru un card.
   ///
   /// In ro, this message translates to:
-  /// **'{where}, {saved}. {plan}, {meta}. {workouts} {workoutsLabel}, {records} {recordsLabel}, {lastLabel}: {last}'**
+  /// **'{where}, {saved}. {plan}, {meta}. {workouts} {workoutsLabel}, {records} {recordsLabel}, {since}, {lastLabel}: {last}'**
   String twoPlansCardSemantics(
     String where,
     String saved,
@@ -7824,6 +7830,7 @@ abstract class AppLocalizations {
     String workoutsLabel,
     String records,
     String recordsLabel,
+    String since,
     String lastLabel,
     String last,
   );

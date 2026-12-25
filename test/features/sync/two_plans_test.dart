@@ -160,8 +160,35 @@ void main() {
       CheckedState.isFalse,
     );
     expect(semantics.label, contains('Din cont, salvat marți, alt telefon.'));
-    expect(semantics.label, contains('3 antrenamente, 2 recorduri, ultimul: 15 dec.'));
+    expect(semantics.label, contains('3 antrenamente, 2 recorduri, de la 1 dec., ultimul: 15 dec.'));
     expect(tester.getSemantics(find.bySemanticsLabel(RegExp('^Pe acest telefon'))).label, contains('0 antrenamente'));
+  });
+
+  testWidgets('sub cifre: de la ce dată se numără (data de start a fiecărui plan)', (tester) async {
+    await pumpConflict(tester);
+    await openScreen(tester);
+    final account = find.byKey(const Key('two-plans-account'));
+    final phone = find.byKey(const Key('two-plans-phone'));
+    // Sub „antrenamente” și sub „recorduri”, nu și sub „ultimul”.
+    expect(find.descendant(of: account, matching: find.text('de la 1 dec.')), findsNWidgets(2));
+    expect(find.descendant(of: phone, matching: find.text('de la 18 dec.')), findsNWidgets(2));
+    for (final card in [account, phone]) {
+      final since = find.descendant(of: card, matching: find.textContaining('de la ')).first;
+      final workouts = find.descendant(of: card, matching: find.text('antrenamente'));
+      expect(tester.getTopLeft(since).dy, greaterThan(tester.getTopLeft(workouts).dy));
+      expect(tester.getTopLeft(since).dx, tester.getTopLeft(workouts).dx);
+    }
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(RegExp('^Pe acest telefon'))).label,
+      contains('0 antrenamente, 0 recorduri, de la 18 dec., ultimul: —'),
+    );
+  });
+
+  testWidgets('în engleză: „since 1 Dec”', (tester) async {
+    await pumpConflict(tester, locale: AppLocales.en);
+    await openScreen(tester);
+    expect(find.text('since 1 Dec'), findsNWidgets(2));
+    expect(find.text('since 18 Dec'), findsNWidgets(2));
   });
 
   testWidgets('alegerea schimbă nota și butonul', (tester) async {
