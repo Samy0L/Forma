@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Acordurile tale · text nou</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:1120px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;padding:56px 20px 34px">
+  <a href="Profil.dc.html" aria-label="Înapoi la Profil" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+  <h1 style="margin:18px 0 0;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:34px;line-height:1;text-transform:uppercase">Acordurile tale</h1>
+  <p style="margin:6px 0 0;font-size:15px;line-height:22px;color:#4A4D54">Alegi ce date păstrăm în cont. Le poți schimba oricând de aici.</p>
+
+  <div style="margin-top:20px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">Au text nou · alege din nou</div>
+  <div style="margin-top:8px;display:flex;flex-direction:column;gap:10px">
+    <sc-for list="{{changed}}" as="c" hint-placeholder-count="2">
+      <div role="group" aria-label="{{c.title}}, text nou" style="border-radius:18px;background:#FFFFFF;border:1px solid #DFDBD2;padding:14px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="flex:1;font-size:16px;font-weight:600">{{c.title}}</span>
+          <span style="height:22px;padding:0 8px;border-radius:999px;background:#D6F84A;color:#141518;font-size:11px;font-weight:700;letter-spacing:0.04em;display:flex;align-items:center">TEXT NOU</span>
+        </div>
+        <div style="margin-top:6px;font-size:14px;line-height:20px;color:#4A4D54">{{c.text}}</div>
+        <div style="margin-top:8px;font-size:13px;line-height:18px;color:#141518">{{c.status}}</div>
+        <a href="#" style="margin-top:4px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600">Citește textul nou</a>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <button aria-pressed="{{c.yesPressed}}" onClick="{{c.yes}}" style="height:48px;border-radius:12px;border:{{c.yesBorder}};background:{{c.yesBg}};color:{{c.yesColor}};font-size:15px;font-weight:700">Accept</button>
+          <button aria-pressed="{{c.noPressed}}" onClick="{{c.no}}" style="height:48px;border-radius:12px;border:{{c.noBorder}};background:{{c.noBg}};color:{{c.noColor}};font-size:15px;font-weight:700">Nu accept</button>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:22px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">Celelalte</div>
+  <div style="margin-top:8px;border-radius:18px;background:#FFFFFF;border:1px solid #DFDBD2">
+    <div style="padding:14px;border-bottom:1px solid #ECE9E2;display:flex;gap:12px;align-items:flex-start">
+      <span style="flex:1;display:flex;flex-direction:column;gap:3px">
+        <span style="font-size:15px;font-weight:600">Termeni și confidențialitate</span>
+        <span style="font-size:13px;line-height:18px;color:#4A4D54">Obligatoriu. Acceptat la crearea contului; îl retragi doar ștergând contul.</span>
+      </span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Acceptat" style="flex:none;margin-top:2px"><path d="M5 12l5 5 9-10"></path></svg>
+    </div>
+    <sc-for list="{{others}}" as="o" hint-placeholder-count="2">
+      <div style="padding:14px;border-bottom:{{o.line}};display:flex;gap:12px;align-items:center">
+        <span style="flex:1;display:flex;flex-direction:column;gap:3px">
+          <span style="font-size:15px;font-weight:600">{{o.title}}</span>
+          <span style="font-size:13px;line-height:18px;color:#4A4D54">{{o.text}}</span>
+        </span>
+        <button role="switch" aria-checked="{{o.checked}}" aria-label="{{o.title}}" onClick="{{o.toggle}}" style="width:52px;height:32px;border-radius:999px;border:0;background:{{o.track}};padding:3px;display:flex;justify-content:{{o.side}};flex:none"><span style="width:26px;height:26px;border-radius:50%;background:#FFFFFF;display:block"></span></button>
+      </div>
+    </sc-for>
+  </div>
+
+  <button onClick="{{save}}" style="margin-top:auto;height:56px;border-radius:14px;border:0;background:{{saveBg}};color:{{saveColor}};font-size:16px;font-weight:600">Salvează acordurile</button>
+  <div style="margin-top:8px;text-align:center;font-size:12px;color:#4A4D54">Salvăm data și versiunea textului pentru fiecare acord.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1120}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { health: null, stats: null, news: false, cloud: true, dirty: false };
+  }
+  renderVals() {
+    const st = this.state;
+    const choice = (key, title, text, offStatus) => {
+      const v = st[key];
+      return {
+        title, text,
+        status: v === null ? offStatus : (v ? 'Vei accepta textul nou.' : 'Rămâne oprit.'),
+        yesPressed: v === true ? 'true' : 'false',
+        noPressed: v === false ? 'true' : 'false',
+        yesBg: v === true ? '#141518' : '#FFFFFF', yesColor: v === true ? '#F3F1EC' : '#141518',
+        yesBorder: v === true ? '1.5px solid #141518' : '1.5px solid #CFCBC2',
+        noBg: v === false ? '#141518' : '#FFFFFF', noColor: v === false ? '#F3F1EC' : '#141518',
+        noBorder: v === false ? '1.5px solid #141518' : '1.5px solid #CFCBC2',
+        yes: () => this.setState({ [key]: true, dirty: true }),
+        no: () => this.setState({ [key]: false, dirty: true })
+      };
+    };
+    const sw = (key, title, text, last) => ({
+      title, text,
+      checked: st[key] ? 'true' : 'false',
+      track: st[key] ? '#141518' : '#CFCBC2',
+      side: st[key] ? 'flex-end' : 'flex-start',
+      line: last ? '0' : '1px solid #ECE9E2',
+      toggle: () => this.setState({ [key]: !st[key], dirty: true })
+    });
+    return {
+      changed: [
+        choice('health', 'Datele de sănătate în cont', 'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.', 'Până alegi, aceste date rămân doar pe telefon.'),
+        choice('stats', 'Statistici anonime', 'Statistici de folosire și rapoarte de erori, fără date personale.', 'Până alegi, statisticile sunt oprite.')
+      ],
+      others: [
+        sw('news', 'Noutăți prin notificări', 'Funcții noi și provocări din comunitate.', false),
+        sw('cloud', 'Recunoaștere aparate în cloud', 'Poza aparatului, micșorată și fără locație, analizată de Google Vertex AI, în UE.', true)
+      ],
+      saveBg: st.dirty ? '#141518' : '#CFCBC2',
+      saveColor: st.dirty ? '#F3F1EC' : '#4A4D54',
+      save: () => this.setState({ dirty: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

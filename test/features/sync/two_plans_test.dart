@@ -83,14 +83,15 @@ void main() {
     Size size = designScreen,
     double textScale = 1,
     Locale locale = AppLocales.ro,
+    Set<ConsentKind> outdated = const {},
   }) async {
     account
-      ..consents = const ConsentState({
+      ..consents = ConsentState({
         ConsentKind.terms: true,
         ConsentKind.privacy: true,
         ConsentKind.healthData: true,
-        ConsentKind.analytics: false,
-      })
+        ConsentKind.analytics: outdated.contains(ConsentKind.analytics),
+      }, outdated: outdated)
       ..emitUser(signedIn);
     final container = await pumpForma(
       tester,
@@ -276,6 +277,14 @@ void main() {
       final semantics = tester.getSemantics(find.bySemanticsLabel(RegExp('^Ai două planuri')));
       expect(semantics.flagsCollection.isButton, isTrue);
       expect(semantics.label, allOf(contains('Ai două planuri'), contains('Din cont și de pe telefon'), contains('Alege')));
+    });
+
+    testWidgets('cu un acord cu text nou: bannerul acordurilor deasupra, „Ai două planuri” separat sub el', (tester) async {
+      await pumpConflict(tester, route: AppRoutes.today, outdated: {ConsentKind.analytics});
+      final renewals = tester.getRect(find.byKey(const Key('today-consent-renewals')));
+      final plans = tester.getRect(find.byKey(banner));
+      expect(plans.top, greaterThan(renewals.bottom), reason: 'două carduri separate, acordurile primele');
+      expect(find.text('Am schimbat textul unui acord'), findsOneWidget);
     });
 
     testWidgets('„Alege” deschide ecranul; Înapoi duce pe Azi, cu bannerul la locul lui', (tester) async {

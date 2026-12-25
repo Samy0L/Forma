@@ -86,14 +86,21 @@ void main() {
           textScale: scale,
           savedPlan: designSavedPlan(),
           accountRepository: account(outdated: {ConsentKind.healthData, ConsentKind.analytics, ConsentKind.marketing}),
-        ).then(
-          (_) => expect(
-            find.text(
-              locale == AppLocales.ro ? 'Sincronizarea datelor de sănătate e oprită' : 'Health data sync is off',
-            ),
-            findsOneWidget,
-          ),
-        ),
+        ).then((_) => expect(find.text(lookupAppLocalizations(locale).consentRenewalBannerTitle(3)), findsOneWidget)),
+    // Din bannerul de pe Azi (ruta cere contul încărcat).
+    'Acordurile tale, cu text nou': (t, size, locale, scale) async {
+      await pumpForma(
+        t,
+        route: AppRoutes.today,
+        size: size,
+        locale: locale,
+        textScale: scale,
+        savedPlan: designSavedPlan(),
+        accountRepository: account(outdated: {ConsentKind.healthData, ConsentKind.analytics}),
+      );
+      await tapVisible(t, find.byKey(const Key('today-consent-renewals')));
+      expect(find.text(lookupAppLocalizations(locale).consentsChangedGroup.toUpperCase()), findsOneWidget);
+    },
     'Ghidat, încălzirea': (t, size, locale, scale) => pumpForma(
       t,
       route: '/workout?day=friday',
@@ -184,6 +191,11 @@ void main() {
       final text = find.text(lookupAppLocalizations(locale).workoutMachineBusy);
       await t.scrollUntilVisible(text, 200, scrollable: find.byType(Scrollable).first);
       await tap(t, lookupAppLocalizations(locale).workoutMachineBusy);
+    },
+    'Acordurile tale, textul nou': (t, size, locale) async {
+      await screens['Acordurile tale, cu text nou']!(t, size, locale, 1);
+      await t.tap(find.text(lookupAppLocalizations(locale).consentsRenewalRead).first);
+      await t.pump(const Duration(milliseconds: 400));
     },
     'Comunitate, Detalii grup': (t, size, locale) async {
       await pumpForma(

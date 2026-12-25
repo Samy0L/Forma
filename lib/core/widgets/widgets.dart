@@ -25,6 +25,7 @@ export 'onboarding_progress.dart';
 export 'photo_slot.dart';
 export 'pressable.dart';
 export 'screen_layout.dart';
+export 'scroll_fade.dart';
 export 'segmented_control.dart';
 export 'select_button.dart';
 export 'stat_block.dart';

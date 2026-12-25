@@ -957,14 +957,14 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
               trailing: confirmed(),
             ),
             ListRow(
-              leading: const ListRowIcon(AppIcons.dumbbell),
+              leading: const ListRowIcon(AppIcons.dumbbells),
               title: l10n.equipmentDumbbells,
               subtitle: l10n.equipmentDumbbellsDetail,
               height: 60,
               trailing: confirmed(),
             ),
             ListRow(
-              leading: const ListRowIcon(AppIcons.barbell, highlighted: true),
+              leading: const ListRowIcon(AppIcons.straightBar, highlighted: true),
               title: l10n.equipmentBarbell,
               subtitle: l10n.equipmentBarbellUnsure,
               height: 68,
@@ -1020,7 +1020,7 @@ class _ComponentGalleryScreenState extends ConsumerState<ComponentGalleryScreen>
                 ),
                 ListRow(
                   onTap: () {},
-                  leading: const ListRowIcon(AppIcons.barbell, highlighted: true),
+                  leading: const ListRowIcon(AppIcons.straightBar, highlighted: true),
                   title: l10n.equipmentBarbell,
                   subtitle: l10n.equipmentBarbellUnsure,
                   height: 68,

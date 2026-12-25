@@ -277,7 +277,7 @@ void main() {
     expect(find.text('2 din 5 active'), findsOneWidget);
   });
 
-  testWidgets('acordurile: „da” pentru un text vechi apare oprit, cu notă; activat, se scrie din nou', (tester) async {
+  testWidgets('acordurile: cele cu text nou urcă în „Au text nou”; „Accept” și salvarea le scriu din nou', (tester) async {
     account.consents = const ConsentState(
       {
         ConsentKind.terms: true,
@@ -296,10 +296,12 @@ void main() {
     );
     await pumpProfile(tester);
     await tapVisible(tester, find.bySemanticsLabel('Acorduri, 1 din 5 active'));
-    const note = 'Textul s-a schimbat. Activează din nou dacă ești de acord.';
-    expect(find.text(note, skipOffstage: false), findsNWidgets(4), reason: 'sănătate, statistici, noutăți, recunoaștere');
-    await tapVisible(tester, find.bySemanticsLabel('Recunoaștere aparate în cloud'));
-    expect(find.text(note, skipOffstage: false), findsNWidgets(3));
+    expect(find.text('AU TEXT NOU · ALEGE DIN NOU'), findsOneWidget);
+    expect(find.text('TEXT NOU', skipOffstage: false), findsNWidgets(4), reason: 'sănătate, statistici, noutăți, recunoaștere');
+    const recognition = Key('consents-renewal-equipmentRecognition');
+    await tapVisible(tester, find.descendant(of: find.byKey(recognition), matching: find.text('Accept')));
+    expect(find.descendant(of: find.byKey(recognition), matching: find.text('Vei accepta textul nou.')), findsOneWidget);
+    expect(find.text('TEXT NOU', skipOffstage: false), findsNWidgets(4), reason: 'cardul rămâne în grup până la salvare');
     await tapVisible(tester, find.text('Salvează acordurile'));
     expect(account.recorded.single, {ConsentKind.equipmentRecognition: true});
     expect(find.text('2 din 5 active'), findsOneWidget);

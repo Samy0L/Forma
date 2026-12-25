@@ -84,18 +84,20 @@ void main() {
     expect(container.read(workoutHistoryProvider).workouts, hasLength(2));
   });
 
-  testWidgets('Azi: bannerul pentru datele de sănătate; „Accept” repornește sincronizarea', (tester) async {
+  testWidgets('Azi: bannerul duce în Acordurile tale; „Accept” și salvarea repornesc sincronizarea', (tester) async {
     final container = await pumpSignedIn(tester, health: true, outdated: true);
     expect(currentPath(container), AppRoutes.today);
-    await tapVisible(tester, find.text('Sincronizarea datelor de sănătate e oprită'));
-    expect(
-      find.text('La „Nu accept”, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.'),
-      findsOneWidget,
-    );
-    await tester.tap(find.text('Accept'));
-    await tester.pumpAndSettle();
+    expect(find.text('Până alegi, datele de sănătate nu se sincronizează.'), findsOneWidget);
+    await tapVisible(tester, find.text('Am schimbat textul unui acord'));
+    expect(currentPath(container), AppRoutes.profileConsents);
+    expect(find.text('Până alegi, aceste date rămân doar pe telefon.'), findsOneWidget);
+    await tapVisible(tester, find.text('Accept'));
+    expect(find.text('Vei accepta textul nou.'), findsOneWidget);
+    expect(account.recorded, isEmpty, reason: 'se scrie abia la salvare');
+    await tapVisible(tester, find.text('Salvează acordurile'));
     expect(account.recorded.single, {ConsentKind.healthData: true});
-    expect(find.text('Sincronizarea datelor de sănătate e oprită'), findsNothing);
+    expect(currentPath(container), AppRoutes.today);
+    expect(find.text('Am schimbat textul unui acord'), findsNothing);
     await tester.pump(healthSyncDebounce);
     await tester.pumpAndSettle();
     expect(remote.workouts.keys, ['w1']);
@@ -104,12 +106,18 @@ void main() {
 
   testWidgets('Azi: „Nu accept” la textul nou scrie refuzul; pe telefon rămâne tot', (tester) async {
     final container = await pumpSignedIn(tester, health: true, outdated: true);
-    await tapVisible(tester, find.text('Sincronizarea datelor de sănătate e oprită'));
-    await tester.tap(find.text('Nu accept'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Am schimbat textul unui acord'));
+    await tapVisible(tester, find.text('Nu accept'));
+    expect(find.text('Rămâne oprit.'), findsOneWidget);
+    expect(
+      find.text('La „Nu accept”, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.'),
+      findsOneWidget,
+    );
+    await tapVisible(tester, find.text('Salvează acordurile'));
     await tester.pump(healthSyncDebounce);
     await tester.pumpAndSettle();
     expect(account.recorded.single, {ConsentKind.healthData: false});
+    expect(find.text('Am schimbat textul unui acord'), findsNothing);
     expect(remote.calls, isEmpty);
     expect(container.read(healthSyncProvider).state, HealthSyncState.localOnly);
     expect(container.read(workoutHistoryProvider).workouts, hasLength(2));

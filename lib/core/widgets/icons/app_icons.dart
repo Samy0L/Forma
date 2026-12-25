@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
@@ -42,6 +43,30 @@ class IconRect extends IconShape {
   void addTo(Path path) => path.addRRect(
     RRect.fromRectAndRadius(Rect.fromLTWH(x, y, width, height), Radius.circular(rx)),
   );
+}
+
+/// `transform="rotate(deg cx cy)"` aplicat unei forme (bancă romană 45°).
+class IconRotated extends IconShape {
+  const IconRotated(this.degrees, this.cx, this.cy, this.shape);
+
+  final double degrees, cx, cy;
+  final IconShape shape;
+
+  @override
+  void addTo(Path path) {
+    final inner = Path();
+    shape.addTo(inner);
+    final a = degrees * math.pi / 180;
+    final c = math.cos(a), s = math.sin(a);
+    // Rotație în jurul (cx, cy), ca în SVG: translate(cx, cy) · rotate(a) · translate(-cx, -cy).
+    final m = Float64List.fromList([
+      c, s, 0, 0, //
+      -s, c, 0, 0,
+      0, 0, 1, 0,
+      cx - c * cx + s * cy, cy - s * cx - c * cy, 0, 1,
+    ]);
+    path.addPath(inner.transform(m), Offset.zero);
+  }
 }
 
 /// Iconiță vectorială copiată din SVG-urile din design (stil Lucide: contur, capete rotunjite).
@@ -129,6 +154,9 @@ abstract final class AppIcons {
     IconPath('M8 11V8a4 4 0 0 1 8 0v3'),
   ]);
   static const shield = AppIconData([IconPath('M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z')]);
+
+  /// Document (bannerul pentru acordurile cu text nou, AziBannerAcorduri).
+  static const document = AppIconData([IconPath('M7 3h7l4 4v14H7z'), IconPath('M14 3v4h4M10 12h5M10 16h5')], strokeWidth: 1.9);
   static const bell = AppIconData([
     IconPath('M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8'),
     IconPath('M10 20a2 2 0 0 0 4 0'),
@@ -242,93 +270,143 @@ abstract final class AppIcons {
     IconPath('M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6'),
   ], strokeWidth: 1.9);
 
-  // ── Aparate (viewBox 32, stroke 1.8) — Echipament.dc.html ──────────────────
+  // ── Aparate (viewBox 32, stroke 1.8) — design/iconita/aparate/*.svg, IconiteAparate.dc.html ──
+  // Câte una pe tip de aparat (EquipmentType.icon); corespondența în design/iconita/aparate/README.md.
+  /// Presă piept (`presa_piept.svg`).
   static const chestPress = AppIconData([
-    IconPath('M6 4v24M6 28h20'),
-    IconRect(20, 8, 4, 12, 2),
-    IconPath('M12 22h10M6 12h8l6 2'),
+    IconPath('M4 28h24'),
+    IconRect(7, 5, 3.5, 15, 1.75),
+    IconPath('M7 21h9M12 21v7M10.5 11H21M21 7.5v7'),
   ], viewBox: 32, strokeWidth: 1.8);
-  static const cableMachine = AppIconData([
-    IconCircle(16, 6, 3),
-    IconPath('M16 9v15M10 28h12M16 24l-5 4M16 24l5 4'),
+  /// Presă umeri (`presa_umeri.svg`).
+  static const shoulderPress = AppIconData([
+    IconPath('M4 28h24'),
+    IconRect(8, 9, 3.5, 12, 1.75),
+    IconPath('M8 22h9M12.5 22v6M11.5 10H17V4.5M14 4.5h6'),
   ], viewBox: 32, strokeWidth: 1.8);
-  static const bench = AppIconData([
-    IconPath('M4 23H28'),
-    IconRect(7, 15, 18, 4, 1.5),
-    IconPath('M10 19v4M22 19v4M20 15l4-7'),
+  /// Aparat tras la piept (`aparat_tras_piept.svg`).
+  static const latPulldown = AppIconData([
+    IconPath('M4 28h24'),
+    IconPath('M7 28V4h15M20 4v8M13 12h14M10 23h8M14 23v5M11 18.5h6'),
   ], viewBox: 32, strokeWidth: 1.8);
-  static const dumbbell = AppIconData([
-    IconRect(3, 12, 4, 8, 1),
-    IconRect(7, 10, 3, 12, 1),
-    IconPath('M10 16h12'),
-    IconRect(22, 10, 3, 12, 1),
-    IconRect(25, 12, 4, 8, 1),
+  /// Aparat ramat (`aparat_ramat.svg`).
+  static const seatedRow = AppIconData([
+    IconPath('M4 28h24'),
+    IconPath('M5 22h9M9.5 22v6M24 5v23'),
+    IconRect(18, 10, 3.5, 10, 1.75),
+    IconPath('M11 14h7'),
+    IconCircle(10, 14, 1.6),
   ], viewBox: 32, strokeWidth: 1.8);
+  /// Scripete cu cablu (`scripete_cablu.svg`).
+  static const cableStation = AppIconData([
+    IconPath('M4 28h24'),
+    IconPath('M7 28V4h18v24M7 8l5 9M25 8l-5 9'),
+    IconCircle(12.5, 18, 1.6),
+    IconCircle(19.5, 18, 1.6),
+  ], viewBox: 32, strokeWidth: 1.8);
+  /// Presă picioare (`presa_picioare.svg`).
   static const legPress = AppIconData([
-    IconPath('M4 26h24M8 26l6-12h8'),
-    IconRect(20, 6, 5, 12, 1.5),
-    IconPath('M8 20l10-4'),
+    IconPath('M4 28h24'),
+    IconPath('M6 27l4-9M10 18h4M11 24L23 9M19.5 5.5l7 7'),
   ], viewBox: 32, strokeWidth: 1.8);
-  static const barbell = AppIconData([
-    IconPath('M2 16h28'),
-    IconRect(6, 9, 4, 14, 1),
-    IconRect(22, 9, 4, 14, 1),
+  /// Aparat extensii picioare (`aparat_extensii_picioare.svg`).
+  static const legExtension = AppIconData([
+    IconPath('M4 28h24'),
+    IconPath('M8 7v13M8 20h11M12 20v8M19 20l4 4'),
+    IconCircle(24.5, 25.5, 2),
   ], viewBox: 32, strokeWidth: 1.8);
-
-  // Cele 6 tipuri din Etapa 7 (nu sunt în design; aceeași grilă, linie și colțuri ca aparatele de mai sus).
-
-  /// Rack cu bară de tracțiuni: doi stâlpi, bara de sus, bara cu discuri pe suporți.
+  /// Aparat flexii picioare (`aparat_flexii_picioare.svg`).
+  static const legCurl = AppIconData([
+    IconPath('M4 28h24'),
+    IconRect(4, 16, 19, 3.5, 1.75),
+    IconPath('M8 19.5V28M19 19.5V28M23 17.5V11'),
+    IconCircle(25, 9, 2.4),
+  ], viewBox: 32, strokeWidth: 1.8);
+  /// Bancă reglabilă (`banca_reglabila.svg`).
+  static const adjustableBench = AppIconData([
+    IconPath('M4 28h24'),
+    IconPath('M5 20h11M16 20l7-11M9 20v8M19 20v8M19 15.5l2.5 1.5'),
+  ], viewBox: 32, strokeWidth: 1.8);
+  /// Bancă plată (`banca_plata.svg`).
+  static const flatBench = AppIconData([
+    IconPath('M4 28h24'),
+    IconRect(5, 14, 22, 4, 2),
+    IconPath('M9 18v10M23 18v10'),
+  ], viewBox: 32, strokeWidth: 1.8);
+  /// Gantere (`gantere.svg`).
+  static const dumbbells = AppIconData([
+    IconPath('M11 16h10'),
+    IconRect(6.5, 10.5, 4.5, 11, 1.5),
+    IconRect(21, 10.5, 4.5, 11, 1.5),
+  ], viewBox: 32, strokeWidth: 1.8);
+  /// Gantere reglabile (`gantere_reglabile.svg`).
+  static const adjustableDumbbells = AppIconData([
+    IconPath('M12.5 16h7'),
+    IconRect(9.5, 10, 3, 12, 1),
+    IconRect(6.5, 11.5, 3, 9, 1),
+    IconRect(3.5, 13, 3, 6, 1),
+    IconRect(19.5, 10, 3, 12, 1),
+    IconRect(22.5, 11.5, 3, 9, 1),
+    IconRect(25.5, 13, 3, 6, 1),
+  ], viewBox: 32, strokeWidth: 1.8);
+  /// Bară dreaptă (`bara_dreapta.svg`).
+  static const straightBar = AppIconData([
+    IconPath('M3 16h26M10 13v6M22 13v6'),
+    IconRect(6, 9.5, 3.5, 13, 1.2),
+    IconRect(22.5, 9.5, 3.5, 13, 1.2),
+  ], viewBox: 32, strokeWidth: 1.8);
+  /// Bară EZ (`bara_ez.svg`).
+  static const ezBar = AppIconData([
+    IconPath('M3 16h8c1.6 0 1.6-3.5 3.2-3.5S15.8 19.5 17.6 19.5s1.8-3.5 3.4-3.5H29'),
+    IconRect(5, 10.5, 3, 11, 1.2),
+    IconRect(24, 10.5, 3, 11, 1.2),
+  ], viewBox: 32, strokeWidth: 1.8);
+  /// Rack cu bară de tracțiuni (`rack_tractiuni.svg`).
   static const powerRack = AppIconData([
-    IconPath('M4 4h24M8 4v24M24 4v24M5 28h6M21 28h6'),
-    IconPath('M2 14h28'),
-    IconRect(3, 10, 3, 8, 1),
-    IconRect(26, 10, 3, 8, 1),
+    IconPath('M4 28h24'),
+    IconPath('M9 28V6M23 28V6M6 6h20M9 19h4M23 19h-4M9 12h2.5M23 12h-2.5'),
   ], viewBox: 32, strokeWidth: 1.8);
-
-  /// Scripete de perete: scripetele sus, discurile pe bolț de o parte, mânerul de cealaltă.
+  /// Scripete de perete (`scripete_perete.svg`).
   static const wallCable = AppIconData([
-    IconPath('M5 3v26'),
-    IconCircle(11, 6, 2),
-    IconPath('M9 6v10M13 6h9v14M19 20h6'),
-    IconRect(8, 16, 6, 3, 1),
-    IconRect(8, 20, 6, 3, 1),
+    IconPath('M4 28h24'),
+    IconPath('M7 4v24M7 6h6M7 26h6M16 6.5v19'),
+    IconCircle(16, 6.5, 2),
+    IconCircle(16, 25.5, 2),
+    IconRect(9.5, 12, 3.5, 6, 1),
+    IconPath('M18 6.5l6 4M18 25.5l6-4'),
   ], viewBox: 32, strokeWidth: 1.8);
-
-  /// Bancă romană 45°: cadrul înclinat, perna pentru șold, rolele pentru glezne.
+  /// Bancă romană 45° (`banca_romana_45.svg`).
   static const romanChair = AppIconData([
-    IconPath('M4 27h24M7 27L21 13M21 13v14'),
-    IconPath('M18 10l6 6 2-2-6-6z'),
-    IconPath('M11 23l-2-2'),
-    IconCircle(7, 19, 2),
+    IconPath('M4 28h24'),
+    IconPath('M7 28l14-16M20 28V17'),
+    IconRotated(-45, 22.5, 8.75, IconRect(18.5, 7, 8, 3.5, 1.75)),
+    IconCircle(11, 21, 2),
   ], viewBox: 32, strokeWidth: 1.8);
-
-  /// Atașament pentru picioare la capătul băncii: brațul cu rola.
+  /// Atașament picioare la bancă (`atasament_picioare.svg`).
   static const benchLegAttachment = AppIconData([
-    IconRect(3, 11, 16, 4, 1.5),
-    IconPath('M6 15v12M16 15v12M3 27h25'),
-    IconPath('M19 13h4v14M23 18l3 3'),
-    IconCircle(28, 23, 2),
+    IconPath('M4 28h24'),
+    IconRect(3, 12, 17, 3.5, 1.75),
+    IconPath('M7 15.5V28M20 14v9'),
+    IconCircle(20, 25, 2.2),
+    IconCircle(20, 10, 2.2),
+    IconPath('M22.5 18h4'),
+    IconRect(24, 15, 2.5, 6, 1),
   ], viewBox: 32, strokeWidth: 1.8);
-
-  /// Roată pentru abdomen: roata pe podea, cu mânerele pe ax.
+  /// Roată pentru abdomen (`roata_abdomen.svg`).
   static const abWheel = AppIconData([
-    IconCircle(16, 17, 8),
-    IconCircle(16, 17, 2),
-    IconPath('M8 17h6M18 17h6M4 25h24'),
-    IconRect(3, 15, 5, 4, 2),
-    IconRect(24, 15, 5, 4, 2),
+    IconCircle(16, 16, 7),
+    IconCircle(16, 16, 2),
+    IconPath('M3.5 16h5.5M23 16h5.5'),
   ], viewBox: 32, strokeWidth: 1.8);
-
-  /// Benzi elastice: banda prinsă de bară, ca la tracțiunile asistate.
+  /// Benzi elastice (`benzi_elastice.svg`).
   static const resistanceBands = AppIconData([
-    IconPath('M4 6h24'),
-    IconPath('M13 6v17a3 3 0 0 0 6 0V6'),
+    IconRect(10, 4, 12, 24, 6),
+    IconPath('M13.5 8.5c2 2.5 2 12.5 0 15M18.5 8.5c-2 2.5-2 12.5 0 15'),
   ], viewBox: 32, strokeWidth: 1.8);
-
-  /// Bicicletă de încălzire (nu e în design; același stil ca aparatele).
+  /// Bicicletă (`bicicleta.svg`).
   static const bike = AppIconData([
-    IconPath('M6 28h20M10 28l3-10h8l1-8M12 10h6'),
-    IconCircle(16, 18, 4),
-    IconPath('M22 10h4'),
+    IconPath('M4 28h24'),
+    IconCircle(21.5, 21, 4.5),
+    IconPath('M21.5 21L14 11.5M9.5 11h7M13.5 11l-2 17M21.5 21l1-12.5M19.5 8h6'),
   ], viewBox: 32, strokeWidth: 1.8);
 }

@@ -1,5 +1,7 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/account/presentation/account_providers.dart';
 import 'package:forma/features/telemetry/domain/telemetry_setup.dart';
@@ -66,52 +68,68 @@ void main() {
     expect(t.analytics.events, isEmpty);
   });
 
-  testWidgets('„da” pentru un text vechi: oprite; bannerul de pe Azi cere din nou acordul', (tester) async {
+  testWidgets('„da” pentru un text vechi: oprite; bannerul de pe Azi duce la textul nou', (tester) async {
     final t = await start(tester, outdated: true);
     expect(t.analytics.calls, isEmpty);
     expect(t.crashes.calls, isEmpty);
-    expect(find.text('Statisticile anonime sunt oprite'), findsOneWidget);
+    expect(find.text('Am schimbat textul unui acord'), findsOneWidget);
+    expect(find.text('Până alegi, statisticile sunt oprite.'), findsOneWidget);
 
-    await tester.tap(find.text('Statisticile anonime sunt oprite'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Am schimbat textul unui acord'));
+    // „Citește textul nou”: foaia doar pentru citit; „Accept” se alege pe card, fără să scrie.
+    await tapVisible(tester, find.text('Citește textul nou'));
     expect(
       find.text('Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.'),
       findsOneWidget,
     );
-    await tester.tap(find.text('Accept'));
+    await tester.tap(find.descendant(of: find.byType(AppBottomSheet), matching: find.text('Închide')));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppBottomSheet), findsNothing);
+    await tapVisible(tester, find.text('Accept'));
+    expect(find.text('Vei accepta textul nou.'), findsOneWidget);
+    expect(account.recorded, isEmpty);
+
+    await tapVisible(tester, find.text('Salvează acordurile'));
     await _settle(tester);
     await tester.pumpAndSettle();
     expect(account.recorded.single, {ConsentKind.analytics: true});
     expect(t.analytics.calls, ['start']);
     expect(t.eventNames, ['app_opened']);
-    expect(find.text('Statisticile anonime sunt oprite'), findsNothing);
+    expect(find.text('Am schimbat textul unui acord'), findsNothing);
   });
 
   testWidgets('„Nu accept” la textul nou: refuzul se scrie, statisticile rămân oprite', (tester) async {
     final t = await start(tester, outdated: true);
-    await tester.tap(find.text('Statisticile anonime sunt oprite'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Nu accept'));
+    await tapVisible(tester, find.text('Am schimbat textul unui acord'));
+    await tapVisible(tester, find.text('Nu accept'));
+    expect(find.text('Rămâne oprit.'), findsOneWidget);
+    await tapVisible(tester, find.text('Salvează acordurile'));
     await _settle(tester);
     await tester.pumpAndSettle();
     expect(account.recorded.single, {ConsentKind.analytics: false});
     expect(t.analytics.calls, isEmpty);
-    expect(find.text('Statisticile anonime sunt oprite'), findsNothing);
+    expect(find.text('Am schimbat textul unui acord'), findsNothing);
   });
 
-  testWidgets('răspunsul nu se poate scrie: eroarea în foaie, bannerul rămâne', (tester) async {
+  testWidgets('răspunsul nu se poate scrie: eroarea pe ecran, alegerea și bannerul rămân', (tester) async {
     final t = await start(tester, outdated: true);
-    await tester.tap(find.text('Statisticile anonime sunt oprite'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Am schimbat textul unui acord'));
+    await tapVisible(tester, find.text('Accept'));
     account.failNext = AccountFailure.network;
-    await tester.tap(find.text('Accept'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Salvează acordurile'));
     expect(account.recorded, isEmpty);
-    expect(find.text('Accept'), findsOneWidget, reason: 'foaia rămâne deschisă');
+    expect(find.text('Salvează acordurile'), findsOneWidget, reason: 'ecranul rămâne deschis');
+    expect(find.text('Nu ne putem conecta. Verifică internetul și încearcă din nou.'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Vei accepta textul nou.'),
+      -200,
+      scrollable: find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable)).first,
+    );
+    expect(find.text('Vei accepta textul nou.'), findsOneWidget, reason: 'alegerea rămâne');
     expect(t.analytics.calls, isEmpty);
   });
 
-  testWidgets('noutățile cu textul schimbat: bannerul lor, alături de cel al statisticilor', (tester) async {
+  testWidgets('statisticile și noutățile cu text nou: un singur banner; acceptate pe rând', (tester) async {
     account.consents = ConsentState(
       {ConsentKind.terms: true, ConsentKind.privacy: true, ConsentKind.analytics: true, ConsentKind.marketing: true},
       outdated: {ConsentKind.analytics, ConsentKind.marketing},
@@ -119,16 +137,19 @@ void main() {
     account.emitUser(_user);
     await pumpForma(tester, savedPlan: designSavedPlan(), accountRepository: account, telemetry: TestTelemetry());
     await _settle(tester);
-    expect(find.text('Statisticile anonime sunt oprite'), findsOneWidget);
-    expect(find.text('Noutățile prin notificări sunt oprite'), findsOneWidget);
-    await tester.tap(find.text('Noutățile prin notificări sunt oprite'));
-    await tester.pumpAndSettle();
-    expect(find.text('Am schimbat textul acestui acord. Până alegi din nou, nu primești noutăți.'), findsOneWidget);
-    await tester.tap(find.text('Accept'));
-    await tester.pumpAndSettle();
-    expect(account.recorded.single, {ConsentKind.marketing: true});
-    expect(find.text('Noutățile prin notificări sunt oprite'), findsNothing);
-    expect(find.text('Statisticile anonime sunt oprite'), findsOneWidget);
+    expect(find.text('Am schimbat textul a 2 acorduri'), findsOneWidget);
+    expect(find.text('Până alegi, statisticile sunt oprite și nu primești noutăți.'), findsOneWidget);
+    await tapVisible(tester, find.text('Am schimbat textul a 2 acorduri'));
+    expect(find.byKey(const Key('consents-renewal-analytics')), findsOneWidget);
+    expect(find.byKey(const Key('consents-renewal-marketing')), findsOneWidget);
+    await tapVisible(
+      tester,
+      find.descendant(of: find.byKey(const Key('consents-renewal-marketing')), matching: find.text('Accept')),
+    );
+    await tapVisible(tester, find.text('Salvează acordurile'));
+    expect(account.recorded.single, {ConsentKind.marketing: true}, reason: 'statisticile, fără răspuns, nu se scriu');
+    expect(find.text('Am schimbat textul unui acord'), findsOneWidget);
+    expect(find.text('Până alegi, statisticile sunt oprite.'), findsOneWidget);
   });
 
   testWidgets('fără cont sau fără server nu se inițializează nimic, chiar cu chei', (tester) async {

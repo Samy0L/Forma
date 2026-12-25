@@ -996,6 +996,33 @@ class AppLocalizationsRo extends AppLocalizations {
   String get recognitionPickerEnable => 'Recunoaștere automată: activează';
 
   @override
+  String get recognitionPickerShort => 'Alege-l din listă.';
+
+  @override
+  String recognitionPickerWithReason(String reason) {
+    return '$reason Alege-l din listă.';
+  }
+
+  @override
+  String get recognitionReasonNoAccount => 'Recunoașterea cere un cont.';
+
+  @override
+  String get recognitionReasonNoConsent => 'Fără acordul pentru cloud.';
+
+  @override
+  String get recognitionReasonOffline => 'Fără internet.';
+
+  @override
+  String get recognitionReasonDailyLimit =>
+      'Ai folosit toate scanările de azi.';
+
+  @override
+  String get recognitionReasonFailed => 'Recunoașterea n-a mers acum.';
+
+  @override
+  String get recognitionReasonUnsure => 'Nu l-am recunoscut sigur.';
+
+  @override
   String get scanPeopleHint => 'Fotografiază doar aparatul, fără oameni.';
 
   @override
@@ -4402,23 +4429,102 @@ class AppLocalizationsRo extends AppLocalizations {
       'Am schimbat textul acestui acord. Până răspunzi din nou, poza nu pleacă din telefon.';
 
   @override
-  String get consentsRenewalNote =>
-      'Textul s-a schimbat. Activează din nou dacă ești de acord.';
+  String get consentsChangedGroup => 'Au text nou · alege din nou';
 
   @override
-  String get analyticsRenewalBanner => 'Statisticile anonime sunt oprite';
+  String get consentsOthersGroup => 'Celelalte';
+
+  @override
+  String get consentsNewTextTag => 'TEXT NOU';
+
+  @override
+  String consentsRenewalCardSemantics(String title) {
+    return '$title, text nou';
+  }
+
+  @override
+  String get consentsRenewalPendingHealth =>
+      'Până alegi, aceste date rămân doar pe telefon.';
+
+  @override
+  String get consentsRenewalPendingAnalytics =>
+      'Până alegi, statisticile sunt oprite.';
+
+  @override
+  String get consentsRenewalPendingMarketing =>
+      'Până alegi, nu primești noutăți.';
+
+  @override
+  String get consentsRenewalPendingRecognition =>
+      'Până alegi, pozele aparatelor nu pleacă din telefon.';
+
+  @override
+  String get consentsRenewalWillAccept => 'Vei accepta textul nou.';
+
+  @override
+  String get consentsRenewalStaysOff => 'Rămâne oprit.';
+
+  @override
+  String get consentsRenewalRead => 'Citește textul nou';
+
+  @override
+  String get consentsTermsRowText =>
+      'Obligatoriu. Acceptat la crearea contului; îl retragi doar ștergând contul.';
+
+  @override
+  String get consentsTermsAcceptedIcon => 'Acceptat';
+
+  @override
+  String get consentsHealthShort =>
+      'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.';
 
   @override
   String get analyticsRenewalLead =>
       'Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.';
 
   @override
-  String get consentRenewalBannerDetail =>
-      'Am schimbat textul acordului. Atinge ca să alegi din nou.';
-
-  @override
   String get consentRenewalDetails =>
       'Detalii în Politica de confidențialitate';
+
+  @override
+  String consentRenewalBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Am schimbat textul a $count de acorduri',
+      few: 'Am schimbat textul a $count acorduri',
+      one: 'Am schimbat textul unui acord',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consentRenewalStopsHealth =>
+      'datele de sănătate nu se sincronizează';
+
+  @override
+  String get consentRenewalStopsAnalytics => 'statisticile sunt oprite';
+
+  @override
+  String get consentRenewalStopsMarketing => 'nu primești noutăți';
+
+  @override
+  String consentRenewalUntil1(String first) {
+    return 'Până alegi, $first.';
+  }
+
+  @override
+  String consentRenewalUntil2(String first, String second) {
+    return 'Până alegi, $first și $second.';
+  }
+
+  @override
+  String consentRenewalUntil3(String first, String second, String third) {
+    return 'Până alegi, $first, $second și $third.';
+  }
+
+  @override
+  String get consentRenewalSee => 'Vezi';
 
   @override
   String get consentRenewalAccept => 'Accept';
@@ -4427,19 +4533,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String get consentRenewalDecline => 'Nu accept';
 
   @override
-  String get healthRenewalBanner =>
-      'Sincronizarea datelor de sănătate e oprită';
-
-  @override
   String get healthRenewalLead =>
       'Am schimbat textul acestui acord. Până alegi din nou, datele de sănătate nu se mai sincronizează. Cele de pe telefon rămân.';
 
   @override
   String get healthRenewalDeclineNote =>
       'La „Nu accept”, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.';
-
-  @override
-  String get marketingRenewalBanner => 'Noutățile prin notificări sunt oprite';
 
   @override
   String get marketingRenewalLead =>

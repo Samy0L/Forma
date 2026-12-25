@@ -2155,6 +2155,73 @@ Tot pe `etapa-12`. Hotărârile: sincronizarea nouă rămâne; banner pe Azi pen
 - **Anunțul:** rândul era deja o regiune live (`role="status"`). Motorul Flutter anunță o regiune live nouă doar dacă are text: pe Android cu un eveniment de schimbare a conținutului, pe iOS mutând focusul VoiceOver pe ea. Rândul are text, iar testul o verifică. Problema era alta: lista de pe Azi e leneșă, deci un rând în afara ecranului nici nu exista, și n-avea ce anunța. Derulat în ecran, rândul se construiește și se anunță. N-am folosit `SemanticsService.sendAnnouncement`, pentru că Android a scos din uz anunțurile directe, iar pe iPhone ar fi dublat anunțul.
 - **De încercat pe telefon** (TODO, la accesibilitate): TalkBack și VoiceOver citesc „Ai sărit peste ziua asta. Poți anula până la miezul nopții.” după închiderea foii.
 
+## Etapa 13: ecranele făcute fără design, verificate de designer (25.12.2026)
+
+Pe `etapa-13`, din `main`. Sursa: `design/DESIGN-ajustari-2.md` și ecranele `AziBannerAcorduri`, `AcorduriTextNou`, `AlegereManuala320`, `IconiteAparate`, plus cele 21 de SVG-uri din `design/iconita/aparate/`. Fără unire în `main`.
+
+**Sub-pași:** 13A iconițele pe tip, 13B bannerul unic pentru acorduri și Acordurile tale cu „Au text nou” (un singur flux, deci un singur sub-pas), 13C alegerea manuală compactă sub 700 px, 13D umbra din foile de acord.
+
+### Decizii 13A: iconițele celor 21 de aparate
+
+- **Corespondența** fișier → id din catalog e în `design/iconita/aparate/README.md`. Id-ul e numele din `EquipmentType`, același ca în `equipment_recognition.json`. Testul `test/core/equipment_icons_test.dart` citește tabelul și verifică faptul că fiecare iconiță din aplicație desenează exact SVG-ul ei: chenarul și lungimea fiecărui contur. Numele diferă doar la `bara_dreapta.svg` (`barbell`) și `bicicleta.svg` (`exerciseBike`).
+- **Copiate în `AppIcons`**, nu încărcate ca fișiere SVG: aplicația desenează deja iconițele din path-uri. Un pachet SVG nou ar fi fost o dependență în plus. Singura completare e `IconRotated`, pentru `transform="rotate(-45 22.5 8.75)"` de la banca romană.
+- **Cele 13 iconițe vechi de aparate au fost scoase**, inclusiv cele 6 din Etapa 7. În Galerie, rândurile folosesc acum `dumbbells` și `straightBar`. Bicicleta de pe „Antrenament în plus” (încălzirea) e acum cea nouă.
+- **Familiile pentru „Nu sunt sigur”** (variantele propuse în Echipament) se calculau din iconița comună. Cu o iconiță pe tip, fiecare aparat ar fi rămas singur în familia lui și ar fi dispărut alegerea între presă piept și presă umeri. Varianta mai sigură: familiile sunt acum scrise explicit și sunt exact cele de dinainte (presele; tras/ramat/scripete; cele trei pentru picioare; băncile; ganterele; barele). Echipamentul din Etapa 7 rămâne fiecare singur în familia lui. Un test le fixează.
+
+### Decizii 13B: bannerul unic și Acordurile tale cu „Au text nou”
+
+- **Bannerul** numără acordurile cerute din nou de pe Azi: sănătatea, statisticile și noutățile. Recunoașterea aparatelor rămâne cerută la Scanare, ca până acum (Etapa 12). Textul se construiește din bucăți: „Până alegi, X.”, „X și Y.”, „X, Y și Z.”. Pentru noutăți, care nu apar în design, am folosit „nu primești noutăți”, la fel ca în foaia lor. Titlul are plural: „unui acord”, „a 2 acorduri”, „a 20 de acorduri”.
+- **Locul bannerului:** imediat sub zile, la 12 px, ca în design. Notele care stăteau acolo (confirmarea emailului, „Ai sărit peste”) rămân deasupra lui, în ordinea de până acum. „Ai două planuri” rămâne separat, sub el. Iconița ⚠ a dispărut doar din bannerul acordurilor.
+- **Bannerul e un buton** citit „Am schimbat textul…, Până alegi…, Vezi”. În design e un link (`<a>`), dar celelalte bannere de pe Azi sunt butoane, iar comportamentul e același.
+- **Acordurile tale:** grupul „Au text nou” cuprinde toate acordurile cu „da” pentru un text vechi, inclusiv recunoașterea (în Profil se poate alege și ea). Ordinea e sănătate, statistici, noutăți, recunoaștere. Starea „Până alegi…” e scrisă pentru fiecare: la sănătate, textul din design; la statistici, ca în banner; la noutăți „nu primești noutăți”; la recunoaștere „pozele aparatelor nu pleacă din telefon”.
+- **„Nu accept” se scrie la salvare**, cu data și versiunea textului nou, chiar dacă acordul era deja oprit. Altfel acordul ar fi rămas „cu text nou” la nesfârșit, iar bannerul n-ar mai fi dispărut. Un card fără răspuns nu se scrie. Logica e pură și testată: `ConsentState.changesWithRenewals`.
+- **„Nu accept” la datele de sănătate** afișează deasupra butonului nota de până acum („copia din cont se șterge, pe telefon rămân toate”), ca regiune live, ca la retragerea din Profil.
+- **„Citește textul nou”** deschide foaia de până acum (06): ce s-a schimbat, la ce folosește acordul și linkul spre Politică. Designerul a păstrat-o, dar bannerul nu mai duce la ea. „Accept” / „Nu accept” din foaie aleg acum răspunsul pe card, fără să scrie nimic. Totul se scrie o dată, la „Salvează acordurile”. Varianta mai sigură: o singură cale de scriere. Foaia închisă fără alegere lasă cardul neschimbat. Pentru recunoaștere, foaia are textul ei („Până răspunzi din nou, poza nu pleacă din telefon”).
+- **`aria-pressed`** devine „selectat” pentru cititorul de ecran. Flutter n-are starea „apăsat”, iar „comutat” ar fi citit pe Android ca un comutator.
+- **Grupul cardului** se citește „Datele de sănătate în cont, text nou”. Titlul și eticheta „TEXT NOU” nu se mai citesc separat, ca să nu se repete. Starea e regiune live, deci se anunță când se schimbă.
+- **„Celelalte”:** Termenii cu bifă (citită „Acceptat”), fără linkurile spre documente, ca în design. Linkurile rămân în foaia „Citește textul nou” și în ecranul obișnuit. Urmează comutatoarele acordurilor fără text nou. La sănătate, textul scurt din design: „… Pozele de progres nu ajung niciodată pe server.”
+- **Zonele de atingere:** între „Citește textul nou” (44 în layout, zonă de 48) și butoane am lăsat 4 px, ca zonele să nu se suprapună. Designul le lipește.
+- **Fără acorduri cu text nou**, ecranul e cel de până acum. Nota „Textul s-a schimbat. Activează din nou…” din cardul negru și de sub comutatoare a dispărut, pentru că acele acorduri sunt acum în grupul de sus.
+- **Testele de accesibilitate** nu mai verifică zonele de atingere din paginile acoperite de altă pagină sau din filele inactive (`TickerMode` oprit). Până acum nu exista în audit un ecran deschis peste Azi.
+
+### Decizii 13C: alegerea manuală pe ecranele joase
+
+- **„Înălțimea disponibilă”** e înălțimea ecranului fără barele sistemului (bara de stare, bara de navigare), nu și fără tastatură. Pragul e 700: la 700 aranjarea rămâne mare, de la 699 în jos e compactă. Altfel, la deschiderea tastaturii pe un telefon mare poza ar fi sărit în miniatură chiar sub degetul care scrie. Cu tastatura deschisă, lista se strânge ca până acum.
+- **Compactă:** miniatura pozei de 56 × 56 (rază 12) în stânga titlului, titlul de 26, subtitlul de 13/17, margini de 16. Foaia urcă cel mult până la 12 px sub bara de stare, iar lista ocupă restul: la 320 × 568 încap 5 rânduri întregi.
+- **Subtitlul scurt „Alege-l din listă.”** ascunde motivul („Fără internet.”, „Ai folosit toate scanările de azi.”, „Recunoașterea automată merge doar cu un cont.”). Varianta mai sigură: motivul întreg rămâne eticheta citită de TalkBack / VoiceOver, ca să nu se piardă cu totul. Pe ecran se vede doar textul scurt, ca în design. De confirmat de designer dacă motivul trebuie să rămână vizibil, măcar la „Fără internet”.
+- **Linkul „Recunoaștere automată: activează”** are iconița camerei (16, linie 2) în ambele aranjări, nu doar pe ecranele mici, ca să arate la fel peste tot. Cu text mărit poate trece pe două rânduri (are minim 44, nu înălțime fixă).
+- **Rândurile** rămân cele de până acum (padding 14, tot rândul se apasă). În design, „+” e un buton separat de 44 × 48; tot rândul apăsabil dă o zonă mai mare și e citit o singură dată. Numele lungi se taie pe un rând, iar cititorul de ecran citește numele întreg (testat la 320 cu text 1,3×).
+
+### Decizii 13D: umbra de jos la foile de acord
+
+- **Când apare:** doar cât timp mai e text sub marginea zonei care se derulează. Dacă textul încape (la 390 cu text 1× încape în ambele foi), umbra lipsește. La capătul textului dispare, iar dacă urci, revine. Așa umbra spune mereu adevărul despre „mai e text” și nu acoperă degeaba ultimul rând.
+- **Unde:** în foaia de acord la prima scanare (01 și 02, aceeași foaie) și în foaia cu textul nou (06), peste marginea de jos a zonei care se derulează, adică deasupra butoanelor, care rămân fixe jos. Înălțimea e 16, gradientul merge de sus în jos din fundalul foii transparent în fundalul opac.
+- **Culoarea** e fundalul paletei (`#F3F1EC` în tema deschisă, cum spune designul), nu valoarea scrisă direct. Pe tema închisă umbra urmează fundalul închis, altfel s-ar vedea o dungă deschisă.
+- **Fără animație:** umbra apare și dispare pe loc, deci nu e nimic de oprit la „Reducere mișcare”.
+- **Nu primește atingeri și nu se citește:** o atingere pe ultimul rând, sub umbră, ajunge la rând (de exemplu la linkul „Detalii”). TalkBack / VoiceOver nu o anunță.
+- **Widgetul** e `BottomScrollFade` din `core/widgets`, ca să fie folosit la fel și în alte foi, dacă designul o cere.
+
+## Etapa 13, partea a doua: răspunsurile designerului (25.12.2026)
+
+**Sub-pași:** 13E motivul pe ecran în alegerea manuală compactă, 13F foaia „Citește textul nou” doar pentru citit.
+
+### Decizii 13E: motivul în subtitlul alegerii manuale compacte
+
+- **Subtitlul compact** e „<motiv scurt> Alege-l din listă.” (de exemplu „Fără internet. Alege-l din listă.”), cu motivul pe ecran, cum a cerut designerul. Fără motiv rămâne „Alege-l din listă.”. Eticheta separată pentru TalkBack / VoiceOver din 13C dispare: se citește exact ce se vede.
+- **Motivele scurte** sunt texte noi, câte unul pe motiv. Am ales lungimea astfel încât, la 320 px cu text 1×, subtitlul să încapă în cel mult două rânduri („poate trece pe două rânduri”), în ro și en; testul le măsoară pe toate. Lățimea subtitlului la 320 e doar 164 px (lângă miniatură și butonul Închide), deci chiar „Fără internet. Alege-l din listă.” ocupă două rânduri. Pentru asta am scurtat două motive: „Recunoașterea cere un cont.” și „Fără acordul pentru cloud.”. Cu text mărit, subtitlul poate avea trei rânduri; nu se taie nimic, antetul crește, iar lista rămâne derulabilă.
+- **„Ai folosit toate scanările de azi.”**, nu „cele 30 de scanări”: limita de 30 stă pe server (`begin_equipment_recognition`), iar aplicația nu o cunoaște. Dacă limita se schimbă pe server, o aplicație deja instalată ar afișa un număr greșit. Textul fără număr rămâne adevărat și e la fel cu cel din aranjarea mare. De confirmat cu designerul, dacă vrea numărul.
+- **„Nu l-am recunoscut sigur.”** e motivul la un rezultat nesigur, cum l-a dat designerul. En: “I couldn't recognize it for sure.”.
+- **Aranjarea mare** rămâne cum era: acolo subtitlul e deja motivul întreg („Fără internet. Alege aparatul din listă.”), deci nu se repetă. Testat pentru fiecare motiv.
+- **Lista la 320:** cu subtitlul pe două rânduri, la 320 × 568 cu text 1× tot se văd 5 rânduri întregi (testat pentru fiecare motiv).
+
+### Decizii 13F: foaia „Citește textul nou”, doar pentru citit
+
+- **Alegerea se face doar pe cardul din Acordurile tale**, iar salvarea pe ecran („Salvează acordurile”). Foaia arată textul nou, la ce folosește acordul și linkul „Detalii”. Jos are doar „Închide”, plus butonul rotund Închide din colț, ca orice foaie.
+- **„Închide” e un buton cu contur (`SecondaryButton`), nu unul plin.** Un buton plin volt, în locul unde era „Accept”, ar putea fi apăsat din obișnuință ca un „da”. Are 54 de înălțime, peste zona de 48.
+- **Ce era ales pe card rămâne ales** după ce foaia se închide: citirea nu schimbă și nu scrie nimic (testat).
+- **Nota de la datele de sănătate** („La „Nu accept”, copia din cont a datelor de sănătate se șterge…”) rămâne în foaie: e informația de care ai nevoie înainte să alegi pe card. Nota de sub listă, care apare când „Nu accept” e ales, rămâne și ea.
+- **Foaia de acord de la prima scanare** (01/02) nu se schimbă: acolo „Accept” / „Aleg manual” sunt chiar alegerea, nu există un card.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

@@ -628,6 +628,28 @@
   "recognitionPickerAll": "Toate aparatele",
   "recognitionPickerEmpty": "Niciun aparat nu se potrivește. Încearcă alt cuvânt.",
   "recognitionPickerEnable": "Recunoaștere automată: activează",
+  "recognitionPickerShort": "Alege-l din listă.",
+  "@recognitionPickerShort": {
+    "description": "Subtitlul scurt al alegerii manuale pe ecranele joase (AlegereManuala320); motivul întreg rămâne în eticheta citită de cititorul de ecran."
+  },
+  "recognitionPickerWithReason": "{reason} Alege-l din listă.",
+  "@recognitionPickerWithReason": {
+    "description": "Subtitlul alegerii manuale compacte (sub 700 px): motivul scurt (recognitionReason*, cu punct), apoi îndemnul.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "recognitionReasonNoAccount": "Recunoașterea cere un cont.",
+  "@recognitionReasonNoAccount": {
+    "description": "Motivul scurt din subtitlul alegerii manuale compacte; se pune în recognitionPickerWithReason. Cu „Alege-l din listă.”, cel mult două rânduri la 320 px."
+  },
+  "recognitionReasonNoConsent": "Fără acordul pentru cloud.",
+  "recognitionReasonOffline": "Fără internet.",
+  "recognitionReasonDailyLimit": "Ai folosit toate scanările de azi.",
+  "recognitionReasonFailed": "Recunoașterea n-a mers acum.",
+  "recognitionReasonUnsure": "Nu l-am recunoscut sigur.",
   "scanPeopleHint": "Fotografiază doar aparatul, fără oameni.",
   "recognitionConsentTitle": "Recunoaștere aparate în cloud",
   "recognitionConsentLead": "Ca să recunoască aparatul, Forma trimite poza la un model din cloud. Acordul e separat de celelalte.",
@@ -2420,17 +2442,86 @@
   "consentsRecognitionBody": "Poza aparatului, micșorată și fără locație, e analizată de Google Vertex AI, în UE. Nu se păstrează la noi.",
   "consentsRecognitionWithdrawNote": "Fără acord, la Scanare alegi aparatul din listă, iar pozele nu mai pleacă din telefon.",
   "recognitionConsentRenewLead": "Am schimbat textul acestui acord. Până răspunzi din nou, poza nu pleacă din telefon.",
-  "consentsRenewalNote": "Textul s-a schimbat. Activează din nou dacă ești de acord.",
-  "analyticsRenewalBanner": "Statisticile anonime sunt oprite",
+  "consentsChangedGroup": "Au text nou · alege din nou",
+  "@consentsChangedGroup": {
+    "description": "Acordurile tale: titlul grupului cu acordurile al căror text s-a schimbat (AcorduriTextNou)."
+  },
+  "consentsOthersGroup": "Celelalte",
+  "consentsNewTextTag": "TEXT NOU",
+  "consentsRenewalCardSemantics": "{title}, text nou",
+  "@consentsRenewalCardSemantics": {
+    "description": "Eticheta grupului unui card cu text nou, citită de TalkBack / VoiceOver.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "consentsRenewalPendingHealth": "Până alegi, aceste date rămân doar pe telefon.",
+  "consentsRenewalPendingAnalytics": "Până alegi, statisticile sunt oprite.",
+  "consentsRenewalPendingMarketing": "Până alegi, nu primești noutăți.",
+  "consentsRenewalPendingRecognition": "Până alegi, pozele aparatelor nu pleacă din telefon.",
+  "consentsRenewalWillAccept": "Vei accepta textul nou.",
+  "consentsRenewalStaysOff": "Rămâne oprit.",
+  "consentsRenewalRead": "Citește textul nou",
+  "consentsTermsRowText": "Obligatoriu. Acceptat la crearea contului; îl retragi doar ștergând contul.",
+  "consentsTermsAcceptedIcon": "Acceptat",
+  "consentsHealthShort": "Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.",
   "analyticsRenewalLead": "Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.",
-  "consentRenewalBannerDetail": "Am schimbat textul acordului. Atinge ca să alegi din nou.",
   "consentRenewalDetails": "Detalii în Politica de confidențialitate",
+  "consentRenewalBannerTitle": "{count, plural, one{Am schimbat textul unui acord} few{Am schimbat textul a {count} acorduri} other{Am schimbat textul a {count} de acorduri}}",
+  "@consentRenewalBannerTitle": {
+    "description": "Bannerul unic de pe Azi pentru acordurile cu text nou (AziBannerAcorduri).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "consentRenewalStopsHealth": "datele de sănătate nu se sincronizează",
+  "@consentRenewalStopsHealth": {
+    "description": "Bucată din textul bannerului: ce e oprit până la răspuns. Se pune în consentRenewalUntil1/2/3."
+  },
+  "consentRenewalStopsAnalytics": "statisticile sunt oprite",
+  "consentRenewalStopsMarketing": "nu primești noutăți",
+  "consentRenewalUntil1": "Până alegi, {first}.",
+  "@consentRenewalUntil1": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      }
+    }
+  },
+  "consentRenewalUntil2": "Până alegi, {first} și {second}.",
+  "@consentRenewalUntil2": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      }
+    }
+  },
+  "consentRenewalUntil3": "Până alegi, {first}, {second} și {third}.",
+  "@consentRenewalUntil3": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
+        "type": "String"
+      },
+      "third": {
+        "type": "String"
+      }
+    }
+  },
+  "consentRenewalSee": "Vezi",
   "consentRenewalAccept": "Accept",
   "consentRenewalDecline": "Nu accept",
-  "healthRenewalBanner": "Sincronizarea datelor de sănătate e oprită",
   "healthRenewalLead": "Am schimbat textul acestui acord. Până alegi din nou, datele de sănătate nu se mai sincronizează. Cele de pe telefon rămân.",
   "healthRenewalDeclineNote": "La „Nu accept”, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.",
-  "marketingRenewalBanner": "Noutățile prin notificări sunt oprite",
   "marketingRenewalLead": "Am schimbat textul acestui acord. Până alegi din nou, nu primești noutăți.",
   "profileHealthRenewal": "Oprite: textul acordului s-a schimbat",
   "consentsCreate": "Creează contul",
