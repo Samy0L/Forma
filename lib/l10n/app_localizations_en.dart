@@ -4368,22 +4368,99 @@ class AppLocalizationsEn extends AppLocalizations {
       'We\'ve changed the text of this consent. Until you answer again, the photo doesn\'t leave your phone.';
 
   @override
-  String get consentsRenewalNote =>
-      'The text has changed. Turn it on again if you agree.';
+  String get consentsChangedGroup => 'New text · choose again';
 
   @override
-  String get analyticsRenewalBanner => 'Anonymous statistics are off';
+  String get consentsOthersGroup => 'The others';
+
+  @override
+  String get consentsNewTextTag => 'NEW TEXT';
+
+  @override
+  String consentsRenewalCardSemantics(String title) {
+    return '$title, new text';
+  }
+
+  @override
+  String get consentsRenewalPendingHealth =>
+      'Until you choose, this data stays on your phone only.';
+
+  @override
+  String get consentsRenewalPendingAnalytics =>
+      'Until you choose, statistics are off.';
+
+  @override
+  String get consentsRenewalPendingMarketing =>
+      'Until you choose, you won\'t get news.';
+
+  @override
+  String get consentsRenewalPendingRecognition =>
+      'Until you choose, equipment photos don\'t leave your phone.';
+
+  @override
+  String get consentsRenewalWillAccept => 'You\'ll accept the new text.';
+
+  @override
+  String get consentsRenewalStaysOff => 'Stays off.';
+
+  @override
+  String get consentsRenewalRead => 'Read the new text';
+
+  @override
+  String get consentsTermsRowText =>
+      'Required. Accepted when you created the account; you withdraw it only by deleting the account.';
+
+  @override
+  String get consentsTermsAcceptedIcon => 'Accepted';
+
+  @override
+  String get consentsHealthShort =>
+      'Injuries, weights and workout history, so we can sync your plan. Progress photos never reach the server.';
 
   @override
   String get analyticsRenewalLead =>
       'We\'ve changed the text of this consent. Until you choose again, statistics stay off.';
 
   @override
-  String get consentRenewalBannerDetail =>
-      'We\'ve changed the consent text. Tap to choose again.';
+  String get consentRenewalDetails => 'Details in the Privacy Policy';
 
   @override
-  String get consentRenewalDetails => 'Details in the Privacy Policy';
+  String consentRenewalBannerTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'We changed the text of $count agreements',
+      one: 'We changed the text of one agreement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consentRenewalStopsHealth => 'health data doesn\'t sync';
+
+  @override
+  String get consentRenewalStopsAnalytics => 'statistics are off';
+
+  @override
+  String get consentRenewalStopsMarketing => 'you don\'t get news';
+
+  @override
+  String consentRenewalUntil1(String first) {
+    return 'Until you choose, $first.';
+  }
+
+  @override
+  String consentRenewalUntil2(String first, String second) {
+    return 'Until you choose, $first and $second.';
+  }
+
+  @override
+  String consentRenewalUntil3(String first, String second, String third) {
+    return 'Until you choose, $first, $second and $third.';
+  }
+
+  @override
+  String get consentRenewalSee => 'View';
 
   @override
   String get consentRenewalAccept => 'Accept';
@@ -4392,18 +4469,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentRenewalDecline => 'I don\'t agree';
 
   @override
-  String get healthRenewalBanner => 'Health data sync is off';
-
-  @override
   String get healthRenewalLead =>
       'We\'ve changed the text of this consent. Until you choose again, health data isn\'t synced. What\'s on your phone stays.';
 
   @override
   String get healthRenewalDeclineNote =>
       'If you choose “I don\'t agree”, the account copy of your health data is deleted. Everything stays on your phone.';
-
-  @override
-  String get marketingRenewalBanner => 'News notifications are off';
 
   @override
   String get marketingRenewalLead =>

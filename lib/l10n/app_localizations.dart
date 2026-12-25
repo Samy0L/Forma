@@ -7253,17 +7253,89 @@ abstract class AppLocalizations {
   /// **'Am schimbat textul acestui acord. Până răspunzi din nou, poza nu pleacă din telefon.'**
   String get recognitionConsentRenewLead;
 
-  /// No description provided for @consentsRenewalNote.
+  /// Acordurile tale: titlul grupului cu acordurile al căror text s-a schimbat (AcorduriTextNou).
   ///
   /// In ro, this message translates to:
-  /// **'Textul s-a schimbat. Activează din nou dacă ești de acord.'**
-  String get consentsRenewalNote;
+  /// **'Au text nou · alege din nou'**
+  String get consentsChangedGroup;
 
-  /// No description provided for @analyticsRenewalBanner.
+  /// No description provided for @consentsOthersGroup.
   ///
   /// In ro, this message translates to:
-  /// **'Statisticile anonime sunt oprite'**
-  String get analyticsRenewalBanner;
+  /// **'Celelalte'**
+  String get consentsOthersGroup;
+
+  /// No description provided for @consentsNewTextTag.
+  ///
+  /// In ro, this message translates to:
+  /// **'TEXT NOU'**
+  String get consentsNewTextTag;
+
+  /// Eticheta grupului unui card cu text nou, citită de TalkBack / VoiceOver.
+  ///
+  /// In ro, this message translates to:
+  /// **'{title}, text nou'**
+  String consentsRenewalCardSemantics(String title);
+
+  /// No description provided for @consentsRenewalPendingHealth.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până alegi, aceste date rămân doar pe telefon.'**
+  String get consentsRenewalPendingHealth;
+
+  /// No description provided for @consentsRenewalPendingAnalytics.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până alegi, statisticile sunt oprite.'**
+  String get consentsRenewalPendingAnalytics;
+
+  /// No description provided for @consentsRenewalPendingMarketing.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până alegi, nu primești noutăți.'**
+  String get consentsRenewalPendingMarketing;
+
+  /// No description provided for @consentsRenewalPendingRecognition.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până alegi, pozele aparatelor nu pleacă din telefon.'**
+  String get consentsRenewalPendingRecognition;
+
+  /// No description provided for @consentsRenewalWillAccept.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vei accepta textul nou.'**
+  String get consentsRenewalWillAccept;
+
+  /// No description provided for @consentsRenewalStaysOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămâne oprit.'**
+  String get consentsRenewalStaysOff;
+
+  /// No description provided for @consentsRenewalRead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Citește textul nou'**
+  String get consentsRenewalRead;
+
+  /// No description provided for @consentsTermsRowText.
+  ///
+  /// In ro, this message translates to:
+  /// **'Obligatoriu. Acceptat la crearea contului; îl retragi doar ștergând contul.'**
+  String get consentsTermsRowText;
+
+  /// No description provided for @consentsTermsAcceptedIcon.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acceptat'**
+  String get consentsTermsAcceptedIcon;
+
+  /// No description provided for @consentsHealthShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.'**
+  String get consentsHealthShort;
 
   /// No description provided for @analyticsRenewalLead.
   ///
@@ -7271,17 +7343,59 @@ abstract class AppLocalizations {
   /// **'Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.'**
   String get analyticsRenewalLead;
 
-  /// No description provided for @consentRenewalBannerDetail.
-  ///
-  /// In ro, this message translates to:
-  /// **'Am schimbat textul acordului. Atinge ca să alegi din nou.'**
-  String get consentRenewalBannerDetail;
-
   /// No description provided for @consentRenewalDetails.
   ///
   /// In ro, this message translates to:
   /// **'Detalii în Politica de confidențialitate'**
   String get consentRenewalDetails;
+
+  /// Bannerul unic de pe Azi pentru acordurile cu text nou (AziBannerAcorduri).
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{Am schimbat textul unui acord} few{Am schimbat textul a {count} acorduri} other{Am schimbat textul a {count} de acorduri}}'**
+  String consentRenewalBannerTitle(int count);
+
+  /// Bucată din textul bannerului: ce e oprit până la răspuns. Se pune în consentRenewalUntil1/2/3.
+  ///
+  /// In ro, this message translates to:
+  /// **'datele de sănătate nu se sincronizează'**
+  String get consentRenewalStopsHealth;
+
+  /// No description provided for @consentRenewalStopsAnalytics.
+  ///
+  /// In ro, this message translates to:
+  /// **'statisticile sunt oprite'**
+  String get consentRenewalStopsAnalytics;
+
+  /// No description provided for @consentRenewalStopsMarketing.
+  ///
+  /// In ro, this message translates to:
+  /// **'nu primești noutăți'**
+  String get consentRenewalStopsMarketing;
+
+  /// No description provided for @consentRenewalUntil1.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până alegi, {first}.'**
+  String consentRenewalUntil1(String first);
+
+  /// No description provided for @consentRenewalUntil2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până alegi, {first} și {second}.'**
+  String consentRenewalUntil2(String first, String second);
+
+  /// No description provided for @consentRenewalUntil3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Până alegi, {first}, {second} și {third}.'**
+  String consentRenewalUntil3(String first, String second, String third);
+
+  /// No description provided for @consentRenewalSee.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vezi'**
+  String get consentRenewalSee;
 
   /// No description provided for @consentRenewalAccept.
   ///
@@ -7295,12 +7409,6 @@ abstract class AppLocalizations {
   /// **'Nu accept'**
   String get consentRenewalDecline;
 
-  /// No description provided for @healthRenewalBanner.
-  ///
-  /// In ro, this message translates to:
-  /// **'Sincronizarea datelor de sănătate e oprită'**
-  String get healthRenewalBanner;
-
   /// No description provided for @healthRenewalLead.
   ///
   /// In ro, this message translates to:
@@ -7312,12 +7420,6 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'La „Nu accept”, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.'**
   String get healthRenewalDeclineNote;
-
-  /// No description provided for @marketingRenewalBanner.
-  ///
-  /// In ro, this message translates to:
-  /// **'Noutățile prin notificări sunt oprite'**
-  String get marketingRenewalBanner;
 
   /// No description provided for @marketingRenewalLead.
   ///

@@ -5,72 +5,35 @@ import '../../../core/device/email_app.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
-import '../data/account_repository.dart';
 import '../domain/account_models.dart';
 import 'account_providers.dart';
-import 'account_widgets.dart';
 
-/// Titlul bannerului de pe Azi pentru un acord cu textul schimbat ([ConsentState.renewedFromToday]).
-String consentRenewalBannerTitle(AppLocalizations l10n, ConsentKind kind) => switch (kind) {
-  ConsentKind.healthData => l10n.healthRenewalBanner,
-  ConsentKind.marketing => l10n.marketingRenewalBanner,
-  _ => l10n.analyticsRenewalBanner,
-};
+/// Textul nou al unui acord („Citește textul nou” din Acordurile tale): ce s-a schimbat, la ce
+/// folosește acordul și linkul spre Politica de confidențialitate. „Accept” și „Nu accept” aleg
+/// răspunsul pe cardul din Acordurile tale; se scrie abia la „Salvează acordurile”, odată cu
+/// celelalte. Întoarce răspunsul ales sau `null` dacă foaia e închisă.
+Future<bool?> showConsentRenewalSheet(BuildContext context, ConsentKind kind) =>
+    showAppBottomSheet<bool>(context: context, builder: (context) => ConsentRenewalSheet(kind: kind));
 
-/// Un acord cu textul schimbat (datele de sănătate, statisticile, noutățile): prelucrarea e oprită
-/// până la un răspuns nou. „Accept” și „Nu accept” scriu răspunsul pentru versiunea în vigoare;
-/// închisă, nu scrie nimic (bannerul de pe Azi rămâne). Întoarce `true` dacă răspunsul a fost scris.
-Future<bool> showConsentRenewalSheet(BuildContext context, ConsentKind kind) async =>
-    await showAppBottomSheet<bool>(
-      context: context,
-      builder: (context) => ConsentRenewalSheet(kind: kind),
-    ) ??
-    false;
-
-class ConsentRenewalSheet extends ConsumerStatefulWidget {
+class ConsentRenewalSheet extends ConsumerWidget {
   const ConsentRenewalSheet({super.key, required this.kind});
 
   final ConsentKind kind;
 
   @override
-  ConsumerState<ConsentRenewalSheet> createState() => _ConsentRenewalSheetState();
-}
-
-class _ConsentRenewalSheetState extends ConsumerState<ConsentRenewalSheet> {
-  bool _busy = false;
-  String? _error;
-
-  Future<void> _answer(bool accepted) async {
-    final repository = ref.read(accountRepositoryProvider);
-    if (repository == null || _busy) return;
-    final l10n = AppLocalizations.of(context);
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      await repository.recordConsents({widget.kind: accepted}, await repository.currentDocuments());
-      ref.invalidate(accountConsentsProvider);
-      if (mounted) Navigator.of(context).pop(true);
-    } on Object catch (error) {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _error = accountErrorText(l10n, error);
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
-    final kind = widget.kind;
     final documents = ref.watch(legalDocumentsProvider).value ?? const <LegalDocument>[];
     final details = documents.where((d) => d.kind == kind).firstOrNull;
     final (title, lead, body) = switch (kind) {
       ConsentKind.healthData => (l10n.consentsHealthTitle, l10n.healthRenewalLead, l10n.consentsHealthBody),
       ConsentKind.marketing => (l10n.consentsMarketingTitle, l10n.marketingRenewalLead, l10n.consentsMarketingBody),
+      ConsentKind.equipmentRecognition => (
+        l10n.consentsRecognitionTitle,
+        l10n.recognitionConsentRenewLead,
+        l10n.consentsRecognitionBody,
+      ),
       _ => (l10n.consentsAnalyticsTitle, l10n.analyticsRenewalLead, l10n.consentsAnalyticsBody),
     };
     return AppBottomSheet(
@@ -79,10 +42,9 @@ class _ConsentRenewalSheetState extends ConsumerState<ConsentRenewalSheet> {
       footer: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_error case final error?) AccountErrorLine(error),
-          PrimaryButton.centered(label: l10n.consentRenewalAccept, onPressed: _busy ? null : () => _answer(true)),
+          PrimaryButton.centered(label: l10n.consentRenewalAccept, onPressed: () => Navigator.of(context).pop(true)),
           const SizedBox(height: AppSpacing.s4),
-          GhostLink(label: l10n.consentRenewalDecline, onPressed: _busy ? null : () => _answer(false)),
+          GhostLink(label: l10n.consentRenewalDecline, onPressed: () => Navigator.of(context).pop(false)),
         ],
       ),
       child: Flexible(

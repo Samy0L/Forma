@@ -2159,7 +2159,7 @@ Tot pe `etapa-12`. Hotărârile: sincronizarea nouă rămâne; banner pe Azi pen
 
 Pe `etapa-13`, din `main`. Sursa: `design/DESIGN-ajustari-2.md` și ecranele `AziBannerAcorduri`, `AcorduriTextNou`, `AlegereManuala320`, `IconiteAparate`, plus cele 21 de SVG-uri din `design/iconita/aparate/`. Fără unire în `main`.
 
-**Sub-pași:** 13A iconițele pe tip, 13B bannerul unic pentru acorduri, 13C Acordurile tale cu „Au text nou”, 13D alegerea manuală compactă sub 700 px, 13E umbra din foile de acord.
+**Sub-pași:** 13A iconițele pe tip, 13B bannerul unic pentru acorduri și Acordurile tale cu „Au text nou” (un singur flux, deci un singur sub-pas), 13C alegerea manuală compactă sub 700 px, 13D umbra din foile de acord.
 
 ### Decizii 13A: iconițele celor 21 de aparate
 
@@ -2167,6 +2167,22 @@ Pe `etapa-13`, din `main`. Sursa: `design/DESIGN-ajustari-2.md` și ecranele `Az
 - **Copiate în `AppIcons`**, nu încărcate ca fișiere SVG: aplicația desenează deja iconițele din path-uri. Un pachet SVG nou ar fi fost o dependență în plus. Singura completare e `IconRotated`, pentru `transform="rotate(-45 22.5 8.75)"` de la banca romană.
 - **Cele 13 iconițe vechi de aparate au fost scoase**, inclusiv cele 6 din Etapa 7. În Galerie, rândurile folosesc acum `dumbbells` și `straightBar`. Bicicleta de pe „Antrenament în plus” (încălzirea) e acum cea nouă.
 - **Familiile pentru „Nu sunt sigur”** (variantele propuse în Echipament) se calculau din iconița comună. Cu o iconiță pe tip, fiecare aparat ar fi rămas singur în familia lui și ar fi dispărut alegerea între presă piept și presă umeri. Varianta mai sigură: familiile sunt acum scrise explicit și sunt exact cele de dinainte (presele; tras/ramat/scripete; cele trei pentru picioare; băncile; ganterele; barele). Echipamentul din Etapa 7 rămâne fiecare singur în familia lui. Un test le fixează.
+
+### Decizii 13B: bannerul unic și Acordurile tale cu „Au text nou”
+
+- **Bannerul** numără acordurile cerute din nou de pe Azi: sănătatea, statisticile și noutățile. Recunoașterea aparatelor rămâne cerută la Scanare, ca până acum (Etapa 12). Textul se construiește din bucăți: „Până alegi, X.”, „X și Y.”, „X, Y și Z.”. Pentru noutăți, care nu apar în design, am folosit „nu primești noutăți”, la fel ca în foaia lor. Titlul are plural: „unui acord”, „a 2 acorduri”, „a 20 de acorduri”.
+- **Locul bannerului:** imediat sub zile, la 12 px, ca în design. Notele care stăteau acolo (confirmarea emailului, „Ai sărit peste”) rămân deasupra lui, în ordinea de până acum. „Ai două planuri” rămâne separat, sub el. Iconița ⚠ a dispărut doar din bannerul acordurilor.
+- **Bannerul e un buton** citit „Am schimbat textul…, Până alegi…, Vezi”. În design e un link (`<a>`), dar celelalte bannere de pe Azi sunt butoane, iar comportamentul e același.
+- **Acordurile tale:** grupul „Au text nou” cuprinde toate acordurile cu „da” pentru un text vechi, inclusiv recunoașterea (în Profil se poate alege și ea). Ordinea e sănătate, statistici, noutăți, recunoaștere. Starea „Până alegi…” e scrisă pentru fiecare: la sănătate, textul din design; la statistici, ca în banner; la noutăți „nu primești noutăți”; la recunoaștere „pozele aparatelor nu pleacă din telefon”.
+- **„Nu accept” se scrie la salvare**, cu data și versiunea textului nou, chiar dacă acordul era deja oprit. Altfel acordul ar fi rămas „cu text nou” la nesfârșit, iar bannerul n-ar mai fi dispărut. Un card fără răspuns nu se scrie. Logica e pură și testată: `ConsentState.changesWithRenewals`.
+- **„Nu accept” la datele de sănătate** afișează deasupra butonului nota de până acum („copia din cont se șterge, pe telefon rămân toate”), ca regiune live, ca la retragerea din Profil.
+- **„Citește textul nou”** deschide foaia de până acum (06): ce s-a schimbat, la ce folosește acordul și linkul spre Politică. Designerul a păstrat-o, dar bannerul nu mai duce la ea. „Accept” / „Nu accept” din foaie aleg acum răspunsul pe card, fără să scrie nimic. Totul se scrie o dată, la „Salvează acordurile”. Varianta mai sigură: o singură cale de scriere. Foaia închisă fără alegere lasă cardul neschimbat. Pentru recunoaștere, foaia are textul ei („Până răspunzi din nou, poza nu pleacă din telefon”).
+- **`aria-pressed`** devine „selectat” pentru cititorul de ecran. Flutter n-are starea „apăsat”, iar „comutat” ar fi citit pe Android ca un comutator.
+- **Grupul cardului** se citește „Datele de sănătate în cont, text nou”. Titlul și eticheta „TEXT NOU” nu se mai citesc separat, ca să nu se repete. Starea e regiune live, deci se anunță când se schimbă.
+- **„Celelalte”:** Termenii cu bifă (citită „Acceptat”), fără linkurile spre documente, ca în design. Linkurile rămân în foaia „Citește textul nou” și în ecranul obișnuit. Urmează comutatoarele acordurilor fără text nou. La sănătate, textul scurt din design: „… Pozele de progres nu ajung niciodată pe server.”
+- **Zonele de atingere:** între „Citește textul nou” (44 în layout, zonă de 48) și butoane am lăsat 4 px, ca zonele să nu se suprapună. Designul le lipește.
+- **Fără acorduri cu text nou**, ecranul e cel de până acum. Nota „Textul s-a schimbat. Activează din nou…” din cardul negru și de sub comutatoare a dispărut, pentru că acele acorduri sunt acum în grupul de sus.
+- **Testele de accesibilitate** nu mai verifică zonele de atingere din paginile acoperite de altă pagină sau din filele inactive (`TickerMode` oprit). Până acum nu exista în audit un ecran deschis peste Azi.
 
 ## Întrebări
 

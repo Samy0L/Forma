@@ -161,6 +161,9 @@ class FakeAccountRepository implements AccountRepository {
 
   final List<Map<ConsentKind, bool>> recorded = [];
 
+  /// Documentele (cu versiunea textului) trimise la fiecare [recordConsents].
+  final List<List<LegalDocument>> recordedDocuments = [];
+
   @override
   Future<AccountProfile> fetchProfile() async {
     calls.add('fetchProfile');
@@ -212,6 +215,7 @@ class FakeAccountRepository implements AccountRepository {
     calls.add('recordConsents');
     _maybeFail();
     recorded.add(changes);
+    recordedDocuments.add(documents);
     consents = ConsentState(
       {...consents.granted, ...changes},
       outdated: consents.outdated.difference(changes.keys.toSet()),

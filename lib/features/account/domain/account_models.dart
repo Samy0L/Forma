@@ -361,4 +361,31 @@ class ConsentState {
     if (before.equipmentRecognition != after.equipmentRecognition)
       ConsentKind.equipmentRecognition: after.equipmentRecognition,
   };
+
+  /// Acordurile din „Acordurile tale” cu „da” pentru un text vechi, în ordinea de pe ecran
+  /// (grupul „Au text nou”): sănătate, statistici, noutăți, recunoaștere.
+  List<ConsentKind> get renewals => [
+    for (final kind in const [
+      ConsentKind.healthData,
+      ConsentKind.analytics,
+      ConsentKind.marketing,
+      ConsentKind.equipmentRecognition,
+    ])
+      if (needsRenewal(kind)) kind,
+  ];
+
+  /// Ce scrie „Salvează acordurile” când unele acorduri au text nou: schimbările comutatoarelor
+  /// ([changes]) pentru celelalte, plus răspunsul ales pentru fiecare acord cu text nou. Un „Nu
+  /// accept” se scrie și el (cu data și versiunea textului nou), chiar dacă acordul era deja oprit:
+  /// altfel acordul ar rămâne „cu text nou” la nesfârșit. Acordurile cu text nou fără răspuns nu
+  /// se scriu.
+  static Map<ConsentKind, bool> changesWithRenewals(
+    ConsentChoices before,
+    ConsentChoices after,
+    Map<ConsentKind, bool?> renewalAnswers,
+  ) => {
+    for (final MapEntry(:key, :value) in changes(before, after).entries)
+      if (!renewalAnswers.containsKey(key)) key: value,
+    for (final MapEntry(:key, :value) in renewalAnswers.entries) key: ?value,
+  };
 }

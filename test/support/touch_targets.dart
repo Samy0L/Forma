@@ -1,7 +1,22 @@
 import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart' show DebugCreator, TickerMode;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/theme/theme.dart';
 import 'package:forma/core/widgets/widgets.dart';
+
+/// Elementul e într-un strat ascuns: o pagină acoperită de alta (Overlay) sau o filă inactivă.
+/// Amândouă au `TickerMode` oprit; zonele lor nu se văd și nu se pot atinge.
+bool _hidden(RenderObject box) {
+  final creator = box.debugCreator;
+  if (creator is! DebugCreator) return false;
+  var hidden = false;
+  creator.element.visitAncestorElements((e) {
+    final w = e.widget;
+    if (w is TickerMode && !w.enabled) hidden = true;
+    return !hidden;
+  });
+  return hidden;
+}
 
 bool _isAncestor(RenderObject ancestor, RenderObject node) {
   for (RenderObject? r = node.parent; r != null; r = r.parent) {
@@ -34,6 +49,7 @@ void checkTouchTargets(
   for (final box in tester.allRenderObjects.whereType<RenderMinTouchTarget>().toSet()) {
     if (!box.attached || !box.hasSize) continue;
     if (root != null && !_isAncestor(root, box)) continue;
+    if (_hidden(box)) continue;
     final local = box.touchRect;
     final zone = Rect.fromPoints(
       box.localToGlobal(local.topLeft),

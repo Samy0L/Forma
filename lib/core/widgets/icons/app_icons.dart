@@ -154,6 +154,9 @@ abstract final class AppIcons {
     IconPath('M8 11V8a4 4 0 0 1 8 0v3'),
   ]);
   static const shield = AppIconData([IconPath('M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z')]);
+
+  /// Document (bannerul pentru acordurile cu text nou, AziBannerAcorduri).
+  static const document = AppIconData([IconPath('M7 3h7l4 4v14H7z'), IconPath('M14 3v4h4M10 12h5M10 16h5')], strokeWidth: 1.9);
   static const bell = AppIconData([
     IconPath('M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8'),
     IconPath('M10 20a2 2 0 0 0 4 0'),

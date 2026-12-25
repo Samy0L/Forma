@@ -18,13 +18,16 @@ import '../domain/account_models.dart';
 import '../domain/account_rules.dart';
 import 'account_providers.dart';
 import 'account_widgets.dart';
+import 'consent_renewal_sheet.dart';
 import 'pending_confirmation.dart';
 
 /// Consimtaminte (2/3): Termenii (obligatoriu), datele de sănătate (separat, explicit) și cele
 /// opționale. „Creează contul” trimite formularul și acordurile, cu versiunea fiecăruia.
 ///
 /// Cu [manage] (Profil › Acorduri): aceleași carduri, cu Termenii deja acceptați (se retrag doar
-/// ștergând contul) și „Salvează acordurile”, care trimite doar ce s-a schimbat.
+/// ștergând contul) și „Salvează acordurile”, care trimite doar ce s-a schimbat. Când unele
+/// acorduri au „da” pentru un text vechi (AcorduriTextNou), ele urcă primele, în grupul „Au text
+/// nou”, cu „Accept” / „Nu accept” (niciunul ales la început); restul stau sub „Celelalte”.
 class ConsentsScreen extends ConsumerStatefulWidget {
   const ConsentsScreen({super.key, this.manage = false});
 
@@ -40,8 +43,12 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
   /// Acordurile de pe server, la deschiderea ecranului (doar cu [ConsentsScreen.manage]).
   ConsentChoices? _saved;
 
-  /// Acordurile cu „da” pentru un text vechi: apar oprite, cu o notă (doar cu [ConsentsScreen.manage]).
-  Set<ConsentKind> _renewals = const {};
+  /// Acordurile cu „da” pentru un text vechi, la deschiderea ecranului (doar cu
+  /// [ConsentsScreen.manage]). Rămân în grupul „Au text nou” până la salvare.
+  List<ConsentKind> _renewals = const [];
+
+  /// Răspunsul ales pentru fiecare acord din [_renewals] (`null`: încă nu).
+  Map<ConsentKind, bool?> _answers = const {};
   bool _busy = false;
   String? _error;
   late final TapGestureRecognizer _termsTap = TapGestureRecognizer();
@@ -102,7 +109,7 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
       _error = null;
     });
     try {
-      await repository.recordConsents(ConsentState.changes(saved, _choices), current);
+      await repository.recordConsents(ConsentState.changesWithRenewals(saved, _choices, _answers), current);
       ref.invalidate(accountConsentsProvider);
       if (mounted) context.canPop() ? context.pop() : context.go(AppRoutes.profile);
     } on Object catch (error) {
@@ -125,7 +132,8 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
       if (state != null) {
         _saved = state.choices;
         _choices = state.choices;
-        _renewals = {for (final kind in ConsentState.versionBound) if (state.needsRenewal(kind)) kind};
+        _renewals = state.renewals;
+        _answers = {for (final kind in _renewals) kind: null};
       }
     }
     final saved = _saved;
@@ -135,7 +143,7 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
     _termsTap.onTap = () => _openDocument(documents, ConsentKind.terms);
     _privacyTap.onTap = () => _openDocument(documents, ConsentKind.privacy);
     final canCreate = _choices.canCreateAccount && documents != null && repository != null && !_busy;
-    final changed = saved != null && ConsentState.changes(saved, _choices).isNotEmpty;
+    final changed = saved != null && ConsentState.changesWithRenewals(saved, _choices, _answers).isNotEmpty;
     final canSave = manage && changed && documents != null && repository != null && !_busy;
 
     final terms = _ConsentCard(
@@ -208,13 +216,6 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
             style: AppTypography.inter(size: 14, lineHeight: 20).withColor(AppColors.onDark2),
           ),
           const SizedBox(height: AppSpacing.s8),
-          if (_renewals.contains(ConsentKind.healthData) && !_choices.healthData) ...[
-            Text(
-              l10n.consentsRenewalNote,
-              style: AppTypography.inter(size: 12, weight: 600, lineHeight: 16).withColor(AppColors.onDark),
-            ),
-            const SizedBox(height: AppSpacing.s8),
-          ],
           Row(
             children: [
               const AppIcon(AppIcons.lock, size: 13, color: AppColors.volt, strokeWidth: 2.2),
@@ -253,6 +254,14 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
             ),
             const SizedBox(height: AppSpacing.s12),
           ],
+          // „Nu accept” la textul nou pentru datele de sănătate șterge copia din cont, ca retragerea.
+          if (_answers[ConsentKind.healthData] == false) ...[
+            Semantics(
+              liveRegion: true,
+              child: InlineNote(icon: AppIcons.alert, text: l10n.healthRenewalDeclineNote),
+            ),
+            const SizedBox(height: AppSpacing.s12),
+          ],
           if (manage && saved?.equipmentRecognition == true && !_choices.equipmentRecognition) ...[
             Semantics(
               liveRegion: true,
@@ -288,6 +297,9 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
           const OnboardingProgress(step: 2, total: 3),
         const SizedBox(height: 22),
         ScreenTitle(title: l10n.consentsTitle, lead: l10n.consentsLead),
+        if (_renewals.isNotEmpty)
+          ..._renewalLayout(context, l10n)
+        else ...[
         const SizedBox(height: AppSpacing.s16),
         terms,
         const SizedBox(height: AppSpacing.s8),
@@ -301,14 +313,12 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
         _OptionalRow(
           title: l10n.consentsAnalyticsTitle,
           subtitle: l10n.consentsAnalyticsBody,
-          note: _renewals.contains(ConsentKind.analytics) && !_choices.analytics ? l10n.consentsRenewalNote : null,
           value: _choices.analytics,
           onChanged: (value) => setState(() => _choices = _choices.copyWith(analytics: value)),
         ),
         _OptionalRow(
           title: l10n.consentsMarketingTitle,
           subtitle: l10n.consentsMarketingBody,
-          note: _renewals.contains(ConsentKind.marketing) && !_choices.marketing ? l10n.consentsRenewalNote : null,
           value: _choices.marketing,
           onChanged: (value) => setState(() => _choices = _choices.copyWith(marketing: value)),
         ),
@@ -317,14 +327,115 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
           _OptionalRow(
             title: l10n.consentsRecognitionTitle,
             subtitle: l10n.consentsRecognitionBody,
-            note: _renewals.contains(ConsentKind.equipmentRecognition) && !_choices.equipmentRecognition
-                ? l10n.consentsRenewalNote
-                : null,
             value: _choices.equipmentRecognition,
             onChanged: (value) => setState(() => _choices = _choices.copyWith(equipmentRecognition: value)),
           ),
+        ],
       ],
     );
+  }
+
+  /// Grupul „Au text nou” și cardul „Celelalte” (AcorduriTextNou).
+  List<Widget> _renewalLayout(BuildContext context, AppLocalizations l10n) {
+    final p = context.palette;
+    final groupStyle = AppTypography.inter(size: 12, weight: 600, letterSpacingEm: 0.06).withColor(p.text2);
+    Widget group(String text) =>
+        Semantics(header: true, label: text, excludeSemantics: true, child: Text(text.toUpperCase(), style: groupStyle));
+
+    String title(ConsentKind kind) => switch (kind) {
+      ConsentKind.healthData => l10n.consentsHealthTitle,
+      ConsentKind.analytics => l10n.consentsAnalyticsTitle,
+      ConsentKind.marketing => l10n.consentsMarketingTitle,
+      _ => l10n.consentsRecognitionTitle,
+    };
+    String body(ConsentKind kind) => switch (kind) {
+      ConsentKind.healthData => l10n.consentsHealthShort,
+      ConsentKind.analytics => l10n.consentsAnalyticsBody,
+      ConsentKind.marketing => l10n.consentsMarketingBody,
+      _ => l10n.consentsRecognitionBody,
+    };
+    String pending(ConsentKind kind) => switch (kind) {
+      ConsentKind.healthData => l10n.consentsRenewalPendingHealth,
+      ConsentKind.analytics => l10n.consentsRenewalPendingAnalytics,
+      ConsentKind.marketing => l10n.consentsRenewalPendingMarketing,
+      _ => l10n.consentsRenewalPendingRecognition,
+    };
+    bool value(ConsentKind kind) => switch (kind) {
+      ConsentKind.healthData => _choices.healthData,
+      ConsentKind.analytics => _choices.analytics,
+      ConsentKind.marketing => _choices.marketing,
+      _ => _choices.equipmentRecognition,
+    };
+    void toggle(ConsentKind kind, bool on) => setState(
+      () => _choices = switch (kind) {
+        ConsentKind.healthData => _choices.copyWith(healthData: on),
+        ConsentKind.analytics => _choices.copyWith(analytics: on),
+        ConsentKind.marketing => _choices.copyWith(marketing: on),
+        _ => _choices.copyWith(equipmentRecognition: on),
+      },
+    );
+    void answer(ConsentKind kind, bool accepted) => setState(() => _answers = {..._answers, kind: accepted});
+
+    final others = [
+      for (final kind in const [
+        ConsentKind.healthData,
+        ConsentKind.analytics,
+        ConsentKind.marketing,
+        ConsentKind.equipmentRecognition,
+      ])
+        if (!_renewals.contains(kind)) kind,
+    ];
+
+    return [
+      const SizedBox(height: AppSpacing.s20),
+      group(l10n.consentsChangedGroup),
+      const SizedBox(height: AppSpacing.s8),
+      for (final (i, kind) in _renewals.indexed) ...[
+        if (i > 0) const SizedBox(height: AppSpacing.s10),
+        _RenewalCard(
+          key: Key('consents-renewal-${kind.name}'),
+          title: title(kind),
+          text: body(kind),
+          status: switch (_answers[kind]) {
+            null => pending(kind),
+            true => l10n.consentsRenewalWillAccept,
+            false => l10n.consentsRenewalStaysOff,
+          },
+          answer: _answers[kind],
+          onAnswer: (accepted) => answer(kind, accepted),
+          onRead: () async {
+            final chosen = await showConsentRenewalSheet(context, kind);
+            if (chosen != null && mounted) answer(kind, chosen);
+          },
+        ),
+      ],
+      const SizedBox(height: 22),
+      group(l10n.consentsOthersGroup),
+      const SizedBox(height: AppSpacing.s8),
+      Container(
+        key: const Key('consents-others'),
+        decoration: BoxDecoration(
+          color: p.surface,
+          borderRadius: AppRadii.circular(AppRadii.cardLarge),
+          border: Border.all(color: p.line),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _TermsRow(title: l10n.consentsTermsTitle, text: l10n.consentsTermsRowText, accepted: l10n.consentsTermsAcceptedIcon),
+            for (final kind in others) ...[
+              Container(height: 1, color: p.lineSoft),
+              _SwitchRow(
+                title: title(kind),
+                text: body(kind),
+                value: value(kind),
+                onChanged: (on) => toggle(kind, on),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ];
   }
 }
 
@@ -355,19 +466,16 @@ class _ConsentCard extends StatelessWidget {
 }
 
 /// Rândul unui acord opțional: min 60, padding 6, linie `line` jos, titlu 15/600, text 13/18.
-/// [note]: „da”-ul de până acum e pentru un text vechi (12/16, `text2`, sub text).
 class _OptionalRow extends StatelessWidget {
   const _OptionalRow({
     required this.title,
     required this.subtitle,
     required this.value,
     required this.onChanged,
-    this.note,
   });
 
   final String title;
   final String subtitle;
-  final String? note;
   final bool value;
   final ValueChanged<bool> onChanged;
 
@@ -383,24 +491,234 @@ class _OptionalRow extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
+            // Titlul îl spune comutatorul.
+            child: ExcludeSemantics(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: AppTypography.bodyStrong.withColor(p.text)),
+                  Text(subtitle, style: AppTypography.inter(size: 13, lineHeight: 18).withColor(p.text3)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.s12),
+          ToggleSwitch(value: value, onChanged: onChanged, semanticLabel: title),
+        ],
+      ),
+    );
+  }
+}
+
+/// Un acord cu text nou (AcorduriTextNou): card alb, rază 18, padding 14; titlul 16/600 cu
+/// eticheta „TEXT NOU”, descrierea, starea de acum, „Citește textul nou” și două butoane egale.
+class _RenewalCard extends StatelessWidget {
+  const _RenewalCard({
+    super.key,
+    required this.title,
+    required this.text,
+    required this.status,
+    required this.answer,
+    required this.onAnswer,
+    required this.onRead,
+  });
+
+  final String title;
+  final String text;
+  final String status;
+  final bool? answer;
+  final ValueChanged<bool> onAnswer;
+  final VoidCallback onRead;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    // Grupul se citește „Datele de sănătate în cont, text nou”; titlul și eticheta nu se mai repetă.
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: l10n.consentsRenewalCardSemantics(title),
+      child: Container(
+        padding: const EdgeInsets.all(AppSpacing.s14),
+        decoration: BoxDecoration(
+          color: p.surface,
+          borderRadius: AppRadii.circular(AppRadii.cardLarge),
+          border: Border.all(color: p.line),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ExcludeSemantics(
+              child: Row(
+                children: [
+                  Expanded(child: Text(title, style: AppTypography.inter(size: 16, weight: 600).withColor(p.text))),
+                  const SizedBox(width: AppSpacing.s8),
+                  Container(
+                    height: 22,
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(color: AppColors.volt, borderRadius: AppRadii.circular(AppRadii.pill)),
+                    child: Text(
+                      l10n.consentsNewTextTag,
+                      style: AppTypography.inter(size: 11, weight: 700, letterSpacingEm: 0.04).withColor(AppColors.ink),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.s6),
+            Text(text, style: AppTypography.inter(size: 14, lineHeight: 20).withColor(p.text2)),
+            const SizedBox(height: AppSpacing.s8),
+            Semantics(
+              liveRegion: true,
+              child: Text(status, style: AppTypography.inter(size: 13, lineHeight: 18).withColor(p.text)),
+            ),
+            const SizedBox(height: AppSpacing.s4),
+            Pressable(
+              onTap: onRead,
+              touchZoneAlignment: AlignmentDirectional.centerStart.resolve(Directionality.of(context)),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: AppSizes.minTouchTarget),
+                child: Align(
+                  widthFactor: 1,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    l10n.consentsRenewalRead,
+                    style: AppTypography.inter(size: 14, weight: 600).withColor(p.text),
+                  ),
+                ),
+              ),
+            ),
+            // Linkul are 44 în layout și zona de 48: 4 px până la butoane, ca zonele să nu se atingă.
+            const SizedBox(height: AppSpacing.s4),
+            Row(
+              children: [
+                Expanded(
+                  child: _AnswerButton(
+                    label: l10n.consentRenewalAccept,
+                    pressed: answer == true,
+                    onTap: () => onAnswer(true),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.s8),
+                Expanded(
+                  child: _AnswerButton(
+                    label: l10n.consentRenewalDecline,
+                    pressed: answer == false,
+                    onTap: () => onAnswer(false),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// „Accept” / „Nu accept”: 48, rază 12, contur 1,5; ales: plin (`aria-pressed` din design, citit
+/// ca selectat).
+class _AnswerButton extends StatelessWidget {
+  const _AnswerButton({required this.label, required this.pressed, required this.onTap});
+
+  final String label;
+  final bool pressed;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Pressable.builder(
+      onTap: onTap,
+      selected: pressed,
+      builder: (context, down) => Container(
+        height: 48,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: pressed ? p.selectedFill : (down ? p.pressedFill : p.surface),
+          borderRadius: AppRadii.circular(AppRadii.control),
+          border: Border.all(color: pressed ? p.selectedFill : p.chipLine, width: 1.5),
+        ),
+        child: Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTypography.inter(size: 15, weight: 700).withColor(pressed ? p.onSelectedFill : p.text),
+        ),
+      ),
+    );
+  }
+}
+
+/// Termenii sub „Celelalte”: obligatorii, cu bifă, fără comutator.
+class _TermsRow extends StatelessWidget {
+  const _TermsRow({required this.title, required this.text, required this.accepted});
+
+  final String title;
+  final String text;
+  final String accepted;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.s14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ExcludeSemantics(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: AppTypography.bodyStrong.withColor(p.text)),
-                      Text(subtitle, style: AppTypography.inter(size: 13, lineHeight: 18).withColor(p.text3)),
-                    ],
-                  ),
-                ),
-                // Nota se citește (titlul îl spune deja comutatorul).
-                if (note case final note?) ...[
-                  const SizedBox(height: AppSpacing.s4),
-                  Text(note, style: AppTypography.inter(size: 12, weight: 600, lineHeight: 16).withColor(p.text2)),
-                ],
+                Text(title, style: AppTypography.bodyStrong.withColor(p.text)),
+                const SizedBox(height: 3),
+                Text(text, style: AppTypography.inter(size: 13, lineHeight: 18).withColor(p.text2)),
               ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.s12),
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.s2),
+            child: Semantics(
+              label: accepted,
+              child: AppIcon(AppIcons.check, size: 22, strokeWidth: 2.4, color: p.text),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Un acord fără text nou sub „Celelalte”: padding 14, titlul 15/600, textul 13/18, comutatorul.
+class _SwitchRow extends StatelessWidget {
+  const _SwitchRow({required this.title, required this.text, required this.value, required this.onChanged});
+
+  final String title;
+  final String text;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.s14),
+      child: Row(
+        children: [
+          Expanded(
+            // Titlul îl spune comutatorul.
+            child: ExcludeSemantics(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: AppTypography.bodyStrong.withColor(p.text)),
+                  const SizedBox(height: 3),
+                  Text(text, style: AppTypography.inter(size: 13, lineHeight: 18).withColor(p.text2)),
+                ],
+              ),
             ),
           ),
           const SizedBox(width: AppSpacing.s12),

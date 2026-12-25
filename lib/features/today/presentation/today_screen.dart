@@ -14,7 +14,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../account/domain/account_models.dart';
 import '../../account/presentation/account_providers.dart';
-import '../../account/presentation/consent_renewal_sheet.dart';
+import '../../account/presentation/consent_renewal_banner.dart';
 import '../../account/presentation/pending_confirmation.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
@@ -187,21 +187,14 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             ],
           ),
         ],
-        // Acorduri cu „da” pentru un text vechi: prelucrarea e oprită până la un răspuns nou.
+        // Acorduri cu „da” pentru un text vechi: prelucrarea e oprită până la un răspuns nou. Un
+        // singur banner, oricâte sunt; duce în Acordurile tale, unde ele stau primele.
         if (renewals.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.s16),
-          ListCard(
-            children: [
-              for (final kind in renewals)
-                ListRow(
-                  title: consentRenewalBannerTitle(l10n, kind),
-                  subtitle: l10n.consentRenewalBannerDetail,
-                  subtitleSize: 12,
-                  leading: AppIcon(AppIcons.alert, size: 20, color: context.palette.text),
-                  trailing: AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3),
-                  onTap: () => showConsentRenewalSheet(context, kind),
-                ),
-            ],
+          const SizedBox(height: AppSpacing.s12),
+          ConsentRenewalBanner(
+            key: const Key('today-consent-renewals'),
+            kinds: renewals,
+            onTap: () => context.push(AppRoutes.profileConsents),
           ),
         ],
         // Contul are alt plan decât telefonul (AduPlanul): planul și programul așteaptă alegerea, ca
