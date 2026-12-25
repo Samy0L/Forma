@@ -325,22 +325,42 @@ void main() {
       expect(find.text('Am schimbat textul a 2 acorduri'), findsOneWidget);
     });
 
-    testWidgets('„Citește textul nou”: foaia cu textul; alegerea de acolo ajunge pe card, fără să scrie', (tester) async {
+    testWidgets('„Citește textul nou”: foaia doar pentru citit, cu „Închide”; cardul rămâne cum era', (tester) async {
       await pumpConsents(tester);
+      Finder inSheet(Finder f) => find.descendant(of: find.byType(AppBottomSheet), matching: f);
       await tapVisible(tester, inCard(_analytics, 'Citește textul nou'));
       expect(find.byType(AppBottomSheet), findsOneWidget);
       expect(find.text('Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.'), findsOneWidget);
-      await tester.tap(find.descendant(of: find.byType(AppBottomSheet), matching: find.text('Nu accept')));
+      // Fără „Accept” / „Nu accept”: alegerea se face doar pe card.
+      expect(inSheet(find.text('Accept')), findsNothing);
+      expect(inSheet(find.text('Nu accept')), findsNothing);
+      expect(inSheet(find.byType(PrimaryButton)), findsNothing);
+      final close = inSheet(find.widgetWithText(SecondaryButton, 'Închide'));
+      expect(close, findsOneWidget);
+      await tester.tap(close);
       await tester.pumpAndSettle();
       expect(find.byType(AppBottomSheet), findsNothing);
-      expect(inCard(_analytics, 'Rămâne oprit.'), findsOneWidget);
+      expect(inCard(_analytics, 'Până alegi, statisticile sunt oprite.'), findsOneWidget);
       expect(account.recorded, isEmpty);
 
-      // Închisă fără alegere: cardul rămâne cum era.
+      // Ce era ales pe card rămâne ales după citire.
+      await tapVisible(tester, inCard(_health, 'Accept'));
+      expect(inCard(_health, 'Vei accepta textul nou.'), findsOneWidget);
       await tapVisible(tester, inCard(_health, 'Citește textul nou'));
-      await tester.tap(find.bySemanticsLabel('Închide'));
+      await tester.tap(find.bySemanticsLabel('Închide').first);
       await tester.pumpAndSettle();
-      expect(inCard(_health, 'Până alegi, aceste date rămân doar pe telefon.'), findsOneWidget);
+      expect(find.byType(AppBottomSheet), findsNothing);
+      expect(inCard(_health, 'Vei accepta textul nou.'), findsOneWidget);
+      expect(account.recorded, isEmpty);
+    });
+
+    testWidgets('foaia de citit: „Închide” cu zona de 48, fără nimic tăiat · 320 cu text 1,3×', (tester) async {
+      await pumpConsents(tester, size: smallScreen, textScale: 1.3);
+      await tapVisible(tester, inCard(_health, 'Citește textul nou'));
+      expect(tester.takeException(), isNull);
+      final close = find.descendant(of: find.byType(AppBottomSheet), matching: find.byType(SecondaryButton));
+      expect(tester.getSize(close).height, greaterThanOrEqualTo(48));
+      expect(find.descendant(of: find.byType(AppBottomSheet), matching: find.byType(Scrollable)), findsWidgets);
     });
 
     testWidgets('cititorul de ecran: grupul cardului, starea ca regiune live', (tester) async {

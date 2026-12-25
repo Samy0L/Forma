@@ -9,11 +9,10 @@ import '../domain/account_models.dart';
 import 'account_providers.dart';
 
 /// Textul nou al unui acord („Citește textul nou” din Acordurile tale): ce s-a schimbat, la ce
-/// folosește acordul și linkul spre Politica de confidențialitate. „Accept” și „Nu accept” aleg
-/// răspunsul pe cardul din Acordurile tale; se scrie abia la „Salvează acordurile”, odată cu
-/// celelalte. Întoarce răspunsul ales sau `null` dacă foaia e închisă.
-Future<bool?> showConsentRenewalSheet(BuildContext context, ConsentKind kind) =>
-    showAppBottomSheet<bool>(context: context, builder: (context) => ConsentRenewalSheet(kind: kind));
+/// folosește acordul și linkul spre Politica de confidențialitate. Doar pentru citit, cu „Închide”:
+/// răspunsul se alege pe cardul din Acordurile tale și se scrie la „Salvează acordurile”.
+Future<void> showConsentRenewalSheet(BuildContext context, ConsentKind kind) =>
+    showAppBottomSheet<void>(context: context, builder: (context) => ConsentRenewalSheet(kind: kind));
 
 class ConsentRenewalSheet extends ConsumerWidget {
   const ConsentRenewalSheet({super.key, required this.kind});
@@ -39,14 +38,8 @@ class ConsentRenewalSheet extends ConsumerWidget {
     return AppBottomSheet(
       title: title,
       subtitle: lead,
-      footer: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PrimaryButton.centered(label: l10n.consentRenewalAccept, onPressed: () => Navigator.of(context).pop(true)),
-          const SizedBox(height: AppSpacing.s4),
-          GhostLink(label: l10n.consentRenewalDecline, onPressed: () => Navigator.of(context).pop(false)),
-        ],
-      ),
+      // Un buton cu contur, nu plin: „Închide” nu trebuie să arate ca un „Accept”.
+      footer: SecondaryButton(label: l10n.actionClose, onPressed: () => Navigator.of(context).pop()),
       // Când textul nu încape (320 px), umbra de jos arată că mai e text; butoanele rămân fixe.
       child: Flexible(
         child: BottomScrollFade(

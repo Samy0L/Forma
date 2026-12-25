@@ -407,10 +407,7 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
           },
           answer: _answers[kind],
           onAnswer: (accepted) => answer(kind, accepted),
-          onRead: () async {
-            final chosen = await showConsentRenewalSheet(context, kind);
-            if (chosen != null && mounted) answer(kind, chosen);
-          },
+          onRead: () => unawaited(showConsentRenewalSheet(context, kind)),
         ),
       ],
       const SizedBox(height: 22),

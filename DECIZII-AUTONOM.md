@@ -2214,6 +2214,14 @@ Pe `etapa-13`, din `main`. Sursa: `design/DESIGN-ajustari-2.md` și ecranele `Az
 - **Aranjarea mare** rămâne cum era: acolo subtitlul e deja motivul întreg („Fără internet. Alege aparatul din listă.”), deci nu se repetă. Testat pentru fiecare motiv.
 - **Lista la 320:** cu subtitlul pe două rânduri, la 320 × 568 cu text 1× tot se văd 5 rânduri întregi (testat pentru fiecare motiv).
 
+### Decizii 13F: foaia „Citește textul nou”, doar pentru citit
+
+- **Alegerea se face doar pe cardul din Acordurile tale**, iar salvarea pe ecran („Salvează acordurile”). Foaia arată textul nou, la ce folosește acordul și linkul „Detalii”. Jos are doar „Închide”, plus butonul rotund Închide din colț, ca orice foaie.
+- **„Închide” e un buton cu contur (`SecondaryButton`), nu unul plin.** Un buton plin volt, în locul unde era „Accept”, ar putea fi apăsat din obișnuință ca un „da”. Are 54 de înălțime, peste zona de 48.
+- **Ce era ales pe card rămâne ales** după ce foaia se închide: citirea nu schimbă și nu scrie nimic (testat).
+- **Nota de la datele de sănătate** („La „Nu accept”, copia din cont a datelor de sănătate se șterge…”) rămâne în foaie: e informația de care ai nevoie înainte să alegi pe card. Nota de sub listă, care apare când „Nu accept” e ales, rămâne și ea.
+- **Foaia de acord de la prima scanare** (01/02) nu se schimbă: acolo „Accept” / „Aleg manual” sunt chiar alegerea, nu există un card.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

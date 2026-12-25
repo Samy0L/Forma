@@ -150,7 +150,13 @@ void main() {
         expect(fade, findsOneWidget, reason: 'textul nu încape la 320');
         final list = tester.getRect(sheetList());
         expect(tester.getRect(fade).bottom, moreOrLessEquals(list.bottom, epsilon: 0.5));
-        final button = find.descendant(of: find.byType(AppBottomSheet), matching: find.byType(PrimaryButton));
+        // Butonul de jos: „Accept” la prima scanare, „Închide” la textul nou (doar pentru citit).
+        final button = find
+            .descendant(
+              of: find.byType(AppBottomSheet),
+              matching: find.byWidgetPredicate((w) => w is PrimaryButton || w is SecondaryButton),
+            )
+            .first;
         final before = tester.getRect(button);
         final position = tester.state<ScrollableState>(sheetList()).position;
         position.jumpTo(position.maxScrollExtent);

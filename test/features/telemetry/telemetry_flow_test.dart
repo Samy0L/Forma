@@ -76,15 +76,16 @@ void main() {
     expect(find.text('Până alegi, statisticile sunt oprite.'), findsOneWidget);
 
     await tapVisible(tester, find.text('Am schimbat textul unui acord'));
-    // „Citește textul nou”: foaia cu textul; „Accept” de acolo alege pe card, fără să scrie.
+    // „Citește textul nou”: foaia doar pentru citit; „Accept” se alege pe card, fără să scrie.
     await tapVisible(tester, find.text('Citește textul nou'));
     expect(
       find.text('Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.'),
       findsOneWidget,
     );
-    await tester.tap(find.descendant(of: find.byType(AppBottomSheet), matching: find.text('Accept')));
+    await tester.tap(find.descendant(of: find.byType(AppBottomSheet), matching: find.text('Închide')));
     await tester.pumpAndSettle();
     expect(find.byType(AppBottomSheet), findsNothing);
+    await tapVisible(tester, find.text('Accept'));
     expect(find.text('Vei accepta textul nou.'), findsOneWidget);
     expect(account.recorded, isEmpty);
 
