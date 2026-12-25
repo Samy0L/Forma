@@ -63,6 +63,10 @@ abstract final class AppTypography {
     );
   }
 
+  /// Inter Tight cu `line-height: normal` ([interNormalHeight]): textele din design fără `line-height`.
+  static TextStyle interNormal({required double size, double weight = 400, double letterSpacingEm = 0}) =>
+      inter(size: size, weight: weight, letterSpacingEm: letterSpacingEm).copyWith(height: interNormalHeight);
+
   // ── Display: Archivo condensat, 850, MAJUSCULE ─────────────────────────────
   /// Bun venit: 52, wdth 68, lh 0.93, ls −0.005em.
   static final TextStyle displayWelcome = archivo(

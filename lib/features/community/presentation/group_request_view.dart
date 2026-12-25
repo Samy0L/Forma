@@ -117,7 +117,11 @@ class _Header extends ConsumerWidget {
         children: [
           Align(alignment: Alignment.centerLeft, child: AppBackButton(semanticLabel: l10n.secondRequestBack)),
           const SizedBox(height: AppSpacing.s18),
-          _title(context, l10n, showLocality ? AppPill(icon: AppIcons.mapPin, label: _secondLabel(l10n, second)) : null),
+          _title(
+            context,
+            l10n,
+            showLocality ? AppPill(icon: AppIcons.mapPin, label: _secondLabel(l10n, second)) : null,
+          ),
         ],
       );
     }

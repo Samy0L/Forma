@@ -355,7 +355,7 @@ class _Header extends StatelessWidget {
               Expanded(
                 child: Text(
                   zoneMeta(l10n, zone),
-                  style: AppTypography.inter(size: 13).withColor(p.text2),
+                  style: AppTypography.interNormal(size: 13).withColor(p.text2),
                 ),
               ),
             ],
@@ -425,7 +425,13 @@ class CommunitySwitcher extends StatelessWidget {
             children: [
               for (var i = 0; i < communities.length; i++) ...[
                 if (i > 0) const SizedBox(width: AppSpacing.s4),
-                Expanded(child: _SwitcherTab(community: communities[i], selected: communities[i].zone.id == selected, onSelected: onSelected)),
+                Expanded(
+                  child: _SwitcherTab(
+                    community: communities[i],
+                    selected: communities[i].zone.id == selected,
+                    onSelected: onSelected,
+                  ),
+                ),
               ],
             ],
           ),
@@ -473,7 +479,7 @@ class _SwitcherTab extends StatelessWidget {
               role.toUpperCase(),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: AppTypography.inter(size: 11, weight: 700, letterSpacingEm: 0.05).withColor(p.text2),
+              style: AppTypography.interNormal(size: 11, weight: 700, letterSpacingEm: 0.05).withColor(p.text2),
             ),
             const SizedBox(height: 1),
             Text(

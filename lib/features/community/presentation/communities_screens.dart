@@ -82,7 +82,8 @@ class _Back extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => Align(alignment: Alignment.centerLeft, child: AppBackButton(semanticLabel: label));
+  Widget build(BuildContext context) =>
+      Align(alignment: Alignment.centerLeft, child: AppBackButton(semanticLabel: label));
 }
 
 // ── Comunitățile tale ─────────────────────────────────────────────────────────
@@ -258,12 +259,12 @@ class _MembershipCard extends StatelessWidget {
                 children: [
                   Text(
                     label.toUpperCase(),
-                    style: AppTypography.inter(size: 11, weight: 700, letterSpacingEm: 0.05).withColor(p.text2),
+                    style: AppTypography.interNormal(size: 11, weight: 700, letterSpacingEm: 0.05).withColor(p.text2),
                   ),
                   const SizedBox(height: AppSpacing.s2),
-                  Text(name, style: AppTypography.inter(size: 16, weight: 600).withColor(p.text)),
+                  Text(name, style: AppTypography.interNormal(size: 16, weight: 600).withColor(p.text)),
                   const SizedBox(height: AppSpacing.s2),
-                  Text(meta, style: AppTypography.inter(size: 13).withColor(p.text2)),
+                  Text(meta, style: AppTypography.interNormal(size: 13).withColor(p.text2)),
                 ],
               ),
             ),
@@ -303,7 +304,7 @@ class _OutlineSmallButton extends StatelessWidget {
           border: Border.all(color: p.chipLine, width: 1.5),
           borderRadius: AppRadii.circular(AppRadii.control),
         ),
-        child: Text(label, style: AppTypography.inter(size: 14, weight: 700).withColor(p.text)),
+        child: Text(label, style: AppTypography.interNormal(size: 14, weight: 700).withColor(p.text)),
       ),
     );
   }
@@ -343,9 +344,9 @@ class _SlotCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: AppTypography.inter(size: 16, weight: 600).withColor(p.text)),
+                    Text(title, style: AppTypography.interNormal(size: 16, weight: 600).withColor(p.text)),
                     const SizedBox(height: AppSpacing.s2),
-                    Text(lead, style: AppTypography.inter(size: 13).withColor(p.text2)),
+                    Text(lead, style: AppTypography.interNormal(size: 13).withColor(p.text2)),
                   ],
                 ),
               ),
@@ -377,9 +378,15 @@ class _WaitingCard extends StatelessWidget {
     // Ieșirea ținută pe telefon e cea care a pornit cele 30 de zile doar dacă e chiar ultima schimbare.
     final left = lastLeft;
     final fromLeave = left != null && left.at.difference(changed).abs() < const Duration(minutes: 5);
+    // Data e urmată de punct în text: „25 dec.” nu-l mai repetă („25 dec. Mai sunt…”).
+    String beforeDot(DateTime date) {
+      final text = communityShortDate(l10n, date);
+      return text.endsWith('.') ? text.substring(0, text.length - 1) : text;
+    }
+
     final detail = fromLeave
-        ? l10n.communitiesWaitingLeft(left.name, communityShortDate(l10n, left.at), days)
-        : l10n.communitiesWaitingChanged(communityShortDate(l10n, changed), days);
+        ? l10n.communitiesWaitingLeft(left.name, beforeDot(left.at), days)
+        : l10n.communitiesWaitingChanged(beforeDot(changed), days);
     return Semantics(
       liveRegion: true,
       container: true,
@@ -409,7 +416,7 @@ class _WaitingCard extends StatelessWidget {
                     children: [
                       Text(
                         l10n.communitiesWaitingTitle(communityShortDate(l10n, until)),
-                        style: AppTypography.inter(size: 16, weight: 600).withColor(p.text),
+                        style: AppTypography.interNormal(size: 16, weight: 600).withColor(p.text),
                       ),
                       const SizedBox(height: AppSpacing.s2),
                       Text(detail, style: AppTypography.caption.withColor(p.text2)),
@@ -460,7 +467,7 @@ class _HowItWorks extends StatelessWidget {
           header: true,
           child: Text(
             l10n.communitiesHow.toUpperCase(),
-            style: AppTypography.inter(size: 12, weight: 600, letterSpacingEm: 0.06).withColor(p.text2),
+            style: AppTypography.interNormal(size: 12, weight: 600, letterSpacingEm: 0.06).withColor(p.text2),
           ),
         ),
         for (var i = 0; i < rules.length; i++) ...[
@@ -746,8 +753,9 @@ class _Results extends StatelessWidget {
       label: l10n.secondResults,
       child: Container(
         clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: p.surface,
+        decoration: BoxDecoration(color: p.surface, borderRadius: AppRadii.circular(AppRadii.card)),
+        // Conturul deasupra rândurilor: fundalul rândului ales nu-l acoperă.
+        foregroundDecoration: BoxDecoration(
           border: Border.all(color: p.line),
           borderRadius: AppRadii.circular(AppRadii.card),
         ),
@@ -784,7 +792,7 @@ class _ResultRow extends StatelessWidget {
         ? l10n.secondResultMeta(
             result.county,
             l10n.communitiesGroups(result.groups),
-            l10n.communityMembers(result.members),
+            l10n.communityMemberCount(result.members),
           )
         : l10n.secondResultNoGroup(result.county);
     // Localitatea găsită poate fi un sat al comunei: numele comunității rămâne cel din buton.
@@ -822,9 +830,9 @@ class _ResultRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name, style: AppTypography.inter(size: 15, weight: 600).withColor(p.text)),
+                  Text(name, style: AppTypography.interNormal(size: 15, weight: 600).withColor(p.text)),
                   const SizedBox(height: AppSpacing.s2),
-                  Text(meta, style: AppTypography.inter(size: 13).withColor(p.text2)),
+                  Text(meta, style: AppTypography.interNormal(size: 13).withColor(p.text2)),
                 ],
               ),
             ),
