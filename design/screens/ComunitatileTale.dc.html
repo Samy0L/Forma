@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Comunitățile tale</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;padding:56px 20px 34px;overflow:hidden">
+  <a href="ComunitateDoua.dc.html" aria-label="Înapoi la Comunitate" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+  <h1 style="margin:18px 0 0;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:34px;line-height:1;text-transform:uppercase">Comunitățile tale</h1>
+  <p style="margin:6px 0 0;font-size:15px;line-height:22px;color:#4A4D54">Poți fi în cel mult două localități. Ceilalți membri nu văd în ce altă comunitate mai ești.</p>
+
+  <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+    <div style="border-radius:18px;background:#FFFFFF;border:1px solid #DFDBD2;padding:14px;display:flex;align-items:center;gap:12px">
+      <span style="width:40px;height:40px;border-radius:10px;background:#141518;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path><path d="M10 20v-5h4v5"></path></svg></span>
+      <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#4A4D54">Acasă · localitatea contului</span>
+        <span style="font-size:16px;font-weight:600">Baia de Criș</span>
+        <span style="font-size:13px;color:#4A4D54">Hunedoara · 3 grupuri</span>
+      </span>
+      <button style="height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #CFCBC2;background:transparent;color:#141518;font-size:14px;font-weight:700;flex:none">Ieși</button>
+    </div>
+
+    <sc-if value="{{hasSecond}}" hint-placeholder-val="{{true}}">
+      <div style="border-radius:18px;background:#FFFFFF;border:1px solid #DFDBD2;padding:14px;display:flex;align-items:center;gap:12px">
+        <span style="width:40px;height:40px;border-radius:10px;background:#D6F84A;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"></path><path d="M7 11.5V16c3 2 7 2 10 0v-4.5"></path></svg></span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#4A4D54">Unde studiezi sau lucrezi</span>
+          <span style="font-size:16px;font-weight:600">Cluj-Napoca</span>
+          <span style="font-size:13px;color:#4A4D54">Cluj · 3 grupuri · din 25 dec.</span>
+        </span>
+        <button style="height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #CFCBC2;background:transparent;color:#141518;font-size:14px;font-weight:700;flex:none">Ieși</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{canAdd}}" hint-placeholder-val="{{false}}">
+      <a href="ADouaComunitate.dc.html" style="border-radius:18px;border:1.5px dashed #A9A59C;padding:14px;display:flex;align-items:center;gap:12px">
+        <span style="width:40px;height:40px;border-radius:10px;background:#E6E2DA;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+        <span style="flex:1;display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:16px;font-weight:600">Adaugă a doua comunitate</span>
+          <span style="font-size:13px;color:#4A4D54">Pentru orașul în care studiezi sau lucrezi.</span>
+        </span>
+      </a>
+    </sc-if>
+
+    <sc-if value="{{waiting}}" hint-placeholder-val="{{false}}">
+      <div role="status" style="border-radius:18px;background:#FFFFFF;border:1px solid #DFDBD2;padding:14px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="width:40px;height:40px;border-radius:10px;background:#E6E2DA;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg></span>
+          <span style="flex:1;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:16px;font-weight:600">A doua comunitate, de pe 24 ian.</span>
+            <span style="font-size:13px;line-height:18px;color:#4A4D54">Ai ieșit din Cluj-Napoca pe 25 dec. Mai sunt 30 de zile.</span>
+          </span>
+        </div>
+        <div style="height:6px;border-radius:3px;background:#E6E2DA;overflow:hidden"><span style="display:block;width:4%;height:100%;background:#141518"></span></div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="margin-top:22px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">Cum funcționează</div>
+  <ul style="margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+    <sc-for list="{{rules}}" as="r" hint-placeholder-count="4">
+      <li style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:20px">
+        <span style="width:22px;height:22px;border-radius:50%;background:#141518;color:#D6F84A;font-family:Archivo,sans-serif;font-stretch:80%;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none">{{r.n}}</span>
+        <span>{{r.text}}</span>
+      </li>
+    </sc-for>
+  </ul>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stare":{"editor":"enum","options":["doua","una","asteptare"],"default":"doua"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.stare ?? 'doua';
+    return {
+      hasSecond: s === 'doua',
+      canAdd: s === 'una',
+      waiting: s === 'asteptare',
+      rules: [
+        { n: '1', text: 'Ieși oricând dintr-o comunitate, fără nicio așteptare.' },
+        { n: '2', text: 'În primele 7 zile schimbi liber. După aceea, intri într-o comunitate nouă cel mult o dată la 30 de zile.' },
+        { n: '3', text: 'Regula de 30 de zile se aplică și când schimbi localitatea contului.' },
+        { n: '4', text: 'O suspendare se aplică în ambele comunități.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

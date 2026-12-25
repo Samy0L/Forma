@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Comunitate · două localități</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input::placeholder{color:#6B6E75}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+  <div style="padding:56px 20px 0">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h1 style="margin:0;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:36px;line-height:1;text-transform:uppercase">Comunitate</h1>
+      <a href="ComunitatileTale.dc.html" aria-label="Comunitățile tale și detaliile grupului" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg></a>
+    </div>
+    <div role="tablist" aria-label="Comunitățile tale" style="margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#E6E2DA">
+      <sc-for list="{{zones}}" as="z" hint-placeholder-count="2">
+        <button role="tab" aria-selected="{{z.selected}}" onClick="{{z.pick}}" style="min-height:52px;border-radius:12px;border:0;background:{{z.bg}};color:#141518;padding:6px 10px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;box-shadow:{{z.shadow}}">
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#4A4D54">{{z.role}}</span>
+          <span style="font-size:15px;font-weight:600;line-height:19px">{{z.name}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="margin-top:8px;display:flex;align-items:center;gap:6px;font-size:13px;color:#4A4D54">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4A4D54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>
+      <span>{{meta}}</span>
+    </div>
+
+    <div role="tablist" aria-label="Grupuri din {{zoneName}}" style="margin-top:10px;display:flex;gap:8px;overflow:hidden">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <button role="tab" aria-selected="{{g.selected}}" style="height:36px;padding:0 14px;border-radius:999px;border:{{g.border}};background:{{g.bg}};color:{{g.color}};font-size:14px;font-weight:600;flex:none">{{g.name}}</button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:10px;height:44px;border-radius:12px;background:#E6E2DA;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:13px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path></svg>
+      <span style="flex:1"><b style="font-weight:600">Grup moderat.</b> Ține apăsat un mesaj ca să-l raportezi.</span>
+    </div>
+  </div>
+
+  <div style="flex:1;min-height:0;overflow:hidden;padding:14px 20px 0;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <span style="width:36px;height:36px;border-radius:50%;background:#D6F84A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none">IM</span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:6px;font-size:13px"><b style="font-weight:600">Ioana M.</b><span style="height:18px;padding:0 6px;border-radius:5px;border:1px solid #141518;font-size:11px;font-weight:700;display:flex;align-items:center">MENTOR</span><span style="color:#5F6269">08:12</span></div>
+        <div style="margin-top:4px;border-radius:4px 16px 16px 16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:10px 12px;font-size:14px;line-height:20px">La presa de picioare nu bloca genunchii la final. Mai bine o greutate mai mică și mișcarea completă.</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <span style="width:36px;height:36px;border-radius:50%;background:#E6E2DA;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none">RT</span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:6px;font-size:13px"><b style="font-weight:600">Radu T.</b><span style="color:#5F6269">08:20</span></div>
+        <div style="margin-top:4px;border-radius:4px 16px 16px 16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:10px 12px;font-size:14px;line-height:20px">{{msg2}}</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:flex-end">
+      <div style="max-width:260px;border-radius:16px 4px 16px 16px;background:#141518;color:#F3F1EC;padding:10px 12px;font-size:14px;line-height:20px">Eu merg, pe la 10. Sunt în săptămâna 3 din plan.</div>
+      <span style="margin-top:4px;font-size:12px;color:#5F6269">08:24 · Văzut</span>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <span style="width:36px;height:36px;border-radius:50%;background:#E6E2DA;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none">MP</span>
+      <div style="flex:1;min-width:0;border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:12px;display:flex;align-items:center;gap:12px">
+        <span style="width:40px;height:40px;border-radius:10px;background:#141518;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+        <span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;font-weight:600">Mara a terminat Corp întreg A</span><span style="font-size:12px;color:#4A4D54">6 exerciții · 2 recorduri noi</span></span>
+        <button style="height:36px;padding:0 12px;border-radius:10px;border:1px solid #CFCBC2;background:transparent;font-size:13px;font-weight:600;color:#141518">Bravo · 12</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:10px 16px;display:flex;align-items:center;gap:8px;border-top:1px solid #DFDBD2;background:#F3F1EC">
+    <button aria-label="Atașează" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+    <label for="msg" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mesaj</label>
+    <input id="msg" type="text" placeholder="Scrie un mesaj grupului…" style="flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;padding:0 14px;font-family:inherit;font-size:15px;color:#141518;box-sizing:border-box">
+    <button aria-label="Trimite" style="width:44px;height:44px;border-radius:12px;border:0;background:#141518;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
+  </div>
+  <dc-import name="TabBar" active="comunitate" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { zone: 1 };
+  }
+  renderVals() {
+    const data = [
+      { role: 'Acasă', name: 'Baia de Criș', meta: 'Hunedoara · 41 de membri · zonă aproximativă', msg2: 'E cineva din Baia de Criș care merge la sala din Brad? Caut cu cine să fac drumul.' },
+      { role: 'Unde studiezi', name: 'Cluj-Napoca', meta: 'Cluj · 128 de membri · zonă aproximativă', msg2: 'Merge cineva sâmbătă dimineață la sala de pe Fabricii? Caut partener de antrenament.' }
+    ];
+    const z = this.state.zone;
+    const zones = data.map((d, i) => ({
+      role: d.role, name: d.name,
+      selected: i === z ? 'true' : 'false',
+      bg: i === z ? '#FFFFFF' : 'transparent',
+      shadow: i === z ? '0 1px 2px rgba(20,21,24,0.12)' : 'none',
+      pick: () => this.setState({ zone: i })
+    }));
+    const groups = ['General', 'Începători', 'Antrenament acasă'].map((n, i) => ({
+      name: n, selected: i === 0 ? 'true' : 'false',
+      bg: i === 0 ? '#141518' : 'transparent', color: i === 0 ? '#F3F1EC' : '#141518',
+      border: i === 0 ? '0' : '1px solid #CFCBC2'
+    }));
+    return { zones, groups, zoneName: data[z].name, meta: data[z].meta, msg2: data[z].msg2 };
+  }
+}
+</script>
+</body>
+</html>

@@ -2222,6 +2222,50 @@ Pe `etapa-13`, din `main`. Sursa: `design/DESIGN-ajustari-2.md` și ecranele `Az
 - **Nota de la datele de sănătate** („La „Nu accept”, copia din cont a datelor de sănătate se șterge…”) rămâne în foaie: e informația de care ai nevoie înainte să alegi pe card. Nota de sub listă, care apare când „Nu accept” e ales, rămâne și ea.
 - **Foaia de acord de la prima scanare** (01/02) nu se schimbă: acolo „Accept” / „Aleg manual” sunt chiar alegerea, nu există un card.
 
+## Etapa 14: două comunități (lucru autonom, noaptea de 25.12.2026)
+
+Ramura `etapa-14`, din `main` (`v0.13.0`). Sursa: `design/DESIGN-doua-comunitati.md` și ecranele `ComunitateDoua`, `ComunitatileTale` (`doua` / `una` / `asteptare`), `ADouaComunitate` (`normala` / `primele7zile`). Reguli: nimic pe `main`, pe forma-dev, în consolă sau în Google Cloud; migrările doar pe serverul local; fără chei și conturi noi; un commit pe sub-pas, push pe `origin/etapa-14`. Copia identică a designului din `design/forma-doua-comunitati/` (aceleași fișiere) n-o comit și n-o șterg: e a ta.
+
+### Plan pas 14
+
+**Modelul de date (14A, o migrare nouă).**
+- **`public.community_memberships`** (`user_id`, `area_id`, `joined_at`; cheia `(user_id, area_id)`), cu RLS pornit și fără niciun drept direct pentru `anon` / `authenticated`: se citește și se scrie doar prin funcții `security definer`. Un trigger refuză al treilea rând pentru același cont (cu lacăt pe cont, ca două intrări simultane să nu treacă amândouă).
+- **„Acasă” nu e o coloană**, ci se deduce: e rândul a cărui zonă e zona localității contului. Așa nu pot exista două „Acasă” și nici un „Acasă” în altă zonă decât a contului.
+- **În `profiles`, două date ținute doar de server** (fără drept de scriere din aplicație):
+  - `community_started_at`: prima intrare în Comunitate (începutul celor 7 zile libere);
+  - `community_changed_at`: data ultimei schimbări care contează (regula 9: doar ea, fără istoric).
+- **Ce e o „schimbare”:** intrarea într-o comunitate nouă, ieșirea dintr-una și schimbarea localității contului. Ieșirea e permisă oricând, dar pornește și ea cele 30 de zile (designul: „Ai ieșit din Cluj-Napoca pe 25 dec. … de pe 24 ian.”). În perioada liberă, schimbările nu consumă nimic (regula 10: „o consumă, dacă nu e în perioada liberă”), deci data nu se scrie.
+- **Intrarea într-o comunitate nouă e permisă** dacă: contul are 16+, nu e suspendat, are deja prima intrare, are mai puțin de 2 comunități, nu e deja în zona aceea, zona are grupuri, și e fie în perioada liberă, fie fără schimbare, fie la cel puțin 30 de zile de la ultima.
+- **Schimbarea localității contului:** aceeași regulă, în triggerul existent din `profiles` (înlocuiește regula veche „24 de ore libere”). Comunitatea „Acasă” se mută în zona nouă (dacă omul era în ea); dacă zona nouă e chiar a doua lui comunitate, rămâne doar ea. Înainte de prima intrare în Comunitate, localitatea se schimbă liber (nu există încă nicio comunitate și nici acces la mesaje).
+- **Prima intrare** (`enter_community()`): la „Intră în grup”, o dată: scrie `community_started_at` și creează comunitatea „Acasă”. Aplicația o cheamă și singură dacă era deja în chat (conturi create după migrare, pe telefoane care intraseră pe versiunea veche).
+- **Conturile existente** (migrarea): fiecare profil primește comunitatea „Acasă”, `community_started_at` = data contului (deci regula veche a celor 24 de ore se termină aici, iar conturile mai noi de 7 zile au restul perioadei libere) și `community_changed_at` = vechea `locality_changed_at`. Coloana `locality_changed_at` rămâne, goală și nefolosită, pentru că versiunile vechi ale aplicației o cer în profil.
+- **Accesul:** `community_areas()` (zonele contului din token, doar cu 16+ și fără suspendare) înlocuiește `community_area()` în toate regulile: grupuri, mesaje (citire, scriere, Realtime), profilurile din chat, anunțuri, cererea de grup, moderatorii. Suspendarea golește lista, deci se aplică în ambele. `community_area()` rămâne, pentru versiunile vechi, ca zona „Acasă”.
+- **Confidențialitatea:** nicio funcție nu întoarce comunitățile altcuiva; `community_profiles` dă tot doar numele scurt și avatarul. Numărul de membri al unei zone numără comunitățile (cu 16+), nu localitățile din profil.
+- **Moderatorii locali:** moderează doar zona „Acasă”, cât sunt membri acolo (cu 18+ și fără suspendare). O a doua comunitate nu dă niciun drept de moderare. O cerere de grup pentru altă zonă decât „Acasă” nu poate cere rolul de moderator.
+- **Cererea de grup** (regula 10): `request_group(wants_moderator, locality_siruta)` pentru zona „Acasă” (ca până acum) sau pentru o zonă nouă, dacă omul are loc pentru ea; nu consumă schimbarea. După aprobare, intrarea e o intrare obișnuită (consumă, în afara perioadei libere). Răspunsul la o cerere pentru altă zonă apare tot în foaia de răspuns de pe tab.
+- **Funcții noi pentru aplicație:** `my_communities()` (comunitățile, zona „Acasă” chiar dacă omul a ieșit din ea, perioada liberă, data ultimei schimbări și data următoarei intrări posibile), `join_community(locality_siruta)`, `leave_community(area_id)`, `search_community_areas(query)` (rezultatele căutării, pe zone, cu grupurile și membrii). `my_community()` primește zona ca parametru opțional.
+- **Exportul** primește comunitățile (zona, județul, de când, dacă e „Acasă”) și cele două date; la ștergerea contului, rândurile pleacă prin `on delete cascade`.
+- **Testele pgTAP:** fiecare regulă de mai sus, plus scrierile directe în tabel și în coloanele din `profiles`, refuzate.
+
+**14B. Aplicația: domeniul și datele.**
+- `CommunityChangeRule` (pură, în `domain/`): perioada liberă, data următoarei schimbări, textele de confirmare; cu teste unitare. Înlocuiește `LocalityChangeRule`.
+- `CommunityDirectory.mine()` devine lista de comunități (`MyCommunities`); depozitul de test din memorie aplică aceleași reguli, ca testele de widget să le poată verifica fără server.
+- Ultima comunitate deschisă se ține minte în setările Comunității (pe telefon, nu pe server).
+
+**14C. Aplicația: ecranele.**
+- Comutatorul pe Comunitate (doar cu două comunități), `role="tablist"`, plus rândul cu județul, membrii și „zonă aproximativă”; subgrupurile și mesajele sunt ale comunității alese.
+- Comunitățile tale (`/community/communities`), cu cele trei stări și „Cum funcționează”; „Ieși” cu confirmare.
+- A doua comunitate (`/community/second`): căutarea în lista SIRUTA (fără GPS), rezultatele ca radio, nota cu data sau perioada liberă, „Intră în comunitatea din …” sau „Cere un grup pentru …” (fluxul existent `CerereGrup`, pentru zona aleasă).
+- Teste: fiecare regulă vizibilă, ținte de 48, text mărit 1,3× la 390 și 320, ro și en; verificare vizuală față de design (test temporar de randare, șters).
+
+**14D.** Un subagent nou, fără acces la implementarea aplicației, primește doar migrarea nouă și `DESIGN-doua-comunitati.md` și caută ocoliri. Repar ce găsește, cu teste, și trec aici ce a găsit.
+
+**14E.** Capturile pentru magazine, de pe emulator (1080 × 2400), cu date de probă fără nume reale, ro și en, într-un test temporar (șters), în `design/magazine/capturi/` și arhiva `capturi-magazine.zip` (ignorată de git).
+
+**Hotărâri pe care le iau singur (varianta mai sigură), cu motivul:**
+- **Butonul ⓘ** deschide foaia de până acum („Despre grup”), cu un rând nou, primul, „Comunitățile tale”. Designul spune că ⓘ deschide direct Comunitățile tale, dar foaia ține regulile, persoanele blocate și moderarea, care n-au alt drum. Eticheta lui ⓘ devine „Comunitățile tale și detaliile grupului”, ca în design. De confirmat cu designerul.
+- **Fără nicio comunitate** (a ieșit din toate): pe tab, titlul, o explicație scurtă și butonul „Comunitățile tale”. În Comunitățile tale, locul gol al comunității „Acasă” are un card punctat „Intră din nou în …”, ca „Adaugă a doua comunitate”. Nu sunt în design; de confirmat.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
