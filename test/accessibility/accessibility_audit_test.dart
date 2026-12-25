@@ -209,8 +209,8 @@ void main() {
             for (final MapEntry(key: name, value: open) in screens.entries) name: () => open(tester, size, locale, 1),
             for (final MapEntry(key: name, value: open) in sheets.entries) name: () => open(tester, size, locale),
           };
-          // Pe 320, cele 7 zile din „Zile” au coloane de ~39 (TODO): 7×44 nu încap în rând.
-          final belowMinimum = size == smallScreen ? {'DayToggle'} : const <String>{};
+          // Pe 320, zilele din „Zile” sunt pe 4 coloane (Zile320.dc.html), deci au 48 × 48 ca restul.
+          const belowMinimum = <String>{};
           for (final MapEntry(key: name, value: open) in states.entries) {
             try {
               await open();
@@ -425,7 +425,7 @@ double _contrast(Color a, Color b) {
 /// Elementele cu zona cerută explicit „cât locul din layout” pe o latură (44 în loc de 48), din
 /// lipsă de loc fără o schimbare de design:
 /// - zilele din calendar, în lățime, pe ecranele sub ~350 px (hotărârea din 24.12.2026);
-/// - zilele din „Zile”, în lățime, pe ecranele sub ~380 px (pe 320 au ~39, sub 44: așteaptă designul, TODO).
+/// - zilele din „Zile”, în lățime, pe ecranele între 360 și ~380 px (sub 360 trec pe 4 coloane, cu 48 × 48).
 const _narrowTargets = {'Pressable ← _DayCell ← Expanded', 'Pressable ← DayToggle ← Expanded'};
 
 /// Fiecare nod apăsabil vizibil are cel puțin 48×48 (44 pe latura pe care zona lui e cerută

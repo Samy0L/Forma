@@ -104,7 +104,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **Moderarea: notificări pentru raportări noi.** Moderatorii locali văd numărul doar în foaia ⓘ; un punct pe tab sau o notificare ar ajuta la grupurile mari. Recomandarea: un punct pe tabul Comunitate.
 - [ ] **Iconițele panoului web** (`web/favicon.png`, `web/icons/`) sunt cele implicite din Flutter; de înlocuit cu sigla Forma. Panoul rulează doar local, deci nu e urgent.
 - [ ] **Iconița aplicației** (Android și iOS), de la designer.
-- [ ] **Zilele din „Zile” pe ecranele înguste** (hotărârea din 25.12.2026): pe 320 px, cele 7 zile au ~39 de lățime (7 × 44 nu încap în rând; era așa și înainte). Recomandarea: două rânduri (4 + 3) sub ~360 px, cu zone de 48.
+- [x] **Zilele din „Zile” pe ecranele înguste**: sub 360 px, 4 coloane (4 + 3), cu 48 × 48 (Etapa 12B, Zile320.dc.html).
 
 ## Hotărâte: rămân cum sunt (24.12.2026)
 

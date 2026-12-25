@@ -558,6 +558,86 @@ void main() {
     expect(semantics.flagsCollection.isChecked, CheckedState.isTrue);
   });
 
+  group('DayToggleRow sub 360 px (Zile320.dc.html)', () {
+    Future<void> pumpOn(WidgetTester tester, double screen, List<bool> days) async {
+      tester.view.physicalSize = Size(screen * 3, 640 * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _host(
+          StatefulBuilder(
+            builder: (context, setState) =>
+                DayToggleRow(selected: days, onChanged: (i, v) => setState(() => days[i] = v)),
+          ),
+          width: screen - 40,
+        ),
+      );
+    }
+
+    testWidgets('pe 320: 4 + 3 pe aceleași coloane, 52 înălțime, ziua și punctul pe un rând, zone ≥ 48', (
+      tester,
+    ) async {
+      final days = [true, false, true, false, true, false, false];
+      await pumpOn(tester, 320, days);
+      const width = 280.0;
+      const column = (width - 3 * 8) / 4;
+      final row = tester.getRect(find.byType(DayToggleRow));
+      expect(row.width, width);
+      final visuals = [
+        for (var i = 0; i < 7; i++) tester.getRect(_inside(find.byType(DayToggle).at(i), Container).first),
+      ];
+      for (var i = 0; i < 7; i++) {
+        final (line, col) = (i ~/ 4, i % 4);
+        expect(visuals[i].left - row.left, closeTo(col * (column + 8), 0.01), reason: 'ziua $i');
+        expect(visuals[i].top - row.top, closeTo(line * (52 + 8), 0.01), reason: 'ziua $i');
+        expect(visuals[i].width, closeTo(column, 0.01));
+        expect(visuals[i].height, 52);
+        final zone = tester.getRect(find.byType(DayToggle).at(i));
+        expect(zone.width, greaterThanOrEqualTo(48));
+        expect(zone.height, greaterThanOrEqualTo(48));
+      }
+      // Ziua și punctul pe același rând.
+      final label = tester.getCenter(find.text('Lu'));
+      final dot = find.descendant(
+        of: find.byType(DayToggle).first,
+        matching: find.byWidgetPredicate((w) => w is Container && w.constraints?.maxWidth == 6),
+      );
+      expect(tester.getCenter(dot).dy, closeTo(label.dy, 1));
+      expect(tester.getCenter(dot).dx, greaterThan(label.dx));
+      expect(row.height, closeTo(52 * 2 + 8, 0.01));
+
+      await tester.tap(find.bySemanticsLabel('Duminică'));
+      await tester.pump();
+      expect(days[6], isTrue);
+    });
+
+    testWidgets('de la 360 în sus rămâne rândul de 7, cu ziua deasupra punctului', (tester) async {
+      await pumpOn(tester, 360, List.filled(7, false));
+      final row = tester.getRect(find.byType(DayToggleRow));
+      final first = tester.getRect(_inside(find.byType(DayToggle).first, Container).first);
+      final last = tester.getRect(_inside(find.byType(DayToggle).last, Container).first);
+      expect(first.top, last.top);
+      expect(first.height, 64);
+      expect(row.height, 64);
+    });
+
+    for (final scale in [1.3, 2.0]) {
+      testWidgets('cu textul mărit ($scale×) eticheta și punctul încap în zi', (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await pumpOn(tester, 320, List.filled(7, true));
+        expect(tester.takeException(), isNull);
+        for (var i = 0; i < 7; i++) {
+          final visual = tester.getRect(_inside(find.byType(DayToggle).at(i), Container).first);
+          final label = tester.getRect(find.descendant(of: find.byType(DayToggle).at(i), matching: find.byType(Text)));
+          expect(visual.height, greaterThanOrEqualTo(52));
+          expect(visual.top <= label.top && label.bottom <= visual.bottom, isTrue, reason: 'ziua $i');
+          expect(visual.left <= label.left && label.right <= visual.right, isTrue, reason: 'ziua $i');
+        }
+      });
+    }
+  });
+
   testWidgets('DayToggleRow: ziua se comută după eticheta completă', (tester) async {
     final days = [true, false, true, false, true, false, false];
     await tester.pumpWidget(
