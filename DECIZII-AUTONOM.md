@@ -2297,6 +2297,25 @@ Migrarea am modificat-o pe loc: n-a fost aplicată nicăieri în afara serverulu
 - Datele: un plan început pe 23 noiembrie, cu 11 antrenamente și greutăți care cresc; ziua e vineri, 18 decembrie. Numele din chat sunt inventate și scurte (Ioana M., Radu T., Mara P.), ca în design. În engleză, conversația e tradusă (în aplicație, mesajele sunt cum le scriu oamenii).
 - Bara de stare a telefonului nu apare (e doar ecranul aplicației, cu spațiul ei sus și jos). Se poate adăuga la machete, dacă magazinele sau designerul o cer.
 
+### Raportul Etapei 14 (dimineața de 26.12.2026)
+
+Ramura `etapa-14`, urcată pe `origin`; **nimic unit în `main`**, nimic pe forma-dev, în consolă sau în Google Cloud. Commit-urile: planul și designul, 14A (serverul), 14B (aplicația: domeniul și datele, cu începutul ecranelor), 14C (ecranele), 14D (securitatea), 14E (capturile), apoi verificările finale.
+
+- **Serverul (14A, 14D):** o migrare nouă, `20261229100000_two_communities.sql`. Regulile din design sunt verificate în baza de date: cel mult 2 comunități (și direct în tabel), ieșirea oricând, intrarea într-o comunitate nouă o dată la 30 de zile, 7 zile libere, aceeași regulă la schimbarea localității, suspendarea în ambele comunități, doar data ultimei schimbări, exportul și ștergerea odată cu contul. Ceilalți membri nu văd a doua comunitate a cuiva. Testele pgTAP au acum 103 verificări pentru Etapa 14.
+- **Aplicația (14B, 14C):** comutatorul pe Comunitate, Comunitățile tale (două, una, în așteptare), A doua comunitate (căutare în lista SIRUTA, fără GPS), ieșirea cu confirmare, cererea de grup pentru altă localitate, tabul fără nicio comunitate. Toate textele sunt în ro și en. Am comparat ecranele cu designul printr-un test temporar de randare, șters apoi.
+- **Securitatea (14D):** 7 constatări. Două nu se aplică, pentru că drepturile pe `profiles` erau deja corecte; am adăugat teste care o confirmă. Patru sunt reparate, iar trei dintre reparații au teste noi; ordinea lacătelor nu se poate testa determinist. Una rămâne de discutat cu designerul (detalii mai sus, la 14D).
+- **Capturile (14E):** 14 capturi PNG, 1080 × 2400, în `design/magazine/capturi/` și în `capturi-magazine.zip`.
+- **Verificările finale:**
+  - `flutter analyze` fără probleme;
+  - `flutter test`: 1738 trec;
+  - pgTAP: 744 în 19 fișiere, toate trec pe o bază proaspătă. După scripturile e2e, datele lăsate de ele fac să pice o verificare de numărare, deci pgTAP se rulează după `db reset`;
+  - Deno: 37 trec;
+  - Python: 45 trec;
+  - e2e pe serverul local: 9 din 9 scripturi trec. `community.mjs` e actualizat la regula nouă și verifică acum și `my_communities` și `join_community`;
+  - fluxurile pe emulator (`flows_test`, profile): 89 trec, 1 sărit;
+  - APK-ul debug e construit.
+- **Ce rămâne:** e în `TODO.md`: confirmările de la designer și aplicarea migrării pe forma-dev după unire.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
