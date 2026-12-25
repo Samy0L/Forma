@@ -18,10 +18,12 @@ Reguli care rămân valabile și aici:
 
 ### Hotărârile tale (23.12.2026)
 
-- [ ] **Tu:** **id-ul aplicației**, încă nehotărât; îl alegi tu.
-  - Acum e `ro.numeletau.forma`, provizoriu, în `android/app/build.gradle.kts` și în proiectul iOS.
-  - După prima publicare nu se mai poate schimba.
-  - După ce îl alegi, eu îl schimb peste tot, inclusiv în linkul spre Google Play.
+- [x] **Id-ul aplicației: `ro.samipinte.forma`** (hotărârea ta, 25.12.2026), pe ambele platforme. Schimbat în Etapa 11, pasul 11B:
+  - Android: `applicationId` și `namespace` în `android/app/build.gradle.kts`, pachetul din `MainActivity.kt` (mutat în `kotlin/ro/samipinte/forma/`);
+  - iOS: `PRODUCT_BUNDLE_IDENTIFIER` în toate configurațiile (testele: `ro.samipinte.forma.RunnerTests`) și numele schemei de URL din `Info.plist`;
+  - `test/app/native_config_test.dart` îl verifică. După prima publicare nu se mai poate schimba.
+  - **Redirect-urile Supabase nu se schimbă:** linkurile din emailuri folosesc schema `forma://auth-callback`, care nu conține id-ul.
+  - **Tu, la crearea aplicațiilor:** în Play Console și în App Store Connect (plus App ID-ul din Apple Developer) id-ul trebuie să fie exact acesta. Linkul spre Google Play pentru `private.store_links` (§11) va fi `https://play.google.com/store/apps/details?id=ro.samipinte.forma`.
 - [x] **Doar iPhone și doar portret, la prima versiune** (hotărârea ta, 25.12.2026). Aplicat la sfârșitul Etapei 10:
   - iOS: `TARGETED_DEVICE_FAMILY = 1` și doar `UIInterfaceOrientationPortrait` în `Info.plist`. Pe iPad, aplicația pentru iPhone rulează în modul de compatibilitate, deci App Store nu cere capturi de iPad;
   - Android: `MainActivity` cu `android:screenOrientation="portrait"`. Pe ecranele mari (tablete, pliabile deschise), Android 16+ ignoră blocarea orientării pentru aplicațiile cu `targetSdk` 36+; acolo aplicația poate apărea și culcată, cu aceeași aranjare îngustă;

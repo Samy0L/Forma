@@ -19,7 +19,7 @@ dependencies:
   # (cu gestul de întoarcere), fiindcă importul din flutter/cupertino.dart e depreciat.
   cupertino_ui: ^1.1.8
   flutter_riverpod: ^3.4.3
-  go_router: ^17.5.0
+  go_router: ^18.2.1
   # Versiunea e fixată de flutter_localizations.
   intl: any
   # Scanarea aparatelor și pozele corpului (cameră frontală/spate, lanternă).
