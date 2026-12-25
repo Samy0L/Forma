@@ -5,6 +5,8 @@ import '../test/app/system_back_test.dart' as system_back;
 import '../test/features/onboarding/onboarding_flow_test.dart' as onboarding;
 import '../test/features/stage4_flow_test.dart' as stage4;
 import '../test/features/stage5_flow_test.dart' as stage5;
+import '../test/features/sync/two_plans_test.dart' as two_plans;
+import '../test/features/today/today_skip_undo_test.dart' as skip_undo;
 
 /// Testele de flux din `test/`, rulate pe telefon sau emulator (Etapa 10B), ca să prindă ce nu se
 /// vede pe mașina de test: codul compilat AOT (profile / release), fonturile din aplicație,
@@ -21,4 +23,6 @@ void main() {
   group('Etapa 4', stage4.main);
   group('Etapa 5', stage5.main);
   group('Înapoi între file', system_back.main);
+  group('Anulează după Sari peste', skip_undo.main);
+  group('Ai două planuri', two_plans.main);
 }
