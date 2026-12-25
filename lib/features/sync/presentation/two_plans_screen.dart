@@ -255,8 +255,12 @@ class _PlanCard extends StatelessWidget {
                 const SizedBox(width: AppSpacing.s10),
                 Expanded(child: Text(where.toUpperCase(), style: AppTypography.eyebrowSmall.withColor(p.text2))),
                 const SizedBox(width: AppSpacing.s8),
+                // Lipit de marginea din dreapta (ca în design); cel mult jumătate din rând.
                 Flexible(
-                  child: Text(saved, textAlign: TextAlign.end, style: label),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Text(saved, textAlign: TextAlign.end, style: label),
+                  ),
                 ),
               ],
             ),
