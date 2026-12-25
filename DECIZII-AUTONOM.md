@@ -2013,6 +2013,23 @@ Am scanat 154 de commit-uri, pe toate ramurile: numele fișierelor comise vreoda
 - **Restul, ca recomandarea:** id-ul aplicației rămâne `ro.numeletau.forma` până îl alegi (înainte de prima încărcare în Play Console); `codemagic.yaml` în pasul cu Codemagic; în descriere rămân ambele variante ale paragrafului despre recunoaștere, iar la lansare se alege după cum e funcția pornită (cu textul de pe ecranul de bun venit); `geolocator` 14.2 așteaptă un `geolocator_linux` nou; `NSMicrophoneUsageDescription` nu se adaugă; `go_router` 18 pe ramura `etapa-11`.
 - **Regula nouă de Git** (după două uniri în care tag-ul și push-ul au pornit deși unirea eșuase): în CLAUDE.md, secțiunea „Git”.
 
+## Etapa 11: go_router 18 (25.12.2026)
+
+Ramura `etapa-11`, din `main` (`v0.10.0`). Nu se unește fără aprobarea ta.
+
+### Decizii 11A: go_router 17.5 → 18.2.1
+
+- **Ce s-a schimbat pentru noi:** 18.0 trece widgeturile pe `material_ui` / `cupertino_ui` (le folosim deja) și cere Flutter 3.44 (avem 3.50). În cod nu a trebuit schimbat nimic: analiza e curată, toate testele trec.
+- **Corecția din 18.1.4** (Înapoi ignorat după ce părăsești o filă care are o rută proprie deschisă) **nu ne atinge acum:** fiecare filă are o singură rută, iar ecranele deschise dintr-o filă (exercițiul, setările din Profil, recordurile) sunt pe navigatorul de la rădăcină și acoperă bara de file. Actualizarea e preventivă, pentru ziua în care o filă va avea rute proprii. Noile teste trec la fel și pe 17.5 (verificat), deci nu se schimbă nimic pentru utilizator.
+- **Testele noi, `test/app/system_back_test.dart`,** pe drumul pe care vine Înapoi din Android (`popRoute`; aplicația nu folosește întoarcerea predictivă):
+  - pe fiecare din cele 5 file, fără ecran deschis, Înapoi lasă aplicația în fundal (`SystemNavigator.pop`, doar numărat în test) și nu schimbă fila;
+  - un ecran deschis dintr-o filă se închide cu Înapoi, iar fila își păstrează starea (ziua aleasă pe Plan);
+  - după schimbarea filei, Înapoi închide ecranul filei noi (Profil › Calendar), iar Plan rămâne cum era;
+  - de pe Azi, după o trecere prin Progres, „Vezi exercițiile” se închide cu Înapoi.
+
+  Sunt incluse și în `integration_test/flows_test.dart`: pe emulator (profile, API 37) toate cele 41 de teste trec, unul e sărit pe telefon (cel cunoscut, `onDevice`).
+- **Rămâne:** Înapoi încercat de mână pe un telefon Android, după unire, și hotărârea ta despre Înapoi de pe o filă alta decât Azi (TODO, „Amânate”).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
