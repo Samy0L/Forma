@@ -53,3 +53,6 @@ app.*.map.json
 
 # Supabase CLI (package.json): instalat local cu npm install, nu intră în git.
 /node_modules/
+
+# Capturile pentru designer, arhivate (se refac din design/png/fara-design/)
+/fara-design.zip
