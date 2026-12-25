@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Forma · iconiță și siglă</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:1080px;height:600px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;padding:56px;display:flex;gap:56px">
+  <div style="width:280px;flex:none;display:flex;flex-direction:column;gap:12px">
+    <svg width="280" height="280" viewBox="0 0 100 100" role="img" aria-label="Iconița aplicației Forma: litera F neagră pe verde lime, cu un punct portocaliu">
+      <rect x="0" y="0" width="100" height="100" rx="22.4" fill="#D6F84A"></rect>
+      <path d="M28 22H72V37H45V45H60V58H45V78H28Z" fill="#141518"></path>
+      <circle cx="69" cy="51.5" r="6" fill="#FF5B3A"></circle>
+    </svg>
+    <span style="font-size:13px;font-weight:600">Iconița aplicației</span>
+    <span style="margin-top:-8px;font-size:12px;line-height:17px;color:#4A4D54">1024 × 1024 pentru magazine. Litera F și punctul „mușchiului lucrat”, aceeași culoare ca în player.</span>
+  </div>
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:32px">
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="height:120px;border-radius:16px;background:{{t.stage}};display:flex;align-items:center;justify-content:center">
+            <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="{{t.aria}}">
+              <rect x="0" y="0" width="100" height="100" rx="{{t.rx}}" fill="{{t.bg}}"></rect>
+              <g transform="{{t.tf}}">
+                <path d="M28 22H72V37H45V45H60V58H45V78H28Z" fill="{{t.fg}}"></path>
+                <circle cx="69" cy="51.5" r="6" fill="{{t.dot}}"></circle>
+              </g>
+            </svg>
+          </div>
+          <span style="font-size:13px;font-weight:600">{{t.name}}</span>
+          <span style="margin-top:-6px;font-size:12px;line-height:17px;color:#4A4D54">{{t.note}}</span>
+        </div>
+      </sc-for>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="height:120px;border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:center;gap:8px;padding-bottom:22px">
+          <sc-for list="{{sizes}}" as="s" hint-placeholder-count="4">
+            <svg width="{{s.px}}" height="{{s.px}}" viewBox="0 0 100 100" aria-hidden="true">
+              <rect x="0" y="0" width="100" height="100" rx="22.4" fill="#D6F84A"></rect>
+              <path d="M28 22H72V37H45V45H60V58H45V78H28Z" fill="#141518"></path>
+              <circle cx="69" cy="51.5" r="6" fill="#FF5B3A"></circle>
+            </svg>
+          </sc-for>
+        </div>
+        <span style="font-size:13px;font-weight:600">Mărimi mici</span>
+        <span style="margin-top:-6px;font-size:12px;line-height:17px;color:#4A4D54">40, 32, 24 și 16 px: notificări, setări și favicon pentru panou.</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+      <div style="height:200px;border-radius:20px;background:#FFFFFF;border:1px solid #DFDBD2;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:16px">
+        <svg width="60" height="60" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="0" y="0" width="100" height="100" rx="22.4" fill="#D6F84A"></rect>
+          <path d="M28 22H72V37H45V45H60V58H45V78H28Z" fill="#141518"></path>
+          <circle cx="69" cy="51.5" r="6" fill="#FF5B3A"></circle>
+        </svg>
+        <span role="img" aria-label="Forma" style="display:flex;align-items:baseline;gap:4px"><span style="font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:56px;line-height:1;letter-spacing:0.01em">FORMA</span><span style="width:11px;height:11px;border-radius:50%;background:#FF5B3A;display:block"></span></span>
+      </div>
+      <div style="height:200px;border-radius:20px;background:#0E0F11;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:16px">
+        <svg width="60" height="60" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="0" y="0" width="100" height="100" rx="22.4" fill="#D6F84A"></rect>
+          <path d="M28 22H72V37H45V45H60V58H45V78H28Z" fill="#141518"></path>
+          <circle cx="69" cy="51.5" r="6" fill="#FF5B3A"></circle>
+        </svg>
+        <span role="img" aria-label="Forma" style="display:flex;align-items:baseline;gap:4px;color:#F3F1EC"><span style="font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:56px;line-height:1;letter-spacing:0.01em">FORMA</span><span style="width:11px;height:11px;border-radius:50%;background:#FF5B3A;display:block"></span></span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const center = 'translate(50 50) scale(0.8) translate(-50 -50)';
+    return {
+      tiles: [
+        { name: 'Varianta închisă', note: 'Pentru materiale de lansare pe fundal deschis.', stage: '#E6E2DA', bg: '#141518', fg: '#D6F84A', dot: '#FF5B3A', rx: '22.4', tf: '', aria: 'Iconița pe fundal închis' },
+        { name: 'Android, adaptivă', note: 'Litera stă în zona sigură; sistemul taie forma.', stage: '#E6E2DA', bg: '#D6F84A', fg: '#141518', dot: '#FF5B3A', rx: '50', tf: center, aria: 'Iconița rotundă pentru Android' },
+        { name: 'Android, monocromă', note: 'O singură culoare, pentru iconițele colorate de sistem.', stage: '#E6E2DA', bg: '#D3D8C4', fg: '#2B3320', dot: '#2B3320', rx: '50', tf: center, aria: 'Iconița monocromă pentru Android' }
+      ],
+      sizes: [{ px: '40' }, { px: '32' }, { px: '24' }, { px: '16' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

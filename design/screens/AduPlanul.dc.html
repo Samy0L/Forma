@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Datele de antrenament</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;padding:56px 20px 34px;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="Profil.dc.html" aria-label="Înapoi la Profil" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+    <span style="font-size:15px;font-weight:600">Datele de antrenament</span>
+  </div>
+
+  <h1 style="margin:22px 0 0;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:34px;line-height:1;text-transform:uppercase">Ai două planuri</h1>
+  <p style="margin:6px 0 0;font-size:15px;line-height:22px;color:#4A4D54">Contul are un plan salvat de pe alt telefon. Alege pe care îl folosești de acum.</p>
+
+  <div role="radiogroup" aria-label="Planul folosit pe acest telefon" style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+    <sc-for list="{{options}}" as="o" hint-placeholder-count="2">
+      <button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="border-radius:18px;border:{{o.border}};background:#FFFFFF;padding:14px;text-align:left;color:#141518;display:flex;flex-direction:column;gap:10px">
+        <span style="display:flex;align-items:center;gap:10px;width:100%">
+          <span style="width:22px;height:22px;border-radius:50%;border:2px solid #141518;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none"><span style="width:10px;height:10px;border-radius:50%;background:{{o.dot}};display:block"></span></span>
+          <span style="flex:1;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">{{o.where}}</span>
+          <span style="font-size:12px;color:#4A4D54">{{o.saved}}</span>
+        </span>
+        <span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:850;font-size:24px;line-height:1;text-transform:uppercase">{{o.plan}}</span><span style="font-size:13px;color:#4A4D54">{{o.meta}}</span></span>
+        <span style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%">
+          <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:22px;line-height:1">{{o.workouts}}</span><span style="font-size:12px;color:#4A4D54">antrenamente</span></span>
+          <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;font-size:22px;line-height:1">{{o.records}}</span><span style="font-size:12px;color:#4A4D54">recorduri</span></span>
+          <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600;line-height:22px">{{o.last}}</span><span style="font-size:12px;color:#4A4D54">ultimul</span></span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:20px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+    <span>Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: {{consequence}}</span>
+  </div>
+
+  <button onClick="{{confirm}}" style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;background:#141518;color:#F3F1EC;border:0;border-radius:14px;font-weight:600;font-size:16px">
+    {{cta}}
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pick: 'cont' };
+  }
+  renderVals() {
+    const pick = this.state.pick;
+    const raw = [
+      { id: 'cont', where: 'Din cont', saved: 'salvat marți, alt telefon', plan: 'Corp întreg A/B', meta: '3 zile pe săptămână · Sală', workouts: '9', records: '3', last: '15 dec.' },
+      { id: 'telefon', where: 'Pe acest telefon', saved: 'creat azi', plan: 'Corp întreg', meta: '3 zile pe săptămână · Acasă', workouts: '0', records: '0', last: '—' }
+    ];
+    const options = raw.map((o) => ({
+      ...o,
+      checked: pick === o.id ? 'true' : 'false',
+      border: pick === o.id ? '2px solid #141518' : '1px solid #DFDBD2',
+      dot: pick === o.id ? '#141518' : 'transparent',
+      pick: () => this.setState({ pick: o.id })
+    }));
+    const fromAccount = pick === 'cont';
+    return {
+      options,
+      cta: fromAccount ? 'Folosește planul din cont' : 'Păstrează planul de pe telefon',
+      consequence: fromAccount
+        ? 'planul creat azi pe acest telefon se înlocuiește.'
+        : 'planul salvat în cont se înlocuiește cu acesta, și pe celălalt telefon.',
+      confirm: () => {}
+    };
+  }
+}
+</script>
+</body>
+</html>

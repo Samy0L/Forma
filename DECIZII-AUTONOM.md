@@ -2036,6 +2036,20 @@ Ramura `etapa-11`, din `main` (`v0.10.0`). Nu se unește fără aprobarea ta.
 - **Redirect-urile din Supabase rămân:** `forma://auth-callback` nu conține id-ul, deci pe forma-dev nu e nimic de schimbat. Schema `forma` rămâne; un link interceptat de altă aplicație cu aceeași schemă n-ar folosi la nimic, pentru că PKCE schimbă codul pe sesiune doar cu cheia de pe telefonul care a cerut linkul.
 - **Pe un telefon de test**, aplicația cu id-ul vechi rămâne instalată separat; se dezinstalează de mână. Datele ei nu trec în aplicația nouă.
 
+## Etapa 12: ajustările din design (25.12.2026)
+
+Ramura `etapa-12`, din `main` (`v0.11.0`). Designul: `design/screens/` (AziSarit, RefaPlanul, AduPlanul, Zile320, TabBarModerator, Identitate, TabBar și Profil actualizate), `design/iconita/` și `design/DESIGN-ajustari.md`. Reguli: migrările doar local; nimic pe forma-dev, în consolă sau în Google Cloud; un commit pe sub-pas, push pe ramură, fără unire în `main`.
+
+**Plan, pe sub-pași:**
+- **12A. Iconița și favicon-ul:** `tool/icons/` (script Deno cu `resvg`, din SVG-urile din `design/iconita/`), `flutter_launcher_icons` ca dependență de dezvoltare (iOS, Android adaptiv + monocrom), favicon-ul panoului (SVG, plus PNG 32 și 16).
+- **12B. Zilele pe 4 coloane sub 360 px** (`DayToggleRow`), cu zonele de 48.
+- **12C. Punctul pentru moderatori** pe tabul Comunitate, cât timp au raportări deschise.
+- **12D. „Anulează” după „Sari peste”** pe Azi, până la miezul nopții.
+- **12E. „Refă planul”** din Profil: foaia de confirmare și fluxul de la Scanare, precompletat.
+- **12F. „Ai două planuri”** din Profil › Datele de antrenament, cu sincronizarea pe trei căi (planul din cont nu mai e înlocuit fără întrebare).
+
+Deciziile fiecărui sub-pas, mai jos, pe măsură ce le iau.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

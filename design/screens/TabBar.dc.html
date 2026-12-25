@@ -28,8 +28,8 @@ button{font-family:inherit;cursor:pointer}
     <span style="width:52px;height:30px;border-radius:999px;background:{{p3}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l6-6 4 4 6-8"></path><path d="M15 8h5v5"></path></svg></span>
     <span style="font-size:11px;font-weight:{{w3}}">Progres</span>
   </a>
-  <a href="Comunitate.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:{{c4}}">
-    <span style="width:52px;height:30px;border-radius:999px;background:{{p4}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12h5"></path></svg></span>
+  <a href="Comunitate.dc.html" aria-label="{{label4}}" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:{{c4}}">
+    <span style="position:relative;width:52px;height:30px;border-radius:999px;background:{{p4}};display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path><path d="M8 9h8M8 12h5"></path></svg><sc-if value="{{badge}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position:absolute;top:1px;right:9px;width:10px;height:10px;border-radius:50%;background:#FF5B3A;border:2px solid {{ring4}};box-sizing:content-box;display:block"></span></sc-if></span>
     <span style="font-size:11px;font-weight:{{w4}}">Comunitate</span>
   </a>
   <a href="Profil.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:3px;color:{{c5}}">
@@ -38,7 +38,7 @@ button{font-family:inherit;cursor:pointer}
   </a>
 </nav>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["azi","plan","progres","comunitate","profil"],"default":"azi"},"$preview":{"width":390,"height":84}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["azi","plan","progres","comunitate","profil"],"default":"azi"},"badge":{"editor":"enum","options":["off","on"],"default":"off"},"$preview":{"width":390,"height":84}}'>
 class Component extends DCLogic {
   renderVals() {
     const a = this.props.active ?? 'azi';
@@ -50,6 +50,10 @@ class Component extends DCLogic {
       out['p' + (i + 1)] = on ? '#D6F84A' : 'transparent';
       out['w' + (i + 1)] = on ? '700' : '500';
     });
+    // Punct pentru moderatori: raportări noi de verificat în grupurile lor.
+    out.badge = (this.props.badge ?? 'off') === 'on';
+    out.ring4 = a === 'comunitate' ? '#D6F84A' : '#F3F1EC';
+    out.label4 = out.badge ? 'Comunitate, raportări noi de verificat' : 'Comunitate';
     return out;
   }
 }
