@@ -10,8 +10,9 @@ abstract final class NotificationTargets {
 
 /// Inițializarea comună a `flutter_local_notifications` (reminderul pozelor, pauza dintre serii).
 abstract final class LocalNotificationsSetup {
-  /// Iconița din bara de stare (`res/drawable/ic_stat_reminder.xml`, clopoțelul din Comparator).
-  static const String androidIcon = 'ic_stat_reminder';
+  /// Iconița din bara de stare (`res/drawable-*/ic_stat_forma.png`): silueta Forma, albă pe transparent,
+  /// din `design/iconita/android-monochrome.svg` (`npm run icons`).
+  static const String androidIcon = 'ic_stat_forma';
 
   static final Expando<Future<bool?>> _ready = Expando();
 

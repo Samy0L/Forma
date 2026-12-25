@@ -11,7 +11,9 @@
 // Scrie:
 // - design/iconita/png/: sursele pentru flutter_launcher_icons (iOS 1024 opac, Android adaptiv,
 //   monocrom și iconița veche, rotunjită, pentru Android 7);
-// - web/: favicon-ul panoului (SVG, plus PNG 32 și 16) și iconițele din manifest (192, 512, maskable).
+// - web/: favicon-ul panoului (SVG, plus PNG 32 și 16) și iconițele din manifest (192, 512, maskable);
+// - android/app/src/main/res/drawable-*/ic_stat_forma.png: iconița din bara de stare a notificărilor
+//   (Etapa 12J), silueta din `android-monochrome.svg`, albă pe transparent, 24 dp în 5 densități.
 //
 // `resvg` (WebAssembly, fără binare native) desenează SVG-ul exact; e doar o unealtă de dezvoltare
 // și nu intră în aplicație.
@@ -40,6 +42,26 @@ const rounded = source("favicon.svg");
 // Pentru „maskable” (manifestul web): fundalul lime pe toată suprafața, litera din zona sigură a
 // iconiței adaptive Android (aceeași geometrie, pe 108).
 const maskable = foreground.replace(/(<svg[^>]*>)/, '$1<rect width="108" height="108" fill="#D6F84A"/>');
+
+// Iconița notificărilor: aceeași siluetă, fără zona sigură a iconiței adaptive (litera ar fi ieșit de
+// ~10 dp din 24). Pânza se decupează pe conturul literei, cu marginea de 2 dp din ghidul Android
+// (zona vie 20 × 20 dp), centrată; Android folosește doar transparența, deci silueta e albă.
+function notificationIcon(svg: string): string {
+  const shapes = svg.match(/<g[^>]*>([\s\S]*)<\/g>/)![1].replaceAll(/fill="#[0-9A-Fa-f]{6}"/g, 'fill="#FFFFFF"');
+  // Conturul literei, în coordonatele interioare (0–100): bara F (28–72 × 22–78) și punctul (69, 51.5, r 6).
+  const [left, top, right, bottom] = [28, 22, 75, 78];
+  const side = Math.max(right - left, bottom - top) * 24 / 20;
+  const x = (left + right) / 2 - side / 2;
+  const y = (top + bottom) / 2 - side / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="${x} ${y} ${side} ${side}">${shapes}</svg>`;
+}
+
+const statusBar = notificationIcon(monochrome);
+const densities: Record<string, number> = { mdpi: 24, hdpi: 36, xhdpi: 48, xxhdpi: 72, xxxhdpi: 96 };
+for (const [density, size] of Object.entries(densities)) {
+  Deno.mkdirSync(`android/app/src/main/res/drawable-${density}`, { recursive: true });
+  write(`android/app/src/main/res/drawable-${density}/ic_stat_forma.png`, png(statusBar, size));
+}
 
 Deno.mkdirSync("design/iconita/png", { recursive: true });
 write("design/iconita/png/iconita-1024.png", png(store, 1024));

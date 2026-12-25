@@ -2,4 +2,4 @@
 <!-- Iconița notificării e cerută după nume (din Dart), deci micșorarea resurselor din build-ul
      de release n-o vede folosită: o păstrăm explicit. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_reminder" />
+    tools:keep="@drawable/ic_stat_forma" />

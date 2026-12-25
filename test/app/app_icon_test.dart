@@ -71,6 +71,43 @@ void main() {
     expect(colored, {(0, 0, 0)}, reason: 'monocromă: o singură culoare, sistemul o colorează');
   });
 
+  test('Android: iconița din notificări e silueta Forma, albă pe transparent, 24 dp în 5 densități', () {
+    const densities = {'mdpi': 24, 'hdpi': 36, 'xhdpi': 48, 'xxhdpi': 72, 'xxxhdpi': 96};
+    for (final MapEntry(key: density, value: size) in densities.entries) {
+      final file = 'android/app/src/main/res/drawable-$density/ic_stat_forma.png';
+      final icon = png(file);
+      expect((icon.width, icon.height), (size, size), reason: file);
+      expect(icon.getPixel(0, 0).a, 0, reason: '$file: colțul e transparent');
+      // Android folosește doar transparența: tot ce se vede e alb.
+      final colors = {
+        for (final pixel in icon)
+          if (pixel.a > 0) (pixel.r, pixel.g, pixel.b),
+      };
+      expect(colors, {(255, 255, 255)}, reason: file);
+      // Litera umple zona vie (20 din 24 dp), cu marginea de 2 dp: nu e micșorată ca în iconița adaptivă.
+      var (top, bottom, left, right) = (size, -1, size, -1);
+      for (final pixel in icon) {
+        if (pixel.a < 128) continue;
+        if (pixel.y < top) top = pixel.y;
+        if (pixel.y > bottom) bottom = pixel.y;
+        if (pixel.x < left) left = pixel.x;
+        if (pixel.x > right) right = pixel.x;
+      }
+      final unit = size / 24;
+      expect((bottom - top + 1) / unit, closeTo(20, 1), reason: '$file: înălțimea literei');
+      expect(top / unit, closeTo(2, 0.75), reason: '$file: marginea de sus');
+      expect((size - 1 - right) / unit, greaterThanOrEqualTo(2.5), reason: '$file: litera e mai îngustă decât înaltă');
+      expect(left / unit, closeTo((size - 1 - right) / unit, 1), reason: '$file: centrată');
+    }
+    // Clopoțelul vechi nu mai e; aplicația cere iconița după nume, iar build-ul de release o păstrează.
+    expect(File('android/app/src/main/res/drawable/ic_stat_reminder.xml').existsSync(), isFalse);
+    expect(File('android/app/src/main/res/raw/keep.xml').readAsStringSync(), contains('@drawable/ic_stat_forma'));
+    expect(
+      File('lib/core/device/local_notifications.dart').readAsStringSync(),
+      contains("androidIcon = 'ic_stat_forma'"),
+    );
+  });
+
   test('panoul web: favicon SVG, plus PNG 32 și 16, legate din index.html', () {
     final index = File('web/index.html').readAsStringSync();
     expect(index, contains('<link rel="icon" type="image/svg+xml" href="favicon.svg"/>'));

@@ -4,7 +4,7 @@
   "scripts": {
     "test:functions": "deno test --no-prompt --node-modules-dir=none --allow-read=supabase/functions supabase/functions",
     "lint:functions": "deno lint supabase/functions && deno fmt --check --line-width=120 supabase/functions",
-    "icons": "deno run --node-modules-dir=none --no-lock --allow-read --allow-write=design/iconita/png,web tool/icons/render.ts"
+    "icons": "deno run --node-modules-dir=none --no-lock --allow-read --allow-write=design/iconita/png,web,android/app/src/main/res tool/icons/render.ts"
   },
   "devDependencies": {
     "deno": "2.9.10",

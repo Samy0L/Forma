@@ -2142,6 +2142,12 @@ Tot pe `etapa-12`. Hotărârile: sincronizarea nouă rămâne; banner pe Azi pen
 - **Pe iPhone** nu se schimbă nimic: nu există butonul.
 - **Antrenamentul deschis și rezumatul** au mai departe `PopScope`-ul lor: sunt rute de deasupra filelor, deci ascultătorul nu le atinge.
 
+### Decizii 12J: iconița din notificări
+
+- **Silueta din `android-monochrome.svg`**, albă pe transparent, generată de `npm run icons` (`tool/icons/render.ts`) ca PNG în cele 5 densități (24 dp: 24, 36, 48, 72 și 96 px), `res/drawable-*/ic_stat_forma.png`. Înlocuiește clopoțelul (`ic_stat_reminder.xml`, șters) la toate notificările: reminderul pentru poze și pauza dintre serii.
+- **Decupată pe contur:** în SVG litera stă în zona sigură a iconiței adaptive (~42 % din înălțime), deci în bara de stare ar fi ieșit de ~10 dp. Scriptul ia aceleași forme (bara F și punctul), fără transformarea de micșorare, pe o pânză cu marginea de 2 dp din ghidul Android: litera are 20 dp înălțime, centrată.
+- **Numele nou** e trecut și în `res/raw/keep.xml`, ca build-ul de release să nu scoată iconița (aplicația o cere după nume, din Dart).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
