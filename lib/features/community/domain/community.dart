@@ -61,6 +61,7 @@ class CommunityZone {
     required this.id,
     required this.city,
     this.district,
+    this.county,
     required this.members,
     required this.groups,
   });
@@ -73,6 +74,9 @@ class CommunityZone {
   /// Sectorul, doar în București („Sectorul 3”).
   final String? district;
 
+  /// Județul („Cluj”), pentru rândul de sub comutator și pentru Comunitățile tale.
+  final String? county;
+
   final int members;
 
   /// În ordinea [GroupKind]: primul e grupul zonei. Gol dacă zona nu are încă grupuri.
@@ -80,6 +84,177 @@ class CommunityZone {
 
   /// Numele scurt al zonei, pentru grupul ei: „Cluj-Napoca”, „Sectorul 3”.
   String get name => district ?? city;
+
+  @override
+  bool operator ==(Object other) =>
+      other is CommunityZone &&
+      other.id == id &&
+      other.city == city &&
+      other.district == district &&
+      other.county == county &&
+      other.members == members &&
+      listEquals(other.groups, groups);
+
+  @override
+  int get hashCode => Object.hash(id, city, district, county, members, Object.hashAll(groups));
+}
+
+/// O comunitate a contului: zona și dacă e „Acasă” (zona localității contului).
+@immutable
+class CommunityMembership {
+  const CommunityMembership({required this.zone, required this.home, this.joinedAt});
+
+  final CommunityZone zone;
+
+  /// „Acasă”: zona localității contului. Cealaltă e „Unde studiezi sau lucrezi”.
+  final bool home;
+
+  /// De când e omul în ea („din 25 dec.”).
+  final DateTime? joinedAt;
+
+  @override
+  bool operator ==(Object other) =>
+      other is CommunityMembership && other.zone == zone && other.home == home && other.joinedAt == joinedAt;
+
+  @override
+  int get hashCode => Object.hash(zone, home, joinedAt);
+}
+
+/// Comunitățile tale (`my_communities`): cel mult două, întâi „Acasă”; zona contului (și dacă omul a
+/// ieșit din ea) și datele regulii de 30 de zile. Comunitățile le vede doar omul însuși.
+@immutable
+class MyCommunities {
+  const MyCommunities({
+    required this.communities,
+    required this.home,
+    required this.homeSiruta,
+    this.startedAt,
+    this.changedAt,
+  });
+
+  /// Întâi „Acasă”, apoi în ordinea intrării. Poate fi goală (a ieșit din toate).
+  final List<CommunityMembership> communities;
+
+  /// Zona localității contului, chiar dacă omul a ieșit din ea (pentru „Intră din nou”).
+  final CommunityZone home;
+
+  /// Codul SIRUTA al localității contului (intrarea din nou în „Acasă”).
+  final int homeSiruta;
+
+  /// Prima intrare în Comunitate (începutul perioadei libere); `null` înainte de ea.
+  final DateTime? startedAt;
+
+  /// Ultima schimbare care contează la regula de 30 de zile (doar data ei, nu ce s-a schimbat).
+  final DateTime? changedAt;
+
+  bool get started => startedAt != null;
+
+  /// E în comunitatea „Acasă”.
+  bool get inHome => communities.any((c) => c.home);
+
+  /// Mai are loc pentru o comunitate.
+  bool get hasRoom => communities.length < 2;
+
+  /// Comunitatea „Unde studiezi sau lucrezi”, dacă există.
+  CommunityMembership? get second {
+    for (final c in communities) {
+      if (!c.home) return c;
+    }
+    return null;
+  }
+
+  /// Zona de pe tab: [selected] (comunitatea aleasă ultima dată) dacă omul e încă în ea, altfel prima
+  /// („Acasă”). Înainte de prima intrare, zona contului. `null` fără nicio comunitate.
+  CommunityZone? shown(String? selected) {
+    if (communities.isEmpty) return started ? null : home;
+    return (selected == null ? null : find(selected))?.zone ?? communities.first.zone;
+  }
+
+  CommunityMembership? find(String areaId) {
+    for (final c in communities) {
+      if (c.zone.id == areaId) return c;
+    }
+    return null;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is MyCommunities &&
+      listEquals(other.communities, communities) &&
+      other.home == home &&
+      other.homeSiruta == homeSiruta &&
+      other.startedAt == startedAt &&
+      other.changedAt == changedAt;
+
+  @override
+  int get hashCode => Object.hash(Object.hashAll(communities), home, homeSiruta, startedAt, changedAt);
+}
+
+/// Un rezultat din căutarea pentru „A doua comunitate”: localitatea găsită și zona ei.
+@immutable
+class CommunityAreaResult {
+  const CommunityAreaResult({
+    required this.siruta,
+    required this.locality,
+    required this.areaId,
+    required this.areaName,
+    required this.county,
+    required this.groups,
+    required this.members,
+  });
+
+  /// Codul localității găsite: doar el pleacă la server la intrare.
+  final int siruta;
+  final String locality;
+  final String areaId;
+
+  /// Numele comunității („Florești”, „Sectorul 3”).
+  final String areaName;
+  final String county;
+  final int groups;
+  final int members;
+
+  bool get hasGroups => groups > 0;
+
+  @override
+  bool operator ==(Object other) => other is CommunityAreaResult && other.siruta == siruta && other.areaId == areaId;
+
+  @override
+  int get hashCode => Object.hash(siruta, areaId);
+}
+
+/// De ce n-a mers o intrare sau o ieșire.
+enum CommunityChangeFailure {
+  /// Nu au trecut 30 de zile de la ultima schimbare ([CommunityChangeException.until]).
+  tooSoon,
+
+  /// Are deja două comunități.
+  limitReached,
+
+  /// E deja în comunitatea aceea.
+  alreadyMember,
+
+  /// Zona n-are încă grupuri: se cere grupul.
+  withoutGroups,
+
+  /// Contul e suspendat în Comunitate.
+  suspended,
+
+  /// Fără internet sau serverul nu răspunde.
+  network,
+
+  /// Altă eroare a serverului.
+  rejected,
+}
+
+class CommunityChangeException implements Exception {
+  const CommunityChangeException(this.failure, [this.until]);
+
+  final CommunityChangeFailure failure;
+  final DateTime? until;
+
+  @override
+  String toString() => 'CommunityChangeException(${failure.name})';
 }
 
 /// Un element din chat: mesaj text sau card de activitate.

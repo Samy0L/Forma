@@ -9,21 +9,22 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/account_repository.dart';
 import '../domain/account_models.dart';
-import '../domain/account_rules.dart';
+import '../../community/domain/community_change_rule.dart';
 import 'account_providers.dart';
 import 'account_widgets.dart';
 import 'locality_search_sheet.dart';
 
-/// Profil › Localitate și Comunitate › „Schimbă localitatea”: întâi limita de 30 de zile (cu data
-/// de la care se poate schimba din nou), apoi căutarea și salvarea în profil. Serverul verifică
-/// oricum limita; dacă o refuză, apare tot data. `true` dacă localitatea s-a schimbat.
+/// Profil › Localitate și Comunitate › „Schimbă localitatea”: întâi regula comunităților (30 de zile,
+/// cu perioada liberă de 7 zile; data de la care se poate schimba din nou), apoi căutarea și salvarea în
+/// profil. Serverul verifică oricum regula (și lasă liberă o localitate din aceeași zonă); dacă o
+/// refuză, apare tot data. `true` dacă localitatea s-a schimbat.
 Future<bool> changeProfileLocality(BuildContext context, WidgetRef ref) async {
   final repository = ref.read(accountRepositoryProvider);
   final profile = ref.read(accountProfileProvider).value;
   if (repository == null || profile == null) return false;
-  final locked = LocalityChangeRule.lockedUntil(
-    createdAt: profile.memberSince,
-    changedAt: profile.localityChangedAt,
+  final locked = CommunityChangeRule.nextChangeAt(
+    startedAt: profile.communityStartedAt,
+    changedAt: profile.communityChangedAt,
     now: ref.read(clockProvider)(),
   );
   if (locked != null) {

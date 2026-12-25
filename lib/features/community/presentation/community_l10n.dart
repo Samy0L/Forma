@@ -56,3 +56,11 @@ List<String> communityRules(AppLocalizations l10n) => [
   l10n.communityRuleHealth,
   l10n.communityRuleReport,
 ];
+
+/// „Cluj · 128 membri · zonă aproximativă” (sub comutator, cu două comunități).
+String zoneMeta(AppLocalizations l10n, CommunityZone zone) {
+  final county = zone.county;
+  return county == null || county.isEmpty
+      ? l10n.communityZoneMetaNoCounty(zone.members)
+      : l10n.communityZoneMeta(county, zone.members);
+}

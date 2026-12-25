@@ -132,10 +132,12 @@ void main() {
 
   test('fără server, comunitatea vine din datele de test, indiferent de „Intră în grup”', () async {
     final c = start();
-    expect(await c.read(communityZoneProvider.future), CommunityTestData.zone);
+    await c.read(myCommunitiesProvider.future);
+    expect(c.read(communityZoneProvider).value, CommunityTestData.zone);
     await c.read(communitySettingsProvider.notifier).join();
     expect(c.read(communitySettingsProvider).joined, isTrue);
-    expect(await c.read(communityZoneProvider.future), CommunityTestData.zone);
+    await c.read(myCommunitiesProvider.future);
+    expect(c.read(communityZoneProvider).value, CommunityTestData.zone);
   });
 
   test('o scriere eșuată nu anulează schimbarea', () async {

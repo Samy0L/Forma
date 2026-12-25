@@ -6647,4 +6647,256 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminVersionSaved => 'Saved.';
+
+  @override
+  String get communityHomeRole => 'Home';
+
+  @override
+  String get communitySecondRole => 'Study or work';
+
+  @override
+  String get communitySwitcherLabel => 'Your communities';
+
+  @override
+  String communityZoneMeta(String county, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$county · $_temp0 · approximate area';
+  }
+
+  @override
+  String communityZoneMetaNoCounty(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count members',
+      one: '1 member',
+    );
+    return '$_temp0 · approximate area';
+  }
+
+  @override
+  String communityGroupsOf(String name) {
+    return 'Groups in $name';
+  }
+
+  @override
+  String get communityInfoTwo => 'Your communities and group details';
+
+  @override
+  String communityCountOfTwo(int count) {
+    return '$count of 2';
+  }
+
+  @override
+  String get communitiesTitle => 'Your communities';
+
+  @override
+  String get communitiesLead =>
+      'You can be in up to two towns. Other members can\'t see which other community you\'re in.';
+
+  @override
+  String get communitiesBack => 'Back to Community';
+
+  @override
+  String get communitiesHomeLabel => 'Home · your account\'s town';
+
+  @override
+  String get communitiesSecondLabel => 'Where you study or work';
+
+  @override
+  String communitiesGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups',
+      one: '1 group',
+      zero: 'no group yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communitiesSince(String date) {
+    return 'since $date';
+  }
+
+  @override
+  String get communitiesLeave => 'Leave';
+
+  @override
+  String communitiesLeaveName(String name) {
+    return 'Leave $name';
+  }
+
+  @override
+  String get communitiesAdd => 'Add a second community';
+
+  @override
+  String get communitiesAddLead => 'For the town where you study or work.';
+
+  @override
+  String communitiesRejoin(String name) {
+    return 'Rejoin $name';
+  }
+
+  @override
+  String get communitiesRejoinLead => 'The community of your account\'s town.';
+
+  @override
+  String communitiesWaitingTitle(String date) {
+    return 'Second community from $date';
+  }
+
+  @override
+  String communitiesWaitingLeft(String name, String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days to go.',
+      one: '1 day to go.',
+    );
+    return 'You left $name on $date. $_temp0';
+  }
+
+  @override
+  String communitiesWaitingChanged(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days to go.',
+      one: '1 day to go.',
+    );
+    return 'Last change: $date. $_temp0';
+  }
+
+  @override
+  String communitiesWaitingProgress(int percent) {
+    return '$percent percent of the 30 days have passed';
+  }
+
+  @override
+  String get communitiesHow => 'How it works';
+
+  @override
+  String get communitiesRule1 => 'Leave a community anytime, with no waiting.';
+
+  @override
+  String get communitiesRule2 =>
+      'In your first 7 days you can change freely. After that, you can join a new community at most once every 30 days.';
+
+  @override
+  String get communitiesRule3 =>
+      'The 30-day rule also applies when you change your account\'s town.';
+
+  @override
+  String get communitiesRule4 => 'A suspension applies in both communities.';
+
+  @override
+  String communitiesLeaveTitle(String name) {
+    return 'Leave $name?';
+  }
+
+  @override
+  String communitiesLeaveNext(String date) {
+    return 'You\'ll be able to join a new community from $date.';
+  }
+
+  @override
+  String get communitiesLeaveFree =>
+      'You\'re in your first 7 days: you can join another one anytime.';
+
+  @override
+  String get communitiesNoneLead =>
+      'You\'re not in any community right now. You can join again from Your communities.';
+
+  @override
+  String communityChangeTooSoon(String date) {
+    return 'You can join a new community from $date.';
+  }
+
+  @override
+  String get communityChangeLimit =>
+      'You\'re already in two communities. Leave one to join another.';
+
+  @override
+  String get communityChangeAlready => 'You\'re already in this community.';
+
+  @override
+  String get communityChangeNoGroups =>
+      'This community has no groups yet. Request the group first.';
+
+  @override
+  String get communityChangeSuspended =>
+      'Your account is suspended in Community.';
+
+  @override
+  String get communityChangeNetwork => 'No internet. Try again.';
+
+  @override
+  String get communityChangeRejected => 'That didn\'t work. Try again.';
+
+  @override
+  String get secondTitle => 'Second community';
+
+  @override
+  String get secondLead =>
+      'For the town where you study or work. Pick it from the list; we don\'t use your phone\'s location.';
+
+  @override
+  String get secondBack => 'Back to Your communities';
+
+  @override
+  String get secondField => 'Town';
+
+  @override
+  String get secondPlaceholder => 'e.g. Cluj-Napoca, Iași, Timișoara';
+
+  @override
+  String get secondResults => 'Results';
+
+  @override
+  String secondResultMeta(String county, String groups, String members) {
+    return '$county County · $groups · $members';
+  }
+
+  @override
+  String secondResultNoGroup(String county) {
+    return '$county County · no group yet, you can request one';
+  }
+
+  @override
+  String get secondNoResults => 'No town found.';
+
+  @override
+  String secondNoticeFree(String date) {
+    return 'You\'re in your first 7 days: until $date you can change freely. After that, one change every 30 days.';
+  }
+
+  @override
+  String secondNoticeNormal(String date) {
+    return 'Once you join, you can pick your next new community from $date. You can leave anytime.';
+  }
+
+  @override
+  String secondNoticeLocked(String date) {
+    return 'You can join a new community from $date. You can leave anytime.';
+  }
+
+  @override
+  String secondJoin(String name) {
+    return 'Join the $name community';
+  }
+
+  @override
+  String secondRequest(String name) {
+    return 'Request a group for $name';
+  }
+
+  @override
+  String get secondRequestBack => 'Back to Second community';
 }

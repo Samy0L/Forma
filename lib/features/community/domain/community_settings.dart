@@ -90,6 +90,22 @@ class BlockedMember {
   int get hashCode => Object.hash(id, name);
 }
 
+/// Ultima ieșire dintr-o comunitate, ținută doar pe telefon (serverul ține doar data ultimei schimbări):
+/// cardul „A doua comunitate, de pe …” spune din ce comunitate a ieșit omul.
+@immutable
+class LeftCommunity {
+  const LeftCommunity({required this.name, required this.at});
+
+  final String name;
+  final DateTime at;
+
+  @override
+  bool operator ==(Object other) => other is LeftCommunity && other.name == name && other.at == at;
+
+  @override
+  int get hashCode => Object.hash(name, at);
+}
+
 /// Regulile grupului: se acceptă înainte de primul mesaj. Dacă se schimbă, [version] crește
 /// și utilizatorul le acceptă din nou.
 abstract final class CommunityRules {
@@ -126,6 +142,8 @@ class CommunitySettings {
     this.resetNotice = false,
     this.lastSeen,
     this.dismissedAnnouncements = const [],
+    this.selectedArea,
+    this.lastLeft,
   });
 
   static const CommunitySettings initial = CommunitySettings();
@@ -159,6 +177,18 @@ class CommunitySettings {
   final List<String> dismissedAnnouncements;
 
   static const int maxDismissedAnnouncements = 50;
+
+  /// Zona comunității deschise ultima dată pe tab (cu două comunități); `null` = prima din listă.
+  final String? selectedArea;
+
+  /// Ultima ieșire dintr-o comunitate, făcută pe acest telefon.
+  final LeftCommunity? lastLeft;
+
+  /// Comutatorul de pe Comunitate: [areaId] rămâne deschisă și data viitoare.
+  CommunitySettings selectArea(String areaId) => _copy(selectedArea: areaId);
+
+  /// „Ieși” din Comunitățile tale.
+  CommunitySettings left(String name, DateTime at) => _copy(lastLeft: LeftCommunity(name: name, at: at.toUtc()));
 
   /// „×” pe anunț: nu mai apare pe acest telefon.
   CommunitySettings dismissAnnouncement(String id) {
@@ -238,6 +268,8 @@ class CommunitySettings {
     bool? resetNotice,
     DateTime? lastSeen,
     List<String>? dismissedAnnouncements,
+    String? selectedArea,
+    LeftCommunity? lastLeft,
   }) => CommunitySettings(
     age: age ?? this.age,
     joined: joined ?? this.joined,
@@ -248,6 +280,8 @@ class CommunitySettings {
     resetNotice: resetNotice ?? this.resetNotice,
     lastSeen: lastSeen ?? this.lastSeen,
     dismissedAnnouncements: dismissedAnnouncements ?? this.dismissedAnnouncements,
+    selectedArea: selectedArea ?? this.selectedArea,
+    lastLeft: lastLeft ?? this.lastLeft,
   );
 
   @override
@@ -261,7 +295,9 @@ class CommunitySettings {
       other.ageCorrected == ageCorrected &&
       other.resetNotice == resetNotice &&
       other.lastSeen == lastSeen &&
-      listEquals(other.dismissedAnnouncements, dismissedAnnouncements);
+      listEquals(other.dismissedAnnouncements, dismissedAnnouncements) &&
+      other.selectedArea == selectedArea &&
+      other.lastLeft == lastLeft;
 
   @override
   int get hashCode => Object.hash(
@@ -274,6 +310,8 @@ class CommunitySettings {
     resetNotice,
     lastSeen,
     Object.hashAll(dismissedAnnouncements),
+    selectedArea,
+    lastLeft,
   );
 }
 

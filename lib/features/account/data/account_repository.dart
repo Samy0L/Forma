@@ -206,7 +206,7 @@ class SupabaseAccountRepository implements AccountRepository {
         .from('profiles')
         .select(
           'first_name, last_name, phone, avatar, created_at, age_group, age_group_set_at, age_corrected, '
-          'locality_changed_at, '
+          'community_started_at, community_changed_at, '
           'locality:localities(siruta, name, uat:uats(name, kind, county:counties(name)))',
         )
         .eq('id', _userId)
@@ -226,7 +226,8 @@ class SupabaseAccountRepository implements AccountRepository {
         DateTime.now(),
       ),
       ageCorrected: row['age_corrected'] as bool? ?? false,
-      localityChangedAt: _time(row['locality_changed_at'])?.toLocal(),
+      communityStartedAt: _time(row['community_started_at'])?.toLocal(),
+      communityChangedAt: _time(row['community_changed_at'])?.toLocal(),
       locality: Locality(
         siruta: locality['siruta'] as int,
         name: locality['name'] as String,

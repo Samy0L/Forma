@@ -2266,6 +2266,16 @@ Ramura `etapa-14`, din `main` (`v0.13.0`). Sursa: `design/DESIGN-doua-comunitati
 - **Butonul ⓘ** deschide foaia de până acum („Despre grup”), cu un rând nou, primul, „Comunitățile tale”. Designul spune că ⓘ deschide direct Comunitățile tale, dar foaia ține regulile, persoanele blocate și moderarea, care n-au alt drum. Eticheta lui ⓘ devine „Comunitățile tale și detaliile grupului”, ca în design. De confirmat cu designerul.
 - **Fără nicio comunitate** (a ieșit din toate): pe tab, titlul, o explicație scurtă și butonul „Comunitățile tale”. În Comunitățile tale, locul gol al comunității „Acasă” are un card punctat „Intră din nou în …”, ca „Adaugă a doua comunitate”. Nu sunt în design; de confirmat.
 
+### Decizii 14A–14B: ce s-a schimbat față de plan
+
+- **Fără `enter_community()`.** Prima intrare în Comunitate e momentul în care contul primește prima dată categoria de vârstă 16+ (triggerul din `profiles` scrie atunci `community_started_at`). Comunitatea „Acasă” se creează la crearea profilului (trigger nou), deci și conturile create de versiunile vechi ale aplicației o au, fără niciun apel nou. Motivul: o funcție în plus pe care versiunile vechi n-o cheamă ar fi lăsat conturi fără comunitate.
+- **Conturile existente:** `community_started_at` = data la care au primit categoria 16+ (`age_group_set_at`), nu data contului; `community_changed_at` = vechea `locality_changed_at`, care apoi se golește. Coloana rămâne (versiunile vechi o cer), fără să mai fie folosită sau exportată.
+- **Data ultimei schimbări se scrie doar în afara perioadei libere** (intrare, ieșire, mutarea localității contului într-o altă zonă). O localitate nouă în aceeași zonă nu e o schimbare de comunitate și e liberă oricând.
+- **`my_community()` își păstrează forma** (zona, membrii, grupurile), ca versiunile vechi să meargă; primește zona ca parametru opțional. Fără parametru dă zona „Acasă”.
+- **Verificarea din aplicație la schimbarea localității** folosește aceeași regulă de 30 de zile și blochează și o localitate din aceeași zonă (serverul o permite). E varianta mai prudentă pe telefon: aplicația nu știe zona localității înainte de a o trimite.
+- **Ultima comunitate deschisă și ultima ieșire** („Ai ieșit din Cluj-Napoca pe 25 dec.”) se țin pe telefon, în setările Comunității (schema 7). Serverul ține doar data, ca în regula 9. Dacă ieșirea ținută pe telefon nu e chiar ultima schimbare (alt telefon, schimbarea localității), cardul de așteptare scrie „Ultima schimbare: …”.
+- **Răspunsul la o cerere de grup pentru altă localitate** apare în aceeași foaie de pe tab, după cel pentru localitatea contului. Serverul le marchează văzute împreună, deci aplicația le arată pe amândouă înainte să le marcheze.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

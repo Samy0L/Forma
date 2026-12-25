@@ -249,7 +249,8 @@ class AccountProfile {
     required this.memberSince,
     this.ageGroup,
     this.ageCorrected = false,
-    this.localityChangedAt,
+    this.communityStartedAt,
+    this.communityChangedAt,
   });
 
   final String firstName;
@@ -268,8 +269,12 @@ class AccountProfile {
   /// A folosit corectura unică de la „sub 16” în sus.
   final bool ageCorrected;
 
-  /// Ultima schimbare a localității (`null`: niciodată schimbată după crearea contului).
-  final DateTime? localityChangedAt;
+  /// Prima intrare în Comunitate (începutul celor 7 zile libere); `null` înainte de ea.
+  final DateTime? communityStartedAt;
+
+  /// Ultima schimbare care contează la regula de 30 de zile: intrare sau ieșire dintr-o comunitate ori
+  /// schimbarea localității într-o altă zonă (`null`: niciuna).
+  final DateTime? communityChangedAt;
 
   AccountProfile copyWith({String? avatar, Locality? locality}) => AccountProfile(
     firstName: firstName,
@@ -281,7 +286,8 @@ class AccountProfile {
     memberSince: memberSince,
     ageGroup: ageGroup,
     ageCorrected: ageCorrected,
-    localityChangedAt: localityChangedAt,
+    communityStartedAt: communityStartedAt,
+    communityChangedAt: communityChangedAt,
   );
 }
 

@@ -235,6 +235,16 @@ abstract final class AppIcons {
     IconPath('M12 4v16'),
   ], strokeWidth: 1.9);
 
+  // ── Comunitățile tale (ComunitatileTale.dc.html, ADouaComunitate.dc.html) ─────
+  /// „Acasă · localitatea contului”.
+  static const communityHome = AppIconData([IconPath('M4 11l8-7 8 7v9H4z'), IconPath('M10 20v-5h4v5')]);
+
+  /// „Unde studiezi sau lucrezi”.
+  static const studyCap = AppIconData([IconPath('M3 9l9-5 9 5-9 5z'), IconPath('M7 11.5V16c3 2 7 2 10 0v-4.5')]);
+
+  /// Cardul de așteptare și nota cu data următoarei schimbări.
+  static const waitClock = AppIconData([IconCircle(12, 13, 8), IconPath('M12 9v4l3 2M9 2h6')]);
+
   // ── Tab bar (stroke 1.9) ───────────────────────────────────────────────────
   static const home = AppIconData([
     IconPath('M4 11l8-7 8 7v9H4z'),

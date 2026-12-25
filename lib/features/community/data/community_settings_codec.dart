@@ -14,7 +14,9 @@ abstract final class CommunitySettingsCodec {
   ///    doar `joined`. Ecranul „Grupul localității tale” apare o dată și celor care aveau o zonă.
   /// 5: + ora celui mai nou mesaj văzut (`lastSeen`, opțională), pentru punctul de pe tab.
   /// 6: + anunțurile închise (`dismissedAnnouncements`, opțională).
-  static const int schemaVersion = 6;
+  /// 7: + comunitatea deschisă ultima dată (`selectedArea`) și ultima ieșire (`lastLeft`: nume și dată),
+  ///    ambele opționale (Etapa 14, două comunități).
+  static const int schemaVersion = 7;
 
   static final Map<int, JsonMigration> migrations = {
     1: (data) => {...data, 'ageCorrected': false, 'resetNotice': false},
@@ -28,6 +30,8 @@ abstract final class CommunitySettingsCodec {
     4: (data) => data,
     // `dismissedAnnouncements` lipsește până la primul anunț închis.
     5: (data) => data,
+    // `selectedArea` și `lastLeft` lipsesc până la prima alegere / ieșire.
+    6: (data) => data,
   };
 
   static JsonMap encode(CommunitySettings settings) {
@@ -46,6 +50,8 @@ abstract final class CommunitySettingsCodec {
       'resetNotice': settings.resetNotice,
       if (seen != null) 'lastSeen': formatInstant(seen),
       if (settings.dismissedAnnouncements.isNotEmpty) 'dismissedAnnouncements': settings.dismissedAnnouncements,
+      'selectedArea': ?settings.selectedArea,
+      if (settings.lastLeft case final left?) 'lastLeft': {'name': left.name, 'at': formatInstant(left.at)},
     };
   }
 
@@ -73,6 +79,10 @@ abstract final class CommunitySettingsCodec {
                     : throw const StoreFormatException('„dismissedAnnouncements” conține un id nevalid'),
             ])
           : const [],
+      selectedArea: data.containsKey('selectedArea') ? data.string('selectedArea') : null,
+      lastLeft: data.containsKey('lastLeft')
+          ? LeftCommunity(name: data.object('lastLeft').string('name'), at: data.object('lastLeft').instant('at').toUtc())
+          : null,
     );
   }
 }

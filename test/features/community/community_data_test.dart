@@ -50,8 +50,10 @@ void main() {
 
   group('comunitatea din profil', () {
     test('fără server: zona din datele de test; se poate și fără acces', () async {
-      expect(await TestCommunityDirectory().mine(), CommunityTestData.zone);
-      expect(await TestCommunityDirectory(null).mine(), isNull);
+      final mine = await TestCommunityDirectory().communities();
+      expect(mine!.communities.single.zone, CommunityTestData.zone);
+      expect(mine.communities.single.home, isTrue);
+      expect((await TestCommunityDirectory(null).communities())!.communities, isEmpty);
     });
 
     test('răspunsul serverului: zona, membrii și grupurile, în ordinea felului lor', () {

@@ -37,6 +37,9 @@ abstract final class AppColors {
   /// Contur punctat „Planificat” în calendar.
   static const Color plannedDash = Color(0xFF8A8D94);
 
+  /// Contur punctat al locului gol din Comunitățile tale („Adaugă a doua comunitate”).
+  static const Color slotDash = Color(0xFFA9A59C);
+
   /// Placeholder în câmpuri de text.
   static const Color placeholder = Color(0xFF6B6E75);
 

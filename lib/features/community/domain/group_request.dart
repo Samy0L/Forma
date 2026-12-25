@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'community.dart';
+
 /// Starea unei cereri de grup. Cele retrase nu mai apar (serverul nu le trimite).
 enum GroupRequestStatus { pending, approved, rejected }
 
@@ -64,7 +66,13 @@ enum GroupRequestStep {
 /// Starea zonei din profil, așa cum o dă serverul (`my_group_request`).
 @immutable
 class GroupRequestState {
-  const GroupRequestState({required this.hasGroups, required this.pendingByOther, this.mine});
+  const GroupRequestState({
+    required this.hasGroups,
+    required this.pendingByOther,
+    this.mine,
+    this.otherAnswer,
+    this.otherArea,
+  });
 
   /// Fără server sau cu grupuri: nimic de cerut.
   static const GroupRequestState none = GroupRequestState(hasGroups: true, pendingByOther: false);
@@ -77,6 +85,10 @@ class GroupRequestState {
 
   /// Cererea mea cea mai nouă pentru zonă.
   final GroupRequest? mine;
+
+  /// Răspunsul nevăzut la o cerere pentru altă zonă decât „Acasă” (A doua comunitate), cu zona ei.
+  final GroupRequest? otherAnswer;
+  final CommunityZone? otherArea;
 
   GroupRequestStep get step {
     if (mine?.status == GroupRequestStatus.pending) return GroupRequestStep.mine;
@@ -103,10 +115,12 @@ class GroupRequestState {
       other is GroupRequestState &&
       other.hasGroups == hasGroups &&
       other.pendingByOther == pendingByOther &&
-      other.mine == mine;
+      other.mine == mine &&
+      other.otherAnswer == otherAnswer &&
+      other.otherArea == otherArea;
 
   @override
-  int get hashCode => Object.hash(hasGroups, pendingByOther, mine);
+  int get hashCode => Object.hash(hasGroups, pendingByOther, mine, otherAnswer, otherArea);
 }
 
 /// De ce nu s-a putut trimite sau retrage o cerere.
