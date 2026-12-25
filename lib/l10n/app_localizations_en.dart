@@ -4611,6 +4611,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileAvatar => 'Avatar';
 
   @override
+  String get profileHealthTwoPlans => 'Two plans';
+
+  @override
+  String get twoPlansTitle => 'You have two plans';
+
+  @override
+  String get twoPlansLead =>
+      'Your account has a plan saved from another phone. Choose which one to use from now on.';
+
+  @override
+  String get twoPlansGroupLabel => 'The plan used on this phone';
+
+  @override
+  String get twoPlansFromAccount => 'From your account';
+
+  @override
+  String get twoPlansOnPhone => 'On this phone';
+
+  @override
+  String twoPlansSavedAccount(String when) {
+    return 'saved $when, other phone';
+  }
+
+  @override
+  String twoPlansCreatedPhone(String when) {
+    return 'created $when';
+  }
+
+  @override
+  String get twoPlansToday => 'today';
+
+  @override
+  String get twoPlansYesterday => 'yesterday';
+
+  @override
+  String twoPlansMeta(int count, String profile) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0 a week · $profile';
+  }
+
+  @override
+  String get twoPlansWorkouts => 'workouts';
+
+  @override
+  String get twoPlansRecords => 'records';
+
+  @override
+  String get twoPlansLast => 'last';
+
+  @override
+  String get twoPlansNone => '—';
+
+  @override
+  String twoPlansNoteAccount(String when) {
+    return 'History and records from both are kept. Only the active plan changes: the plan created $when on this phone is replaced.';
+  }
+
+  @override
+  String get twoPlansNotePhone =>
+      'History and records from both are kept. Only the active plan changes: the plan saved in your account is replaced with this one, on the other phone too.';
+
+  @override
+  String get twoPlansUseAccount => 'Use the account plan';
+
+  @override
+  String get twoPlansKeepPhone => 'Keep this phone\'s plan';
+
+  @override
+  String get twoPlansFailed =>
+      'Your choice wasn\'t saved. Check your connection and try again.';
+
+  @override
+  String twoPlansCardSemantics(
+    String where,
+    String saved,
+    String plan,
+    String meta,
+    String workouts,
+    String workoutsLabel,
+    String records,
+    String recordsLabel,
+    String lastLabel,
+    String last,
+  ) {
+    return '$where, $saved. $plan, $meta. $workouts $workoutsLabel, $records $recordsLabel, $lastLabel: $last';
+  }
+
+  @override
   String get profileRedoPlan => 'Redo my plan';
 
   @override

@@ -7673,6 +7673,143 @@ abstract class AppLocalizations {
   /// **'Avatar'**
   String get profileAvatar;
 
+  /// Valoarea rândului „Datele de antrenament” când contul are alt plan decât telefonul (AduPlanul).
+  ///
+  /// In ro, this message translates to:
+  /// **'Două planuri'**
+  String get profileHealthTwoPlans;
+
+  /// No description provided for @twoPlansTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai două planuri'**
+  String get twoPlansTitle;
+
+  /// No description provided for @twoPlansLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul are un plan salvat de pe alt telefon. Alege pe care îl folosești de acum.'**
+  String get twoPlansLead;
+
+  /// Numele grupului de carduri radio, pentru cititorul de ecran.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul folosit pe acest telefon'**
+  String get twoPlansGroupLabel;
+
+  /// No description provided for @twoPlansFromAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din cont'**
+  String get twoPlansFromAccount;
+
+  /// No description provided for @twoPlansOnPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe acest telefon'**
+  String get twoPlansOnPhone;
+
+  /// {when}: azi, ieri, ziua săptămânii (cu literă mică) sau data.
+  ///
+  /// In ro, this message translates to:
+  /// **'salvat {when}, alt telefon'**
+  String twoPlansSavedAccount(String when);
+
+  /// No description provided for @twoPlansCreatedPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'creat {when}'**
+  String twoPlansCreatedPhone(String when);
+
+  /// No description provided for @twoPlansToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'azi'**
+  String get twoPlansToday;
+
+  /// No description provided for @twoPlansYesterday.
+  ///
+  /// In ro, this message translates to:
+  /// **'ieri'**
+  String get twoPlansYesterday;
+
+  /// No description provided for @twoPlansMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{1 zi} few{{count} zile} other{{count} de zile}} pe săptămână · {profile}'**
+  String twoPlansMeta(int count, String profile);
+
+  /// No description provided for @twoPlansWorkouts.
+  ///
+  /// In ro, this message translates to:
+  /// **'antrenamente'**
+  String get twoPlansWorkouts;
+
+  /// No description provided for @twoPlansRecords.
+  ///
+  /// In ro, this message translates to:
+  /// **'recorduri'**
+  String get twoPlansRecords;
+
+  /// No description provided for @twoPlansLast.
+  ///
+  /// In ro, this message translates to:
+  /// **'ultimul'**
+  String get twoPlansLast;
+
+  /// Fără antrenament încă.
+  ///
+  /// In ro, this message translates to:
+  /// **'—'**
+  String get twoPlansNone;
+
+  /// No description provided for @twoPlansNoteAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: planul creat {when} pe acest telefon se înlocuiește.'**
+  String twoPlansNoteAccount(String when);
+
+  /// No description provided for @twoPlansNotePhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: planul salvat în cont se înlocuiește cu acesta, și pe celălalt telefon.'**
+  String get twoPlansNotePhone;
+
+  /// No description provided for @twoPlansUseAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosește planul din cont'**
+  String get twoPlansUseAccount;
+
+  /// No description provided for @twoPlansKeepPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrează planul de pe telefon'**
+  String get twoPlansKeepPhone;
+
+  /// No description provided for @twoPlansFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alegerea nu s-a salvat. Verifică internetul și încearcă din nou.'**
+  String get twoPlansFailed;
+
+  /// Ce citește cititorul de ecran pentru un card.
+  ///
+  /// In ro, this message translates to:
+  /// **'{where}, {saved}. {plan}, {meta}. {workouts} {workoutsLabel}, {records} {recordsLabel}, {lastLabel}: {last}'**
+  String twoPlansCardSemantics(
+    String where,
+    String saved,
+    String plan,
+    String meta,
+    String workouts,
+    String workoutsLabel,
+    String records,
+    String recordsLabel,
+    String lastLabel,
+    String last,
+  );
+
   /// No description provided for @profileRedoPlan.
   ///
   /// In ro, this message translates to:

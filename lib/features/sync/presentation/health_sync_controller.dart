@@ -11,6 +11,7 @@ import '../../plan/presentation/saved_plan_controller.dart';
 import '../../plan/presentation/schedule_controller.dart';
 import '../../workout/domain/workout_log.dart';
 import '../../workout/presentation/workout_history_controller.dart';
+import '../data/health_sync_owner_repository.dart';
 import '../data/health_sync_repository.dart';
 import '../domain/health_sync.dart';
 import 'account_binding.dart';
@@ -34,13 +35,30 @@ enum HealthSyncState {
 
   /// Datele de pe telefon sunt sincronizate cu alt cont: nu se amestecă.
   otherAccount,
+
+  /// „Ai două planuri”: planul din cont și cel de pe telefon s-au schimbat amândouă. Antrenamentele
+  /// se unesc mai departe; planul și programul așteaptă alegerea ([HealthSyncStatus.conflict]).
+  twoPlans,
 }
 
 class HealthSyncStatus {
-  const HealthSyncStatus(this.state, {this.lastSynced});
+  const HealthSyncStatus(this.state, {this.lastSynced, this.conflict});
 
   final HealthSyncState state;
   final DateTime? lastSynced;
+
+  /// Planul din cont, de la [HealthSyncState.twoPlans] până la alegere sau la o sincronizare fără
+  /// conflict (rămâne și cât timp se sincronizează din nou sau serverul nu răspunde).
+  final PlanConflict? conflict;
+}
+
+/// Alegerea din „Ai două planuri”.
+enum PlanChoice {
+  /// „Folosește planul din cont”: planul și programul de pe telefon se înlocuiesc.
+  account,
+
+  /// „Păstrează planul de pe telefon”: planul din cont se înlocuiește (și pe celălalt telefon).
+  phone,
 }
 
 /// Sincronizează planul, programul și antrenamentele terminate cu contul (vezi
@@ -51,10 +69,63 @@ class HealthSyncController extends Notifier<HealthSyncStatus> {
   @override
   HealthSyncStatus build() => const HealthSyncStatus(HealthSyncState.unavailable);
 
-  Future<HealthSyncState> syncNow() {
-    final result = _queue.then((_) => _sync());
+  Future<HealthSyncState> syncNow() => _enqueue(_sync);
+
+  Future<T> _enqueue<T>(Future<T> Function() task) {
+    final result = _queue.then((_) => task());
     _queue = result.then((_) {}, onError: (Object _) {});
     return result;
+  }
+
+  /// „Ai două planuri”: aplică alegerea, ține minte amprentele noi, apoi sincronizează ca de obicei
+  /// (antrenamentele de pe ambele rămân, unite după id). `false` dacă serverul n-a răspuns sau
+  /// între timp nu mai e nimic de ales; atunci nu s-a schimbat nimic pe telefon.
+  Future<bool> resolvePlans(PlanChoice choice) async {
+    final done = await _enqueue(() => _resolve(choice));
+    if (done) await syncNow();
+    return done;
+  }
+
+  Future<bool> _resolve(PlanChoice choice) async {
+    final repository = ref.read(healthSyncRepositoryProvider);
+    final local = ref.read(savedPlanProvider);
+    if (repository == null || local == null) return false;
+    const codecs = AppHealthCodecs();
+    try {
+      final owners = ref.read(healthSyncOwnerRepositoryProvider);
+      switch (choice) {
+        case PlanChoice.account:
+          // Proaspăt din cont: între timp celălalt telefon îl poate fi schimbat.
+          final remote = await repository.fetch();
+          final remotePlan = remote.plan;
+          final plan = remotePlan == null ? null : codecs.decodePlan(remotePlan);
+          if (plan == null) return false;
+          final remoteSchedule = remote.schedule;
+          final schedule = remoteSchedule == null ? null : codecs.decodeSchedule(remoteSchedule);
+          await ref.read(savedPlanProvider.notifier).save(plan);
+          final changes = ref.read(scheduleChangesProvider.notifier);
+          await changes.restore(schedule ?? ref.read(scheduleChangesProvider).forNewPlan(ref.read(clockProvider)()));
+          await owners.saveBase(
+            SyncBase(plan: remotePlan!.fingerprint, schedule: schedule == null ? null : remoteSchedule!.fingerprint),
+          );
+        case PlanChoice.phone:
+          final plan = codecs.encodePlan(local);
+          final schedule = codecs.encodeSchedule(ref.read(scheduleChangesProvider));
+          await repository.putDocument(HealthDocumentKind.plan, codecs.planVersion, plan);
+          await repository.putDocument(HealthDocumentKind.schedule, codecs.scheduleVersion, schedule);
+          await owners.saveBase(
+            SyncBase(
+              plan: HealthSyncPlanner.documentFingerprint(codecs.planVersion, plan),
+              schedule: HealthSyncPlanner.documentFingerprint(codecs.scheduleVersion, schedule),
+            ),
+          );
+      }
+      state = HealthSyncStatus(HealthSyncState.syncing, lastSynced: state.lastSynced);
+      return true;
+    } on Object catch (error) {
+      debugPrint('Forma: alegerea planului n-a reușit ($error)');
+      return false;
+    }
   }
 
   Future<HealthSyncState> _sync() async {
@@ -96,12 +167,15 @@ class HealthSyncController extends Notifier<HealthSyncStatus> {
     try {
       const codecs = AppHealthCodecs();
       final remote = await repository.fetch();
+      final owners = ref.read(healthSyncOwnerRepositoryProvider);
+      final base = await owners.loadBase();
       final actions = HealthSyncPlanner.plan(
         localPlan: ref.read(savedPlanProvider),
         localSchedule: ref.read(scheduleChangesProvider),
         localHistory: ref.read(workoutHistoryProvider),
         remote: remote,
         codecs: codecs,
+        base: base,
       );
       if (actions.restorePlan case final plan?) await ref.read(savedPlanProvider.notifier).save(plan);
       if (actions.restoreSchedule case final schedule?) {
@@ -123,6 +197,10 @@ class HealthSyncController extends Notifier<HealthSyncStatus> {
       if (actions.uploadWorkouts.isNotEmpty) {
         await repository.putWorkouts(codecs.workoutVersion, actions.uploadWorkouts);
       }
+      if (actions.base != base) await owners.saveBase(actions.base);
+      if (actions.conflict case final conflict?) {
+        return _set(HealthSyncState.twoPlans, at: ref.read(clockProvider)(), conflict: conflict);
+      }
       return _set(HealthSyncState.synced, at: ref.read(clockProvider)());
     } on Object catch (error) {
       debugPrint('Forma: sincronizarea n-a reușit ($error)');
@@ -130,8 +208,14 @@ class HealthSyncController extends Notifier<HealthSyncStatus> {
     }
   }
 
-  HealthSyncState _set(HealthSyncState next, {DateTime? at}) {
-    state = HealthSyncStatus(next, lastSynced: at ?? state.lastSynced);
+  HealthSyncState _set(HealthSyncState next, {DateTime? at, PlanConflict? conflict}) {
+    // „Ai două planuri” rămâne vizibil și cât timp se sincronizează sau serverul nu răspunde;
+    // dispare doar după o sincronizare fără conflict (sau la ieșirea din cont).
+    final keep = switch (next) {
+      HealthSyncState.syncing || HealthSyncState.failed => state.conflict,
+      _ => null,
+    };
+    state = HealthSyncStatus(next, lastSynced: at ?? state.lastSynced, conflict: conflict ?? keep);
     return next;
   }
 }

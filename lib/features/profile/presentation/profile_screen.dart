@@ -112,6 +112,8 @@ class ProfileScreen extends ConsumerWidget {
     final plan = ref.watch(savedPlanProvider);
     final calendar = ref.watch(calendarProvider.select((s) => s.settings));
     final photoDay = plan == null ? null : PhotoSchedule.dayOf(chosen: plan.photoDay, startedOn: plan.startedOn);
+    final healthSync = ref.watch(healthSyncProvider.select((s) => s.state));
+    final twoPlans = ref.watch(healthSyncProvider.select((s) => s.conflict != null));
     final trainingRows = <Widget>[
       if (plan != null)
         _ProfileRow(
@@ -123,6 +125,26 @@ class ProfileScreen extends ConsumerWidget {
           }, planStartLabel(l10n, plan.startedOn)),
           trailing: chevron,
           onTap: () => RedoPlanSheet.show(context),
+        ),
+      // „Ai două planuri”: rândul duce la alegere; altfel, ca până acum, la acorduri.
+      if (user != null && consents != null)
+        _ProfileRow(
+          key: const Key('profile-health-data'),
+          label: l10n.profileHealthData,
+          value: twoPlans
+              ? l10n.profileHealthTwoPlans
+              : consents.needsRenewal(ConsentKind.healthData)
+              ? l10n.profileHealthRenewal
+              : !consents.isGranted(ConsentKind.healthData)
+              ? l10n.profileHealthLocal
+              : switch (healthSync) {
+                  HealthSyncState.syncing => l10n.profileHealthSyncing,
+                  HealthSyncState.failed => l10n.profileHealthFailed,
+                  HealthSyncState.otherAccount => l10n.profileHealthOtherAccount,
+                  _ => l10n.profileHealthSynced,
+                },
+          trailing: chevron,
+          onTap: () => context.push(twoPlans ? AppRoutes.profileTwoPlans : AppRoutes.profileConsents),
         ),
       _ProfileRow(
         label: l10n.profileCalendar,
@@ -141,28 +163,11 @@ class ProfileScreen extends ConsumerWidget {
         ),
     ];
 
-    final healthSync = ref.watch(healthSyncProvider.select((s) => s.state));
     final privacyRows = <Widget>[
       if (user != null && consents != null)
         _ProfileRow(
           label: l10n.profileConsents,
           value: l10n.profileConsentsValue('${consents.activeCount}', '${ConsentState.total}'),
-          trailing: chevron,
-          onTap: () => context.push(AppRoutes.profileConsents),
-        ),
-      if (user != null && consents != null)
-        _ProfileRow(
-          label: l10n.profileHealthData,
-          value: consents.needsRenewal(ConsentKind.healthData)
-              ? l10n.profileHealthRenewal
-              : !consents.isGranted(ConsentKind.healthData)
-              ? l10n.profileHealthLocal
-              : switch (healthSync) {
-                  HealthSyncState.syncing => l10n.profileHealthSyncing,
-                  HealthSyncState.failed => l10n.profileHealthFailed,
-                  HealthSyncState.otherAccount => l10n.profileHealthOtherAccount,
-                  _ => l10n.profileHealthSynced,
-                },
           trailing: chevron,
           onTap: () => context.push(AppRoutes.profileConsents),
         ),

@@ -4648,6 +4648,100 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profileAvatar => 'Avatar';
 
   @override
+  String get profileHealthTwoPlans => 'Două planuri';
+
+  @override
+  String get twoPlansTitle => 'Ai două planuri';
+
+  @override
+  String get twoPlansLead =>
+      'Contul are un plan salvat de pe alt telefon. Alege pe care îl folosești de acum.';
+
+  @override
+  String get twoPlansGroupLabel => 'Planul folosit pe acest telefon';
+
+  @override
+  String get twoPlansFromAccount => 'Din cont';
+
+  @override
+  String get twoPlansOnPhone => 'Pe acest telefon';
+
+  @override
+  String twoPlansSavedAccount(String when) {
+    return 'salvat $when, alt telefon';
+  }
+
+  @override
+  String twoPlansCreatedPhone(String when) {
+    return 'creat $when';
+  }
+
+  @override
+  String get twoPlansToday => 'azi';
+
+  @override
+  String get twoPlansYesterday => 'ieri';
+
+  @override
+  String twoPlansMeta(int count, String profile) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de zile',
+      few: '$count zile',
+      one: '1 zi',
+    );
+    return '$_temp0 pe săptămână · $profile';
+  }
+
+  @override
+  String get twoPlansWorkouts => 'antrenamente';
+
+  @override
+  String get twoPlansRecords => 'recorduri';
+
+  @override
+  String get twoPlansLast => 'ultimul';
+
+  @override
+  String get twoPlansNone => '—';
+
+  @override
+  String twoPlansNoteAccount(String when) {
+    return 'Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: planul creat $when pe acest telefon se înlocuiește.';
+  }
+
+  @override
+  String get twoPlansNotePhone =>
+      'Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: planul salvat în cont se înlocuiește cu acesta, și pe celălalt telefon.';
+
+  @override
+  String get twoPlansUseAccount => 'Folosește planul din cont';
+
+  @override
+  String get twoPlansKeepPhone => 'Păstrează planul de pe telefon';
+
+  @override
+  String get twoPlansFailed =>
+      'Alegerea nu s-a salvat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String twoPlansCardSemantics(
+    String where,
+    String saved,
+    String plan,
+    String meta,
+    String workouts,
+    String workoutsLabel,
+    String records,
+    String recordsLabel,
+    String lastLabel,
+    String last,
+  ) {
+    return '$where, $saved. $plan, $meta. $workouts $workoutsLabel, $records $recordsLabel, $lastLabel: $last';
+  }
+
+  @override
   String get profileRedoPlan => 'Refă planul';
 
   @override

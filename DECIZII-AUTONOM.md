@@ -2097,6 +2097,26 @@ Deciziile fiecărui sub-pas, mai jos, pe măsură ce le iau.
 - **Un antrenament deschis** nu se atinge: rămâne în istoric, cu exercițiile lui, și se poate continua sau încheia.
 - **Rândul din Profil:** „Refă planul”, cu valoarea „Sală · din 14 dec.” (profilul și data de start). Textul „Profil echipament” a fost scos din ARB.
 
+### Decizii 12F: „Ai două planuri”
+
+- **Cum se știe că sunt două planuri:** telefonul ține minte în `sync.json`, lângă cont, amprenta planului și a programului din cont de la ultima sincronizare reușită (`SyncBase`). La fiecare sincronizare:
+  - planurile sunt la fel: nimic;
+  - s-a schimbat doar telefonul (sau contul n-are plan): se trimite, ca până acum;
+  - s-a schimbat doar contul, adică celălalt telefon: **planul și programul se aduc pe acest telefon**. Înainte, telefonul le suprascria mereu pe cele din cont, deci câștiga ultimul care se sincroniza. Așa „și pe celălalt telefon” din notă devine adevărat;
+  - s-au schimbat amândouă, sau telefonul nu are încă amprente (prima sincronizare după actualizare) și planurile diferă: „Ai două planuri”.
+- **Același plan scris de o versiune mai veche** a aplicației (alt număr de format, același conținut după citire) nu e un conflict: se trimite în formatul nou.
+- **Un plan scris de o versiune mai nouă** nu se citește și nu se suprascrie. Antrenamentele se unesc mai departe.
+- **Programul** (mutări, sărituri) schimbat pe ambele: câștigă telefonul, ca până acum. Schimbat doar în cont: se aduce.
+- **Cât timp alegerea așteaptă:** planul și programul nu pleacă și nu vin. Antrenamentele se unesc mai departe după id, pentru că sunt copia de siguranță și nu se pot pierde prin unire. Precedentul „alt cont pe telefon” oprește tot, dar acolo e vorba de datele altcuiva.
+- **Cifrele de pe carduri** vin din istoricul unit: antrenamentele terminate, recordurile și ultimul antrenament **de la începutul fiecărui plan**. Antrenamentele nu țin minte de pe ce telefon vin, așa că data de start e singurul reper.
+- **Selecția implicită:** planul cu mai multe antrenamente. La egalitate, cel de pe telefon.
+- **„salvat marți”** vine din `updated_at` al planului din cont. Se citește, nu se trimite nimic nou, deci nu trebuie migrare. Fără dată, se folosește data de start a planului. Formatul: azi, ieri, ziua săptămânii (ultimele 6 zile), apoi data.
+- **„Folosește planul din cont”** citește din nou contul înainte să înlocuiască planul (celălalt telefon l-ar fi putut schimba între timp). Dacă în cont nu e program, se păstrează săriturile trecute de pe telefon (ca la „Refă planul”).
+- **„Păstrează planul de pe telefon”** trimite planul și programul. Celălalt telefon îl aduce la următoarea lui sincronizare, dacă nu și-a schimbat între timp planul (atunci vede și el „Ai două planuri”).
+- **Serverul nu răspunde:** mesajul de sub buton, nimic schimbat, alegerea rămâne de făcut.
+- **Unde apare:** doar în Profil › Antrenament › Datele de antrenament (valoarea „Două planuri”), cum spune designul. Nu am pus un banner pe Azi. Rândul „Datele de antrenament” s-a mutat din Confidențialitate în Antrenament, după „Refă planul”, ca în `Profil.dc.html`. Fără conflict, duce ca înainte la acorduri.
+- **Ștergerea datelor de pe telefon** și ștergerea contului șterg și amprentele (sunt în același `sync.json`). La intrarea altui cont, amprentele vechi se uită.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

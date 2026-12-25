@@ -84,7 +84,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - ora e locală: la o călătorie în alt fus orar, evenimentele rămân la ora locului unde au fost puse.
 - [ ] **Contul întâi, de testat pe telefon**: instalare curată → „Creează cont” → „Continuă cu planul” → linkul din email deschis pe telefon după ce planul e gata (bannerul dispare, datele ajung în cont); „Am deja cont” pe un telefon nou; „Continuă fără cont” → Comunitatea → „Creează cont”.
 - [ ] **Alt cont pe telefon, de testat pe telefon**: deconectare cu „Păstrează” → intră alt cont → „Renunță” / „Folosește contul nou” (pozele și evenimentele din calendar dispar); deconectare cu „Șterge de pe telefon”.
-- [ ] **Sincronizarea: două telefoane cu același cont, ambele cu plan**: fiecare își trimite planul („telefonul e sursa principală”), deci câștigă ultimul care sincronizează. Antrenamentele se unesc corect. Poate un „Adu planul din cont” în Profil. „Adu planul din cont” așteaptă designul tău (secțiunea de mai jos).
+- [x] **Sincronizarea: două telefoane cu același cont, ambele cu plan** (Etapa 12F: amprentele de la ultima sincronizare și „Ai două planuri”): fiecare își trimite planul („telefonul e sursa principală”), deci câștigă ultimul care sincronizează. Antrenamentele se unesc corect. Poate un „Adu planul din cont” în Profil. „Adu planul din cont” așteaptă designul tău (secțiunea de mai jos).
 - [ ] **Sincronizarea: ștergeri.** Un antrenament nu se poate șterge acum din aplicație; când va putea, ștergerea trebuie trimisă și în cont (acum unirea după id l-ar aduce înapoi).
 - [ ] **Sincronizarea pe telefon**: cont nou cu acord, antrenament terminat, apoi aplicația reinstalată și „Intră” (planul și istoricul revin); acordul retras din „Acordurile tale” (copia din cont dispare: verifică în tabelele `health_documents` / `workouts`).
 - [ ] **Ștergerea contului cu calendarul fără acces** (testul 6 din lista pasului 9, `DECIZII-AUTONOM.md`, „Rezumat pasul 9”; încă netestat): accesul la calendar retras din Setări înainte de ștergere. Contul se șterge, apoi apare mesajul „Șterge-le din aplicația Calendar”.
@@ -100,7 +100,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [x] **„Anulează” la „Sari peste”** pe Azi, până la miezul nopții (Etapa 12D, AziSarit.dc.html).
 - [x] **„Refă planul” în Profil** (Etapa 12E), cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”). Un singur flux, care acoperă și schimbarea echipamentului: reia chestionarul de la echipament și păstrează istoricul.
   - [x] **Schimbarea echipamentului din Profil**, prin „Refă planul” (rândul „Profil echipament” arată doar valoarea): ar cere și refacerea planului.
-- [ ] **„Adu planul din cont”** în Profil › Datele de antrenament, pentru două telefoane cu același cont.
+- [x] **„Adu planul din cont”** (Etapa 12F, „Ai două planuri”) în Profil › Datele de antrenament, pentru două telefoane cu același cont.
 - [x] **Moderarea: punctul pentru raportări noi** pe tabul Comunitate (Etapa 12C, TabBarModerator.dc.html).
 - [ ] **Iconițele panoului web** (`web/favicon.png`, `web/icons/`) sunt cele implicite din Flutter; de înlocuit cu sigla Forma. Panoul rulează doar local, deci nu e urgent.
 - [ ] **Iconița aplicației** (Android și iOS), de la designer.

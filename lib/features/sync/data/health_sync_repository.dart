@@ -51,14 +51,16 @@ class SupabaseHealthSyncRepository implements HealthSyncRepository {
 
   @override
   Future<RemoteSnapshot> fetch() async {
-    final documents = await _client.from('health_documents').select('kind, schema_version, payload');
+    final documents = await _client.from('health_documents').select('kind, schema_version, payload, updated_at');
     final workouts = await _client.from('workouts').select('id, payload_hash');
     RemoteDocument? document(String kind) {
       for (final row in documents) {
         if (row['kind'] == kind) {
+          final updatedAt = row['updated_at'];
           return RemoteDocument(
             schemaVersion: row['schema_version'] as int,
             payload: Map<String, Object?>.from(row['payload'] as Map),
+            updatedAt: updatedAt is String ? DateTime.tryParse(updatedAt)?.toLocal() : null,
           );
         }
       }
