@@ -25,6 +25,9 @@ void main() {
     RegExp(r'\bproven\b|\bclinically\b|\bdoctor[- ]approved\b', caseSensitive: false),
   ];
 
+  /// Numele hotărâte de tine (25.12.2026), la fel în App Store și în Google Play.
+  const names = {'ro': 'Forma: plan de antrenament', 'en': 'Forma: Workout Planner'};
+
   for (final language in ['ro', 'en']) {
     group('design/magazine/$language.md', () {
       final text = File('design/magazine/$language.md').readAsStringSync().replaceAll('\r\n', '\n');
@@ -48,6 +51,20 @@ void main() {
           expect(length, lessThanOrEqualTo(max), reason: '$length caractere');
         });
       }
+
+      test('numele e cel hotărât și încape în 30 de caractere', () {
+        final name = fields.firstWhere((m) => m.group(1)!.startsWith(language == 'ro' ? 'Numele' : 'App name'));
+        expect(name.group(3), names[language]);
+        expect(names[language]!.runes.length, lessThanOrEqualTo(30));
+        expect(name.group(2), '30');
+      });
+
+      test('cuvintele cheie nu repetă cuvintele din nume', () {
+        final keywords = fields.firstWhere((m) => m.group(1)!.contains(language == 'ro' ? 'Cuvintele' : 'Keywords'));
+        final nameWords = names[language]!.toLowerCase().split(RegExp(r'[^\p{L}]+', unicode: true)).toSet();
+        final repeated = keywords.group(3)!.split(',').where((w) => nameWords.contains(w.toLowerCase()));
+        expect(repeated, isEmpty);
+      });
 
       test('cuvintele cheie: separate prin virgulă, fără spații și fără repetări', () {
         final keywords = fields.firstWhere((m) => m.group(1)!.contains(language == 'ro' ? 'Cuvintele' : 'Keywords'));

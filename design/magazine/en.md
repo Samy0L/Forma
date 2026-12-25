@@ -11,7 +11,7 @@ Each field is the `text` block under its heading. Copy it exactly, without quote
 ### App name: App Store and Google Play (max 30)
 
 ```text
-Forma: Gym Workout Planner
+Forma: Workout Planner
 ```
 
 ### Subtitle: App Store (max 30)
@@ -37,7 +37,7 @@ Know exactly what to do at the gym: a plan for the days you choose, a starting w
 Comma-separated, no spaces. The app name isn't repeated here: the App Store searches it anyway.
 
 ```text
-gym,workout,beginner,strength,training,dumbbell,weights,exercise,routine,fitness,machines,muscle
+gym,lifting,beginner,strength,training,dumbbell,weights,exercise,routine,fitness,machines,muscle
 ```
 
 ## Description

@@ -29,3 +29,10 @@ lib/
 - Logica de business (împărțire plan, greutate de start, progresie) în clase pure din `domain/`, cu teste unitare.
 - După fiecare pas: `flutter analyze` fără erori și `flutter test` verde.
 - Nu adăuga pachete în afara celor de mai sus fără să explici de ce.
+
+## Git
+- Lucrul se face pe ramura etapei; unirea în `main` doar cu aprobarea ta, de fiecare dată.
+- La unire, fiecare comandă rulează doar dacă cea dinainte a reușit: `&&` între comenzi sau `|| exit 1` după fiecare
+  (merge, tag, push). Tag-ul și push-ul nu pornesc dacă unirea a eșuat.
+- Mesajele de commit și de unire din `-m` sau din fișier (`-F cale`), nu din heredoc (`-F -`).
+- Înainte de push, verifică ce pleacă: `git log -1` pe `main` și `git rev-parse v<versiune>^{}` egal cu commit-ul unirii.

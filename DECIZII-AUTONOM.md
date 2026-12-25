@@ -2005,6 +2005,14 @@ Am scanat 154 de commit-uri, pe toate ramurile: numele fișierelor comise vreoda
 - **Ce n-am schimbat:** formulările scurte și directe, care sunt alese ca în design („Got it”, „Not now”), și textele de 2–3 cuvinte care nu sună nefiresc. Câteva texte noi sunt puțin mai lungi. Testele de așezare în engleză, la 320 px și cu textul mărit, trec cu ele.
 - **Textele de permisiuni iOS în engleză:** schimbate la 10E, cu aceeași grijă.
 
+### Răspunsurile tale la Etapa 10 (25.12.2026)
+
+- **Doar iPhone și doar portret**, aplicat în proiect (10H): `TARGETED_DEVICE_FAMILY = 1`, doar portret în `Info.plist`, `screenOrientation="portrait"` pe Android; păzite de `test/app/native_config_test.dart`.
+- **Numele din magazine:** „Forma: plan de antrenament” / „Forma: Workout Planner”. În engleză, „workout” a ieșit din cuvintele cheie (e acum în nume; App Store nu numără de două ori un cuvânt), înlocuit cu „lifting”. Testul verifică numele exact și că niciun cuvânt cheie nu repetă un cuvânt din nume.
+- **Marca „Forma”:** verificarea EUIPO, OSIM și în cele două magazine e în LANSARE.md §1, la tine, înainte de publicare.
+- **Restul, ca recomandarea:** id-ul aplicației rămâne `ro.numeletau.forma` până îl alegi (înainte de prima încărcare în Play Console); `codemagic.yaml` în pasul cu Codemagic; în descriere rămân ambele variante ale paragrafului despre recunoaștere, iar la lansare se alege după cum e funcția pornită (cu textul de pe ecranul de bun venit); `geolocator` 14.2 așteaptă un `geolocator_linux` nou; `NSMicrophoneUsageDescription` nu se adaugă; `go_router` 18 pe ramura `etapa-11`.
+- **Regula nouă de Git** (după două uniri în care tag-ul și push-ul au pornit deși unirea eșuase): în CLAUDE.md, secțiunea „Git”.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

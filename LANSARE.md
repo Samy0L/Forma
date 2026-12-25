@@ -22,6 +22,16 @@ Reguli care rămân valabile și aici:
   - Acum e `ro.numeletau.forma`, provizoriu, în `android/app/build.gradle.kts` și în proiectul iOS.
   - După prima publicare nu se mai poate schimba.
   - După ce îl alegi, eu îl schimb peste tot, inclusiv în linkul spre Google Play.
+- [x] **Doar iPhone și doar portret, la prima versiune** (hotărârea ta, 25.12.2026). Aplicat la sfârșitul Etapei 10:
+  - iOS: `TARGETED_DEVICE_FAMILY = 1` și doar `UIInterfaceOrientationPortrait` în `Info.plist`. Pe iPad, aplicația pentru iPhone rulează în modul de compatibilitate, deci App Store nu cere capturi de iPad;
+  - Android: `MainActivity` cu `android:screenOrientation="portrait"`. Pe ecranele mari (tablete, pliabile deschise), Android 16+ ignoră blocarea orientării pentru aplicațiile cu `targetSdk` 36+; acolo aplicația poate apărea și culcată, cu aceeași aranjare îngustă;
+  - `test/app/native_config_test.dart` verifică cele trei fișiere.
+- [x] **Numele din magazine** (hotărârea ta, 25.12.2026): „Forma: plan de antrenament” (ro) și „Forma: Workout Planner” (en), în `design/magazine/` și în `test/store_texts_test.dart`.
+- [ ] **Tu, înainte de publicare: numele „Forma” e liber ca marcă și în magazine.**
+  - **EUIPO** (eSearch plus / TMview), în clasele 9 (aplicații), 41 (antrenament, fitness) și 42 (software ca serviciu): mărci „FORMA” sau foarte asemănătoare, înregistrate sau în curs;
+  - **OSIM** (baza de date a mărcilor din România), aceleași clase;
+  - **Google Play** și **App Store**: aplicații numite „Forma” sau „Forma: …” în fitness; App Store Connect refuză un nume deja folosit de altă aplicație, așa că numele se rezervă la crearea aplicației;
+  - dacă apare un conflict, numele se schimbă înainte de capturile de ecran și de texte (`design/magazine/`, `app_ro.arb` / `app_en.arb`, numele de sub iconiță).
 - [x] **Vârsta: rămâne declarația de 16+, fără verificare cu acte.** Cum e acum:
   - Comunitatea cere anul nașterii, fără să arate pragul, și calculează pe telefon cu vârsta cea mai mică posibilă;
   - pe telefon rămâne doar rezultatul (16+ / sub 16), în `community.json`;

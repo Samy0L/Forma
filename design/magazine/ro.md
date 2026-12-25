@@ -11,7 +11,7 @@ Fiecare câmp e blocul `text` de sub titlul lui. Se copiază exact, fără ghili
 ### Numele aplicației: App Store și Google Play (max 30)
 
 ```text
-Forma: antrenament în sală
+Forma: plan de antrenament
 ```
 
 ### Subtitlul: App Store (max 30)
