@@ -2117,6 +2117,19 @@ Deciziile fiecărui sub-pas, mai jos, pe măsură ce le iau.
 - **Unde apare:** doar în Profil › Antrenament › Datele de antrenament (valoarea „Două planuri”), cum spune designul. Nu am pus un banner pe Azi. Rândul „Datele de antrenament” s-a mutat din Confidențialitate în Antrenament, după „Refă planul”, ca în `Profil.dc.html`. Fără conflict, duce ca înainte la acorduri.
 - **Ștergerea datelor de pe telefon** și ștergerea contului șterg și amprentele (sunt în același `sync.json`). La intrarea altui cont, amprentele vechi se uită.
 
+## Etapa 12, partea a doua: hotărârile tale (25.12.2026)
+
+Tot pe `etapa-12`. Hotărârile: sincronizarea nouă rămâne; banner pe Azi pentru „Ai două planuri”; „de la 15 dec.” sub cifrele de pe carduri; Înapoi de pe o filă duce pe Azi; fără eveniment la „Anulează”; iconița din notificări din `android-monochrome.svg`; derularea până la „Anulează”. Apoi analyze, toate testele, fluxurile pe emulator și, dacă trec, unirea ca `v0.12.0`.
+
+**Sub-pași:** 12G bannerul, 12H „de la … ” pe carduri, 12I Înapoi pe Azi, 12J iconița din notificări, 12K derularea la „Anulează”.
+
+### Decizii 12G: bannerul „Ai două planuri” pe Azi
+
+- **Textul împărțit pe două rânduri, ca la bannerul acordurilor:** titlul „Ai două planuri”, sub el „Din cont și de pe telefon” (12), iar în dreapta „Alege” (13, `ink2`, ca valorile din Profil) și săgeata. Într-un singur rând, „Ai două planuri, din cont și de pe telefon” ar fi fost tăiat cu „…” pe 390 px, pentru că rândul are un singur rând de titlu.
+- **Locul:** după bannerele acordurilor, înaintea notelor și a cardului antrenamentului. Iconița ⚠ și cardul alb, ca la acorduri.
+- **Tot rândul e butonul** (56 de înălțime), citit „Ai două planuri, Din cont și de pe telefon, Alege”. Deschide `/profile/two-plans` peste Azi; Înapoi (sau butonul din antet) se întoarce pe Azi.
+- **Dispare** când conflictul se rezolvă: după alegere (de pe Azi sau din Profil) sau după o sincronizare fără conflict. Dacă alegerea nu se salvează (fără internet), bannerul rămâne.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

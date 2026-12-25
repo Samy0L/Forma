@@ -4614,6 +4614,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileHealthTwoPlans => 'Two plans';
 
   @override
+  String get todayTwoPlansBanner => 'You have two plans';
+
+  @override
+  String get todayTwoPlansBannerDetail => 'From your account and on this phone';
+
+  @override
+  String get todayTwoPlansChoose => 'Choose';
+
+  @override
   String get twoPlansTitle => 'You have two plans';
 
   @override

@@ -2532,6 +2532,15 @@
   "@profileHealthTwoPlans": {
     "description": "Valoarea rândului „Datele de antrenament” când contul are alt plan decât telefonul (AduPlanul)."
   },
+  "todayTwoPlansBanner": "Ai două planuri",
+  "@todayTwoPlansBanner": {
+    "description": "Bannerul de pe Azi cât timp contul și telefonul au planuri diferite (AduPlanul)."
+  },
+  "todayTwoPlansBannerDetail": "Din cont și de pe telefon",
+  "todayTwoPlansChoose": "Alege",
+  "@todayTwoPlansChoose": {
+    "description": "În dreapta bannerului: deschide ecranul „Ai două planuri”."
+  },
   "twoPlansTitle": "Ai două planuri",
   "twoPlansLead": "Contul are un plan salvat de pe alt telefon. Alege pe care îl folosești de acum.",
   "twoPlansGroupLabel": "Planul folosit pe acest telefon",

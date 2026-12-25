@@ -7679,6 +7679,24 @@ abstract class AppLocalizations {
   /// **'Două planuri'**
   String get profileHealthTwoPlans;
 
+  /// Bannerul de pe Azi cât timp contul și telefonul au planuri diferite (AduPlanul).
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai două planuri'**
+  String get todayTwoPlansBanner;
+
+  /// No description provided for @todayTwoPlansBannerDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din cont și de pe telefon'**
+  String get todayTwoPlansBannerDetail;
+
+  /// În dreapta bannerului: deschide ecranul „Ai două planuri”.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege'**
+  String get todayTwoPlansChoose;
+
   /// No description provided for @twoPlansTitle.
   ///
   /// In ro, this message translates to:

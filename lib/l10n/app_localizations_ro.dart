@@ -4651,6 +4651,15 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profileHealthTwoPlans => 'Două planuri';
 
   @override
+  String get todayTwoPlansBanner => 'Ai două planuri';
+
+  @override
+  String get todayTwoPlansBannerDetail => 'Din cont și de pe telefon';
+
+  @override
+  String get todayTwoPlansChoose => 'Alege';
+
+  @override
   String get twoPlansTitle => 'Ai două planuri';
 
   @override

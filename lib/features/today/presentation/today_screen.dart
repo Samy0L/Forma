@@ -25,6 +25,7 @@ import '../../plan/presentation/saved_plan_controller.dart';
 import '../../plan/presentation/schedule_controller.dart';
 import '../../photos/presentation/photo_providers.dart';
 import '../../progress/presentation/progress_providers.dart';
+import '../../sync/presentation/health_sync_controller.dart';
 import '../../telemetry/domain/telemetry_event.dart';
 import '../../telemetry/presentation/telemetry_providers.dart';
 import '../../workout/domain/workout_log.dart';
@@ -128,6 +129,34 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
                   trailing: AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3),
                   onTap: () => showConsentRenewalSheet(context, kind),
                 ),
+            ],
+          ),
+        ],
+        // Contul are alt plan decât telefonul (AduPlanul): planul și programul așteaptă alegerea, ca
+        // bannerul acordurilor. Dispare după alegere.
+        if (ref.watch(healthSyncProvider.select((s) => s.conflict != null))) ...[
+          const SizedBox(height: AppSpacing.s16),
+          ListCard(
+            children: [
+              ListRow(
+                key: const Key('today-two-plans'),
+                title: l10n.todayTwoPlansBanner,
+                subtitle: l10n.todayTwoPlansBannerDetail,
+                subtitleSize: 12,
+                leading: AppIcon(AppIcons.alert, size: 20, color: context.palette.text),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      l10n.todayTwoPlansChoose,
+                      style: AppTypography.inter(size: 13).withColor(context.palette.text2),
+                    ),
+                    const SizedBox(width: AppSpacing.s4),
+                    AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3),
+                  ],
+                ),
+                onTap: () => context.push(AppRoutes.profileTwoPlans),
+              ),
             ],
           ),
         ],

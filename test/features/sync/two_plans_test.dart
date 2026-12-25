@@ -18,6 +18,7 @@ import 'package:forma/features/sync/data/health_sync_repository.dart';
 import 'package:forma/features/sync/domain/health_sync.dart';
 import 'package:forma/features/sync/presentation/health_sync_controller.dart';
 import 'package:forma/features/sync/presentation/two_plans_screen.dart';
+import 'package:forma/features/today/presentation/today_screen.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
 import 'package:forma/features/workout/presentation/workout_history_controller.dart';
 
@@ -234,6 +235,94 @@ void main() {
     expect(container.read(healthSyncProvider).conflict, isNull);
     expect(find.byType(TwoPlansScreen), findsNothing);
     expect(find.byType(ProfileScreen), findsOneWidget);
+  });
+
+  group('bannerul de pe Azi', () {
+    const banner = Key('today-two-plans');
+
+    testWidgets('„Ai două planuri · Din cont și de pe telefon · Alege”, citit ca un buton', (tester) async {
+      await pumpConflict(tester, route: AppRoutes.today);
+      expect(find.byKey(banner), findsOneWidget);
+      expect(find.text('Ai două planuri'), findsOneWidget);
+      expect(find.text('Din cont și de pe telefon'), findsOneWidget);
+      expect(find.text('Alege'), findsOneWidget);
+      final semantics = tester.getSemantics(find.bySemanticsLabel(RegExp('^Ai două planuri')));
+      expect(semantics.flagsCollection.isButton, isTrue);
+      expect(semantics.label, allOf(contains('Ai două planuri'), contains('Din cont și de pe telefon'), contains('Alege')));
+    });
+
+    testWidgets('„Alege” deschide ecranul; Înapoi duce pe Azi, cu bannerul la locul lui', (tester) async {
+      await pumpConflict(tester, route: AppRoutes.today);
+      await tapVisible(tester, find.byKey(banner));
+      expect(find.byType(TwoPlansScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(find.byKey(banner), findsOneWidget);
+    });
+
+    testWidgets('după alegere: înapoi pe Azi, bannerul dispare', (tester) async {
+      final container = await pumpConflict(tester, route: AppRoutes.today);
+      await tapVisible(tester, find.byKey(banner));
+      await tester.tap(find.byKey(const Key('two-plans-phone')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('two-plans-confirm')));
+      await tester.pumpAndSettle();
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(container.read(healthSyncProvider).conflict, isNull);
+      expect(find.byKey(banner), findsNothing);
+      expect(find.text('Ai două planuri'), findsNothing);
+    });
+
+    testWidgets('alegerea făcută din Profil scoate și bannerul de pe Azi', (tester) async {
+      final container = await pumpConflict(tester);
+      await openScreen(tester);
+      await tester.tap(find.byKey(const Key('two-plans-confirm')));
+      await tester.pumpAndSettle();
+      container.read(routerProvider).go(AppRoutes.today);
+      await tester.pumpAndSettle();
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(find.byKey(banner), findsNothing);
+    });
+
+    testWidgets('fără conflict nu apare', (tester) async {
+      remote.documents.clear();
+      await pumpConflict(tester, route: AppRoutes.today);
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(find.byKey(banner), findsNothing);
+    });
+
+    testWidgets('serverul nu răspunde la alegere: bannerul rămâne', (tester) async {
+      await pumpConflict(tester, route: AppRoutes.today);
+      await tapVisible(tester, find.byKey(banner));
+      remote.failNext = true;
+      await tester.tap(find.byKey(const Key('two-plans-confirm')));
+      await tester.pumpAndSettle();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(TodayScreen), findsOneWidget);
+      expect(find.byKey(banner), findsOneWidget);
+    });
+
+    for (final (size, scale, locale) in [
+      (designScreen, 1.0, AppLocales.ro),
+      (const Size(320, 640), 1.3, AppLocales.ro),
+      (const Size(320, 640), 1.3, AppLocales.en),
+    ]) {
+      testWidgets('zone de 48 și text mărit: ${size.width.toInt()} px, ×$scale, ${locale.languageCode}', (tester) async {
+        await pumpConflict(tester, route: AppRoutes.today, size: size, textScale: scale, locale: locale);
+        expect(tester.takeException(), isNull);
+        final screen = find.byType(TodayScreen);
+        final list = find.descendant(of: screen, matching: find.byType(Scrollable)).first;
+        if (find.byKey(banner).evaluate().isEmpty) {
+          await tester.scrollUntilVisible(find.byKey(banner), 100, scrollable: list);
+        }
+        expect(tester.getSize(find.byKey(banner)).height, greaterThanOrEqualTo(48));
+        checkTouchTargets(tester, list, {}, within: screen);
+        if (locale == AppLocales.en) expect(find.text('You have two plans'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 
   for (final (size, scale, locale) in [
