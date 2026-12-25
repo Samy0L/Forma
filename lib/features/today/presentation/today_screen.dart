@@ -19,6 +19,7 @@ import '../../account/presentation/pending_confirmation.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
 import '../../plan/domain/weekday.dart';
+import '../../plan/domain/weekly_plan.dart';
 import '../../plan/presentation/body_figure_provider.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
@@ -57,10 +58,80 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   /// „Antrenamentul de azi e din nou în plan.”, 3 secunde după „Anulează”.
   Timer? _undoneNotice;
 
+  final ScrollController _scroll = ScrollController();
+
+  /// Rândul „Ai sărit peste ziua asta” (cu „Anulează”), ca să derulăm până la el.
+  final GlobalKey _skippedKey = GlobalKey(debugLabel: 'today-skipped');
+
   @override
   void dispose() {
     _undoneNotice?.cancel();
+    _scroll.dispose();
     super.dispose();
+  }
+
+  /// „Mută sau sari peste”: dacă foaia s-a închis cu ziua de azi sărită, rândul cu „Anulează” trebuie
+  /// să se vadă. Pe ecranele mici (sau cu textul mărit) lista rămâne derulată la card, iar rândul e
+  /// mai sus, deci derulăm până la el. Rândul e o regiune live cu text, deci TalkBack și VoiceOver îl
+  /// anunță când apare (un rând nevăzut nici nu e construit, lista fiind leneșă).
+  Future<void> _openOptions(PlannedSession session, DateTime on) async {
+    final wasSkipped = ref.read(todaySummaryProvider)?.todaySkipped ?? false;
+    await showSessionOptions(context, session: session, on: on);
+    if (!mounted || wasSkipped) return;
+    final summary = ref.read(todaySummaryProvider);
+    if (summary == null || !summary.todaySkipped || summary.open != null) return;
+    await _revealSkipped();
+  }
+
+  Future<void> _revealSkipped() async {
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted || !_scroll.hasClients) return;
+    final animate = !MediaQuery.disableAnimationsOf(context);
+    const duration = Duration(milliseconds: 300);
+    if (_skippedKey.currentContext == null) {
+      // Prea sus ca să fie construit: întâi spre începutul listei, unde stă (sub banda zilelor).
+      if (animate) {
+        await _scroll.animateTo(0, duration: duration, curve: Curves.easeOutCubic);
+      } else {
+        _scroll.jumpTo(0);
+      }
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    // Doar cât să se vadă întreg: de obicei rândul e deasupra, deci îl aducem sus. A doua trecere
+    // prinde corecția listei: rândul apare deasupra elementelor construite, care își află abia acum
+    // înălțimea reală.
+    for (var pass = 0; pass < 2; pass++) {
+      for (final policy in [
+        ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+        ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      ]) {
+        final row = _skippedKey.currentContext;
+        if (!mounted || row == null || !row.mounted) return;
+        await Scrollable.ensureVisible(
+          row,
+          duration: animate ? duration : Duration.zero,
+          curve: Curves.easeOutCubic,
+          alignmentPolicy: policy,
+        );
+      }
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    // Adus sus, rândul ar sta lipit de margine: îi lăsăm spațiul de deasupra, dacă încape întreg.
+    final row = _skippedKey.currentContext;
+    if (!mounted || row == null || !row.mounted) return;
+    final box = row.findRenderObject();
+    final list = Scrollable.maybeOf(row)?.context.findRenderObject();
+    if (box is! RenderBox || list is! RenderBox || !box.hasSize || !_scroll.hasClients) return;
+    final position = _scroll.position;
+    final top = box.localToGlobal(Offset.zero, ancestor: list).dy;
+    if (top.abs() > 1 || position.pixels <= 0) return;
+    if (box.size.height + AppSpacing.s16 > position.viewportDimension) return;
+    final target = math.max(0.0, position.pixels - AppSpacing.s16);
+    if (animate) {
+      await _scroll.animateTo(target, duration: duration, curve: Curves.easeOutCubic);
+    } else {
+      _scroll.jumpTo(target);
+    }
   }
 
   Future<void> _undoSkip() async {
@@ -82,6 +153,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
       accountConsentsProvider.select((c) => c.value?.pendingRenewals ?? const <ConsentKind>[]),
     );
     final layout = ScreenLayout(
+      controller: _scroll,
       horizontalPadding: AppSpacing.pageTabs,
       children: [
         _Header(summary: summary),
@@ -90,7 +162,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
         // „Sari peste” azi: se poate anula până la miezul nopții (nu cu un antrenament deschis).
         if (summary.todaySkipped && summary.open == null) ...[
           const SizedBox(height: AppSpacing.s12),
-          _SkippedNotice(onUndo: () => unawaited(_undoSkip())),
+          _SkippedNotice(key: _skippedKey, onUndo: () => unawaited(_undoSkip())),
         ],
         if (summary.nextPauseFrom case final nextPause?) ...[
           const SizedBox(height: AppSpacing.s10),
@@ -243,7 +315,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ? null
           : () => context.push(AppRoutes.exerciseOf(next.session.exercises.first.exercise.id, day: next.session.day)),
       optionsLink: l10n.todayOptionsLink,
-      onOptions: () => showSessionOptions(context, session: next.session, on: next.on),
+      onOptions: () => unawaited(_openOptions(next.session, next.on)),
     );
   }
 
@@ -672,7 +744,7 @@ class _PhotosCard extends StatelessWidget {
 /// min. 64, rază 16, alb cu contur, iconița „sari peste” pe `track` 36 × 36; butonul cu contur de
 /// 1,5, 44 înălțime. E `role="status"`.
 class _SkippedNotice extends StatelessWidget {
-  const _SkippedNotice({required this.onUndo});
+  const _SkippedNotice({super.key, required this.onUndo});
 
   final VoidCallback onUndo;
 
@@ -681,6 +753,7 @@ class _SkippedNotice extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     return Semantics(
+      key: const Key('today-skipped-undo'),
       container: true,
       liveRegion: true,
       child: Container(

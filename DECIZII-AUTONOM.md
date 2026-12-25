@@ -2080,7 +2080,7 @@ Deciziile fiecărui sub-pas, mai jos, pe măsură ce le iau.
 - **Cu un antrenament deschis**, rândul nu apare: cardul „Continuă antrenamentul” are întâietate, ca până acum.
 - **Telemetria:** anularea nu trimite un eveniment. Lista evenimentelor e trecută în Politica de confidențialitate, iar un eveniment nou ar cere un text nou.
 - **Semnul din bandă:** ziua sărită are acum „»” pe gri (și când e azi), ca în design. Înainte avea iconița „sari peste”.
-- **Ecranele mici:** pe 320 px cu text mare, după foaia „Mută sau sari peste” lista rămâne derulată la card, iar rândul cu „Anulează” e mai sus, deci se vede după o derulare. Nu am adăugat o derulare automată, pe care designul nu o cere.
+- **Ecranele mici:** pe 320 px cu text mare, după foaia „Mută sau sari peste” lista rămânea derulată la card, iar rândul cu „Anulează” era mai sus. Din 12K (hotărârea ta), lista derulează singură până la el.
 
 ### Decizii 12E: „Refă planul”
 
@@ -2147,6 +2147,13 @@ Tot pe `etapa-12`. Hotărârile: sincronizarea nouă rămâne; banner pe Azi pen
 - **Silueta din `android-monochrome.svg`**, albă pe transparent, generată de `npm run icons` (`tool/icons/render.ts`) ca PNG în cele 5 densități (24 dp: 24, 36, 48, 72 și 96 px), `res/drawable-*/ic_stat_forma.png`. Înlocuiește clopoțelul (`ic_stat_reminder.xml`, șters) la toate notificările: reminderul pentru poze și pauza dintre serii.
 - **Decupată pe contur:** în SVG litera stă în zona sigură a iconiței adaptive (~42 % din înălțime), deci în bara de stare ar fi ieșit de ~10 dp. Scriptul ia aceleași forme (bara F și punctul), fără transformarea de micșorare, pe o pânză cu marginea de 2 dp din ghidul Android: litera are 20 dp înălțime, centrată.
 - **Numele nou** e trecut și în `res/raw/keep.xml`, ca build-ul de release să nu scoată iconița (aplicația o cere după nume, din Dart).
+
+### Decizii 12K: derularea până la „Anulează”
+
+- **Când:** foaia „Mută sau sari peste” de pe cardul de pe Azi s-a închis, iar ziua de azi e acum sărită (nu și după „Mută” sau după închiderea foii fără alegere). Dacă rândul cu „Anulează” se vede deja întreg, lista nu se mișcă.
+- **Cât:** doar cât să se vadă rândul întreg, cu 16 px deasupra. De obicei rândul e deasupra cardului, deci ajunge sus. Cu animațiile oprite din setările telefonului, saltul e fără animație (`MediaQuery.disableAnimations`).
+- **Anunțul:** rândul era deja o regiune live (`role="status"`). Motorul Flutter anunță o regiune live nouă doar dacă are text: pe Android cu un eveniment de schimbare a conținutului, pe iOS mutând focusul VoiceOver pe ea. Rândul are text, iar testul o verifică. Problema era alta: lista de pe Azi e leneșă, deci un rând în afara ecranului nici nu exista, și n-avea ce anunța. Derulat în ecran, rândul se construiește și se anunță. N-am folosit `SemanticsService.sendAnnouncement`, pentru că Android a scos din uz anunțurile directe, iar pe iPhone ar fi dublat anunțul.
+- **De încercat pe telefon** (TODO, la accesibilitate): TalkBack și VoiceOver citesc „Ai sărit peste ziua asta. Poți anula până la miezul nopții.” după închiderea foii.
 
 ## Întrebări
 

@@ -18,6 +18,19 @@ void checkScreenTargets<T extends Widget>(WidgetTester tester) {
   checkTouchTargets(tester, find.descendant(of: screen, matching: find.byType(Scrollable)).first, {}, within: screen);
 }
 
+/// Lista de pe Azi.
+Finder todayList() => find.descendant(of: find.byType(TodayScreen), matching: find.byType(Scrollable)).first;
+
+/// Întreg în fereastra listei (nu ascuns sus sau sub bara de file).
+void expectFullyVisible(WidgetTester tester, Finder finder) {
+  final list = tester.getRect(todayList());
+  final rect = tester.getRect(finder);
+  expect(rect.top, greaterThanOrEqualTo(list.top - 0.5), reason: 'sus: $rect în $list');
+  expect(rect.bottom, lessThanOrEqualTo(list.bottom + 0.5), reason: 'jos: $rect în $list');
+}
+
+double offset(WidgetTester tester) => tester.state<ScrollableState>(todayList()).position.pixels;
+
 void main() {
   setUpAll(loadAppFonts);
   final friday = DateTime(2026, 12, 18);
@@ -131,6 +144,78 @@ void main() {
     expect(dates(), before);
   });
 
+  group('după închiderea foii, lista derulează până la „Anulează” (12K)', () {
+    const row = Key('today-skipped-undo');
+
+    for (final reduceMotion in [true, false]) {
+      testWidgets('320 px, text 1,3×: rândul ajunge întreg în ecran · animații ${reduceMotion ? 'oprite' : 'pornite'}', (
+        tester,
+      ) async {
+        await pumpForma(
+          tester,
+          savedPlan: designSavedPlan(),
+          textScale: 1.3,
+          size: smallScreen,
+          reduceMotion: reduceMotion,
+        );
+        await tapVisible(tester, find.text('Mută sau sari peste'));
+        expect(offset(tester), greaterThan(0), reason: 'cardul e jos: lista a derulat până la el');
+        await tapVisible(tester, find.text('Sari peste'));
+        expect(find.byKey(row), findsOneWidget);
+        expectFullyVisible(tester, find.byKey(row));
+        expectFullyVisible(tester, find.bySemanticsLabel('Anulează'));
+      });
+    }
+
+    testWidgets('rândul e o regiune live cu text (așa îl anunță TalkBack și VoiceOver), cu butonul separat', (
+      tester,
+    ) async {
+      final semanticsHandle = tester.ensureSemantics();
+      await pumpForma(tester, savedPlan: designSavedPlan(), textScale: 1.3, size: smallScreen);
+      await tapVisible(tester, find.text('Mută sau sari peste'));
+      await tapVisible(tester, find.text('Sari peste'));
+      final live = tester.getSemantics(find.byKey(row));
+      expect(live.flagsCollection.isLiveRegion, isTrue);
+      // Fără etichetă, nici Android, nici iOS nu anunță regiunea.
+      expect(live.label, allOf(contains('Ai sărit peste ziua asta'), contains('Poți anula până la miezul nopții.')));
+      final undo = tester.getSemantics(find.bySemanticsLabel('Anulează'));
+      expect(undo.flagsCollection.isButton, isTrue);
+      expect(undo.label, 'Anulează');
+      semanticsHandle.dispose();
+    });
+
+    testWidgets('pe ecranul mare, cu rândul deja la vedere, lista nu se mișcă', (tester) async {
+      await pumpForma(tester, savedPlan: designSavedPlan());
+      await tapVisible(tester, find.text('Mută sau sari peste'));
+      final before = offset(tester);
+      await tapVisible(tester, find.text('Sari peste'));
+      expect(offset(tester), before);
+      expectFullyVisible(tester, find.byKey(row));
+    });
+
+    testWidgets('foaia închisă fără „Sari peste”: lista rămâne unde era', (tester) async {
+      await pumpForma(tester, savedPlan: designSavedPlan(), textScale: 1.3, size: smallScreen);
+      await tapVisible(tester, find.text('Mută sau sari peste'));
+      final before = offset(tester);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Sari peste'), findsNothing);
+      expect(offset(tester), before);
+      expect(find.byKey(row), findsNothing);
+    });
+
+    testWidgets('„Anulează” după derulare: cardul negru revine, rândul dispare', (tester) async {
+      await pumpForma(tester, savedPlan: designSavedPlan(), textScale: 1.3, size: smallScreen);
+      await tapVisible(tester, find.text('Mută sau sari peste'));
+      await tapVisible(tester, find.text('Sari peste'));
+      await tester.tap(find.bySemanticsLabel('Anulează'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(row), findsNothing);
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text('Mută sau sari peste'), findsOneWidget);
+    });
+  });
+
   for (final (name, scale, size) in [
     ('390 · text 1×', 1.0, designScreen),
     ('390 · text 1,3×', 1.3, designScreen),
@@ -143,13 +228,9 @@ void main() {
         await tapVisible(tester, find.text(locale == AppLocales.ro ? 'Sari peste' : 'Skip'));
         expect(tester.takeException(), isNull);
         expect(find.byType(TodayScreen), findsOneWidget);
-        // Pe ecranul mic lista a rămas derulată la card: rândul de sus nu e construit până nu urcăm.
-        tester
-            .state<ScrollableState>(find.descendant(of: find.byType(TodayScreen), matching: find.byType(Scrollable)).first)
-            .position
-            .jumpTo(0);
-        await tester.pumpAndSettle();
+        // Lista a derulat singură până la rând (12K), fără nicio atingere în plus.
         expect(find.text(locale == AppLocales.ro ? 'Ai sărit peste ziua asta' : 'You skipped today'), findsOneWidget);
+        expectFullyVisible(tester, find.byKey(const Key('today-skipped-undo')));
         checkScreenTargets<TodayScreen>(tester);
         await tapVisible(tester, find.text(locale == AppLocales.ro ? 'Anulează' : 'Undo'));
         expect(tester.takeException(), isNull);
