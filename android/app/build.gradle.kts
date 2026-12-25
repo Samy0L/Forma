@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "ro.numeletau.forma"
+    namespace = "ro.samipinte.forma"
     // permission_handler_android cere compilarea cu SDK 37 (Flutter implicit: 36).
     // targetSdk și minSdk rămân cele implicite din Flutter.
     compileSdk = 37
@@ -20,7 +20,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "ro.numeletau.forma"
+        applicationId = "ro.samipinte.forma"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

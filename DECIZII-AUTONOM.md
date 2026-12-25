@@ -2030,6 +2030,12 @@ Ramura `etapa-11`, din `main` (`v0.10.0`). Nu se unește fără aprobarea ta.
   Sunt incluse și în `integration_test/flows_test.dart`: pe emulator (profile, API 37) toate cele 41 de teste trec, unul e sărit pe telefon (cel cunoscut, `onDevice`).
 - **Rămâne:** Înapoi încercat de mână pe un telefon Android, după unire, și hotărârea ta despre Înapoi de pe o filă alta decât Azi (TODO, „Amânate”).
 
+### Decizii 11B: id-ul aplicației `ro.samipinte.forma`
+
+- Hotărârea ta (25.12.2026). Schimbat pe Android (`applicationId`, `namespace`, pachetul Kotlin, cu fișierul mutat) și pe iOS (`PRODUCT_BUNDLE_IDENTIFIER` în cele 6 configurații, `CFBundleURLName`). În Dart nu apare id-ul.
+- **Redirect-urile din Supabase rămân:** `forma://auth-callback` nu conține id-ul, deci pe forma-dev nu e nimic de schimbat. Schema `forma` rămâne; un link interceptat de altă aplicație cu aceeași schemă n-ar folosi la nimic, pentru că PKCE schimbă codul pe sesiune doar cu cheia de pe telefonul care a cerut linkul.
+- **Pe un telefon de test**, aplicația cu id-ul vechi rămâne instalată separat; se dezinstalează de mână. Datele ei nu trec în aplicația nouă.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

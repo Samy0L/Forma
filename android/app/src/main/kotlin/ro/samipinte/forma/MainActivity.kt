@@ -1,4 +1,4 @@
-package ro.numeletau.forma
+package ro.samipinte.forma
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
