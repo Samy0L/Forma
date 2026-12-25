@@ -4802,6 +4802,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayOptionsLink => 'Move or skip';
 
   @override
+  String get todaySkippedTitle => 'You skipped today';
+
+  @override
+  String get todaySkippedDetail => 'You can undo this until midnight.';
+
+  @override
+  String get todaySkippedUndo => 'Undo';
+
+  @override
+  String get todaySkippedUndone => 'Today\'s workout is back in your plan.';
+
+  @override
+  String get todayRestEyebrow => 'Today · rest day';
+
+  @override
+  String todayRestTitle(String day) {
+    return 'Rest up,\nback on $day';
+  }
+
+  @override
+  String todayRestSession(String session, String length) {
+    return '$session · $length';
+  }
+
+  @override
+  String get todayRestNote => 'Your streak and progression stay the same.';
+
+  @override
   String todayPauseUsed(String date) {
     return 'Pause used · next one available from $date';
   }

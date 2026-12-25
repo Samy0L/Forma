@@ -226,6 +226,9 @@ abstract final class AppIcons {
   /// „Sari peste” (OptiuniSesiune).
   static const skip = AppIconData([IconPath('M5 5l9 7-9 7z'), IconPath('M18 5v14')], strokeWidth: 1.9);
 
+  /// „»”: ziua sărită în banda săptămânii de pe Azi (AziSarit.dc.html).
+  static const chevronsRight = AppIconData([IconPath('M5 6l6 6-6 6M13 6l6 6-6 6')], strokeWidth: 3);
+
   /// „De ce acest antrenament” (AntrenamentInPlus).
   static const star = AppIconData([
     IconPath('M12 2l2.4 6.2L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.6-.8z'),

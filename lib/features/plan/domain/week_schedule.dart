@@ -35,6 +35,10 @@ class ScheduleChanges {
   ScheduleChanges withSkip(DateTime plannedOn) =>
       ScheduleChanges(moves: moves, skips: {...skips, dateOnly(plannedOn)});
 
+  /// „Anulează” după „Sari peste”: ziua revine exact cum era (mutarea ei, dacă avea, rămâne).
+  ScheduleChanges withoutSkip(DateTime plannedOn) =>
+      ScheduleChanges(moves: moves, skips: {...skips}..remove(dateOnly(plannedOn)));
+
   /// Mutările din săptămânile trecute nu mai contează; săriturile rămân.
   ScheduleChanges prunedBefore(DateTime today) {
     final monday = WeekSchedule.mondayOf(today);
@@ -183,6 +187,16 @@ class WeekSchedule {
   /// „Mută pe altă zi” și „Sari peste” merg doar la o zi nefăcută de azi încolo, din săptămâna
   /// curentă.
   bool canChange(ScheduleSlot slot) => isCurrentWeek && slot.status == SlotStatus.planned && !slot.date.isBefore(today);
+
+  /// Ziua de azi, dacă a fost sărită („Ai sărit peste ziua asta”, AziSarit.dc.html). Se poate anula
+  /// doar în ziua ei, până la miezul nopții; după aceea săritura rămâne.
+  ScheduleSlot? get skippedToday {
+    if (!isCurrentWeek) return null;
+    for (final s in slots) {
+      if (s.status == SlotStatus.skipped && s.date == today) return s;
+    }
+    return null;
+  }
 
   /// Zilele pe care se poate muta [slot]: din săptămâna curentă, de azi încolo, fără altă zi
   /// de antrenament (nici una sărită).

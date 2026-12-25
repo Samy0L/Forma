@@ -7997,6 +7997,54 @@ abstract class AppLocalizations {
   /// **'Mută sau sari peste'**
   String get todayOptionsLink;
 
+  /// Rândul de sub săptămână pe Azi, după „Sari peste” (AziSarit).
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai sărit peste ziua asta'**
+  String get todaySkippedTitle;
+
+  /// No description provided for @todaySkippedDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți anula până la miezul nopții.'**
+  String get todaySkippedDetail;
+
+  /// Butonul care anulează „Sari peste” de azi.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anulează'**
+  String get todaySkippedUndo;
+
+  /// Mesajul scurt (3 s) după „Anulează”.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenamentul de azi e din nou în plan.'**
+  String get todaySkippedUndone;
+
+  /// No description provided for @todayRestEyebrow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Azi · zi liberă'**
+  String get todayRestEyebrow;
+
+  /// Titlul cardului luminos după „Sari peste”; {day} = ziua săptămânii a sesiunii următoare, cu literă mică (ro).
+  ///
+  /// In ro, this message translates to:
+  /// **'Odihnește-te,\nreluăm {day}'**
+  String todayRestTitle(String day);
+
+  /// No description provided for @todayRestSession.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session} · {length}'**
+  String todayRestSession(String session, String length);
+
+  /// No description provided for @todayRestNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Seria și progresia rămân neschimbate.'**
+  String get todayRestNote;
+
   /// No description provided for @todayPauseUsed.
   ///
   /// In ro, this message translates to:

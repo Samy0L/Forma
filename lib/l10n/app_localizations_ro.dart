@@ -4839,6 +4839,34 @@ class AppLocalizationsRo extends AppLocalizations {
   String get todayOptionsLink => 'Mută sau sari peste';
 
   @override
+  String get todaySkippedTitle => 'Ai sărit peste ziua asta';
+
+  @override
+  String get todaySkippedDetail => 'Poți anula până la miezul nopții.';
+
+  @override
+  String get todaySkippedUndo => 'Anulează';
+
+  @override
+  String get todaySkippedUndone => 'Antrenamentul de azi e din nou în plan.';
+
+  @override
+  String get todayRestEyebrow => 'Azi · zi liberă';
+
+  @override
+  String todayRestTitle(String day) {
+    return 'Odihnește-te,\nreluăm $day';
+  }
+
+  @override
+  String todayRestSession(String session, String length) {
+    return '$session · $length';
+  }
+
+  @override
+  String get todayRestNote => 'Seria și progresia rămân neschimbate.';
+
+  @override
   String todayPauseUsed(String date) {
     return 'Pauză folosită · următoarea disponibilă din $date';
   }

@@ -101,6 +101,7 @@ class TodaySummary {
     required this.next,
     required this.open,
     required this.photoReminder,
+    this.todaySkipped = false,
   });
 
   factory TodaySummary.compute({
@@ -162,6 +163,7 @@ class TodaySummary {
       next: nextSession(plan, today: today, changes: changes, plannedDoneDays: history.plannedDoneDays),
       open: history.open,
       photoReminder: saved.photoReminder ? nextPhotos : null,
+      todaySkipped: schedule.skippedToday != null,
     );
   }
 
@@ -193,6 +195,10 @@ class TodaySummary {
 
   /// Antrenamentul neterminat („Continuă antrenamentul”).
   final WorkoutLog? open;
+
+  /// Azi a fost „Sari peste” (AziSarit.dc.html): rândul cu „Anulează” și cardul „Azi · zi liberă”,
+  /// cu [next] ca sesiunea cu care se reia. Doar azi, până la miezul nopții.
+  final bool todaySkipped;
 
   /// Ziua următoarelor poze ([nextPhotos], vezi `PhotoSchedule`); `null` dacă reminderul e oprit
   /// sau dacă pozele încă se citesc.

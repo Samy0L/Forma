@@ -2670,6 +2670,41 @@
   },
   "sessionExtraPrompt": "Ai chef de încă o sesiune într-o zi liberă?",
   "todayOptionsLink": "Mută sau sari peste",
+  "todaySkippedTitle": "Ai sărit peste ziua asta",
+  "@todaySkippedTitle": {
+    "description": "Rândul de sub săptămână pe Azi, după „Sari peste” (AziSarit)."
+  },
+  "todaySkippedDetail": "Poți anula până la miezul nopții.",
+  "todaySkippedUndo": "Anulează",
+  "@todaySkippedUndo": {
+    "description": "Butonul care anulează „Sari peste” de azi."
+  },
+  "todaySkippedUndone": "Antrenamentul de azi e din nou în plan.",
+  "@todaySkippedUndone": {
+    "description": "Mesajul scurt (3 s) după „Anulează”."
+  },
+  "todayRestEyebrow": "Azi · zi liberă",
+  "todayRestTitle": "Odihnește-te,\nreluăm {day}",
+  "@todayRestTitle": {
+    "description": "Titlul cardului luminos după „Sari peste”; {day} = ziua săptămânii a sesiunii următoare, cu literă mică (ro).",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "todayRestSession": "{session} · {length}",
+  "@todayRestSession": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "todayRestNote": "Seria și progresia rămân neschimbate.",
   "todayPauseUsed": "Pauză folosită · următoarea disponibilă din {date}",
   "@todayPauseUsed": {
     "placeholders": {

@@ -2073,6 +2073,15 @@ Deciziile fiecărui sub-pas, mai jos, pe măsură ce le iau.
 - **Cu mesaje noi în același timp:** se vede doar punctul portocaliu, iar cititorul de ecran spune „Comunitate, raportări noi de verificat”. Mesajele noi se văd oricum în grup.
 - **Fără server sau fără rol de moderator:** fără punct și fără cereri în plus (rolul cere cont confirmat și 16+, ca până acum).
 
+### Decizii 12D: „Anulează” după „Sari peste”
+
+- **Ce anulează:** scoate săritura zilei de azi din program (`ScheduleChanges.withoutSkip`), deci programul devine exact cel dinainte. Seria (care folosește săriturile pentru pauze) și evenimentele din calendar se refac singure, pentru că urmează programul. O mutare a aceleiași zile (făcută înainte de săritură) rămâne.
+- **Când:** doar pentru ziua de azi, până la 23:59, ora telefonului. O zi viitoare sărită arată rândul abia în ziua ei. După miezul nopții, rândul dispare și săritura rămâne. Dacă aplicația e deschisă peste miezul nopții, se schimbă odată cu ziua (`currentDayProvider`).
+- **Cu un antrenament deschis**, rândul nu apare: cardul „Continuă antrenamentul” are întâietate, ca până acum.
+- **Telemetria:** anularea nu trimite un eveniment. Lista evenimentelor e trecută în Politica de confidențialitate, iar un eveniment nou ar cere un text nou.
+- **Semnul din bandă:** ziua sărită are acum „»” pe gri (și când e azi), ca în design. Înainte avea iconița „sari peste”.
+- **Ecranele mici:** pe 320 px cu text mare, după foaia „Mută sau sari peste” lista rămâne derulată la card, iar rândul cu „Anulează” e mai sus, deci se vede după o derulare. Nu am adăugat o derulare automată, pe care designul nu o cere.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

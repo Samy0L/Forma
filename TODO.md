@@ -97,7 +97,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 
 ## Așteaptă designul tău (hotărârea din 24.12.2026; nu se încep înainte)
 
-- [ ] **„Anulează” la „Sari peste”**: acum săritura nu se poate anula (o mutare se poate schimba din nou din MutaZi). Recomandarea: un rând pe Azi, „Ai sărit peste ziua asta · Anulează”, până la miezul nopții.
+- [x] **„Anulează” la „Sari peste”** pe Azi, până la miezul nopții (Etapa 12D, AziSarit.dc.html).
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”). Un singur flux, care acoperă și schimbarea echipamentului: reia chestionarul de la echipament și păstrează istoricul.
   - **Schimbarea echipamentului din Profil** (rândul „Profil echipament” arată doar valoarea): ar cere și refacerea planului.
 - [ ] **„Adu planul din cont”** în Profil › Datele de antrenament, pentru două telefoane cu același cont.

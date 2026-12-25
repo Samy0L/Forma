@@ -1505,6 +1505,14 @@
   },
   "sessionExtraPrompt": "Up for one more session on a free day?",
   "todayOptionsLink": "Move or skip",
+  "todaySkippedTitle": "You skipped today",
+  "todaySkippedDetail": "You can undo this until midnight.",
+  "todaySkippedUndo": "Undo",
+  "todaySkippedUndone": "Today's workout is back in your plan.",
+  "todayRestEyebrow": "Today · rest day",
+  "todayRestTitle": "Rest up,\nback on {day}",
+  "todayRestSession": "{session} · {length}",
+  "todayRestNote": "Your streak and progression stay the same.",
   "todayPauseUsed": "Pause used · next one available from {date}",
   "@todayPauseUsed": {
     "placeholders": {

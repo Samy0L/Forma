@@ -39,6 +39,16 @@ class ScheduleController extends Notifier<ScheduleChanges> {
     return true;
   }
 
+  /// „Anulează” pe Azi: scoate săritura de azi, deci sesiunea revine pe azi și tot ce s-a decalat
+  /// revine la loc (programul, seria, evenimentele din calendar, care urmează programul). `false`
+  /// dacă azi nu e o zi sărită (de exemplu după miezul nopții).
+  Future<bool> undoSkip() async {
+    final slot = _week()?.skippedToday;
+    if (slot == null) return false;
+    await _set(state.withoutSkip(slot.plannedOn));
+    return true;
+  }
+
   void _track(RescheduleAction action, ScheduleSlot slot) {
     final kind = slot.session?.kind;
     if (kind == null) return;
