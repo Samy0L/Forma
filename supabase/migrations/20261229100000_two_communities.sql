@@ -56,7 +56,10 @@ begin
   if (select count(*) from public.community_memberships m where m.user_id = new.user_id) >= 2 then
     raise exception 'community_limit_reached' using errcode = 'check_violation';
   end if;
-  new.joined_at := now();
+  -- Ora serverului; doar migrarea conturilor existente (mai jos) trimite o dată din trecut.
+  if new.joined_at is null or new.joined_at > now() then
+    new.joined_at := now();
+  end if;
   return new;
 end;
 $$;
@@ -92,6 +95,7 @@ set search_path = ''
 as $$
   select coalesce((
     select public.current_age_group(p.age_group, p.age_group_set_at) in ('16_17', '18_plus')
+      and p.community_started_at is not null
       and not private.is_suspended(p.id)
     from public.profiles p where p.id = account
   ), false)
@@ -213,7 +217,8 @@ begin
 
   -- Prima intrare în Comunitate: prima categorie de 16+. Coloana nu se scrie din aplicație (fără drept
   -- de `update` pe ea), deci odată pusă nu se mai mută.
-  if new.community_started_at is null and new.age_group in ('16_17', '18_plus') then
+  if new.community_started_at is null
+    and public.current_age_group(new.age_group, new.age_group_set_at) in ('16_17', '18_plus') then
     new.community_started_at := now();
   end if;
 
@@ -399,8 +404,10 @@ begin
   if area is null then
     raise exception 'locality_not_found' using errcode = 'P0002';
   end if;
-  perform pg_advisory_xact_lock(hashtextextended('community_membership:' || me::text, 0));
+  -- Întâi rândul din `profiles`, apoi lacătul contului: aceeași ordine ca la schimbarea localității
+  -- (unde `update` ține deja rândul), ca două apeluri simultane să nu se blocheze reciproc.
   select p.community_started_at into started from public.profiles p where p.id = me for update;
+  perform pg_advisory_xact_lock(hashtextextended('community_membership:' || me::text, 0));
   if started is null then
     raise exception 'community_not_started' using errcode = 'check_violation';
   end if;
@@ -437,6 +444,7 @@ begin
   if me is null then
     raise exception 'not_authenticated' using errcode = '42501';
   end if;
+  perform 1 from public.profiles p where p.id = me for update;
   perform pg_advisory_xact_lock(hashtextextended('community_membership:' || me::text, 0));
   delete from public.community_memberships m where m.user_id = me and m.area_id = target_area;
   if not found then
@@ -706,7 +714,8 @@ begin
     raise exception 'community_access_required' using errcode = '42501';
   end if;
   if coalesce(request_group.wants_moderator, false) then
-    if area is distinct from private.user_area(me) then
+    if area is distinct from private.user_area(me)
+      or not exists (select 1 from public.community_memberships m where m.user_id = me and m.area_id = area) then
       raise exception 'moderator_requires_home' using errcode = 'check_violation';
     end if;
     if not private.is_adult(me) then

@@ -2276,6 +2276,20 @@ Ramura `etapa-14`, din `main` (`v0.13.0`). Sursa: `design/DESIGN-doua-comunitati
 - **Ultima comunitate deschisă și ultima ieșire** („Ai ieșit din Cluj-Napoca pe 25 dec.”) se țin pe telefon, în setările Comunității (schema 7). Serverul ține doar data, ca în regula 9. Dacă ieșirea ținută pe telefon nu e chiar ultima schimbare (alt telefon, schimbarea localității), cardul de așteptare scrie „Ultima schimbare: …”.
 - **Răspunsul la o cerere de grup pentru altă localitate** apare în aceeași foaie de pe tab, după cel pentru localitatea contului. Serverul le marchează văzute împreună, deci aplicația le arată pe amândouă înainte să le marcheze.
 
+### 14D: verificarea de securitate (subagent nou, doar cu migrarea și designul)
+
+Subagentul a citit doar `20261229100000_two_communities.sql` și `DESIGN-doua-comunitati.md`. N-a găsit nicio cale spre o a treia comunitate și nicio ocolire a suspendării. Ce a găsit și ce am făcut:
+
+- **F1 (mare, dacă aplicația ar putea scrie datele din `profiles`):** `community_started_at` / `community_changed_at` scrise direct ar ocoli ambele reguli. **Nu se aplică:** din Etapa 5, `profiles` are `revoke all` și drepturi de `update` doar pe coloanele numite (prenume, nume, telefon, localitate, avatar, categoria de vârstă); coloanele noi n-au niciun drept. Testele existente încearcă scrierea și sunt refuzate; am adăugat și verificarea drepturilor (`has_column_privilege`).
+- **F2 (mediu, teoretic):** un cont cu 16+ fără `community_started_at` ar avea acces fără reguli. Starea nu apare (profilul se creează fără vârstă, iar `under_16` nu urcă singur), dar am închis-o: accesul cere și prima intrare, iar prima intrare se socotește din categoria de azi (`current_age_group`). Test nou.
+- **F3 (mediu, dacă aplicația ar putea șterge și recrea profilul):** **nu se aplică**, fiindcă `authenticated` n-are `insert` sau `delete` pe `profiles`. Am adăugat testul care o verifică.
+- **F4 (mic, corectitudine):** la conturile existente, data intrării din migrare era suprascrisă cu ora migrării. Reparat (o dată din trecut se păstrează doar la inserarea din migrare; aplicația nu poate scrie în tabel). Test nou.
+- **F5 (mic):** ordinea lacătelor diferea între intrare/ieșire și schimbarea localității, deci două apeluri simultane ale aceluiași cont puteau da „deadlock” (fără stare greșită). Acum toate iau întâi rândul din `profiles`, apoi lacătul contului. Fără test (nu se poate provoca determinist).
+- **F6 (mic):** cererea cu rolul de moderator pentru „Acasă” era permisă și după ieșirea din „Acasă”. Acum cere să fie membru acolo. Test nou.
+- **F7 (informativ):** numărul de membri al unei zone e vizibil (designul îl arată: „128 de membri”). Într-o zonă foarte mică, schimbarea numărului imediat după ce cineva anunță ceva ar putea trăda a doua lui comunitate. Nu schimb nimic: designul cere numărul exact. De discutat cu designerul dacă sub un prag (ex. 5) arătăm „sub 5 membri”.
+
+Migrarea am modificat-o pe loc: n-a fost aplicată nicăieri în afara serverului local (nici pe forma-dev).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

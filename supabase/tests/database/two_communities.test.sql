@@ -3,7 +3,7 @@
 -- ambele, doar data ultimei schimbări, confidențialitatea, exportul și ștergerea contului.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(94);
+select plan(103);
 
 insert into public.legal_documents (kind, version, url) values
   ('terms', 't1', 'https://forma.invalid/t'),
@@ -330,6 +330,49 @@ select throws_ok($$insert into public.community_memberships (user_id, area_id)
 select throws_ok($$update public.community_memberships set area_id = (select apahida from areas)
                    where user_id = 'e1000000-0000-0000-0000-0000000000e1'$$,
   '23514', 'community_membership_immutable', 'un rând nu se mută în altă zonă');
+
+-- Ce a găsit verificarea de securitate (14D) ------------------------------------------------------------------------
+
+-- Moderator doar pentru „Acasă” în care e membru: Mara a ieșit din Cluj.
+set local role authenticated;
+select pg_temp.as_user('e1000000-0000-0000-0000-0000000000e1');
+select throws_ok($$select public.request_group(true, 54984)$$, '23514', 'moderator_requires_home',
+  'nu cere rolul de moderator pentru „Acasă” din care a ieșit');
+reset role;
+
+-- Data intrării: ora serverului; doar migrarea conturilor existente păstrează o dată din trecut.
+insert into public.community_memberships (user_id, area_id, joined_at)
+select 'd1000000-0000-0000-0000-0000000000d1', apahida, '2026-01-01T00:00:00Z' from areas;
+select is((select joined_at from public.community_memberships m, areas
+           where m.user_id = 'd1000000-0000-0000-0000-0000000000d1' and m.area_id = apahida),
+  '2026-01-01T00:00:00Z'::timestamptz, 'migrarea păstrează data intrării din trecut');
+delete from public.community_memberships m using areas
+where m.user_id = 'd1000000-0000-0000-0000-0000000000d1' and m.area_id = apahida;
+insert into public.community_memberships (user_id, area_id, joined_at)
+select 'd1000000-0000-0000-0000-0000000000d1', apahida, now() + interval '1 day' from areas;
+select is((select joined_at from public.community_memberships m, areas
+           where m.user_id = 'd1000000-0000-0000-0000-0000000000d1' and m.area_id = apahida),
+  now(), 'o dată din viitor devine ora serverului');
+
+-- 16+ fără prima intrare (o stare care n-ar trebui să apară): fără acces, deci nimic de ocolit.
+alter table public.profiles disable trigger profiles_check_change;
+update public.profiles set age_group = '18_plus', age_group_set_at = now(), community_started_at = null
+where id = 'd1000000-0000-0000-0000-0000000000d1';
+alter table public.profiles enable trigger profiles_check_change;
+set local role authenticated;
+select pg_temp.as_user('d1000000-0000-0000-0000-0000000000d1');
+select is(public.my_communities(), null, '16+ fără prima intrare: fără acces');
+select throws_ok($$select public.join_community(57715)$$, '42501', 'community_access_required',
+  'și nu intră nicăieri');
+reset role;
+
+-- Datele regulii și rândul din profil nu se scriu, nu se creează și nu se șterg din aplicație.
+select ok(not has_column_privilege('authenticated', 'public.profiles', 'community_started_at', 'UPDATE'),
+  'fără drept de scriere pe community_started_at');
+select ok(not has_column_privilege('authenticated', 'public.profiles', 'community_changed_at', 'UPDATE'),
+  'fără drept de scriere pe community_changed_at');
+select ok(not has_table_privilege('authenticated', 'public.profiles', 'INSERT'), 'profilul nu se creează din aplicație');
+select ok(not has_table_privilege('authenticated', 'public.profiles', 'DELETE'), 'și nu se șterge din aplicație');
 
 select * from finish();
 rollback;
