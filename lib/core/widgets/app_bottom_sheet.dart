@@ -8,6 +8,8 @@ import 'icons/app_icon.dart';
 
 /// Bottom sheet (Înlocuire): rază 28 sus, fundal `bg`, mâner 40×5 `chipLine`,
 /// titlu Archivo 32 + subtitlu, buton „Închide” rotund `track`.
+///
+/// [compact] (AlegereManuala320): margini 16, titlu 26, subtitlu 13/17 și [leading] lângă titlu.
 class AppBottomSheet extends StatelessWidget {
   const AppBottomSheet({
     super.key,
@@ -17,6 +19,9 @@ class AppBottomSheet extends StatelessWidget {
     this.eyebrow,
     this.onClose,
     this.footer,
+    this.leading,
+    this.compact = false,
+    this.subtitleSemanticsLabel,
   });
 
   final String title;
@@ -31,6 +36,15 @@ class AppBottomSheet extends StatelessWidget {
 
   /// Acțiunea de jos (ex. PrimaryButton), lipită de marginea de jos.
   final Widget? footer;
+
+  /// Lângă titlu, la stânga (miniatura pozei în alegerea manuală compactă).
+  final Widget? leading;
+
+  /// Varianta pentru ecrane joase: margini 16, titlu 26, subtitlu 13/17.
+  final bool compact;
+
+  /// Ce citește TalkBack / VoiceOver în locul subtitlului, când acesta e scurtat.
+  final String? subtitleSemanticsLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -50,10 +64,12 @@ class AppBottomSheet extends StatelessWidget {
                 color: p.background,
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadii.sheet)),
               ),
-              padding: const EdgeInsets.fromLTRB(AppSpacing.s20, AppSpacing.s10, AppSpacing.s20, 0),
+              padding: compact
+                  ? const EdgeInsets.fromLTRB(AppSpacing.s16, AppSpacing.s8, AppSpacing.s16, 0)
+                  : const EdgeInsets.fromLTRB(AppSpacing.s20, AppSpacing.s10, AppSpacing.s20, 0),
               child: SafeArea(
                 top: false,
-                minimum: const EdgeInsets.only(bottom: AppSpacing.s20),
+                minimum: EdgeInsets.only(bottom: compact ? AppSpacing.s16 : AppSpacing.s20),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -68,10 +84,11 @@ class AppBottomSheet extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.s14),
+                    SizedBox(height: compact ? AppSpacing.s10 : AppSpacing.s14),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        if (leading != null) ...[leading!, const SizedBox(width: AppSpacing.s12)],
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,12 +101,18 @@ class AppBottomSheet extends StatelessWidget {
                                 header: true,
                                 child: Text(
                                   title.toUpperCase(),
-                                  style: AppTypography.displaySheet.withColor(p.text),
+                                  style: (compact ? AppTypography.displaySheetCompact : AppTypography.displaySheet)
+                                      .withColor(p.text),
                                 ),
                               ),
                               if (subtitle != null) ...[
-                                const SizedBox(height: AppSpacing.s6),
-                                Text(subtitle!, style: AppTypography.small.withColor(p.text2)),
+                                SizedBox(height: compact ? 3 : AppSpacing.s6),
+                                Text(
+                                  subtitle!,
+                                  semanticsLabel: subtitleSemanticsLabel,
+                                  style: (compact ? AppTypography.inter(size: 13, lineHeight: 17) : AppTypography.small)
+                                      .withColor(p.text2),
+                                ),
                               ],
                             ],
                           ),

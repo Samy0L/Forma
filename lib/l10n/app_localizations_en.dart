@@ -994,6 +994,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recognitionPickerEnable => 'Automatic recognition: turn on';
 
   @override
+  String get recognitionPickerShort => 'Pick it from the list.';
+
+  @override
   String get scanPeopleHint => 'Photograph only the machine, no people.';
 
   @override

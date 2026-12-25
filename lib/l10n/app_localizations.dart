@@ -1745,6 +1745,12 @@ abstract class AppLocalizations {
   /// **'Recunoaștere automată: activează'**
   String get recognitionPickerEnable;
 
+  /// Subtitlul scurt al alegerii manuale pe ecranele joase (AlegereManuala320); motivul întreg rămâne în eticheta citită de cititorul de ecran.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege-l din listă.'**
+  String get recognitionPickerShort;
+
   /// No description provided for @scanPeopleHint.
   ///
   /// In ro, this message translates to:

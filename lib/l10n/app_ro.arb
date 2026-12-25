@@ -628,6 +628,10 @@
   "recognitionPickerAll": "Toate aparatele",
   "recognitionPickerEmpty": "Niciun aparat nu se potrivește. Încearcă alt cuvânt.",
   "recognitionPickerEnable": "Recunoaștere automată: activează",
+  "recognitionPickerShort": "Alege-l din listă.",
+  "@recognitionPickerShort": {
+    "description": "Subtitlul scurt al alegerii manuale pe ecranele joase (AlegereManuala320); motivul întreg rămâne în eticheta citită de cititorul de ecran."
+  },
   "scanPeopleHint": "Fotografiază doar aparatul, fără oameni.",
   "recognitionConsentTitle": "Recunoaștere aparate în cloud",
   "recognitionConsentLead": "Ca să recunoască aparatul, Forma trimite poza la un model din cloud. Acordul e separat de celelalte.",

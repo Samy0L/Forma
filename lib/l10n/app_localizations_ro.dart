@@ -996,6 +996,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get recognitionPickerEnable => 'Recunoaștere automată: activează';
 
   @override
+  String get recognitionPickerShort => 'Alege-l din listă.';
+
+  @override
   String get scanPeopleHint => 'Fotografiază doar aparatul, fără oameni.';
 
   @override

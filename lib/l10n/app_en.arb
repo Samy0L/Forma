@@ -275,6 +275,7 @@
   "recognitionPickerAll": "All machines",
   "recognitionPickerEmpty": "No machine matches. Try another word.",
   "recognitionPickerEnable": "Automatic recognition: turn on",
+  "recognitionPickerShort": "Pick it from the list.",
   "scanPeopleHint": "Photograph only the machine, no people.",
   "recognitionConsentTitle": "Cloud machine recognition",
   "recognitionConsentLead": "To recognize the machine, Forma sends the photo to a cloud model. This consent is separate from the others.",

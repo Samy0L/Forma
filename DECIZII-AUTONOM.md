@@ -2184,6 +2184,14 @@ Pe `etapa-13`, din `main`. Sursa: `design/DESIGN-ajustari-2.md` și ecranele `Az
 - **Fără acorduri cu text nou**, ecranul e cel de până acum. Nota „Textul s-a schimbat. Activează din nou…” din cardul negru și de sub comutatoare a dispărut, pentru că acele acorduri sunt acum în grupul de sus.
 - **Testele de accesibilitate** nu mai verifică zonele de atingere din paginile acoperite de altă pagină sau din filele inactive (`TickerMode` oprit). Până acum nu exista în audit un ecran deschis peste Azi.
 
+### Decizii 13C: alegerea manuală pe ecranele joase
+
+- **„Înălțimea disponibilă”** e înălțimea ecranului fără barele sistemului (bara de stare, bara de navigare), nu și fără tastatură. Pragul e 700: la 700 aranjarea rămâne mare, de la 699 în jos e compactă. Altfel, la deschiderea tastaturii pe un telefon mare poza ar fi sărit în miniatură chiar sub degetul care scrie. Cu tastatura deschisă, lista se strânge ca până acum.
+- **Compactă:** miniatura pozei de 56 × 56 (rază 12) în stânga titlului, titlul de 26, subtitlul de 13/17, margini de 16. Foaia urcă cel mult până la 12 px sub bara de stare, iar lista ocupă restul: la 320 × 568 încap 5 rânduri întregi.
+- **Subtitlul scurt „Alege-l din listă.”** ascunde motivul („Fără internet.”, „Ai folosit toate scanările de azi.”, „Recunoașterea automată merge doar cu un cont.”). Varianta mai sigură: motivul întreg rămâne eticheta citită de TalkBack / VoiceOver, ca să nu se piardă cu totul. Pe ecran se vede doar textul scurt, ca în design. De confirmat de designer dacă motivul trebuie să rămână vizibil, măcar la „Fără internet”.
+- **Linkul „Recunoaștere automată: activează”** are iconița camerei (16, linie 2) în ambele aranjări, nu doar pe ecranele mici, ca să arate la fel peste tot. Cu text mărit poate trece pe două rânduri (are minim 44, nu înălțime fixă).
+- **Rândurile** rămân cele de până acum (padding 14, tot rândul se apasă). În design, „+” e un buton separat de 44 × 48; tot rândul apăsabil dă o zonă mai mare și e citit o singură dată. Numele lungi se taie pe un rând, iar cititorul de ecran citește numele întreg (testat la 320 cu text 1,3×).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
