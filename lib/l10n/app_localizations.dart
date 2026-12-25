@@ -1751,6 +1751,48 @@ abstract class AppLocalizations {
   /// **'Alege-l din listă.'**
   String get recognitionPickerShort;
 
+  /// Subtitlul alegerii manuale compacte (sub 700 px): motivul scurt (recognitionReason*, cu punct), apoi îndemnul.
+  ///
+  /// In ro, this message translates to:
+  /// **'{reason} Alege-l din listă.'**
+  String recognitionPickerWithReason(String reason);
+
+  /// Motivul scurt din subtitlul alegerii manuale compacte; se pune în recognitionPickerWithReason. Cu „Alege-l din listă.”, cel mult două rânduri la 320 px.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoașterea cere un cont.'**
+  String get recognitionReasonNoAccount;
+
+  /// No description provided for @recognitionReasonNoConsent.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără acordul pentru cloud.'**
+  String get recognitionReasonNoConsent;
+
+  /// No description provided for @recognitionReasonOffline.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără internet.'**
+  String get recognitionReasonOffline;
+
+  /// No description provided for @recognitionReasonDailyLimit.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai folosit toate scanările de azi.'**
+  String get recognitionReasonDailyLimit;
+
+  /// No description provided for @recognitionReasonFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Recunoașterea n-a mers acum.'**
+  String get recognitionReasonFailed;
+
+  /// No description provided for @recognitionReasonUnsure.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu l-am recunoscut sigur.'**
+  String get recognitionReasonUnsure;
+
   /// No description provided for @scanPeopleHint.
   ///
   /// In ro, this message translates to:

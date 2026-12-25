@@ -997,6 +997,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recognitionPickerShort => 'Pick it from the list.';
 
   @override
+  String recognitionPickerWithReason(String reason) {
+    return '$reason Pick it from the list.';
+  }
+
+  @override
+  String get recognitionReasonNoAccount => 'Recognition needs an account.';
+
+  @override
+  String get recognitionReasonNoConsent => 'No recognition consent.';
+
+  @override
+  String get recognitionReasonOffline => 'No internet.';
+
+  @override
+  String get recognitionReasonDailyLimit =>
+      'You\'ve used all of today\'s scans.';
+
+  @override
+  String get recognitionReasonFailed => 'Recognition failed just now.';
+
+  @override
+  String get recognitionReasonUnsure => 'I couldn\'t recognize it for sure.';
+
+  @override
   String get scanPeopleHint => 'Photograph only the machine, no people.';
 
   @override

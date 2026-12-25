@@ -2201,6 +2201,19 @@ Pe `etapa-13`, din `main`. Sursa: `design/DESIGN-ajustari-2.md` și ecranele `Az
 - **Nu primește atingeri și nu se citește:** o atingere pe ultimul rând, sub umbră, ajunge la rând (de exemplu la linkul „Detalii”). TalkBack / VoiceOver nu o anunță.
 - **Widgetul** e `BottomScrollFade` din `core/widgets`, ca să fie folosit la fel și în alte foi, dacă designul o cere.
 
+## Etapa 13, partea a doua: răspunsurile designerului (25.12.2026)
+
+**Sub-pași:** 13E motivul pe ecran în alegerea manuală compactă, 13F foaia „Citește textul nou” doar pentru citit.
+
+### Decizii 13E: motivul în subtitlul alegerii manuale compacte
+
+- **Subtitlul compact** e „<motiv scurt> Alege-l din listă.” (de exemplu „Fără internet. Alege-l din listă.”), cu motivul pe ecran, cum a cerut designerul. Fără motiv rămâne „Alege-l din listă.”. Eticheta separată pentru TalkBack / VoiceOver din 13C dispare: se citește exact ce se vede.
+- **Motivele scurte** sunt texte noi, câte unul pe motiv. Am ales lungimea astfel încât, la 320 px cu text 1×, subtitlul să încapă în cel mult două rânduri („poate trece pe două rânduri”), în ro și en; testul le măsoară pe toate. Lățimea subtitlului la 320 e doar 164 px (lângă miniatură și butonul Închide), deci chiar „Fără internet. Alege-l din listă.” ocupă două rânduri. Pentru asta am scurtat două motive: „Recunoașterea cere un cont.” și „Fără acordul pentru cloud.”. Cu text mărit, subtitlul poate avea trei rânduri; nu se taie nimic, antetul crește, iar lista rămâne derulabilă.
+- **„Ai folosit toate scanările de azi.”**, nu „cele 30 de scanări”: limita de 30 stă pe server (`begin_equipment_recognition`), iar aplicația nu o cunoaște. Dacă limita se schimbă pe server, o aplicație deja instalată ar afișa un număr greșit. Textul fără număr rămâne adevărat și e la fel cu cel din aranjarea mare. De confirmat cu designerul, dacă vrea numărul.
+- **„Nu l-am recunoscut sigur.”** e motivul la un rezultat nesigur, cum l-a dat designerul. En: “I couldn't recognize it for sure.”.
+- **Aranjarea mare** rămâne cum era: acolo subtitlul e deja motivul întreg („Fără internet. Alege aparatul din listă.”), deci nu se repetă. Testat pentru fiecare motiv.
+- **Lista la 320:** cu subtitlul pe două rânduri, la 320 × 568 cu text 1× tot se văd 5 rânduri întregi (testat pentru fiecare motiv).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

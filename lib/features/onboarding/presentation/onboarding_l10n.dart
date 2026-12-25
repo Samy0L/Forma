@@ -219,6 +219,15 @@ String unsureDetail(AppLocalizations l, List<EquipmentType> alternatives) {
 }
 
 /// De ce aparatul se alege din listă (Scanare și alegerea manuală).
+/// Motivul scurt, pentru subtitlul alegerii manuale compacte („Fără internet. Alege-l din listă.”).
+String manualReasonShort(AppLocalizations l, ManualReason reason) => switch (reason) {
+  ManualReason.noAccount => l.recognitionReasonNoAccount,
+  ManualReason.noConsent => l.recognitionReasonNoConsent,
+  ManualReason.offline => l.recognitionReasonOffline,
+  ManualReason.dailyLimit => l.recognitionReasonDailyLimit,
+  ManualReason.failed => l.recognitionReasonFailed,
+};
+
 String manualReasonText(AppLocalizations l, ManualReason reason) => switch (reason) {
   ManualReason.noAccount => l.recognitionManualNoAccount,
   ManualReason.noConsent => l.recognitionManualNoConsent,

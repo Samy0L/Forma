@@ -999,6 +999,30 @@ class AppLocalizationsRo extends AppLocalizations {
   String get recognitionPickerShort => 'Alege-l din listă.';
 
   @override
+  String recognitionPickerWithReason(String reason) {
+    return '$reason Alege-l din listă.';
+  }
+
+  @override
+  String get recognitionReasonNoAccount => 'Recunoașterea cere un cont.';
+
+  @override
+  String get recognitionReasonNoConsent => 'Fără acordul pentru cloud.';
+
+  @override
+  String get recognitionReasonOffline => 'Fără internet.';
+
+  @override
+  String get recognitionReasonDailyLimit =>
+      'Ai folosit toate scanările de azi.';
+
+  @override
+  String get recognitionReasonFailed => 'Recunoașterea n-a mers acum.';
+
+  @override
+  String get recognitionReasonUnsure => 'Nu l-am recunoscut sigur.';
+
+  @override
   String get scanPeopleHint => 'Fotografiază doar aparatul, fără oameni.';
 
   @override

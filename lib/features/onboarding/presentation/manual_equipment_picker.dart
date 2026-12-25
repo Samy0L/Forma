@@ -11,7 +11,9 @@ import 'onboarding_l10n.dart';
 /// Alegerea manuală ajutată de poză: poza deasupra, căutarea și lista celor 21 de tipuri, cu
 /// iconițe. Merge complet fără internet; poza stă doar în memorie, cât e deschisă foaia.
 ///
-/// [lead]: de ce se alege manual (fără internet, limita zilnică…). [variants]: la un rezultat
+/// [lead]: de ce se alege manual (fără internet, limita zilnică…), subtitlul aranjării mari.
+/// [reason]: același motiv, scurt, pentru aranjarea compactă („Fără internet. Alege-l din listă.”);
+/// fără el, subtitlul compact e doar „Alege-l din listă.”. [variants]: la un rezultat
 /// nesigur, variantele modelului, primele. [owned]: aparatele deja în profil (bifate).
 /// [onEnableRecognition]: fără acordul pentru cloud, linkul discret „Recunoaștere automată:
 /// activează”; foaia se închide fără alegere, apoi se cheamă funcția.
@@ -20,6 +22,7 @@ Future<EquipmentType?> showManualEquipmentPicker(
   BuildContext context, {
   required Uint8List photo,
   required String lead,
+  String? reason,
   List<EquipmentType> variants = const [],
   Set<EquipmentType> owned = const {},
   VoidCallback? onEnableRecognition,
@@ -28,6 +31,7 @@ Future<EquipmentType?> showManualEquipmentPicker(
   builder: (context) => ManualEquipmentPicker(
     photo: photo,
     lead: lead,
+    reason: reason,
     variants: variants,
     owned: owned,
     onEnableRecognition: onEnableRecognition,
@@ -39,6 +43,7 @@ class ManualEquipmentPicker extends StatefulWidget {
     super.key,
     required this.photo,
     required this.lead,
+    this.reason,
     this.variants = const [],
     this.owned = const {},
     this.onEnableRecognition,
@@ -46,6 +51,7 @@ class ManualEquipmentPicker extends StatefulWidget {
 
   final Uint8List photo;
   final String lead;
+  final String? reason;
   final List<EquipmentType> variants;
   final Set<EquipmentType> owned;
   final VoidCallback? onEnableRecognition;
@@ -140,7 +146,8 @@ class _ManualEquipmentPickerState extends State<ManualEquipmentPicker> {
     };
 
     // Pe ecranele joase (sub 700 px fără barele sistemului), poza devine miniatură lângă titlu și
-    // subtitlul se scurtează, ca lista să aibă loc pentru ~5 rânduri (AlegereManuala320).
+    // subtitlul se scurtează la motivul scurt + „Alege-l din listă.” (poate trece pe două rânduri;
+    // antetul crește), ca lista să aibă loc pentru ~5 rânduri (AlegereManuala320).
     if (media.size.height - media.padding.vertical < compactBelow) {
       return Padding(
         padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
@@ -150,8 +157,9 @@ class _ManualEquipmentPickerState extends State<ManualEquipmentPicker> {
           child: AppBottomSheet(
             compact: true,
             title: l10n.equipmentConfirmTitle,
-            subtitle: l10n.recognitionPickerShort,
-            subtitleSemanticsLabel: widget.lead,
+            subtitle: widget.reason == null
+                ? l10n.recognitionPickerShort
+                : l10n.recognitionPickerWithReason(widget.reason!),
             leading: _photo(context, l10n, size: const Size.square(56), radius: AppRadii.control),
             child: Flexible(
               child: Column(

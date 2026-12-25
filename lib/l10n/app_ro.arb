@@ -632,6 +632,24 @@
   "@recognitionPickerShort": {
     "description": "Subtitlul scurt al alegerii manuale pe ecranele joase (AlegereManuala320); motivul întreg rămâne în eticheta citită de cititorul de ecran."
   },
+  "recognitionPickerWithReason": "{reason} Alege-l din listă.",
+  "@recognitionPickerWithReason": {
+    "description": "Subtitlul alegerii manuale compacte (sub 700 px): motivul scurt (recognitionReason*, cu punct), apoi îndemnul.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "recognitionReasonNoAccount": "Recunoașterea cere un cont.",
+  "@recognitionReasonNoAccount": {
+    "description": "Motivul scurt din subtitlul alegerii manuale compacte; se pune în recognitionPickerWithReason. Cu „Alege-l din listă.”, cel mult două rânduri la 320 px."
+  },
+  "recognitionReasonNoConsent": "Fără acordul pentru cloud.",
+  "recognitionReasonOffline": "Fără internet.",
+  "recognitionReasonDailyLimit": "Ai folosit toate scanările de azi.",
+  "recognitionReasonFailed": "Recunoașterea n-a mers acum.",
+  "recognitionReasonUnsure": "Nu l-am recunoscut sigur.",
   "scanPeopleHint": "Fotografiază doar aparatul, fără oameni.",
   "recognitionConsentTitle": "Recunoaștere aparate în cloud",
   "recognitionConsentLead": "Ca să recunoască aparatul, Forma trimite poza la un model din cloud. Acordul e separat de celelalte.",

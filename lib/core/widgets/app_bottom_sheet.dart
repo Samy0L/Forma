@@ -21,7 +21,6 @@ class AppBottomSheet extends StatelessWidget {
     this.footer,
     this.leading,
     this.compact = false,
-    this.subtitleSemanticsLabel,
   });
 
   final String title;
@@ -42,9 +41,6 @@ class AppBottomSheet extends StatelessWidget {
 
   /// Varianta pentru ecrane joase: margini 16, titlu 26, subtitlu 13/17.
   final bool compact;
-
-  /// Ce citește TalkBack / VoiceOver în locul subtitlului, când acesta e scurtat.
-  final String? subtitleSemanticsLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +105,6 @@ class AppBottomSheet extends StatelessWidget {
                                 SizedBox(height: compact ? 3 : AppSpacing.s6),
                                 Text(
                                   subtitle!,
-                                  semanticsLabel: subtitleSemanticsLabel,
                                   style: (compact ? AppTypography.inter(size: 13, lineHeight: 17) : AppTypography.small)
                                       .withColor(p.text2),
                                 ),

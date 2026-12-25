@@ -170,6 +170,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       context,
       photo: photo.bytes,
       lead: l10n.recognitionPickerUnsure,
+      reason: l10n.recognitionReasonUnsure,
       variants: detection.alternatives,
       owned: _owned,
     );
@@ -192,6 +193,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       context,
       photo: photo.bytes,
       lead: lead,
+      reason: manualReasonShort(AppLocalizations.of(context), _manualReason),
       owned: _owned,
       onEnableRecognition: canEnable ? () => unawaited(_enableRecognition(photo)) : null,
     );
