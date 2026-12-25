@@ -2050,6 +2050,15 @@ Ramura `etapa-12`, din `main` (`v0.11.0`). Designul: `design/screens/` (AziSarit
 
 Deciziile fiecărui sub-pas, mai jos, pe măsură ce le iau.
 
+### Decizii 12A: iconița și favicon-ul
+
+- **PNG-urile din SVG:** `tool/icons/render.ts`, rulat cu `npm run icons` (Deno din repo plus `resvg` pe WebAssembly, luat de pe npm la prima rulare, licența MPL-2.0; e doar o unealtă de dezvoltare și nu intră în aplicație). Apoi `dart run flutter_launcher_icons` (dependență de dezvoltare, config în `flutter_launcher_icons.yaml`).
+- **iOS:** din `iconita-1024.svg`, pătrată, fără canal alfa (`remove_alpha_ios`). Generatorul pune și mărimile de iPad în `Contents.json`; nu strică nimic, deși aplicația e doar pentru iPhone.
+- **Android:** adaptivă (fundal `#D6F84A` + `android-foreground.svg`) și monocromă. Generatorul adaugă implicit o margine de 16 % în jurul literei, deci ar fi micșorat-o față de design; am pus-o la 0 %, pentru că SVG-ul are deja litera în zona sigură. Iconița veche (Android 7, fără formă adaptivă) e varianta rotunjită din `favicon.svg`.
+- **Problema generatorului pe iOS:** `flutter_launcher_icons` 0.14.4 scrie `AppIcon` în loc de `YES` la `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS` din `project.pbxproj`. Am refăcut fișierul din git, iar `test/app/app_icon_test.dart` verifică setarea; pasul e scris și în comentariul scriptului.
+- **Panoul web:** `favicon.svg` (același ca în design), plus PNG 32 și 16, legate din `index.html`. Iconițele din manifest (192, 512 și „maskable”) vin din aceleași SVG-uri; cele „maskable” au fundalul lime pe toată suprafața și litera în zona sigură.
+- **Neschimbat:** iconița mică din notificări (`ic_stat_reminder`, clopoțelul). Designul nu cere o variantă nouă pentru ea.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
