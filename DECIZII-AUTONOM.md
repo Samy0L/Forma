@@ -2290,6 +2290,13 @@ Subagentul a citit doar `20261229100000_two_communities.sql` și `DESIGN-doua-co
 
 Migrarea am modificat-o pe loc: n-a fost aplicată nicăieri în afara serverului local (nici pe forma-dev).
 
+### 14E: capturile pentru magazine
+
+- 14 capturi brute, 1080 × 2400, de pe emulator (Medium Phone API 37, 420 dpi), build `profile`, în `design/magazine/capturi/` (`ro_…` / `en_…`) și în arhiva `capturi-magazine.zip` din rădăcină (ignorată de git). Testul și driverul au fost temporare și sunt șterse.
+- Ecranele: 1 Azi, 2 antrenamentul ghidat (seria), **2b „Cum se face”** (exercițiul cu indicațiile; în antrenament, indicațiile sunt pe ecranul deschis din „Cum se face”, așa că am pus amândouă), 3 Planul tău (sala din design, 5 aparate), 4 Progres, 5 Comunitate (Cluj-Napoca „Acasă” și Baia de Criș), 6 scanarea aparatelor (cu aparatul recunoscut).
+- Datele: un plan început pe 23 noiembrie, cu 11 antrenamente și greutăți care cresc; ziua e vineri, 18 decembrie. Numele din chat sunt inventate și scurte (Ioana M., Radu T., Mara P.), ca în design. În engleză, conversația e tradusă (în aplicație, mesajele sunt cum le scriu oamenii).
+- Bara de stare a telefonului nu apare (e doar ecranul aplicației, cu spațiul ei sus și jos). Se poate adăuga la machete, dacă magazinele sau designerul o cer.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

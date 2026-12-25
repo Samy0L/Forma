@@ -56,3 +56,6 @@ app.*.map.json
 
 # Capturile pentru designer, arhivate (se refac din design/png/fara-design/)
 /fara-design.zip
+
+# Capturile pentru magazine, arhivate (se refac din design/magazine/capturi/)
+/capturi-magazine.zip
