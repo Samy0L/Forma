@@ -9,4 +9,8 @@
     <!-- Id-ul de instalare Sentry și starea telemetriei (pasul 15): un telefon restaurat primește id nou. -->
     <exclude domain="file" path="INSTALLATION" />
     <exclude domain="file" path="telemetry_state.json" />
+    <!-- Id-urile evenimentelor Forma din calendarul telefonului: pe Android sunt numere de rând
+         locale. Pe alt telefon ar putea indica evenimente străine, pe care sincronizarea le-ar muta
+         sau șterge. După restaurare, sincronizarea calendarului pornește din nou de la zero. -->
+    <exclude domain="file" path="data/calendar.json" />
 </full-backup-content>

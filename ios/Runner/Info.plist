@@ -10,6 +10,11 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ro</string>
+		<string>en</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Forma</string>
 	<key>CFBundleExecutable</key>
@@ -60,22 +65,13 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-	<key>UISupportedInterfaceOrientations~ipad</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Forma folosește camera ca să recunoască aparatele din sală și pentru pozele de start. Pozele nu ajung în galeria telefonului.</string>
+	<string>Forma folosește camera ca să recunoască aparatele din sală și pentru pozele de progres. Pozele nu ajung în galeria telefonului.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Forma folosește Face ID ca să deschidă pozele tale private. Doar tu le poți vedea.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Forma folosește zona aproximativă (orașul și cartierul) ca să-ți arate grupul local. Locația exactă nu e folosită și nu pleacă de pe telefon.</string>
+	<string>Forma folosește locația aproximativă o singură dată, când o ceri, ca să-ți sugereze localitățile din apropiere. Calculul se face pe telefon și coordonatele nu pleacă de pe el.</string>
 	<key>NSLocationDefaultAccuracyReduced</key>
 	<true/>
 	<key>NSCalendarsUsageDescription</key>
@@ -99,7 +95,9 @@
 	<array>
 		<string>message</string>
 	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Forma poate recunoaște un aparat dintr-o poză pe care o alegi din galerie.</string>
+	<string>Forma deschide galeria doar când alegi tu o poză: un aparat de recunoscut sau o poză de progres. Pozele de progres rămân criptate în aplicație.</string>
 </dict>
 </plist>

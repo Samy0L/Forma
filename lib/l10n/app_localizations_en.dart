@@ -501,7 +501,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get replaceScopeToday => 'Today only';
 
   @override
-  String get replaceScopePermanent => 'Permanently in plan';
+  String get replaceScopePermanent => 'Permanently in the plan';
 
   @override
   String replaceWith(String exercise) {
@@ -644,7 +644,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playerShoulderPressDescription =>
-      'Looping mannequin: presses the dumbbells overhead in 1 second and lowers them in 2 seconds. The shoulders are highlighted.';
+      'Looping figure: presses the dumbbells overhead in 1 second and lowers them in 2 seconds. The shoulders are highlighted.';
 
   @override
   String get cueElbowsUnderWrists => 'Elbows under\nwrists';
@@ -744,7 +744,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photosLead =>
-      'In 4 weeks you compare them with new ones. Progress shows better than on the scale.';
+      'In 4 weeks, compare them with new ones. Progress shows up better in photos than on the scale.';
 
   @override
   String get photoAngleFront => 'Front';
@@ -940,7 +940,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanUnsure =>
-      'I\'m not sure which machine this is. I added it to the list with “Confirm”.';
+      'I\'m not sure which machine this is. I added it to the list, marked “Confirm”.';
 
   @override
   String get recognitionManualNoAccount =>
@@ -948,7 +948,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recognitionManualNoConsent =>
-      'Without consent for cloud recognition, you pick the machine from the list.';
+      'Without cloud recognition consent, you pick the machine from the list.';
 
   @override
   String get recognitionManualOffline =>
@@ -996,7 +996,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recognitionConsentLead =>
-      'To recognise the machine, Forma sends the photo to a cloud model. This consent is separate from the others.';
+      'To recognize the machine, Forma sends the photo to a cloud model. This consent is separate from the others.';
 
   @override
   String get recognitionConsentWhat =>
@@ -1076,13 +1076,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipmentRemove => 'I don\'t have this machine';
 
   @override
-  String get equipmentRemoveDetail => 'I\'ll remove it from the list';
+  String get equipmentRemoveDetail => 'Remove it from the list';
 
   @override
   String get equipmentAddSubtitle => 'Tap a machine you have.';
 
   @override
-  String get equipmentAllAdded => 'You\'ve added every machine I know.';
+  String get equipmentAllAdded => 'You\'ve added every machine on the list.';
 
   @override
   String get equipmentChestPressLong => 'Chest press machine';
@@ -1192,7 +1192,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get strengthLead =>
-      'The weight you already use and how many reps you do with it. That way you won\'t stall.';
+      'The weight you already use and how many reps you do with it, so you keep making progress.';
 
   @override
   String strengthStart(int sets, int reps, String load) {
@@ -1248,7 +1248,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get daysTipTooMany =>
-      'As a beginner, 5+ days raise the risk of fatigue. You can start with 3 and add more later.';
+      'For a beginner, 5 or more days raise the risk of fatigue. You can start with 3 and add more later.';
 
   @override
   String get daysTipConsecutive =>
@@ -1361,11 +1361,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planProgressionBody =>
-      'When you complete every rep two workouts in a row, I add 2.5 kg. You just follow the plan.';
+      'When you complete every rep two workouts in a row, the weight goes up by 2.5 kg. You just follow the plan.';
 
   @override
   String planInjuryNote(String areas) {
-    return 'We left out exercises for your $areas. If the pain persists, see a doctor.';
+    return 'We\'ve left out exercises that load your $areas. If the pain persists, see a doctor.';
   }
 
   @override
@@ -1533,7 +1533,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseGobletSquat => 'Goblet squat';
 
   @override
-  String get exerciseChairSquat => 'Squat to a chair';
+  String get exerciseChairSquat => 'Chair squat';
 
   @override
   String get exerciseDumbbellLunge => 'Dumbbell lunges';
@@ -1771,7 +1771,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryChatMentorText =>
-      'On the leg press, don\'t lock your knees at the top. Better a lighter weight and the full range of motion.';
+      'On the leg press, don\'t lock your knees at the top. Better to go lighter and use the full range of motion.';
 
   @override
   String get galleryChatMemberName => 'Radu T.';
@@ -1942,12 +1942,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String playerSilhouetteDescription(String muscles) {
-    return 'Silhouette with the worked muscles highlighted: $muscles.';
+    return 'Silhouette with the muscles worked highlighted: $muscles.';
   }
 
   @override
   String playerClipDescription(String muscles) {
-    return 'Looping clip showing the movement. Worked muscles: $muscles.';
+    return 'Looping clip showing the movement. Muscles worked: $muscles.';
   }
 
   @override
@@ -3049,8 +3049,7 @@ class AppLocalizationsEn extends AppLocalizations {
       '3 minutes on the bike or brisk walking, at an easy pace.';
 
   @override
-  String get warmupMarch =>
-      '1 minute of marching on the spot, at an easy pace.';
+  String get warmupMarch => '1 minute of marching in place, at an easy pace.';
 
   @override
   String get warmupShoulders =>
@@ -3679,7 +3678,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String moderationLead(String area) {
-    return 'Reported messages from the $area groups. Your decision applies for every member.';
+    return 'Reported messages from the $area groups. Your decision applies to every member.';
   }
 
   @override
@@ -4242,7 +4241,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataSourcesSiruta => 'INS, SIRUTA register 2025';
 
   @override
-  String get dataSourcesCcBy => 'Licence CC BY 4.0';
+  String get dataSourcesCcBy => 'License CC BY 4.0';
 
   @override
   String get dataSourcesLocalitiesUse =>
@@ -4255,7 +4254,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dataSourcesWikidata => 'Wikidata';
 
   @override
-  String get dataSourcesCc0 => 'Licence CC0 1.0 (public domain)';
+  String get dataSourcesCc0 => 'License CC0 1.0 (public domain)';
 
   @override
   String get dataSourcesCoordinatesUse =>
@@ -4353,7 +4352,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentsRecognitionBody =>
-      'The photo of the machine, downsized and without location, is analysed by Google Vertex AI in the EU. We don\'t keep it.';
+      'The photo of the machine, downsized and without location, is analyzed by Google Vertex AI in the EU. We don\'t keep it.';
 
   @override
   String get consentsRecognitionWithdrawNote =>
@@ -4412,7 +4411,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentsCreate => 'Create account';
 
   @override
-  String get consentsHintRequired => 'Tick Terms and privacy to continue.';
+  String get consentsHintRequired => 'Check Terms and privacy to continue.';
 
   @override
   String get consentsHintSaved =>
@@ -4546,7 +4545,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountFailureAgeLocked =>
-      'Your age group can no longer be changed upwards.';
+      'Your age group can no longer be changed to an older one.';
 
   @override
   String get accountFailureLocalityTooSoon =>
@@ -4723,7 +4722,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get avatarBgCoral => 'coral';
 
   @override
-  String get avatarBgGrey => 'grey';
+  String get avatarBgGrey => 'gray';
 
   @override
   String get avatarBgPink => 'pink';
@@ -4823,12 +4822,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String moveSubtitleToday(String session, String length) {
-    return '$session, $length. Pick today or a free day until Sunday.';
+    return '$session, $length. Pick today or a free day through Sunday.';
   }
 
   @override
   String moveSubtitle(String session, String length) {
-    return '$session, $length. Pick a free day from today until Sunday.';
+    return '$session, $length. Pick a free day from today through Sunday.';
   }
 
   @override
@@ -5543,7 +5542,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminCodeLabel => '6-digit code';
 
   @override
-  String get adminCodeInvalid => 'The code has 6 digits.';
+  String get adminCodeInvalid => 'The code must be 6 digits.';
 
   @override
   String get adminCodeFailed =>

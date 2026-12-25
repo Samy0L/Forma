@@ -1805,6 +1805,214 @@ Regulile stratului:
 - **Testul:** Autentificarea intră în auditul de accesibilitate. Excepția pentru pastilele din `Wrap` a fost scoasă.
 - **Zilele din „Zile” pe 320 px:** așteaptă designul tău (TODO).
 
+## Plan pas 10 (lucru autonom, noaptea de 25.12.2026): pregătirea tehnică pentru lansare
+
+Ramura `etapa-10`, din `main` (`v0.9.0`). Reguli: nimic pe `main`, pe forma-dev, în consolă sau în Google Cloud; fără conturi și fără chei noi. Câte un commit pe sub-pas, push pe `origin/etapa-10`. Ce nu pot hotărî singur notez aici, cu varianta mea recomandată, și merg mai departe.
+
+**10A. Secretele în istoricul git.**
+- Caut în toate commit-urile, pe toate ramurile, cu `git log -p --all` și expresii regulate:
+  - cheile Supabase (`sb_secret_`, `service_role`, JWT-uri `eyJ…`);
+  - cheile private (`-----BEGIN`), cheile Google (`AIza`, conturile de serviciu), AWS (`AKIA`);
+  - tokenurile GitHub, Sentry și PostHog (personal API key `phx_`);
+  - parolele scrise în cod (`password=`) și URL-urile `postgresql://` cu parolă.
+- Caut fișierele comise vreodată: `.env*`, `env/*.json` (în afară de `example.json`), `*.jks`, `*.keystore`, `key.properties`, `*.p8`, `*.p12`, `google-services.json`, `GoogleService-Info.plist`, credențialele gcloud.
+- **Fără unelte noi** (gitleaks ar fi un binar descărcat): doar git și grep.
+- Dacă găsesc ceva, nu rescriu istoricul și nu fac force push. Îți spun ce și unde.
+- Ce e public prin natura lui (cheia publishable / anon, cheia de proiect PostHog `phc_`, DSN-ul Sentry) nu e secret, dar îl notez dacă apare în git.
+
+**10B. Build-ul de release Android.**
+- Rulez `flutter build appbundle --release`, cu semnarea de debug din `build.gradle.kts`, doar pentru verificare. Verific:
+  - **R8:** Flutter pornește micșorarea codului și a resurselor în release. Regulile pluginurilor vin în AAR-urile lor (`consumer-rules`). Adaug `proguard-rules.pro` doar dacă R8 cere ceva (avertismente „Missing class”) sau dacă aplicația pică pe build-ul de release.
+  - **Obfuscarea:** cu `--obfuscate --split-debug-info=build/symbols`. Simbolurile rămân doar local (sunt deja ignorate în `.gitignore`), pentru încărcarea ulterioară în Sentry. Notez comanda în LANSARE.md. Încărcarea o face pluginul `sentry_dart_plugin` sau CLI-ul Sentry, cu tokenul tău, deci nu acum.
+  - **Backup-ul:** `allowBackup` rămâne pornit, pentru plan și istoric. Regulile există din pașii 6 și 15; le verific față de căile reale de pe telefon:
+    - pozele criptate (`files/photos/`);
+    - cheia din secure storage (`shared_prefs/FlutterSecureStorage.xml`);
+    - id-urile Sentry și PostHog, plus `telemetry_state.json`.
+
+    Verific și ce ar mai trebui exclus: coada PostHog, sesiunea Supabase.
+  - **Doar HTTPS:** `network_security_config.xml` cu `cleartextTrafficPermitted="false"`. În debug păstrez excepția pentru serverul local (`10.0.2.2`, `127.0.0.1`), printr-un fișier separat în `src/debug`.
+  - **Mărimea AAB-ului:** notez dimensiunea și ce ocupă cel mai mult (`--analyze-size`, pe arm64).
+  - **Manifestul final:** îl citesc din build și îl compar cu lista de permisiuni (10E).
+- **Testele de flux pe profile:** testele de flux sunt teste de widget (`test/features/...flow`); rulează pe mașina locală, nu pe un build. Pe build-ul de profile, pe emulatorul local, le rulez cu `flutter drive --profile`, prin `integration_test`, fără server (fără env).
+  - `integration_test` vine cu Flutter SDK, ca `flutter_test`, deci nu e un pachet nou de pe pub.dev. Adaug un `integration_test/` care rulează aceleași fluxuri principale: chestionar → plan → antrenament ghidat → sumar.
+  - Dacă emulatorul nu pornește sau `flutter drive` nu merge pe Windows, notez și merg mai departe.
+
+**10C. iOS fără Mac.**
+- **`ios/Runner/PrivacyInfo.xcprivacy`**, inclus în ținta Runner prin `project.pbxproj`, scris de mână:
+  - API-urile cu motiv cerute de Apple: UserDefaults, data fișierelor, timpul de la pornire, spațiul de pe disc. Le declar pe cele folosite de codul nostru sau de pluginuri care nu au manifest propriu; verific fiecare plugin din pub cache.
+  - Datele colectate, aliniate cu răspunsurile din LANSARE.md §10 (App Privacy): email, id de utilizator, conținutul scris de utilizator, zona aproximativă, rapoartele de erori și interacțiunea cu aplicația (doar cu acord), fără tracking.
+- **Textele permisiunilor în ro și en:** `ro.lproj/InfoPlist.strings` și `en.lproj/InfoPlist.strings`, cu `PBXVariantGroup` în proiect și `ro` în `knownRegions`. `Info.plist` păstrează textele în română ca rezervă.
+- **Podfile pentru permission_handler:**
+  - Flutter 3.50 folosește implicit Swift Package Manager. permission_handler 9.7 își ia acolo permisiunile din cheile `NS…UsageDescription` din `Info.plist`, deci nu mai e nevoie de nimic.
+  - Scriu totuși `ios/Podfile` (șablonul Flutter, cu `platform :ios` la versiunea minimă cerută de pluginuri). Are macro-urile `PERMISSION_CAMERA`, `PERMISSION_LOCATION_WHENINUSE` și `PERMISSION_NOTIFICATIONS`, pentru cazul în care build-ul trece pe CocoaPods (un plugin fără Swift Package Manager).
+- **Restul de „pe Mac” care se poate scrie ca fișier:**
+  - **Folderul pozelor exclus din backup-ul iCloud:** un apel mic în `AppDelegate.swift`, la pornire, cu `isExcludedFromBackup` pe `Application Support/photos`.
+  - **`ITSAppUsesNonExemptEncryption` = false** în `Info.plist`. Folosim doar HTTPS și AES pentru fișiere locale, deci intrăm la excepție. Tu confirmi la prima trimitere.
+  - **Orientarea:** aplicația e gândită doar pentru portret (pe Android, `MainActivity` nu blochează). Verific ce face codul Dart.
+  - **`codemagic.yaml`:** recomand să-l scriu în pasul cu Codemagic, după ce există contul și grupurile de variabile, ca numele să se potrivească. Nu-l scriu acum.
+- **Ce se poate verifica doar pe Mac sau pe Codemagic** rămâne în LANSARE.md §8:
+  - că build-ul trece;
+  - că raportul de confidențialitate generat de Xcode conține manifestele;
+  - că dialogurile de permisiuni apar în ambele limbi.
+
+**10D. Dependențele.**
+- `flutter pub outdated`, apoi vulnerabilitățile cunoscute:
+  - pentru pub, întreb baza publică osv.dev, cu numele și versiunile pachetelor din `pubspec.lock` (fără alte date);
+  - pentru npm (CLI-ul Supabase), rulez `npm audit`.
+- Actualizez doar versiunile patch și minor compatibile, cu toate testele trecute. Versiunile majore le listez în raport, cu recomandarea mea, fără să le schimb.
+
+**10E. Permisiunile.**
+- Lista finală, în LANSARE.md: Android din manifestul unit al build-ului de release, iOS din `Info.plist`. Fiecare are motivul și ecranul care o cere. Scot ce nu folosim (dacă un plugin aduce o permisiune nefolosită, `tools:node="remove"`).
+
+**10F. Textele pentru magazine, în ro și en**, în `design/magazine/`:
+- numele;
+- descrierea scurtă (Play, 80 de caractere) și subtitlul (App Store, 30);
+- descrierea lungă;
+- cuvintele cheie (App Store, 100 de caractere);
+- notele pentru reviewer: contul de test, ce e Comunitatea, cum se moderează, unde e ștergerea contului.
+
+Fără promisiuni medicale și fără „rezultate garantate”. Pentru conținut, din DESIGN.md și din aplicație.
+
+**10G. Engleza.** Trec prin `app_en.arb` (și textele en din catalog, dacă au aceeași problemă). Repar ce sună tradus din română, fără să schimb cheile ARB sau sensul. Mai verific:
+- textele lungi, prin testele de încadrare (en, 320 px);
+- textele legale, pe care nu le ating (au versiune și le hotărăști tu).
+
+**La final:** analyze, toate testele, AAB-ul de release, raportul.
+
+**Hotărâri pe care nu le iau singur** (cu varianta recomandată; le completez pe parcurs):
+- **Id-ul aplicației** (`ro.numeletau.forma`, pe ambele platforme): rămâne până îl alegi tu (LANSARE.md §1). Recomand să-l alegi înainte de prima încărcare în Play Console, pentru că nu se mai poate schimba.
+- **`codemagic.yaml`:** în pasul cu Codemagic (vezi 10C).
+
+### Decizii 10A: secretele în istoricul git (curat)
+
+Am scanat 154 de commit-uri, pe toate ramurile: numele fișierelor comise vreodată și fiecare linie adăugată.
+- **Fișiere:** singurul fișier din `env/` comis vreodată e `env/example.json`, cu valori goale în toate cele trei versiuni. Nu apar `.env`, keystore-uri, `key.properties`, `.p8` / `.p12`, `google-services.json` sau chei de cont de serviciu. `env/dev.json`, `android/local.properties` și `android/key.properties` sunt ignorate de git.
+- **Conținut:** fără chei Supabase (`sb_secret_`, JWT-uri, adresele reale `<ref>.supabase.co`), fără chei private reale, chei Google / AWS, tokenuri GitHub, chei PostHog personale sau tokenuri Sentry. Fără URL-uri Postgres cu parolă.
+- **Potriviri false, verificate una câte una:**
+  - `phc_abcd…` / `phx_abcd…` și DSN-ul `0123…@o4508000000000000` din testele telemetriei;
+  - PEM-urile „fals” / „AAAA” și cheia generată în testele funcției `recognize-equipment`;
+  - domeniile-exemplu `abcdefgh.supabase.co` și `x.supabase.co`;
+  - cheia TOTP de exemplu `JBSWY3DPEHPK3PXP`;
+  - `forma-dev.supabase.co` în testul codului QR (numele proiectului, nu o cheie).
+- **`supabase/config.jsonc`:** doar `env(...)`, fără valori. Scripturile e2e iau cheile locale din `supabase status`, la rulare.
+- **Pentru data viitoare:** `tool/secrets_scan.sh` face aceeași căutare și ascunde valorile în rezultat. L-am trecut în LANSARE.md §11.
+
+### Decizii 10C: iOS fără Mac
+
+- **PrivacyInfo.xcprivacy:**
+  - Am verificat cele 19 pluginuri iOS. Toate au manifest propriu, cu două excepții:
+    - `path_provider_foundation` 2.6, care nu mai are cod nativ (merge prin FFI);
+    - `sentry_flutter`, care aduce SDK-ul Sentry Cocoa, cu manifestul lui.
+  - **API-uri cu motiv:** în codul nostru, singurul e data fișierelor (`stat`) din cache-ul clipurilor → `C617.1`. UserDefaults îl declară `shared_preferences_foundation`, care vine indirect.
+  - **Date colectate:** exact lista din LANSARE.md §10, cu o excepție: pozele trimise la recunoașterea aparatelor. Nu le declar până la hotărârea din §4b (dacă Google le păstrează).
+- **Textele permisiunilor:**
+  - **ro:** aceleași ca în `Info.plist`.
+  - **en:** traduse firesc, cu numele din `app_en.arb` („Forma · Workout”, „Suggest free days”).
+  - Am adăugat `CFBundleLocalizations` (ro, en): fără el, iOS nu dă aplicației Flutter limba română chiar dacă telefonul e în română.
+- **Podfile: nu.** `posthog_flutter` și `sentry_flutter` au doar `Package.swift`, deci build-ul iOS merge numai cu Swift Package Manager (implicit în Flutter 3.50). Acolo, `permission_handler` 9.7 își alege permisiunile din cheile `NS…UsageDescription`. Un Podfile n-ar fi folosit și ar sugera greșit că permisiunile se configurează acolo.
+- **`project.pbxproj`, editat de mână:** `PrivacyInfo.xcprivacy` și `InfoPlist.strings` (grup de variante en / ro) în resursele țintei Runner, plus `ro` în `knownRegions`. Am verificat doar că acoladele și parantezele se închid. Primul build pe Codemagic confirmă restul (LANSARE.md §8).
+- **Backup-ul iCloud:** `AppDelegate` creează `Application Support/photos` și îl marchează `isExcludedFromBackup` la fiecare pornire. „Șterge pozele” șterge folderul cu tot cu marcaj, iar o poză nouă îl creează fără marcaj până la pornirea următoare. Accept: copia din backup oricum n-ar putea fi deschisă, pentru că cheia nu pleacă de pe telefon.
+- **`ITSAppUsesNonExemptEncryption` = false.**
+- **Hotărâri pe care nu le iau singur:**
+  - **iPad:** proiectul are `TARGETED_DEVICE_FAMILY = "1,2"` (iPhone și iPad), iar `Info.plist` permite și ecranul culcat. Designul e doar pentru telefon, în portret. Pe iPad, App Store cere capturi de iPad, iar aplicația trebuie să arate bine și pe ecran mare. **Recomand:** doar iPhone (`"1"`) și doar portret, pe iOS și pe Android, la prima versiune. Nu am schimbat; e o decizie de produs.
+  - **`NSMicrophoneUsageDescription`:** nu l-am adăugat, pentru că Forma nu înregistrează sunet. Dacă Apple îl cere la încărcare, textul e pregătit în LANSARE.md §8.
+
+### Decizii 10F: textele pentru magazine
+
+- **Fișierele:** `design/magazine/ro.md` și `en.md`. Fiecare câmp e un bloc `text` sub un titlu „(max N)”, cu limitele magazinelor. `test/store_texts_test.dart` verifică:
+  - lungimile;
+  - cuvintele cheie (fără spații, fără repetări);
+  - o listă de cuvinte interzise: „garantat”, „vindecă”, „slăbești”, „cure”, „weight loss”, „clinically” etc.
+- **Numele:** „Forma: antrenament în sală” / „Forma: Gym Workout Planner”. „Forma” singur e probabil deja luat în magazine, iar numele cu descriere ajută la căutare. **De hotărât de tine** (cu id-ul aplicației, LANSARE.md §1). Recomand varianta de aici.
+- **Fără promisiuni:** fără kilograme pierdute, fără „rezultate” și fără termene. Descrierea lungă se încheie cu nota că Forma nu e un serviciu medical (aceeași idee ca în aplicație, la accidentări).
+- **Recunoașterea aparatelor din poză:** funcția nu e publicată (aștepți măsurătoarea). Descrierea o menționează, iar deasupra e varianta de paragraf fără ea, pentru o lansare fără funcție. Aplicația spune oricum „Fotografiezi aparatele” pe ecranul de bun venit; dacă funcția nu e pornită la lansare, trebuie schimbat și acolo.
+- **Notele pentru reviewer:** în engleză (recenzorii citesc în engleză) și aceeași informație în română. Conțin:
+  - contul de test;
+  - aplicația fără cont;
+  - Comunitatea: grupul pe localitate, vârsta de 16+ și toți pașii de moderare, cu etichetele exacte din aplicație;
+  - ștergerea contului: Profil › Cont › „Șterge contul”;
+  - datele de sănătate, cu acordul separat.
+
+  Ele promit un cont de test pregătit, membru al grupului „Forma Review”. L-am trecut la tine, în LANSARE.md §7.
+
+### Decizii 10B: build-ul de release Android
+
+- **Build-ul de release** (`flutter build appbundle --release --obfuscate --split-debug-info=build/symbols`, semnat cu cheia de debug, doar pentru verificare) trece:
+  - **R8** micșorează și ascunde codul Java/Kotlin cu regulile aduse de pluginuri. Nu lipsește nicio clasă, iar `mapping.txt` se generează;
+  - **simbolurile Dart** rămân local, în `build/symbols/`. Încărcarea în Sentry o faci tu, cu tokenul tău (LANSARE §7). În cod nu există `runtimeType` sau comparații pe numele claselor, care s-ar strica la obfuscare;
+  - **mărimea:** AAB-ul are 66 MB, din care ~37 MB sunt simbolurile de depanare și mapping-ul, care rămân la Google Play. Pe un telefon arm64 se descarcă ~13–14 MB.
+- **`network_security_config`:**
+  - release: doar HTTPS, doar certificatele sistemului, plus `usesCleartextTraffic="false"`;
+  - debug: în plus, HTTP către `10.0.2.2` / `127.0.0.1` / `localhost`, pentru Supabase local pe emulator.
+
+  Cererile din Dart nu țin cont de configul Android, dar codul refuza deja `http` în afara debug. Configul acoperă partea nativă (playerul video, Sentry, PostHog).
+- **Backup-ul:** `allowBackup` rămâne pornit, pentru că planul și istoricul merită restaurate pe un telefon nou. Regulile existente excludeau deja pozele, secure storage, preferințele și id-urile de telemetrie. Am găsit și închis o problemă: `data/calendar.json` intra în backup. Pe Android, id-urile evenimentelor sunt numere de rând locale, deci pe alt telefon ar fi putut indica evenimente străine, pe care sincronizarea le-ar fi mutat sau șters. Acum e exclus din ambele reguli (Android ≤ 11 și 12+). După restaurare, sincronizarea calendarului pornește de la zero. Pe iOS id-urile EventKit sunt unice, deci riscul e mic; n-am schimbat nimic acolo.
+- **`WAKE_LOCK` scos din manifest** (`tools:node="remove"`). O aduce ExoPlayer, dar `video_player` nu cere niciodată să țină telefonul treaz. Ecranul rămâne aprins în antrenament prin `wakelock_plus`, care folosește un flag al ferestrei, fără permisiune.
+- **Testele de flux pe telefon:** `integration_test/flows_test.dart` refolosește testele din `test/features/` (chestionarul, Etapa 4, Etapa 5), fără copii. Au intrat `integration_test` și `flutter_driver`, ca `dev_dependencies` din SDK-ul Flutter, deci nu sunt pachete noi de pe pub. Pe build-ul de profile, pe emulator (API 37), **toate trec; unul e sărit pe telefon.** Pe drum am reparat două lucruri, ambele din teste, nu din aplicație:
+  - binding-ul de integrare nu înregistrează tastatura simulată, așa că `enterText` nu scria nimic și picau cele 4 fluxuri cu formulare. Acum o înregistrăm în `flows_test.dart`;
+  - testul „după refuz trimite în Setări” trimite aplicația în „paused”. Pe telefon nu se mai desenează cadre în starea asta, iar `tester.pump()` aștepta la nesfârșit. Testul e sărit doar pe telefon (`onDevice`); cu `flutter test` rulează ca înainte;
+  - `loadAppFonts` sare peste fișierele de font care nu există pe telefon, unde fonturile sunt deja în aplicație.
+
+### Decizii 10D: dependențele
+
+- **Vulnerabilități cunoscute: niciuna.**
+  - Am verificat toate pachetele pub din `pubspec.lock` în baza OSV (osv.dev, ecosistemul „Pub”), înainte și după actualizare: 183, apoi 186, cu cele aduse de `integration_test`. Interogarea e validă: același API găsește avertismentele cunoscute pentru `http` și `dio`.
+  - `npm audit`, pentru uneltele Node din repo: 0.
+- **Actualizate (doar minor și patch, în limitele din `pubspec.yaml`), cu `flutter pub upgrade`:**
+  - directe: `flutter_riverpod` 3.4.3 → 3.5.0, `sentry_flutter` 10.9.0 → 10.10.0, `supabase_flutter` 2.18.5 → 2.18.6, `image` 4.13.1 → 4.14.0;
+  - indirecte: `riverpod`, `sentry`, `supabase`, `gotrue`, `archive`, `camera_android_camerax`, `image_picker_android`, `vector_math`.
+
+  Analiza și toate testele trec după actualizare.
+- **Rămase în urmă, cu recomandarea mea:**
+  - **`go_router` 17.5 → 18.2 (versiune majoră).** 18.0 mută widgeturile Material/Cupertino în pachetele noi `material_ui` / `cupertino_ui` și cere Flutter 3.44. Avem Flutter 3.50, deci merge. Din 18.x ne interesează 18.1.4: repară butonul Înapoi al sistemului după ce schimbi fila dintr-un `StatefulShellRoute` care are o rută deschisă, iar noi folosim `StatefulShellRoute`. **Recomand** un pas separat înainte de lansare: actualizarea, apoi testele de flux pe telefon și o verificare de mână a butonului Înapoi pe Android, între file. Nu l-am făcut acum, pentru că regula e „doar patch sau minor”.
+  - **`geolocator` 14.0 → 14.2 (minor), dar nu se poate rezolva.** 14.2 aduce `geolocator_linux` 0.3, care cere `dbus` 0.7, iar `wakelock_plus` 1.8 cere `dbus` 0.8. Conflictul vine din pachetele pentru Linux, pe care nu le folosim. **Recomand** să așteptăm o versiune nouă a `geolocator_linux`. 14.2 nu are nimic important pentru noi.
+  - **`cross_file` 0.4, `geolocator_windows` 0.3, `material_color_utilities` 0.13.1:** indirecte, blocate de pachetele care le folosesc (sau de SDK-ul Flutter). Se rezolvă singure când acele pachete se actualizează.
+
+### Decizii 10E: permisiunile
+
+- **Lista finală:** LANSARE.md §8b, cu motivul și ecranul pentru fiecare permisiune, Android și iOS. Pe Android am luat-o din manifestul final al build-ului de release, după ce s-au unit manifestele pluginurilor.
+- **Nicio permisiune nefolosită:**
+  - `WAKE_LOCK` e scoasă (10B);
+  - `ACCESS_FINE_LOCATION` era deja scoasă;
+  - galeria nu cere permisiune pe Android (selectorul de poze al sistemului).
+
+  Cele rămase fără dialog le aduc pluginurile și sunt folosite. `RECEIVE_BOOT_COMPLETED` și `VIBRATE` vin cu notificările (mementoul trebuie să rămână după repornirea telefonului), iar `USE_FINGERPRINT` e pentru deblocarea pozelor pe Android 7–8.
+- **Textele iOS aliniate cu ce face aplicația.** Apple respinge textele care nu descriu folosirea reală:
+  - **locația:** spunea „orașul și cartierul, ca să-ți arate grupul local”. Aplicația folosește locația o singură dată, ca să sugereze localitățile din apropiere, iar grupul vine din localitatea din profil. Textul nou spune asta.
+  - **galeria:** pomenea doar aparatele. Din galerie se pot alege și pozele de progres.
+  - **camera:** „pozele de start” → „pozele de progres”, pentru că și mementoul cere poze noi.
+
+  Schimbate în `Info.plist`, `ro.lproj` și `en.lproj`.
+- **`NSPhotoLibraryUsageDescription` rămâne,** deși selectorul sistemului (PHPicker) nu cere acces la galerie: `image_picker` îl cere în documentație, iar fără el unele căi vechi din plugin ar opri aplicația.
+
+### Decizii 10G: engleza
+
+- **Am citit toate cele 1763 de texte din `app_en.arb`,** cu originalul în română alături unde sensul nu era clar. Am schimbat 26 de valori și nicio cheie. Textele legale (Termenii, Politica) nu sunt în ARB și nu le-am atins.
+- **Ortografia americană, peste tot la fel.** Aplicația scria deja „recognize” în majoritatea textelor, dar câteva aveau forma britanică: „recognise”, „analysed”, „Licence”, „grey”. Acum toate sunt americane.
+- **Ce suna tradus, cu exemple:**
+  - „Permanently in plan” → „Permanently in the plan”;
+  - „In 4 weeks you compare them with new ones. Progress shows better than on the scale.” → „In 4 weeks, compare them with new ones. Progress shows up better in photos than on the scale.”;
+  - „I add 2.5 kg” → „the weight goes up by 2.5 kg” (Forma nu vorbește la persoana întâi în plan);
+  - „We left out exercises for your {areas}” → „We've left out exercises that load your {areas}”;
+  - „Squat to a chair” → „Chair squat”;
+  - „Worked muscles” → „Muscles worked”;
+  - „Looping mannequin” → „Looping figure” (celelalte descrieri spun „figure” / „silhouette”);
+  - „marching on the spot” → „marching in place”;
+  - „Tick Terms and privacy” → „Check Terms and privacy”;
+  - „applies for every member” → „applies to every member”;
+  - „changed upwards” → „changed to an older one”;
+  - „until Sunday” → „through Sunday” (duminica e inclusă, ca în română).
+- **Ce n-am schimbat:** formulările scurte și directe, care sunt alese ca în design („Got it”, „Not now”), și textele de 2–3 cuvinte care nu sună nefiresc. Câteva texte noi sunt puțin mai lungi. Testele de așezare în engleză, la 320 px și cu textul mărit, trec cu ele.
+- **Textele de permisiuni iOS în engleză:** schimbate la 10E, cu aceeași grijă.
+
+### Răspunsurile tale la Etapa 10 (25.12.2026)
+
+- **Doar iPhone și doar portret**, aplicat în proiect (10H): `TARGETED_DEVICE_FAMILY = 1`, doar portret în `Info.plist`, `screenOrientation="portrait"` pe Android; păzite de `test/app/native_config_test.dart`.
+- **Numele din magazine:** „Forma: plan de antrenament” / „Forma: Workout Planner”. În engleză, „workout” a ieșit din cuvintele cheie (e acum în nume; App Store nu numără de două ori un cuvânt), înlocuit cu „lifting”. Testul verifică numele exact și că niciun cuvânt cheie nu repetă un cuvânt din nume.
+- **Marca „Forma”:** verificarea EUIPO, OSIM și în cele două magazine e în LANSARE.md §1, la tine, înainte de publicare.
+- **Restul, ca recomandarea:** id-ul aplicației rămâne `ro.numeletau.forma` până îl alegi (înainte de prima încărcare în Play Console); `codemagic.yaml` în pasul cu Codemagic; în descriere rămân ambele variante ale paragrafului despre recunoaștere, iar la lansare se alege după cum e funcția pornită (cu textul de pe ecranul de bun venit); `geolocator` 14.2 așteaptă un `geolocator_linux` nou; `NSMicrophoneUsageDescription` nu se adaugă; `go_router` 18 pe ramura `etapa-11`.
+- **Regula nouă de Git** (după două uniri în care tag-ul și push-ul au pornit deși unirea eșuase): în CLAUDE.md, secțiunea „Git”.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

@@ -1,0 +1,8 @@
+/* Permission dialog texts in English. */
+"CFBundleDisplayName" = "Forma";
+"NSCameraUsageDescription" = "Forma uses the camera to recognize gym machines and to take your progress photos. Photos are never saved to your photo library.";
+"NSPhotoLibraryUsageDescription" = "Forma opens your library only when you pick a photo: a machine to recognize or a progress photo. Progress photos stay encrypted in the app.";
+"NSFaceIDUsageDescription" = "Forma uses Face ID to open your private photos. Only you can see them.";
+"NSLocationWhenInUseUsageDescription" = "Forma uses your approximate location once, when you ask, to suggest nearby towns. The calculation happens on your phone and your coordinates never leave it.";
+"NSCalendarsUsageDescription" = "Forma adds your workouts to your calendar as “Forma · Workout” and moves or deletes them when you change your schedule. Other events are left alone, and nothing leaves your phone.";
+"NSCalendarsFullAccessUsageDescription" = "Forma adds your workouts to your calendar as “Forma · Workout” and moves or deletes them when you change your schedule. If you turn on “Suggest free days”, it reads only when you’re busy, never event titles. Nothing leaves your phone.";

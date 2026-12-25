@@ -22,6 +22,16 @@ Reguli care rămân valabile și aici:
   - Acum e `ro.numeletau.forma`, provizoriu, în `android/app/build.gradle.kts` și în proiectul iOS.
   - După prima publicare nu se mai poate schimba.
   - După ce îl alegi, eu îl schimb peste tot, inclusiv în linkul spre Google Play.
+- [x] **Doar iPhone și doar portret, la prima versiune** (hotărârea ta, 25.12.2026). Aplicat la sfârșitul Etapei 10:
+  - iOS: `TARGETED_DEVICE_FAMILY = 1` și doar `UIInterfaceOrientationPortrait` în `Info.plist`. Pe iPad, aplicația pentru iPhone rulează în modul de compatibilitate, deci App Store nu cere capturi de iPad;
+  - Android: `MainActivity` cu `android:screenOrientation="portrait"`. Pe ecranele mari (tablete, pliabile deschise), Android 16+ ignoră blocarea orientării pentru aplicațiile cu `targetSdk` 36+; acolo aplicația poate apărea și culcată, cu aceeași aranjare îngustă;
+  - `test/app/native_config_test.dart` verifică cele trei fișiere.
+- [x] **Numele din magazine** (hotărârea ta, 25.12.2026): „Forma: plan de antrenament” (ro) și „Forma: Workout Planner” (en), în `design/magazine/` și în `test/store_texts_test.dart`.
+- [ ] **Tu, înainte de publicare: numele „Forma” e liber ca marcă și în magazine.**
+  - **EUIPO** (eSearch plus / TMview), în clasele 9 (aplicații), 41 (antrenament, fitness) și 42 (software ca serviciu): mărci „FORMA” sau foarte asemănătoare, înregistrate sau în curs;
+  - **OSIM** (baza de date a mărcilor din România), aceleași clase;
+  - **Google Play** și **App Store**: aplicații numite „Forma” sau „Forma: …” în fitness; App Store Connect refuză un nume deja folosit de altă aplicație, așa că numele se rezervă la crearea aplicației;
+  - dacă apare un conflict, numele se schimbă înainte de capturile de ecran și de texte (`design/magazine/`, `app_ro.arb` / `app_en.arb`, numele de sub iconiță).
 - [x] **Vârsta: rămâne declarația de 16+, fără verificare cu acte.** Cum e acum:
   - Comunitatea cere anul nașterii, fără să arate pragul, și calculează pe telefon cu vârsta cea mai mică posibilă;
   - pe telefon rămâne doar rezultatul (16+ / sub 16), în `community.json`;
@@ -241,14 +251,33 @@ Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Et
   - o păstrezi în afara repo-ului, cu o copie de rezervă;
   - cheia finală o păstrează Google Play App Signing.
 - [ ] **Eu:** **build-ul de lansare semnat** cu această cheie. Acum `release` folosește cheia de debug. Datele vin din `android/key.properties`, ignorat de git, pe care îl completezi tu.
+- [x] **Eu (Etapa 10B): build-ul de release verificat**, deocamdată semnat cu cheia de debug:
+  - comanda: `flutter build appbundle --release --obfuscate --split-debug-info=build/symbols` (la lansare, plus `--dart-define-from-file=env/prod.json`);
+  - **R8** (minify + shrink) rulează cu regulile aduse de pluginuri, fără clase lipsă. Fișierul de corespondență e în `build/app/outputs/mapping/release/mapping.txt`;
+  - **obfuscarea Dart:** simbolurile rămân local în `build/symbols/` (ignorat de git). Fără ele, erorile din Sentry arată nume ascunse. Codul nu depinde nicăieri de numele claselor (`runtimeType`), deci obfuscarea nu schimbă comportamentul;
+  - **AAB-ul are ~66 MB,** dar cea mai mare parte (simbolurile de depanare ~32 MB, mapping ~5 MB) rămâne la Google Play și nu ajunge pe telefoane. Descărcarea estimată pe un telefon arm64 e de ~13–14 MB;
+  - **rețeaua:** `network_security_config.xml` permite doar HTTPS în release; build-ul de debug permite HTTP doar către emulator / localhost, pentru Supabase local. Partea de Dart refuza deja `http` în afara debug (`BackendSetup`, `TelemetrySetup`);
+  - **backup-ul Android** (cloud și transfer pe telefon nou) exclude: pozele criptate, cheile din secure storage, id-urile de telemetrie (PostHog, Sentry, `telemetry_state.json`), preferințele notificărilor și, nou, `calendar.json` (id-urile evenimentelor din calendar sunt locale telefonului; după restaurare, sincronizarea ar putea muta sau șterge evenimente străine);
+  - **testele de flux pe telefon** (build de profile): `flutter drive --profile -d <telefon> --driver=test_driver/integration_test.dart --target=integration_test/flows_test.dart`. Refolosesc testele din `test/features/` (chestionarul, Etapa 4, Etapa 5).
+- [ ] **Tu (la lansare): simbolurile în Sentry**, cu tokenul tău, după fiecare build trimis în magazin (eu nu am și nu cer tokenul):
+  - `sentry-cli debug-files upload --org <org> --project <proiect> build/symbols`;
+  - `sentry-cli upload-proguard --org <org> --project <proiect> build/app/outputs/mapping/release/mapping.txt`.
+
+  Păstrează `build/symbols/` și `mapping.txt` pentru fiecare versiune publicată: fără ele, erorile acelei versiuni nu mai pot fi citite.
 - [ ] **Tu:** **contul de dezvoltator Google Play** și aplicația în Play Console:
-  - fișa magazinului, în română și engleză, cu capturile de ecran;
+  - fișa magazinului, în română și engleză, cu capturile de ecran. Textele sunt în `design/magazine/ro.md` și `en.md` (Etapa 10F): numele, descrierile, cuvintele cheie, notele pentru reviewer;
   - chestionarul de clasificare a conținutului: utilizatorii pot comunica între ei (chat în grupuri, cu filtrare, raportare și blocare); vârsta e declarată (16+), fără verificare cu acte (secțiunea 1);
   - publicul țintă: 16+;
   - **Data safety**, cu răspunsurile propuse în secțiunea 10;
   - linkul Politicii de confidențialitate și linkul paginii de ștergere a contului (secțiunea 5);
-  - accesul pentru recenzori: un cont de test confirmat, cu instrucțiuni.
-- [ ] **Tu:** **testarea internă** în Play Console înainte de producție, cu un AAB din `flutter build appbundle --dart-define-from-file=env/prod.json`.
+  - accesul pentru recenzori: un cont de test confirmat, cu instrucțiuni (notele din `design/magazine/en.md`).
+- [ ] **Tu:** **contul de test pentru recenzori** (Google și Apple), pe serverul de producție. Notele din `design/magazine/` promit trei lucruri:
+  - contul e confirmat și are un plan salvat (cu acordul pentru datele de sănătate);
+  - e membru al unui grup de test „Forma Review”, cu câteva mesaje;
+  - emailul și parola sunt în câmpurile „Sign-in information” / „App access”.
+
+  Grupul se creează din panou, ca orice grup. Dacă schimbi numele grupului, schimbă-l și în note.
+- [ ] **Tu:** **testarea internă** în Play Console înainte de producție, cu un AAB din `flutter build appbundle --release --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env/prod.json`.
 
 ## 8. iOS fără Mac (Apple Developer, Codemagic, TestFlight)
 
@@ -258,16 +287,19 @@ Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Et
   - o pui **doar tu** în Codemagic (Team settings › Integrations › Developer Portal);
   - nu mi-o trimiți și nu intră în repo.
 - [ ] **Tu:** **contul Codemagic**, legat de repo. Valorile din `env/dev.json` și `env/prod.json` intră ca **variabile de mediu** în Codemagic: un grup pentru dev, unul pentru prod, cu cele secrete marcate „Secure”. Build-ul le transformă în `--dart-define`.
-- [ ] **Eu (pas separat):** **`codemagic.yaml`**: build-ul iOS, semnarea automată prin integrarea de mai sus și trimiterea în TestFlight. În același pas, ce s-ar fi făcut pe Mac:
-  - **Permisiunile din `ios/Podfile`** (fișierul apare la primul build). `permission_handler` cere permisiunile folosite în `GCC_PREPROCESSOR_DEFINITIONS`; fără ele, pe iOS dialogul nu apare și starea e mereu „refuzată”. Se adaugă:
-    - `PERMISSION_CAMERA=1`;
-    - `PERMISSION_NOTIFICATIONS=1`;
-    - `PERMISSION_LOCATION_WHENINUSE=1` (pentru Comunitate).
-  - **Textele permisiunilor în engleză și română.** Acum `ios/Runner/Info.plist` are doar textele în română. Fără Xcode, se scriu direct în fișiere:
-    - `InfoPlist.strings` pentru `en` și `ro`, cu cele șase chei: `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSFaceIDUsageDescription`, `NSLocationWhenInUseUsageDescription`, `NSCalendarsUsageDescription`, `NSCalendarsFullAccessUsageDescription`;
-    - `ro` în lista de localizări a proiectului.
-  - **Folderul `Application Support/photos/` exclus din backup-ul iCloud** (`isExcludedFromBackup`, cod nativ mic). Copiile din backup oricum nu pot fi deschise, pentru că cheia e `first_unlock_this_device` și nu trece pe alt telefon. Dar ocupă loc și ar reveni ca fișiere ilizibile după o restaurare.
-  - **Criptarea, pentru export compliance:** `ITSAppUsesNonExemptEncryption` = false. Aplicația folosește doar criptare standard: HTTPS, plus AES-256-GCM pentru pozele de pe telefon. Tu confirmi în App Store Connect.
+- [ ] **Eu (pas separat):** **`codemagic.yaml`**: build-ul iOS, semnarea automată prin integrarea de mai sus și trimiterea în TestFlight. Îl scriu după ce există contul și grupurile de variabile, ca numele să se potrivească.
+- [x] **Eu (Etapa 10C): ce s-ar fi făcut pe Mac și se poate scrie ca fișier:**
+  - **`ios/Runner/PrivacyInfo.xcprivacy`**, inclus în ținta Runner. Are API-ul cu motiv folosit de codul nostru (data fișierelor din cache-ul clipurilor, `C617.1`) și datele colectate, aceleași ca la App Privacy (secțiunea 10). Pluginurile au manifestele lor.
+  - **Textele permisiunilor în română și engleză:** `ro.lproj/` și `en.lproj/InfoPlist.strings`, cu `ro` în lista de localizări a proiectului și `CFBundleLocalizations` (ro, en) în `Info.plist`. Fără `CFBundleLocalizations`, iOS ar da aplicației doar engleza.
+  - **Permisiunile pentru `permission_handler`:** fără Podfile. Flutter 3.50 folosește Swift Package Manager, iar `posthog_flutter` și `sentry_flutter` există doar așa, deci build-ul iOS nu poate trece pe CocoaPods. Cu Swift Package Manager, `permission_handler` 9.7 pornește singur permisiunile ale căror texte există în `Info.plist`: cameră, galerie, locație, calendar. Notificările sunt pornite implicit.
+  - **Folderul pozelor exclus din backup-ul iCloud:** `AppDelegate.swift`, la fiecare pornire.
+  - **`ITSAppUsesNonExemptEncryption` = false** în `Info.plist`: doar HTTPS și AES pentru fișierele de pe telefon. Tu confirmi la prima trimitere în App Store Connect.
+- [ ] **Împreună, la primul build pe Codemagic** (nu se poate verifica pe Windows):
+  - build-ul trece, inclusiv `project.pbxproj` editat de mână (fișierele noi din `ios/Runner`);
+  - în jurnalul build-ului: `PERMISSION_HANDLER_VERBOSE=1` arată `PERMISSION_CAMERA`, `PERMISSION_LOCATION_WHENINUSE` și `PERMISSION_NOTIFICATIONS` = 1;
+  - raportul de confidențialitate din Xcode (Organizer › Generate Privacy Report) conține manifestul aplicației și pe cele ale pluginurilor;
+  - pe iPhone, dialogurile de permisiuni apar în română și în engleză, după limba telefonului;
+  - dacă emailul de după încărcare (ITMS-90683) cere `NSMicrophoneUsageDescription` (pluginul camerei leagă și API-uri audio, deși Forma nu înregistrează sunet), se adaugă textul: „Forma nu înregistrează sunet. Camera e folosită doar pentru poze.” / „Forma never records audio. The camera is used only for photos.”
 - [ ] **Tu:** **TestFlight pe iPhone**: testerii interni, apoi testele de la secțiunea 9.
 - [ ] **Tu:** **App Store Connect:**
   - fișa aplicației și capturile de ecran;
@@ -277,6 +309,45 @@ Funcția `recognize-equipment` e scrisă și testată doar pe serverul local (Et
   - contul de test pentru recenzie.
 
   Cerințele Apple pentru aplicațiile cu chat (filtrare, raportare, blocare, contact publicat) sunt în secțiunea 1.
+
+## 8b. Permisiunile: lista finală (Etapa 10E)
+
+Fiecare permisiune e cerută abia pe ecranul care o folosește, după un ecran al nostru care explică de ce. Refuzul nu blochează restul aplicației.
+
+### Android (din manifestul final al build-ului de release)
+
+| Permisiune | De ce | Unde e cerută |
+|---|---|---|
+| `CAMERA` | Recunoașterea aparatelor și pozele de progres | Chestionar › Scanare (și Profil › Echipament), Pozele de start, Înainte / după › poze noi. Dialog al sistemului, după explicația noastră |
+| `ACCESS_COARSE_LOCATION` | O singură dată, ca să sugerăm localitățile din apropiere. Calculul se face pe telefon | Localitatea ta › „Folosește locația aproximativă” (la crearea contului și din Profil). Dialog al sistemului. Fără `ACCESS_FINE_LOCATION` |
+| `READ_CALENDAR`, `WRITE_CALENDAR` | Antrenamentele în calendar; orele ocupate (fără titluri) pentru „Sugerează zile libere” | Profil › Calendar, după ecranul „Antrenamentele tale, în calendar”. Dialog al sistemului |
+| `POST_NOTIFICATIONS` | Mementoul pentru pozele de progres | Înainte / după › memento, după ecranul „Memento pentru poze”. Dialog al sistemului (Android 13+) |
+| `RECEIVE_BOOT_COMPLETED` | Mementoul programat rămâne după repornirea telefonului (`flutter_local_notifications`) | Fără dialog |
+| `VIBRATE` | Notificarea mementoului poate vibra (`flutter_local_notifications`) | Fără dialog |
+| `USE_BIOMETRIC`, `USE_FINGERPRINT` | Deschiderea pozelor private cu amprenta sau fața (`local_auth`). `USE_FINGERPRINT` e pentru Android 7–8 | Înainte / după, când pozele sunt blocate. Fără dialog de permisiune |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Contul, sincronizarea, Comunitatea, statisticile cu acord. Starea rețelei: PostHog și playerul clipurilor | Fără dialog |
+| `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | Internă (androidx.core), de semnătură: doar aplicația noastră o are | Fără dialog |
+
+Scoase sau neadăugate:
+- `WAKE_LOCK`: o adaugă playerul video (ExoPlayer), dar nu o folosim. Ecranul rămâne aprins în antrenament prin `wakelock_plus`, care nu are nevoie de ea. E scoasă din manifest cu `tools:node="remove"`.
+- Galeria: fără `READ_MEDIA_IMAGES` sau `READ_EXTERNAL_STORAGE`. `image_picker` folosește selectorul de poze al sistemului, care nu cere permisiune.
+- `ACCESS_FINE_LOCATION`: o aduce `geolocator`; e scoasă la fel, cu `tools:node="remove"`.
+- Fără locația în fundal, fără microfon, fără `SCHEDULE_EXACT_ALARM`.
+
+Data safety (secțiunea 10) și fișa din Play Console trebuie să rămână în acord cu tabelul. La orice plugin nou: `build/app/intermediates/merged_manifests/release/` arată ce permisiuni aduce.
+
+### iOS (`Info.plist`, cu textele în `ro.lproj` și `en.lproj`)
+
+| Cheie | De ce | Unde e cerută |
+|---|---|---|
+| `NSCameraUsageDescription` | Recunoașterea aparatelor și pozele de progres | Aceleași ecrane ca la Android |
+| `NSPhotoLibraryUsageDescription` | O poză aleasă din galerie: un aparat de recunoscut sau o poză de progres | Butonul „Alege din galerie”. Selectorul sistemului (PHPicker) nu cere acces la toată galeria; textul rămâne pentru că `image_picker` îl cere |
+| `NSLocationWhenInUseUsageDescription` (+ `NSLocationDefaultAccuracyReduced`) | Localitățile din apropiere, o singură dată, cu precizie redusă | Localitatea ta › „Folosește locația aproximativă” |
+| `NSCalendarsUsageDescription` (iOS 16 și mai vechi), `NSCalendarsFullAccessUsageDescription` (iOS 17+) | Ca la Android | Profil › Calendar |
+| `NSFaceIDUsageDescription` | Deschiderea pozelor private cu Face ID | Înainte / după, când pozele sunt blocate |
+| Notificările (fără cheie în `Info.plist`) | Mementoul pentru poze | Înainte / după › memento, după ecranul nostru |
+
+Fără microfon. Dacă Apple cere totuși `NSMicrophoneUsageDescription` la încărcare, textul e pregătit în secțiunea 8.
 
 ## 9. Testele rămase pe telefon
 
@@ -400,6 +471,7 @@ Scrise din ce face codul acum. **Tu** le verifici, și cu avocatul, odată cu Po
 ## 11. În ziua lansării
 
 - [ ] **Eu:** versiunea în `pubspec.yaml` (acum `1.0.0+1`) și notele versiunii.
+- [ ] **Eu:** `bash tool/secrets_scan.sh`: caută chei, tokenuri și fișiere secrete în tot istoricul git. Ultima rulare: 25.12.2026, curat (Etapa 10A).
 - [ ] **Tu:** build-urile de producție cu `env/prod.json` (`FORMA_ENVIRONMENT` = `prod`).
 - [ ] **Tu:** după publicare, **linkurile spre magazine** în `private.store_links` (comanda SQL e în README), ca „Actualizează aplicația” să arate „Deschide magazinul”. Codul e gata de la pasul 14.
 - [ ] **Tu:** versiunea minimă rămâne goală la prima lansare. Se pune din panou doar când o versiune veche trebuie oprită.

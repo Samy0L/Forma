@@ -90,6 +90,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **Ștergerea contului cu calendarul fără acces** (testul 6 din lista pasului 9, `DECIZII-AUTONOM.md`, „Rezumat pasul 9”; încă netestat): accesul la calendar retras din Setări înainte de ștergere. Contul se șterge, apoi apare mesajul „Șterge-le din aplicația Calendar”.
 - [ ] **Schimbarea emailului** din „Date personale” (acum doar de citit): cere confirmarea noii adrese prin email (`updateUser(email:)` + șablonul „Change email” în română). Hotărârea ta (24.12.2026): după SMTP-ul propriu (vezi „Emailul cu răspunsul la cererea de grup”).
 - [ ] **Hook-ul pentru rol pe forma-dev**: Authentication › Hooks › Custom Access Token → `private.custom_access_token_hook` (de activat de utilizator în consolă).
+- [ ] **`go_router` 18, într-un pas separat înainte de lansare (10D).** Versiune majoră: widgeturile Material/Cupertino trec în `material_ui` / `cupertino_ui`. Ne interesează corecția din 18.1.4 pentru butonul Înapoi al sistemului între filele `StatefulShellRoute`. După actualizare: testele de flux pe telefon și Înapoi încercat de mână pe Android, între file. `geolocator` 14.2 așteaptă un `geolocator_linux` nou (conflict pe `dbus`, doar pentru Linux).
 
 ## Așteaptă designul tău (hotărârea din 24.12.2026; nu se încep înainte)
 
