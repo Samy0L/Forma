@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/router.dart';
@@ -7,7 +8,8 @@ import 'package:forma/core/widgets/widgets.dart';
 import '../support/app_harness.dart';
 import '../support/plan_fixtures.dart';
 
-/// Butonul Înapoi al sistemului (Android) între file (Etapa 11, cu go_router 18).
+/// Butonul Înapoi al sistemului (Android) între file (Etapa 11, cu go_router 18; Etapa 12I: de pe o
+/// filă alta decât Azi, Înapoi duce pe Azi, iar de pe Azi lasă aplicația în fundal).
 ///
 /// `handlePopRoute` e drumul pe care vine apăsarea din Android (`popRoute` pe canalul de navigare);
 /// aplicația nu folosește întoarcerea predictivă (`enableOnBackInvokedCallback` lipsește din manifest).
@@ -55,12 +57,18 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('pe fiecare filă, fără ecran deschis, Înapoi lasă aplicația în fundal și nu schimbă fila', (
-    tester,
-  ) async {
+  testWidgets('de pe Azi, fără ecran deschis, Înapoi lasă aplicația în fundal', (tester) async {
+    final container = await pumpForma(tester, savedPlan: designSavedPlan());
+    expect(_path(container), AppRoutes.today);
+    await back(tester);
+    expect(systemPops, 1);
+    expect(_path(container), AppRoutes.today);
+    expect(find.byType(AppTabBar), findsOneWidget);
+  });
+
+  testWidgets('de pe Plan, Progres, Comunitate și Profil, Înapoi duce pe Azi; încă un Înapoi iese', (tester) async {
     final container = await pumpForma(tester, savedPlan: designSavedPlan());
     final tabs = {
-      'Azi': AppRoutes.today,
       'Plan': AppRoutes.plan,
       'Progres': AppRoutes.progress,
       'Comunitate': AppRoutes.community,
@@ -71,10 +79,39 @@ void main() {
       await tap(tester, _tab(label));
       expect(_path(container), route);
       await back(tester);
-      expect(systemPops, ++expected, reason: label);
-      expect(_path(container), route, reason: label);
+      expect(systemPops, expected, reason: '$label: Înapoi n-a ieșit din aplicație');
+      expect(_path(container), AppRoutes.today, reason: label);
       expect(find.byType(AppTabBar), findsOneWidget, reason: label);
+      await back(tester);
+      expect(systemPops, ++expected, reason: '$label: de pe Azi, Înapoi iese');
+      expect(_path(container), AppRoutes.today, reason: label);
     }
+  });
+
+  testWidgets('fila părăsită cu Înapoi își păstrează starea (ziua aleasă în Plan)', (tester) async {
+    final container = await pumpForma(tester, savedPlan: designSavedPlan());
+    await tap(tester, _tab('Plan'));
+    await tap(tester, find.text('Miercuri'));
+    expect(find.text('Împins înclinat cu gantere'), findsOneWidget);
+    await back(tester);
+    expect(_path(container), AppRoutes.today);
+    await tap(tester, _tab('Plan'));
+    expect(find.text('Împins înclinat cu gantere'), findsOneWidget, reason: 'ziua aleasă a rămas Miercuri');
+    expect(systemPops, 0);
+  });
+
+  testWidgets('pe o filă, o foaie deschisă se închide întâi; fila rămâne', (tester) async {
+    final container = await pumpForma(tester, savedPlan: designSavedPlan());
+    await tap(tester, _tab('Profil'));
+    await tap(tester, find.byKey(const Key('profile-redo-plan')));
+    expect(find.byKey(const Key('redo-plan-confirm')), findsOneWidget);
+    await back(tester);
+    expect(find.byKey(const Key('redo-plan-confirm')), findsNothing);
+    expect(_path(container), AppRoutes.profile);
+    expect(systemPops, 0);
+    await back(tester);
+    expect(_path(container), AppRoutes.today);
+    expect(systemPops, 0);
   });
 
   testWidgets('un ecran deschis dintr-o filă se închide cu Înapoi și fila își păstrează starea', (tester) async {
@@ -90,9 +127,10 @@ void main() {
     expect(_path(container), AppRoutes.plan);
     expect(find.text('Împins înclinat cu gantere'), findsOneWidget, reason: 'ziua aleasă a rămas Miercuri');
 
+    // Nimic deschis peste Plan: Înapoi duce pe Azi.
     await back(tester);
-    expect(systemPops, 1);
-    expect(_path(container), AppRoutes.plan);
+    expect(systemPops, 0);
+    expect(_path(container), AppRoutes.today);
   });
 
   testWidgets('după schimbarea filei, Înapoi închide ecranul filei noi, iar celelalte file rămân cum erau', (
@@ -114,12 +152,12 @@ void main() {
     expect(find.byType(AppTabBar), findsOneWidget);
     expect(systemPops, 0);
 
-    // Înapoi pe Plan: ziua aleasă a rămas, iar încă un Înapoi nu mai are ce închide.
+    // Înapoi pe Plan: ziua aleasă a rămas, iar încă un Înapoi duce pe Azi.
     await tap(tester, _tab('Plan'));
     expect(find.text('Împins înclinat cu gantere'), findsOneWidget);
     await back(tester);
-    expect(systemPops, 1);
-    expect(_path(container), AppRoutes.plan);
+    expect(systemPops, 0);
+    expect(_path(container), AppRoutes.today);
   });
 
   testWidgets('de pe Azi, exercițiul zilei se închide cu Înapoi, după o trecere prin altă filă', (tester) async {

@@ -39,6 +39,16 @@ class ScheduleController extends Notifier<ScheduleChanges> {
     return true;
   }
 
+  /// „Anulează” pe Azi: scoate săritura de azi, deci sesiunea revine pe azi și tot ce s-a decalat
+  /// revine la loc (programul, seria, evenimentele din calendar, care urmează programul). `false`
+  /// dacă azi nu e o zi sărită (de exemplu după miezul nopții).
+  Future<bool> undoSkip() async {
+    final slot = _week()?.skippedToday;
+    if (slot == null) return false;
+    await _set(state.withoutSkip(slot.plannedOn));
+    return true;
+  }
+
   void _track(RescheduleAction action, ScheduleSlot slot) {
     final kind = slot.session?.kind;
     if (kind == null) return;
@@ -57,6 +67,9 @@ class ScheduleController extends Notifier<ScheduleChanges> {
       history: ref.read(workoutHistoryProvider),
     );
   }
+
+  /// După „Refă planul”: vezi [ScheduleChanges.forNewPlan].
+  Future<void> startNewPlan() => _set(state.forNewPlan(ref.read(clockProvider)()));
 
   /// Programul adus din cont, odată cu planul (telefon nou).
   Future<void> restore(ScheduleChanges changes) => _set(changes.prunedBefore(ref.read(clockProvider)()));

@@ -41,6 +41,7 @@ import '../features/progress/presentation/progress_screen.dart';
 import '../features/progress/presentation/records_screen.dart';
 import '../features/sync/presentation/account_binding.dart';
 import '../features/sync/presentation/account_switch_screen.dart';
+import '../features/sync/presentation/two_plans_screen.dart';
 import '../features/telemetry/domain/telemetry_event.dart';
 import '../features/telemetry/presentation/track_when_visible.dart';
 import '../features/today/presentation/today_screen.dart';
@@ -187,12 +188,16 @@ abstract final class AppRoutes {
   /// „Surse de date” din Profil › Confidențialitate (și fără cont).
   static const String profileDataSources = '/profile/data-sources';
 
+  /// „Ai două planuri” din Profil › Datele de antrenament (AduPlanul).
+  static const String profileTwoPlans = '/profile/two-plans';
+
   static bool needsAccount(String path) =>
       path == profileAvatar ||
       path == profilePersonal ||
       path == profileConsents ||
       path == profileDeleteAccount ||
-      path == profileExport;
+      path == profileExport ||
+      path == profileTwoPlans;
 
   /// Temporar: galeria de componente.
   static const String gallery = '/gallery';
@@ -341,6 +346,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.profileDeleteAccount, builder: (context, state) => const DeleteAccountScreen()),
       GoRoute(path: AppRoutes.profileExport, builder: (context, state) => const ExportDataScreen()),
       GoRoute(path: AppRoutes.profileDataSources, builder: (context, state) => const DataSourcesScreen()),
+      GoRoute(path: AppRoutes.profileTwoPlans, builder: (context, state) => const TwoPlansScreen()),
       GoRoute(path: AppRoutes.gallery, builder: (context, state) => const ComponentGalleryScreen()),
     ],
   );

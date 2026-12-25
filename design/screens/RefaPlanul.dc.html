@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Refă planul</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;position:relative;overflow:hidden">
+  <div aria-hidden="true" style="position:absolute;inset:0;padding:56px 20px 0">
+    <div style="font-family:Archivo,sans-serif;font-stretch:70%;font-weight:850;font-size:30px;line-height:1;text-transform:uppercase">Andrei P.</div>
+    <div style="margin-top:4px;font-size:14px;color:#4A4D54">Cluj-Napoca · membru din decembrie 2026</div>
+    <div style="margin-top:28px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">Antrenament</div>
+    <div style="margin-top:6px;border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2">
+      <div style="height:52px;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid #ECE9E2;font-size:15px;font-weight:500">Refă planul</div>
+      <div style="height:52px;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid #ECE9E2;font-size:15px;font-weight:500">Datele de antrenament</div>
+      <div style="height:52px;display:flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500">Calendar</div>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(14,15,17,0.55)"></div>
+
+  <div role="dialog" aria-labelledby="refa-titlu" style="position:absolute;left:0;right:0;bottom:0;border-radius:28px 28px 0 0;background:#F3F1EC;padding:10px 20px 34px;box-sizing:border-box;display:flex;flex-direction:column">
+    <span style="width:40px;height:5px;border-radius:3px;background:#CFCBC2;align-self:center;display:block"></span>
+    <div style="margin-top:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+      <div>
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">Planul de acum · din 18 dec.</div>
+        <h1 id="refa-titlu" style="margin:4px 0 0;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;font-size:32px;line-height:1;text-transform:uppercase">Refaci planul?</h1>
+      </div>
+      <a href="Profil.dc.html" aria-label="Închide" style="width:44px;height:44px;border-radius:50%;background:#E6E2DA;display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    </div>
+    <p style="margin:10px 0 0;font-size:15px;line-height:22px;color:#4A4D54">Reiei pașii de la echipament: fotografiezi aparatele, verifici greutățile și alegi zilele. Durează cam 3 minute.</p>
+
+    <div style="margin-top:16px;border-radius:16px;background:#FFFFFF;border:1px solid #DFDBD2;padding:14px">
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">Rămân</div>
+      <ul style="margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{keeps}}" as="k" hint-placeholder-count="3">
+          <li style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:20px">
+            <span style="width:20px;height:20px;border-radius:50%;background:#141518;display:flex;align-items:center;justify-content:center;flex:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+            {{k}}
+          </li>
+        </sc-for>
+      </ul>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid #ECE9E2;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54">Se schimbă</div>
+      <div style="margin-top:8px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:20px">
+        <span style="width:20px;height:20px;border-radius:50%;border:1.5px solid #141518;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+        Planul de acum se încheie azi. Antrenamentele viitoare din calendar se înlocuiesc cu cele noi.
+      </div>
+    </div>
+
+    <a href="Scanare.dc.html" style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;background:#141518;color:#F3F1EC;border-radius:14px;font-weight:600;font-size:16px">
+      Refă planul
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+    </a>
+    <a href="Profil.dc.html" style="margin-top:4px;height:48px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600">Renunță</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      keeps: [
+        'Istoricul antrenamentelor și recordurile',
+        'Greutățile la care ai ajuns, ca punct de plecare',
+        'Seria, pozele de progres și setările calendarului'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

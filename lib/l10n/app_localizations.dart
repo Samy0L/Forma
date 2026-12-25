@@ -1091,6 +1091,12 @@ abstract class AppLocalizations {
   /// **'{tab}, mesaje noi'**
   String tabUnread(String tab);
 
+  /// Tabul Comunitate cu punctul pentru moderatori (raportări deschise în grupurile lor), pentru cititorul de ecran.
+  ///
+  /// In ro, this message translates to:
+  /// **'{tab}, raportări noi de verificat'**
+  String tabModeration(String tab);
+
   /// No description provided for @tabGroupAnswer.
   ///
   /// In ro, this message translates to:
@@ -7667,11 +7673,245 @@ abstract class AppLocalizations {
   /// **'Avatar'**
   String get profileAvatar;
 
-  /// No description provided for @profileEquipment.
+  /// Valoarea rândului „Datele de antrenament” când contul are alt plan decât telefonul (AduPlanul).
   ///
   /// In ro, this message translates to:
-  /// **'Profil echipament'**
-  String get profileEquipment;
+  /// **'Două planuri'**
+  String get profileHealthTwoPlans;
+
+  /// Bannerul de pe Azi cât timp contul și telefonul au planuri diferite (AduPlanul).
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai două planuri'**
+  String get todayTwoPlansBanner;
+
+  /// No description provided for @todayTwoPlansBannerDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din cont și de pe telefon'**
+  String get todayTwoPlansBannerDetail;
+
+  /// În dreapta bannerului: deschide ecranul „Ai două planuri”.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege'**
+  String get todayTwoPlansChoose;
+
+  /// No description provided for @twoPlansTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai două planuri'**
+  String get twoPlansTitle;
+
+  /// No description provided for @twoPlansLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul are un plan salvat de pe alt telefon. Alege pe care îl folosești de acum.'**
+  String get twoPlansLead;
+
+  /// Numele grupului de carduri radio, pentru cititorul de ecran.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul folosit pe acest telefon'**
+  String get twoPlansGroupLabel;
+
+  /// No description provided for @twoPlansFromAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din cont'**
+  String get twoPlansFromAccount;
+
+  /// No description provided for @twoPlansOnPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe acest telefon'**
+  String get twoPlansOnPhone;
+
+  /// {when}: azi, ieri, ziua săptămânii (cu literă mică) sau data.
+  ///
+  /// In ro, this message translates to:
+  /// **'salvat {when}, alt telefon'**
+  String twoPlansSavedAccount(String when);
+
+  /// No description provided for @twoPlansCreatedPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'creat {when}'**
+  String twoPlansCreatedPhone(String when);
+
+  /// No description provided for @twoPlansToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'azi'**
+  String get twoPlansToday;
+
+  /// No description provided for @twoPlansYesterday.
+  ///
+  /// In ro, this message translates to:
+  /// **'ieri'**
+  String get twoPlansYesterday;
+
+  /// No description provided for @twoPlansMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{1 zi} few{{count} zile} other{{count} de zile}} pe săptămână · {profile}'**
+  String twoPlansMeta(int count, String profile);
+
+  /// No description provided for @twoPlansWorkouts.
+  ///
+  /// In ro, this message translates to:
+  /// **'antrenamente'**
+  String get twoPlansWorkouts;
+
+  /// No description provided for @twoPlansRecords.
+  ///
+  /// In ro, this message translates to:
+  /// **'recorduri'**
+  String get twoPlansRecords;
+
+  /// No description provided for @twoPlansLast.
+  ///
+  /// In ro, this message translates to:
+  /// **'ultimul'**
+  String get twoPlansLast;
+
+  /// Fără antrenament încă.
+  ///
+  /// In ro, this message translates to:
+  /// **'—'**
+  String get twoPlansNone;
+
+  /// No description provided for @twoPlansNoteAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: planul creat {when} pe acest telefon se înlocuiește.'**
+  String twoPlansNoteAccount(String when);
+
+  /// No description provided for @twoPlansNotePhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: planul salvat în cont se înlocuiește cu acesta, și pe celălalt telefon.'**
+  String get twoPlansNotePhone;
+
+  /// No description provided for @twoPlansUseAccount.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosește planul din cont'**
+  String get twoPlansUseAccount;
+
+  /// No description provided for @twoPlansKeepPhone.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrează planul de pe telefon'**
+  String get twoPlansKeepPhone;
+
+  /// No description provided for @twoPlansFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alegerea nu s-a salvat. Verifică internetul și încearcă din nou.'**
+  String get twoPlansFailed;
+
+  /// Sub cifrele de pe carduri: de când se numără antrenamentele și recordurile (data de start a planului).
+  ///
+  /// In ro, this message translates to:
+  /// **'de la {date}'**
+  String twoPlansSince(String date);
+
+  /// Ce citește cititorul de ecran pentru un card.
+  ///
+  /// In ro, this message translates to:
+  /// **'{where}, {saved}. {plan}, {meta}. {workouts} {workoutsLabel}, {records} {recordsLabel}, {since}, {lastLabel}: {last}'**
+  String twoPlansCardSemantics(
+    String where,
+    String saved,
+    String plan,
+    String meta,
+    String workouts,
+    String workoutsLabel,
+    String records,
+    String recordsLabel,
+    String since,
+    String lastLabel,
+    String last,
+  );
+
+  /// No description provided for @profileRedoPlan.
+  ///
+  /// In ro, this message translates to:
+  /// **'Refă planul'**
+  String get profileRedoPlan;
+
+  /// Valoarea rândului „Refă planul” din Profil: profilul de echipament și data de start a planului (ex. „Sală · din 18 dec.”).
+  ///
+  /// In ro, this message translates to:
+  /// **'{profile} · din {date}'**
+  String profileRedoPlanValue(String profile, String date);
+
+  /// Rândul de deasupra titlului în foaia „Refaci planul?” (RefaPlanul).
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul de acum · din {date}'**
+  String redoPlanEyebrow(String date);
+
+  /// No description provided for @redoPlanTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Refaci planul?'**
+  String get redoPlanTitle;
+
+  /// No description provided for @redoPlanBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Reiei pașii de la echipament: fotografiezi aparatele, verifici greutățile și alegi zilele. Durează cam 3 minute.'**
+  String get redoPlanBody;
+
+  /// No description provided for @redoPlanKeeps.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămân'**
+  String get redoPlanKeeps;
+
+  /// No description provided for @redoPlanKeepHistory.
+  ///
+  /// In ro, this message translates to:
+  /// **'Istoricul antrenamentelor și recordurile'**
+  String get redoPlanKeepHistory;
+
+  /// No description provided for @redoPlanKeepWeights.
+  ///
+  /// In ro, this message translates to:
+  /// **'Greutățile la care ai ajuns, ca punct de plecare'**
+  String get redoPlanKeepWeights;
+
+  /// No description provided for @redoPlanKeepSettings.
+  ///
+  /// In ro, this message translates to:
+  /// **'Seria, pozele de progres și setările calendarului'**
+  String get redoPlanKeepSettings;
+
+  /// No description provided for @redoPlanChanges.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se schimbă'**
+  String get redoPlanChanges;
+
+  /// No description provided for @redoPlanChangeDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul de acum se încheie azi. Antrenamentele viitoare din calendar se înlocuiesc cu cele noi.'**
+  String get redoPlanChangeDetail;
+
+  /// No description provided for @redoPlanConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Refă planul'**
+  String get redoPlanConfirm;
+
+  /// No description provided for @redoPlanCancel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Renunță'**
+  String get redoPlanCancel;
 
   /// No description provided for @profileCalendar.
   ///
@@ -7990,6 +8230,54 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Mută sau sari peste'**
   String get todayOptionsLink;
+
+  /// Rândul de sub săptămână pe Azi, după „Sari peste” (AziSarit).
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai sărit peste ziua asta'**
+  String get todaySkippedTitle;
+
+  /// No description provided for @todaySkippedDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți anula până la miezul nopții.'**
+  String get todaySkippedDetail;
+
+  /// Butonul care anulează „Sari peste” de azi.
+  ///
+  /// In ro, this message translates to:
+  /// **'Anulează'**
+  String get todaySkippedUndo;
+
+  /// Mesajul scurt (3 s) după „Anulează”.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenamentul de azi e din nou în plan.'**
+  String get todaySkippedUndone;
+
+  /// No description provided for @todayRestEyebrow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Azi · zi liberă'**
+  String get todayRestEyebrow;
+
+  /// Titlul cardului luminos după „Sari peste”; {day} = ziua săptămânii a sesiunii următoare, cu literă mică (ro).
+  ///
+  /// In ro, this message translates to:
+  /// **'Odihnește-te,\nreluăm {day}'**
+  String todayRestTitle(String day);
+
+  /// No description provided for @todayRestSession.
+  ///
+  /// In ro, this message translates to:
+  /// **'{session} · {length}'**
+  String todayRestSession(String session, String length);
+
+  /// No description provided for @todayRestNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Seria și progresia rămân neschimbate.'**
+  String get todayRestNote;
 
   /// No description provided for @todayPauseUsed.
   ///

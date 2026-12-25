@@ -2036,6 +2036,125 @@ Ramura `etapa-11`, din `main` (`v0.10.0`). Nu se unește fără aprobarea ta.
 - **Redirect-urile din Supabase rămân:** `forma://auth-callback` nu conține id-ul, deci pe forma-dev nu e nimic de schimbat. Schema `forma` rămâne; un link interceptat de altă aplicație cu aceeași schemă n-ar folosi la nimic, pentru că PKCE schimbă codul pe sesiune doar cu cheia de pe telefonul care a cerut linkul.
 - **Pe un telefon de test**, aplicația cu id-ul vechi rămâne instalată separat; se dezinstalează de mână. Datele ei nu trec în aplicația nouă.
 
+## Etapa 12: ajustările din design (25.12.2026)
+
+Ramura `etapa-12`, din `main` (`v0.11.0`). Designul: `design/screens/` (AziSarit, RefaPlanul, AduPlanul, Zile320, TabBarModerator, Identitate, TabBar și Profil actualizate), `design/iconita/` și `design/DESIGN-ajustari.md`. Reguli: migrările doar local; nimic pe forma-dev, în consolă sau în Google Cloud; un commit pe sub-pas, push pe ramură, fără unire în `main`.
+
+**Plan, pe sub-pași:**
+- **12A. Iconița și favicon-ul:** `tool/icons/` (script Deno cu `resvg`, din SVG-urile din `design/iconita/`), `flutter_launcher_icons` ca dependență de dezvoltare (iOS, Android adaptiv + monocrom), favicon-ul panoului (SVG, plus PNG 32 și 16).
+- **12B. Zilele pe 4 coloane sub 360 px** (`DayToggleRow`), cu zonele de 48.
+- **12C. Punctul pentru moderatori** pe tabul Comunitate, cât timp au raportări deschise.
+- **12D. „Anulează” după „Sari peste”** pe Azi, până la miezul nopții.
+- **12E. „Refă planul”** din Profil: foaia de confirmare și fluxul de la Scanare, precompletat.
+- **12F. „Ai două planuri”** din Profil › Datele de antrenament, cu sincronizarea pe trei căi (planul din cont nu mai e înlocuit fără întrebare).
+
+Deciziile fiecărui sub-pas, mai jos, pe măsură ce le iau.
+
+### Decizii 12A: iconița și favicon-ul
+
+- **PNG-urile din SVG:** `tool/icons/render.ts`, rulat cu `npm run icons` (Deno din repo plus `resvg` pe WebAssembly, luat de pe npm la prima rulare, licența MPL-2.0; e doar o unealtă de dezvoltare și nu intră în aplicație). Apoi `dart run flutter_launcher_icons` (dependență de dezvoltare, config în `flutter_launcher_icons.yaml`).
+- **iOS:** din `iconita-1024.svg`, pătrată, fără canal alfa (`remove_alpha_ios`). Generatorul pune și mărimile de iPad în `Contents.json`; nu strică nimic, deși aplicația e doar pentru iPhone.
+- **Android:** adaptivă (fundal `#D6F84A` + `android-foreground.svg`) și monocromă. Generatorul adaugă implicit o margine de 16 % în jurul literei, deci ar fi micșorat-o față de design; am pus-o la 0 %, pentru că SVG-ul are deja litera în zona sigură. Iconița veche (Android 7, fără formă adaptivă) e varianta rotunjită din `favicon.svg`.
+- **Problema generatorului pe iOS:** `flutter_launcher_icons` 0.14.4 scrie `AppIcon` în loc de `YES` la `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS` din `project.pbxproj`. Am refăcut fișierul din git, iar `test/app/app_icon_test.dart` verifică setarea; pasul e scris și în comentariul scriptului.
+- **Panoul web:** `favicon.svg` (același ca în design), plus PNG 32 și 16, legate din `index.html`. Iconițele din manifest (192, 512 și „maskable”) vin din aceleași SVG-uri; cele „maskable” au fundalul lime pe toată suprafața și litera în zona sigură.
+- **Neschimbat:** iconița mică din notificări (`ic_stat_reminder`, clopoțelul). Designul nu cere o variantă nouă pentru ea.
+
+### Decizii 12B: zilele pe 4 coloane sub 360 px
+
+- **Pragul e lățimea ecranului** (`MediaQuery`), nu a rândului, ca în DESIGN-ajustari.md §5: sub 360, 4 coloane cu spațiu 8 (pe 320: 64 × 52 fiecare), ziua și punctul pe același rând; de la 360 în sus, rândul de 7 neschimbat.
+- **Rândul al doilea** are 3 zile pe primele 3 coloane; a patra rămâne goală, ca în design.
+- **Textul mărit:** ziua crește în înălțime cât să încapă eticheta. Cu textul foarte mare (2×), eticheta și punctul se micșorează cât să încapă în coloană (la 1,3× rămân la mărimea normală).
+- **Auditul de accesibilitate** nu mai are excepția pentru zile pe 320 px. Rămâne excepția pentru ecranele între 360 și ~380 px, unde 7 zile au 44–48 de lățime.
+
+### Decizii 12C: punctul pentru moderatori
+
+- **Sursa:** numărul de raportări deschise din `my_moderation` (același ca în foaia ⓘ). Punctul apare cât timp e peste 0, pe orice tab, inclusiv pe Comunitate.
+- **Când se cere din nou numărul:** la revenirea în aplicație, la fiecare atingere a tabului Comunitate și după fiecare decizie din „Moderare”. Fără cereri periodice în fundal: dacă alt moderator închide raportarea, punctul dispare la următoarea revenire sau atingere.
+- **Cu mesaje noi în același timp:** se vede doar punctul portocaliu, iar cititorul de ecran spune „Comunitate, raportări noi de verificat”. Mesajele noi se văd oricum în grup.
+- **Fără server sau fără rol de moderator:** fără punct și fără cereri în plus (rolul cere cont confirmat și 16+, ca până acum).
+
+### Decizii 12D: „Anulează” după „Sari peste”
+
+- **Ce anulează:** scoate săritura zilei de azi din program (`ScheduleChanges.withoutSkip`), deci programul devine exact cel dinainte. Seria (care folosește săriturile pentru pauze) și evenimentele din calendar se refac singure, pentru că urmează programul. O mutare a aceleiași zile (făcută înainte de săritură) rămâne.
+- **Când:** doar pentru ziua de azi, până la 23:59, ora telefonului. O zi viitoare sărită arată rândul abia în ziua ei. După miezul nopții, rândul dispare și săritura rămâne. Dacă aplicația e deschisă peste miezul nopții, se schimbă odată cu ziua (`currentDayProvider`).
+- **Cu un antrenament deschis**, rândul nu apare: cardul „Continuă antrenamentul” are întâietate, ca până acum.
+- **Telemetria:** anularea nu trimite un eveniment. Lista evenimentelor e trecută în Politica de confidențialitate, iar un eveniment nou ar cere un text nou.
+- **Semnul din bandă:** ziua sărită are acum „»” pe gri (și când e azi), ca în design. Înainte avea iconița „sari peste”.
+- **Ecranele mici:** pe 320 px cu text mare, după foaia „Mută sau sari peste” lista rămânea derulată la card, iar rândul cu „Anulează” era mai sus. Din 12K (hotărârea ta), lista derulează singură până la el.
+
+### Decizii 12E: „Refă planul”
+
+- **Ce se precompletează:** toate răspunsurile planului de acum (obiectiv, nivel, sex, accent, durată, accidentări, zile), profilul de echipament și aparatele lui, ca aparate confirmate. Omul poate fotografia altele, șterge sau schimba profilul.
+- **Greutățile din Forță:** pentru fiecare exercițiu, ultima serie de lucru din istoric (greutatea și repetările ei). Unde nu există istoric rămâne ce era în plan, inclusiv „Nu știu încă”. Seriile de test nu contează aici. Progresia din antrenamente oricum continuă după istoric, pe id-ul exercițiului.
+- **Planul vechi rămâne până la „Salvează și începe”.** Dacă omul iese la jumătate (X, Înapoi, butonul Înapoi al sistemului), nu se schimbă nimic pe disc. Răspunsurile rămase în memorie se suprascriu la următorul „Refă planul”.
+- **La salvare:**
+  - planul nou pornește azi;
+  - reminderul pozelor, intervalul, ziua aleasă și „doar pe acest telefon” rămân;
+  - înlocuirile de exerciții nu trec (noul plan vine din echipamentul nou), dar exercițiile retrase (`ExerciseCatalog.retired`) rămân retrase;
+  - nu se importă poze și nu apare explicația notificărilor, care țin de primul plan;
+  - se trimite evenimentul existent `plan_created`, cu `first_plan: false` (câmp care exista deja), deci nu trebuie text nou în Politica de confidențialitate.
+- **Programul:** mutările dispar (cheile lor sunt zilele planului vechi), la fel săriturile de azi încolo. Săriturile trecute rămân, pentru serie. Calendarul se rescrie singur, pentru că urmează planul și programul.
+- **Un antrenament deschis** nu se atinge: rămâne în istoric, cu exercițiile lui, și se poate continua sau încheia.
+- **Rândul din Profil:** „Refă planul”, cu valoarea „Sală · din 14 dec.” (profilul și data de start). Textul „Profil echipament” a fost scos din ARB.
+
+### Decizii 12F: „Ai două planuri”
+
+- **Cum se știe că sunt două planuri:** telefonul ține minte în `sync.json`, lângă cont, amprenta planului și a programului din cont de la ultima sincronizare reușită (`SyncBase`). La fiecare sincronizare:
+  - planurile sunt la fel: nimic;
+  - s-a schimbat doar telefonul (sau contul n-are plan): se trimite, ca până acum;
+  - s-a schimbat doar contul, adică celălalt telefon: **planul și programul se aduc pe acest telefon**. Înainte, telefonul le suprascria mereu pe cele din cont, deci câștiga ultimul care se sincroniza. Așa „și pe celălalt telefon” din notă devine adevărat;
+  - s-au schimbat amândouă, sau telefonul nu are încă amprente (prima sincronizare după actualizare) și planurile diferă: „Ai două planuri”.
+- **Același plan scris de o versiune mai veche** a aplicației (alt număr de format, același conținut după citire) nu e un conflict: se trimite în formatul nou.
+- **Un plan scris de o versiune mai nouă** nu se citește și nu se suprascrie. Antrenamentele se unesc mai departe.
+- **Programul** (mutări, sărituri) schimbat pe ambele: câștigă telefonul, ca până acum. Schimbat doar în cont: se aduce.
+- **Cât timp alegerea așteaptă:** planul și programul nu pleacă și nu vin. Antrenamentele se unesc mai departe după id, pentru că sunt copia de siguranță și nu se pot pierde prin unire. Precedentul „alt cont pe telefon” oprește tot, dar acolo e vorba de datele altcuiva.
+- **Cifrele de pe carduri** vin din istoricul unit: antrenamentele terminate, recordurile și ultimul antrenament **de la începutul fiecărui plan**. Antrenamentele nu țin minte de pe ce telefon vin, așa că data de start e singurul reper.
+- **Selecția implicită:** planul cu mai multe antrenamente. La egalitate, cel de pe telefon.
+- **„salvat marți”** vine din `updated_at` al planului din cont. Se citește, nu se trimite nimic nou, deci nu trebuie migrare. Fără dată, se folosește data de start a planului. Formatul: azi, ieri, ziua săptămânii (ultimele 6 zile), apoi data.
+- **„Folosește planul din cont”** citește din nou contul înainte să înlocuiască planul (celălalt telefon l-ar fi putut schimba între timp). Dacă în cont nu e program, se păstrează săriturile trecute de pe telefon (ca la „Refă planul”).
+- **„Păstrează planul de pe telefon”** trimite planul și programul. Celălalt telefon îl aduce la următoarea lui sincronizare, dacă nu și-a schimbat între timp planul (atunci vede și el „Ai două planuri”).
+- **Serverul nu răspunde:** mesajul de sub buton, nimic schimbat, alegerea rămâne de făcut.
+- **Unde apare:** doar în Profil › Antrenament › Datele de antrenament (valoarea „Două planuri”), cum spune designul. Nu am pus un banner pe Azi. Rândul „Datele de antrenament” s-a mutat din Confidențialitate în Antrenament, după „Refă planul”, ca în `Profil.dc.html`. Fără conflict, duce ca înainte la acorduri.
+- **Ștergerea datelor de pe telefon** și ștergerea contului șterg și amprentele (sunt în același `sync.json`). La intrarea altui cont, amprentele vechi se uită.
+
+## Etapa 12, partea a doua: hotărârile tale (25.12.2026)
+
+Tot pe `etapa-12`. Hotărârile: sincronizarea nouă rămâne; banner pe Azi pentru „Ai două planuri”; „de la 15 dec.” sub cifrele de pe carduri; Înapoi de pe o filă duce pe Azi; fără eveniment la „Anulează”; iconița din notificări din `android-monochrome.svg`; derularea până la „Anulează”. Apoi analyze, toate testele, fluxurile pe emulator și, dacă trec, unirea ca `v0.12.0`.
+
+**Sub-pași:** 12G bannerul, 12H „de la … ” pe carduri, 12I Înapoi pe Azi, 12J iconița din notificări, 12K derularea la „Anulează”.
+
+### Decizii 12G: bannerul „Ai două planuri” pe Azi
+
+- **Textul împărțit pe două rânduri, ca la bannerul acordurilor:** titlul „Ai două planuri”, sub el „Din cont și de pe telefon” (12), iar în dreapta „Alege” (13, `ink2`, ca valorile din Profil) și săgeata. Într-un singur rând, „Ai două planuri, din cont și de pe telefon” ar fi fost tăiat cu „…” pe 390 px, pentru că rândul are un singur rând de titlu.
+- **Locul:** după bannerele acordurilor, înaintea notelor și a cardului antrenamentului. Iconița ⚠ și cardul alb, ca la acorduri.
+- **Tot rândul e butonul** (56 de înălțime), citit „Ai două planuri, Din cont și de pe telefon, Alege”. Deschide `/profile/two-plans` peste Azi; Înapoi (sau butonul din antet) se întoarce pe Azi.
+- **Dispare** când conflictul se rezolvă: după alegere (de pe Azi sau din Profil) sau după o sincronizare fără conflict. Dacă alegerea nu se salvează (fără internet), bannerul rămâne.
+
+### Decizii 12H: „de la …” pe cardurile din „Ai două planuri”
+
+- **Sub „antrenamente” și sub „recorduri”**, pe un al treilea rând (11, `ink3`): „de la 1 dec.”, data de start a planului de pe card (în engleză „since 1 Dec”). Sub „ultimul” nu, pentru că acolo e deja o dată.
+- **Cititorul de ecran** spune „3 antrenamente, 2 recorduri, de la 1 dec., ultimul: 15 dec.”.
+
+### Decizii 12I: Înapoi de pe o filă duce pe Azi
+
+- **Cum:** `BackButtonListener` în `TabShell`. Primește apăsarea înaintea routerului, deci și când nicio rută nu se poate închide (atunci go_router ar fi cerut direct ieșirea, fără să întrebe un `PopScope`).
+- **Ordinea:** întâi se închide ce e deschis peste filă (ecran, foaie, dialog), ca până acum. Doar când fila e ecranul de sus și routerul n-are ce închide, Înapoi trece pe Azi (`goBranch`, deci fila părăsită își păstrează starea: ziua aleasă în Plan, derularea). De pe Azi, aplicația trece în fundal.
+- **Pe iPhone** nu se schimbă nimic: nu există butonul.
+- **Antrenamentul deschis și rezumatul** au mai departe `PopScope`-ul lor: sunt rute de deasupra filelor, deci ascultătorul nu le atinge.
+
+### Decizii 12J: iconița din notificări
+
+- **Silueta din `android-monochrome.svg`**, albă pe transparent, generată de `npm run icons` (`tool/icons/render.ts`) ca PNG în cele 5 densități (24 dp: 24, 36, 48, 72 și 96 px), `res/drawable-*/ic_stat_forma.png`. Înlocuiește clopoțelul (`ic_stat_reminder.xml`, șters) la toate notificările: reminderul pentru poze și pauza dintre serii.
+- **Decupată pe contur:** în SVG litera stă în zona sigură a iconiței adaptive (~42 % din înălțime), deci în bara de stare ar fi ieșit de ~10 dp. Scriptul ia aceleași forme (bara F și punctul), fără transformarea de micșorare, pe o pânză cu marginea de 2 dp din ghidul Android: litera are 20 dp înălțime, centrată.
+- **Numele nou** e trecut și în `res/raw/keep.xml`, ca build-ul de release să nu scoată iconița (aplicația o cere după nume, din Dart).
+
+### Decizii 12K: derularea până la „Anulează”
+
+- **Când:** foaia „Mută sau sari peste” de pe cardul de pe Azi s-a închis, iar ziua de azi e acum sărită (nu și după „Mută” sau după închiderea foii fără alegere). Dacă rândul cu „Anulează” se vede deja întreg, lista nu se mișcă.
+- **Cât:** doar cât să se vadă rândul întreg, cu 16 px deasupra. De obicei rândul e deasupra cardului, deci ajunge sus. Cu animațiile oprite din setările telefonului, saltul e fără animație (`MediaQuery.disableAnimations`).
+- **Anunțul:** rândul era deja o regiune live (`role="status"`). Motorul Flutter anunță o regiune live nouă doar dacă are text: pe Android cu un eveniment de schimbare a conținutului, pe iOS mutând focusul VoiceOver pe ea. Rândul are text, iar testul o verifică. Problema era alta: lista de pe Azi e leneșă, deci un rând în afara ecranului nici nu exista, și n-avea ce anunța. Derulat în ecran, rândul se construiește și se anunță. N-am folosit `SemanticsService.sendAnnouncement`, pentru că Android a scos din uz anunțurile directe, iar pe iPhone ar fi dublat anunțul.
+- **De încercat pe telefon** (TODO, la accesibilitate): TalkBack și VoiceOver citesc „Ai sărit peste ziua asta. Poți anula până la miezul nopții.” după închiderea foii.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

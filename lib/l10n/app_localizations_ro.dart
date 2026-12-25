@@ -588,6 +588,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String tabModeration(String tab) {
+    return '$tab, raportări noi de verificat';
+  }
+
+  @override
   String tabGroupAnswer(String tab) {
     return '$tab, răspuns la cererea de grup';
   }
@@ -4643,7 +4648,160 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profileAvatar => 'Avatar';
 
   @override
-  String get profileEquipment => 'Profil echipament';
+  String get profileHealthTwoPlans => 'Două planuri';
+
+  @override
+  String get todayTwoPlansBanner => 'Ai două planuri';
+
+  @override
+  String get todayTwoPlansBannerDetail => 'Din cont și de pe telefon';
+
+  @override
+  String get todayTwoPlansChoose => 'Alege';
+
+  @override
+  String get twoPlansTitle => 'Ai două planuri';
+
+  @override
+  String get twoPlansLead =>
+      'Contul are un plan salvat de pe alt telefon. Alege pe care îl folosești de acum.';
+
+  @override
+  String get twoPlansGroupLabel => 'Planul folosit pe acest telefon';
+
+  @override
+  String get twoPlansFromAccount => 'Din cont';
+
+  @override
+  String get twoPlansOnPhone => 'Pe acest telefon';
+
+  @override
+  String twoPlansSavedAccount(String when) {
+    return 'salvat $when, alt telefon';
+  }
+
+  @override
+  String twoPlansCreatedPhone(String when) {
+    return 'creat $when';
+  }
+
+  @override
+  String get twoPlansToday => 'azi';
+
+  @override
+  String get twoPlansYesterday => 'ieri';
+
+  @override
+  String twoPlansMeta(int count, String profile) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de zile',
+      few: '$count zile',
+      one: '1 zi',
+    );
+    return '$_temp0 pe săptămână · $profile';
+  }
+
+  @override
+  String get twoPlansWorkouts => 'antrenamente';
+
+  @override
+  String get twoPlansRecords => 'recorduri';
+
+  @override
+  String get twoPlansLast => 'ultimul';
+
+  @override
+  String get twoPlansNone => '—';
+
+  @override
+  String twoPlansNoteAccount(String when) {
+    return 'Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: planul creat $when pe acest telefon se înlocuiește.';
+  }
+
+  @override
+  String get twoPlansNotePhone =>
+      'Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: planul salvat în cont se înlocuiește cu acesta, și pe celălalt telefon.';
+
+  @override
+  String get twoPlansUseAccount => 'Folosește planul din cont';
+
+  @override
+  String get twoPlansKeepPhone => 'Păstrează planul de pe telefon';
+
+  @override
+  String get twoPlansFailed =>
+      'Alegerea nu s-a salvat. Verifică internetul și încearcă din nou.';
+
+  @override
+  String twoPlansSince(String date) {
+    return 'de la $date';
+  }
+
+  @override
+  String twoPlansCardSemantics(
+    String where,
+    String saved,
+    String plan,
+    String meta,
+    String workouts,
+    String workoutsLabel,
+    String records,
+    String recordsLabel,
+    String since,
+    String lastLabel,
+    String last,
+  ) {
+    return '$where, $saved. $plan, $meta. $workouts $workoutsLabel, $records $recordsLabel, $since, $lastLabel: $last';
+  }
+
+  @override
+  String get profileRedoPlan => 'Refă planul';
+
+  @override
+  String profileRedoPlanValue(String profile, String date) {
+    return '$profile · din $date';
+  }
+
+  @override
+  String redoPlanEyebrow(String date) {
+    return 'Planul de acum · din $date';
+  }
+
+  @override
+  String get redoPlanTitle => 'Refaci planul?';
+
+  @override
+  String get redoPlanBody =>
+      'Reiei pașii de la echipament: fotografiezi aparatele, verifici greutățile și alegi zilele. Durează cam 3 minute.';
+
+  @override
+  String get redoPlanKeeps => 'Rămân';
+
+  @override
+  String get redoPlanKeepHistory => 'Istoricul antrenamentelor și recordurile';
+
+  @override
+  String get redoPlanKeepWeights =>
+      'Greutățile la care ai ajuns, ca punct de plecare';
+
+  @override
+  String get redoPlanKeepSettings =>
+      'Seria, pozele de progres și setările calendarului';
+
+  @override
+  String get redoPlanChanges => 'Se schimbă';
+
+  @override
+  String get redoPlanChangeDetail =>
+      'Planul de acum se încheie azi. Antrenamentele viitoare din calendar se înlocuiesc cu cele noi.';
+
+  @override
+  String get redoPlanConfirm => 'Refă planul';
+
+  @override
+  String get redoPlanCancel => 'Renunță';
 
   @override
   String get profileCalendar => 'Calendar';
@@ -4832,6 +4990,34 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get todayOptionsLink => 'Mută sau sari peste';
+
+  @override
+  String get todaySkippedTitle => 'Ai sărit peste ziua asta';
+
+  @override
+  String get todaySkippedDetail => 'Poți anula până la miezul nopții.';
+
+  @override
+  String get todaySkippedUndo => 'Anulează';
+
+  @override
+  String get todaySkippedUndone => 'Antrenamentul de azi e din nou în plan.';
+
+  @override
+  String get todayRestEyebrow => 'Azi · zi liberă';
+
+  @override
+  String todayRestTitle(String day) {
+    return 'Odihnește-te,\nreluăm $day';
+  }
+
+  @override
+  String todayRestSession(String session, String length) {
+    return '$session · $length';
+  }
+
+  @override
+  String get todayRestNote => 'Seria și progresia rămân neschimbate.';
 
   @override
   String todayPauseUsed(String date) {

@@ -141,8 +141,8 @@ void main() {
     expect(find.text('PROFIL'), findsOneWidget);
     expect(find.text('Fără cont · totul rămâne pe acest telefon'), findsOneWidget);
     expect(find.text('Creează-ți contul'), findsNothing);
-    expect(find.text('Profil echipament'), findsOneWidget);
-    expect(find.text('Sală'), findsOneWidget);
+    expect(find.text('Refă planul'), findsOneWidget);
+    expect(find.text('Sală · din 14 dec.'), findsOneWidget);
     expect(find.text('Deconectează-te'), findsNothing);
     checkScreenTargets<ProfileScreen>(tester);
   });

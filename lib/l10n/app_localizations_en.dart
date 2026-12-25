@@ -588,6 +588,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tabModeration(String tab) {
+    return '$tab, new reports to review';
+  }
+
+  @override
   String tabGroupAnswer(String tab) {
     return '$tab, reply to your group request';
   }
@@ -4606,7 +4611,159 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileAvatar => 'Avatar';
 
   @override
-  String get profileEquipment => 'Equipment profile';
+  String get profileHealthTwoPlans => 'Two plans';
+
+  @override
+  String get todayTwoPlansBanner => 'You have two plans';
+
+  @override
+  String get todayTwoPlansBannerDetail => 'From your account and on this phone';
+
+  @override
+  String get todayTwoPlansChoose => 'Choose';
+
+  @override
+  String get twoPlansTitle => 'You have two plans';
+
+  @override
+  String get twoPlansLead =>
+      'Your account has a plan saved from another phone. Choose which one to use from now on.';
+
+  @override
+  String get twoPlansGroupLabel => 'The plan used on this phone';
+
+  @override
+  String get twoPlansFromAccount => 'From your account';
+
+  @override
+  String get twoPlansOnPhone => 'On this phone';
+
+  @override
+  String twoPlansSavedAccount(String when) {
+    return 'saved $when, other phone';
+  }
+
+  @override
+  String twoPlansCreatedPhone(String when) {
+    return 'created $when';
+  }
+
+  @override
+  String get twoPlansToday => 'today';
+
+  @override
+  String get twoPlansYesterday => 'yesterday';
+
+  @override
+  String twoPlansMeta(int count, String profile) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0 a week · $profile';
+  }
+
+  @override
+  String get twoPlansWorkouts => 'workouts';
+
+  @override
+  String get twoPlansRecords => 'records';
+
+  @override
+  String get twoPlansLast => 'last';
+
+  @override
+  String get twoPlansNone => '—';
+
+  @override
+  String twoPlansNoteAccount(String when) {
+    return 'History and records from both are kept. Only the active plan changes: the plan created $when on this phone is replaced.';
+  }
+
+  @override
+  String get twoPlansNotePhone =>
+      'History and records from both are kept. Only the active plan changes: the plan saved in your account is replaced with this one, on the other phone too.';
+
+  @override
+  String get twoPlansUseAccount => 'Use the account plan';
+
+  @override
+  String get twoPlansKeepPhone => 'Keep this phone\'s plan';
+
+  @override
+  String get twoPlansFailed =>
+      'Your choice wasn\'t saved. Check your connection and try again.';
+
+  @override
+  String twoPlansSince(String date) {
+    return 'since $date';
+  }
+
+  @override
+  String twoPlansCardSemantics(
+    String where,
+    String saved,
+    String plan,
+    String meta,
+    String workouts,
+    String workoutsLabel,
+    String records,
+    String recordsLabel,
+    String since,
+    String lastLabel,
+    String last,
+  ) {
+    return '$where, $saved. $plan, $meta. $workouts $workoutsLabel, $records $recordsLabel, $since, $lastLabel: $last';
+  }
+
+  @override
+  String get profileRedoPlan => 'Redo my plan';
+
+  @override
+  String profileRedoPlanValue(String profile, String date) {
+    return '$profile · since $date';
+  }
+
+  @override
+  String redoPlanEyebrow(String date) {
+    return 'Current plan · since $date';
+  }
+
+  @override
+  String get redoPlanTitle => 'Redo your plan?';
+
+  @override
+  String get redoPlanBody =>
+      'You\'ll go through the equipment steps again: photograph the machines, check the weights and pick your days. It takes about 3 minutes.';
+
+  @override
+  String get redoPlanKeeps => 'Stays';
+
+  @override
+  String get redoPlanKeepHistory => 'Your workout history and records';
+
+  @override
+  String get redoPlanKeepWeights =>
+      'The weights you\'ve reached, as a starting point';
+
+  @override
+  String get redoPlanKeepSettings =>
+      'Your streak, progress photos and calendar settings';
+
+  @override
+  String get redoPlanChanges => 'Changes';
+
+  @override
+  String get redoPlanChangeDetail =>
+      'Your current plan ends today. Upcoming workouts in your calendar are replaced with the new ones.';
+
+  @override
+  String get redoPlanConfirm => 'Redo my plan';
+
+  @override
+  String get redoPlanCancel => 'Cancel';
 
   @override
   String get profileCalendar => 'Calendar';
@@ -4795,6 +4952,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayOptionsLink => 'Move or skip';
+
+  @override
+  String get todaySkippedTitle => 'You skipped today';
+
+  @override
+  String get todaySkippedDetail => 'You can undo this until midnight.';
+
+  @override
+  String get todaySkippedUndo => 'Undo';
+
+  @override
+  String get todaySkippedUndone => 'Today\'s workout is back in your plan.';
+
+  @override
+  String get todayRestEyebrow => 'Today · rest day';
+
+  @override
+  String todayRestTitle(String day) {
+    return 'Rest up,\nback on $day';
+  }
+
+  @override
+  String todayRestSession(String session, String length) {
+    return '$session · $length';
+  }
+
+  @override
+  String get todayRestNote => 'Your streak and progression stay the same.';
 
   @override
   String todayPauseUsed(String date) {

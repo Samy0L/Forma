@@ -362,6 +362,15 @@
       }
     }
   },
+  "tabModeration": "{tab}, raportări noi de verificat",
+  "@tabModeration": {
+    "description": "Tabul Comunitate cu punctul pentru moderatori (raportări deschise în grupurile lor), pentru cititorul de ecran.",
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
   "tabGroupAnswer": "{tab}, răspuns la cererea de grup",
   "@tabGroupAnswer": {
     "placeholders": {
@@ -2519,7 +2528,156 @@
   "profilePersonalData": "Date personale",
   "profileLocality": "Localitate",
   "profileAvatar": "Avatar",
-  "profileEquipment": "Profil echipament",
+  "profileHealthTwoPlans": "Două planuri",
+  "@profileHealthTwoPlans": {
+    "description": "Valoarea rândului „Datele de antrenament” când contul are alt plan decât telefonul (AduPlanul)."
+  },
+  "todayTwoPlansBanner": "Ai două planuri",
+  "@todayTwoPlansBanner": {
+    "description": "Bannerul de pe Azi cât timp contul și telefonul au planuri diferite (AduPlanul)."
+  },
+  "todayTwoPlansBannerDetail": "Din cont și de pe telefon",
+  "todayTwoPlansChoose": "Alege",
+  "@todayTwoPlansChoose": {
+    "description": "În dreapta bannerului: deschide ecranul „Ai două planuri”."
+  },
+  "twoPlansTitle": "Ai două planuri",
+  "twoPlansLead": "Contul are un plan salvat de pe alt telefon. Alege pe care îl folosești de acum.",
+  "twoPlansGroupLabel": "Planul folosit pe acest telefon",
+  "@twoPlansGroupLabel": {
+    "description": "Numele grupului de carduri radio, pentru cititorul de ecran."
+  },
+  "twoPlansFromAccount": "Din cont",
+  "twoPlansOnPhone": "Pe acest telefon",
+  "twoPlansSavedAccount": "salvat {when}, alt telefon",
+  "@twoPlansSavedAccount": {
+    "description": "{when}: azi, ieri, ziua săptămânii (cu literă mică) sau data.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "twoPlansCreatedPhone": "creat {when}",
+  "@twoPlansCreatedPhone": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "twoPlansToday": "azi",
+  "twoPlansYesterday": "ieri",
+  "twoPlansMeta": "{count, plural, one{1 zi} few{{count} zile} other{{count} de zile}} pe săptămână · {profile}",
+  "@twoPlansMeta": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "twoPlansWorkouts": "antrenamente",
+  "twoPlansRecords": "recorduri",
+  "twoPlansLast": "ultimul",
+  "twoPlansNone": "—",
+  "@twoPlansNone": {
+    "description": "Fără antrenament încă."
+  },
+  "twoPlansNoteAccount": "Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: planul creat {when} pe acest telefon se înlocuiește.",
+  "@twoPlansNoteAccount": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "twoPlansNotePhone": "Istoricul și recordurile de pe ambele se păstrează. Se schimbă doar planul activ: planul salvat în cont se înlocuiește cu acesta, și pe celălalt telefon.",
+  "twoPlansUseAccount": "Folosește planul din cont",
+  "twoPlansKeepPhone": "Păstrează planul de pe telefon",
+  "twoPlansFailed": "Alegerea nu s-a salvat. Verifică internetul și încearcă din nou.",
+  "twoPlansSince": "de la {date}",
+  "@twoPlansSince": {
+    "description": "Sub cifrele de pe carduri: de când se numără antrenamentele și recordurile (data de start a planului).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "twoPlansCardSemantics": "{where}, {saved}. {plan}, {meta}. {workouts} {workoutsLabel}, {records} {recordsLabel}, {since}, {lastLabel}: {last}",
+  "@twoPlansCardSemantics": {
+    "description": "Ce citește cititorul de ecran pentru un card.",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "plan": {
+        "type": "String"
+      },
+      "meta": {
+        "type": "String"
+      },
+      "workouts": {
+        "type": "String"
+      },
+      "workoutsLabel": {
+        "type": "String"
+      },
+      "records": {
+        "type": "String"
+      },
+      "recordsLabel": {
+        "type": "String"
+      },
+      "since": {
+        "type": "String"
+      },
+      "lastLabel": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRedoPlan": "Refă planul",
+  "profileRedoPlanValue": "{profile} · din {date}",
+  "@profileRedoPlanValue": {
+    "description": "Valoarea rândului „Refă planul” din Profil: profilul de echipament și data de start a planului (ex. „Sală · din 18 dec.”).",
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "redoPlanEyebrow": "Planul de acum · din {date}",
+  "@redoPlanEyebrow": {
+    "description": "Rândul de deasupra titlului în foaia „Refaci planul?” (RefaPlanul).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "redoPlanTitle": "Refaci planul?",
+  "redoPlanBody": "Reiei pașii de la echipament: fotografiezi aparatele, verifici greutățile și alegi zilele. Durează cam 3 minute.",
+  "redoPlanKeeps": "Rămân",
+  "redoPlanKeepHistory": "Istoricul antrenamentelor și recordurile",
+  "redoPlanKeepWeights": "Greutățile la care ai ajuns, ca punct de plecare",
+  "redoPlanKeepSettings": "Seria, pozele de progres și setările calendarului",
+  "redoPlanChanges": "Se schimbă",
+  "redoPlanChangeDetail": "Planul de acum se încheie azi. Antrenamentele viitoare din calendar se înlocuiesc cu cele noi.",
+  "redoPlanConfirm": "Refă planul",
+  "redoPlanCancel": "Renunță",
   "profileCalendar": "Calendar",
   "profileCalendarOn": "Pornit · {time}",
   "@profileCalendarOn": {
@@ -2661,6 +2819,41 @@
   },
   "sessionExtraPrompt": "Ai chef de încă o sesiune într-o zi liberă?",
   "todayOptionsLink": "Mută sau sari peste",
+  "todaySkippedTitle": "Ai sărit peste ziua asta",
+  "@todaySkippedTitle": {
+    "description": "Rândul de sub săptămână pe Azi, după „Sari peste” (AziSarit)."
+  },
+  "todaySkippedDetail": "Poți anula până la miezul nopții.",
+  "todaySkippedUndo": "Anulează",
+  "@todaySkippedUndo": {
+    "description": "Butonul care anulează „Sari peste” de azi."
+  },
+  "todaySkippedUndone": "Antrenamentul de azi e din nou în plan.",
+  "@todaySkippedUndone": {
+    "description": "Mesajul scurt (3 s) după „Anulează”."
+  },
+  "todayRestEyebrow": "Azi · zi liberă",
+  "todayRestTitle": "Odihnește-te,\nreluăm {day}",
+  "@todayRestTitle": {
+    "description": "Titlul cardului luminos după „Sari peste”; {day} = ziua săptămânii a sesiunii următoare, cu literă mică (ro).",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "todayRestSession": "{session} · {length}",
+  "@todayRestSession": {
+    "placeholders": {
+      "session": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "todayRestNote": "Seria și progresia rămân neschimbate.",
   "todayPauseUsed": "Pauză folosită · următoarea disponibilă din {date}",
   "@todayPauseUsed": {
     "placeholders": {

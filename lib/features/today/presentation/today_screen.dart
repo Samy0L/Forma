@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../app/data_loss_notice.dart';
 import '../../../app/router.dart';
@@ -16,11 +18,15 @@ import '../../account/presentation/consent_renewal_sheet.dart';
 import '../../account/presentation/pending_confirmation.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
+import '../../plan/domain/weekday.dart';
+import '../../plan/domain/weekly_plan.dart';
 import '../../plan/presentation/body_figure_provider.dart';
 import '../../plan/presentation/plan_l10n.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
+import '../../plan/presentation/schedule_controller.dart';
 import '../../photos/presentation/photo_providers.dart';
 import '../../progress/presentation/progress_providers.dart';
+import '../../sync/presentation/health_sync_controller.dart';
 import '../../telemetry/domain/telemetry_event.dart';
 import '../../telemetry/presentation/telemetry_providers.dart';
 import '../../workout/domain/workout_log.dart';
@@ -46,6 +52,94 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
   /// Pozele de start n-au putut fi salvate la „Salvează și începe”.
   late final bool _showPhotoSaveFailed = ref.read(photoSaveNoticeProvider).take();
 
+  /// Cât se vede mesajul de după „Anulează” (AziSarit.dc.html).
+  static const Duration undoneNoticeDuration = Duration(seconds: 3);
+
+  /// „Antrenamentul de azi e din nou în plan.”, 3 secunde după „Anulează”.
+  Timer? _undoneNotice;
+
+  final ScrollController _scroll = ScrollController();
+
+  /// Rândul „Ai sărit peste ziua asta” (cu „Anulează”), ca să derulăm până la el.
+  final GlobalKey _skippedKey = GlobalKey(debugLabel: 'today-skipped');
+
+  @override
+  void dispose() {
+    _undoneNotice?.cancel();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// „Mută sau sari peste”: dacă foaia s-a închis cu ziua de azi sărită, rândul cu „Anulează” trebuie
+  /// să se vadă. Pe ecranele mici (sau cu textul mărit) lista rămâne derulată la card, iar rândul e
+  /// mai sus, deci derulăm până la el. Rândul e o regiune live cu text, deci TalkBack și VoiceOver îl
+  /// anunță când apare (un rând nevăzut nici nu e construit, lista fiind leneșă).
+  Future<void> _openOptions(PlannedSession session, DateTime on) async {
+    final wasSkipped = ref.read(todaySummaryProvider)?.todaySkipped ?? false;
+    await showSessionOptions(context, session: session, on: on);
+    if (!mounted || wasSkipped) return;
+    final summary = ref.read(todaySummaryProvider);
+    if (summary == null || !summary.todaySkipped || summary.open != null) return;
+    await _revealSkipped();
+  }
+
+  Future<void> _revealSkipped() async {
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted || !_scroll.hasClients) return;
+    final animate = !MediaQuery.disableAnimationsOf(context);
+    const duration = Duration(milliseconds: 300);
+    if (_skippedKey.currentContext == null) {
+      // Prea sus ca să fie construit: întâi spre începutul listei, unde stă (sub banda zilelor).
+      if (animate) {
+        await _scroll.animateTo(0, duration: duration, curve: Curves.easeOutCubic);
+      } else {
+        _scroll.jumpTo(0);
+      }
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    // Doar cât să se vadă întreg: de obicei rândul e deasupra, deci îl aducem sus. A doua trecere
+    // prinde corecția listei: rândul apare deasupra elementelor construite, care își află abia acum
+    // înălțimea reală.
+    for (var pass = 0; pass < 2; pass++) {
+      for (final policy in [
+        ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+        ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      ]) {
+        final row = _skippedKey.currentContext;
+        if (!mounted || row == null || !row.mounted) return;
+        await Scrollable.ensureVisible(
+          row,
+          duration: animate ? duration : Duration.zero,
+          curve: Curves.easeOutCubic,
+          alignmentPolicy: policy,
+        );
+      }
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    // Adus sus, rândul ar sta lipit de margine: îi lăsăm spațiul de deasupra, dacă încape întreg.
+    final row = _skippedKey.currentContext;
+    if (!mounted || row == null || !row.mounted) return;
+    final box = row.findRenderObject();
+    final list = Scrollable.maybeOf(row)?.context.findRenderObject();
+    if (box is! RenderBox || list is! RenderBox || !box.hasSize || !_scroll.hasClients) return;
+    final position = _scroll.position;
+    final top = box.localToGlobal(Offset.zero, ancestor: list).dy;
+    if (top.abs() > 1 || position.pixels <= 0) return;
+    if (box.size.height + AppSpacing.s16 > position.viewportDimension) return;
+    final target = math.max(0.0, position.pixels - AppSpacing.s16);
+    if (animate) {
+      await _scroll.animateTo(target, duration: duration, curve: Curves.easeOutCubic);
+    } else {
+      _scroll.jumpTo(target);
+    }
+  }
+
+  Future<void> _undoSkip() async {
+    if (!await ref.read(scheduleChangesProvider.notifier).undoSkip() || !mounted) return;
+    _undoneNotice?.cancel();
+    setState(() => _undoneNotice = Timer(undoneNoticeDuration, () => setState(() => _undoneNotice = null)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -58,12 +152,18 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
     final renewals = ref.watch(
       accountConsentsProvider.select((c) => c.value?.pendingRenewals ?? const <ConsentKind>[]),
     );
-    return ScreenLayout(
+    final layout = ScreenLayout(
+      controller: _scroll,
       horizontalPadding: AppSpacing.pageTabs,
       children: [
         _Header(summary: summary),
         const SizedBox(height: AppSpacing.s18),
         _WeekStrip(week: summary.week),
+        // „Sari peste” azi: se poate anula până la miezul nopții (nu cu un antrenament deschis).
+        if (summary.todaySkipped && summary.open == null) ...[
+          const SizedBox(height: AppSpacing.s12),
+          _SkippedNotice(key: _skippedKey, onUndo: () => unawaited(_undoSkip())),
+        ],
         if (summary.nextPauseFrom case final nextPause?) ...[
           const SizedBox(height: AppSpacing.s10),
           InlineNote(icon: AppIcons.flame, text: l10n.todayPauseUsed(dayAndMonth(l10n, nextPause))),
@@ -104,6 +204,34 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             ],
           ),
         ],
+        // Contul are alt plan decât telefonul (AduPlanul): planul și programul așteaptă alegerea, ca
+        // bannerul acordurilor. Dispare după alegere.
+        if (ref.watch(healthSyncProvider.select((s) => s.conflict != null))) ...[
+          const SizedBox(height: AppSpacing.s16),
+          ListCard(
+            children: [
+              ListRow(
+                key: const Key('today-two-plans'),
+                title: l10n.todayTwoPlansBanner,
+                subtitle: l10n.todayTwoPlansBannerDetail,
+                subtitleSize: 12,
+                leading: AppIcon(AppIcons.alert, size: 20, color: context.palette.text),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      l10n.todayTwoPlansChoose,
+                      style: AppTypography.inter(size: 13).withColor(context.palette.text2),
+                    ),
+                    const SizedBox(width: AppSpacing.s4),
+                    AppIcon(AppIcons.chevronRight, size: 18, color: context.palette.text3),
+                  ],
+                ),
+                onTap: () => context.push(AppRoutes.profileTwoPlans),
+              ),
+            ],
+          ),
+        ],
         if (_showDataLoss) ...[
           const SizedBox(height: AppSpacing.s16),
           Semantics(
@@ -125,6 +253,19 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           const SizedBox(height: AppSpacing.s8),
           _PhotosCard(summary: summary, onTap: () => context.push(AppRoutes.comparator)),
         ],
+      ],
+    );
+    return Stack(
+      children: [
+        layout,
+        // Deasupra barei de taburi, la 16 de ea (100 de jos în design, cu bara de 84).
+        if (_undoneNotice != null)
+          Positioned(
+            left: AppSpacing.pageTabs,
+            right: AppSpacing.pageTabs,
+            bottom: AppSpacing.s16,
+            child: _StatusToast(text: l10n.todaySkippedUndone),
+          ),
       ],
     );
   }
@@ -155,6 +296,12 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
 
     final next = summary.next;
     if (next == null) return null;
+    if (summary.todaySkipped) {
+      return _RestCard(
+        day: next.on,
+        session: l10n.todayRestSession(next.session.schedule.label(l10n), sessionLengthLabel(l10n, saved.input.sessionLength)),
+      );
+    }
     return _WorkoutCard(
       eyebrow: meta(next.on),
       title: next.session.schedule.label(l10n),
@@ -168,7 +315,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ? null
           : () => context.push(AppRoutes.exerciseOf(next.session.exercises.first.exercise.id, day: next.session.day)),
       optionsLink: l10n.todayOptionsLink,
-      onOptions: () => showSessionOptions(context, session: next.session, on: next.on),
+      onOptions: () => unawaited(_openOptions(next.session, next.on)),
     );
   }
 
@@ -268,7 +415,8 @@ class _DayCell extends StatelessWidget {
     };
     final skipped = mark.skipped && !mark.done;
     final semantics = skipped ? l10n.todayDaySkipped(base) : base;
-    final dot = mark.done ? p.text : (mark.isToday ? AppColors.volt : p.track);
+    // Ziua sărită are semnul » pe gri, și azi (AziSarit.dc.html).
+    final dot = mark.done ? p.text : (skipped ? p.track : (mark.isToday ? AppColors.volt : p.track));
     return Semantics(
       container: true,
       label: semantics,
@@ -300,7 +448,7 @@ class _DayCell extends StatelessWidget {
                   ? AppIcon(AppIcons.check, size: 11, color: p.background, strokeWidth: 4)
                   // „Sari peste”: semnul din OptiuniSesiune, ca ziua să nu pară ratată.
                   : skipped
-                  ? AppIcon(AppIcons.skip, size: 11, color: p.text2, strokeWidth: 2.4)
+                  ? AppIcon(AppIcons.chevronsRight, size: 11, color: p.text2, strokeWidth: 3)
                   : null,
             ),
           ],
@@ -585,6 +733,180 @@ class _PhotosCard extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.s12),
             AppIcon(AppIcons.chevronRight, size: 18, color: p.text, strokeWidth: 2),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// „Ai sărit peste ziua asta · Poți anula până la miezul nopții.” + „Anulează” (AziSarit.dc.html):
+/// min. 64, rază 16, alb cu contur, iconița „sari peste” pe `track` 36 × 36; butonul cu contur de
+/// 1,5, 44 înălțime. E `role="status"`.
+class _SkippedNotice extends StatelessWidget {
+  const _SkippedNotice({super.key, required this.onUndo});
+
+  final VoidCallback onUndo;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    return Semantics(
+      key: const Key('today-skipped-undo'),
+      container: true,
+      liveRegion: true,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 64),
+        padding: const EdgeInsets.fromLTRB(AppSpacing.s14, AppSpacing.s10, AppSpacing.s10, AppSpacing.s10),
+        decoration: BoxDecoration(
+          color: p.surface,
+          borderRadius: AppRadii.circular(AppRadii.card),
+          border: Border.all(color: p.line),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: p.track, borderRadius: AppRadii.circular(AppRadii.innerLarge)),
+              child: AppIcon(AppIcons.skip, size: 20, color: p.text),
+            ),
+            const SizedBox(width: AppSpacing.s12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.todaySkippedTitle, style: AppTypography.bodyStrong.withColor(p.text)),
+                  const SizedBox(height: AppSpacing.s2),
+                  Text(l10n.todaySkippedDetail, style: AppTypography.inter(size: 13).withColor(p.text2)),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSpacing.s12),
+            Pressable.builder(
+              onTap: onUndo,
+              semanticLabel: l10n.todaySkippedUndo,
+              excludeChildSemantics: true,
+              builder: (context, pressed) => Container(
+                constraints: const BoxConstraints(minHeight: AppSizes.minTouchTarget),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: pressed ? p.pressedFill : null,
+                  borderRadius: AppRadii.circular(AppRadii.control),
+                  border: Border.all(color: p.text, width: 1.5),
+                ),
+                child: Text(l10n.todaySkippedUndo, style: AppTypography.inter(size: 14, weight: 700).withColor(p.text)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Cardul luminos după „Sari peste” (AziSarit.dc.html): „Azi · zi liberă”, „Odihnește-te, reluăm
+/// luni” și rândul cu sesiunea următoare (data, numele, durata).
+class _RestCard extends StatelessWidget {
+  const _RestCard({required this.day, required this.session});
+
+  /// Ziua sesiunii cu care se reia.
+  final DateTime day;
+
+  /// „Corp întreg B · 45 min”.
+  final String session;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final weekday = DateFormat.EEEE(l10n.localeName).format(day);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s20, AppSpacing.s18, AppSpacing.s20, AppSpacing.s20),
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: AppRadii.circular(AppRadii.heroLarge),
+        border: Border.all(color: p.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.todayRestEyebrow.toUpperCase(), style: AppTypography.eyebrowSmall.withColor(p.text2)),
+          const SizedBox(height: AppSpacing.s8),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.todayRestTitle(weekday).toUpperCase(),
+              style: AppTypography.archivo(size: 36, weight: 850, width: 66, height: 0.94).withColor(p.text),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s14),
+          Container(
+            padding: const EdgeInsets.only(top: AppSpacing.s14),
+            decoration: BoxDecoration(border: Border(top: BorderSide(color: p.lineSoft))),
+            child: Row(
+              children: [
+                ExcludeSemantics(
+                  child: Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(color: AppColors.ink, borderRadius: AppRadii.circular(AppRadii.control)),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          Weekday.of(day).short(l10n).toUpperCase(),
+                          style: AppTypography.archivo(size: 11, weight: 800, width: 80, height: 1).withColor(AppColors.onDark2),
+                        ),
+                        Text('${day.day}', style: AppTypography.numberS.copyWith(height: 1).withColor(AppColors.volt)),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.s12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(session, style: AppTypography.bodyStrong.withColor(p.text)),
+                      const SizedBox(height: AppSpacing.s2),
+                      Text(l10n.todayRestNote, style: AppTypography.caption.withColor(p.text2)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Mesajul scurt de jos (AziSarit.dc.html): min. 48, rază 14, fundal `ink`, bifa `volt`. E
+/// `role="status"`, deci cititorul de ecran îl spune singur.
+class _StatusToast extends StatelessWidget {
+  const _StatusToast({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 48),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14, vertical: AppSpacing.s12),
+        decoration: BoxDecoration(color: AppColors.ink, borderRadius: AppRadii.circular(AppRadii.button)),
+        child: Row(
+          children: [
+            const AppIcon(AppIcons.check, size: 18, color: AppColors.volt, strokeWidth: 2.4),
+            const SizedBox(width: AppSpacing.s10),
+            Expanded(child: Text(text, style: AppTypography.smallTight.withColor(AppColors.onDark))),
           ],
         ),
       ),

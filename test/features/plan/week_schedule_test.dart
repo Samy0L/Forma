@@ -70,6 +70,36 @@ void main() {
     });
   });
 
+  group('Anulează după Sari peste (Etapa 12D)', () {
+    test('withoutSkip pune programul exact cum era, și cu o mutare a altei zile', () {
+      final moved = ScheduleChanges.none.withMove(wed, thu);
+      final skipped = moved.withSkip(mon);
+      expect(skipped.withoutSkip(mon), moved);
+      expect(sessions(schedule(changes: skipped.withoutSkip(mon))), sessions(schedule(changes: moved)));
+    });
+
+    test('withoutSkip păstrează celelalte sărituri (seria le folosește)', () {
+      final changes = ScheduleChanges(skips: {DateTime(2026, 12, 7), mon});
+      expect(changes.withoutSkip(mon).skips, {DateTime(2026, 12, 7)});
+    });
+
+    test('skippedToday: doar ziua sărită de azi, din săptămâna curentă', () {
+      final changes = ScheduleChanges.none.withSkip(wed);
+      expect(schedule(changes: changes, today: wed).skippedToday!.date, wed);
+      expect(schedule(changes: changes, today: tue).skippedToday, isNull, reason: 'în ziua dinainte');
+      expect(schedule(changes: changes, today: thu).skippedToday, isNull, reason: 'după miezul nopții');
+      expect(schedule(changes: ScheduleChanges.none, today: wed).skippedToday, isNull);
+      expect(schedule(changes: changes, today: wed, week: DateTime(2026, 12, 21)).skippedToday, isNull);
+    });
+
+    test('o zi mutată pe azi și sărită e tot „azi”', () {
+      final changes = ScheduleChanges.none.withMove(wed, thu).withSkip(wed);
+      final slot = schedule(changes: changes, today: thu).skippedToday!;
+      expect((slot.plannedOn, slot.date), (wed, thu));
+      expect(changes.withoutSkip(slot.plannedOn).moves, {wed: thu});
+    });
+  });
+
   group('Mută pe altă zi', () {
     test('luni pe marți: ordinea sesiunilor rămâne aceeași', () {
       final s = schedule(changes: ScheduleChanges.none.withMove(mon, tue));

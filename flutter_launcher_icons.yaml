@@ -1,0 +1,16 @@
+# Iconița aplicației (Etapa 12A). PNG-urile se fac din SVG-urile din design/iconita/ cu
+# tool/icons/render.ts; apoi: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  # iOS: pătrată, opacă (App Store refuză canalul alfa); sistemul rotunjește colțurile.
+  ios: true
+  image_path_ios: "design/iconita/png/iconita-1024.png"
+  remove_alpha_ios: true
+  # Android 8+: adaptivă (fundal lime + litera în zona sigură) și monocromă (Android 13+).
+  android: true
+  image_path_android: "design/iconita/png/android-legacy.png"
+  adaptive_icon_background: "#D6F84A"
+  adaptive_icon_foreground: "design/iconita/png/android-foreground.png"
+  adaptive_icon_monochrome: "design/iconita/png/android-monochrome.png"
+  # Litera e deja în zona sigură, pe pânza de 108 dp (android-foreground.svg): fără margine în plus.
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 24

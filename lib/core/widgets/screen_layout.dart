@@ -17,6 +17,7 @@ class ScreenLayout extends StatelessWidget {
     this.horizontalPadding = AppSpacing.pageOnboarding,
     this.topPadding = AppSpacing.s8,
     this.footerGap = AppSpacing.s16,
+    this.controller,
   });
 
   final List<Widget> children;
@@ -31,6 +32,9 @@ class ScreenLayout extends StatelessWidget {
   /// Spațiul minim dintre conținut și [footer].
   final double footerGap;
 
+  /// Pentru ecranele care derulează singure (Azi: până la „Anulează” după „Sari peste”).
+  final ScrollController? controller;
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
@@ -42,6 +46,7 @@ class ScreenLayout extends StatelessWidget {
         child: SafeArea(
           minimum: const EdgeInsets.only(bottom: AppSpacing.s16),
           child: CustomScrollView(
+            controller: controller,
             slivers: [
               SliverPadding(
                 padding: EdgeInsets.fromLTRB(h, topPadding, h, 0),

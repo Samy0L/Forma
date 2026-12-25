@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/storage/json_document_store.dart';
 import 'package:forma/features/sync/data/health_sync_owner_repository.dart';
+import 'package:forma/features/sync/domain/health_sync.dart';
 
 void main() {
   late Directory directory;
@@ -24,5 +25,44 @@ void main() {
   test('un sync.json stricat se citește ca „niciun cont”', () async {
     await File('${directory.path}${Platform.pathSeparator}sync.json').writeAsString('{stricat');
     expect(await repository().load(), isNull);
+  });
+
+  group('amprentele de la ultima sincronizare (Etapa 12F)', () {
+    test('se țin minte lângă cont și se șterg cu el', () async {
+      await repository().save('u1');
+      expect(await repository().loadBase(), SyncBase.none);
+      await repository().saveBase(const SyncBase(plan: 'p1', schedule: 's1'));
+      expect(await repository().loadBase(), const SyncBase(plan: 'p1', schedule: 's1'));
+      // Același cont din nou: amprentele rămân.
+      await repository().save('u1');
+      expect(await repository().loadBase(), const SyncBase(plan: 'p1', schedule: 's1'));
+      await repository().clear();
+      expect(await repository().loadBase(), SyncBase.none);
+    });
+
+    test('alt cont: amprentele vechi se uită', () async {
+      await repository().save('u1');
+      await repository().saveBase(const SyncBase(plan: 'p1'));
+      await repository().save('u2');
+      expect(await repository().load(), 'u2');
+      expect(await repository().loadBase(), SyncBase.none);
+    });
+
+    test('un sync.json de dinainte (doar contul) se citește fără amprente; fără cont nu se scriu', () async {
+      await File('${directory.path}${Platform.pathSeparator}sync.json').writeAsString('{"schemaVersion":1,"data":{"userId":"u1"}}');
+      expect(await repository().load(), 'u1');
+      expect(await repository().loadBase(), SyncBase.none);
+      await repository().clear();
+      await repository().saveBase(const SyncBase(plan: 'p1'));
+      expect(await repository().loadBase(), SyncBase.none);
+      expect(await repository().load(), isNull);
+    });
+
+    test('în memorie: la fel', () async {
+      final memory = InMemoryHealthSyncOwnerRepository('u1', const SyncBase(plan: 'p1'));
+      expect(await memory.loadBase(), const SyncBase(plan: 'p1'));
+      await memory.save('u2');
+      expect(await memory.loadBase(), SyncBase.none);
+    });
   });
 }

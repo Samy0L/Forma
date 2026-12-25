@@ -8,10 +8,44 @@ typedef JsonObject = Map<String, Object?>;
 
 /// Un document din cont (planul sau programul), cu versiunea formatului.
 class RemoteDocument {
-  const RemoteDocument({required this.schemaVersion, required this.payload});
+  const RemoteDocument({required this.schemaVersion, required this.payload, this.updatedAt});
 
   final int schemaVersion;
   final JsonObject payload;
+
+  /// Când s-a salvat ultima dată în cont („salvat marți” în „Ai două planuri”).
+  final DateTime? updatedAt;
+
+  /// Amprenta documentului, cu versiunea formatului (vezi [SyncBase]).
+  String get fingerprint => HealthSyncPlanner.documentFingerprint(schemaVersion, payload);
+}
+
+/// Amprentele planului și ale programului din cont la ultima sincronizare reușită, ținute pe
+/// telefon. Arată cine s-a schimbat de atunci: telefonul, contul (alt telefon) sau amândouă.
+class SyncBase {
+  const SyncBase({this.plan, this.schedule});
+
+  static const SyncBase none = SyncBase();
+
+  final String? plan;
+  final String? schedule;
+
+  @override
+  bool operator ==(Object other) => other is SyncBase && other.plan == plan && other.schedule == schedule;
+
+  @override
+  int get hashCode => Object.hash(plan, schedule);
+}
+
+/// „Ai două planuri”: planul din cont și cel de pe telefon s-au schimbat amândouă de la ultima
+/// sincronizare (sau telefonul nu s-a mai sincronizat cu acest cont). Până la o alegere, planul și
+/// programul nu se mai trimit și nu se mai aduc; antrenamentele se unesc mai departe.
+class PlanConflict {
+  const PlanConflict({required this.remotePlan, this.remoteSchedule, this.savedAt});
+
+  final SavedPlan remotePlan;
+  final ScheduleChanges? remoteSchedule;
+  final DateTime? savedAt;
 }
 
 /// Ce e în cont: documentele și amprentele antrenamentelor (fără conținutul lor).
@@ -62,9 +96,12 @@ class HealthSyncActions {
     this.uploadSchedule,
     this.uploadWorkouts = const [],
     this.downloadWorkouts = const [],
+    this.conflict,
+    this.base = SyncBase.none,
   });
 
-  /// Telefonul n-are plan: planul și programul din cont.
+  /// Planul și programul din cont: telefonul n-are plan, ori doar contul s-a schimbat de la
+  /// ultima sincronizare (de pe alt telefon).
   final SavedPlan? restorePlan;
   final ScheduleChanges? restoreSchedule;
 
@@ -78,6 +115,12 @@ class HealthSyncActions {
   /// Antrenamentele din cont care lipsesc de pe telefon (făcute pe alt telefon).
   final List<String> downloadWorkouts;
 
+  /// Două planuri diferite, schimbate amândouă: alege omul („Ai două planuri”).
+  final PlanConflict? conflict;
+
+  /// Amprentele din cont după această sincronizare, de ținut minte dacă reușește.
+  final SyncBase base;
+
   bool get isEmpty =>
       restorePlan == null &&
       restoreSchedule == null &&
@@ -90,8 +133,14 @@ class HealthSyncActions {
 /// Sincronizarea datelor de antrenament cu contul (doar cu consimțământul pentru sănătate).
 ///
 /// Telefonul rămâne sursa principală:
-/// - **planul și programul**: cele de pe telefon înlocuiesc copia din cont; doar dacă telefonul
-///   n-are plan (telefon nou, aplicație reinstalată) se aduc din cont;
+/// - **planul și programul**: se compară cu [SyncBase], amprenta din cont de la ultima sincronizare:
+///   - telefonul n-are plan (telefon nou, aplicație reinstalată): se aduc din cont;
+///   - s-a schimbat doar telefonul (sau contul n-are încă plan): se trimit;
+///   - s-a schimbat doar contul (de pe alt telefon): se aduc;
+///   - planurile s-au schimbat amândouă (sau telefonul nu s-a mai sincronizat cu acest cont și
+///     planurile diferă): [PlanConflict], până alege omul; nimic nu se suprascrie;
+///   - un document scris de o versiune mai nouă a aplicației nu se suprascrie și nu se citește;
+///   - programul (mutări, sărituri) schimbat pe ambele: câștigă telefonul, ca până acum;
 /// - **antrenamentele**: se unesc după id. Cele terminate pe telefon se trimit (dacă lipsesc sau
 ///   s-au schimbat), cele din cont care lipsesc de pe telefon se aduc. Nu se șterge nimic
 ///   automat: copia din cont dispare doar la retragerea consimțământului sau cu contul;
@@ -103,21 +152,99 @@ abstract final class HealthSyncPlanner {
     required WorkoutHistory localHistory,
     required RemoteSnapshot remote,
     required HealthCodecs codecs,
+    SyncBase base = SyncBase.none,
   }) {
     SavedPlan? restorePlan;
     ScheduleChanges? restoreSchedule;
     JsonObject? uploadPlan;
     JsonObject? uploadSchedule;
+    PlanConflict? conflict;
+    var planBase = base.plan;
+    var scheduleBase = base.schedule;
+    final remotePlan = remote.plan;
+    final remoteSchedule = remote.schedule;
+
+    // Aduce planul (și programul, dacă se poate citi) din cont.
+    bool pull() {
+      final plan = remotePlan == null ? null : codecs.decodePlan(remotePlan);
+      if (plan == null) return false;
+      restorePlan = plan;
+      planBase = remotePlan!.fingerprint;
+      if (remoteSchedule != null && remoteSchedule.schemaVersion <= codecs.scheduleVersion) {
+        restoreSchedule = codecs.decodeSchedule(remoteSchedule);
+        if (restoreSchedule != null) scheduleBase = remoteSchedule.fingerprint;
+      }
+      return true;
+    }
 
     if (localPlan == null) {
-      final remotePlan = remote.plan;
-      restorePlan = remotePlan == null ? null : codecs.decodePlan(remotePlan);
-      if (restorePlan != null && remote.schedule != null) restoreSchedule = codecs.decodeSchedule(remote.schedule!);
+      pull();
+    } else if (remotePlan != null && remotePlan.schemaVersion > codecs.planVersion) {
+      // Scris de o versiune mai nouă a aplicației: nici nu se citește, nici nu se suprascrie.
     } else {
       final plan = codecs.encodePlan(localPlan);
-      if (!_same(remote.plan, codecs.planVersion, plan)) uploadPlan = plan;
-      final schedule = codecs.encodeSchedule(localSchedule);
-      if (!_same(remote.schedule, codecs.scheduleVersion, schedule)) uploadSchedule = schedule;
+      final local = documentFingerprint(codecs.planVersion, plan);
+      final account = remotePlan?.fingerprint;
+      var pulled = false;
+      if (account == null) {
+        uploadPlan = plan;
+        planBase = local;
+      } else if (account == local) {
+        planBase = local;
+      } else if (_samePlan(remotePlan!, local, codecs)) {
+        // Același plan, scris de o versiune mai veche a aplicației: se trimite în formatul de acum.
+        uploadPlan = plan;
+        planBase = local;
+      } else if (base.plan == account) {
+        uploadPlan = plan;
+        planBase = local;
+      } else if (base.plan == local) {
+        pulled = pull();
+        if (!pulled) {
+          // Documentul din cont nu se poate citi: îl înlocuiește cel de pe telefon.
+          uploadPlan = plan;
+          planBase = local;
+        }
+      } else {
+        final decoded = codecs.decodePlan(remotePlan);
+        if (decoded == null) {
+          uploadPlan = plan;
+          planBase = local;
+        } else {
+          conflict = PlanConflict(
+            remotePlan: decoded,
+            remoteSchedule: remoteSchedule == null || remoteSchedule.schemaVersion > codecs.scheduleVersion
+                ? null
+                : codecs.decodeSchedule(remoteSchedule),
+            savedAt: remotePlan.updatedAt,
+          );
+        }
+      }
+      if (conflict == null && !pulled) {
+        final schedule = codecs.encodeSchedule(localSchedule);
+        final phoneSchedule = documentFingerprint(codecs.scheduleVersion, schedule);
+        final accountSchedule = remoteSchedule?.fingerprint;
+        if (remoteSchedule != null && remoteSchedule.schemaVersion > codecs.scheduleVersion) {
+          // Ca la plan: nu se atinge.
+        } else if (accountSchedule == phoneSchedule) {
+          scheduleBase = phoneSchedule;
+        } else if (remoteSchedule != null && _sameSchedule(remoteSchedule, phoneSchedule, codecs)) {
+          uploadSchedule = schedule;
+          scheduleBase = phoneSchedule;
+        } else if (accountSchedule != null && base.schedule == phoneSchedule && base.schedule != accountSchedule) {
+          final decoded = codecs.decodeSchedule(remoteSchedule!);
+          if (decoded != null) {
+            restoreSchedule = decoded;
+            scheduleBase = accountSchedule;
+          } else {
+            uploadSchedule = schedule;
+            scheduleBase = phoneSchedule;
+          }
+        } else {
+          uploadSchedule = schedule;
+          scheduleBase = phoneSchedule;
+        }
+      }
     }
 
     final uploads = <WorkoutUpload>[];
@@ -139,11 +266,28 @@ abstract final class HealthSyncPlanner {
       uploadSchedule: uploadSchedule,
       uploadWorkouts: uploads,
       downloadWorkouts: downloads,
+      conflict: conflict,
+      base: SyncBase(plan: planBase, schedule: scheduleBase),
     );
   }
 
-  static bool _same(RemoteDocument? remote, int version, JsonObject local) =>
-      remote != null && remote.schemaVersion == version && canonicalJson(remote.payload) == canonicalJson(local);
+  /// Documentul din cont, citit și scris din nou în formatul de acum, e chiar cel de pe telefon.
+  static bool _samePlan(RemoteDocument remote, String local, HealthCodecs codecs) {
+    if (remote.schemaVersion == codecs.planVersion) return false;
+    final decoded = codecs.decodePlan(remote);
+    return decoded != null && documentFingerprint(codecs.planVersion, codecs.encodePlan(decoded)) == local;
+  }
+
+  static bool _sameSchedule(RemoteDocument remote, String local, HealthCodecs codecs) {
+    if (remote.schemaVersion == codecs.scheduleVersion) return false;
+    final decoded = codecs.decodeSchedule(remote);
+    return decoded != null &&
+        documentFingerprint(codecs.scheduleVersion, codecs.encodeSchedule(decoded)) == local;
+  }
+
+  /// Amprenta unui document din cont: conținutul și versiunea formatului.
+  static String documentFingerprint(int schemaVersion, JsonObject payload) =>
+      fingerprint({'version': schemaVersion, 'payload': payload});
 
   /// JSON cu cheile în ordine: același conținut dă același text, oricum l-ar fi reordonat serverul
   /// (și oricum ar scrie un număr întreg: 12 sau 12.0).

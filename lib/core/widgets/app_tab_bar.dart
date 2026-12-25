@@ -16,12 +16,23 @@ enum AppTab { today, plan, progress, community, profile }
 /// [unread]: taburile cu punct pentru noutăți, cu textul pentru cititorul de ecran (doar Comunitatea:
 /// mesaje noi sau răspunsul la cererea de grup). Punctul nu e în
 /// design (DESIGN-etapa5.md): 8 px `ink`, cu contur de 1,5 px `volt`, în colțul de sus al iconiței.
+///
+/// [badges]: punctul pentru moderatori (TabBar.dc.html, proprietatea `badge`; DESIGN-ajustari.md §4),
+/// cu textul pentru cititorul de ecran: 10 px `muscle`, cu inel de 2 px în culoarea fundalului (lime
+/// pe tabul activ), sus-dreapta în pastilă. Are întâietate față de [unread] pe același tab.
 class AppTabBar extends StatelessWidget {
-  const AppTabBar({super.key, required this.current, required this.onSelected, this.unread = const {}});
+  const AppTabBar({
+    super.key,
+    required this.current,
+    required this.onSelected,
+    this.unread = const {},
+    this.badges = const {},
+  });
 
   final AppTab current;
   final ValueChanged<AppTab> onSelected;
   final Map<AppTab, String> unread;
+  final Map<AppTab, String> badges;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +70,7 @@ class AppTabBar extends StatelessWidget {
                         label: label,
                         active: tab == current,
                         unreadLabel: unread[tab],
+                        badgeLabel: badges[tab],
                         onTap: () => onSelected(tab),
                       ),
                     ),
@@ -78,6 +90,7 @@ class _TabItem extends StatelessWidget {
     required this.label,
     required this.active,
     required this.unreadLabel,
+    required this.badgeLabel,
     required this.onTap,
   });
 
@@ -87,11 +100,19 @@ class _TabItem extends StatelessWidget {
 
   /// Cu punct: textul pentru cititorul de ecran (ex. „Comunitate, mesaje noi”).
   final String? unreadLabel;
+
+  /// Cu punctul pentru moderatori: textul pentru cititorul de ecran („Comunitate, raportări noi de
+  /// verificat”).
+  final String? badgeLabel;
   final VoidCallback onTap;
 
   /// Punctul (8) și conturul lui (1,5 de fiecare parte).
   static const double _dot = 8;
   static const double _ring = 1.5;
+
+  /// Punctul pentru moderatori (10) și inelul lui (2), la 1 de sus și 9 de dreapta pastilei.
+  static const double _badge = 10;
+  static const double _badgeRing = 2;
 
   @override
   Widget build(BuildContext context) {
@@ -100,40 +121,60 @@ class _TabItem extends StatelessWidget {
     return Pressable(
       onTap: onTap,
       selected: active,
-      semanticLabel: unreadLabel ?? label,
+      semanticLabel: badgeLabel ?? unreadLabel ?? label,
       excludeChildSemantics: true,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 52,
-            height: 30,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: active ? AppColors.volt : AppColors.transparent,
-              borderRadius: AppRadii.circular(AppRadii.pill),
-            ),
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                AppIcon(icon, size: 22, color: active ? AppColors.ink : color),
-                if (unreadLabel != null)
-                  Positioned(
-                    top: -_ring,
-                    right: -_ring - 1,
-                    child: Container(
-                      key: const ValueKey('tab-unread-dot'),
-                      width: _dot + 2 * _ring,
-                      height: _dot + 2 * _ring,
-                      decoration: BoxDecoration(
-                        color: AppColors.ink,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.volt, width: _ring),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                width: 52,
+                height: 30,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: active ? AppColors.volt : AppColors.transparent,
+                  borderRadius: AppRadii.circular(AppRadii.pill),
+                ),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    AppIcon(icon, size: 22, color: active ? AppColors.ink : color),
+                    if (unreadLabel != null && badgeLabel == null)
+                      Positioned(
+                        top: -_ring,
+                        right: -_ring - 1,
+                        child: Container(
+                          key: const ValueKey('tab-unread-dot'),
+                          width: _dot + 2 * _ring,
+                          height: _dot + 2 * _ring,
+                          decoration: BoxDecoration(
+                            color: AppColors.ink,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: AppColors.volt, width: _ring),
+                          ),
+                        ),
                       ),
+                  ],
+                ),
+              ),
+              if (badgeLabel != null)
+                Positioned(
+                  top: 1,
+                  right: 9,
+                  child: Container(
+                    key: const ValueKey('tab-moderation-dot'),
+                    width: _badge + 2 * _badgeRing,
+                    height: _badge + 2 * _badgeRing,
+                    decoration: BoxDecoration(
+                      color: AppColors.muscle,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: active ? AppColors.volt : p.background, width: _badgeRing),
                     ),
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
           const SizedBox(height: AppSpacing.s3),
           Text(
