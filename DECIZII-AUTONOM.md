@@ -2135,6 +2135,13 @@ Tot pe `etapa-12`. Hotărârile: sincronizarea nouă rămâne; banner pe Azi pen
 - **Sub „antrenamente” și sub „recorduri”**, pe un al treilea rând (11, `ink3`): „de la 1 dec.”, data de start a planului de pe card (în engleză „since 1 Dec”). Sub „ultimul” nu, pentru că acolo e deja o dată.
 - **Cititorul de ecran** spune „3 antrenamente, 2 recorduri, de la 1 dec., ultimul: 15 dec.”.
 
+### Decizii 12I: Înapoi de pe o filă duce pe Azi
+
+- **Cum:** `BackButtonListener` în `TabShell`. Primește apăsarea înaintea routerului, deci și când nicio rută nu se poate închide (atunci go_router ar fi cerut direct ieșirea, fără să întrebe un `PopScope`).
+- **Ordinea:** întâi se închide ce e deschis peste filă (ecran, foaie, dialog), ca până acum. Doar când fila e ecranul de sus și routerul n-are ce închide, Înapoi trece pe Azi (`goBranch`, deci fila părăsită își păstrează starea: ziua aleasă în Plan, derularea). De pe Azi, aplicația trece în fundal.
+- **Pe iPhone** nu se schimbă nimic: nu există butonul.
+- **Antrenamentul deschis și rezumatul** au mai departe `PopScope`-ul lor: sunt rute de deasupra filelor, deci ascultătorul nu le atinge.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
