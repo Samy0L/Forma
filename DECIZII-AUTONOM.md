@@ -2192,6 +2192,15 @@ Pe `etapa-13`, din `main`. Sursa: `design/DESIGN-ajustari-2.md` și ecranele `Az
 - **Linkul „Recunoaștere automată: activează”** are iconița camerei (16, linie 2) în ambele aranjări, nu doar pe ecranele mici, ca să arate la fel peste tot. Cu text mărit poate trece pe două rânduri (are minim 44, nu înălțime fixă).
 - **Rândurile** rămân cele de până acum (padding 14, tot rândul se apasă). În design, „+” e un buton separat de 44 × 48; tot rândul apăsabil dă o zonă mai mare și e citit o singură dată. Numele lungi se taie pe un rând, iar cititorul de ecran citește numele întreg (testat la 320 cu text 1,3×).
 
+### Decizii 13D: umbra de jos la foile de acord
+
+- **Când apare:** doar cât timp mai e text sub marginea zonei care se derulează. Dacă textul încape (la 390 cu text 1× încape în ambele foi), umbra lipsește. La capătul textului dispare, iar dacă urci, revine. Așa umbra spune mereu adevărul despre „mai e text” și nu acoperă degeaba ultimul rând.
+- **Unde:** în foaia de acord la prima scanare (01 și 02, aceeași foaie) și în foaia cu textul nou (06), peste marginea de jos a zonei care se derulează, adică deasupra butoanelor, care rămân fixe jos. Înălțimea e 16, gradientul merge de sus în jos din fundalul foii transparent în fundalul opac.
+- **Culoarea** e fundalul paletei (`#F3F1EC` în tema deschisă, cum spune designul), nu valoarea scrisă direct. Pe tema închisă umbra urmează fundalul închis, altfel s-ar vedea o dungă deschisă.
+- **Fără animație:** umbra apare și dispare pe loc, deci nu e nimic de oprit la „Reducere mișcare”.
+- **Nu primește atingeri și nu se citește:** o atingere pe ultimul rând, sub umbră, ajunge la rând (de exemplu la linkul „Detalii”). TalkBack / VoiceOver nu o anunță.
+- **Widgetul** e `BottomScrollFade` din `core/widgets`, ca să fie folosit la fel și în alte foi, dacă designul o cere.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

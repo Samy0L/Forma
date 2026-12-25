@@ -339,8 +339,12 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
   List<Widget> _renewalLayout(BuildContext context, AppLocalizations l10n) {
     final p = context.palette;
     final groupStyle = AppTypography.inter(size: 12, weight: 600, letterSpacingEm: 0.06).withColor(p.text2);
-    Widget group(String text) =>
-        Semantics(header: true, label: text, excludeSemantics: true, child: Text(text.toUpperCase(), style: groupStyle));
+    Widget group(String text) => Semantics(
+      header: true,
+      label: text,
+      excludeSemantics: true,
+      child: Text(text.toUpperCase(), style: groupStyle),
+    );
 
     String title(ConsentKind kind) => switch (kind) {
       ConsentKind.healthData => l10n.consentsHealthTitle,
@@ -422,7 +426,11 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _TermsRow(title: l10n.consentsTermsTitle, text: l10n.consentsTermsRowText, accepted: l10n.consentsTermsAcceptedIcon),
+            _TermsRow(
+              title: l10n.consentsTermsTitle,
+              text: l10n.consentsTermsRowText,
+              accepted: l10n.consentsTermsAcceptedIcon,
+            ),
             for (final kind in others) ...[
               Container(height: 1, color: p.lineSoft),
               _SwitchRow(

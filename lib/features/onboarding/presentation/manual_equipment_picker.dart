@@ -162,7 +162,8 @@ class _ManualEquipmentPickerState extends State<ManualEquipmentPicker> {
                   search,
                   const SizedBox(height: AppSpacing.s10),
                   Flexible(child: list),
-                  if (enableLink != null) Padding(padding: const EdgeInsets.only(top: AppSpacing.s6), child: enableLink),
+                  if (enableLink != null)
+                    Padding(padding: const EdgeInsets.only(top: AppSpacing.s6), child: enableLink),
                 ],
               ),
             ),

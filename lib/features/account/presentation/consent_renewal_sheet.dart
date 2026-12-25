@@ -47,30 +47,33 @@ class ConsentRenewalSheet extends ConsumerWidget {
           GhostLink(label: l10n.consentRenewalDecline, onPressed: () => Navigator.of(context).pop(false)),
         ],
       ),
+      // Când textul nu încape (320 px), umbra de jos arată că mai e text; butoanele rămân fixe.
       child: Flexible(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.only(top: AppSpacing.s12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(body, style: AppTypography.inter(size: 14, lineHeight: 20).withColor(p.text2)),
-              // „Nu accept” la datele de sănătate șterge copia din cont (ca retragerea din Profil).
-              if (kind == ConsentKind.healthData) ...[
-                const SizedBox(height: AppSpacing.s12),
-                InlineNote(icon: AppIcons.alert, text: l10n.healthRenewalDeclineNote),
-              ],
-              if (details != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.s4),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: GhostLink(
-                      label: l10n.consentRenewalDetails,
-                      onPressed: () => ref.read(linkOpenerProvider).open(details.url),
+        child: BottomScrollFade(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(top: AppSpacing.s12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(body, style: AppTypography.inter(size: 14, lineHeight: 20).withColor(p.text2)),
+                // „Nu accept” la datele de sănătate șterge copia din cont (ca retragerea din Profil).
+                if (kind == ConsentKind.healthData) ...[
+                  const SizedBox(height: AppSpacing.s12),
+                  InlineNote(icon: AppIcons.alert, text: l10n.healthRenewalDeclineNote),
+                ],
+                if (details != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.s4),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: GhostLink(
+                        label: l10n.consentRenewalDetails,
+                        onPressed: () => ref.read(linkOpenerProvider).open(details.url),
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

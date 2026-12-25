@@ -42,32 +42,35 @@ class RecognitionConsentSheet extends ConsumerWidget {
           GhostLink(label: l10n.recognitionConsentManual, onPressed: () => Navigator.of(context).pop(false)),
         ],
       ),
+      // Când textul nu încape (320 px), umbra de jos arată că mai e text; butoanele rămân fixe.
       child: Flexible(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.only(top: AppSpacing.s12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              StepList(
-                steps: [
-                  l10n.recognitionConsentWhat,
-                  l10n.recognitionConsentWhere,
-                  l10n.recognitionConsentKept,
-                  l10n.recognitionConsentWithdraw,
-                ],
-              ),
-              if (policy != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.s4),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: GhostLink(
-                      label: l10n.recognitionConsentDetails,
-                      onPressed: () => ref.read(linkOpenerProvider).open(policy.url),
+        child: BottomScrollFade(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(top: AppSpacing.s12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                StepList(
+                  steps: [
+                    l10n.recognitionConsentWhat,
+                    l10n.recognitionConsentWhere,
+                    l10n.recognitionConsentKept,
+                    l10n.recognitionConsentWithdraw,
+                  ],
+                ),
+                if (policy != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.s4),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: GhostLink(
+                        label: l10n.recognitionConsentDetails,
+                        onPressed: () => ref.read(linkOpenerProvider).open(policy.url),
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
