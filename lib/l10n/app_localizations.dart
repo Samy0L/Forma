@@ -1091,6 +1091,12 @@ abstract class AppLocalizations {
   /// **'{tab}, mesaje noi'**
   String tabUnread(String tab);
 
+  /// Tabul Comunitate cu punctul pentru moderatori (raportări deschise în grupurile lor), pentru cititorul de ecran.
+  ///
+  /// In ro, this message translates to:
+  /// **'{tab}, raportări noi de verificat'**
+  String tabModeration(String tab);
+
   /// No description provided for @tabGroupAnswer.
   ///
   /// In ro, this message translates to:

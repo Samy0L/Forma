@@ -2066,6 +2066,13 @@ Deciziile fiecărui sub-pas, mai jos, pe măsură ce le iau.
 - **Textul mărit:** ziua crește în înălțime cât să încapă eticheta. Cu textul foarte mare (2×), eticheta și punctul se micșorează cât să încapă în coloană (la 1,3× rămân la mărimea normală).
 - **Auditul de accesibilitate** nu mai are excepția pentru zile pe 320 px. Rămâne excepția pentru ecranele între 360 și ~380 px, unde 7 zile au 44–48 de lățime.
 
+### Decizii 12C: punctul pentru moderatori
+
+- **Sursa:** numărul de raportări deschise din `my_moderation` (același ca în foaia ⓘ). Punctul apare cât timp e peste 0, pe orice tab, inclusiv pe Comunitate.
+- **Când se cere din nou numărul:** la revenirea în aplicație, la fiecare atingere a tabului Comunitate și după fiecare decizie din „Moderare”. Fără cereri periodice în fundal: dacă alt moderator închide raportarea, punctul dispare la următoarea revenire sau atingere.
+- **Cu mesaje noi în același timp:** se vede doar punctul portocaliu, iar cititorul de ecran spune „Comunitate, raportări noi de verificat”. Mesajele noi se văd oricum în grup.
+- **Fără server sau fără rol de moderator:** fără punct și fără cereri în plus (rolul cere cont confirmat și 16+, ca până acum).
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

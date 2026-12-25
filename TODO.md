@@ -101,7 +101,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”). Un singur flux, care acoperă și schimbarea echipamentului: reia chestionarul de la echipament și păstrează istoricul.
   - **Schimbarea echipamentului din Profil** (rândul „Profil echipament” arată doar valoarea): ar cere și refacerea planului.
 - [ ] **„Adu planul din cont”** în Profil › Datele de antrenament, pentru două telefoane cu același cont.
-- [ ] **Moderarea: notificări pentru raportări noi.** Moderatorii locali văd numărul doar în foaia ⓘ; un punct pe tab sau o notificare ar ajuta la grupurile mari. Recomandarea: un punct pe tabul Comunitate.
+- [x] **Moderarea: punctul pentru raportări noi** pe tabul Comunitate (Etapa 12C, TabBarModerator.dc.html).
 - [ ] **Iconițele panoului web** (`web/favicon.png`, `web/icons/`) sunt cele implicite din Flutter; de înlocuit cu sigla Forma. Panoul rulează doar local, deci nu e urgent.
 - [ ] **Iconița aplicației** (Android și iOS), de la designer.
 - [x] **Zilele din „Zile” pe ecranele înguste**: sub 360 px, 4 coloane (4 + 3), cu 48 × 48 (Etapa 12B, Zile320.dc.html).

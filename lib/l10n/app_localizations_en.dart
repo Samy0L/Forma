@@ -588,6 +588,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String tabModeration(String tab) {
+    return '$tab, new reports to review';
+  }
+
+  @override
   String tabGroupAnswer(String tab) {
     return '$tab, reply to your group request';
   }

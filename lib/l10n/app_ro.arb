@@ -362,6 +362,15 @@
       }
     }
   },
+  "tabModeration": "{tab}, raportări noi de verificat",
+  "@tabModeration": {
+    "description": "Tabul Comunitate cu punctul pentru moderatori (raportări deschise în grupurile lor), pentru cititorul de ecran.",
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
   "tabGroupAnswer": "{tab}, răspuns la cererea de grup",
   "@tabGroupAnswer": {
     "placeholders": {

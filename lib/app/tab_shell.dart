@@ -15,13 +15,38 @@ import '../l10n/app_localizations.dart';
 ///
 /// Punctul de pe Comunitate: mesaje noi de la alții, cât timp utilizatorul e pe alt tab. Pe tabul
 /// Comunității, mesajele care sosesc sunt văzute pe loc.
-class TabShell extends ConsumerWidget {
+///
+/// Punctul pentru moderatori (DESIGN-ajustari.md §4): cât timp au raportări deschise în grupurile lor,
+/// pe orice tab. Dispare când nu mai e niciuna deschisă, nu la deschiderea tabului. Numărul se cere
+/// din nou la revenirea în aplicație, la fiecare atingere a tabului Comunitate și după o decizie.
+class TabShell extends ConsumerStatefulWidget {
   const TabShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TabShell> createState() => _TabShellState();
+}
+
+class _TabShellState extends ConsumerState<TabShell> {
+  late final AppLifecycleListener _lifecycle;
+
+  StatefulNavigationShell get shell => widget.shell;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: () => ref.invalidate(moderationSummaryProvider));
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final current = AppTab.values[shell.currentIndex];
     void markSeen() {
       final latest = ref.read(communityLatestProvider).value;
@@ -32,6 +57,8 @@ class TabShell extends ConsumerWidget {
       if (current == AppTab.community) markSeen();
     });
     final notice = current == AppTab.community ? null : ref.watch(communityNoticeProvider);
+    // Și pe tabul Comunitate: raportările rămân de verificat până la o decizie.
+    final reports = (ref.watch(moderationSummaryProvider).value?.open ?? 0) > 0;
     final l10n = AppLocalizations.of(context);
     // Cu tastatura deschisă (chatul din Comunitate), bara de taburi se ascunde și ecranul se
     // oprește deasupra tastaturii (nu există Scaffold care să facă asta).
@@ -62,10 +89,12 @@ class TabShell extends ConsumerWidget {
                     CommunityNotice.groupAnswer => l10n.tabGroupAnswer(l10n.tabCommunity),
                   },
               },
+              badges: {if (reports) AppTab.community: l10n.tabModeration(l10n.tabCommunity)},
               // Pe tabul curent, încă o atingere duce la începutul lui.
               onSelected: (tab) {
                 if (tab == AppTab.community) {
                   markSeen();
+                  ref.invalidate(moderationSummaryProvider);
                   // Răspunsul la o cerere în așteptare vine de la admin: se întreabă serverul la fiecare deschidere.
                   if (ref.read(groupRequestProvider).value?.step == GroupRequestStep.mine) {
                     ref.invalidate(groupRequestProvider);

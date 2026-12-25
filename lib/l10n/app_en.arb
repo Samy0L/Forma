@@ -166,6 +166,7 @@
   "bodyBack": "Back",
   "tabBarLabel": "Main navigation",
   "tabUnread": "{tab}, new messages",
+  "tabModeration": "{tab}, new reports to review",
   "tabGroupAnswer": "{tab}, reply to your group request",
   "tabToday": "Today",
   "tabPlan": "Plan",
