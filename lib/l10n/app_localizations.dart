@@ -7673,11 +7673,83 @@ abstract class AppLocalizations {
   /// **'Avatar'**
   String get profileAvatar;
 
-  /// No description provided for @profileEquipment.
+  /// No description provided for @profileRedoPlan.
   ///
   /// In ro, this message translates to:
-  /// **'Profil echipament'**
-  String get profileEquipment;
+  /// **'Refă planul'**
+  String get profileRedoPlan;
+
+  /// Valoarea rândului „Refă planul” din Profil: profilul de echipament și data de start a planului (ex. „Sală · din 18 dec.”).
+  ///
+  /// In ro, this message translates to:
+  /// **'{profile} · din {date}'**
+  String profileRedoPlanValue(String profile, String date);
+
+  /// Rândul de deasupra titlului în foaia „Refaci planul?” (RefaPlanul).
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul de acum · din {date}'**
+  String redoPlanEyebrow(String date);
+
+  /// No description provided for @redoPlanTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Refaci planul?'**
+  String get redoPlanTitle;
+
+  /// No description provided for @redoPlanBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Reiei pașii de la echipament: fotografiezi aparatele, verifici greutățile și alegi zilele. Durează cam 3 minute.'**
+  String get redoPlanBody;
+
+  /// No description provided for @redoPlanKeeps.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămân'**
+  String get redoPlanKeeps;
+
+  /// No description provided for @redoPlanKeepHistory.
+  ///
+  /// In ro, this message translates to:
+  /// **'Istoricul antrenamentelor și recordurile'**
+  String get redoPlanKeepHistory;
+
+  /// No description provided for @redoPlanKeepWeights.
+  ///
+  /// In ro, this message translates to:
+  /// **'Greutățile la care ai ajuns, ca punct de plecare'**
+  String get redoPlanKeepWeights;
+
+  /// No description provided for @redoPlanKeepSettings.
+  ///
+  /// In ro, this message translates to:
+  /// **'Seria, pozele de progres și setările calendarului'**
+  String get redoPlanKeepSettings;
+
+  /// No description provided for @redoPlanChanges.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se schimbă'**
+  String get redoPlanChanges;
+
+  /// No description provided for @redoPlanChangeDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul de acum se încheie azi. Antrenamentele viitoare din calendar se înlocuiesc cu cele noi.'**
+  String get redoPlanChangeDetail;
+
+  /// No description provided for @redoPlanConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Refă planul'**
+  String get redoPlanConfirm;
+
+  /// No description provided for @redoPlanCancel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Renunță'**
+  String get redoPlanCancel;
 
   /// No description provided for @profileCalendar.
   ///

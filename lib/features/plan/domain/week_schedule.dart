@@ -39,6 +39,13 @@ class ScheduleChanges {
   ScheduleChanges withoutSkip(DateTime plannedOn) =>
       ScheduleChanges(moves: moves, skips: {...skips}..remove(dateOnly(plannedOn)));
 
+  /// Un plan nou („Refă planul”): mutările nu mai au sens (cheile sunt zilele planului vechi), iar
+  /// săriturile de azi încolo nici ele. Săriturile trecute rămân, pentru serie.
+  ScheduleChanges forNewPlan(DateTime today) {
+    final day = dateOnly(today);
+    return ScheduleChanges(skips: {for (final d in skips) if (d.isBefore(day)) d});
+  }
+
   /// Mutările din săptămânile trecute nu mai contează; săriturile rămân.
   ScheduleChanges prunedBefore(DateTime today) {
     final monday = WeekSchedule.mondayOf(today);

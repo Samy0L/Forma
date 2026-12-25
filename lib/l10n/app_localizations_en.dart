@@ -4611,7 +4611,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileAvatar => 'Avatar';
 
   @override
-  String get profileEquipment => 'Equipment profile';
+  String get profileRedoPlan => 'Redo my plan';
+
+  @override
+  String profileRedoPlanValue(String profile, String date) {
+    return '$profile · since $date';
+  }
+
+  @override
+  String redoPlanEyebrow(String date) {
+    return 'Current plan · since $date';
+  }
+
+  @override
+  String get redoPlanTitle => 'Redo your plan?';
+
+  @override
+  String get redoPlanBody =>
+      'You\'ll go through the equipment steps again: photograph the machines, check the weights and pick your days. It takes about 3 minutes.';
+
+  @override
+  String get redoPlanKeeps => 'Stays';
+
+  @override
+  String get redoPlanKeepHistory => 'Your workout history and records';
+
+  @override
+  String get redoPlanKeepWeights =>
+      'The weights you\'ve reached, as a starting point';
+
+  @override
+  String get redoPlanKeepSettings =>
+      'Your streak, progress photos and calendar settings';
+
+  @override
+  String get redoPlanChanges => 'Changes';
+
+  @override
+  String get redoPlanChangeDetail =>
+      'Your current plan ends today. Upcoming workouts in your calendar are replaced with the new ones.';
+
+  @override
+  String get redoPlanConfirm => 'Redo my plan';
+
+  @override
+  String get redoPlanCancel => 'Cancel';
 
   @override
   String get profileCalendar => 'Calendar';

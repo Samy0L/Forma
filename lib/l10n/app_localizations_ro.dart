@@ -4648,7 +4648,51 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profileAvatar => 'Avatar';
 
   @override
-  String get profileEquipment => 'Profil echipament';
+  String get profileRedoPlan => 'Refă planul';
+
+  @override
+  String profileRedoPlanValue(String profile, String date) {
+    return '$profile · din $date';
+  }
+
+  @override
+  String redoPlanEyebrow(String date) {
+    return 'Planul de acum · din $date';
+  }
+
+  @override
+  String get redoPlanTitle => 'Refaci planul?';
+
+  @override
+  String get redoPlanBody =>
+      'Reiei pașii de la echipament: fotografiezi aparatele, verifici greutățile și alegi zilele. Durează cam 3 minute.';
+
+  @override
+  String get redoPlanKeeps => 'Rămân';
+
+  @override
+  String get redoPlanKeepHistory => 'Istoricul antrenamentelor și recordurile';
+
+  @override
+  String get redoPlanKeepWeights =>
+      'Greutățile la care ai ajuns, ca punct de plecare';
+
+  @override
+  String get redoPlanKeepSettings =>
+      'Seria, pozele de progres și setările calendarului';
+
+  @override
+  String get redoPlanChanges => 'Se schimbă';
+
+  @override
+  String get redoPlanChangeDetail =>
+      'Planul de acum se încheie azi. Antrenamentele viitoare din calendar se înlocuiesc cu cele noi.';
+
+  @override
+  String get redoPlanConfirm => 'Refă planul';
+
+  @override
+  String get redoPlanCancel => 'Renunță';
 
   @override
   String get profileCalendar => 'Calendar';

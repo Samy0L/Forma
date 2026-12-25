@@ -34,6 +34,7 @@ import '../../sync/presentation/account_binding.dart';
 import '../../sync/presentation/health_sync_controller.dart';
 import '../../sync/presentation/local_data_sheet.dart';
 import '../domain/support_contact.dart';
+import 'redo_plan_sheet.dart';
 
 /// Adresa și pagina de suport din `env/<mediu>.json`; în teste se dau direct.
 final supportContactProvider = Provider<SupportContact>((ref) => SupportContact.fromEnvironment());
@@ -114,11 +115,14 @@ class ProfileScreen extends ConsumerWidget {
     final trainingRows = <Widget>[
       if (plan != null)
         _ProfileRow(
-          label: l10n.profileEquipment,
-          value: switch (plan.input.profile) {
+          key: const Key('profile-redo-plan'),
+          label: l10n.profileRedoPlan,
+          value: l10n.profileRedoPlanValue(switch (plan.input.profile) {
             EquipmentProfileKind.gym => l10n.equipmentProfileGym,
             EquipmentProfileKind.home => l10n.equipmentProfileHome,
-          },
+          }, planStartLabel(l10n, plan.startedOn)),
+          trailing: chevron,
+          onTap: () => RedoPlanSheet.show(context),
         ),
       _ProfileRow(
         label: l10n.profileCalendar,
@@ -375,7 +379,7 @@ class _ProfileGroup extends StatelessWidget {
 
 /// Rândul din Profil: min 52, padding 14, eticheta 15/500, valoarea 13 `ink2` la dreapta, chevron 16.
 class _ProfileRow extends StatelessWidget {
-  const _ProfileRow({required this.label, this.value, this.trailing, this.onTap});
+  const _ProfileRow({super.key, required this.label, this.value, this.trailing, this.onTap});
 
   final String label;
   final String? value;

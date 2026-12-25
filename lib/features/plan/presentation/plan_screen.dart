@@ -27,6 +27,7 @@ import '../domain/weekly_plan.dart';
 import 'plan_l10n.dart';
 import 'saved_plan_controller.dart';
 import 'schedule_controller.dart';
+import '../../onboarding/domain/plan_redo.dart';
 
 /// De unde e deschis Plan.
 enum PlanScreenMode {
@@ -64,7 +65,29 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       _savingPhotos = answers.photos.isNotEmpty;
     });
     final now = ref.read(clockProvider)();
-    final firstPlan = ref.read(savedPlanProvider) == null;
+    final previous = ref.read(savedPlanProvider);
+    final firstPlan = previous == null;
+    // „Refă planul”: planul vechi se încheie abia acum, iar pozele și setările lor rămân.
+    if (answers.redo && previous != null) {
+      await ref
+          .read(savedPlanProvider.notifier)
+          .save(
+            PlanRedo.next(
+              previous: previous,
+              input: ref.read(planInputProvider),
+              variant: answers.planVariant,
+              today: now,
+              retired: ExerciseCatalog.retired,
+            ),
+          );
+      await ref.read(scheduleChangesProvider.notifier).startNewPlan();
+      _trackPlanCreated(firstPlan: false);
+      ref.invalidate(onboardingProvider);
+      if (!mounted) return;
+      setState(() => _saving = _savingPhotos = false);
+      context.go(AppRoutes.today);
+      return;
+    }
     if (answers.photos.isNotEmpty) {
       // Micșorate, fără EXIF și criptate pe disc; din memorie dispar.
       final saved = await ref.read(photoLibraryProvider.notifier).importAll(answers.photos, now);

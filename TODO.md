@@ -98,8 +98,8 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 ## Așteaptă designul tău (hotărârea din 24.12.2026; nu se încep înainte)
 
 - [x] **„Anulează” la „Sari peste”** pe Azi, până la miezul nopții (Etapa 12D, AziSarit.dc.html).
-- [ ] **„Refă planul” în Profil**, cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”). Un singur flux, care acoperă și schimbarea echipamentului: reia chestionarul de la echipament și păstrează istoricul.
-  - **Schimbarea echipamentului din Profil** (rândul „Profil echipament” arată doar valoarea): ar cere și refacerea planului.
+- [x] **„Refă planul” în Profil** (Etapa 12E), cu confirmare: pentru când utilizatorul își schimbă sala sau termină cele 8 săptămâni (tabul Plan nu are „Generează alt plan”). Un singur flux, care acoperă și schimbarea echipamentului: reia chestionarul de la echipament și păstrează istoricul.
+  - [x] **Schimbarea echipamentului din Profil**, prin „Refă planul” (rândul „Profil echipament” arată doar valoarea): ar cere și refacerea planului.
 - [ ] **„Adu planul din cont”** în Profil › Datele de antrenament, pentru două telefoane cu același cont.
 - [x] **Moderarea: punctul pentru raportări noi** pe tabul Comunitate (Etapa 12C, TabBarModerator.dc.html).
 - [ ] **Iconițele panoului web** (`web/favicon.png`, `web/icons/`) sunt cele implicite din Flutter; de înlocuit cu sigla Forma. Panoul rulează doar local, deci nu e urgent.

@@ -2528,7 +2528,38 @@
   "profilePersonalData": "Date personale",
   "profileLocality": "Localitate",
   "profileAvatar": "Avatar",
-  "profileEquipment": "Profil echipament",
+  "profileRedoPlan": "Refă planul",
+  "profileRedoPlanValue": "{profile} · din {date}",
+  "@profileRedoPlanValue": {
+    "description": "Valoarea rândului „Refă planul” din Profil: profilul de echipament și data de start a planului (ex. „Sală · din 18 dec.”).",
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "redoPlanEyebrow": "Planul de acum · din {date}",
+  "@redoPlanEyebrow": {
+    "description": "Rândul de deasupra titlului în foaia „Refaci planul?” (RefaPlanul).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "redoPlanTitle": "Refaci planul?",
+  "redoPlanBody": "Reiei pașii de la echipament: fotografiezi aparatele, verifici greutățile și alegi zilele. Durează cam 3 minute.",
+  "redoPlanKeeps": "Rămân",
+  "redoPlanKeepHistory": "Istoricul antrenamentelor și recordurile",
+  "redoPlanKeepWeights": "Greutățile la care ai ajuns, ca punct de plecare",
+  "redoPlanKeepSettings": "Seria, pozele de progres și setările calendarului",
+  "redoPlanChanges": "Se schimbă",
+  "redoPlanChangeDetail": "Planul de acum se încheie azi. Antrenamentele viitoare din calendar se înlocuiesc cu cele noi.",
+  "redoPlanConfirm": "Refă planul",
+  "redoPlanCancel": "Renunță",
   "profileCalendar": "Calendar",
   "profileCalendarOn": "Pornit · {time}",
   "@profileCalendarOn": {

@@ -68,6 +68,9 @@ class ScheduleController extends Notifier<ScheduleChanges> {
     );
   }
 
+  /// După „Refă planul”: vezi [ScheduleChanges.forNewPlan].
+  Future<void> startNewPlan() => _set(state.forNewPlan(ref.read(clockProvider)()));
+
   /// Programul adus din cont, odată cu planul (telefon nou).
   Future<void> restore(ScheduleChanges changes) => _set(changes.prunedBefore(ref.read(clockProvider)()));
 

@@ -2082,6 +2082,21 @@ Deciziile fiecărui sub-pas, mai jos, pe măsură ce le iau.
 - **Semnul din bandă:** ziua sărită are acum „»” pe gri (și când e azi), ca în design. Înainte avea iconița „sari peste”.
 - **Ecranele mici:** pe 320 px cu text mare, după foaia „Mută sau sari peste” lista rămâne derulată la card, iar rândul cu „Anulează” e mai sus, deci se vede după o derulare. Nu am adăugat o derulare automată, pe care designul nu o cere.
 
+### Decizii 12E: „Refă planul”
+
+- **Ce se precompletează:** toate răspunsurile planului de acum (obiectiv, nivel, sex, accent, durată, accidentări, zile), profilul de echipament și aparatele lui, ca aparate confirmate. Omul poate fotografia altele, șterge sau schimba profilul.
+- **Greutățile din Forță:** pentru fiecare exercițiu, ultima serie de lucru din istoric (greutatea și repetările ei). Unde nu există istoric rămâne ce era în plan, inclusiv „Nu știu încă”. Seriile de test nu contează aici. Progresia din antrenamente oricum continuă după istoric, pe id-ul exercițiului.
+- **Planul vechi rămâne până la „Salvează și începe”.** Dacă omul iese la jumătate (X, Înapoi, butonul Înapoi al sistemului), nu se schimbă nimic pe disc. Răspunsurile rămase în memorie se suprascriu la următorul „Refă planul”.
+- **La salvare:**
+  - planul nou pornește azi;
+  - reminderul pozelor, intervalul, ziua aleasă și „doar pe acest telefon” rămân;
+  - înlocuirile de exerciții nu trec (noul plan vine din echipamentul nou), dar exercițiile retrase (`ExerciseCatalog.retired`) rămân retrase;
+  - nu se importă poze și nu apare explicația notificărilor, care țin de primul plan;
+  - se trimite evenimentul existent `plan_created`, cu `first_plan: false` (câmp care exista deja), deci nu trebuie text nou în Politica de confidențialitate.
+- **Programul:** mutările dispar (cheile lor sunt zilele planului vechi), la fel săriturile de azi încolo. Săriturile trecute rămân, pentru serie. Calendarul se rescrie singur, pentru că urmează planul și programul.
+- **Un antrenament deschis** nu se atinge: rămâne în istoric, cu exercițiile lui, și se poate continua sau încheia.
+- **Rândul din Profil:** „Refă planul”, cu valoarea „Sală · din 14 dec.” (profilul și data de start). Textul „Profil echipament” a fost scos din ARB.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

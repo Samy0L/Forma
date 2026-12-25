@@ -2,11 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../plan/domain/exercise.dart';
 import '../../plan/domain/plan_generator.dart';
+import '../../plan/domain/saved_plan.dart';
 import '../../plan/domain/start_weight.dart';
 import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
+import '../../workout/domain/workout_log.dart';
 import '../domain/equipment.dart';
 import '../domain/equipment_recognizer.dart';
+import '../domain/plan_redo.dart';
 import '../domain/onboarding_answers.dart';
 
 /// Răspunsurile din onboarding. Stau doar în memorie în etapa asta.
@@ -26,6 +29,7 @@ class OnboardingState {
     this.strength = const {},
     this.days = const {Weekday.monday, Weekday.wednesday, Weekday.friday},
     this.planVariant = 0,
+    this.redo = false,
   });
 
   final Goal goal;
@@ -49,6 +53,10 @@ class OnboardingState {
 
   /// Crește la „Generează alt plan”.
   final int planVariant;
+
+  /// „Refă planul” din Profil: pașii de la Scanare, cu valorile planului de acum. La salvare,
+  /// pozele și setările lor rămân cele vechi (vezi [PlanRedo]).
+  final bool redo;
 
   /// Aparatele profilului activ, în ordinea în care au fost găsite.
   List<EquipmentItem> get items => equipment[activeProfile] ?? const [];
@@ -77,6 +85,7 @@ class OnboardingState {
     Set<Weekday>? days,
     int? planVariant,
   }) => OnboardingState(
+    redo: redo,
     goal: goal ?? this.goal,
     level: level ?? this.level,
     sex: sex ?? this.sex,
@@ -180,6 +189,29 @@ class OnboardingController extends Notifier<OnboardingState> {
   }
 
   void regeneratePlan() => state = state.copyWith(planVariant: state.planVariant + 1);
+
+  /// „Refă planul”: răspunsurile planului de acum, cu greutățile atinse ca punct de plecare
+  /// ([PlanRedo.strength]) și aparatele de acum, confirmate. Planul salvat nu se schimbă aici.
+  void startRedo(SavedPlan current, WorkoutHistory history) {
+    final input = current.input;
+    state = OnboardingState(
+      goal: input.goal,
+      level: input.level,
+      sex: input.sex,
+      focus: input.focus,
+      sessionLength: input.sessionLength,
+      injuries: {...input.injuries},
+      photosLocalOnly: current.photosLocalOnly,
+      photoReminder: current.photoReminder,
+      activeProfile: input.profile,
+      equipment: {
+        input.profile: List.unmodifiable([for (final type in input.equipment) EquipmentItem.confirmed(type)]),
+      },
+      strength: PlanRedo.strength(input, history),
+      days: {...input.days},
+      redo: true,
+    );
+  }
 }
 
 final onboardingProvider = NotifierProvider<OnboardingController, OnboardingState>(OnboardingController.new);
