@@ -187,7 +187,7 @@ void main() {
       avatar: p.avatar,
       memberSince: DateTime(2026, 10, 1),
     );
-    final directory = TestCommunityDirectory(const CommunityZone(id: 'f', city: 'Florești', members: 0, groups: []));
+    final directory = TestCommunityDirectory(const CommunityZone(id: 'f', city: 'Florești', members: null, groups: []));
     final requests = InMemoryGroupRequestRepository(
       state: const GroupRequestState(hasGroups: false, pendingByOther: false),
     );

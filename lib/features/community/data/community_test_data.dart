@@ -48,7 +48,7 @@ abstract final class CommunityTestData {
     id: 'floresti',
     city: 'Florești',
     county: 'Cluj',
-    members: 0,
+    members: null,
     groups: [],
   );
 
@@ -57,7 +57,7 @@ abstract final class CommunityTestData {
     id: 'apahida',
     city: 'Apahida',
     county: 'Cluj',
-    members: 0,
+    members: null,
     groups: [],
   );
 

@@ -3,7 +3,7 @@
 -- profilului (categoria de vârstă, localitatea o dată la 30 de zile).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(118);
+select plan(119);
 
 insert into public.legal_documents (kind, version, url) values
   ('terms', 't1', 'https://forma.invalid/t'),
@@ -181,8 +181,10 @@ select is((select public.my_community() #>> '{area,name}'), 'Cluj-Napoca', 'my_c
 select is((select public.my_community() #>> '{area,county}'), 'Cluj', 'și județul');
 select is((select (public.my_community() #>> '{area,sector}')::boolean), false, 'nu e un sector al Bucureștiului');
 select is((select jsonb_array_length(public.my_community() -> 'groups')), 3, 'cele 3 grupuri');
-select is((select (public.my_community() ->> 'members')::int), (select n from expected_members),
-  'membrii: doar cei cu 16+ din zonă');
+select is((select (public.my_community() ->> 'members')::int), (select case when n >= 10 then n end from expected_members),
+  'membrii: doar cei cu 16+ din zonă (sub 10, fără numărul exact)');
+select is((select (public.my_community() ->> 'members_under')::int), (select case when n < 10 then 10 end from expected_members),
+  'sub 10 membri: doar „sub 10”');
 select pg_temp.as_user('cccccccc-cccc-cccc-cccc-cccccccccccc');
 select is(public.my_community(), null, 'sub 16 ani: fără Comunitate');
 select pg_temp.as_user('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee');

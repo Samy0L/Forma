@@ -77,7 +77,12 @@ class CommunityZone {
   /// Județul („Cluj”), pentru rândul de sub comutator și pentru Comunitățile tale.
   final String? county;
 
-  final int members;
+  /// Câți membri are zona; null sub [fewMembers] („sub 10 membri”): serverul nu trimite numărul exact
+  /// al zonelor mici, ca schimbarea lui să nu arate cine a intrat sau a ieșit.
+  final int? members;
+
+  /// Pragul de sub care serverul spune doar „sub 10” (`private.few_members()` din migrarea 20261229100000).
+  static const fewMembers = 10;
 
   /// În ordinea [GroupKind]: primul e grupul zonei. Gol dacă zona nu are încă grupuri.
   final List<CommunityGroup> groups;
@@ -212,7 +217,9 @@ class CommunityAreaResult {
   final String areaName;
   final String county;
   final int groups;
-  final int members;
+
+  /// Ca [CommunityZone.members]: null sub [CommunityZone.fewMembers].
+  final int? members;
 
   bool get hasGroups => groups > 0;
 

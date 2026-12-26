@@ -5783,11 +5783,11 @@ abstract class AppLocalizations {
   /// **'{city} · {district}'**
   String communityZoneName(String city, String district);
 
-  /// No description provided for @communityMembers.
+  /// Lângă numele zonei, în antet; members e communityMemberCount sau communityMembersUnder.
   ///
   /// In ro, this message translates to:
-  /// **'· {count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}'**
-  String communityMembers(int count);
+  /// **'· {members}'**
+  String communityMembers(String members);
 
   /// No description provided for @communityApproximateNote.
   ///
@@ -6430,6 +6430,12 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}'**
   String communityMemberCount(int count);
+
+  /// Zonele mici: serverul nu trimite numărul exact sub acest prag (10).
+  ///
+  /// In ro, this message translates to:
+  /// **'sub {count} membri'**
+  String communityMembersUnder(int count);
 
   /// No description provided for @communityJoin.
   ///
@@ -11132,14 +11138,14 @@ abstract class AppLocalizations {
   /// No description provided for @communityZoneMeta.
   ///
   /// In ro, this message translates to:
-  /// **'{county} · {count, plural, one{1 membru} few{{count} membri} other{{count} de membri}} · zonă aproximativă'**
-  String communityZoneMeta(String county, int count);
+  /// **'{county} · {members} · zonă aproximativă'**
+  String communityZoneMeta(String county, String members);
 
   /// No description provided for @communityZoneMetaNoCounty.
   ///
   /// In ro, this message translates to:
-  /// **'{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}} · zonă aproximativă'**
-  String communityZoneMetaNoCounty(int count);
+  /// **'{members} · zonă aproximativă'**
+  String communityZoneMetaNoCounty(String members);
 
   /// No description provided for @communityGroupsOf.
   ///

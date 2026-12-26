@@ -384,7 +384,7 @@ class _Header extends StatelessWidget {
                       text: zoneName(l10n, zone),
                       style: AppTypography.inter(size: 14, weight: 600).withColor(p.text),
                     ),
-                    TextSpan(text: '  ${l10n.communityMembers(zone.members)}'),
+                    TextSpan(text: '  ${l10n.communityMembers(memberCount(l10n, zone.members))}'),
                   ],
                 ),
                 style: AppTypography.inter(size: 14).withColor(p.text2),

@@ -153,7 +153,7 @@ Future<CommunityInfoAction?> showCommunityInfo(
               ListRow(
                 leading: const ListRowIcon(AppIcons.mapPin),
                 title: l10n.communityLocalityRow(zoneName(l10n, zone)),
-                subtitle: l10n.communityMemberCount(zone.members),
+                subtitle: memberCount(l10n, zone.members),
                 trailing: canChangeLocality
                     ? Row(
                         mainAxisSize: MainAxisSize.min,

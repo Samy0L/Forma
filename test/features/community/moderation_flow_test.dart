@@ -178,7 +178,7 @@ void main() {
       savedPlan: designSavedPlan(),
       community: const CommunitySettings(age: AgeAnswer.from16to17),
       communityDirectory: TestCommunityDirectory(
-        const CommunityZone(id: 'f', city: 'Florești', members: 0, groups: []),
+        const CommunityZone(id: 'f', city: 'Florești', members: null, groups: []),
       ),
       groupRequestRepository: requests,
     );

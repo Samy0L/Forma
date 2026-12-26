@@ -269,7 +269,8 @@ class SupabaseCommunityDirectory implements CommunityDirectory {
     );
   }
 
-  /// `{siruta, locality, area_id, area_name, county, sector, groups, members}`.
+  /// `{siruta, locality, area_id, area_name, county, sector, groups, members, members_under}`; `members` e null
+  /// sub 10 membri.
   static CommunityAreaResult parseResult(Map<String, Object?> row) {
     final name = row['area_name']! as String;
     final comma = name.indexOf(', ');
@@ -280,7 +281,7 @@ class SupabaseCommunityDirectory implements CommunityDirectory {
       areaName: row['sector'] == true && comma > 0 ? name.substring(comma + 2) : name,
       county: row['county']! as String,
       groups: (row['groups']! as num).toInt(),
-      members: (row['members']! as num).toInt(),
+      members: (row['members'] as num?)?.toInt(),
     );
   }
 
@@ -302,8 +303,8 @@ class SupabaseCommunityDirectory implements CommunityDirectory {
     startsAt: DateTime.parse(row['starts_at']! as String),
   );
 
-  /// O zonă: `{area: {id, name, county, sector}, members, groups: [{id, kind}]}`. Numele sectoarelor e
-  /// „București, Sectorul 3”.
+  /// O zonă: `{area: {id, name, county, sector}, members, members_under, groups: [{id, kind}]}`; `members` e
+  /// null sub 10 membri. Numele sectoarelor e „București, Sectorul 3”.
   static CommunityZone parse(Map<String, Object?> data) {
     final area = (data['area']! as Map).cast<String, Object?>();
     final name = area['name']! as String;
@@ -319,7 +320,7 @@ class SupabaseCommunityDirectory implements CommunityDirectory {
       city: sector && comma > 0 ? name.substring(0, comma) : name,
       district: sector && comma > 0 ? name.substring(comma + 2) : null,
       county: area['county'] as String?,
-      members: (data['members']! as num).toInt(),
+      members: (data['members'] as num?)?.toInt(),
       groups: groups,
     );
   }

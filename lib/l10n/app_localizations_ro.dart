@@ -3462,15 +3462,8 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String communityMembers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count de membri',
-      few: '$count membri',
-      one: '1 membru',
-    );
-    return '· $_temp0';
+  String communityMembers(String members) {
+    return '· $members';
   }
 
   @override
@@ -3922,6 +3915,11 @@ class AppLocalizationsRo extends AppLocalizations {
       one: '1 membru',
     );
     return '$_temp0';
+  }
+
+  @override
+  String communityMembersUnder(int count) {
+    return 'sub $count membri';
   }
 
   @override
@@ -6700,27 +6698,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get communitySwitcherLabel => 'Comunitățile tale';
 
   @override
-  String communityZoneMeta(String county, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count de membri',
-      few: '$count membri',
-      one: '1 membru',
-    );
-    return '$county · $_temp0 · zonă aproximativă';
+  String communityZoneMeta(String county, String members) {
+    return '$county · $members · zonă aproximativă';
   }
 
   @override
-  String communityZoneMetaNoCounty(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count de membri',
-      few: '$count membri',
-      one: '1 membru',
-    );
-    return '$_temp0 · zonă aproximativă';
+  String communityZoneMetaNoCounty(String members) {
+    return '$members · zonă aproximativă';
   }
 
   @override

@@ -21,7 +21,7 @@ void main() {
   setUpAll(loadAppFonts);
   const adult = CommunitySettings(age: AgeAnswer.atLeast18);
   const inChat = CommunitySettings(age: AgeAnswer.atLeast18, joined: true, rulesAccepted: CommunityRules.version);
-  const empty = CommunityZone(id: 'f', city: 'Florești', members: 0, groups: []);
+  const empty = CommunityZone(id: 'f', city: 'Florești', members: null, groups: []);
   final created = DateTime(2026, 12, 16, 10);
 
   GroupRequest mine(GroupRequestStatus status, {bool moderator = false, String? reason, bool seen = false}) =>

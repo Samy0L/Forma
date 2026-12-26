@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/features/community/data/community_directory.dart';
 import 'package:forma/features/community/data/community_settings_codec.dart';
@@ -5,6 +6,8 @@ import 'package:forma/features/community/data/community_test_data.dart';
 import 'package:forma/features/community/domain/community.dart';
 import 'package:forma/features/community/domain/community_notices.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
+import 'package:forma/features/community/presentation/community_l10n.dart';
+import 'package:forma/l10n/app_localizations.dart';
 
 /// Etapa 14: două comunități. Depozitul fără server aplică aceleași reguli ca serverul; răspunsurile
 /// serverului se citesc corect; setările țin minte comunitatea deschisă și ultima ieșire.
@@ -184,6 +187,29 @@ void main() {
       expect(result.areaName, 'Sectorul 3');
       expect(result.areaId, '3');
       expect(result.hasGroups, isTrue);
+      expect(result.members, 900);
+    });
+
+    test('sub 10 membri serverul trimite doar „sub 10”: membrii rămân necunoscuți', () {
+      final result = SupabaseCommunityDirectory.parseResult({
+        'siruta': 57715,
+        'locality': 'Florești',
+        'area_id': 7,
+        'area_name': 'Florești',
+        'county': 'Cluj',
+        'sector': false,
+        'groups': 0,
+        'members': null,
+        'members_under': 10,
+      });
+      expect(result.members, isNull);
+      final zone = SupabaseCommunityDirectory.parse({
+        'area': {'id': 7, 'name': 'Florești', 'county': 'Cluj', 'sector': false},
+        'members': null,
+        'members_under': 10,
+        'groups': <Object?>[],
+      });
+      expect(zone.members, isNull);
     });
   });
 
@@ -202,6 +228,21 @@ void main() {
       final old = CommunitySettingsCodec.encode(const CommunitySettings(age: AgeAnswer.atLeast18));
       expect(old.containsKey('selectedArea'), isFalse);
       expect(CommunitySettingsCodec.decode(old).lastLeft, isNull);
+    });
+  });
+
+  group('numărul de membri', () {
+    test('sub 10: „sub 10 membri”; de la 10, numărul exact (ro și en)', () {
+      final ro = lookupAppLocalizations(const Locale('ro'));
+      final en = lookupAppLocalizations(const Locale('en'));
+      expect(memberCount(ro, null), 'sub 10 membri');
+      expect(memberCount(en, null), 'under 10 members');
+      expect(memberCount(ro, 128), '128 de membri');
+      expect(memberCount(en, 10), '10 members');
+      const small = CommunityZone(id: 'f', city: 'Florești', county: 'Cluj', members: null, groups: []);
+      expect(zoneMeta(ro, small), 'Cluj · sub 10 membri · zonă aproximativă');
+      expect(zoneMeta(en, small), 'Cluj · under 10 members · approximate area');
+      expect(ro.communityMembers(memberCount(ro, null)), '· sub 10 membri');
     });
   });
 }

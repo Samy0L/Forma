@@ -2316,6 +2316,18 @@ Ramura `etapa-14`, urcată pe `origin`; **nimic unit în `main`**, nimic pe form
   - APK-ul debug e construit.
 - **Ce rămâne:** e în `TODO.md`: confirmările de la designer și aplicarea migrării pe forma-dev după unire.
 
+### Răspunsurile de dinaintea unirii (26.12.2026)
+
+- **Numărul de membri:** sub 10 membri, serverul nu mai trimite numărul exact. Asta e constatarea F7 din 14D. Modificarea e făcută în aceeași migrare, `20261229100000`, care nu era încă pe forma-dev:
+  - `private.area_summary` întoarce `members: null` și `members_under: 10`;
+  - `search_community_areas` are coloanele `members` (null sub 10) și `members_under`;
+  - pragul e definit într-un singur loc, `private.few_members()`, iar numărătoarea în `private.member_count`, care nu se poate chema din aplicație;
+  - testele pgTAP confirmă că, în zonele mici, numărul exact nu se citește nici prin `my_communities`, nici prin `my_community`, nici prin căutare, nici chemând direct funcțiile private, și că de la 10 membri în sus se vede numărul exact.
+
+  În aplicație, `members` e acum nullable, iar textul afișat e „sub 10 membri” / „under 10 members”.
+- **ⓘ și tabul fără nicio comunitate:** confirmate așa cum sunt.
+- **pgTAP după e2e:** am adăugat `npm run test:db` (`supabase db reset --local && supabase test db`), trecut și în README.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

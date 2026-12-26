@@ -71,7 +71,7 @@ const D = await user('D', 57715, '18_plus'); // Florești: zonă fără grupuri
 const zone = (await rpc('my_community', {}, A.token)).body;
 check('A: zona Cluj-Napoca, județul Cluj', zone?.area?.name === 'Cluj-Napoca' && zone?.area?.county === 'Cluj', zone?.area);
 check('A: cele 3 grupuri, în ordine', JSON.stringify(zone?.groups?.map((g) => g.kind)) === '["general","beginners","home"]', zone?.groups);
-check('A: cel puțin 2 membri (A și B)', zone?.members >= 2, zone?.members);
+check('A: membrii, sub 10 doar „sub 10” (A și B)', zone?.members === null && zone?.members_under === 10, zone);
 const general = zone.groups[0].id;
 const cz = await rpc('my_community', {}, C.token);
 check('C (sub 16): fără Comunitate', cz.body === null || cz.status >= 400, cz);

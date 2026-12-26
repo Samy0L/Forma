@@ -286,8 +286,32 @@ alter table public.profiles enable trigger profiles_check_change;
 
 -- Rezumatul unei zone pentru aplicație ------------------------------------------------------------------------
 
--- `{area: {id, name, county, sector}, members, groups: [{id, kind}]}`, ca `my_community()` de la pasul
--- 10. Membrii: comunitățile cu 16+ din zonă.
+-- Câți membri are o zonă: comunitățile cu 16+ din ea. Numărul exact nu pleacă niciodată spre aplicație sub
+-- `private.few_members()` (vezi `area_summary`): într-o zonă mică, schimbarea lui ar trăda cine a intrat sau a
+-- ieșit (deci a doua comunitate a cuiva).
+create function private.few_members()
+returns integer
+language sql
+immutable
+set search_path = ''
+as $$ select 10 $$;
+
+create function private.member_count(area bigint)
+returns integer
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select count(*)::integer
+  from public.community_memberships m
+  join public.profiles p on p.id = m.user_id
+  where m.area_id = area
+    and public.current_age_group(p.age_group, p.age_group_set_at) in ('16_17', '18_plus')
+$$;
+
+-- `{area: {id, name, county, sector}, members, members_under, groups: [{id, kind}]}`, ca `my_community()` de la
+-- pasul 10. Sub 10 membri: `members` e null și `members_under` e 10 („sub 10 membri”); altfel numărul exact.
 create function private.area_summary(area bigint)
 returns jsonb
 language sql
@@ -302,13 +326,8 @@ as $$
       'county', c.name,
       'sector', exists (select 1 from public.localities s where s.siruta = a.source_siruta and s.tip = 6)
     ),
-    'members', (
-      select count(*)
-      from public.community_memberships m
-      join public.profiles p on p.id = m.user_id
-      where m.area_id = a.id
-        and public.current_age_group(p.age_group, p.age_group_set_at) in ('16_17', '18_plus')
-    ),
+    'members', case when n.count >= private.few_members() then n.count end,
+    'members_under', case when n.count < private.few_members() then private.few_members() end,
     'groups', coalesce((
       select jsonb_agg(jsonb_build_object('id', g.id, 'kind', g.kind) order by g.kind)
       from public.groups g
@@ -317,6 +336,7 @@ as $$
   )
   from public.group_areas a
   join public.counties c on c.code = a.county_code
+  cross join lateral (select private.member_count(a.id) as count) n
   where a.id = area
 $$;
 
@@ -465,7 +485,8 @@ returns table (
   county text,
   sector boolean,
   groups integer,
-  members integer
+  members integer,
+  members_under integer
 )
 language sql
 stable
@@ -485,8 +506,10 @@ as $$
   select b.siruta, b.name, a.id, a.name, c.name,
     exists (select 1 from public.localities s where s.siruta = a.source_siruta and s.tip = 6),
     (select count(*)::integer from public.groups g where g.area_id = a.id),
-    (select (private.area_summary(a.id) ->> 'members')::integer)
+    case when n.count >= private.few_members() then n.count end,
+    case when n.count < private.few_members() then private.few_members() end
   from best b
+  cross join lateral (select private.member_count(b.area) as count) n
   join public.group_areas a on a.id = b.area
   join public.counties c on c.code = a.county_code
   order by b.ord
@@ -935,6 +958,8 @@ revoke all on function private.record_community_change(uuid) from public, anon, 
 revoke all on function private.iso_time(timestamptz) from public, anon, authenticated;
 revoke all on function private.add_home_membership() from public, anon, authenticated;
 revoke all on function private.area_summary(bigint) from public, anon, authenticated;
+revoke all on function private.few_members() from public, anon, authenticated;
+revoke all on function private.member_count(bigint) from public, anon, authenticated;
 revoke all on function private.request_area(uuid, integer) from public, anon, authenticated;
 
 revoke all on function public.community_areas() from public, anon;

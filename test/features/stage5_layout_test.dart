@@ -159,7 +159,7 @@ void main() {
       });
 
       testWidgets('cererea de grup · $tag', (tester) async {
-        const empty = CommunityZone(id: 'f', city: 'Florești', members: 0, groups: []);
+        const empty = CommunityZone(id: 'f', city: 'Florești', members: null, groups: []);
         final requests = InMemoryGroupRequestRepository(
           now: () => designNow,
           state: GroupRequestState(

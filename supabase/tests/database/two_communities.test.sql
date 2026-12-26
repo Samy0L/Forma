@@ -3,7 +3,7 @@
 -- ambele, doar data ultimei schimbări, confidențialitatea, exportul și ștergerea contului.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(103);
+select plan(109);
 
 insert into public.legal_documents (kind, version, url) values
   ('terms', 't1', 'https://forma.invalid/t'),
@@ -166,8 +166,9 @@ select is((select count(*)::int from public.community_profiles(array['a1000000-0
   'și numele scurt al lui A');
 select is((select public.my_communities() -> 'communities' -> 0 -> 'area' ->> 'name'), 'Florești',
   'B își vede doar comunitățile lui');
-select is((select (public.my_communities() #>> '{communities,0,members}')::int), 2,
-  'membrii Floreștiului: B și A (comunitățile, nu localitățile din profil)');
+select is((select public.my_communities() #> '{communities,0,members}'), 'null'::jsonb,
+  'Florești are 2 membri (B și A): numărul exact nu se vede');
+select is((select (public.my_communities() #>> '{communities,0,members_under}')::int), 10, 'doar „sub 10”');
 
 -- Ieșirea: oricând; în perioada liberă nu consumă nimic -----------------------------------------------------
 
@@ -373,6 +374,31 @@ select ok(not has_column_privilege('authenticated', 'public.profiles', 'communit
   'fără drept de scriere pe community_changed_at');
 select ok(not has_table_privilege('authenticated', 'public.profiles', 'INSERT'), 'profilul nu se creează din aplicație');
 select ok(not has_table_privilege('authenticated', 'public.profiles', 'DELETE'), 'și nu se șterge din aplicație');
+
+-- Numărul de membri: sub 10, doar „sub 10”, nicăieri numărul exact ---------------------------------------------
+
+set local role authenticated;
+select pg_temp.as_user('b1000000-0000-0000-0000-0000000000b1');
+select results_eq(
+  $$select members, members_under from public.search_community_areas('Florești') where area_id = (select floresti from areas)$$,
+  $$values (null::integer, 10)$$, 'căutarea: zona mică, fără numărul exact');
+select throws_ok($$select private.member_count((select floresti from areas))$$, '42501', null,
+  'numărătoarea exactă nu se poate chema din aplicație');
+select throws_ok($$select private.area_summary((select floresti from areas))$$, '42501', null,
+  'nici rezumatul zonei');
+reset role;
+-- Apahida ajunge la cel puțin 10 membri cu 16+: de acum se vede numărul exact.
+select pg_temp.signup(gen_random_uuid(), 'Test', 55696) from generate_series(1, 10);
+update public.profiles set age_group = '18_plus' where first_name = 'Test';
+create temp table apahida_members as select private.member_count(apahida) as n from areas;
+grant select on apahida_members to authenticated;
+set local role authenticated;
+select pg_temp.as_user('b1000000-0000-0000-0000-0000000000b1');
+select ok((select n from apahida_members) >= 10, 'Apahida are cel puțin 10 membri');
+select results_eq(
+  $$select members, members_under from public.search_community_areas('Apahida') where area_id = (select apahida from areas)$$,
+  $$select n, null::integer from apahida_members$$, 'de la 10 membri în sus, numărul exact');
+reset role;
 
 select * from finish();
 rollback;

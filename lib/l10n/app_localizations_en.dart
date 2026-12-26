@@ -3448,14 +3448,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String communityMembers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count members',
-      one: '1 member',
-    );
-    return '· $_temp0';
+  String communityMembers(String members) {
+    return '· $members';
   }
 
   @override
@@ -3890,6 +3884,11 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 member',
     );
     return '$_temp0';
+  }
+
+  @override
+  String communityMembersUnder(int count) {
+    return 'under $count members';
   }
 
   @override
@@ -6658,25 +6657,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communitySwitcherLabel => 'Your communities';
 
   @override
-  String communityZoneMeta(String county, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count members',
-      one: '1 member',
-    );
-    return '$county · $_temp0 · approximate area';
+  String communityZoneMeta(String county, String members) {
+    return '$county · $members · approximate area';
   }
 
   @override
-  String communityZoneMetaNoCounty(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count members',
-      one: '1 member',
-    );
-    return '$_temp0 · approximate area';
+  String communityZoneMetaNoCounty(String members) {
+    return '$members · approximate area';
   }
 
   @override

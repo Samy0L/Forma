@@ -105,11 +105,8 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **Iconițele panoului web** (`web/favicon.png`, `web/icons/`) sunt cele implicite din Flutter; de înlocuit cu sigla Forma. Panoul rulează doar local, deci nu e urgent.
 - [ ] **Iconița aplicației** (Android și iOS), de la designer.
 - [x] **Zilele din „Zile” pe ecranele înguste**: sub 360 px, 4 coloane (4 + 3), cu 48 × 48 (Etapa 12B, Zile320.dc.html).
-- [ ] **Două comunități, de confirmat cu designerul** (Etapa 14, fără design; detalii în DECIZII-AUTONOM.md, „Etapa 14”):
-  - ⓘ deschide foaia „Despre grup” cu primul rând „Comunitățile tale” (designul spune că ⓘ deschide direct Comunitățile tale, dar foaia ține regulile, persoanele blocate și moderarea);
-  - tabul fără nicio comunitate (titlu, explicație, „Comunitățile tale”) și cardul punctat „Intră din nou în …”, cu confirmarea dinaintea intrării;
-  - numărul exact de membri al unei zone mici (constatarea F7 din 14D): eventual „sub 5 membri” sub un prag;
-  - capturile pentru magazine sunt fără bara de stare a telefonului; de adăugat la machete dacă e nevoie.
+- [x] **Două comunități, confirmate (26.12.2026):** ⓘ deschide foaia „Despre grup” cu primul rând „Comunitățile tale”; tabul fără nicio comunitate, cu cardul „Intră din nou în …”; sub 10 membri serverul trimite doar „sub 10”, iar aplicația scrie „sub 10 membri”.
+- [ ] **Capturile pentru magazine** sunt fără bara de stare a telefonului; de adăugat la machete dacă e nevoie (Etapa 14E).
 - [ ] **Migrarea `20261229100000_two_communities.sql` pe forma-dev**, după unirea Etapei 14 în `main` (acum e doar pe serverul local). Înainte, `npx supabase test db` pe o bază proaspătă.
 
 ## Hotărâte: rămân cum sunt (24.12.2026)

@@ -464,7 +464,7 @@ class _CommunityIntro extends ConsumerWidget {
             ListRow(
               leading: const ListRowIcon(AppIcons.mapPin),
               title: zoneName(l10n, zone),
-              subtitle: l10n.communityMemberCount(zone.members),
+              subtitle: memberCount(l10n, zone.members),
             ),
           ],
         ),

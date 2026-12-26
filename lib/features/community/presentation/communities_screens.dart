@@ -792,7 +792,7 @@ class _ResultRow extends StatelessWidget {
         ? l10n.secondResultMeta(
             result.county,
             l10n.communitiesGroups(result.groups),
-            l10n.communityMemberCount(result.members),
+            memberCount(l10n, result.members),
           )
         : l10n.secondResultNoGroup(result.county);
     // Localitatea găsită poate fi un sat al comunei: numele comunității rămâne cel din buton.

@@ -1895,11 +1895,12 @@
       }
     }
   },
-  "communityMembers": "· {count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
+  "communityMembers": "· {members}",
   "@communityMembers": {
+    "description": "Lângă numele zonei, în antet; members e communityMemberCount sau communityMembersUnder.",
     "placeholders": {
-      "count": {
-        "type": "int"
+      "members": {
+        "type": "String"
       }
     }
   },
@@ -2187,6 +2188,15 @@
   "communityIntroGroup": "Grupul localității tale",
   "communityMemberCount": "{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
   "@communityMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityMembersUnder": "sub {count} membri",
+  "@communityMembersUnder": {
+    "description": "Zonele mici: serverul nu trimite numărul exact sub acest prag (10).",
     "placeholders": {
       "count": {
         "type": "int"
@@ -3955,22 +3965,22 @@
   "communityHomeRole": "Acasă",
   "communitySecondRole": "Unde studiezi",
   "communitySwitcherLabel": "Comunitățile tale",
-  "communityZoneMeta": "{county} · {count, plural, one{1 membru} few{{count} membri} other{{count} de membri}} · zonă aproximativă",
+  "communityZoneMeta": "{county} · {members} · zonă aproximativă",
   "@communityZoneMeta": {
     "placeholders": {
       "county": {
         "type": "String"
       },
-      "count": {
-        "type": "int"
+      "members": {
+        "type": "String"
       }
     }
   },
-  "communityZoneMetaNoCounty": "{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}} · zonă aproximativă",
+  "communityZoneMetaNoCounty": "{members} · zonă aproximativă",
   "@communityZoneMetaNoCounty": {
     "placeholders": {
-      "count": {
-        "type": "int"
+      "members": {
+        "type": "String"
       }
     }
   },
