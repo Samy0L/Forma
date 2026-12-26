@@ -68,53 +68,60 @@ abstract final class AppTypography {
       inter(size: size, weight: weight, letterSpacingEm: letterSpacingEm).copyWith(height: interNormalHeight);
 
   // ── Display: Archivo condensat, 850, MAJUSCULE ─────────────────────────────
+  /// Spațiul dintre cuvinte în plus la titlurile display (em). Archivo are o pereche de kerning „P” + spațiu
+  /// de −0,05 em; la wdth 66–72 spațiul are doar 0,125 em, așa că „CORP ÎNTREG” se citea „CORPÎNTREG”
+  /// (la fel și în randarea designului). +0,05 em readuce spațiul de după „P” la un spațiu întreg.
+  static const displayWordSpacingEm = 0.05;
+
+  static TextStyle _display({
+    required double size,
+    required double width,
+    double? height,
+    double letterSpacingEm = 0,
+  }) => archivo(size: size, weight: 850, width: width, height: height, letterSpacingEm: letterSpacingEm)
+      .copyWith(wordSpacing: displayWordSpacingEm * size);
+
   /// Bun venit: 52, wdth 68, lh 0.93, ls −0.005em.
-  static final TextStyle displayWelcome = archivo(
-    size: 52,
-    weight: 850,
-    width: 68,
-    height: 0.93,
-    letterSpacingEm: -0.005,
-  );
+  static final TextStyle displayWelcome = _display(size: 52, width: 68, height: 0.93, letterSpacingEm: -0.005);
 
   /// Cardul „Azi”: 44, wdth 66, lh 0.92.
-  static final TextStyle displayToday = archivo(size: 44, weight: 850, width: 66, height: 0.92);
+  static final TextStyle displayToday = _display(size: 44, width: 66, height: 0.92);
 
   /// Antrenament ghidat: 40, wdth 66, lh 0.94.
-  static final TextStyle displayWorkout = archivo(size: 40, weight: 850, width: 66, height: 0.94);
+  static final TextStyle displayWorkout = _display(size: 40, width: 66, height: 0.94);
 
   /// Numele din Profil și Avatar („ANDREI P.”): 30, wdth 70, lh 1.
-  static final TextStyle displayProfile = archivo(size: 30, weight: 850, width: 70, height: 1);
+  static final TextStyle displayProfile = _display(size: 30, width: 70, height: 1);
 
   /// Autentificare „Bine ai revenit”: 44, wdth 68, lh 0.95.
-  static final TextStyle displaySignIn = archivo(size: 44, weight: 850, width: 68, height: 0.95);
+  static final TextStyle displaySignIn = _display(size: 44, width: 68, height: 0.95);
 
   /// ConfirmaEmail „Verifică-ți emailul”: 40, lh 0.98.
-  static final TextStyle displayConfirm = archivo(size: 40, weight: 850, width: 68, height: 0.98);
+  static final TextStyle displayConfirm = _display(size: 40, width: 68, height: 0.98);
 
   /// Titlu de ecran: 38, wdth 68, lh 1.
-  static final TextStyle displayScreen = archivo(size: 38, weight: 850, width: 68, height: 1);
+  static final TextStyle displayScreen = _display(size: 38, width: 68, height: 1);
 
   /// Exercițiu: 36, wdth 66, lh 0.95.
-  static final TextStyle displayExercise = archivo(size: 36, weight: 850, width: 66, height: 0.95);
+  static final TextStyle displayExercise = _display(size: 36, width: 66, height: 0.95);
 
   /// Titlu de tab (Comunitate): 36, wdth 68, lh 1.
-  static final TextStyle displayTab = archivo(size: 36, weight: 850, width: 68, height: 1);
+  static final TextStyle displayTab = _display(size: 36, width: 68, height: 1);
 
   /// Card plan / salut: 34, wdth 68, lh 1.
-  static final TextStyle displayHero = archivo(size: 34, weight: 850, width: 68, height: 1);
+  static final TextStyle displayHero = _display(size: 34, width: 68, height: 1);
 
   /// Titlu bottom sheet: 32, wdth 68, lh 1.
-  static final TextStyle displaySheet = archivo(size: 32, weight: 850, width: 68, height: 1);
+  static final TextStyle displaySheet = _display(size: 32, width: 68, height: 1);
 
   /// Titlul foii compacte (alegerea manuală sub 700 px, AlegereManuala320): 26.
-  static final TextStyle displaySheetCompact = archivo(size: 26, weight: 850, width: 68, height: 1);
+  static final TextStyle displaySheetCompact = _display(size: 26, width: 68, height: 1);
 
   /// Titlul cardului închis din CerereGrup („Încă nu există un grup în Florești”): 28, wdth 70, lh 1.
-  static final TextStyle displayCard = archivo(size: 28, weight: 850, width: 70, height: 1);
+  static final TextStyle displayCard = _display(size: 28, width: 70, height: 1);
 
   /// Titlul cardului din CerereTrimisa („Grupul Florești”): 26, wdth 72, lh 1.
-  static final TextStyle displayCardSmall = archivo(size: 26, weight: 850, width: 72, height: 1);
+  static final TextStyle displayCardSmall = _display(size: 26, width: 72, height: 1);
 
   /// Logo „FORMA”: 22, 900, wdth 72, ls 0.06em.
   static final TextStyle logo = archivo(size: 22, weight: 900, width: 72, letterSpacingEm: 0.06);

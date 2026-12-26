@@ -2343,6 +2343,27 @@ Ramura `etapa-14`, urcată pe `origin`; **nimic unit în `main`**, nimic pe form
   - `private.area_summary`, `private.member_count` și `private.few_members` nu se pot chema din aplicație;
   - regulile noi sunt în corpul funcțiilor: prima intrare cerută, „sub 10”, `members_under`, `moderator_requires_home`.
 
+## Corecturi după Etapa 14 (26.12.2026, ramura `corectii-capturi`)
+
+- **„CORP ÎNTREG · 3 ZILE” se citea „CORPÎNTREG”.** Am verificat cele trei ipoteze pe rând:
+  - textul nu e lipit: în ARB și pe ecran sunt spații obișnuite, U+0020;
+  - niciun spațiu neîntreruptibil nu s-a pierdut;
+  - nu e o rupere de rând: titlul stă pe un singur rând.
+
+  Cauza e fontul. Archivo are o pereche de kerning „P” + spațiu de −0,05 em, iar la wdth 68 spațiul are doar 0,125 em. După „P” rămân deci 2,55 px în loc de 4,25 px, la 34 px. Celelalte litere au kerning cu spațiul cel mult −0,022 em (F, K, Y). Randarea designului (`Planul generat.png`) are același defect.
+
+  Corectura: titlurile display (toate cele 14 stiluri, Archivo condensat 850, MAJUSCULE) primesc +0,05 em între cuvinte (`AppTypography.displayWordSpacingEm`). Kerningul literelor rămâne cel din design. Testul `test/core/display_word_spacing_test.dart` măsoară cu fonturile reale, pentru fiecare stil, atât cauza, cât și corectura. Testul fluxului de onboarding verifică titlul din „Planul tău”: spațiile sunt U+0020, stă pe un rând și are spațiul în plus. Fără corectură, ambele teste pică.
+- **Capturile „Cum se face” (ro_2b, en_2b), refăcute.** În 14E ecranul exercițiului nu se deschisese, iar testul pornea oricum cu animațiile reduse, deci cu playerul oprit la start. Capturile noi arată „Împins umeri cu gantere” (05 / 06, vineri) cu playerul pornit și sunt făcute la t ≈ 1,40 s din bucla de 3 s:
+  - jumătatea repetării: inelul de tempo e la ~47 %, faza „JOS”;
+  - manechinul coboară, cu brațele aproape întinse, iar mușchii sunt luminați;
+  - se vede indicația „BRAȚE APROAPE VERTICALE”.
+
+  Ce s-a schimbat la rulare:
+  - am folosit `timeDilation` 20 și cadrele `fullyLive`, ca momentul capturii să fie precis;
+  - emulatorul cădea (cod 139) cu randarea software (SwiftShader / lavapipe) imediat ce apărea playerul, așa că l-am pornit cu `-gpu host`.
+
+  Capturile au 1080 × 2400 și sunt și în `capturi-cum-se-face.zip`, ignorată de git. `capturi-magazine.zip` are încă vechile 2b. Testul de capturi a fost temporar.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

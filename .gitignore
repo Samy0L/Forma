@@ -59,3 +59,4 @@ app.*.map.json
 
 # Capturile pentru magazine, arhivate (se refac din design/magazine/capturi/)
 /capturi-magazine.zip
+/capturi-cum-se-face.zip
