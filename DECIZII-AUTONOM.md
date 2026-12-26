@@ -2327,6 +2327,21 @@ Ramura `etapa-14`, urcată pe `origin`; **nimic unit în `main`**, nimic pe form
   În aplicație, `members` e acum nullable, iar textul afișat e „sub 10 membri” / „under 10 members”.
 - **ⓘ și tabul fără nicio comunitate:** confirmate așa cum sunt.
 - **pgTAP după e2e:** am adăugat `npm run test:db` (`supabase db reset --local && supabase test db`), trecut și în README.
+- **Verificările de dinaintea unirii:**
+  - `flutter analyze` fără probleme;
+  - `flutter test`: 1740 trec;
+  - pgTAP (`npm run test:db`, rulat după e2e): 751 în 19 fișiere, toate trec;
+  - Deno: 37 trec;
+  - Python: OK;
+  - e2e: 9 din 9 scripturi trec;
+  - fluxurile pe emulator: 89 trec, 1 sărit.
+- **forma-dev:** dry-run-ul a arătat doar `20261229100000_two_communities.sql`, deci am aplicat-o. Am verificat apoi prin citire, cu o interogare doar de citire:
+  - lista migrărilor e la fel local și pe server;
+  - pe `community_memberships`: RLS pornit, niciun drept direct pentru `anon` sau `authenticated`; există cheia primară și cele două chei străine, plus triggerele de limită și de imutabilitate;
+  - pe `profiles`: triggerul pentru „Acasă”; `community_started_at` și `community_changed_at` nu se pot modifica din aplicație;
+  - funcțiile publice sunt `security definer`, cu `search_path` gol, pentru `authenticated`, nu pentru `anon`;
+  - `private.area_summary`, `private.member_count` și `private.few_members` nu se pot chema din aplicație;
+  - regulile noi sunt în corpul funcțiilor: prima intrare cerută, „sub 10”, `members_under`, `moderator_requires_home`.
 
 ## Întrebări
 

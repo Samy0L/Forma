@@ -107,7 +107,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [x] **Zilele din „Zile” pe ecranele înguste**: sub 360 px, 4 coloane (4 + 3), cu 48 × 48 (Etapa 12B, Zile320.dc.html).
 - [x] **Două comunități, confirmate (26.12.2026):** ⓘ deschide foaia „Despre grup” cu primul rând „Comunitățile tale”; tabul fără nicio comunitate, cu cardul „Intră din nou în …”; sub 10 membri serverul trimite doar „sub 10”, iar aplicația scrie „sub 10 membri”.
 - [ ] **Capturile pentru magazine** sunt fără bara de stare a telefonului; de adăugat la machete dacă e nevoie (Etapa 14E).
-- [ ] **Migrarea `20261229100000_two_communities.sql` pe forma-dev**, după unirea Etapei 14 în `main` (acum e doar pe serverul local). Înainte, `npx supabase test db` pe o bază proaspătă.
+- [x] **Migrarea `20261229100000_two_communities.sql` pe forma-dev**: aplicată pe 26.12.2026, după dry-run (doar ea) și aprobare; regulile au fost verificate prin citire.
 
 ## Hotărâte: rămân cum sunt (24.12.2026)
 
