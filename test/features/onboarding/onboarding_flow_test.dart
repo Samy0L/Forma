@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -107,6 +108,12 @@ void main() {
     expect(find.text('Corp întreg A'), findsNWidgets(2));
     await tapVisible(tester, find.text('Construiește planul'));
     expect(find.text('CORP ÎNTREG · 3 ZILE'), findsOneWidget);
+    // Titlul: spații obișnuite (nu lipit, nu U+00A0), pe un singur rând, cu spațiul în plus al titlurilor display
+    // (perechea de kerning „P” + spațiu din Archivo îl făcea să se citească „CORPÎNTREG”).
+    final hero = tester.renderObject<RenderParagraph>(find.text('CORP ÎNTREG · 3 ZILE'));
+    expect(hero.text.toPlainText().codeUnits.where((c) => c == 0x20), hasLength(4));
+    expect(hero.getMaxIntrinsicWidth(double.infinity), lessThanOrEqualTo(hero.size.width + 0.5));
+    expect(hero.text.style!.wordSpacing, greaterThan(0));
     expect(find.text('6'), findsOneWidget, reason: 'aparatele confirmate');
     expect(find.textContaining('Am evitat exercițiile pentru genunchi.'), findsOneWidget);
     expect(find.text('2 × 6 kg · set de test'), findsOneWidget);
