@@ -17,42 +17,6 @@ final documents = [
 ];
 
 void main() {
-  group('schimbarea localității (ca pe server)', () {
-    final created = DateTime.utc(2026, 12, 1, 10);
-
-    test('în primele 24 de ore se schimbă oricât', () {
-      expect(
-        LocalityChangeRule.lockedUntil(
-          createdAt: created,
-          changedAt: DateTime.utc(2026, 12, 1, 18),
-          now: DateTime.utc(2026, 12, 2, 9, 59),
-        ),
-        isNull,
-      );
-    });
-
-    test('ultima schimbare din primele 24 de ore pornește totuși cele 30 de zile', () {
-      expect(
-        LocalityChangeRule.lockedUntil(
-          createdAt: created,
-          changedAt: DateTime.utc(2026, 12, 1, 18),
-          now: DateTime.utc(2026, 12, 2, 10),
-        ),
-        DateTime.utc(2026, 12, 31, 18),
-      );
-    });
-
-    test('după 30 de zile, sau dacă n-a schimbat-o niciodată, se poate schimba', () {
-      final now = DateTime.utc(2027, 2, 1);
-      expect(LocalityChangeRule.lockedUntil(createdAt: created, changedAt: null, now: now), isNull);
-      expect(LocalityChangeRule.lockedUntil(createdAt: created, changedAt: DateTime.utc(2027, 1, 2), now: now), isNull);
-      expect(
-        LocalityChangeRule.lockedUntil(createdAt: created, changedAt: DateTime.utc(2027, 1, 3), now: now),
-        DateTime.utc(2027, 2, 2),
-      );
-    });
-  });
-
   group('numele (ca pe server)', () {
     test('prenumele e obligatoriu, numele nu', () {
       expect(AccountRules.firstName(''), FieldProblem.missing);

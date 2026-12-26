@@ -59,7 +59,8 @@ void main() {
       avatar: p.avatar,
       memberSince: DateTime(2026, 10, 1),
       ageGroup: AgeGroup.atLeast18,
-      localityChangedAt: localityChangedAt,
+      communityStartedAt: DateTime(2026, 10, 1),
+      communityChangedAt: localityChangedAt,
     );
     addTearDown(account.dispose);
     return account;
@@ -158,7 +159,7 @@ void main() {
       });
 
       testWidgets('cererea de grup · $tag', (tester) async {
-        const empty = CommunityZone(id: 'f', city: 'Florești', members: 0, groups: []);
+        const empty = CommunityZone(id: 'f', city: 'Florești', members: null, groups: []);
         final requests = InMemoryGroupRequestRepository(
           now: () => designNow,
           state: GroupRequestState(
@@ -334,11 +335,19 @@ class _FailingChat extends InMemoryChatRepository {
 /// Comunitatea nu se încarcă (de ex. fără internet).
 class _FailingDirectory implements CommunityDirectory {
   @override
-  Future<CommunityZone?> mine() async => throw const ChatSendException(ChatSendFailure.network);
+  Future<MyCommunities?> communities() async => throw const ChatSendException(ChatSendFailure.network);
 
   @override
   Future<CommunitySuspension?> suspension() async => throw const ChatSendException(ChatSendFailure.network);
 
   @override
   Future<List<CommunityAnnouncement>> announcements() async => const [];
+  @override
+  Future<void> join(int siruta) async => throw const CommunityChangeException(CommunityChangeFailure.network);
+
+  @override
+  Future<void> leave(String areaId) async => throw const CommunityChangeException(CommunityChangeFailure.network);
+
+  @override
+  Future<List<CommunityAreaResult>> search(String query) async => const [];
 }

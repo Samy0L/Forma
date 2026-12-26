@@ -1895,11 +1895,12 @@
       }
     }
   },
-  "communityMembers": "· {count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
+  "communityMembers": "· {members}",
   "@communityMembers": {
+    "description": "Lângă numele zonei, în antet; members e communityMemberCount sau communityMembersUnder.",
     "placeholders": {
-      "count": {
-        "type": "int"
+      "members": {
+        "type": "String"
       }
     }
   },
@@ -2187,6 +2188,15 @@
   "communityIntroGroup": "Grupul localității tale",
   "communityMemberCount": "{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}",
   "@communityMemberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communityMembersUnder": "sub {count} membri",
+  "@communityMembersUnder": {
+    "description": "Zonele mici: serverul nu trimite numărul exact sub acest prag (10).",
     "placeholders": {
       "count": {
         "type": "int"
@@ -3951,5 +3961,233 @@
     }
   },
   "adminVersionRemove": "Scoate minimul",
-  "adminVersionSaved": "Salvat."
+  "adminVersionSaved": "Salvat.",
+  "communityHomeRole": "Acasă",
+  "communitySecondRole": "Unde studiezi",
+  "communitySwitcherLabel": "Comunitățile tale",
+  "communityZoneMeta": "{county} · {members} · zonă aproximativă",
+  "@communityZoneMeta": {
+    "placeholders": {
+      "county": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "communityZoneMetaNoCounty": "{members} · zonă aproximativă",
+  "@communityZoneMetaNoCounty": {
+    "placeholders": {
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "communityGroupsOf": "Grupuri din {name}",
+  "@communityGroupsOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communityInfoTwo": "Comunitățile tale și detaliile grupului",
+  "communityCountOfTwo": "{count} din 2",
+  "@communityCountOfTwo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communitiesTitle": "Comunitățile tale",
+  "communitiesLead": "Poți fi în cel mult două localități. Ceilalți membri nu văd în ce altă comunitate mai ești.",
+  "communitiesBack": "Înapoi la Comunitate",
+  "communitiesHomeLabel": "Acasă · localitatea contului",
+  "communitiesSecondLabel": "Unde studiezi sau lucrezi",
+  "communitiesGroups": "{count, plural, =0{fără grup încă} one{1 grup} few{{count} grupuri} other{{count} de grupuri}}",
+  "@communitiesGroups": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "communitiesSince": "din {date}",
+  "@communitiesSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "communitiesLeave": "Ieși",
+  "communitiesLeaveName": "Ieși din {name}",
+  "@communitiesLeaveName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communitiesAdd": "Adaugă a doua comunitate",
+  "communitiesAddLead": "Pentru orașul în care studiezi sau lucrezi.",
+  "communitiesRejoin": "Intră din nou în {name}",
+  "@communitiesRejoin": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communitiesRejoinLead": "Comunitatea localității contului.",
+  "communitiesWaitingTitle": "A doua comunitate, de pe {date}",
+  "@communitiesWaitingTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "communitiesWaitingLeft": "Ai ieșit din {name} pe {date}. {days, plural, one{Mai e o zi.} few{Mai sunt {days} zile.} other{Mai sunt {days} de zile.}}",
+  "@communitiesWaitingLeft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "communitiesWaitingChanged": "Ultima schimbare: {date}. {days, plural, one{Mai e o zi.} few{Mai sunt {days} zile.} other{Mai sunt {days} de zile.}}",
+  "@communitiesWaitingChanged": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "communitiesWaitingProgress": "Au trecut {percent} la sută din cele 30 de zile",
+  "@communitiesWaitingProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "communitiesHow": "Cum funcționează",
+  "communitiesRule1": "Ieși oricând dintr-o comunitate, fără nicio așteptare.",
+  "communitiesRule2": "În primele 7 zile schimbi liber. După aceea, intri într-o comunitate nouă cel mult o dată la 30 de zile.",
+  "communitiesRule3": "Regula de 30 de zile se aplică și când schimbi localitatea contului.",
+  "communitiesRule4": "O suspendare se aplică în ambele comunități.",
+  "communitiesLeaveTitle": "Ieși din {name}?",
+  "@communitiesLeaveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "communitiesLeaveNext": "Vei putea intra într-o comunitate nouă de pe {date}.",
+  "@communitiesLeaveNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "communitiesLeaveFree": "Ești în primele 7 zile: poți intra în alta oricând.",
+  "communitiesNoneLead": "Nu mai ești în nicio comunitate. Poți intra din nou din Comunitățile tale.",
+  "communityChangeTooSoon": "Poți intra într-o comunitate nouă de pe {date}.",
+  "@communityChangeTooSoon": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "communityChangeLimit": "Ești deja în două comunități. Ieși din una ca să intri în alta.",
+  "communityChangeAlready": "Ești deja în comunitatea asta.",
+  "communityChangeNoGroups": "Comunitatea nu are încă grupuri. Cere grupul mai întâi.",
+  "communityChangeSuspended": "Contul tău e suspendat în Comunitate.",
+  "communityChangeNetwork": "Fără internet. Încearcă din nou.",
+  "communityChangeRejected": "Nu a mers. Încearcă din nou.",
+  "secondTitle": "A doua comunitate",
+  "secondLead": "Pentru orașul în care studiezi sau lucrezi. O alegi din listă; nu folosim locația telefonului.",
+  "secondBack": "Înapoi la Comunitățile tale",
+  "secondField": "Localitatea",
+  "secondPlaceholder": "ex. Cluj-Napoca, Iași, Timișoara",
+  "secondResults": "Rezultate",
+  "secondResultMeta": "jud. {county} · {groups} · {members}",
+  "@secondResultMeta": {
+    "placeholders": {
+      "county": {
+        "type": "String"
+      },
+      "groups": {
+        "type": "String"
+      },
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "secondResultNoGroup": "jud. {county} · fără grup încă, îl poți cere",
+  "@secondResultNoGroup": {
+    "placeholders": {
+      "county": {
+        "type": "String"
+      }
+    }
+  },
+  "secondNoResults": "Nu am găsit nicio localitate.",
+  "secondNoticeFree": "Ești în primele 7 zile: până pe {date} poți schimba liber. După aceea, o schimbare la 30 de zile.",
+  "@secondNoticeFree": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "secondNoticeNormal": "După ce intri, următoarea comunitate nouă o poți alege de pe {date}. Poți ieși oricând.",
+  "@secondNoticeNormal": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "secondNoticeLocked": "Poți intra într-o comunitate nouă de pe {date}. Poți ieși oricând.",
+  "@secondNoticeLocked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "secondJoin": "Intră în comunitatea din {name}",
+  "@secondJoin": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "secondRequest": "Cere un grup pentru {name}",
+  "@secondRequest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "secondRequestBack": "Înapoi la A doua comunitate"
 }

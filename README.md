@@ -47,7 +47,7 @@ Schema bazei de date stă în `supabase/migrations/`, iar testele regulilor de a
 
 ```
 npx supabase start -x realtime,storage-api,imgproxy,studio,edge-runtime,logflare,vector,supavisor,postgres-meta
-npx supabase test db      # testele SQL (pgTAP)
+npm run test:db           # baza de la zero, apoi testele SQL (pgTAP); merg și după scripturile e2e
 npx supabase db reset     # baza de la zero: migrările și supabase/seed.sql
 npx supabase stop
 ```
@@ -245,7 +245,7 @@ până la următoarea pornire a aplicației, iar atunci are id-uri noi.
 ```
 flutter analyze
 flutter test
-npx supabase test db
+npm run test:db
 npm run test:functions
 python -m unittest discover -s tool/vision_eval/tests
 ```

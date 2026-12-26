@@ -143,7 +143,8 @@ void main() {
         avatar: p.avatar,
         memberSince: DateTime(2026, 10, 1),
         ageGroup: AgeGroup.atLeast18,
-        localityChangedAt: localityChangedAt,
+        communityStartedAt: DateTime(2026, 10, 1),
+        communityChangedAt: localityChangedAt,
       );
       addTearDown(account.dispose);
       return account;
@@ -677,8 +678,13 @@ class _FailingDirectory implements CommunityDirectory {
   bool failing = true;
 
   @override
-  Future<CommunityZone?> mine() async =>
-      failing ? throw const ChatSendException(ChatSendFailure.network) : CommunityTestData.zone;
+  Future<MyCommunities?> communities() async => failing
+      ? throw const ChatSendException(ChatSendFailure.network)
+      : const MyCommunities(
+          communities: [CommunityMembership(zone: CommunityTestData.zone, home: true)],
+          home: CommunityTestData.zone,
+          homeSiruta: CommunityTestData.homeSiruta,
+        );
 
   @override
   Future<CommunitySuspension?> suspension() async =>
@@ -686,4 +692,12 @@ class _FailingDirectory implements CommunityDirectory {
 
   @override
   Future<List<CommunityAnnouncement>> announcements() async => const [];
+  @override
+  Future<void> join(int siruta) async => throw const CommunityChangeException(CommunityChangeFailure.network);
+
+  @override
+  Future<void> leave(String areaId) async => throw const CommunityChangeException(CommunityChangeFailure.network);
+
+  @override
+  Future<List<CommunityAreaResult>> search(String query) async => const [];
 }

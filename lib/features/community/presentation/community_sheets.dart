@@ -117,13 +117,15 @@ Future<bool> showRulesSheet(BuildContext context, {bool accept = false}) async =
     false;
 
 /// Ce s-a ales în foaia ⓘ.
-enum CommunityInfoAction { changeLocality, rules, blocked, moderation }
+enum CommunityInfoAction { communities, changeLocality, rules, blocked, moderation }
 
-/// ⓘ: localitatea (cu „Schimbă”, doar cu cont), regulile, persoanele blocate și, doar pentru
-/// moderatorii locali, „Moderare” cu numărul mesajelor de verificat.
+/// ⓘ: „Comunitățile tale” („1 din 2”), localitatea contului (cu „Schimbă”, doar cu cont), regulile,
+/// persoanele blocate și, doar pentru moderatorii locali, „Moderare” cu numărul mesajelor de verificat.
+/// [zone] e comunitatea „Acasă” (a localității contului), chiar dacă pe ecran e cea de-a doua.
 Future<CommunityInfoAction?> showCommunityInfo(
   BuildContext context, {
   required CommunityZone zone,
+  int? communityCount,
   required CommunitySettings settings,
   required bool canChangeLocality,
   int? moderationOpen,
@@ -141,10 +143,17 @@ Future<CommunityInfoAction?> showCommunityInfo(
           padding: const EdgeInsets.only(top: AppSpacing.s16),
           child: ListCard(
             children: [
+              if (communityCount != null)
+                ListRow(
+                  title: l10n.communitiesTitle,
+                  subtitle: l10n.communityCountOfTwo(communityCount),
+                  trailing: _chevron(context),
+                  onTap: () => pick(CommunityInfoAction.communities),
+                ),
               ListRow(
                 leading: const ListRowIcon(AppIcons.mapPin),
                 title: l10n.communityLocalityRow(zoneName(l10n, zone)),
-                subtitle: l10n.communityMemberCount(zone.members),
+                subtitle: memberCount(l10n, zone.members),
                 trailing: canChangeLocality
                     ? Row(
                         mainAxisSize: MainAxisSize.min,

@@ -3462,15 +3462,8 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String communityMembers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count de membri',
-      few: '$count membri',
-      one: '1 membru',
-    );
-    return '· $_temp0';
+  String communityMembers(String members) {
+    return '· $members';
   }
 
   @override
@@ -3922,6 +3915,11 @@ class AppLocalizationsRo extends AppLocalizations {
       one: '1 membru',
     );
     return '$_temp0';
+  }
+
+  @override
+  String communityMembersUnder(int count) {
+    return 'sub $count membri';
   }
 
   @override
@@ -6689,4 +6687,249 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get adminVersionSaved => 'Salvat.';
+
+  @override
+  String get communityHomeRole => 'Acasă';
+
+  @override
+  String get communitySecondRole => 'Unde studiezi';
+
+  @override
+  String get communitySwitcherLabel => 'Comunitățile tale';
+
+  @override
+  String communityZoneMeta(String county, String members) {
+    return '$county · $members · zonă aproximativă';
+  }
+
+  @override
+  String communityZoneMetaNoCounty(String members) {
+    return '$members · zonă aproximativă';
+  }
+
+  @override
+  String communityGroupsOf(String name) {
+    return 'Grupuri din $name';
+  }
+
+  @override
+  String get communityInfoTwo => 'Comunitățile tale și detaliile grupului';
+
+  @override
+  String communityCountOfTwo(int count) {
+    return '$count din 2';
+  }
+
+  @override
+  String get communitiesTitle => 'Comunitățile tale';
+
+  @override
+  String get communitiesLead =>
+      'Poți fi în cel mult două localități. Ceilalți membri nu văd în ce altă comunitate mai ești.';
+
+  @override
+  String get communitiesBack => 'Înapoi la Comunitate';
+
+  @override
+  String get communitiesHomeLabel => 'Acasă · localitatea contului';
+
+  @override
+  String get communitiesSecondLabel => 'Unde studiezi sau lucrezi';
+
+  @override
+  String communitiesGroups(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de grupuri',
+      few: '$count grupuri',
+      one: '1 grup',
+      zero: 'fără grup încă',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String communitiesSince(String date) {
+    return 'din $date';
+  }
+
+  @override
+  String get communitiesLeave => 'Ieși';
+
+  @override
+  String communitiesLeaveName(String name) {
+    return 'Ieși din $name';
+  }
+
+  @override
+  String get communitiesAdd => 'Adaugă a doua comunitate';
+
+  @override
+  String get communitiesAddLead =>
+      'Pentru orașul în care studiezi sau lucrezi.';
+
+  @override
+  String communitiesRejoin(String name) {
+    return 'Intră din nou în $name';
+  }
+
+  @override
+  String get communitiesRejoinLead => 'Comunitatea localității contului.';
+
+  @override
+  String communitiesWaitingTitle(String date) {
+    return 'A doua comunitate, de pe $date';
+  }
+
+  @override
+  String communitiesWaitingLeft(String name, String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mai sunt $days de zile.',
+      few: 'Mai sunt $days zile.',
+      one: 'Mai e o zi.',
+    );
+    return 'Ai ieșit din $name pe $date. $_temp0';
+  }
+
+  @override
+  String communitiesWaitingChanged(String date, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mai sunt $days de zile.',
+      few: 'Mai sunt $days zile.',
+      one: 'Mai e o zi.',
+    );
+    return 'Ultima schimbare: $date. $_temp0';
+  }
+
+  @override
+  String communitiesWaitingProgress(int percent) {
+    return 'Au trecut $percent la sută din cele 30 de zile';
+  }
+
+  @override
+  String get communitiesHow => 'Cum funcționează';
+
+  @override
+  String get communitiesRule1 =>
+      'Ieși oricând dintr-o comunitate, fără nicio așteptare.';
+
+  @override
+  String get communitiesRule2 =>
+      'În primele 7 zile schimbi liber. După aceea, intri într-o comunitate nouă cel mult o dată la 30 de zile.';
+
+  @override
+  String get communitiesRule3 =>
+      'Regula de 30 de zile se aplică și când schimbi localitatea contului.';
+
+  @override
+  String get communitiesRule4 => 'O suspendare se aplică în ambele comunități.';
+
+  @override
+  String communitiesLeaveTitle(String name) {
+    return 'Ieși din $name?';
+  }
+
+  @override
+  String communitiesLeaveNext(String date) {
+    return 'Vei putea intra într-o comunitate nouă de pe $date.';
+  }
+
+  @override
+  String get communitiesLeaveFree =>
+      'Ești în primele 7 zile: poți intra în alta oricând.';
+
+  @override
+  String get communitiesNoneLead =>
+      'Nu mai ești în nicio comunitate. Poți intra din nou din Comunitățile tale.';
+
+  @override
+  String communityChangeTooSoon(String date) {
+    return 'Poți intra într-o comunitate nouă de pe $date.';
+  }
+
+  @override
+  String get communityChangeLimit =>
+      'Ești deja în două comunități. Ieși din una ca să intri în alta.';
+
+  @override
+  String get communityChangeAlready => 'Ești deja în comunitatea asta.';
+
+  @override
+  String get communityChangeNoGroups =>
+      'Comunitatea nu are încă grupuri. Cere grupul mai întâi.';
+
+  @override
+  String get communityChangeSuspended =>
+      'Contul tău e suspendat în Comunitate.';
+
+  @override
+  String get communityChangeNetwork => 'Fără internet. Încearcă din nou.';
+
+  @override
+  String get communityChangeRejected => 'Nu a mers. Încearcă din nou.';
+
+  @override
+  String get secondTitle => 'A doua comunitate';
+
+  @override
+  String get secondLead =>
+      'Pentru orașul în care studiezi sau lucrezi. O alegi din listă; nu folosim locația telefonului.';
+
+  @override
+  String get secondBack => 'Înapoi la Comunitățile tale';
+
+  @override
+  String get secondField => 'Localitatea';
+
+  @override
+  String get secondPlaceholder => 'ex. Cluj-Napoca, Iași, Timișoara';
+
+  @override
+  String get secondResults => 'Rezultate';
+
+  @override
+  String secondResultMeta(String county, String groups, String members) {
+    return 'jud. $county · $groups · $members';
+  }
+
+  @override
+  String secondResultNoGroup(String county) {
+    return 'jud. $county · fără grup încă, îl poți cere';
+  }
+
+  @override
+  String get secondNoResults => 'Nu am găsit nicio localitate.';
+
+  @override
+  String secondNoticeFree(String date) {
+    return 'Ești în primele 7 zile: până pe $date poți schimba liber. După aceea, o schimbare la 30 de zile.';
+  }
+
+  @override
+  String secondNoticeNormal(String date) {
+    return 'După ce intri, următoarea comunitate nouă o poți alege de pe $date. Poți ieși oricând.';
+  }
+
+  @override
+  String secondNoticeLocked(String date) {
+    return 'Poți intra într-o comunitate nouă de pe $date. Poți ieși oricând.';
+  }
+
+  @override
+  String secondJoin(String name) {
+    return 'Intră în comunitatea din $name';
+  }
+
+  @override
+  String secondRequest(String name) {
+    return 'Cere un grup pentru $name';
+  }
+
+  @override
+  String get secondRequestBack => 'Înapoi la A doua comunitate';
 }

@@ -12,6 +12,7 @@ import '../../telemetry/domain/telemetry_event.dart';
 import '../../telemetry/presentation/telemetry_providers.dart';
 import '../data/chat_repository.dart';
 import '../data/community_directory.dart';
+import '../data/community_test_data.dart';
 import '../data/community_settings_repository.dart';
 import '../data/group_request_repository.dart';
 import '../data/moderation_repository.dart';
@@ -27,10 +28,12 @@ final chatRepositoryProvider = Provider<ChatRepository>((ref) {
   return client == null ? InMemoryChatRepository(now: ref.read(clockProvider)) : SupabaseChatRepository(client);
 });
 
-/// Cu server, comunitatea din profil (`my_community`); fără, cea din datele de test.
+/// Cu server, comunitățile de pe server (`my_communities`); fără, cele din datele de test.
 final communityDirectoryProvider = Provider<CommunityDirectory>((ref) {
   final client = ref.watch(supabaseClientProvider);
-  return client == null ? TestCommunityDirectory() : SupabaseCommunityDirectory(client);
+  return client == null
+      ? TestCommunityDirectory(CommunityTestData.zone, ref.read(clockProvider))
+      : SupabaseCommunityDirectory(client);
 });
 
 final communitySettingsRepositoryProvider = Provider<CommunitySettingsRepository>(
@@ -139,6 +142,12 @@ class CommunitySettingsController extends Notifier<CommunitySettings> {
   /// „×” pe anunț: nu mai apare pe acest telefon.
   Future<void> dismissAnnouncement(String id) => _set(state.dismissAnnouncement(id));
 
+  /// Comutatorul de pe Comunitate: comunitatea aleasă rămâne deschisă și data viitoare.
+  Future<void> selectArea(String areaId) => _set(state.selectArea(areaId));
+
+  /// A ieșit din comunitatea [name] (cardul de așteptare o pomenește).
+  Future<void> recordLeft(String name, DateTime at) => _set(state.left(name, at));
+
   /// Mesajul dispare imediat pentru utilizator; raportarea se transmite apoi la moderare.
   Future<void> report(ChatItem item, ReportReason reason) async {
     if (item.mine) return;
@@ -152,12 +161,61 @@ final communitySettingsProvider = NotifierProvider<CommunitySettingsController, 
   CommunitySettingsController.new,
 );
 
-/// Comunitatea localității din profil; `null` fără acces (vezi [CommunityDirectory.mine]). Se
-/// reîncarcă după o schimbare a localității sau a categoriei de vârstă.
-final communityZoneProvider = FutureProvider<CommunityZone?>((ref) async {
+/// Comunitățile tale; `null` fără acces (vezi [CommunityDirectory.communities]). Se reîncarcă după o
+/// schimbare a localității sau a categoriei de vârstă și după fiecare intrare sau ieșire.
+final myCommunitiesProvider = FutureProvider<MyCommunities?>((ref) async {
   ref.watch(accountProfileProvider.select((p) => (p.value?.locality.siruta, p.value?.ageGroup)));
-  return ref.watch(communityDirectoryProvider).mine();
+  return ref.watch(communityDirectoryProvider).communities();
 });
+
+/// Comunitatea deschisă pe tab: cea aleasă ultima dată în comutator (sau prima, „Acasă”). Înainte de
+/// prima intrare, zona contului (ecranul „Grupul localității tale”). `null` fără acces sau fără nicio
+/// comunitate (vezi [MyCommunities.communities]).
+///
+/// Starea (încărcare, eroare) e cea a [myCommunitiesProvider], ca o eroare să se vadă și cât timp
+/// Riverpod reîncearcă singur.
+final communityZoneProvider = Provider<AsyncValue<CommunityZone?>>((ref) {
+  final selected = ref.watch(communitySettingsProvider.select((s) => s.selectedArea));
+  final mine = ref.watch(myCommunitiesProvider);
+  if (mine.hasValue) return AsyncData(mine.value?.shown(selected));
+  if (mine case AsyncValue(:final error?, :final stackTrace?)) return AsyncError(error, stackTrace);
+  return const AsyncLoading();
+});
+
+/// „Intră” și „Ieși”: după fiecare (și după un refuz), comunitățile se iau din nou de pe server.
+final communityActionsProvider = Provider<CommunityActions>(CommunityActions.new);
+
+class CommunityActions {
+  CommunityActions(this._ref);
+
+  final Ref _ref;
+
+  CommunityDirectory get _directory => _ref.read(communityDirectoryProvider);
+
+  /// Intră în comunitatea localității [siruta] și o deschide pe tab. Aruncă [CommunityChangeException].
+  Future<void> join(int siruta, {required String areaId}) async {
+    try {
+      await _directory.join(siruta);
+      await _ref.read(communitySettingsProvider.notifier).selectArea(areaId);
+    } finally {
+      _ref
+        ..invalidate(myCommunitiesProvider)
+        ..invalidate(groupRequestProvider);
+    }
+  }
+
+  /// Iese din [community], imediat. Aruncă [CommunityChangeException].
+  Future<void> leave(CommunityMembership community, {required String name}) async {
+    try {
+      await _directory.leave(community.zone.id);
+      await _ref.read(communitySettingsProvider.notifier).recordLeft(name, _ref.read(clockProvider)());
+    } finally {
+      _ref
+        ..invalidate(myCommunitiesProvider)
+        ..invalidate(moderationSummaryProvider);
+    }
+  }
+}
 
 /// Suspendarea activă din Comunitate (atunci zona e `null`). `null` fără suspendare, înainte de
 /// vârstă, sub 16 ani sau fără cont confirmat (cu server).
@@ -216,6 +274,12 @@ final groupRequestProvider = FutureProvider<GroupRequestState?>((ref) async {
   return ref.watch(groupRequestRepositoryProvider).mine();
 });
 
+/// Starea cererii de grup pentru zona localității [siruta] (A doua comunitate, o zonă fără grup).
+final areaGroupRequestProvider = FutureProvider.family<GroupRequestState?, int>((ref, siruta) async {
+  if (!ref.watch(communitySettingsProvider.select((s) => s.age.allowsCommunity))) return null;
+  return ref.watch(groupRequestRepositoryProvider).mine(localitySiruta: siruta);
+});
+
 /// „Cere grupul”, „Retrage cererea” și răspunsul văzut; după fiecare, starea se ia din nou de pe server.
 final groupRequestActionsProvider = Provider<GroupRequestActions>(GroupRequestActions.new);
 
@@ -227,12 +291,14 @@ class GroupRequestActions {
   GroupRequestRepository get _repository => _ref.read(groupRequestRepositoryProvider);
 
   /// Aruncă [GroupRequestException]; după orice refuz, starea se reîncarcă (ex. altcineva a cerut între timp).
-  Future<void> request({required bool wantsModerator}) async {
+  Future<void> request({required bool wantsModerator, int? localitySiruta}) async {
     try {
-      await _repository.request(wantsModerator: wantsModerator);
+      await _repository.request(wantsModerator: wantsModerator, localitySiruta: localitySiruta);
       _ref.read(telemetryProvider).track(TelemetryEvent.groupRequested());
     } finally {
-      _ref.invalidate(groupRequestProvider);
+      _ref
+        ..invalidate(groupRequestProvider)
+        ..invalidate(areaGroupRequestProvider);
     }
   }
 
@@ -240,7 +306,9 @@ class GroupRequestActions {
     try {
       await _repository.withdraw();
     } finally {
-      _ref.invalidate(groupRequestProvider);
+      _ref
+        ..invalidate(groupRequestProvider)
+        ..invalidate(areaGroupRequestProvider);
     }
   }
 
@@ -253,7 +321,7 @@ class GroupRequestActions {
     }
     _ref
       ..invalidate(groupRequestProvider)
-      ..invalidate(communityZoneProvider);
+      ..invalidate(myCommunitiesProvider);
   }
 }
 
@@ -310,7 +378,8 @@ enum CommunityNotice { messages, groupAnswer }
 
 /// Răspunsul la cererea de grup are întâietate față de mesajele noi.
 final communityNoticeProvider = Provider<CommunityNotice?>((ref) {
-  if (ref.watch(groupRequestProvider).value?.unseenAnswer != null) return CommunityNotice.groupAnswer;
+  final requests = ref.watch(groupRequestProvider).value;
+  if (requests?.unseenAnswer != null || requests?.otherAnswer != null) return CommunityNotice.groupAnswer;
   return ref.watch(communityUnreadProvider) ? CommunityNotice.messages : null;
 });
 

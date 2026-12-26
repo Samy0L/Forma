@@ -5783,11 +5783,11 @@ abstract class AppLocalizations {
   /// **'{city} · {district}'**
   String communityZoneName(String city, String district);
 
-  /// No description provided for @communityMembers.
+  /// Lângă numele zonei, în antet; members e communityMemberCount sau communityMembersUnder.
   ///
   /// In ro, this message translates to:
-  /// **'· {count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}'**
-  String communityMembers(int count);
+  /// **'· {members}'**
+  String communityMembers(String members);
 
   /// No description provided for @communityApproximateNote.
   ///
@@ -6430,6 +6430,12 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'{count, plural, one{1 membru} few{{count} membri} other{{count} de membri}}'**
   String communityMemberCount(int count);
+
+  /// Zonele mici: serverul nu trimite numărul exact sub acest prag (10).
+  ///
+  /// In ro, this message translates to:
+  /// **'sub {count} membri'**
+  String communityMembersUnder(int count);
 
   /// No description provided for @communityJoin.
   ///
@@ -11110,6 +11116,342 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Salvat.'**
   String get adminVersionSaved;
+
+  /// No description provided for @communityHomeRole.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acasă'**
+  String get communityHomeRole;
+
+  /// No description provided for @communitySecondRole.
+  ///
+  /// In ro, this message translates to:
+  /// **'Unde studiezi'**
+  String get communitySecondRole;
+
+  /// No description provided for @communitySwitcherLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Comunitățile tale'**
+  String get communitySwitcherLabel;
+
+  /// No description provided for @communityZoneMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'{county} · {members} · zonă aproximativă'**
+  String communityZoneMeta(String county, String members);
+
+  /// No description provided for @communityZoneMetaNoCounty.
+  ///
+  /// In ro, this message translates to:
+  /// **'{members} · zonă aproximativă'**
+  String communityZoneMetaNoCounty(String members);
+
+  /// No description provided for @communityGroupsOf.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grupuri din {name}'**
+  String communityGroupsOf(String name);
+
+  /// No description provided for @communityInfoTwo.
+  ///
+  /// In ro, this message translates to:
+  /// **'Comunitățile tale și detaliile grupului'**
+  String get communityInfoTwo;
+
+  /// No description provided for @communityCountOfTwo.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count} din 2'**
+  String communityCountOfTwo(int count);
+
+  /// No description provided for @communitiesTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Comunitățile tale'**
+  String get communitiesTitle;
+
+  /// No description provided for @communitiesLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți fi în cel mult două localități. Ceilalți membri nu văd în ce altă comunitate mai ești.'**
+  String get communitiesLead;
+
+  /// No description provided for @communitiesBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înapoi la Comunitate'**
+  String get communitiesBack;
+
+  /// No description provided for @communitiesHomeLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acasă · localitatea contului'**
+  String get communitiesHomeLabel;
+
+  /// No description provided for @communitiesSecondLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Unde studiezi sau lucrezi'**
+  String get communitiesSecondLabel;
+
+  /// No description provided for @communitiesGroups.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, =0{fără grup încă} one{1 grup} few{{count} grupuri} other{{count} de grupuri}}'**
+  String communitiesGroups(int count);
+
+  /// No description provided for @communitiesSince.
+  ///
+  /// In ro, this message translates to:
+  /// **'din {date}'**
+  String communitiesSince(String date);
+
+  /// No description provided for @communitiesLeave.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ieși'**
+  String get communitiesLeave;
+
+  /// No description provided for @communitiesLeaveName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ieși din {name}'**
+  String communitiesLeaveName(String name);
+
+  /// No description provided for @communitiesAdd.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adaugă a doua comunitate'**
+  String get communitiesAdd;
+
+  /// No description provided for @communitiesAddLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru orașul în care studiezi sau lucrezi.'**
+  String get communitiesAddLead;
+
+  /// No description provided for @communitiesRejoin.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră din nou în {name}'**
+  String communitiesRejoin(String name);
+
+  /// No description provided for @communitiesRejoinLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Comunitatea localității contului.'**
+  String get communitiesRejoinLead;
+
+  /// No description provided for @communitiesWaitingTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'A doua comunitate, de pe {date}'**
+  String communitiesWaitingTitle(String date);
+
+  /// No description provided for @communitiesWaitingLeft.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ai ieșit din {name} pe {date}. {days, plural, one{Mai e o zi.} few{Mai sunt {days} zile.} other{Mai sunt {days} de zile.}}'**
+  String communitiesWaitingLeft(String name, String date, int days);
+
+  /// No description provided for @communitiesWaitingChanged.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ultima schimbare: {date}. {days, plural, one{Mai e o zi.} few{Mai sunt {days} zile.} other{Mai sunt {days} de zile.}}'**
+  String communitiesWaitingChanged(String date, int days);
+
+  /// No description provided for @communitiesWaitingProgress.
+  ///
+  /// In ro, this message translates to:
+  /// **'Au trecut {percent} la sută din cele 30 de zile'**
+  String communitiesWaitingProgress(int percent);
+
+  /// No description provided for @communitiesHow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cum funcționează'**
+  String get communitiesHow;
+
+  /// No description provided for @communitiesRule1.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ieși oricând dintr-o comunitate, fără nicio așteptare.'**
+  String get communitiesRule1;
+
+  /// No description provided for @communitiesRule2.
+  ///
+  /// In ro, this message translates to:
+  /// **'În primele 7 zile schimbi liber. După aceea, intri într-o comunitate nouă cel mult o dată la 30 de zile.'**
+  String get communitiesRule2;
+
+  /// No description provided for @communitiesRule3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Regula de 30 de zile se aplică și când schimbi localitatea contului.'**
+  String get communitiesRule3;
+
+  /// No description provided for @communitiesRule4.
+  ///
+  /// In ro, this message translates to:
+  /// **'O suspendare se aplică în ambele comunități.'**
+  String get communitiesRule4;
+
+  /// No description provided for @communitiesLeaveTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ieși din {name}?'**
+  String communitiesLeaveTitle(String name);
+
+  /// No description provided for @communitiesLeaveNext.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vei putea intra într-o comunitate nouă de pe {date}.'**
+  String communitiesLeaveNext(String date);
+
+  /// No description provided for @communitiesLeaveFree.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ești în primele 7 zile: poți intra în alta oricând.'**
+  String get communitiesLeaveFree;
+
+  /// No description provided for @communitiesNoneLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu mai ești în nicio comunitate. Poți intra din nou din Comunitățile tale.'**
+  String get communitiesNoneLead;
+
+  /// No description provided for @communityChangeTooSoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți intra într-o comunitate nouă de pe {date}.'**
+  String communityChangeTooSoon(String date);
+
+  /// No description provided for @communityChangeLimit.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ești deja în două comunități. Ieși din una ca să intri în alta.'**
+  String get communityChangeLimit;
+
+  /// No description provided for @communityChangeAlready.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ești deja în comunitatea asta.'**
+  String get communityChangeAlready;
+
+  /// No description provided for @communityChangeNoGroups.
+  ///
+  /// In ro, this message translates to:
+  /// **'Comunitatea nu are încă grupuri. Cere grupul mai întâi.'**
+  String get communityChangeNoGroups;
+
+  /// No description provided for @communityChangeSuspended.
+  ///
+  /// In ro, this message translates to:
+  /// **'Contul tău e suspendat în Comunitate.'**
+  String get communityChangeSuspended;
+
+  /// No description provided for @communityChangeNetwork.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fără internet. Încearcă din nou.'**
+  String get communityChangeNetwork;
+
+  /// No description provided for @communityChangeRejected.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu a mers. Încearcă din nou.'**
+  String get communityChangeRejected;
+
+  /// No description provided for @secondTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'A doua comunitate'**
+  String get secondTitle;
+
+  /// No description provided for @secondLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru orașul în care studiezi sau lucrezi. O alegi din listă; nu folosim locația telefonului.'**
+  String get secondLead;
+
+  /// No description provided for @secondBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înapoi la Comunitățile tale'**
+  String get secondBack;
+
+  /// No description provided for @secondField.
+  ///
+  /// In ro, this message translates to:
+  /// **'Localitatea'**
+  String get secondField;
+
+  /// No description provided for @secondPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'ex. Cluj-Napoca, Iași, Timișoara'**
+  String get secondPlaceholder;
+
+  /// No description provided for @secondResults.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rezultate'**
+  String get secondResults;
+
+  /// No description provided for @secondResultMeta.
+  ///
+  /// In ro, this message translates to:
+  /// **'jud. {county} · {groups} · {members}'**
+  String secondResultMeta(String county, String groups, String members);
+
+  /// No description provided for @secondResultNoGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'jud. {county} · fără grup încă, îl poți cere'**
+  String secondResultNoGroup(String county);
+
+  /// No description provided for @secondNoResults.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am găsit nicio localitate.'**
+  String get secondNoResults;
+
+  /// No description provided for @secondNoticeFree.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ești în primele 7 zile: până pe {date} poți schimba liber. După aceea, o schimbare la 30 de zile.'**
+  String secondNoticeFree(String date);
+
+  /// No description provided for @secondNoticeNormal.
+  ///
+  /// In ro, this message translates to:
+  /// **'După ce intri, următoarea comunitate nouă o poți alege de pe {date}. Poți ieși oricând.'**
+  String secondNoticeNormal(String date);
+
+  /// No description provided for @secondNoticeLocked.
+  ///
+  /// In ro, this message translates to:
+  /// **'Poți intra într-o comunitate nouă de pe {date}. Poți ieși oricând.'**
+  String secondNoticeLocked(String date);
+
+  /// No description provided for @secondJoin.
+  ///
+  /// In ro, this message translates to:
+  /// **'Intră în comunitatea din {name}'**
+  String secondJoin(String name);
+
+  /// No description provided for @secondRequest.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cere un grup pentru {name}'**
+  String secondRequest(String name);
+
+  /// No description provided for @secondRequestBack.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înapoi la A doua comunitate'**
+  String get secondRequestBack;
 }
 
 class _AppLocalizationsDelegate

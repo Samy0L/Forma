@@ -74,28 +74,39 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
   void _scheduleGroupAnswer() => WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_showGroupAnswer()));
 
   /// Răspunsul adminului la cererea de grup, o dată, cât timp tabul e vizibil; după închidere,
-  /// serverul îl ține minte ca văzut (și dispare punctul de pe tab).
+  /// serverul îl ține minte ca văzut (și dispare punctul de pe tab). Întâi cel pentru localitatea
+  /// contului, apoi cel pentru o localitate de pe „A doua comunitate” (serverul le marchează împreună).
   Future<void> _showGroupAnswer() async {
     if (!mounted || _sheetOpen || !TickerMode.valuesOf(context).enabled) return;
-    final answer = ref.read(groupRequestProvider).value?.unseenAnswer;
-    if (answer == null) return;
+    final state = ref.read(groupRequestProvider).value;
+    final own = state?.unseenAnswer;
+    final other = state?.otherAnswer;
+    if (own == null && other == null) return;
     _sheetOpen = true;
     var shown = false;
     try {
-      // Numele zonei (cu sectorul) vine cu zona; dacă ea nu se încarcă, numele localității din profil.
-      CommunityZone? zone;
-      try {
-        zone = await ref.read(communityZoneProvider.future);
-      } on Object {
-        zone = null;
+      if (own != null) {
+        // Numele zonei (cu sectorul) vine cu zona; dacă ea nu se încarcă, numele localității din profil.
+        CommunityZone? zone;
+        try {
+          zone = (await ref.read(myCommunitiesProvider.future))?.home;
+        } on Object {
+          zone = null;
+        }
+        if (!mounted || !TickerMode.valuesOf(context).enabled) return;
+        final area = zone != null
+            ? zoneName(AppLocalizations.of(context), zone)
+            : ref.read(accountProfileProvider).value?.locality.name;
+        if (area != null) {
+          shown = true;
+          await showGroupAnswer(context, area: area, answer: own);
+        }
       }
-      if (!mounted || !TickerMode.valuesOf(context).enabled) return;
-      final area = zone != null
-          ? zoneName(AppLocalizations.of(context), zone)
-          : ref.read(accountProfileProvider).value?.locality.name;
-      if (area == null) return;
-      shown = true;
-      await showGroupAnswer(context, area: area, answer: answer);
+      final otherArea = state?.otherArea;
+      if (other != null && otherArea != null && mounted && TickerMode.valuesOf(context).enabled) {
+        shown = true;
+        await showGroupAnswer(context, area: zoneName(AppLocalizations.of(context), otherArea), answer: other);
+      }
     } finally {
       _sheetOpen = false;
     }
@@ -104,12 +115,15 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(groupRequestProvider.select((state) => state.value?.unseenAnswer), (_, answer) {
-      if (answer != null) _scheduleGroupAnswer();
+    ref.listen(groupRequestProvider.select((state) => (state.value?.unseenAnswer, state.value?.otherAnswer)), (
+      _,
+      answers,
+    ) {
+      if (answers.$1 != null || answers.$2 != null) _scheduleGroupAnswer();
     });
     // După suspendare, zona (până atunci goală) se ia din nou de pe server.
     ref.listen(communitySuspensionProvider.select((state) => state.value != null), (was, suspended) {
-      if (was == true && !suspended) ref.invalidate(communityZoneProvider);
+      if (was == true && !suspended) ref.invalidate(myCommunitiesProvider);
     });
     // Cu server, comunitatea cere un cont confirmat (planul și antrenamentele merg și fără).
     final confirmed = ref.watch(accountUserProvider.select((user) => user.value?.emailConfirmed ?? false));
@@ -188,11 +202,38 @@ class _ChatOrIntro extends ConsumerWidget {
   const _ChatOrIntro();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => _zoneView(
-    context,
-    ref.watch(communityZoneProvider),
-    (zone) => zone.groups.isEmpty ? const CommunityIntroView() : CommunityChatView(zone: zone),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    // A ieșit din toate comunitățile: drumul înapoi e prin Comunitățile tale.
+    final mine = ref.watch(myCommunitiesProvider);
+    if (mine.value case final value? when value.started && value.communities.isEmpty) {
+      return const CommunityNoneView();
+    }
+    return _zoneView(
+      context,
+      ref.watch(communityZoneProvider),
+      (zone) => zone.groups.isEmpty ? const CommunityIntroView() : CommunityChatView(zone: zone),
+    );
+  }
+}
+
+/// Fără nicio comunitate (a ieșit și din „Acasă”): titlul, de ce și „Comunitățile tale”, unde e cardul
+/// punctat „Intră din nou în …” (și „Adaugă a doua comunitate”). Fără design propriu: din componentele
+/// existente (DECIZII-AUTONOM.md, Etapa 14).
+class CommunityNoneView extends StatelessWidget {
+  const CommunityNoneView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ScreenLayout(
+      horizontalPadding: AppSpacing.pageTabs,
+      footer: PrimaryButton(
+        label: l10n.communitiesTitle,
+        onPressed: () => unawaited(context.push(AppRoutes.communityCommunities)),
+      ),
+      children: [ScreenTitle(title: l10n.tabCommunity, lead: l10n.communitiesNoneLead)],
+    );
+  }
 }
 
 /// Ce arată tabul după starea comunității: în timpul unei reîncărcări rămâne zona de dinainte; o
@@ -231,7 +272,7 @@ class CommunityLoadFailedView extends ConsumerWidget {
       footer: PrimaryButton(
         label: l10n.accountRetry,
         onPressed: () => ref
-          ..invalidate(communityZoneProvider)
+          ..invalidate(myCommunitiesProvider)
           ..invalidate(communitySuspensionProvider),
       ),
       children: [ScreenTitle(title: l10n.tabCommunity, lead: l10n.communityLoadFailed)],
@@ -423,7 +464,7 @@ class _CommunityIntro extends ConsumerWidget {
             ListRow(
               leading: const ListRowIcon(AppIcons.mapPin),
               title: zoneName(l10n, zone),
-              subtitle: l10n.communityMemberCount(zone.members),
+              subtitle: memberCount(l10n, zone.members),
             ),
           ],
         ),

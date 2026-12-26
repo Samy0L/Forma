@@ -1,7 +1,8 @@
 {
   "private": true,
-  "description": "Unelte de dezvoltare pentru Forma (nu fac parte din aplicație): Supabase CLI (npx supabase) și Deno, pentru testele funcțiilor (npm run test:functions) și pentru PNG-urile iconiței (npm run icons).",
+  "description": "Unelte de dezvoltare pentru Forma (nu fac parte din aplicație): Supabase CLI (npx supabase) și Deno, pentru testele SQL pe o bază locală resetată (npm run test:db), pentru testele funcțiilor (npm run test:functions) și pentru PNG-urile iconiței (npm run icons).",
   "scripts": {
+    "test:db": "supabase db reset --local && supabase test db",
     "test:functions": "deno test --no-prompt --node-modules-dir=none --allow-read=supabase/functions supabase/functions",
     "lint:functions": "deno lint supabase/functions && deno fmt --check --line-width=120 supabase/functions",
     "icons": "deno run --node-modules-dir=none --no-lock --allow-read --allow-write=design/iconita/png,web,android/app/src/main/res tool/icons/render.ts"

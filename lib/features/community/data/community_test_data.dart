@@ -14,10 +14,14 @@ abstract final class CommunityTestData {
   /// Grupul zonei, din design (acolo era cartierul „Mărăști”; acum zona e orașul).
   static const String designGroupId = 'cluj-general';
 
+  /// Codul localității contului din datele de test (nu e un cod SIRUTA real).
+  static const int homeSiruta = 54984;
+
   /// Comunitatea din design: Cluj-Napoca, cu cele 3 grupuri.
   static const CommunityZone zone = CommunityZone(
     id: 'cluj',
     city: 'Cluj-Napoca',
+    county: 'Cluj',
     members: 128,
     groups: [
       CommunityGroup(id: designGroupId, kind: GroupKind.general),
@@ -25,6 +29,45 @@ abstract final class CommunityTestData {
       CommunityGroup(id: 'cluj-home', kind: GroupKind.home),
     ],
   );
+
+  /// Baia de Criș (ComunitateDoua.dc.html), cu grupuri.
+  static const CommunityZone baiaDeCris = CommunityZone(
+    id: 'baia-de-cris',
+    city: 'Baia de Criș',
+    county: 'Hunedoara',
+    members: 41,
+    groups: [
+      CommunityGroup(id: 'baia-general', kind: GroupKind.general),
+      CommunityGroup(id: 'baia-beginners', kind: GroupKind.beginners),
+      CommunityGroup(id: 'baia-home', kind: GroupKind.home),
+    ],
+  );
+
+  /// Florești (ADouaComunitate.dc.html): fără grup încă.
+  static const CommunityZone floresti = CommunityZone(
+    id: 'floresti',
+    city: 'Florești',
+    county: 'Cluj',
+    members: null,
+    groups: [],
+  );
+
+  /// Apahida: fără grup încă.
+  static const CommunityZone apahida = CommunityZone(
+    id: 'apahida',
+    city: 'Apahida',
+    county: 'Cluj',
+    members: null,
+    groups: [],
+  );
+
+  /// Zonele pe care le găsește căutarea din „A doua comunitate” (codurile nu sunt coduri SIRUTA reale).
+  static const List<TestArea> areas = [
+    TestArea(siruta: 54984, locality: 'Cluj-Napoca', zone: zone),
+    TestArea(siruta: 57706, locality: 'Florești', zone: floresti),
+    TestArea(siruta: 55696, locality: 'Apahida', zone: apahida),
+    TestArea(siruta: 87754, locality: 'Baia de Criș', zone: baiaDeCris),
+  ];
 
   /// Ziua în care se petrece conversația: azi dacă e trecut de 9 dimineața, altfel ieri
   /// (mesajele au ore între 08:12 și 08:31 și nu pot fi în viitor).
@@ -79,4 +122,13 @@ abstract final class CommunityTestData {
     if (groupId == 'cluj-beginners') return [advice, activity];
     return const [];
   }
+}
+
+/// O zonă din datele de test, cu localitatea după care se găsește.
+class TestArea {
+  const TestArea({required this.siruta, required this.locality, required this.zone});
+
+  final int siruta;
+  final String locality;
+  final CommunityZone zone;
 }

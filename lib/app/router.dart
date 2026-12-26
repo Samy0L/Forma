@@ -12,8 +12,11 @@ import '../features/account/presentation/new_password_screen.dart';
 import '../features/account/presentation/pending_confirmation.dart';
 import '../features/account/presentation/sign_in_screen.dart';
 import '../features/account/presentation/sign_up_screen.dart';
+import '../features/community/domain/community.dart';
+import '../features/community/presentation/communities_screens.dart';
 import '../features/community/presentation/community_providers.dart';
 import '../features/community/presentation/community_screen.dart';
+import '../features/community/presentation/group_request_view.dart';
 import '../features/community/presentation/moderation_screen.dart';
 import '../features/exercise/presentation/exercise_screen.dart';
 import '../features/gallery/presentation/component_gallery_screen.dart';
@@ -179,6 +182,15 @@ abstract final class AppRoutes {
   /// „Moderare”, din foaia ⓘ a grupului; doar pentru moderatorii locali.
   static const String communityModeration = '/community/moderation';
 
+  /// „Comunitățile tale”, din foaia ⓘ (ComunitatileTale).
+  static const String communityCommunities = '/community/communities';
+
+  /// „A doua comunitate”: căutarea localității (ADouaComunitate).
+  static const String communitySecond = '/community/second';
+
+  /// Cererea de grup pentru localitatea [siruta] găsită pe A doua comunitate (zona vine ca `extra`).
+  static String communitySecondRequest(int siruta) => '$communitySecond/request?siruta=$siruta';
+
   /// „Șterge contul” din Profil.
   static const String profileDeleteAccount = '/profile/delete-account';
 
@@ -282,6 +294,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: AppRoutes.profileCalendar, builder: (context, state) => const CalendarSettingsScreen()),
       GoRoute(path: AppRoutes.calendarAccess, builder: (context, state) => const CalendarPermissionScreen()),
       GoRoute(path: AppRoutes.communityModeration, builder: (context, state) => const ModerationScreen()),
+      GoRoute(path: AppRoutes.communityCommunities, builder: (context, state) => const CommunitiesScreen()),
+      GoRoute(path: AppRoutes.communitySecond, builder: (context, state) => const SecondCommunityScreen()),
+      GoRoute(
+        path: '${AppRoutes.communitySecond}/request',
+        // Fără zonă (link vechi, repornire): înapoi la căutare.
+        redirect: (context, state) =>
+            state.extra is CommunityZone && int.tryParse(state.uri.queryParameters['siruta'] ?? '') != null
+            ? null
+            : AppRoutes.communitySecond,
+        builder: (context, state) => GroupRequestView(
+          zone: state.extra! as CommunityZone,
+          localitySiruta: int.parse(state.uri.queryParameters['siruta']!),
+        ),
+      ),
       GoRoute(
         path: '${AppRoutes.exercise}/:id',
         // Un exercițiu necunoscut (link vechi) duce la Azi.

@@ -16,21 +16,6 @@ enum FieldProblem {
 }
 
 /// Regulile formularului de cont, aceleași ca pe server (`profiles`, `config.jsonc`).
-/// Cât de des se schimbă localitatea din profil (ca `private.check_profile_change` de pe server):
-/// cel mult o dată la 30 de zile, cu excepția primelor 24 de ore de la crearea contului. Ultima
-/// schimbare din primele 24 de ore pornește totuși cele 30 de zile.
-abstract final class LocalityChangeRule {
-  static const Duration interval = Duration(days: 30);
-  static const Duration freeWindow = Duration(hours: 24);
-
-  /// De când se poate schimba din nou; `null` dacă se poate schimba acum.
-  static DateTime? lockedUntil({required DateTime createdAt, required DateTime? changedAt, required DateTime now}) {
-    if (changedAt == null || now.isBefore(createdAt.add(freeWindow))) return null;
-    final from = changedAt.add(interval);
-    return now.isBefore(from) ? from : null;
-  }
-}
-
 abstract final class AccountRules {
   static const int nameMaxLength = 40;
   static const int passwordMinLength = 8;

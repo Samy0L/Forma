@@ -3,7 +3,7 @@
 -- profilului (categoria de vârstă, localitatea o dată la 30 de zile).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(118);
+select plan(119);
 
 insert into public.legal_documents (kind, version, url) values
   ('terms', 't1', 'https://forma.invalid/t'),
@@ -125,18 +125,22 @@ select is(public.current_age_group('16_17', now() - interval '3 years'), '18_plu
 select is(public.current_age_group('16_17', now() - interval '1 year'), '16_17'::public.age_group,
   'de acum un an, tot 16–17');
 
--- Localitatea: o dată la 30 de zile, oricât în primele 24 de ore ---------------------------------------
+-- Localitatea: aceeași regulă ca intrarea într-o comunitate nouă (Etapa 14; restul în two_communities) ------
 
 select pg_temp.as_user('22222222-2222-2222-2222-222222222222');
 select lives_ok($$update public.profiles set locality_siruta = 57715 where id = '22222222-2222-2222-2222-222222222222'$$,
-  'cont nou: localitatea se schimbă');
+  'în primele 7 zile de la prima intrare: localitatea se schimbă');
 select lives_ok($$update public.profiles set locality_siruta = 54984 where id = '22222222-2222-2222-2222-222222222222'$$,
-  'și încă o dată, în primele 24 de ore');
+  'și încă o dată, tot în perioada liberă');
 
+reset role;
+update public.profiles set community_started_at = now() - interval '30 days'
+where id = '33333333-3333-3333-3333-333333333333';
+set local role authenticated;
 select pg_temp.as_user('33333333-3333-3333-3333-333333333333');
 select lives_ok($$update public.profiles set locality_siruta = 57715 where id = '33333333-3333-3333-3333-333333333333'$$,
-  'cont vechi: prima schimbare merge');
-select is((select locality_changed_at from public.profiles), now(), 'serverul ține data schimbării');
+  'după perioada liberă: prima schimbare merge');
+select is((select community_changed_at from public.profiles), now(), 'serverul ține data schimbării');
 select is(pg_temp.error_detail($$update public.profiles set locality_siruta = 54984
                                  where id = '33333333-3333-3333-3333-333333333333'$$),
   to_char((now() + interval '30 days') at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
@@ -145,7 +149,7 @@ select throws_ok($$update public.profiles set locality_siruta = 54984 where id =
   '23514', 'locality_change_too_soon', 'a doua schimbare în 30 de zile e refuzată');
 
 reset role;
-update public.profiles set locality_changed_at = now() - interval '31 days'
+update public.profiles set community_changed_at = now() - interval '31 days'
 where id = '33333333-3333-3333-3333-333333333333';
 set local role authenticated;
 select pg_temp.as_user('33333333-3333-3333-3333-333333333333');
@@ -177,8 +181,10 @@ select is((select public.my_community() #>> '{area,name}'), 'Cluj-Napoca', 'my_c
 select is((select public.my_community() #>> '{area,county}'), 'Cluj', 'și județul');
 select is((select (public.my_community() #>> '{area,sector}')::boolean), false, 'nu e un sector al Bucureștiului');
 select is((select jsonb_array_length(public.my_community() -> 'groups')), 3, 'cele 3 grupuri');
-select is((select (public.my_community() ->> 'members')::int), (select n from expected_members),
-  'membrii: doar cei cu 16+ din zonă');
+select is((select (public.my_community() ->> 'members')::int), (select case when n >= 10 then n end from expected_members),
+  'membrii: doar cei cu 16+ din zonă (sub 10, fără numărul exact)');
+select is((select (public.my_community() ->> 'members_under')::int), (select case when n < 10 then 10 end from expected_members),
+  'sub 10 membri: doar „sub 10”');
 select pg_temp.as_user('cccccccc-cccc-cccc-cccc-cccccccccccc');
 select is(public.my_community(), null, 'sub 16 ani: fără Comunitate');
 select pg_temp.as_user('eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee');

@@ -56,3 +56,17 @@ List<String> communityRules(AppLocalizations l10n) => [
   l10n.communityRuleHealth,
   l10n.communityRuleReport,
 ];
+
+/// „128 de membri”; null (zonele mici, fără numărul exact de la server): „sub 10 membri”.
+String memberCount(AppLocalizations l10n, int? members) => members == null
+    ? l10n.communityMembersUnder(CommunityZone.fewMembers)
+    : l10n.communityMemberCount(members);
+
+/// „Cluj · 128 membri · zonă aproximativă” (sub comutator, cu două comunități).
+String zoneMeta(AppLocalizations l10n, CommunityZone zone) {
+  final county = zone.county;
+  final members = memberCount(l10n, zone.members);
+  return county == null || county.isEmpty
+      ? l10n.communityZoneMetaNoCounty(members)
+      : l10n.communityZoneMeta(county, members);
+}

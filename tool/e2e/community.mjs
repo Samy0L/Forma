@@ -71,7 +71,7 @@ const D = await user('D', 57715, '18_plus'); // Florești: zonă fără grupuri
 const zone = (await rpc('my_community', {}, A.token)).body;
 check('A: zona Cluj-Napoca, județul Cluj', zone?.area?.name === 'Cluj-Napoca' && zone?.area?.county === 'Cluj', zone?.area);
 check('A: cele 3 grupuri, în ordine', JSON.stringify(zone?.groups?.map((g) => g.kind)) === '["general","beginners","home"]', zone?.groups);
-check('A: cel puțin 2 membri (A și B)', zone?.members >= 2, zone?.members);
+check('A: membrii, sub 10 doar „sub 10” (A și B)', zone?.members === null && zone?.members_under === 10, zone);
 const general = zone.groups[0].id;
 const cz = await rpc('my_community', {}, C.token);
 check('C (sub 16): fără Comunitate', cz.body === null || cz.status >= 400, cz);
@@ -193,19 +193,24 @@ while (sent < 10) {
 const lim = await insert('messages', { group_id: general, kind: 'text', body: 'Încă unul' }, A.token, 'id');
 check('al 11-lea în oră: community_rate_limited, cu ora în detail', lim.status >= 400 && lim.body?.message === 'community_rate_limited' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(lim.body?.details ?? ''), lim);
 
-// Localitatea: liberă în primele 24 de ore, apoi o dată la 30 de zile ---------------------------
+// Localitatea (Etapa 14): liberă în primele 7 zile de la prima intrare, apoi o schimbare la 30 de zile ----
 let p = await req('PATCH', `/rest/v1/profiles?id=eq.${B.id}`, { locality_siruta: 57715 }, B.token);
-check('B (cont de azi) își schimbă localitatea', p.status === 204, p);
+check('B (în primele 7 zile) își schimbă localitatea', p.status === 204, p);
 p = await req('PATCH', `/rest/v1/profiles?id=eq.${B.id}`, { locality_siruta: 54984 }, B.token);
-check('B o schimbă înapoi, tot în primele 24 de ore', p.status === 204, p);
-psql(`update auth.users set created_at = now() - interval '10 days' where id = '${B.id}'`);
-psql(`update public.profiles set created_at = now() - interval '10 days' where id = '${B.id}'`);
+check('B o schimbă înapoi, tot liber', p.status === 204, p);
+psql(`update public.profiles set community_started_at = now() - interval '10 days' where id = '${B.id}'`);
 p = await req('PATCH', `/rest/v1/profiles?id=eq.${B.id}`, { locality_siruta: 57715 }, B.token);
+check('după perioada liberă: prima schimbare trece și pornește cele 30 de zile', p.status === 204, p);
+p = await req('PATCH', `/rest/v1/profiles?id=eq.${B.id}`, { locality_siruta: 54984 }, B.token);
 const until = new Date(p.body?.details ?? '');
 const days = (until - Date.now()) / 86400000;
-check('după 24 de ore: locality_change_too_soon, cu data (≈ 30 de zile)', p.status >= 400 && p.body?.message === 'locality_change_too_soon' && days > 29 && days <= 30, p);
-const bp = (await req('GET', `/rest/v1/profiles?id=eq.${B.id}&select=locality_siruta,locality_changed_at`, undefined, B.token)).body[0];
-check('B rămâne în Cluj-Napoca', bp.locality_siruta === 54984, bp);
+check('a doua: locality_change_too_soon, cu data (≈ 30 de zile)', p.status >= 400 && p.body?.message === 'locality_change_too_soon' && days > 29 && days <= 30, p);
+const bp = (await req('GET', `/rest/v1/profiles?id=eq.${B.id}&select=locality_siruta,community_changed_at`, undefined, B.token)).body[0];
+check('B rămâne în Florești', bp.locality_siruta === 57715, bp);
+const mine = (await rpc('my_communities', {}, B.token)).body;
+check('Comunitățile lui B: doar „Acasă”, mutată în Florești', mine?.communities?.length === 1 && mine.communities[0].home === true && mine.home?.area?.name === 'Florești', mine);
+const join = await rpc('join_community', { locality_siruta: 54984 }, B.token);
+check('intrarea înapoi în Cluj-Napoca: community_change_too_soon, cu data', join.status >= 400 && join.body?.message === 'community_change_too_soon' && !!join.body?.details, join);
 
 // Vârsta: corectura de la „sub 16” o singură dată ------------------------------------------------
 p = await req('PATCH', `/rest/v1/profiles?id=eq.${C.id}`, { age_group: '18_plus' }, C.token);

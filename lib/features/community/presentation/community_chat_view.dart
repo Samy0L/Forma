@@ -121,9 +121,11 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
     final moderationOpen = ref.read(moderationSummaryProvider).value?.open;
     // Data viitoare, numărul e proaspăt (alt moderator poate să fi decis între timp).
     ref.invalidate(moderationSummaryProvider);
+    final mine = ref.read(myCommunitiesProvider).value;
     final action = await showCommunityInfo(
       context,
-      zone: widget.zone,
+      zone: mine?.home ?? widget.zone,
+      communityCount: mine?.communities.length,
       settings: settings,
       canChangeLocality: ref.read(accountsAvailableProvider),
       moderationOpen: moderationOpen,
@@ -131,6 +133,8 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
     if (!mounted) return;
     final controller = ref.read(communitySettingsProvider.notifier);
     switch (action) {
+      case CommunityInfoAction.communities:
+        await context.push(AppRoutes.communityCommunities);
       case CommunityInfoAction.changeLocality:
         await changeProfileLocality(context, ref);
       case CommunityInfoAction.rules:
@@ -185,7 +189,12 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
                   else ...[
                     Padding(
                       padding: const EdgeInsets.fromLTRB(AppSpacing.pageTabs, AppSpacing.s8, AppSpacing.pageTabs, 0),
-                      child: _Header(zone: widget.zone, onInfo: () => unawaited(_info())),
+                      child: _Header(
+                        zone: widget.zone,
+                        communities: ref.watch(myCommunitiesProvider).value?.communities ?? const [],
+                        onSelect: (id) => unawaited(ref.read(communitySettingsProvider.notifier).selectArea(id)),
+                        onInfo: () => unawaited(_info()),
+                      ),
                     ),
                     const SizedBox(height: AppSpacing.s12 - _pillsExtra),
                   ],
@@ -293,17 +302,22 @@ class _CommunityChatViewState extends ConsumerState<CommunityChatView> {
 /// ca zona să nu fie tăiată de marginile listei; spațiile de deasupra și de dedesubt scad cu tot atât.
 const double _pillsExtra = (AppSizes.touchZone - AppSizes.chipMedium) / 2;
 
-/// „COMUNITATE” + ⓘ; „Cluj-Napoca · 128 membri”; „Grupul localității din profilul tău.”.
+/// „COMUNITATE” + ⓘ; „Cluj-Napoca · 128 membri”; „Grupul localității din profilul tău.”. Cu două
+/// comunități (ComunitateDoua.dc.html): comutatorul („Acasă” / „Unde studiezi”) și, sub el, județul,
+/// membrii și „zonă aproximativă”.
 class _Header extends StatelessWidget {
-  const _Header({required this.zone, required this.onInfo});
+  const _Header({required this.zone, required this.communities, required this.onSelect, required this.onInfo});
 
   final CommunityZone zone;
+  final List<CommunityMembership> communities;
+  final ValueChanged<String> onSelect;
   final VoidCallback onInfo;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
+    final two = communities.length > 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -319,9 +333,40 @@ class _Header extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.s12),
-            AppIconButton(icon: AppIcons.info, semanticLabel: l10n.communityInfo, onPressed: onInfo),
+            AppIconButton(
+              icon: AppIcons.info,
+              semanticLabel: two ? l10n.communityInfoTwo : l10n.communityInfo,
+              onPressed: onInfo,
+            ),
           ],
         ),
+        if (two) ...[
+          const SizedBox(height: AppSpacing.s12),
+          CommunitySwitcher(communities: communities, selected: zone.id, onSelected: onSelect),
+          const SizedBox(height: AppSpacing.s8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 1),
+                child: AppIcon(AppIcons.mapPin, size: 14, color: p.text2),
+              ),
+              const SizedBox(width: AppSpacing.s6),
+              Expanded(
+                child: Text(
+                  zoneMeta(l10n, zone),
+                  style: AppTypography.interNormal(size: 13).withColor(p.text2),
+                ),
+              ),
+            ],
+          ),
+        ] else
+          ..._singleZone(context, l10n, p),
+      ],
+    );
+  }
+
+  List<Widget> _singleZone(BuildContext context, AppLocalizations l10n, AppPalette p) => [
         const SizedBox(height: AppSpacing.s8),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -339,7 +384,7 @@ class _Header extends StatelessWidget {
                       text: zoneName(l10n, zone),
                       style: AppTypography.inter(size: 14, weight: 600).withColor(p.text),
                     ),
-                    TextSpan(text: '  ${l10n.communityMembers(zone.members)}'),
+                    TextSpan(text: '  ${l10n.communityMembers(memberCount(l10n, zone.members))}'),
                   ],
                 ),
                 style: AppTypography.inter(size: 14).withColor(p.text2),
@@ -352,7 +397,100 @@ class _Header extends StatelessWidget {
           padding: const EdgeInsets.only(left: 24),
           child: Text(l10n.communityApproximateNote, style: AppTypography.micro.withColor(p.text2)),
         ),
-      ],
+      ];
+}
+
+/// Comutatorul dintre cele două comunități (`role="tablist"`): fundal `track`, rază 16, padding 4; fila
+/// aleasă albă, cu umbra segmentului; eticheta („ACASĂ” / „UNDE STUDIEZI”) și numele.
+class CommunitySwitcher extends StatelessWidget {
+  const CommunitySwitcher({super.key, required this.communities, required this.selected, required this.onSelected});
+
+  final List<CommunityMembership> communities;
+  final String selected;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    return Semantics(
+      container: true,
+      label: l10n.communitySwitcherLabel,
+      child: Container(
+        padding: const EdgeInsets.all(AppSpacing.s4),
+        decoration: BoxDecoration(color: p.track, borderRadius: AppRadii.circular(AppRadii.card)),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < communities.length; i++) ...[
+                if (i > 0) const SizedBox(width: AppSpacing.s4),
+                Expanded(
+                  child: _SwitcherTab(
+                    community: communities[i],
+                    selected: communities[i].zone.id == selected,
+                    onSelected: onSelected,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SwitcherTab extends StatelessWidget {
+  const _SwitcherTab({required this.community, required this.selected, required this.onSelected});
+
+  final CommunityMembership community;
+  final bool selected;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = context.palette;
+    final role = community.home ? l10n.communityHomeRole : l10n.communitySecondRole;
+    final name = zoneName(l10n, community.zone);
+    return Pressable(
+      onTap: selected ? null : () => onSelected(community.zone.id),
+      dimWhenDisabled: false,
+      selected: selected,
+      semanticLabel: '$role, $name',
+      excludeChildSemantics: true,
+      touchZone: const Size(0, AppSizes.touchZone),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 52),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s10, vertical: AppSpacing.s6),
+        decoration: BoxDecoration(
+          color: selected ? p.segmentActive : AppColors.transparent,
+          borderRadius: AppRadii.circular(AppRadii.control),
+          boxShadow: selected && !p.isDark
+              ? const [BoxShadow(color: AppColors.segmentShadow, offset: Offset(0, 1), blurRadius: 2)]
+              : null,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              role.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.interNormal(size: 11, weight: 700, letterSpacingEm: 0.05).withColor(p.text2),
+            ),
+            const SizedBox(height: 1),
+            Text(
+              name,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppTypography.inter(size: 15, weight: 600, lineHeight: 19).withColor(p.text),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -370,7 +508,7 @@ class _GroupPills extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final groups = zone.groups;
     return Semantics(
-      label: l10n.communityGroupsLabel,
+      label: l10n.communityGroupsOf(zoneName(l10n, zone)),
       container: true,
       child: SizedBox(
         height: AppSizes.touchZone,

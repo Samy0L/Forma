@@ -19,9 +19,14 @@ import 'community_providers.dart';
 /// Zona din profil n-are grupuri: `CerereGrup` (se poate cere), „În curs de aprobare” (altcineva a
 /// cerut deja) sau `CerereTrimisa` (cererea mea așteaptă răspunsul).
 class GroupRequestView extends ConsumerStatefulWidget {
-  const GroupRequestView({super.key, required this.zone});
+  const GroupRequestView({super.key, required this.zone, this.localitySiruta});
 
   final CommunityZone zone;
+
+  /// Cererea pentru o localitate găsită pe „A doua comunitate” (nu cea a contului): fără bifa de
+  /// moderator (moderatorii locali sunt doar ai comunității „Acasă”) și fără schimbarea localității,
+  /// cu „Înapoi” și pastila zonei. Cererea nu consumă schimbarea; intrarea, după aprobare, da.
+  final int? localitySiruta;
 
   @override
   ConsumerState<GroupRequestView> createState() => _GroupRequestViewState();
@@ -33,30 +38,43 @@ class _GroupRequestViewState extends ConsumerState<GroupRequestView> {
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(groupRequestProvider);
+    final siruta = widget.localitySiruta;
+    final state = siruta == null ? ref.watch(groupRequestProvider) : ref.watch(areaGroupRequestProvider(siruta));
     if (state.hasValue) {
       final value = state.value;
-      if (value == null) return const GroupRequestLoadFailed();
-      if (value.hasGroups && !_zoneRefreshed) {
+      if (value == null) return GroupRequestLoadFailed(localitySiruta: siruta);
+      if (siruta == null && value.hasGroups && !_zoneRefreshed) {
         _zoneRefreshed = true;
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) ref.invalidate(communityZoneProvider);
+          if (mounted) ref.invalidate(myCommunitiesProvider);
         });
       }
       return switch (value.step) {
-        GroupRequestStep.canRequest => _RequestScreen(zone: widget.zone, state: value, canRequest: true),
-        GroupRequestStep.someoneElse => _RequestScreen(zone: widget.zone, state: value, canRequest: false),
-        GroupRequestStep.mine => _SentScreen(zone: widget.zone, request: value.mine!),
+        GroupRequestStep.canRequest => _RequestScreen(
+          zone: widget.zone,
+          state: value,
+          canRequest: true,
+          localitySiruta: siruta,
+        ),
+        GroupRequestStep.someoneElse => _RequestScreen(
+          zone: widget.zone,
+          state: value,
+          canRequest: false,
+          localitySiruta: siruta,
+        ),
+        GroupRequestStep.mine => _SentScreen(zone: widget.zone, request: value.mine!, localitySiruta: siruta),
       };
     }
-    if (state.hasError) return const GroupRequestLoadFailed();
+    if (state.hasError) return GroupRequestLoadFailed(localitySiruta: siruta);
     return ColoredBox(color: context.palette.background);
   }
 }
 
 /// Starea cererii nu s-a putut afla: mesajul și „Încearcă din nou”.
 class GroupRequestLoadFailed extends ConsumerWidget {
-  const GroupRequestLoadFailed({super.key});
+  const GroupRequestLoadFailed({super.key, this.localitySiruta});
+
+  final int? localitySiruta;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -67,24 +85,63 @@ class GroupRequestLoadFailed extends ConsumerWidget {
         label: l10n.accountRetry,
         onPressed: () => ref
           ..invalidate(groupRequestProvider)
-          ..invalidate(communityZoneProvider),
+          ..invalidate(areaGroupRequestProvider)
+          ..invalidate(myCommunitiesProvider),
       ),
-      children: [ScreenTitle(title: l10n.tabCommunity, lead: l10n.communityLoadFailed)],
+      children: [
+        if (localitySiruta != null) ...[
+          Align(alignment: Alignment.centerLeft, child: AppBackButton(semanticLabel: l10n.secondRequestBack)),
+          const SizedBox(height: AppSpacing.s18),
+        ],
+        ScreenTitle(title: l10n.tabCommunity, lead: l10n.communityLoadFailed),
+      ],
     );
   }
 }
 
-/// Titlul „COMUNITATE” (36, ca în design) și, opțional, pastila cu localitatea din profil.
+/// Titlul „COMUNITATE” (36, ca în design) și, opțional, pastila cu localitatea din profil. Pentru o
+/// localitate de pe „A doua comunitate” ([secondArea]): „Înapoi” deasupra și pastila cu zona ei.
 class _Header extends ConsumerWidget {
-  const _Header({this.showLocality = false});
+  const _Header({this.showLocality = false, this.secondArea});
 
   final bool showLocality;
+  final CommunityZone? secondArea;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final p = context.palette;
+    final second = secondArea;
+    if (second != null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(alignment: Alignment.centerLeft, child: AppBackButton(semanticLabel: l10n.secondRequestBack)),
+          const SizedBox(height: AppSpacing.s18),
+          _title(
+            context,
+            l10n,
+            showLocality ? AppPill(icon: AppIcons.mapPin, label: _secondLabel(l10n, second)) : null,
+          ),
+        ],
+      );
+    }
     final locality = showLocality ? ref.watch(accountProfileProvider).value?.locality : null;
+    return _title(
+      context,
+      l10n,
+      locality == null
+          ? null
+          : AppPill(icon: AppIcons.mapPin, label: l10n.groupRequestLocality(locality.name, locality.countyName)),
+    );
+  }
+
+  String _secondLabel(AppLocalizations l10n, CommunityZone zone) => switch (zone.county) {
+    final county? when county.isNotEmpty => l10n.groupRequestLocality(zoneName(l10n, zone), county),
+    _ => zoneName(l10n, zone),
+  };
+
+  Widget _title(BuildContext context, AppLocalizations l10n, Widget? pill) {
+    final p = context.palette;
     return Wrap(
       alignment: WrapAlignment.spaceBetween,
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -95,17 +152,17 @@ class _Header extends ConsumerWidget {
           header: true,
           child: Text(l10n.tabCommunity.toUpperCase(), style: AppTypography.displayTab.withColor(p.text)),
         ),
-        if (locality != null)
-          AppPill(icon: AppIcons.mapPin, label: l10n.groupRequestLocality(locality.name, locality.countyName)),
+        ?pill,
       ],
     );
   }
 }
 
 class _RequestScreen extends ConsumerStatefulWidget {
-  const _RequestScreen({required this.zone, required this.state, required this.canRequest});
+  const _RequestScreen({required this.zone, required this.state, required this.canRequest, this.localitySiruta});
 
   final CommunityZone zone;
+  final int? localitySiruta;
   final GroupRequestState state;
 
   /// `false`: altcineva a cerut deja grupul („În curs de aprobare”, fără bifă și fără buton).
@@ -129,7 +186,10 @@ class _RequestScreenState extends ConsumerState<_RequestScreen> {
     });
     try {
       final adult = ref.read(communitySettingsProvider).age == AgeAnswer.atLeast18;
-      await ref.read(groupRequestActionsProvider).request(wantsModerator: _moderator && adult);
+      final siruta = widget.localitySiruta;
+      await ref
+          .read(groupRequestActionsProvider)
+          .request(wantsModerator: siruta == null && _moderator && adult, localitySiruta: siruta);
     } on GroupRequestException catch (e) {
       if (mounted) setState(() => _failure = groupRequestFailureText(l10n, e, locale));
     } finally {
@@ -145,8 +205,9 @@ class _RequestScreenState extends ConsumerState<_RequestScreen> {
     final failure = _failure;
     // Localitatea se schimbă doar în profilul de pe server (în locul legăturii spre cel mai apropiat
     // grup din design, care cere reguli noi de acces: întrebare în DECIZII-AUTONOM.md).
-    final canChange = ref.watch(accountsAvailableProvider);
-    final adult = ref.watch(communitySettingsProvider.select((s) => s.age == AgeAnswer.atLeast18));
+    final second = widget.localitySiruta != null;
+    final canChange = !second && ref.watch(accountsAvailableProvider);
+    final adult = !second && ref.watch(communitySettingsProvider.select((s) => s.age == AgeAnswer.atLeast18));
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
       footer: widget.canRequest || canChange
@@ -173,7 +234,7 @@ class _RequestScreenState extends ConsumerState<_RequestScreen> {
             )
           : null,
       children: [
-        const _Header(showLocality: true),
+        _Header(showLocality: true, secondArea: second ? widget.zone : null),
         const SizedBox(height: AppSpacing.s18),
         if (rejection != null) ...[
           GroupAnswerCard(
@@ -321,9 +382,10 @@ class _ModeratorCard extends StatelessWidget {
 
 /// `CerereTrimisa`: pașii cererii, „Retrage cererea” și cum arată cele două răspunsuri.
 class _SentScreen extends ConsumerStatefulWidget {
-  const _SentScreen({required this.zone, required this.request});
+  const _SentScreen({required this.zone, required this.request, this.localitySiruta});
 
   final CommunityZone zone;
+  final int? localitySiruta;
   final GroupRequest request;
 
   @override
@@ -362,7 +424,7 @@ class _SentScreenState extends ConsumerState<_SentScreen> {
     return ScreenLayout(
       horizontalPadding: AppSpacing.pageTabs,
       children: [
-        const _Header(),
+        _Header(secondArea: widget.localitySiruta == null ? null : widget.zone),
         const SizedBox(height: AppSpacing.s18),
         Container(
           padding: const EdgeInsets.fromLTRB(AppSpacing.s18, AppSpacing.s18, AppSpacing.s18, AppSpacing.s8),
