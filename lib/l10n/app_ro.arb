@@ -1593,6 +1593,16 @@
     }
   },
   "workoutHintFirst": "Prima dată: învață mișcarea, fără grabă.",
+  "workoutWarmupSet": "Serie de încălzire",
+  "workoutHintWarmupSet": "Serie ușoară, înainte de {work}. Nu se numără la serii și recorduri.",
+  "@workoutHintWarmupSet": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).",
+    "placeholders": {
+      "work": {
+        "type": "String"
+      }
+    }
+  },
   "workoutHintTest": "Fă câte repetări poți cu formă corectă și oprește-te cu 1–2 repetări înainte să nu mai poți.",
   "workoutHintFromTest": "Din setul de test: azi lucrezi cu {target}.",
   "@workoutHintFromTest": {

@@ -57,6 +57,11 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - în Profil › Acordurile tale, nota „Textul s-a schimbat. Activează din nou dacă ești de acord.” sub rândul oprit (12/16, `text2`) și în cardul închis al datelor de sănătate (12/16, `onDark`); în Profil, „Datele de antrenament” arată „Oprite: textul acordului s-a schimbat”.
   Hotărârile (24.12.2026): la toate acordurile de prelucrare (sănătate, statistici, noutăți, recunoaștere), un „da” e valabil doar pentru versiunea textului. Pentru Termeni și Politică rămâne întrebarea din LANSARE.md §3.
 - [ ] **Tu: verificarea de design pentru „Altă variantă” la încălzire** (28.12.2026, fără ecran în `design/`): pastila de sub titlul încălzirii din Ghidat și foaia cu variantele de cardio, compuse din componentele de la Înlocuire, plus „Cum se face” și greșeala frecventă pentru varianta aleasă.
+- [ ] **Tu: verificarea de design pentru seria de încălzire** (28.12.2026, fără ecran în `design/`), în Ghidat, la primul exercițiu cu greutate:
+  - deasupra stepperelor, „SERIE DE ÎNCĂLZIRE” în locul lui „SERIA 1 DIN 3”, cu greutatea ușoară și 8 repetări;
+  - sub ele, sfatul „Serie ușoară, înainte de 10 × 20 kg. Nu se numără la serii și recorduri.”;
+  - în lista seriilor, un rând în plus, primul, bifat după ce e făcută;
+  - „Sari peste” (butonul cu contur din încălzire), deasupra butonului „Am terminat seria”.
 - [ ] **Capturile pentru magazine cu „Planul tău”** (ro_3, en_3): arată „bicicletă + mobilitate” la o sală fără bicicletă. De refăcut după unirea ramurii `corectii-incalzire`.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
 - [ ] **Tu: verificarea iconițelor noi** (pasul 7F): rackul, scripetele de perete, banca romană 45°, atașamentul pentru picioare, roata pentru abdomen și benzile elastice sunt desenate în `AppIcons`, pe grila aparatelor (viewBox 32, linie 1,8). Toate, lângă cele 7 existente, la 64 și 24 px, pe fond deschis și închis: `design/png/iconite-noi.png`.

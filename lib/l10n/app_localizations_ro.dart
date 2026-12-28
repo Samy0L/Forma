@@ -3058,6 +3058,14 @@ class AppLocalizationsRo extends AppLocalizations {
   String get workoutHintFirst => 'Prima dată: învață mișcarea, fără grabă.';
 
   @override
+  String get workoutWarmupSet => 'Serie de încălzire';
+
+  @override
+  String workoutHintWarmupSet(String work) {
+    return 'Serie ușoară, înainte de $work. Nu se numără la serii și recorduri.';
+  }
+
+  @override
   String get workoutHintTest =>
       'Fă câte repetări poți cu formă corectă și oprește-te cu 1–2 repetări înainte să nu mai poți.';
 

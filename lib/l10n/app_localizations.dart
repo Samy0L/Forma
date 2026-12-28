@@ -5159,6 +5159,18 @@ abstract class AppLocalizations {
   /// **'Prima dată: învață mișcarea, fără grabă.'**
   String get workoutHintFirst;
 
+  /// No description provided for @workoutWarmupSet.
+  ///
+  /// In ro, this message translates to:
+  /// **'Serie de încălzire'**
+  String get workoutWarmupSet;
+
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Serie ușoară, înainte de {work}. Nu se numără la serii și recorduri.'**
+  String workoutHintWarmupSet(String work);
+
   /// No description provided for @workoutHintTest.
   ///
   /// In ro, this message translates to:

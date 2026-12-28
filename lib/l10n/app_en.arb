@@ -844,6 +844,8 @@
   "workoutHintIncrease": "Last time: {last}. Today we go up to {target}.",
   "workoutHintKeep": "Last time: {last}. Today we stay at {target}.",
   "workoutHintFirst": "First time: learn the movement, no rush.",
+  "workoutWarmupSet": "Warm-up set",
+  "workoutHintWarmupSet": "A light set before {work}. It doesn't count toward sets or records.",
   "workoutHintTest": "Do as many reps as you can with good form and stop 1–2 reps before you can't do another.",
   "workoutHintFromTest": "From your test set: today you work with {target}.",
   "workoutRest": "Rest",

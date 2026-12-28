@@ -3048,6 +3048,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workoutHintFirst => 'First time: learn the movement, no rush.';
 
   @override
+  String get workoutWarmupSet => 'Warm-up set';
+
+  @override
+  String workoutHintWarmupSet(String work) {
+    return 'A light set before $work. It doesn\'t count toward sets or records.';
+  }
+
+  @override
   String get workoutHintTest =>
       'Do as many reps as you can with good form and stop 1–2 reps before you can\'t do another.';
 
