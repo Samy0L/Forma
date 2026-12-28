@@ -109,6 +109,17 @@ void main() {
       textScale: scale,
       savedPlan: designSavedPlan(),
     ),
+    'Ghidat, altă variantă de încălzire': (t, size, locale, scale) async {
+      await pumpForma(
+        t,
+        route: '/workout?day=friday',
+        size: size,
+        locale: locale,
+        textScale: scale,
+        savedPlan: designSavedPlan(),
+      );
+      await tapVisible(t, find.text(lookupAppLocalizations(locale).extraOtherVariant));
+    },
     'Ghidat, seria': (t, size, locale, scale) async {
       await pumpForma(
         t,

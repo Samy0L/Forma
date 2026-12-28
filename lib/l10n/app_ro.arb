@@ -1622,6 +1622,47 @@
   "@warmupEasyMarch": {
     "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
   },
+  "warmupSheetSubtitle": "Cardio-ul din încălzire, cu echipamentul din profilul {profile} sau fără aparat.",
+  "@warmupSheetSubtitle": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "warmupChoose": "Alege varianta",
+  "warmupBikeName": "Bicicletă",
+  "warmupBikeStep1": "Reglează șaua cât genunchiul să rămână ușor îndoit când pedala e jos.",
+  "@warmupBikeStep1": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupBikeStep2": "Pedalează lin, cu rezistență mică.",
+  "warmupBikeStep3": "Păstrează un ritm la care poți vorbi.",
+  "warmupBikeMistake": "pornești cu rezistență mare. Începe ușor, ca să te încălzești treptat.",
+  "warmupHighKneesName": "Mers pe loc cu genunchii sus",
+  "warmupHighKneesStep1": "Stai drept, cu tălpile la lățimea șoldurilor.",
+  "@warmupHighKneesStep1": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupHighKneesStep2": "Ridică pe rând câte un genunchi, cel mult până la nivelul șoldului.",
+  "warmupHighKneesStep3": "Pune talpa jos ușor și mișcă brațele ca la mers.",
+  "warmupHighKneesMistake": "te lași pe spate ca să ridici genunchiul mai sus. Stai drept și ridică-l doar cât poți.",
+  "warmupSideStepsName": "Pași laterali cu brațele sus",
+  "warmupSideStepsStep1": "Stai drept, cu genunchii ușor îndoiți.",
+  "@warmupSideStepsStep1": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupSideStepsStep2": "Fă un pas lateral și apropie celălalt picior, apoi întoarce-te în partea cealaltă.",
+  "warmupSideStepsStep3": "La fiecare pas ridică brațele lateral, apoi în sus, și coboară-le.",
+  "warmupSideStepsMistake": "ridici umerii spre urechi. Ține-i jos și ridică brațele doar cât e comod.",
+  "warmupEasyMarchName": "Mers pe loc",
+  "warmupEasyMarchStep1": "Stai drept, cu brațele pe lângă corp.",
+  "@warmupEasyMarchStep1": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupEasyMarchStep2": "Mergi pe loc cu pași mici, ridicând puțin tălpile.",
+  "warmupEasyMarchStep3": "Păstrează un ritm la care poți vorbi.",
+  "warmupEasyMarchMistake": "calci apăsat. Pune talpa jos ușor.",
   "warmupShoulders": "Rotiri de umeri și brațe, câte 10 în fiecare sens.",
   "warmupSquats": "10 genuflexiuni ușoare, fără greutate.",
   "warmupHips": "10 rotiri ale șoldurilor, lent și controlat.",

@@ -1,4 +1,5 @@
 import '../../../l10n/app_localizations.dart';
+import '../../exercise/presentation/exercise_l10n.dart';
 import '../../plan/domain/warmup.dart';
 import '../domain/workout_hint.dart';
 
@@ -34,6 +35,34 @@ List<String> warmupSteps(AppLocalizations l, WarmupCardio cardio) => [
   l.warmupHips,
   l.warmupSquats,
 ];
+
+/// Numele din „Altă variantă”.
+String warmupName(AppLocalizations l, WarmupCardio cardio) => switch (cardio) {
+  WarmupCardio.exerciseBike => l.warmupBikeName,
+  WarmupCardio.highKneesMarch => l.warmupHighKneesName,
+  WarmupCardio.sideSteps => l.warmupSideStepsName,
+  WarmupCardio.easyMarch => l.warmupEasyMarchName,
+};
+
+/// Ghidul variantei (ro/en, de verificat de un antrenor: LANSARE.md).
+ExerciseGuide warmupGuide(AppLocalizations l, WarmupCardio cardio) => switch (cardio) {
+  WarmupCardio.exerciseBike => ExerciseGuide(
+    steps: [l.warmupBikeStep1, l.warmupBikeStep2, l.warmupBikeStep3],
+    mistake: l.warmupBikeMistake,
+  ),
+  WarmupCardio.highKneesMarch => ExerciseGuide(
+    steps: [l.warmupHighKneesStep1, l.warmupHighKneesStep2, l.warmupHighKneesStep3],
+    mistake: l.warmupHighKneesMistake,
+  ),
+  WarmupCardio.sideSteps => ExerciseGuide(
+    steps: [l.warmupSideStepsStep1, l.warmupSideStepsStep2, l.warmupSideStepsStep3],
+    mistake: l.warmupSideStepsMistake,
+  ),
+  WarmupCardio.easyMarch => ExerciseGuide(
+    steps: [l.warmupEasyMarchStep1, l.warmupEasyMarchStep2, l.warmupEasyMarchStep3],
+    mistake: l.warmupEasyMarchMistake,
+  ),
+};
 
 /// „12:48”, „01:30”; peste o oră „1:02:05”.
 String clockText(Duration d) {

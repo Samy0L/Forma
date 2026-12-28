@@ -3101,6 +3101,84 @@ class AppLocalizationsRo extends AppLocalizations {
   String get warmupEasyMarch => '3 minute de mers pe loc, într-un ritm ușor.';
 
   @override
+  String warmupSheetSubtitle(String profile) {
+    return 'Cardio-ul din încălzire, cu echipamentul din profilul $profile sau fără aparat.';
+  }
+
+  @override
+  String get warmupChoose => 'Alege varianta';
+
+  @override
+  String get warmupBikeName => 'Bicicletă';
+
+  @override
+  String get warmupBikeStep1 =>
+      'Reglează șaua cât genunchiul să rămână ușor îndoit când pedala e jos.';
+
+  @override
+  String get warmupBikeStep2 => 'Pedalează lin, cu rezistență mică.';
+
+  @override
+  String get warmupBikeStep3 => 'Păstrează un ritm la care poți vorbi.';
+
+  @override
+  String get warmupBikeMistake =>
+      'pornești cu rezistență mare. Începe ușor, ca să te încălzești treptat.';
+
+  @override
+  String get warmupHighKneesName => 'Mers pe loc cu genunchii sus';
+
+  @override
+  String get warmupHighKneesStep1 =>
+      'Stai drept, cu tălpile la lățimea șoldurilor.';
+
+  @override
+  String get warmupHighKneesStep2 =>
+      'Ridică pe rând câte un genunchi, cel mult până la nivelul șoldului.';
+
+  @override
+  String get warmupHighKneesStep3 =>
+      'Pune talpa jos ușor și mișcă brațele ca la mers.';
+
+  @override
+  String get warmupHighKneesMistake =>
+      'te lași pe spate ca să ridici genunchiul mai sus. Stai drept și ridică-l doar cât poți.';
+
+  @override
+  String get warmupSideStepsName => 'Pași laterali cu brațele sus';
+
+  @override
+  String get warmupSideStepsStep1 => 'Stai drept, cu genunchii ușor îndoiți.';
+
+  @override
+  String get warmupSideStepsStep2 =>
+      'Fă un pas lateral și apropie celălalt picior, apoi întoarce-te în partea cealaltă.';
+
+  @override
+  String get warmupSideStepsStep3 =>
+      'La fiecare pas ridică brațele lateral, apoi în sus, și coboară-le.';
+
+  @override
+  String get warmupSideStepsMistake =>
+      'ridici umerii spre urechi. Ține-i jos și ridică brațele doar cât e comod.';
+
+  @override
+  String get warmupEasyMarchName => 'Mers pe loc';
+
+  @override
+  String get warmupEasyMarchStep1 => 'Stai drept, cu brațele pe lângă corp.';
+
+  @override
+  String get warmupEasyMarchStep2 =>
+      'Mergi pe loc cu pași mici, ridicând puțin tălpile.';
+
+  @override
+  String get warmupEasyMarchStep3 => 'Păstrează un ritm la care poți vorbi.';
+
+  @override
+  String get warmupEasyMarchMistake => 'calci apăsat. Pune talpa jos ușor.';
+
+  @override
   String get warmupShoulders =>
       'Rotiri de umeri și brațe, câte 10 în fiecare sens.';
 

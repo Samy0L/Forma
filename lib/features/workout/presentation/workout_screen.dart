@@ -35,6 +35,7 @@ import '../domain/workout_log.dart';
 import 'extra_workout_providers.dart';
 import 'workout_history_controller.dart';
 import 'replacement_sheet.dart';
+import 'warmup_sheet.dart';
 import 'workout_l10n.dart';
 
 /// Antrenamentul ghidat (Ghidat.dc.html), pe temă închisă: încălzirea, apoi seriile fiecărui
@@ -324,6 +325,14 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     }
   }
 
+  /// „Altă variantă” la cardio-ul din încălzire: doar pentru acum (nu se salvează).
+  Future<void> _chooseWarmup() async {
+    final saved = ref.read(savedPlanProvider);
+    if (saved == null) return;
+    final choice = await showWarmupSheet(context, current: _warmup, input: saved.input);
+    if (choice != null && mounted) setState(() => _warmup = choice);
+  }
+
   ExerciseTarget _targetFor(GuidedWorkout w) {
     final id = w.exerciseLog.exercise;
     return _targets[id] ??= Progression.target(
@@ -419,7 +428,13 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                   header: true,
                   child: Text(l10n.workoutWarmupTitle.toUpperCase(), style: AppTypography.displayWorkout.withColor(p.text)),
                 ),
-                const SizedBox(height: AppSpacing.s20),
+                // Ca la exerciții: cei 6 px în plus ai zonei pastilei intră în margini.
+                const SizedBox(height: AppSpacing.s2),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: _PillButton(label: l10n.extraOtherVariant, icon: AppIcons.swap, onTap: _chooseWarmup),
+                ),
+                const SizedBox(height: AppSpacing.s14),
                 AppCard(
                   radius: AppRadii.cardLarge,
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s14),

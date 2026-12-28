@@ -3092,6 +3092,83 @@ class AppLocalizationsEn extends AppLocalizations {
       '3 minutes of marching in place, at an easy pace.';
 
   @override
+  String warmupSheetSubtitle(String profile) {
+    return 'Warm-up cardio, with equipment from your $profile profile or without any.';
+  }
+
+  @override
+  String get warmupChoose => 'Use this option';
+
+  @override
+  String get warmupBikeName => 'Exercise bike';
+
+  @override
+  String get warmupBikeStep1 =>
+      'Set the saddle so your knee stays slightly bent when the pedal is down.';
+
+  @override
+  String get warmupBikeStep2 => 'Pedal smoothly, with low resistance.';
+
+  @override
+  String get warmupBikeStep3 => 'Keep a pace at which you can talk.';
+
+  @override
+  String get warmupBikeMistake =>
+      'you start with high resistance. Begin easy, so you warm up gradually.';
+
+  @override
+  String get warmupHighKneesName => 'March in place, high knees';
+
+  @override
+  String get warmupHighKneesStep1 => 'Stand tall, feet hip-width apart.';
+
+  @override
+  String get warmupHighKneesStep2 =>
+      'Lift one knee at a time, no higher than your hip.';
+
+  @override
+  String get warmupHighKneesStep3 =>
+      'Put your foot down softly and swing your arms as when walking.';
+
+  @override
+  String get warmupHighKneesMistake =>
+      'you lean back to lift the knee higher. Stand tall and lift it only as far as you can.';
+
+  @override
+  String get warmupSideStepsName => 'Side steps, arms up';
+
+  @override
+  String get warmupSideStepsStep1 => 'Stand tall, knees slightly bent.';
+
+  @override
+  String get warmupSideStepsStep2 =>
+      'Step to the side and bring the other foot in, then go back the other way.';
+
+  @override
+  String get warmupSideStepsStep3 =>
+      'With each step raise your arms out to the sides and up, then lower them.';
+
+  @override
+  String get warmupSideStepsMistake =>
+      'you shrug your shoulders toward your ears. Keep them down and raise your arms only as far as is comfortable.';
+
+  @override
+  String get warmupEasyMarchName => 'March in place';
+
+  @override
+  String get warmupEasyMarchStep1 => 'Stand tall, arms by your sides.';
+
+  @override
+  String get warmupEasyMarchStep2 =>
+      'March in place with small steps, lifting your feet just a little.';
+
+  @override
+  String get warmupEasyMarchStep3 => 'Keep a pace at which you can talk.';
+
+  @override
+  String get warmupEasyMarchMistake => 'you stomp. Put your foot down softly.';
+
+  @override
   String get warmupShoulders =>
       'Shoulder and arm circles, 10 in each direction.';
 
