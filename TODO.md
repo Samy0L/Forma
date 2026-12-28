@@ -62,7 +62,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - sub ele, sfatul „Serie ușoară, înainte de 10 × 20 kg. Nu se numără la serii și recorduri.”;
   - în lista seriilor, un rând în plus, primul, bifat după ce e făcută;
   - „Sari peste” (butonul cu contur din încălzire), deasupra butonului „Am terminat seria”.
-- [ ] **Capturile pentru magazine cu „Planul tău”** (ro_3, en_3): arată „bicicletă + mobilitate” la o sală fără bicicletă. De refăcut după unirea ramurii `corectii-incalzire`.
+- [x] **Capturile pentru magazine cu „Planul tău”** (ro_3, en_3): refăcute pe 28.12.2026, după v0.14.2, cu o sală fără bicicletă; și în `capturi-plan.zip`.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
 - [ ] **Tu: verificarea iconițelor noi** (pasul 7F): rackul, scripetele de perete, banca romană 45°, atașamentul pentru picioare, roata pentru abdomen și benzile elastice sunt desenate în `AppIcons`, pe grila aparatelor (viewBox 32, linie 1,8). Toate, lângă cele 7 existente, la 64 și 24 px, pe fond deschis și închis: `design/png/iconite-noi.png`.
 - [ ] **Notificarea pauzei pe telefon (Android și iPhone)**: ieși din aplicație în timpul pauzei → „Pauza s-a terminat · Urmează seria 2 din 3: …” apare la final (pe Android poate întârzia puțin, mai ales cu ecranul stins); revenind în aplicație, notificarea dispare; cu aplicația deschisă, vibrația se simte (pe Android depinde de setarea „Vibrații la atingere”). În Setări → Aplicații → Forma → Notificări canalul se numește „Pauza dintre serii”.
