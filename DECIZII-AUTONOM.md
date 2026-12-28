@@ -2401,6 +2401,14 @@ Ramura `etapa-14`, urcată pe `origin`; **nimic unit în `main`**, nimic pe form
 
 Testul general, `test/features/equipment_only_from_profile_test.dart`, trece prin 45 de seturi de echipament: nimic, fiecare aparat singur, toate fără câte unul, sala din design, toate.
 
+**Verificările finale (28.12.2026):**
+- `flutter analyze` fără probleme;
+- `flutter test`: 1768 trec;
+- fluxurile pe emulator (`flows_test`, profile): 89 trec, 1 sărit. La prima încercare emulatorul s-a blocat la instalare, înainte de teste; după repornire au trecut. Fluxurile nu deschid foaia „Altă variantă”: ea e verificată doar de testele de widget și de o randare temporară;
+- pgTAP, Deno și e2e nu le-am rulat: serverul nu s-a schimbat.
+
+Ramura nu e unită în `main`; nimic pe forma-dev.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
