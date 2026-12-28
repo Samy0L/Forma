@@ -2010,6 +2010,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get positionBenchSupported => 'supported on a bench';
 
   @override
+  String get positionHandSupported => 'one hand supported';
+
+  @override
   String get positionBentOver => 'bent over';
 
   @override
@@ -2307,7 +2310,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideOneArmDumbbellRowStep1 =>
-      'Support one hand and one knee on the bench, with a flat back.';
+      'Support one hand on the bench, a sturdy chair or your knee, with a flat back.';
 
   @override
   String get guideOneArmDumbbellRowStep2 =>
@@ -2587,7 +2590,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideDumbbellKickbackStep1 =>
-      'Support one hand on the bench and hold the working arm close to your body, elbow bent.';
+      'Support one hand on the bench, a sturdy chair or your knee, and hold the working arm close to your body, elbow bent.';
 
   @override
   String get guideDumbbellKickbackStep2 =>
@@ -2632,7 +2635,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideBarbellCurlStep1 =>
-      'Grip the EZ bar on the angled sections, palms up.';
+      'Grip the bar shoulder-width apart, palms up; on an EZ bar, use the angled sections.';
 
   @override
   String get guideBarbellCurlStep2 =>

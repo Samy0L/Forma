@@ -1169,6 +1169,7 @@
   "positionAllFours": "în patru labe",
   "positionKneeling": "pe un genunchi",
   "positionBenchSupported": "sprijinit pe bancă",
+  "positionHandSupported": "sprijinit pe o mână",
   "positionBentOver": "aplecat",
   "positionOnKnees": "pe genunchi",
   "positionHanging": "atârnat",
@@ -1252,7 +1253,10 @@
   "guideMachineRowStep2": "Trage mânerele spre tine, ducând coatele pe lângă corp.",
   "guideMachineRowStep3": "Revino controlat, lăsând omoplații să se depărteze.",
   "guideMachineRowMistake": "ridici umerii spre urechi. Ține-i jos în timp ce tragi.",
-  "guideOneArmDumbbellRowStep1": "Sprijină o mână și un genunchi pe bancă, cu spatele drept.",
+  "guideOneArmDumbbellRowStep1": "Sprijină o mână pe bancă, pe un scaun stabil sau pe genunchi, cu spatele drept.",
+  "@guideOneArmDumbbellRowStep1": {
+    "description": "Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "guideOneArmDumbbellRowStep2": "Trage gantera spre șold, cu cotul aproape de corp.",
   "guideOneArmDumbbellRowStep3": "Coboară controlat până la braț întins. Schimbă brațul.",
   "guideOneArmDumbbellRowMistake": "rotești trunchiul ca să ridici gantera. Ține umerii paraleli cu solul.",
@@ -1324,7 +1328,10 @@
   "guideCableTricepsPushdownStep2": "Împinge în jos până la brațe întinse.",
   "guideCableTricepsPushdownStep3": "Revino controlat, fără să miști coatele.",
   "guideCableTricepsPushdownMistake": "îți duci coatele în față. Ține-le lipite de corp.",
-  "guideDumbbellKickbackStep1": "Sprijină o mână pe bancă și ține brațul cu gantera lipit de corp, cu cotul îndoit.",
+  "guideDumbbellKickbackStep1": "Sprijină o mână pe bancă, pe un scaun stabil sau pe genunchi și ține brațul cu gantera lipit de corp, cu cotul îndoit.",
+  "@guideDumbbellKickbackStep1": {
+    "description": "Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "guideDumbbellKickbackStep2": "Întinde brațul spre spate, până e drept.",
   "guideDumbbellKickbackStep3": "Revino lent, mișcând doar antebrațul. Schimbă brațul.",
   "guideDumbbellKickbackMistake": "balansezi brațul. Ține partea de sus a brațului nemișcată.",
@@ -1336,7 +1343,10 @@
   "guideCableCurlStep2": "Îndoaie coatele și adu bara spre piept.",
   "guideCableCurlStep3": "Coboară lent, fără să miști coatele.",
   "guideCableCurlMistake": "îți duci coatele în față. Ține-le lângă corp.",
-  "guideBarbellCurlStep1": "Prinde bara EZ pe porțiunile înclinate, cu palmele în sus.",
+  "guideBarbellCurlStep1": "Prinde bara la lățimea umerilor, cu palmele în sus; la bara EZ, pe porțiunile înclinate.",
+  "@guideBarbellCurlStep1": {
+    "description": "Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "guideBarbellCurlStep2": "Îndoaie coatele și ridică bara spre piept.",
   "guideBarbellCurlStep3": "Coboară lent până la brațe întinse.",
   "guideBarbellCurlMistake": "te lași pe spate ca să ridici. Stai drept și alege o greutate mai mică.",

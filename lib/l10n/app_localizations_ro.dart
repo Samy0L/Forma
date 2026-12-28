@@ -2023,6 +2023,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get positionBenchSupported => 'sprijinit pe bancă';
 
   @override
+  String get positionHandSupported => 'sprijinit pe o mână';
+
+  @override
   String get positionBentOver => 'aplecat';
 
   @override
@@ -2320,7 +2323,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get guideOneArmDumbbellRowStep1 =>
-      'Sprijină o mână și un genunchi pe bancă, cu spatele drept.';
+      'Sprijină o mână pe bancă, pe un scaun stabil sau pe genunchi, cu spatele drept.';
 
   @override
   String get guideOneArmDumbbellRowStep2 =>
@@ -2599,7 +2602,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get guideDumbbellKickbackStep1 =>
-      'Sprijină o mână pe bancă și ține brațul cu gantera lipit de corp, cu cotul îndoit.';
+      'Sprijină o mână pe bancă, pe un scaun stabil sau pe genunchi și ține brațul cu gantera lipit de corp, cu cotul îndoit.';
 
   @override
   String get guideDumbbellKickbackStep2 =>
@@ -2644,7 +2647,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get guideBarbellCurlStep1 =>
-      'Prinde bara EZ pe porțiunile înclinate, cu palmele în sus.';
+      'Prinde bara la lățimea umerilor, cu palmele în sus; la bara EZ, pe porțiunile înclinate.';
 
   @override
   String get guideBarbellCurlStep2 =>

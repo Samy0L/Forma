@@ -3533,6 +3533,12 @@ abstract class AppLocalizations {
   /// **'sprijinit pe bancă'**
   String get positionBenchSupported;
 
+  /// No description provided for @positionHandSupported.
+  ///
+  /// In ro, this message translates to:
+  /// **'sprijinit pe o mână'**
+  String get positionHandSupported;
+
   /// No description provided for @positionBentOver.
   ///
   /// In ro, this message translates to:
@@ -4031,10 +4037,10 @@ abstract class AppLocalizations {
   /// **'ridici umerii spre urechi. Ține-i jos în timp ce tragi.'**
   String get guideMachineRowMistake;
 
-  /// No description provided for @guideOneArmDumbbellRowStep1.
+  /// Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'Sprijină o mână și un genunchi pe bancă, cu spatele drept.'**
+  /// **'Sprijină o mână pe bancă, pe un scaun stabil sau pe genunchi, cu spatele drept.'**
   String get guideOneArmDumbbellRowStep1;
 
   /// No description provided for @guideOneArmDumbbellRowStep2.
@@ -4463,10 +4469,10 @@ abstract class AppLocalizations {
   /// **'îți duci coatele în față. Ține-le lipite de corp.'**
   String get guideCableTricepsPushdownMistake;
 
-  /// No description provided for @guideDumbbellKickbackStep1.
+  /// Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'Sprijină o mână pe bancă și ține brațul cu gantera lipit de corp, cu cotul îndoit.'**
+  /// **'Sprijină o mână pe bancă, pe un scaun stabil sau pe genunchi și ține brațul cu gantera lipit de corp, cu cotul îndoit.'**
   String get guideDumbbellKickbackStep1;
 
   /// No description provided for @guideDumbbellKickbackStep2.
@@ -4535,10 +4541,10 @@ abstract class AppLocalizations {
   /// **'îți duci coatele în față. Ține-le lângă corp.'**
   String get guideCableCurlMistake;
 
-  /// No description provided for @guideBarbellCurlStep1.
+  /// Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'Prinde bara EZ pe porțiunile înclinate, cu palmele în sus.'**
+  /// **'Prinde bara la lățimea umerilor, cu palmele în sus; la bara EZ, pe porțiunile înclinate.'**
   String get guideBarbellCurlStep1;
 
   /// No description provided for @guideBarbellCurlStep2.

@@ -95,7 +95,8 @@ class PlanReplacements {
   }
 
   /// Planul cu înlocuirile aplicate. Dacă exercițiul nou e deja în sesiune, sesiunea respectivă
-  /// rămâne cu exercițiul generat (nu repetăm un exercițiu în aceeași zi).
+  /// rămâne cu exercițiul generat (nu repetăm un exercițiu în aceeași zi). La fel dacă exercițiul nou
+  /// cere un aparat care nu e în echipamentul planului (ex. o cerință schimbată în catalog).
   WeeklyPlan apply(WeeklyPlan plan) {
     if (isEmpty) return plan;
     return plan.withSessions([
@@ -110,7 +111,9 @@ class PlanReplacements {
     for (final planned in session.exercises) {
       final id = planned.exercise.id;
       final target = once[id] ?? permanent[id];
-      if (target == null || ids.contains(target)) {
+      if (target == null ||
+          ids.contains(target) ||
+          !ExerciseCatalog.byId(target).isAvailableWith(input.equipment)) {
         exercises.add(planned);
       } else {
         exercises.add(PlanGenerator.planExercise(ExerciseCatalog.byId(target), input));

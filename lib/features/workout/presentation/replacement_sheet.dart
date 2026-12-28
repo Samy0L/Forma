@@ -190,7 +190,7 @@ class _ReplacementSheetState extends State<_ReplacementSheet> {
   String _detail(AppLocalizations l10n, Exercise exercise) {
     final planned = PlanGenerator.planExercise(exercise, widget.input);
     final load = planned.load is WeightLoad ? loadLabel(l10n, planned.load) : doseLabel(l10n, planned.prescription);
-    return l10n.replaceOptionDetail(exercise.gearLabel(l10n), load);
+    return l10n.replaceOptionDetail(exercise.gearLabel(l10n, widget.input.equipment), load);
   }
 
   /// „Piept · umeri (deltoid), triceps”: mușchii principali, apoi cei secundari.

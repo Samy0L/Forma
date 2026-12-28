@@ -198,6 +198,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           const SizedBox(height: AppSpacing.s12),
           _SessionList(
             session: sessions[day],
+            equipment: plan.input.equipment,
             // În onboarding planul nu e încă salvat, deci exercițiile nu au ecran propriu.
             onOpen: _onboarding
                 ? null
@@ -300,9 +301,12 @@ class _PlanHero extends StatelessWidget {
 }
 
 class _SessionList extends StatelessWidget {
-  const _SessionList({required this.session, required this.onOpen});
+  const _SessionList({required this.session, required this.equipment, required this.onOpen});
 
   final PlannedSession session;
+
+  /// Echipamentul planului, pentru numele aparatelor.
+  final Set<EquipmentType> equipment;
 
   /// Deschide ecranul Exercițiu; `null` = rânduri fără acțiune.
   final void Function(ExerciseId exercise)? onOpen;
@@ -323,7 +327,7 @@ class _SessionList extends StatelessWidget {
           ListRow(
             leading: ListRowIndex((i + 1).toString().padLeft(2, '0')),
             title: exercises[i].exercise.name(l10n),
-            subtitle: exercises[i].exercise.gearLabel(l10n),
+            subtitle: exercises[i].exercise.gearLabel(l10n, equipment),
             subtitleSize: 12,
             trailing: ListRowValue(
               value: doseLabel(l10n, exercises[i].prescription),

@@ -11,6 +11,9 @@ enum ExercisePosition {
   allFours,
   kneeling,
   benchSupported,
+
+  /// Cu o mână pe bancă, pe scaun sau pe genunchi: banca nu e obligatorie.
+  handSupported,
   bentOver,
 
   /// Pe ambii genunchi (tras din genunchi, abdomene la scripete, roata); [kneeling] e pe unul.

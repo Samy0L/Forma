@@ -19,6 +19,14 @@ void main() {
   final wednesday = plan.sessions[1];
   final friday = plan.sessions[2];
 
+  test('o înlocuire care cere un aparat absent din profil nu se aplică', () {
+    final r = PlanReplacements(
+      permanent: const {ExerciseId.machineChestPress: ExerciseId.barbellBenchPress},
+      nextTime: {fullBodyA: const {ExerciseId.seatedCableRow: ExerciseId.machineRow}},
+    );
+    expect(_ids(r.apply(plan).sessions[0]), _ids(monday));
+  });
+
   group('Permanent în plan', () {
     final r = PlanReplacements.none.withPermanent(ExerciseId.machineChestPress, ExerciseId.dumbbellBenchPress);
     final replaced = r.apply(plan);
