@@ -2418,6 +2418,8 @@ Regula ta: o serie de 8 repetări la ~50% din greutatea de lucru, care se poate 
 - **După ea** vine pauza obișnuită de 90 s, care se poate sări. Greutatea și repetările se pot schimba cu − / +, fără efect asupra seriilor de lucru.
 - **Nu se salvează deloc**, deci nu poate ajunge în istoric, sincronizare sau progresie. Dacă ieși după ea, înainte de prima serie de lucru cu greutate, la reluare apare din nou.
 
+**Verificări:** `flutter analyze` fără probleme; 1779 de teste trec; fluxurile pe emulator (build profile): 89 trec, 1 sărit. Unirea în `main`, cu tag `v0.14.2`, e aprobată de tine; nimic pe forma-dev.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
