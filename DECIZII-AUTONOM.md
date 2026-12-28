@@ -2364,6 +2364,62 @@ Ramura `etapa-14`, urcată pe `origin`; **nimic unit în `main`**, nimic pe form
 
   Capturile au 1080 × 2400 și sunt și în `capturi-cum-se-face.zip`, ignorată de git. `capturi-magazine.zip` are încă vechile 2b. Testul de capturi a fost temporar.
 
+## Corecturi: încălzirea și echipamentul din profil (28.12.2026, ramura `corectii-incalzire`)
+
+**Problema de pe telefon:** încălzirea propunea bicicletă, deși profilul nu o are.
+
+**Cauza.** Codul presupunea că orice profil „Sală” are bicicletă, fără să se uite la echipament. Textul spunea „pe bicicletă sau mers alert”; „alergare pe bandă” nu apare nicăieri în aplicație, dar „mers alert”, într-o sală, se citește ca bandă.
+
+**Decizii**
+- **Cardio-ul din încălzire** (`WarmupPlanner`, `plan/domain/warmup.dart`): bicicleta apare doar dacă e în echipamentul planului, în Sală și în Acasă. E singurul aparat de cardio dintre cele 21 de tipuri. Fără ea, în ordine: mers pe loc cu genunchii sus (implicit), pași laterali cu brațele sus, mers pe loc.
+- **Rotirile de brațe și de șolduri și genuflexiunile ușoare** erau deja pașii 2–4 ai încălzirii și rămân. De aceea nu apar ca variante de cardio.
+- **Durata:** varianta fără aparat are acum 3 minute, ca bicicleta (înainte, 1 minut).
+- **Fără sărituri:** nicio variantă nu are sărituri, nici în Acasă, nici în Sală. Un test verifică asta pentru Acasă.
+- **Durerile:** variantele care solicită zona marcată nu se propun (genunchi și șold la genunchii sus, umăr la pașii laterali). Mersul pe loc rămâne mereu. Zonele sunt propuse de noi, de verificat de antrenor. Pașii 2–4 nu țin cont de dureri, ca până acum.
+- **Variantele nu sunt în `ExerciseCatalog`:** nu au serii, greutăți, clip sau istoric, iar un id nou ar fi cerut o migrare. Au ghid propriu ro/en (trei pași și greșeala frecventă), marcat în `app_ro.arb` pentru antrenor.
+- **„Altă variantă”:** o pastilă sub titlul încălzirii deschide o foaie din componentele de la Înlocuire, cu varianta de acum bifată și ghidul celei alese. Alegerea ține doar pentru antrenamentul de acum și nu se salvează: după ieșire și reluare, încălzirea revine la varianta implicită.
+- **Încălzirea specifică:** aplicația nu are serii ușoare înainte de primul exercițiu, doar setul de test (la „Nu știu încă”). N-am schimbat nimic aici. (Adăugată apoi, la cererea ta: „Seria de încălzire”, mai jos.)
+- **Planurile salvate** se corectează singure, fiindcă planul se reface din răspunsuri.
+
+**Lista locurilor verificate**
+
+| Loc | Putea propune echipament absent? | Ce am făcut |
+|---|---|---|
+| Generatorul de plan: exercițiile, Forța, zilele de mobilitate | Nu | Test general |
+| Generatorul de plan: încălzirea | **Da:** bicicletă în orice profil „Sală” | Reparat |
+| Antrenamentul în plus: exercițiile și „Altă variantă” | Nu | Test general |
+| Antrenamentul în plus: încălzirea | **Da:** la fel | Reparat |
+| Antrenamentul în plus reluat la încălzire | **Da:** bicicletă în orice profil, și Acasă | Reparat, cu test |
+| Recuperarea: mobilitatea | Nu | Test general |
+| Recuperarea: cardio-ul ușor | **Da:** bicicletă în orice profil „Sală” | Reparat; textul e „Mers alert, afară sau pe loc”, iar iconița de bicicletă apare doar cu bicicleta |
+| `ReplacementFinder` | Nu | Test general |
+| Înlocuirile salvate (`PlanReplacements`) | Doar teoretic, dacă se schimbă cerințele din catalog | Înlocuirea fără aparatul cerut nu se aplică; test |
+| Antrenamentul rămas deschis când planul primește alt echipament („Refă planul”, planul adus din cont) | **Da:** „Continuă” păstra exercițiile vechi | Se încheie dacă mai are exerciții imposibile; seriile făcute rămân în istoric; teste |
+| Ghidurile: ramat cu o mână, extensii triceps cu gantera | **Da:** cereau bancă, deși exercițiul cere doar gantere | „pe bancă, pe un scaun stabil sau pe genunchi”; „sprijinit pe o mână” în loc de „pe bancă” |
+| Ghidul: flexii cu bara | **Da:** cerea bara EZ și celor cu bară dreaptă | Textul e valabil pentru ambele |
+| Numele aparatului (Plan, Exercițiu, Înlocuire, Forță) | **Da:** „Scripete cu cablu” la cine are doar scripete de perete, „Gantere” la cele reglabile | Apare aparatul din profil |
+
+Testul general, `test/features/equipment_only_from_profile_test.dart`, trece prin 45 de seturi de echipament: nimic, fiecare aparat singur, toate fără câte unul, sala din design, toate.
+
+**Verificările finale (28.12.2026):**
+- `flutter analyze` fără probleme;
+- `flutter test`: 1768 trec;
+- fluxurile pe emulator (`flows_test`, profile): 89 trec, 1 sărit. La prima încercare emulatorul s-a blocat la instalare, înainte de teste; după repornire au trecut. Fluxurile nu deschid foaia „Altă variantă”: ea e verificată doar de testele de widget și de o randare temporară;
+- pgTAP, Deno și e2e nu le-am rulat: serverul nu s-a schimbat.
+
+### Seria de încălzire la primul exercițiu cu greutate (28.12.2026)
+
+Regula ta: o serie de 8 repetări la ~50% din greutatea de lucru, care se poate sări și nu se numără la serii, volum sau recorduri. Codul e în `WarmupSet` (`workout/domain/warmup_set.dart`) și `GuidedWorkout`. Ce am hotărât eu:
+- **Primul exercițiu cu greutate** e primul la care ajungi, nu neapărat primul din listă (ex. „Începe seria” de la exercițiul 3). Doar o serie pe antrenament.
+- **Setul de test:** dacă un exercițiu din antrenament are set de test, nu apare nicio serie de încălzire în tot antrenamentul.
+- **Minimul aparatului:** catalogul nu are greutăți minime. Am folosit un pas al aparatului (2,5 kg; 5 kg la presa de picioare; 2 kg la gantere), iar la bară, bara goală: 20 kg, 10 kg la bara EZ.
+- **Fără ceva mai ușor:** dacă greutatea de lucru nu e peste minim (ex. bara goală), seria nu apare.
+- **Rotunjirea** e cea din restul aplicației, la cel mai apropiat pas (la jumătate, în sus). La greutăți mici, procentul real poate trece de 50% (6 kg → 4 kg).
+- **După ea** vine pauza obișnuită de 90 s, care se poate sări. Greutatea și repetările se pot schimba cu − / +, fără efect asupra seriilor de lucru.
+- **Nu se salvează deloc**, deci nu poate ajunge în istoric, sincronizare sau progresie. Dacă ieși după ea, înainte de prima serie de lucru cu greutate, la reluare apare din nou.
+
+**Verificări:** `flutter analyze` fără probleme; 1779 de teste trec; fluxurile pe emulator (build profile): 89 trec, 1 sărit. Unirea în `main`, cu tag `v0.14.2`, e aprobată de tine; nimic pe forma-dev.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

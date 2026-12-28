@@ -9,6 +9,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../onboarding/domain/equipment.dart';
 import '../../plan/domain/exercise.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/plan_generator.dart';
@@ -126,6 +127,7 @@ class _ExerciseScreenState extends ConsumerState<ExerciseScreen> {
                   itemBuilder: (context, i) => _ExercisePage(
                     key: ValueKey(items[i].exercise.id),
                     planned: items[i],
+                    equipment: saved.input.equipment,
                     index: i,
                     onStart: widget.day == null || session == null
                         ? null
@@ -195,12 +197,16 @@ class _ExercisePage extends ConsumerWidget {
   const _ExercisePage({
     super.key,
     required this.planned,
+    required this.equipment,
     required this.index,
     required this.onStart,
     required this.onReplace,
   });
 
   final PlannedExercise planned;
+
+  /// Echipamentul planului, pentru numele aparatului.
+  final Set<EquipmentType> equipment;
   final int index;
 
   /// „Începe seria”; `null` când exercițiul nu e dintr-o sesiune (fără acțiuni).
@@ -218,7 +224,7 @@ class _ExercisePage extends ConsumerWidget {
     final secondary = exercise.secondaryMuscles.difference(exercise.primaryMuscles).map((m) => m.label(l10n)).toList();
     final eyebrow = l10n.exerciseEyebrow(
       MuscleGroup.of(exercise.primaryMuscles.first).label(l10n),
-      exercise.gearLabel(l10n),
+      exercise.gearLabel(l10n, equipment),
       media.position.label(l10n),
     );
     const h = AppSpacing.pageTabs;

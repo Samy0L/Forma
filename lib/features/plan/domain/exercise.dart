@@ -201,6 +201,19 @@ class Exercise {
     tempo: tempo,
   );
 
+  /// Aparatul din [equipment] care ține locul lui [gear] (ex. ganterele reglabile, scripetele de
+  /// perete), ca pe ecran să nu apară unul pe care omul nu îl are. Fără înlocuitor, rămâne [gear].
+  EquipmentType? gearWith(Set<EquipmentType> equipment) {
+    if (gear == null || equipment.contains(gear)) return gear;
+    for (final group in requires) {
+      if (!group.contains(gear)) continue;
+      for (final type in group) {
+        if (equipment.contains(type)) return type;
+      }
+    }
+    return gear;
+  }
+
   bool isAvailableWith(Set<EquipmentType> equipment) => requires.every((group) => group.any(equipment.contains));
 
   bool stressesAny(Set<BodyArea> areas) => stresses.any(areas.contains);

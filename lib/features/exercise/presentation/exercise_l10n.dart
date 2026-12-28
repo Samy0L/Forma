@@ -293,6 +293,7 @@ extension ExercisePositionL10n on ExercisePosition {
     ExercisePosition.allFours => l.positionAllFours,
     ExercisePosition.kneeling => l.positionKneeling,
     ExercisePosition.benchSupported => l.positionBenchSupported,
+    ExercisePosition.handSupported => l.positionHandSupported,
     ExercisePosition.bentOver => l.positionBentOver,
     ExercisePosition.onKnees => l.positionOnKnees,
     ExercisePosition.hanging => l.positionHanging,

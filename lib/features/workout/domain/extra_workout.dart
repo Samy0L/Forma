@@ -7,6 +7,7 @@ import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/plan_generator.dart';
 import '../../plan/domain/session_templates.dart';
 import '../../plan/domain/split_planner.dart';
+import '../../plan/domain/warmup.dart';
 import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
 import 'workout_log.dart';
@@ -152,7 +153,7 @@ enum ExtraWorkoutWarning {
   overWeeklyLimit,
 }
 
-/// Cardio ușor la recuperare: pe bicicletă (sala sau bicicleta de acasă) sau mers alert.
+/// Cardio ușor la recuperare: pe bicicletă, dacă e în profilul de echipament, altfel mers alert.
 class EasyCardio {
   const EasyCardio({required this.minutes, required this.onBike});
 
@@ -338,7 +339,7 @@ abstract final class ExtraWorkoutPlanner {
       for (final id in recoveryExercises)
         if (_fits(ExerciseCatalog.byId(id), input)) ExerciseCatalog.byId(id),
     ].take(count).toList();
-    final onBike = input.profile == EquipmentProfileKind.gym || input.equipment.contains(EquipmentType.exerciseBike);
+    final onBike = input.equipment.contains(EquipmentType.exerciseBike);
     return ExtraWorkout(
       kind: ExtraWorkoutKind.recovery,
       focus: const [],
@@ -462,9 +463,7 @@ abstract final class ExtraWorkoutPlanner {
 
   static PlannedSession _session(PlanInput input, DateTime now, List<PlannedExercise> exercises) => PlannedSession(
     schedule: ScheduledSession(Weekday.of(now), SessionKind.extra),
-    warmup: input.profile == EquipmentProfileKind.gym || input.equipment.contains(EquipmentType.exerciseBike)
-        ? WarmupKind.bikeAndMobility
-        : WarmupKind.mobilityOnly,
+    warmup: WarmupPlanner.defaultFor(equipment: input.equipment, injuries: input.injuries),
     exercises: exercises,
   );
 }

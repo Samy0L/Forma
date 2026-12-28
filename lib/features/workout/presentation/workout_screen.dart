@@ -17,6 +17,7 @@ import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/plan_generator.dart';
 import '../../plan/domain/plan_replacements.dart';
 import '../../plan/domain/start_weight.dart';
+import '../../plan/domain/warmup.dart';
 import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
 import '../../plan/presentation/plan_l10n.dart';
@@ -34,6 +35,7 @@ import '../domain/workout_log.dart';
 import 'extra_workout_providers.dart';
 import 'workout_history_controller.dart';
 import 'replacement_sheet.dart';
+import 'warmup_sheet.dart';
 import 'workout_l10n.dart';
 
 /// Antrenamentul ghidat (Ghidat.dc.html), pe temă închisă: încălzirea, apoi seriile fiecărui
@@ -63,7 +65,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
 
   /// Sesiunea nou pornită, de scris în istoric după primul cadru.
   PlannedSession? _started;
-  WarmupKind _warmup = WarmupKind.bikeAndMobility;
+
+  /// Cardio-ul din încălzire, din echipamentul planului.
+  WarmupCardio _warmup = WarmupCardio.easyMarch;
   final Map<ExerciseId, ExerciseTarget> _targets = {};
 
   late final KeepScreenOn _screen;
@@ -91,6 +95,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     final history = ref.read(workoutHistoryProvider);
     final now = _now();
     if (plan != null) {
+      _warmup = WarmupPlanner.defaultFor(equipment: plan.input.equipment, injuries: plan.input.injuries);
       final launch = WorkoutLaunch.resolve(
         plan: plan,
         history: history,
@@ -103,7 +108,6 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
         case ResumeWorkout(:final log, :final goTo):
           final resumed = GuidedWorkout.resume(log, now: now);
           _workout = goTo == null ? resumed : resumed.goTo(goTo);
-          _warmup = _warmupFor(plan, log.session) ?? _warmup;
         case StartWorkout(:final session, :final startAt):
           _workout = GuidedWorkout.start(
             id: 'w${now.microsecondsSinceEpoch}-${history.workouts.length}',
@@ -113,7 +117,6 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
             startAt: startAt,
           );
           _started = session;
-          _warmup = session.warmup;
         case NoWorkout():
           break;
       }
@@ -144,13 +147,6 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     _lifecycle.dispose();
     _screen.disable();
     super.dispose();
-  }
-
-  static WarmupKind? _warmupFor(WeeklyPlan plan, Object key) {
-    for (final s in plan.sessions) {
-      if (s.key == key) return s.warmup;
-    }
-    return null;
   }
 
   Future<void> _afterOpen() async {
@@ -329,6 +325,14 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     }
   }
 
+  /// „Altă variantă” la cardio-ul din încălzire: doar pentru acum (nu se salvează).
+  Future<void> _chooseWarmup() async {
+    final saved = ref.read(savedPlanProvider);
+    if (saved == null) return;
+    final choice = await showWarmupSheet(context, current: _warmup, input: saved.input);
+    if (choice != null && mounted) setState(() => _warmup = choice);
+  }
+
   ExerciseTarget _targetFor(GuidedWorkout w) {
     final id = w.exerciseLog.exercise;
     return _targets[id] ??= Progression.target(
@@ -424,7 +428,13 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                   header: true,
                   child: Text(l10n.workoutWarmupTitle.toUpperCase(), style: AppTypography.displayWorkout.withColor(p.text)),
                 ),
-                const SizedBox(height: AppSpacing.s20),
+                // Ca la exerciții: cei 6 px în plus ai zonei pastilei intră în margini.
+                const SizedBox(height: AppSpacing.s2),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: _PillButton(label: l10n.extraOtherVariant, icon: AppIcons.swap, onTap: _chooseWarmup),
+                ),
+                const SizedBox(height: AppSpacing.s14),
                 AppCard(
                   radius: AppRadii.cardLarge,
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s12, vertical: AppSpacing.s14),
@@ -480,6 +490,8 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
         ? l10n.workoutExerciseDone
         : w.isTestSetNext
         ? l10n.workoutTestSet
+        : w.isWarmupSetNext
+        ? l10n.workoutWarmupSet
         : l10n.workoutSetOf(w.setNumber, log.targetSets);
 
     return Column(
@@ -566,7 +578,12 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
                     const AppIcon(AppIcons.trendingUp, size: 18, color: AppColors.volt, strokeWidth: 2),
                     const SizedBox(width: AppSpacing.s10),
                     Expanded(
-                      child: Text(hintText(l10n, hint, hold: hold), style: AppTypography.smallTight.withColor(p.text2)),
+                      child: Text(
+                        w.isWarmupSetNext
+                            ? l10n.workoutHintWarmupSet(setValue(l10n, amount: log.targetAmount, weightKg: w.workingWeightKg, hold: hold))
+                            : hintText(l10n, hint, hold: hold),
+                        style: AppTypography.smallTight.withColor(p.text2),
+                      ),
                     ),
                   ],
                 ),
@@ -579,6 +596,14 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
         ),
         if (rest != null) ...[
           _RestCard(remaining: _countdown(rest), onSkip: () => _apply((w) => w.skipRest())),
+          const SizedBox(height: AppSpacing.s10),
+        ],
+        if (w.isWarmupSetNext) ...[
+          SecondaryButton(
+            label: l10n.workoutWarmupSkip,
+            variant: SecondaryButtonVariant.subtle,
+            onPressed: () => _apply((w) => w.skipWarmupSet()),
+          ),
           const SizedBox(height: AppSpacing.s10),
         ],
         PrimaryButton.centered(
@@ -598,7 +623,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
   }
 
   /// Seriile exercițiului: făcute (cu ce s-a făcut), cea curentă (valorile din steppere) și
-  /// cele care urmează (ținta). Setul de test, dacă există, e primul.
+  /// cele care urmează (ținta). Seria de încălzire sau setul de test, dacă există, e pe primul rând.
   List<_SetRowData> _setRows(AppLocalizations l10n, GuidedWorkout w, double? weight) {
     final log = w.exerciseLog;
     final hold = w.isHold;
@@ -608,7 +633,15 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
       if (s.kind == SetKind.test) test = s;
     }
     final work = log.workSets.toList();
+    final warmingUp = w.isWarmupSetNext;
+    final warmup = w.warmupSetDone;
+    // În timpul seriei de încălzire, seriile de lucru arată greutatea lor, nu cea din stepper.
+    final nextWeight = warmingUp ? w.workingWeightKg : weight;
     return [
+      if (warmingUp)
+        _SetRowData(l10n.workoutWarmupSet, value(w.amount, weight), _SetState.current)
+      else if (warmup != null && warmup.exercise == log.exercise)
+        _SetRowData(l10n.workoutWarmupSet, value(warmup.amount, warmup.weightKg), _SetState.done),
       if (log.testSet)
         test == null
             ? _SetRowData(l10n.workoutTestSet, value(w.amount, weight), _SetState.current)
@@ -616,10 +649,10 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
       for (var n = 1; n <= log.targetSets; n++)
         if (n <= work.length)
           _SetRowData(l10n.workoutSetRow(n), value(work[n - 1].amount, work[n - 1].weightKg), _SetState.done)
-        else if (n == work.length + 1 && !log.testPending)
+        else if (n == work.length + 1 && !log.testPending && !warmingUp)
           _SetRowData(l10n.workoutSetRow(n), value(w.amount, weight), _SetState.current)
         else
-          _SetRowData(l10n.workoutSetRow(n), value(log.targetAmount, weight), _SetState.next),
+          _SetRowData(l10n.workoutSetRow(n), value(log.targetAmount, nextWeight), _SetState.next),
     ];
   }
 

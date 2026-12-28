@@ -54,6 +54,7 @@ class _StrengthCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final p = context.palette;
     final notifier = ref.read(onboardingProvider.notifier);
+    final equipment = ref.watch(onboardingProvider).confirmedEquipment;
     final step = exercise.load.stepKg!;
     final name = exercise.id.shortName(l10n);
     final perHand = exercise.load == LoadKind.dumbbellPair;
@@ -80,7 +81,7 @@ class _StrengthCard extends ConsumerWidget {
                   children: [
                     Text(name, style: AppTypography.bodyStrong.withColor(p.text)),
                     const SizedBox(height: 1),
-                    Text(exercise.strengthGearLabel(l10n), style: AppTypography.micro.withColor(p.text3)),
+                    Text(exercise.strengthGearLabel(l10n, equipment), style: AppTypography.micro.withColor(p.text3)),
                   ],
                 ),
               ),

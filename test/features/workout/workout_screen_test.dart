@@ -7,6 +7,8 @@ import 'package:forma/app/router.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/plan/domain/plan_replacements.dart';
 import 'package:forma/features/plan/domain/saved_plan.dart';
+import 'package:forma/features/plan/domain/session_key.dart';
+import 'package:forma/features/plan/domain/split_planner.dart';
 import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
 import 'package:forma/features/workout/presentation/workout_history_controller.dart';
@@ -44,10 +46,24 @@ void main() {
     expect(find.text('ÎNCĂLZIRE'), findsOneWidget);
     expect(find.text('Corp întreg A · încălzire'), findsOneWidget);
     expect(find.text('06:00'), findsOneWidget);
-    expect(find.text('3 minute pe bicicletă sau mers alert, într-un ritm ușor.'), findsOneWidget);
+    expect(find.text('3 minute de mers pe loc cu genunchii sus, într-un ritm ușor.'), findsOneWidget);
+    expect(find.textContaining('bicicletă'), findsNothing, reason: 'sala din design n-are bicicletă');
     expect(find.text('Am terminat încălzirea'), findsOneWidget);
     expect(services.screen.enabled, isTrue);
     expect(_history(c).open, isNotNull);
+  });
+
+  testWidgets('antrenamentul în plus reluat la încălzire: tot fără bicicletă, dacă nu e în profil', (tester) async {
+    final open = WorkoutLog(
+      id: 'extra',
+      session: const SessionKey(SessionKind.extra),
+      startedAt: designNow,
+      exercises: [exerciseLog(ExerciseId.plank, amounts: const [])],
+    );
+    await pumpForma(tester, savedPlan: designSavedPlan(), history: WorkoutHistory([open]), route: '/workout');
+    expect(find.text('ÎNCĂLZIRE'), findsOneWidget);
+    expect(find.textContaining('bicicletă'), findsNothing);
+    expect(find.text('3 minute de mers pe loc cu genunchii sus, într-un ritm ușor.'), findsOneWidget);
   });
 
   testWidgets('seriile: stepperele, pauza de 90 s, „Sari peste”, salvarea după fiecare serie', (tester) async {

@@ -101,6 +101,9 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
     - se aleg cele mai odihnite 2 grupe mari, plus un exercițiu de abdomen;
     - „a 3-a zi la rând” și peste 5 antrenamente pe săptămână dau avertisment;
     - la recuperare: 4 exerciții de mobilitate și cardio ușor de 10 / 15 / 20 de minute (la planuri de 30 / 45 / 60).
+  - **Încălzirea** (28.12.2026; texte marcate în `app_ro.arb`, cheile `warmup…`): cele 4 variante de cardio de 3 minute (bicicletă, mers pe loc cu genunchii sus, pași laterali cu brațele sus, mers pe loc), ghidurile lor și zonele solicitate (`WarmupCardio` în `plan/domain/warmup.dart`). Tot aici: dacă rotirile și genuflexiunile din încălzire trebuie să țină cont de dureri (acum nu țin).
+  - **Seria de încălzire** la primul exercițiu cu greutate (28.12.2026; `WarmupSet` în `workout/domain/warmup_set.dart`): 1 serie, 50% din greutatea de lucru, 8 repetări, apoi pauza de 90 s; minimul de 20 kg la bară și 10 kg la bara EZ. Nu apare în antrenamentele cu set de test.
+  - **Trei pași schimbați** (28.12.2026): `guideOneArmDumbbellRowStep1`, `guideDumbbellKickbackStep1` (sprijin pe bancă, scaun sau genunchi) și `guideBarbellCurlStep1` (bara dreaptă sau EZ).
   - **Clipurile generate cu AI**, împreună cu ghidurile.
 
 ## 3. Textele legale

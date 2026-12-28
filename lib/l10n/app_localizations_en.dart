@@ -2010,6 +2010,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get positionBenchSupported => 'supported on a bench';
 
   @override
+  String get positionHandSupported => 'one hand supported';
+
+  @override
   String get positionBentOver => 'bent over';
 
   @override
@@ -2307,7 +2310,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideOneArmDumbbellRowStep1 =>
-      'Support one hand and one knee on the bench, with a flat back.';
+      'Support one hand on the bench, a sturdy chair or your knee, with a flat back.';
 
   @override
   String get guideOneArmDumbbellRowStep2 =>
@@ -2587,7 +2590,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideDumbbellKickbackStep1 =>
-      'Support one hand on the bench and hold the working arm close to your body, elbow bent.';
+      'Support one hand on the bench, a sturdy chair or your knee, and hold the working arm close to your body, elbow bent.';
 
   @override
   String get guideDumbbellKickbackStep2 =>
@@ -2632,7 +2635,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideBarbellCurlStep1 =>
-      'Grip the EZ bar on the angled sections, palms up.';
+      'Grip the bar shoulder-width apart, palms up; on an EZ bar, use the angled sections.';
 
   @override
   String get guideBarbellCurlStep2 =>
@@ -3045,6 +3048,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workoutHintFirst => 'First time: learn the movement, no rush.';
 
   @override
+  String get workoutWarmupSet => 'Warm-up set';
+
+  @override
+  String workoutHintWarmupSet(String work) {
+    return 'A light set before $work. It doesn\'t count toward sets or records.';
+  }
+
+  @override
   String get workoutHintTest =>
       'Do as many reps as you can with good form and stop 1–2 reps before you can\'t do another.';
 
@@ -3077,11 +3088,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workoutWarmupSkip => 'Skip';
 
   @override
-  String get warmupCardio =>
-      '3 minutes on the bike or brisk walking, at an easy pace.';
+  String get warmupBike => '3 minutes on the bike, at an easy pace.';
 
   @override
-  String get warmupMarch => '1 minute of marching in place, at an easy pace.';
+  String get warmupHighKnees =>
+      '3 minutes of marching in place with high knees, at an easy pace.';
+
+  @override
+  String get warmupSideSteps =>
+      '3 minutes of side steps with your arms up, at an easy pace.';
+
+  @override
+  String get warmupEasyMarch =>
+      '3 minutes of marching in place, at an easy pace.';
+
+  @override
+  String warmupSheetSubtitle(String profile) {
+    return 'Warm-up cardio, with equipment from your $profile profile or without any.';
+  }
+
+  @override
+  String get warmupChoose => 'Use this option';
+
+  @override
+  String get warmupBikeName => 'Exercise bike';
+
+  @override
+  String get warmupBikeStep1 =>
+      'Set the saddle so your knee stays slightly bent when the pedal is down.';
+
+  @override
+  String get warmupBikeStep2 => 'Pedal smoothly, with low resistance.';
+
+  @override
+  String get warmupBikeStep3 => 'Keep a pace at which you can talk.';
+
+  @override
+  String get warmupBikeMistake =>
+      'you start with high resistance. Begin easy, so you warm up gradually.';
+
+  @override
+  String get warmupHighKneesName => 'March in place, high knees';
+
+  @override
+  String get warmupHighKneesStep1 => 'Stand tall, feet hip-width apart.';
+
+  @override
+  String get warmupHighKneesStep2 =>
+      'Lift one knee at a time, no higher than your hip.';
+
+  @override
+  String get warmupHighKneesStep3 =>
+      'Put your foot down softly and swing your arms as when walking.';
+
+  @override
+  String get warmupHighKneesMistake =>
+      'you lean back to lift the knee higher. Stand tall and lift it only as far as you can.';
+
+  @override
+  String get warmupSideStepsName => 'Side steps, arms up';
+
+  @override
+  String get warmupSideStepsStep1 => 'Stand tall, knees slightly bent.';
+
+  @override
+  String get warmupSideStepsStep2 =>
+      'Step to the side and bring the other foot in, then go back the other way.';
+
+  @override
+  String get warmupSideStepsStep3 =>
+      'With each step raise your arms out to the sides and up, then lower them.';
+
+  @override
+  String get warmupSideStepsMistake =>
+      'you shrug your shoulders toward your ears. Keep them down and raise your arms only as far as is comfortable.';
+
+  @override
+  String get warmupEasyMarchName => 'March in place';
+
+  @override
+  String get warmupEasyMarchStep1 => 'Stand tall, arms by your sides.';
+
+  @override
+  String get warmupEasyMarchStep2 =>
+      'March in place with small steps, lifting your feet just a little.';
+
+  @override
+  String get warmupEasyMarchStep3 => 'Keep a pace at which you can talk.';
+
+  @override
+  String get warmupEasyMarchMistake => 'you stomp. Put your foot down softly.';
 
   @override
   String get warmupShoulders =>
@@ -5298,7 +5394,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get extraCardioBike => 'On the bike, at a conversational pace';
 
   @override
-  String get extraCardioWalk => 'Brisk walk, at a conversational pace';
+  String get extraCardioWalk =>
+      'Brisk walk, outside or in place, at a conversational pace';
 
   @override
   String get extraSecondDay =>

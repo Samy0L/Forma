@@ -1169,6 +1169,7 @@
   "positionAllFours": "în patru labe",
   "positionKneeling": "pe un genunchi",
   "positionBenchSupported": "sprijinit pe bancă",
+  "positionHandSupported": "sprijinit pe o mână",
   "positionBentOver": "aplecat",
   "positionOnKnees": "pe genunchi",
   "positionHanging": "atârnat",
@@ -1252,7 +1253,10 @@
   "guideMachineRowStep2": "Trage mânerele spre tine, ducând coatele pe lângă corp.",
   "guideMachineRowStep3": "Revino controlat, lăsând omoplații să se depărteze.",
   "guideMachineRowMistake": "ridici umerii spre urechi. Ține-i jos în timp ce tragi.",
-  "guideOneArmDumbbellRowStep1": "Sprijină o mână și un genunchi pe bancă, cu spatele drept.",
+  "guideOneArmDumbbellRowStep1": "Sprijină o mână pe bancă, pe un scaun stabil sau pe genunchi, cu spatele drept.",
+  "@guideOneArmDumbbellRowStep1": {
+    "description": "Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "guideOneArmDumbbellRowStep2": "Trage gantera spre șold, cu cotul aproape de corp.",
   "guideOneArmDumbbellRowStep3": "Coboară controlat până la braț întins. Schimbă brațul.",
   "guideOneArmDumbbellRowMistake": "rotești trunchiul ca să ridici gantera. Ține umerii paraleli cu solul.",
@@ -1324,7 +1328,10 @@
   "guideCableTricepsPushdownStep2": "Împinge în jos până la brațe întinse.",
   "guideCableTricepsPushdownStep3": "Revino controlat, fără să miști coatele.",
   "guideCableTricepsPushdownMistake": "îți duci coatele în față. Ține-le lipite de corp.",
-  "guideDumbbellKickbackStep1": "Sprijină o mână pe bancă și ține brațul cu gantera lipit de corp, cu cotul îndoit.",
+  "guideDumbbellKickbackStep1": "Sprijină o mână pe bancă, pe un scaun stabil sau pe genunchi și ține brațul cu gantera lipit de corp, cu cotul îndoit.",
+  "@guideDumbbellKickbackStep1": {
+    "description": "Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "guideDumbbellKickbackStep2": "Întinde brațul spre spate, până e drept.",
   "guideDumbbellKickbackStep3": "Revino lent, mișcând doar antebrațul. Schimbă brațul.",
   "guideDumbbellKickbackMistake": "balansezi brațul. Ține partea de sus a brațului nemișcată.",
@@ -1336,7 +1343,10 @@
   "guideCableCurlStep2": "Îndoaie coatele și adu bara spre piept.",
   "guideCableCurlStep3": "Coboară lent, fără să miști coatele.",
   "guideCableCurlMistake": "îți duci coatele în față. Ține-le lângă corp.",
-  "guideBarbellCurlStep1": "Prinde bara EZ pe porțiunile înclinate, cu palmele în sus.",
+  "guideBarbellCurlStep1": "Prinde bara la lățimea umerilor, cu palmele în sus; la bara EZ, pe porțiunile înclinate.",
+  "@guideBarbellCurlStep1": {
+    "description": "Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "guideBarbellCurlStep2": "Îndoaie coatele și ridică bara spre piept.",
   "guideBarbellCurlStep3": "Coboară lent până la brațe întinse.",
   "guideBarbellCurlMistake": "te lași pe spate ca să ridici. Stai drept și alege o greutate mai mică.",
@@ -1583,6 +1593,16 @@
     }
   },
   "workoutHintFirst": "Prima dată: învață mișcarea, fără grabă.",
+  "workoutWarmupSet": "Serie de încălzire",
+  "workoutHintWarmupSet": "Serie ușoară, înainte de {work}. Nu se numără la serii și recorduri.",
+  "@workoutHintWarmupSet": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).",
+    "placeholders": {
+      "work": {
+        "type": "String"
+      }
+    }
+  },
   "workoutHintTest": "Fă câte repetări poți cu formă corectă și oprește-te cu 1–2 repetări înainte să nu mai poți.",
   "workoutHintFromTest": "Din setul de test: azi lucrezi cu {target}.",
   "@workoutHintFromTest": {
@@ -1606,8 +1626,63 @@
   "workoutWarmupTimeLeft": "Timp rămas",
   "workoutWarmupDone": "Am terminat încălzirea",
   "workoutWarmupSkip": "Sari peste",
-  "warmupCardio": "3 minute pe bicicletă sau mers alert, într-un ritm ușor.",
-  "warmupMarch": "1 minut de mers pe loc, într-un ritm ușor.",
+  "warmupBike": "3 minute pe bicicletă, într-un ritm ușor.",
+  "@warmupBike": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupHighKnees": "3 minute de mers pe loc cu genunchii sus, într-un ritm ușor.",
+  "@warmupHighKnees": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupSideSteps": "3 minute de pași laterali cu brațele sus, într-un ritm ușor.",
+  "@warmupSideSteps": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupEasyMarch": "3 minute de mers pe loc, într-un ritm ușor.",
+  "@warmupEasyMarch": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupSheetSubtitle": "Cardio-ul din încălzire, cu echipamentul din profilul {profile} sau fără aparat.",
+  "@warmupSheetSubtitle": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "warmupChoose": "Alege varianta",
+  "warmupBikeName": "Bicicletă",
+  "warmupBikeStep1": "Reglează șaua cât genunchiul să rămână ușor îndoit când pedala e jos.",
+  "@warmupBikeStep1": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupBikeStep2": "Pedalează lin, cu rezistență mică.",
+  "warmupBikeStep3": "Păstrează un ritm la care poți vorbi.",
+  "warmupBikeMistake": "pornești cu rezistență mare. Începe ușor, ca să te încălzești treptat.",
+  "warmupHighKneesName": "Mers pe loc cu genunchii sus",
+  "warmupHighKneesStep1": "Stai drept, cu tălpile la lățimea șoldurilor.",
+  "@warmupHighKneesStep1": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupHighKneesStep2": "Ridică pe rând câte un genunchi, cel mult până la nivelul șoldului.",
+  "warmupHighKneesStep3": "Pune talpa jos ușor și mișcă brațele ca la mers.",
+  "warmupHighKneesMistake": "te lași pe spate ca să ridici genunchiul mai sus. Stai drept și ridică-l doar cât poți.",
+  "warmupSideStepsName": "Pași laterali cu brațele sus",
+  "warmupSideStepsStep1": "Stai drept, cu genunchii ușor îndoiți.",
+  "@warmupSideStepsStep1": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupSideStepsStep2": "Fă un pas lateral și apropie celălalt picior, apoi întoarce-te în partea cealaltă.",
+  "warmupSideStepsStep3": "La fiecare pas ridică brațele lateral, apoi în sus, și coboară-le.",
+  "warmupSideStepsMistake": "ridici umerii spre urechi. Ține-i jos și ridică brațele doar cât e comod.",
+  "warmupEasyMarchName": "Mers pe loc",
+  "warmupEasyMarchStep1": "Stai drept, cu brațele pe lângă corp.",
+  "@warmupEasyMarchStep1": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupEasyMarchStep2": "Mergi pe loc cu pași mici, ridicând puțin tălpile.",
+  "warmupEasyMarchStep3": "Păstrează un ritm la care poți vorbi.",
+  "warmupEasyMarchMistake": "calci apăsat. Pune talpa jos ușor.",
   "warmupShoulders": "Rotiri de umeri și brațe, câte 10 în fiecare sens.",
   "warmupSquats": "10 genuflexiuni ușoare, fără greutate.",
   "warmupHips": "10 rotiri ale șoldurilor, lent și controlat.",
@@ -3199,7 +3274,7 @@
     }
   },
   "extraCardioBike": "Pe bicicletă, în ritm de conversație",
-  "extraCardioWalk": "Mers alert, în ritm de conversație",
+  "extraCardioWalk": "Mers alert, afară sau pe loc, în ritm de conversație",
   "extraSecondDay": "E a doua zi la rând de antrenament. Dacă mâine vrei încă una, îți recomandăm o zi de pauză.",
   "extraThirdDay": "E a treia zi la rând de antrenament. Îți recomandăm o zi de pauză; dacă totuși vrei, mergi mai ușor.",
   "extraOverWeekly": "Ai deja {count} antrenamente săptămâna asta. Corpul se reface și crește în zilele de pauză.",

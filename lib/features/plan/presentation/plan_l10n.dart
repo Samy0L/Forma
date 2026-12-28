@@ -1,4 +1,5 @@
 import '../../../l10n/app_localizations.dart';
+import '../../onboarding/domain/equipment.dart';
 import '../../onboarding/presentation/onboarding_l10n.dart';
 import '../domain/exercise.dart';
 import '../domain/session_key.dart';
@@ -59,14 +60,15 @@ extension SessionKeyL10n on SessionKey {
 extension ExerciseL10n on Exercise {
   String name(AppLocalizations l) => id.name(l);
 
-  /// Aparatul din rândurile planului („Presă piept”, „Gantere”, „Fără aparat”).
-  String gearLabel(AppLocalizations l) => gear?.name(l) ?? l.equipmentNone;
+  /// Aparatul din rândurile planului („Presă piept”, „Gantere”, „Fără aparat”): cel din [equipment].
+  String gearLabel(AppLocalizations l, Set<EquipmentType> equipment) =>
+      gearWith(equipment)?.name(l) ?? l.equipmentNone;
 
   /// Aparatul din cardurile Forță („Aparat presă piept”, „Aparat la 45°”).
-  String strengthGearLabel(AppLocalizations l) => switch (id) {
+  String strengthGearLabel(AppLocalizations l, Set<EquipmentType> equipment) => switch (id) {
     ExerciseId.machineChestPress => l.strengthGearChestPress,
     ExerciseId.legPress => l.strengthGearLegPress,
-    _ => gearLabel(l),
+    _ => gearLabel(l, equipment),
   };
 
   /// „pe picior”, „pe braț”, „pe parte” pentru exercițiile făcute pe rând.

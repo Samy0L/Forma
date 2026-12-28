@@ -3533,6 +3533,12 @@ abstract class AppLocalizations {
   /// **'sprijinit pe bancă'**
   String get positionBenchSupported;
 
+  /// No description provided for @positionHandSupported.
+  ///
+  /// In ro, this message translates to:
+  /// **'sprijinit pe o mână'**
+  String get positionHandSupported;
+
   /// No description provided for @positionBentOver.
   ///
   /// In ro, this message translates to:
@@ -4031,10 +4037,10 @@ abstract class AppLocalizations {
   /// **'ridici umerii spre urechi. Ține-i jos în timp ce tragi.'**
   String get guideMachineRowMistake;
 
-  /// No description provided for @guideOneArmDumbbellRowStep1.
+  /// Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'Sprijină o mână și un genunchi pe bancă, cu spatele drept.'**
+  /// **'Sprijină o mână pe bancă, pe un scaun stabil sau pe genunchi, cu spatele drept.'**
   String get guideOneArmDumbbellRowStep1;
 
   /// No description provided for @guideOneArmDumbbellRowStep2.
@@ -4463,10 +4469,10 @@ abstract class AppLocalizations {
   /// **'îți duci coatele în față. Ține-le lipite de corp.'**
   String get guideCableTricepsPushdownMistake;
 
-  /// No description provided for @guideDumbbellKickbackStep1.
+  /// Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'Sprijină o mână pe bancă și ține brațul cu gantera lipit de corp, cu cotul îndoit.'**
+  /// **'Sprijină o mână pe bancă, pe un scaun stabil sau pe genunchi și ține brațul cu gantera lipit de corp, cu cotul îndoit.'**
   String get guideDumbbellKickbackStep1;
 
   /// No description provided for @guideDumbbellKickbackStep2.
@@ -4535,10 +4541,10 @@ abstract class AppLocalizations {
   /// **'îți duci coatele în față. Ține-le lângă corp.'**
   String get guideCableCurlMistake;
 
-  /// No description provided for @guideBarbellCurlStep1.
+  /// Text schimbat (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'Prinde bara EZ pe porțiunile înclinate, cu palmele în sus.'**
+  /// **'Prinde bara la lățimea umerilor, cu palmele în sus; la bara EZ, pe porțiunile înclinate.'**
   String get guideBarbellCurlStep1;
 
   /// No description provided for @guideBarbellCurlStep2.
@@ -5153,6 +5159,18 @@ abstract class AppLocalizations {
   /// **'Prima dată: învață mișcarea, fără grabă.'**
   String get workoutHintFirst;
 
+  /// No description provided for @workoutWarmupSet.
+  ///
+  /// In ro, this message translates to:
+  /// **'Serie de încălzire'**
+  String get workoutWarmupSet;
+
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Serie ușoară, înainte de {work}. Nu se numără la serii și recorduri.'**
+  String workoutHintWarmupSet(String work);
+
   /// No description provided for @workoutHintTest.
   ///
   /// In ro, this message translates to:
@@ -5207,17 +5225,161 @@ abstract class AppLocalizations {
   /// **'Sari peste'**
   String get workoutWarmupSkip;
 
-  /// No description provided for @warmupCardio.
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'3 minute pe bicicletă sau mers alert, într-un ritm ușor.'**
-  String get warmupCardio;
+  /// **'3 minute pe bicicletă, într-un ritm ușor.'**
+  String get warmupBike;
 
-  /// No description provided for @warmupMarch.
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'1 minut de mers pe loc, într-un ritm ușor.'**
-  String get warmupMarch;
+  /// **'3 minute de mers pe loc cu genunchii sus, într-un ritm ușor.'**
+  String get warmupHighKnees;
+
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'3 minute de pași laterali cu brațele sus, într-un ritm ușor.'**
+  String get warmupSideSteps;
+
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'3 minute de mers pe loc, într-un ritm ușor.'**
+  String get warmupEasyMarch;
+
+  /// No description provided for @warmupSheetSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cardio-ul din încălzire, cu echipamentul din profilul {profile} sau fără aparat.'**
+  String warmupSheetSubtitle(String profile);
+
+  /// No description provided for @warmupChoose.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege varianta'**
+  String get warmupChoose;
+
+  /// No description provided for @warmupBikeName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bicicletă'**
+  String get warmupBikeName;
+
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Reglează șaua cât genunchiul să rămână ușor îndoit când pedala e jos.'**
+  String get warmupBikeStep1;
+
+  /// No description provided for @warmupBikeStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pedalează lin, cu rezistență mică.'**
+  String get warmupBikeStep2;
+
+  /// No description provided for @warmupBikeStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrează un ritm la care poți vorbi.'**
+  String get warmupBikeStep3;
+
+  /// No description provided for @warmupBikeMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'pornești cu rezistență mare. Începe ușor, ca să te încălzești treptat.'**
+  String get warmupBikeMistake;
+
+  /// No description provided for @warmupHighKneesName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mers pe loc cu genunchii sus'**
+  String get warmupHighKneesName;
+
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Stai drept, cu tălpile la lățimea șoldurilor.'**
+  String get warmupHighKneesStep1;
+
+  /// No description provided for @warmupHighKneesStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică pe rând câte un genunchi, cel mult până la nivelul șoldului.'**
+  String get warmupHighKneesStep2;
+
+  /// No description provided for @warmupHighKneesStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pune talpa jos ușor și mișcă brațele ca la mers.'**
+  String get warmupHighKneesStep3;
+
+  /// No description provided for @warmupHighKneesMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te lași pe spate ca să ridici genunchiul mai sus. Stai drept și ridică-l doar cât poți.'**
+  String get warmupHighKneesMistake;
+
+  /// No description provided for @warmupSideStepsName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pași laterali cu brațele sus'**
+  String get warmupSideStepsName;
+
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Stai drept, cu genunchii ușor îndoiți.'**
+  String get warmupSideStepsStep1;
+
+  /// No description provided for @warmupSideStepsStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Fă un pas lateral și apropie celălalt picior, apoi întoarce-te în partea cealaltă.'**
+  String get warmupSideStepsStep2;
+
+  /// No description provided for @warmupSideStepsStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'La fiecare pas ridică brațele lateral, apoi în sus, și coboară-le.'**
+  String get warmupSideStepsStep3;
+
+  /// No description provided for @warmupSideStepsMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'ridici umerii spre urechi. Ține-i jos și ridică brațele doar cât e comod.'**
+  String get warmupSideStepsMistake;
+
+  /// No description provided for @warmupEasyMarchName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mers pe loc'**
+  String get warmupEasyMarchName;
+
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Stai drept, cu brațele pe lângă corp.'**
+  String get warmupEasyMarchStep1;
+
+  /// No description provided for @warmupEasyMarchStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mergi pe loc cu pași mici, ridicând puțin tălpile.'**
+  String get warmupEasyMarchStep2;
+
+  /// No description provided for @warmupEasyMarchStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrează un ritm la care poți vorbi.'**
+  String get warmupEasyMarchStep3;
+
+  /// No description provided for @warmupEasyMarchMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'calci apăsat. Pune talpa jos ușor.'**
+  String get warmupEasyMarchMistake;
 
   /// No description provided for @warmupShoulders.
   ///
@@ -8786,7 +8948,7 @@ abstract class AppLocalizations {
   /// No description provided for @extraCardioWalk.
   ///
   /// In ro, this message translates to:
-  /// **'Mers alert, în ritm de conversație'**
+  /// **'Mers alert, afară sau pe loc, în ritm de conversație'**
   String get extraCardioWalk;
 
   /// No description provided for @extraSecondDay.

@@ -3,6 +3,7 @@ import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/start_weight.dart';
 import '../../plan/domain/weekly_plan.dart';
 import 'progression.dart';
+import 'warmup_set.dart';
 import 'workout_log.dart';
 
 /// Unde e antrenamentul ghidat.
@@ -31,6 +32,8 @@ class GuidedWorkout {
     required this.amount,
     required this.openedAt,
     this.restEndsAt,
+    this.warmupSetDone,
+    this.warmupSetSkipped = false,
   });
 
   /// Pornește un antrenament nou cu exercițiile din [session] (înlocuirile deja aplicate).
@@ -86,6 +89,10 @@ class GuidedWorkout {
   /// Sfârșitul pauzei dintre serii; `null` fără pauză.
   final DateTime? restEndsAt;
 
+  /// Seria de încălzire făcută ([WarmupSet]). Doar pe ecran: nu intră în [log].
+  final ({ExerciseId exercise, int amount, double weightKg})? warmupSetDone;
+  final bool warmupSetSkipped;
+
   // ── Citire ────────────────────────────────────────────────────────────
 
   WorkoutPhase get phase {
@@ -104,6 +111,19 @@ class GuidedWorkout {
 
   /// Seria următoare e setul de test.
   bool get isTestSetNext => exerciseLog.testPending;
+
+  /// Urmează seria de încălzire: la primul exercițiu cu greutate la care se ajunge, înainte de prima
+  /// serie de lucru cu greutate. Nu apare într-un antrenament cu set de test.
+  bool get isWarmupSetNext =>
+      warmupSetDone == null &&
+      !warmupSetSkipped &&
+      !log.allLogs.any((e) => e.testSet || e.workSets.any((s) => s.weightKg != null)) &&
+      _warmupWeightKg != null;
+
+  /// Greutatea seriilor de lucru de acum, fără ce e în steppere.
+  double? get workingWeightKg => exerciseLog.nextWeightKg(exercise.load.stepKg);
+
+  double? get _warmupWeightKg => WarmupSet.weightKg(exercise, workingWeightKg);
 
   /// Toate seriile exercițiului curent sunt făcute („Exercițiu terminat”).
   bool get isExerciseDone => exerciseLog.isDone;
@@ -169,8 +189,13 @@ class GuidedWorkout {
   /// „Am terminat seria”: salvează seria cu valorile din steppere. După setul de test calculează
   /// greutatea de lucru. Între serii pornește pauza de 90 s; după ultima serie nu.
   /// Apăsat în timpul pauzei, o oprește și salvează seria.
+  /// Seria de încălzire nu se salvează: după ea vine pauza, apoi seria 1 la greutatea de lucru.
   GuidedWorkout completeSet(DateTime now) {
     if (phase != WorkoutPhase.exercise || isExerciseDone) return this;
+    if (isWarmupSetNext) {
+      final done = (exercise: exercise.id, amount: amount, weightKg: weightKg!);
+      return _copy(warmupSetDone: done)._focus(current)._copy(restEndsAt: now.add(restDuration));
+    }
     final test = isTestSetNext;
     final set = SetLog(
       amount: amount,
@@ -187,6 +212,9 @@ class GuidedWorkout {
       clearRest: updated.isDone,
     );
   }
+
+  /// „Sari peste” seria de încălzire: direct la seria 1.
+  GuidedWorkout skipWarmupSet() => isWarmupSetNext ? _copy(warmupSetSkipped: true)._focus(current) : this;
 
   /// „Sari peste” pauza.
   GuidedWorkout skipRest() => _copy(clearRest: true);
@@ -236,13 +264,16 @@ class GuidedWorkout {
   GuidedWorkout _focus(int index) {
     final target = log.exercises[index];
     final step = ExerciseCatalog.byId(target.exercise).load.stepKg;
-    return GuidedWorkout._(
+    final next = GuidedWorkout._(
       log: log,
       current: index,
       weightKg: target.nextWeightKg(step),
       amount: target.targetAmount,
       openedAt: openedAt,
+      warmupSetDone: warmupSetDone,
+      warmupSetSkipped: warmupSetSkipped,
     );
+    return next.isWarmupSetNext ? next._copy(weightKg: next._warmupWeightKg, amount: WarmupSet.reps) : next;
   }
 
   WorkoutLog _replaceAt(int index, ExerciseLog exercise) =>
@@ -255,9 +286,18 @@ class GuidedWorkout {
     amount: amount,
     openedAt: openedAt,
     restEndsAt: restEndsAt,
+    warmupSetDone: warmupSetDone,
+    warmupSetSkipped: warmupSetSkipped,
   );
 
-  GuidedWorkout _copy({double? weightKg, int? amount, DateTime? restEndsAt, bool clearRest = false}) =>
+  GuidedWorkout _copy({
+    double? weightKg,
+    int? amount,
+    DateTime? restEndsAt,
+    bool clearRest = false,
+    ({ExerciseId exercise, int amount, double weightKg})? warmupSetDone,
+    bool? warmupSetSkipped,
+  }) =>
       GuidedWorkout._(
         log: log,
         current: current,
@@ -265,5 +305,7 @@ class GuidedWorkout {
         amount: amount ?? this.amount,
         openedAt: openedAt,
         restEndsAt: clearRest ? null : (restEndsAt ?? this.restEndsAt),
+        warmupSetDone: warmupSetDone ?? this.warmupSetDone,
+        warmupSetSkipped: warmupSetSkipped ?? this.warmupSetSkipped,
       );
 }

@@ -6,6 +6,7 @@ import 'package:forma/features/plan/domain/plan_generator.dart';
 import 'package:forma/features/plan/domain/split_planner.dart';
 import 'package:forma/features/plan/domain/start_weight.dart';
 import 'package:forma/features/plan/domain/weekday.dart';
+import 'package:forma/features/plan/domain/warmup.dart';
 import 'package:forma/features/plan/domain/weekly_plan.dart';
 
 import '../../support/plan_fixtures.dart';
@@ -73,8 +74,8 @@ void main() {
       ]);
     });
 
-    test('încălzire cu bicicletă în sală, fără zone evitate, 5 aparate confirmate', () {
-      expect(plan.sessions.every((s) => s.warmup == WarmupKind.bikeAndMobility), isTrue);
+    test('sala din design n-are bicicletă: încălzire fără aparat, fără zone evitate, 5 aparate confirmate', () {
+      expect(plan.sessions.every((s) => s.warmup == WarmupCardio.highKneesMarch), isTrue);
       expect(plan.avoidedAreas, isEmpty);
       expect(plan.equipmentCount, 5);
       expect(plan.variant, 0);
@@ -146,7 +147,7 @@ void main() {
         ExerciseId.dumbbellShoulderPress,
         ExerciseId.plank,
       ]);
-      expect(plan.sessions.first.warmup, WarmupKind.mobilityOnly);
+      expect(plan.sessions.first.warmup, WarmupCardio.highKneesMarch);
     });
 
     test('acasă cu bicicletă → încălzire cu bicicletă', () {
@@ -156,7 +157,7 @@ void main() {
           equipment: {EquipmentType.dumbbells, EquipmentType.exerciseBike},
         ),
       );
-      expect(plan.sessions.first.warmup, WarmupKind.bikeAndMobility);
+      expect(plan.sessions.first.warmup, WarmupCardio.exerciseBike);
     });
 
     test('fără niciun aparat: tot 6 exerciții, toate cu greutatea corpului', () {
