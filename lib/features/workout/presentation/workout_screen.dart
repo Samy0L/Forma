@@ -17,6 +17,7 @@ import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/plan_generator.dart';
 import '../../plan/domain/plan_replacements.dart';
 import '../../plan/domain/start_weight.dart';
+import '../../plan/domain/warmup.dart';
 import '../../plan/domain/weekday.dart';
 import '../../plan/domain/weekly_plan.dart';
 import '../../plan/presentation/plan_l10n.dart';
@@ -63,7 +64,9 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
 
   /// Sesiunea nou pornită, de scris în istoric după primul cadru.
   PlannedSession? _started;
-  WarmupKind _warmup = WarmupKind.bikeAndMobility;
+
+  /// Cardio-ul din încălzire, din echipamentul planului.
+  WarmupCardio _warmup = WarmupCardio.easyMarch;
   final Map<ExerciseId, ExerciseTarget> _targets = {};
 
   late final KeepScreenOn _screen;
@@ -91,6 +94,7 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     final history = ref.read(workoutHistoryProvider);
     final now = _now();
     if (plan != null) {
+      _warmup = WarmupPlanner.defaultFor(equipment: plan.input.equipment, injuries: plan.input.injuries);
       final launch = WorkoutLaunch.resolve(
         plan: plan,
         history: history,
@@ -103,7 +107,6 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
         case ResumeWorkout(:final log, :final goTo):
           final resumed = GuidedWorkout.resume(log, now: now);
           _workout = goTo == null ? resumed : resumed.goTo(goTo);
-          _warmup = _warmupFor(plan, log.session) ?? _warmup;
         case StartWorkout(:final session, :final startAt):
           _workout = GuidedWorkout.start(
             id: 'w${now.microsecondsSinceEpoch}-${history.workouts.length}',
@@ -113,7 +116,6 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
             startAt: startAt,
           );
           _started = session;
-          _warmup = session.warmup;
         case NoWorkout():
           break;
       }
@@ -144,13 +146,6 @@ class _WorkoutScreenState extends ConsumerState<WorkoutScreen> {
     _lifecycle.dispose();
     _screen.disable();
     super.dispose();
-  }
-
-  static WarmupKind? _warmupFor(WeeklyPlan plan, Object key) {
-    for (final s in plan.sessions) {
-      if (s.key == key) return s.warmup;
-    }
-    return null;
   }
 
   Future<void> _afterOpen() async {

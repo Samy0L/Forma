@@ -3077,11 +3077,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workoutWarmupSkip => 'Skip';
 
   @override
-  String get warmupCardio =>
-      '3 minutes on the bike or brisk walking, at an easy pace.';
+  String get warmupBike => '3 minutes on the bike, at an easy pace.';
 
   @override
-  String get warmupMarch => '1 minute of marching in place, at an easy pace.';
+  String get warmupHighKnees =>
+      '3 minutes of marching in place with high knees, at an easy pace.';
+
+  @override
+  String get warmupSideSteps =>
+      '3 minutes of side steps with your arms up, at an easy pace.';
+
+  @override
+  String get warmupEasyMarch =>
+      '3 minutes of marching in place, at an easy pace.';
 
   @override
   String get warmupShoulders =>
@@ -5298,7 +5306,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get extraCardioBike => 'On the bike, at a conversational pace';
 
   @override
-  String get extraCardioWalk => 'Brisk walk, at a conversational pace';
+  String get extraCardioWalk =>
+      'Brisk walk, outside or in place, at a conversational pace';
 
   @override
   String get extraSecondDay =>

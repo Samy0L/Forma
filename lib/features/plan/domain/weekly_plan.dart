@@ -4,6 +4,7 @@ import 'exercise.dart';
 import 'session_key.dart';
 import 'split_planner.dart';
 import 'start_weight.dart';
+import 'warmup.dart';
 import 'weekday.dart';
 
 /// Tot ce folosește generatorul: răspunsurile din onboarding.
@@ -111,9 +112,6 @@ class PlannedExercise {
   String toString() => '${exercise.id.name} $prescription @ $load${testSetFirst ? ' (test)' : ''}';
 }
 
-/// Încălzirea: cu bicicletă în sală (sau dacă ai bicicletă acasă), altfel doar mobilitate.
-enum WarmupKind { bikeAndMobility, mobilityOnly }
-
 /// O zi din plan: încălzire, exerciții, revenire.
 class PlannedSession {
   const PlannedSession({required this.schedule, required this.warmup, required this.exercises});
@@ -122,7 +120,9 @@ class PlannedSession {
   static const int cooldownMinutes = 4;
 
   final ScheduledSession schedule;
-  final WarmupKind warmup;
+
+  /// Cardio-ul implicit din încălzire ([WarmupPlanner]).
+  final WarmupCardio warmup;
   final List<PlannedExercise> exercises;
 
   Weekday get day => schedule.day;

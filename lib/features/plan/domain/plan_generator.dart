@@ -6,6 +6,7 @@ import 'exercise_catalog.dart';
 import 'session_templates.dart';
 import 'split_planner.dart';
 import 'start_weight.dart';
+import 'warmup.dart';
 import 'weekly_plan.dart';
 
 /// Generează planul săptămânal din răspunsurile de onboarding.
@@ -24,9 +25,7 @@ abstract final class PlanGenerator {
   static WeeklyPlan generate(PlanInput input, {int variant = 0, Set<ExerciseId>? retired}) {
     final avoided = <BodyArea>{};
     final skip = retired ?? ExerciseCatalog.retired;
-    final warmup = input.profile == EquipmentProfileKind.gym || input.equipment.contains(EquipmentType.exerciseBike)
-        ? WarmupKind.bikeAndMobility
-        : WarmupKind.mobilityOnly;
+    final warmup = WarmupPlanner.defaultFor(equipment: input.equipment, injuries: input.injuries);
 
     final sessions = [
       for (final scheduled in SplitPlanner.schedule(input.days))

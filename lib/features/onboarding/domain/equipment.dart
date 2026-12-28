@@ -32,7 +32,7 @@ enum EquipmentType {
   abWheel,
   resistanceBands,
 
-  /// Folosită doar la încălzire („bicicletă + mobilitate”), nu în exerciții.
+  /// Folosită doar la încălzire și la cardio-ul de recuperare, nu în exerciții.
   exerciseBike,
 }
 

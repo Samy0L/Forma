@@ -3087,11 +3087,18 @@ class AppLocalizationsRo extends AppLocalizations {
   String get workoutWarmupSkip => 'Sari peste';
 
   @override
-  String get warmupCardio =>
-      '3 minute pe bicicletă sau mers alert, într-un ritm ușor.';
+  String get warmupBike => '3 minute pe bicicletă, într-un ritm ușor.';
 
   @override
-  String get warmupMarch => '1 minut de mers pe loc, într-un ritm ușor.';
+  String get warmupHighKnees =>
+      '3 minute de mers pe loc cu genunchii sus, într-un ritm ușor.';
+
+  @override
+  String get warmupSideSteps =>
+      '3 minute de pași laterali cu brațele sus, într-un ritm ușor.';
+
+  @override
+  String get warmupEasyMarch => '3 minute de mers pe loc, într-un ritm ușor.';
 
   @override
   String get warmupShoulders =>
@@ -5336,7 +5343,8 @@ class AppLocalizationsRo extends AppLocalizations {
   String get extraCardioBike => 'Pe bicicletă, în ritm de conversație';
 
   @override
-  String get extraCardioWalk => 'Mers alert, în ritm de conversație';
+  String get extraCardioWalk =>
+      'Mers alert, afară sau pe loc, în ritm de conversație';
 
   @override
   String get extraSecondDay =>

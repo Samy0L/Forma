@@ -1,5 +1,5 @@
 import '../../../l10n/app_localizations.dart';
-import '../../plan/domain/weekly_plan.dart';
+import '../../plan/domain/warmup.dart';
 import '../domain/workout_hint.dart';
 
 /// O serie: „10 × 20 kg”, „12 rep.”, „30 s”. La gantere, greutatea e pe mână.
@@ -22,11 +22,13 @@ String hintText(AppLocalizations l, WorkoutHint hint, {required bool hold}) => s
     ),
 };
 
-/// Pașii încălzirii (6 min), după tipul ei din plan.
-List<String> warmupSteps(AppLocalizations l, WarmupKind kind) => [
-  switch (kind) {
-    WarmupKind.bikeAndMobility => l.warmupCardio,
-    WarmupKind.mobilityOnly => l.warmupMarch,
+/// Pașii încălzirii (6 min): cardio-ul ales, apoi mobilitatea.
+List<String> warmupSteps(AppLocalizations l, WarmupCardio cardio) => [
+  switch (cardio) {
+    WarmupCardio.exerciseBike => l.warmupBike,
+    WarmupCardio.highKneesMarch => l.warmupHighKnees,
+    WarmupCardio.sideSteps => l.warmupSideSteps,
+    WarmupCardio.easyMarch => l.warmupEasyMarch,
   },
   l.warmupShoulders,
   l.warmupHips,

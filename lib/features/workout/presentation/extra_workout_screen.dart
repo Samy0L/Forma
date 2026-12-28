@@ -121,7 +121,7 @@ class _ExtraWorkoutScreenState extends ConsumerState<ExtraWorkoutScreen> {
           children: [
             if (workout.cardio case final cardio?)
               ListSummaryRow(
-                icon: AppIcons.bike,
+                icon: cardio.onBike ? AppIcons.bike : AppIcons.flame,
                 title: l10n.extraCardio(l10n.minutesShort(cardio.minutes)),
                 detail: cardio.onBike ? l10n.extraCardioBike : l10n.extraCardioWalk,
               ),

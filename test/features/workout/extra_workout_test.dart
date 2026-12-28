@@ -4,6 +4,7 @@ import 'package:forma/features/onboarding/domain/equipment.dart';
 import 'package:forma/features/onboarding/domain/onboarding_answers.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/plan/domain/split_planner.dart';
+import 'package:forma/features/plan/domain/warmup.dart';
 import 'package:forma/features/plan/domain/weekly_plan.dart';
 import 'package:forma/features/workout/domain/extra_workout.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
@@ -118,7 +119,17 @@ void main() {
     expect(w.focus, isEmpty);
     expect(exercises(w).every((e) => e.isMobility), isTrue);
     expect(exercises(w), isNotEmpty);
-    expect(w.cardio, const EasyCardio(minutes: 15, onBike: true));
+    expect(w.cardio, const EasyCardio(minutes: 15, onBike: false), reason: 'sala din design n-are bicicletă');
+    final bikeOnly = designSavedPlan(
+      input: designInput(profile: EquipmentProfileKind.home, equipment: const {EquipmentType.exerciseBike}),
+    ).generate();
+    expect(
+      plan(
+        [workout(yesterday, {ExerciseId.legPress: 6, ExerciseId.seatedCableRow: 6, ExerciseId.machineChestPress: 6, ExerciseId.machineShoulderPress: 6, ExerciseId.cableCurl: 6})],
+        on: bikeOnly,
+      ).cardio,
+      const EasyCardio(minutes: 15, onBike: true),
+    );
     expect(
       plan(
         [workout(yesterday, {ExerciseId.legPress: 6, ExerciseId.seatedCableRow: 6, ExerciseId.machineChestPress: 6, ExerciseId.machineShoulderPress: 6, ExerciseId.cableCurl: 6})],
@@ -222,7 +233,9 @@ void main() {
   test('sesiunea e de azi, cu încălzirea profilului', () {
     final w = plan(const []);
     expect(w.session.day.index, now.weekday - 1);
-    expect(w.session.warmup, WarmupKind.bikeAndMobility);
+    expect(w.session.warmup, WarmupCardio.highKneesMarch, reason: 'sala din design n-are bicicletă');
+    final withBike = designSavedPlan(input: designInput(equipment: {...designGym, EquipmentType.exerciseBike})).generate();
+    expect(plan(const [], on: withBike).session.warmup, WarmupCardio.exerciseBike);
   });
 
   test('„Altă variantă”: aceleași grupe, alte exerciții unde există alternative', () {

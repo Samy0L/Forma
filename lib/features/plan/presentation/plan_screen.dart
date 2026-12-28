@@ -23,6 +23,7 @@ import '../domain/exercise_catalog.dart';
 import '../domain/saved_plan.dart';
 import '../domain/week_schedule.dart';
 import '../domain/weekday.dart';
+import '../domain/warmup.dart';
 import '../domain/weekly_plan.dart';
 import 'plan_l10n.dart';
 import 'saved_plan_controller.dart';
@@ -315,10 +316,7 @@ class _SessionList extends StatelessWidget {
         ListSummaryRow(
           icon: AppIcons.flame,
           title: l10n.planWarmup(PlannedSession.warmupMinutes),
-          detail: switch (session.warmup) {
-            WarmupKind.bikeAndMobility => l10n.planWarmupDetail,
-            WarmupKind.mobilityOnly => l10n.planWarmupMobilityDetail,
-          },
+          detail: session.warmup == WarmupCardio.exerciseBike ? l10n.planWarmupDetail : l10n.planWarmupMobilityDetail,
           trailingLabel: l10n.planAuto,
         ),
         for (var i = 0; i < exercises.length; i++)

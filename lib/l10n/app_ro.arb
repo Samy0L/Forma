@@ -1606,8 +1606,22 @@
   "workoutWarmupTimeLeft": "Timp rămas",
   "workoutWarmupDone": "Am terminat încălzirea",
   "workoutWarmupSkip": "Sari peste",
-  "warmupCardio": "3 minute pe bicicletă sau mers alert, într-un ritm ușor.",
-  "warmupMarch": "1 minut de mers pe loc, într-un ritm ușor.",
+  "warmupBike": "3 minute pe bicicletă, într-un ritm ușor.",
+  "@warmupBike": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupHighKnees": "3 minute de mers pe loc cu genunchii sus, într-un ritm ușor.",
+  "@warmupHighKnees": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupSideSteps": "3 minute de pași laterali cu brațele sus, într-un ritm ușor.",
+  "@warmupSideSteps": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupEasyMarch": "3 minute de mers pe loc, într-un ritm ușor.",
+  "@warmupEasyMarch": {
+    "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "warmupShoulders": "Rotiri de umeri și brațe, câte 10 în fiecare sens.",
   "warmupSquats": "10 genuflexiuni ușoare, fără greutate.",
   "warmupHips": "10 rotiri ale șoldurilor, lent și controlat.",
@@ -3199,7 +3213,7 @@
     }
   },
   "extraCardioBike": "Pe bicicletă, în ritm de conversație",
-  "extraCardioWalk": "Mers alert, în ritm de conversație",
+  "extraCardioWalk": "Mers alert, afară sau pe loc, în ritm de conversație",
   "extraSecondDay": "E a doua zi la rând de antrenament. Dacă mâine vrei încă una, îți recomandăm o zi de pauză.",
   "extraThirdDay": "E a treia zi la rând de antrenament. Îți recomandăm o zi de pauză; dacă totuși vrei, mergi mai ușor.",
   "extraOverWeekly": "Ai deja {count} antrenamente săptămâna asta. Corpul se reface și crește în zilele de pauză.",

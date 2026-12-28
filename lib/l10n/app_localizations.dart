@@ -5207,17 +5207,29 @@ abstract class AppLocalizations {
   /// **'Sari peste'**
   String get workoutWarmupSkip;
 
-  /// No description provided for @warmupCardio.
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'3 minute pe bicicletă sau mers alert, într-un ritm ușor.'**
-  String get warmupCardio;
+  /// **'3 minute pe bicicletă, într-un ritm ușor.'**
+  String get warmupBike;
 
-  /// No description provided for @warmupMarch.
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'1 minut de mers pe loc, într-un ritm ușor.'**
-  String get warmupMarch;
+  /// **'3 minute de mers pe loc cu genunchii sus, într-un ritm ușor.'**
+  String get warmupHighKnees;
+
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'3 minute de pași laterali cu brațele sus, într-un ritm ușor.'**
+  String get warmupSideSteps;
+
+  /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'3 minute de mers pe loc, într-un ritm ușor.'**
+  String get warmupEasyMarch;
 
   /// No description provided for @warmupShoulders.
   ///
@@ -8786,7 +8798,7 @@ abstract class AppLocalizations {
   /// No description provided for @extraCardioWalk.
   ///
   /// In ro, this message translates to:
-  /// **'Mers alert, în ritm de conversație'**
+  /// **'Mers alert, afară sau pe loc, în ritm de conversație'**
   String get extraCardioWalk;
 
   /// No description provided for @extraSecondDay.
