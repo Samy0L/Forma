@@ -144,6 +144,7 @@ void main() {
       expect(options, isNotEmpty);
       expect(options.every((o) => o.isAvailableWith(equipment)), isTrue, reason: '$equipment');
       expect(options.contains(WarmupCardio.exerciseBike), equipment.contains(EquipmentType.exerciseBike));
+      expect(options.contains(WarmupCardio.treadmillWalk), equipment.contains(EquipmentType.treadmill));
     }
   });
 

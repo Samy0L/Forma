@@ -387,6 +387,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planWarmupDetail => '· bike + mobility';
 
   @override
+  String get planWarmupTreadmillDetail => '· treadmill walk + mobility';
+
+  @override
   String planCooldown(int minutes) {
     return 'Cool-down · $minutes min';
   }
@@ -3097,6 +3100,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get warmupBike => '3 minutes on the bike, at an easy pace.';
 
   @override
+  String get warmupTreadmill =>
+      '3 minutes of brisk walking on the treadmill, no running.';
+
+  @override
   String get warmupHighKnees =>
       '3 minutes of marching in place with high knees, at an easy pace.';
 
@@ -3132,6 +3139,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get warmupBikeMistake =>
       'you start with high resistance. Begin easy, so you warm up gradually.';
+
+  @override
+  String get warmupTreadmillName => 'Brisk treadmill walk';
+
+  @override
+  String get warmupTreadmillStep1 =>
+      'Clip the safety key to your clothes and start the belt at its lowest speed, with no incline.';
+
+  @override
+  String get warmupTreadmillStep2 =>
+      'Raise the speed gradually to a brisk walk at which you can still talk.';
+
+  @override
+  String get warmupTreadmillStep3 =>
+      'At the end, lower the speed gradually and step off only once the belt has stopped.';
+
+  @override
+  String get warmupTreadmillMistake =>
+      'you hold on to the handrails the whole time. If you need them, slow down.';
 
   @override
   String get warmupHighKneesName => 'March in place, high knees';

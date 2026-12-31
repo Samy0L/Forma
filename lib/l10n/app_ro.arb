@@ -215,6 +215,7 @@
     }
   },
   "planWarmupDetail": "· bicicletă + mobilitate",
+  "planWarmupTreadmillDetail": "· mers pe bandă + mobilitate",
   "planCooldown": "Revenire · {minutes} min",
   "@planCooldown": {
     "placeholders": {
@@ -1632,6 +1633,10 @@
   "@warmupBike": {
     "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
   },
+  "warmupTreadmill": "3 minute de mers alert pe bandă, fără să alergi.",
+  "@warmupTreadmill": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "warmupHighKnees": "3 minute de mers pe loc cu genunchii sus, într-un ritm ușor.",
   "@warmupHighKnees": {
     "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
@@ -1661,6 +1666,14 @@
   "warmupBikeStep2": "Pedalează lin, cu rezistență mică.",
   "warmupBikeStep3": "Păstrează un ritm la care poți vorbi.",
   "warmupBikeMistake": "pornești cu rezistență mare. Începe ușor, ca să te încălzești treptat.",
+  "warmupTreadmillName": "Mers alert pe bandă",
+  "warmupTreadmillStep1": "Prinde cheia de siguranță de haine și pornește banda la viteza cea mai mică, cu panta la 0.",
+  "@warmupTreadmillStep1": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupTreadmillStep2": "Crește viteza treptat, până la un mers alert la care poți vorbi.",
+  "warmupTreadmillStep3": "La final, redu viteza treptat și coboară doar când banda s-a oprit.",
+  "warmupTreadmillMistake": "te ții tot timpul de bare. Dacă ai nevoie de ele, redu viteza.",
   "warmupHighKneesName": "Mers pe loc cu genunchii sus",
   "warmupHighKneesStep1": "Stai drept, cu tălpile la lățimea șoldurilor.",
   "@warmupHighKneesStep1": {

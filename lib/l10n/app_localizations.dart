@@ -773,6 +773,12 @@ abstract class AppLocalizations {
   /// **'· bicicletă + mobilitate'**
   String get planWarmupDetail;
 
+  /// No description provided for @planWarmupTreadmillDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'· mers pe bandă + mobilitate'**
+  String get planWarmupTreadmillDetail;
+
   /// No description provided for @planCooldown.
   ///
   /// In ro, this message translates to:
@@ -5243,6 +5249,12 @@ abstract class AppLocalizations {
   /// **'3 minute pe bicicletă, într-un ritm ușor.'**
   String get warmupBike;
 
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'3 minute de mers alert pe bandă, fără să alergi.'**
+  String get warmupTreadmill;
+
   /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
@@ -5302,6 +5314,36 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'pornești cu rezistență mare. Începe ușor, ca să te încălzești treptat.'**
   String get warmupBikeMistake;
+
+  /// No description provided for @warmupTreadmillName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mers alert pe bandă'**
+  String get warmupTreadmillName;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Prinde cheia de siguranță de haine și pornește banda la viteza cea mai mică, cu panta la 0.'**
+  String get warmupTreadmillStep1;
+
+  /// No description provided for @warmupTreadmillStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Crește viteza treptat, până la un mers alert la care poți vorbi.'**
+  String get warmupTreadmillStep2;
+
+  /// No description provided for @warmupTreadmillStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'La final, redu viteza treptat și coboară doar când banda s-a oprit.'**
+  String get warmupTreadmillStep3;
+
+  /// No description provided for @warmupTreadmillMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te ții tot timpul de bare. Dacă ai nevoie de ele, redu viteza.'**
+  String get warmupTreadmillMistake;
 
   /// No description provided for @warmupHighKneesName.
   ///

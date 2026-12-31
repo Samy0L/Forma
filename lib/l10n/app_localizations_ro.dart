@@ -387,6 +387,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get planWarmupDetail => '· bicicletă + mobilitate';
 
   @override
+  String get planWarmupTreadmillDetail => '· mers pe bandă + mobilitate';
+
+  @override
   String planCooldown(int minutes) {
     return 'Revenire · $minutes min';
   }
@@ -3107,6 +3110,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get warmupBike => '3 minute pe bicicletă, într-un ritm ușor.';
 
   @override
+  String get warmupTreadmill =>
+      '3 minute de mers alert pe bandă, fără să alergi.';
+
+  @override
   String get warmupHighKnees =>
       '3 minute de mers pe loc cu genunchii sus, într-un ritm ușor.';
 
@@ -3141,6 +3148,25 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get warmupBikeMistake =>
       'pornești cu rezistență mare. Începe ușor, ca să te încălzești treptat.';
+
+  @override
+  String get warmupTreadmillName => 'Mers alert pe bandă';
+
+  @override
+  String get warmupTreadmillStep1 =>
+      'Prinde cheia de siguranță de haine și pornește banda la viteza cea mai mică, cu panta la 0.';
+
+  @override
+  String get warmupTreadmillStep2 =>
+      'Crește viteza treptat, până la un mers alert la care poți vorbi.';
+
+  @override
+  String get warmupTreadmillStep3 =>
+      'La final, redu viteza treptat și coboară doar când banda s-a oprit.';
+
+  @override
+  String get warmupTreadmillMistake =>
+      'te ții tot timpul de bare. Dacă ai nevoie de ele, redu viteza.';
 
   @override
   String get warmupHighKneesName => 'Mers pe loc cu genunchii sus';

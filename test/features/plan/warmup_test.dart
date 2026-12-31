@@ -10,7 +10,7 @@ import 'package:forma/l10n/app_localizations.dart';
 import '../../support/plan_fixtures.dart';
 
 void main() {
-  final noCardio = EquipmentType.values.toSet().difference({EquipmentType.exerciseBike});
+  final noCardio = EquipmentType.values.toSet().difference({EquipmentType.exerciseBike, EquipmentType.treadmill});
   final ro = lookupAppLocalizations(const Locale('ro'));
   final en = lookupAppLocalizations(const Locale('en'));
 
@@ -35,7 +35,43 @@ void main() {
     for (final profile in EquipmentProfileKind.values) {
       expect(warmup(profile, {EquipmentType.exerciseBike}), WarmupCardio.exerciseBike);
     }
-    expect(WarmupPlanner.options(equipment: {EquipmentType.exerciseBike}), WarmupCardio.values);
+    expect(WarmupPlanner.options(equipment: {EquipmentType.exerciseBike}), [
+      WarmupCardio.exerciseBike,
+      WarmupCardio.highKneesMarch,
+      WarmupCardio.sideSteps,
+      WarmupCardio.easyMarch,
+    ]);
+  });
+
+  test('banda de alergat: mers alert doar dacă e în profil, fără alergare', () {
+    // Fiecare tip singur și toate fără bandă: doar banda aduce varianta pe bandă.
+    for (final type in EquipmentType.values) {
+      expect(
+        WarmupPlanner.options(equipment: {type}).contains(WarmupCardio.treadmillWalk),
+        type == EquipmentType.treadmill,
+        reason: '$type',
+      );
+    }
+    final without = EquipmentType.values.toSet().difference({EquipmentType.treadmill});
+    expect(WarmupPlanner.options(equipment: without), isNot(contains(WarmupCardio.treadmillWalk)));
+    for (final profile in EquipmentProfileKind.values) {
+      expect(warmup(profile, {EquipmentType.treadmill}), WarmupCardio.treadmillWalk);
+      expect(warmup(profile, without), isNot(WarmupCardio.treadmillWalk));
+      // Cu amândouă, bicicleta rămâne prima; banda e în „Altă variantă”.
+      expect(warmup(profile, {EquipmentType.treadmill, EquipmentType.exerciseBike}), WarmupCardio.exerciseBike);
+    }
+    expect(WarmupPlanner.options(equipment: EquipmentType.values.toSet()), WarmupCardio.values);
+    expect(warmupSteps(ro, WarmupCardio.treadmillWalk).first, '3 minute de mers alert pe bandă, fără să alergi.');
+    expect(warmupSteps(en, WarmupCardio.treadmillWalk).first, contains('no running'));
+  });
+
+  test('banda nu e propusă la dureri de șold, genunchi sau gleznă', () {
+    for (final area in BodyArea.values) {
+      final legs = {BodyArea.hip, BodyArea.knee, BodyArea.ankle}.contains(area);
+      final options = WarmupPlanner.options(equipment: {EquipmentType.treadmill}, injuries: {area});
+      expect(options.contains(WarmupCardio.treadmillWalk), !legs, reason: '$area');
+      expect(options, isNotEmpty);
+    }
   });
 
   test('Acasă: fără sărituri', () {
