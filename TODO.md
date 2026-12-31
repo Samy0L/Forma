@@ -64,8 +64,9 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - „Sari peste” (butonul cu contur din încălzire), deasupra butonului „Am terminat seria”.
 - [x] **Capturile pentru magazine cu „Planul tău”** (ro_3, en_3): refăcute pe 28.12.2026, după v0.14.2, cu o sală fără bicicletă; și în `capturi-plan.zip`.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
-- [ ] **Imaginea aparatului ramat** (31.12.2026): se reface în design (semăna cu presa de piept). Când vine, eu o pun în `design/iconita/aparate-imagini/` și `assets/equipment/`, completez `imageAsset` și scriu descrierea ei. Până atunci apare iconița cu linii.
-- [ ] **Tu: poze cu banda de alergat pentru măsurătoare** (31.12.2026): 5–10 poze în `sala\treadmill\` și `acasa\treadmill\`, înainte de `tool/vision_eval`. Promptul are o linie nouă, deci măsurătoarea se rulează pe versiunea asta.
+- [ ] **Tu: poze cu cele trei tipuri noi pentru măsurătoare** (31.12.2026): câte 5–10 cu banda de alergat (`treadmill`), banca cu suport pentru împins (`benchPressStation`) și banca pentru abdomene (`sitUpBench`), în `sala\<id>\` și `acasa\<id>\`, înainte de `tool/vision_eval`. Promptul s-a schimbat (trei linii noi și cea a ramatului), deci măsurătoarea se rulează pe versiunea asta.
+- [ ] **Tu: numele lungi de aparate la 320 px** (31.12.2026): „Bancă cu suport pentr…” și „Bancă pentru abdome…” se taie, ca în design. Pe două rânduri s-ar vedea întregi, cu rândul de 70 în loc de 68.
+- [ ] **Clipurile pentru cele două exerciții de pe banca pentru abdomene** (31.12.2026): `decline_bench_crunch.mp4` și `decline_bench_knee_raise.mp4` nu au încă prompturi în `design/animatii/`. Până atunci apare silueta.
 - [ ] **Tu: verificarea iconițelor noi** (pasul 7F): rackul, scripetele de perete, banca romană 45°, atașamentul pentru picioare, roata pentru abdomen și benzile elastice sunt desenate în `AppIcons`, pe grila aparatelor (viewBox 32, linie 1,8). Toate, lângă cele 7 existente, la 64 și 24 px, pe fond deschis și închis: `design/png/iconite-noi.png`.
 - [ ] **Notificarea pauzei pe telefon (Android și iPhone)**: ieși din aplicație în timpul pauzei → „Pauza s-a terminat · Urmează seria 2 din 3: …” apare la final (pe Android poate întârzia puțin, mai ales cu ecranul stins); revenind în aplicație, notificarea dispare; cu aplicația deschisă, vibrația se simte (pe Android depinde de setarea „Vibrații la atingere”). În Setări → Aplicații → Forma → Notificări canalul se numește „Pauza dintre serii”.
 - [ ] **Etapa 5: criteriile insignei „Mentor”** (acum vine din datele de test).
@@ -134,6 +135,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **Editor de catalog în panou**: acum corecturile intră doar prin migrări (se văd în git). Un editor ar cere funcții noi de admin cu jurnal, cu aceleași validări.
 - [ ] **Indicațiile vocale în Ghidat** (butonul din design e ascuns; ar cere un pachet text-to-speech, de ex. `flutter_tts`).
 - [ ] **Favoritele** („Salvează la favorite” pe ecranul Exercițiu e ascuns până există un loc unde se văd favoritele).
+- [ ] **Sacul de box** (31.12.2026, din `design/DESIGN-imagini-aparate-2.md`): nu e tip de aparat, pentru că nu avem exerciții pentru el. De reluat dacă apar.
 
 ## Făcute
 

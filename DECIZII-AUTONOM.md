@@ -2467,6 +2467,23 @@ Pornită din `main`, după `design/DESIGN-imagini-aparate.md`. Fără unire în 
 - pgTAP și e2e nu le-am rulat: nu s-a schimbat nicio migrare;
 - comparat cu designul pe randări: 390 (ro), 320 (ro) și 320 cu text 1,3× (en).
 
+### Completarea: ramatul, banca de împins și banca pentru abdomene (31.12.2026)
+
+După `design/DESIGN-imagini-aparate-2.md`, pe aceeași ramură. **Sub-pași:** 6 ramatul; 7 cele două tipuri noi; 8 exercițiile; 9 documentele și verificările.
+
+- **Imaginea băncii de împins** era salvată peste `presa_piept.webp` (presa de piept arăta o bancă cu bară), iar `banca_impins.webp` lipsea. Am mutat-o la numele ei și am readus presa de piept din git.
+- **Rezerva cu iconiță** rămâne pentru orice imagine care nu se poate citi, deși acum toate cele 24 de tipuri au imagine. Testele o verifică la fiecare tip.
+- **Ramatul:** „Cu sprijin la piept”, fără „șezând”; în engleză numele e „Chest-supported row” (era „Seated row machine”). Poziția din player e „în picioare”. Promptul de recunoaștere acceptă și modelele cu scaun, fiindcă în săli există amândouă.
+- **Id-urile:** `benchPressStation` și `sitUpBench`, ultimele din catalog. Banca cu suport intră în familia băncilor la „Nu sunt sigur” și „Ce aparat e?”; banca pentru abdomene e singură în familia ei.
+- **Iconița băncii pentru abdomene** are perna cu linia mai groasă (3,6). `AppIconData` nu știa două grosimi în aceeași iconiță; acum știe (`IconStroke`).
+- **Împinsul la piept cu bara** cere bară dreaptă și ori banca cu suport, ori o bancă și un rack. Fără bară în profil nu apare.
+- **Banca cu suport nu deblochează altceva:** nu ține loc de rack la genuflexiuni (n-are brațe de siguranță) și nici de bancă plată la gantere, ridicări de bazin sau extensii (stâlpii sunt la capăt). Varianta mai sigură; cine are și o bancă obișnuită o adaugă separat.
+- **Recomandarea cu cineva alături** e în pasul 3 al ghidului și apare la toți, și la cei cu rack: ghidul e unul singur, iar sfatul nu strică.
+- **Exercițiile pentru abdomen:** 3 × 10, fără greutate, evitate la dureri de zonă lombară sau de șold. Stau ultimele în locul abdomenului, ca exercițiile de la pasul 14E: primul plan rămâne cu plank și dead bug, iar ele apar la „Generează alt plan”, la înlocuiri și la „Altă variantă”.
+- **Numele lungi** se taie la 320 px („Bancă cu suport pentr…”), ca în design (un rând, cu „…”); foaia cu imaginea și cititorul de ecran le dau întregi. Pe două rânduri s-ar vedea tot numele, dar rândul ar crește la 70. L-am lăsat ca în design; de hotărât în TODO.
+- **Sacul de box** nu era în „Idei pentru versiuni viitoare”, deși designul spune că e; l-am trecut acolo.
+- **Serverul:** nicio migrare. Catalogul de pe server ține doar corecturi, iar exercițiile noi n-au niciuna.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
