@@ -8,7 +8,7 @@ import '../domain/equipment.dart';
 import '../domain/equipment_search.dart';
 import 'onboarding_l10n.dart';
 
-/// Alegerea manuală ajutată de poză: poza deasupra, căutarea și lista celor 21 de tipuri, cu
+/// Alegerea manuală ajutată de poză: poza deasupra, căutarea și lista celor 22 de tipuri, cu
 /// iconițe. Merge complet fără internet; poza stă doar în memorie, cât e deschisă foaia.
 ///
 /// [lead]: de ce se alege manual (fără internet, limita zilnică…), subtitlul aranjării mari.

@@ -1190,6 +1190,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String get equipmentBikeDetail => 'Pentru încălzire';
 
   @override
+  String get equipmentTreadmill => 'Bandă de alergat';
+
+  @override
+  String get equipmentTreadmillDetail => 'Pentru încălzire';
+
+  @override
   String get equipmentPowerRack => 'Rack cu bară de tracțiuni';
 
   @override

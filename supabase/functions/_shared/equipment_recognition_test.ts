@@ -36,7 +36,7 @@ Deno.test("promptul compus e identic cu cel din tool/vision_eval", async () => {
 });
 
 Deno.test("tipurile, schema și textele vin din fișierul comun", () => {
-  equal(TYPES.length, 21);
+  equal(TYPES.length, 22);
   deepStrictEqual([...TYPES], spec.types.map((t) => t.id));
   deepStrictEqual(SCHEMA.properties.type.anyOf[0].enum, [...TYPES]);
   deepStrictEqual(SCHEMA.properties.alternatives.items.enum, [...TYPES]);

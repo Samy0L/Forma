@@ -34,6 +34,9 @@ enum EquipmentType {
 
   /// Folosită doar la încălzire și la cardio-ul de recuperare, nu în exerciții.
   exerciseBike,
+
+  /// Folosită doar la încălzire (mers alert), nu în exerciții.
+  treadmill,
 }
 
 /// Profilul de echipament activ. „+ Profil nou” e amânat; rămân doar Sală și Acasă.

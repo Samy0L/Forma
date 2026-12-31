@@ -2063,6 +2063,18 @@ abstract class AppLocalizations {
   /// **'Pentru încălzire'**
   String get equipmentBikeDetail;
 
+  /// No description provided for @equipmentTreadmill.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bandă de alergat'**
+  String get equipmentTreadmill;
+
+  /// No description provided for @equipmentTreadmillDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru încălzire'**
+  String get equipmentTreadmillDetail;
+
   /// No description provided for @equipmentPowerRack.
   ///
   /// In ro, this message translates to:

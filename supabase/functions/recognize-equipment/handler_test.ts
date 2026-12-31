@@ -246,7 +246,7 @@ Deno.test("limita zilnică: a 31-a scanare e refuzată cu 429", async () => {
 });
 
 Deno.test("răspuns invalid de la model: 502; scanarea rămâne numărată", async () => {
-  const h = harness({ modelText: '{"status":"confident","type":"treadmill","alternatives":[],"confidence":0.9}' });
+  const h = harness({ modelText: '{"status":"confident","type":"rowingMachine","alternatives":[],"confidence":0.9}' });
   const r = await h.call();
   deepStrictEqual([r.status, r.body], [502, { error: "model_error" }]);
   equal(h.state.used, 1);

@@ -122,6 +122,7 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.abWheel => l.equipmentAbWheel,
     EquipmentType.resistanceBands => l.equipmentBands,
     EquipmentType.exerciseBike => l.equipmentBike,
+    EquipmentType.treadmill => l.equipmentTreadmill,
   };
 
   String detail(AppLocalizations l) => switch (this) {
@@ -146,6 +147,7 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.abWheel => l.equipmentAbWheelDetail,
     EquipmentType.resistanceBands => l.equipmentBandsDetail,
     EquipmentType.exerciseBike => l.equipmentBikeDetail,
+    EquipmentType.treadmill => l.equipmentTreadmillDetail,
   };
 
   /// Numele variantei, când utilizatorul alege între ele („Bară dreaptă” / „Bară EZ”).
@@ -202,6 +204,7 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.abWheel => AppIcons.abWheel,
     EquipmentType.resistanceBands => AppIcons.resistanceBands,
     EquipmentType.exerciseBike => AppIcons.bike,
+    EquipmentType.treadmill => AppIcons.treadmill,
   };
 
 }

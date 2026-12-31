@@ -49,10 +49,10 @@ void main() {
 
   test('README-ul leagă fiecare SVG de un singur id din catalog, și invers', () {
     final files = dir.listSync().map((f) => f.uri.pathSegments.last).where((f) => f.endsWith('.svg')).toSet();
-    expect(files, hasLength(21));
+    expect(files, hasLength(22));
     expect(rows.keys.toSet(), files);
     expect(rows.values.toSet(), {for (final t in EquipmentType.values) EnumName(t).name});
-    expect(table, hasLength(21), reason: 'un fișier apare de două ori în tabel');
+    expect(table, hasLength(22), reason: 'un fișier apare de două ori în tabel');
     expect(rows.values.toSet(), hasLength(rows.length), reason: 'un id apare la două fișiere');
   });
 
@@ -117,6 +117,7 @@ void main() {
       EquipmentType.abWheel,
       EquipmentType.resistanceBands,
       EquipmentType.exerciseBike,
+      EquipmentType.treadmill,
     ]) {
       expect(t.similar, [t]);
     }

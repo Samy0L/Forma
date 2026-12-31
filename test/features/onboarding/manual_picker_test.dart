@@ -25,7 +25,7 @@ import '../../support/touch_targets.dart';
 
 const _user = AccountUser(id: 'u1', email: 'ana@example.com', emailConfirmed: true);
 
-/// Alegerea manuală: lista celor 21 de aparate, cu iconițele pe tip (Etapa 13).
+/// Alegerea manuală: lista celor 22 de aparate, cu iconițele pe tip (Etapa 13).
 void main() {
   setUpAll(loadAppFonts);
   late FakeAccountRepository account;
@@ -67,7 +67,7 @@ void main() {
   }
 
   group('iconițele pe tip', () {
-    testWidgets('fiecare din cele 21 de rânduri are iconița tipului lui, fără repetări', (tester) async {
+    testWidgets('fiecare din cele 22 de rânduri are iconița tipului lui, fără repetări', (tester) async {
       final ro = lookupAppLocalizations(const Locale('ro'));
       await openPicker(tester);
       final icons = tester.widgetList<ListRowIcon>(find.byType(ListRowIcon)).map((w) => w.icon).toList();

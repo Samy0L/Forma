@@ -32,6 +32,7 @@ fiecare id apar o singură dată și că iconița din aplicație desenează exac
 | `roata_abdomen.svg` | `abWheel` | `abWheel` | Roată pentru abdomen |
 | `benzi_elastice.svg` | `resistanceBands` | `resistanceBands` | Benzi elastice |
 | `bicicleta.svg` | `exerciseBike` | `bike` | Bicicletă |
+| `banda_alergat.svg` | `treadmill` | `treadmill` | Bandă de alergat |
 
 Unde numele diferă:
 

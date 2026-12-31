@@ -419,4 +419,11 @@ abstract final class AppIcons {
     IconCircle(21.5, 21, 4.5),
     IconPath('M21.5 21L14 11.5M9.5 11h7M13.5 11l-2 17M21.5 21l1-12.5M19.5 8h6'),
   ], viewBox: 32, strokeWidth: 1.8);
+
+  static const treadmill = AppIconData([
+    IconPath('M4 28h24'),
+    IconPath('M3 24.5h19.5l3 2.5'),
+    IconPath('M22 24.5L19.5 7M16.5 7h6.5M20.2 12.5H14'),
+    IconCircle(5.5, 24.5, 1.4),
+  ], viewBox: 32, strokeWidth: 1.8);
 }

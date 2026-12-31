@@ -1183,6 +1183,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipmentBikeDetail => 'For the warm-up';
 
   @override
+  String get equipmentTreadmill => 'Treadmill';
+
+  @override
+  String get equipmentTreadmillDetail => 'For the warm-up';
+
+  @override
   String get equipmentPowerRack => 'Rack with pull-up bar';
 
   @override
