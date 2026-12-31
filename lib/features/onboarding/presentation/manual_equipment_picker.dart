@@ -6,10 +6,11 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/equipment.dart';
 import '../domain/equipment_search.dart';
+import 'equipment_image.dart';
 import 'onboarding_l10n.dart';
 
 /// Alegerea manuală ajutată de poză: poza deasupra, căutarea și lista celor 22 de tipuri, cu
-/// iconițe. Merge complet fără internet; poza stă doar în memorie, cât e deschisă foaia.
+/// miniaturi. Merge complet fără internet; poza stă doar în memorie, cât e deschisă foaia.
 ///
 /// [lead]: de ce se alege manual (fără internet, limita zilnică…), subtitlul aranjării mari.
 /// [reason]: același motiv, scurt, pentru aranjarea compactă („Fără internet. Alege-l din listă.”);
@@ -242,10 +243,9 @@ class _ManualEquipmentPickerState extends State<ManualEquipmentPicker> {
 
   Widget _row(BuildContext context, AppLocalizations l10n, EquipmentType type, {bool highlighted = false}) {
     final owned = widget.owned.contains(type);
-    return ListRow(
-      height: 60,
-      tone: highlighted ? ListRowTone.highlight : ListRowTone.normal,
-      leading: ListRowIcon(type.icon, highlighted: highlighted),
+    return EquipmentListRow(
+      type: type,
+      highlighted: highlighted,
       title: type.variantName(l10n),
       subtitle: type.variantDetail(l10n),
       trailing: owned

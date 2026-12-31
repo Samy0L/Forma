@@ -7,6 +7,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/equipment.dart';
+import 'equipment_image.dart';
 import 'onboarding_controller.dart';
 import 'onboarding_l10n.dart';
 
@@ -103,10 +104,9 @@ class _EquipmentRow extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     void open() => showEquipmentSheet(context, item);
     if (!item.isConfirmed) {
-      return ListRow(
-        height: 68,
-        tone: ListRowTone.highlight,
-        leading: ListRowIcon(item.type.icon, highlighted: true),
+      return EquipmentListRow(
+        type: item.type,
+        highlighted: true,
         title: item.type.name(l10n),
         subtitle: unsureDetail(l10n, item.alternatives),
         subtitleMaxLines: 2,
@@ -114,9 +114,8 @@ class _EquipmentRow extends ConsumerWidget {
         onTap: open,
       );
     }
-    return ListRow(
-      height: 60,
-      leading: ListRowIcon(item.type.icon),
+    return EquipmentListRow(
+      type: item.type,
       title: item.type.name(l10n),
       subtitle: item.type.detail(l10n),
       trailing: Semantics(
@@ -222,9 +221,8 @@ class _AddEquipmentSheet extends ConsumerWidget {
                   child: ListCard(
                     children: [
                       for (final type in available)
-                        ListRow(
-                          height: 60,
-                          leading: ListRowIcon(type.icon),
+                        EquipmentListRow(
+                          type: type,
                           title: type.variantName(l10n),
                           subtitle: type.variantDetail(l10n),
                           trailing: AppIcon(AppIcons.plus, size: 18, color: context.palette.text),

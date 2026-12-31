@@ -59,6 +59,8 @@ class ListRow extends StatelessWidget {
     this.tone = ListRowTone.normal,
     this.subtitleSize = 13,
     this.subtitleMaxLines = 1,
+    this.leadingInset = AppSpacing.s14,
+    this.leadingGap = AppSpacing.s12,
     this.onTap,
     this.selected,
   });
@@ -75,6 +77,10 @@ class ListRow extends StatelessWidget {
 
   /// 2 pe rândul evidențiat din Echipament („Nu sunt sigur: bară dreaptă sau EZ?”).
   final int subtitleMaxLines;
+
+  /// Marginea din stânga și spațiul dintre [leading] și titlu (6 și 10 la miniaturile de aparate).
+  final double leadingInset;
+  final double leadingGap;
   final VoidCallback? onTap;
 
   /// Opțiune dintr-o listă cu o singură alegere (ex. lunile din Comparator): citită ca selectată.
@@ -103,10 +109,10 @@ class ListRow extends StatelessWidget {
     return Container(
       height: height,
       color: bg,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14),
+      padding: EdgeInsets.only(left: leadingInset, right: AppSpacing.s14),
       child: Row(
         children: [
-          if (leading != null) ...[leading!, const SizedBox(width: AppSpacing.s12)],
+          if (leading != null) ...[leading!, SizedBox(width: leadingGap)],
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,
