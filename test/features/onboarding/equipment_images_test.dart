@@ -48,18 +48,6 @@ void main() {
     expect([for (final t in EquipmentType.values) if (t.imageAsset == null) t], [EquipmentType.seatedRowMachine]);
   });
 
-  testWidgets('fiecare imagine e în pachetul aplicației și se decodează (512 × 512)', (tester) async {
-    await tester.runAsync(() async {
-      for (final type in EquipmentType.values) {
-        final asset = type.imageAsset;
-        if (asset == null) continue;
-        final image = await decodeImageFromList((await rootBundle.load(asset)).buffer.asUint8List());
-        expect((image.width, image.height), (512, 512), reason: asset);
-        image.dispose();
-      }
-    });
-  });
-
   testWidgets('Echipament: miniatura de 56 (rază 10) în rândul de 68; fără imagine, iconița pe 40', (tester) async {
     await pumpForma(
       tester,

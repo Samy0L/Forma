@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -74,47 +74,18 @@ Future<Future<EquipmentType?>> _picker(
   return result;
 }
 
-void main() {
-  setUpAll(loadAppFonts);
-  final ro = lookupAppLocalizations(AppLocales.ro);
-  final en = lookupAppLocalizations(AppLocales.en);
-
-  test('fiecare tip are „Cum îl recunoști” (2–3 propoziții, ro/en) și descrierea imaginii, dacă are imagine', () {
-    for (final l in [ro, en]) {
-      final texts = {for (final t in EquipmentType.values) t.recognize(l)};
-      expect(texts, hasLength(EquipmentType.values.length), reason: 'fiecare text e al lui');
-      for (final text in texts) {
-        expect('.'.allMatches(text).length, inInclusiveRange(2, 3), reason: text);
+/// Foaia cu imaginea mare, cap-coadă; rulate și pe telefon (`integration_test/flows_test.dart`).
+void flows() {
+  testWidgets('fiecare imagine e în pachetul aplicației și se decodează (512 × 512)', (tester) async {
+    await tester.runAsync(() async {
+      for (final type in EquipmentType.values) {
+        final asset = type.imageAsset;
+        if (asset == null) continue;
+        final image = await decodeImageFromList((await rootBundle.load(asset)).buffer.asUint8List());
+        expect((image.width, image.height), (512, 512), reason: asset);
+        image.dispose();
       }
-      for (final t in EquipmentType.values) {
-        expect(t.imageDescription(l) != null, t.imageAsset != null, reason: '$t');
-      }
-    }
-    expect(EquipmentType.chestPressMachine.placeDetail(ro), 'La sală · aparat cu greutăți pe ghidaj');
-    expect(EquipmentType.wallCable.placeDetail(ro), 'Acasă · cablu sus și jos, discuri pe tijă');
-    expect(EquipmentType.treadmill.placeDetail(ro), 'La sală sau acasă · pentru încălzire');
-  });
-
-  testWidgets('foaia ca în AparatDetaliu: imaginea pătrată cu descriere, numele, locul, textul, butoanele', (tester) async {
-    final semantics = tester.ensureSemantics();
-    await _picker(tester);
-    await _tapThumb(tester, EquipmentType.chestPressMachine);
-    final sheet = tester.getRect(find.byType(EquipmentDetailSheet));
-    expect((sheet.top, sheet.bottom), (44, 844));
-    final image = find.bySemanticsLabel(
-      'Presă piept: aparat cu scaun și spătar, cu mânere în fața pieptului și o coloană de greutăți în spate',
-    );
-    expect(image, findsOneWidget);
-    expect(tester.getSize(image), const Size(350, 350));
-    Finder inSheet(String text) => find.descendant(of: find.byType(EquipmentDetailSheet), matching: find.text(text));
-    expect(inSheet('PRESĂ PIEPT'), findsOneWidget);
-    expect(inSheet('La sală · aparat cu greutăți pe ghidaj'), findsOneWidget);
-    expect(inSheet('CUM ÎL RECUNOȘTI'), findsOneWidget);
-    expect(inSheet(ro.equipmentRecognizeChestPress), findsOneWidget);
-    // Alăturate, ca în design.
-    expect(tester.getCenter(find.text('Nu e acesta')).dy, tester.getCenter(find.text('Am acest aparat')).dy);
-    expect(find.byKey(const Key('bottom-scroll-fade')), findsNothing, reason: 'la 390 textul încape întreg');
-    semantics.dispose();
+    });
   });
 
   group('alegerea manuală', () {
@@ -201,6 +172,52 @@ void main() {
       expect(c.read(onboardingProvider).items.last, const EquipmentItem.confirmed(EquipmentType.treadmill));
     });
   });
+}
+
+void main() {
+  setUpAll(loadAppFonts);
+  final ro = lookupAppLocalizations(AppLocales.ro);
+  final en = lookupAppLocalizations(AppLocales.en);
+
+  test('fiecare tip are „Cum îl recunoști” (2–3 propoziții, ro/en) și descrierea imaginii, dacă are imagine', () {
+    for (final l in [ro, en]) {
+      final texts = {for (final t in EquipmentType.values) t.recognize(l)};
+      expect(texts, hasLength(EquipmentType.values.length), reason: 'fiecare text e al lui');
+      for (final text in texts) {
+        expect('.'.allMatches(text).length, inInclusiveRange(2, 3), reason: text);
+      }
+      for (final t in EquipmentType.values) {
+        expect(t.imageDescription(l) != null, t.imageAsset != null, reason: '$t');
+      }
+    }
+    expect(EquipmentType.chestPressMachine.placeDetail(ro), 'La sală · aparat cu greutăți pe ghidaj');
+    expect(EquipmentType.wallCable.placeDetail(ro), 'Acasă · cablu sus și jos, discuri pe tijă');
+    expect(EquipmentType.treadmill.placeDetail(ro), 'La sală sau acasă · pentru încălzire');
+  });
+
+  testWidgets('foaia ca în AparatDetaliu: imaginea pătrată cu descriere, numele, locul, textul, butoanele', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _picker(tester);
+    await _tapThumb(tester, EquipmentType.chestPressMachine);
+    final sheet = tester.getRect(find.byType(EquipmentDetailSheet));
+    expect((sheet.top, sheet.bottom), (44, 844));
+    final image = find.bySemanticsLabel(
+      'Presă piept: aparat cu scaun și spătar, cu mânere în fața pieptului și o coloană de greutăți în spate',
+    );
+    expect(image, findsOneWidget);
+    expect(tester.getSize(image), const Size(350, 350));
+    Finder inSheet(String text) => find.descendant(of: find.byType(EquipmentDetailSheet), matching: find.text(text));
+    expect(inSheet('PRESĂ PIEPT'), findsOneWidget);
+    expect(inSheet('La sală · aparat cu greutăți pe ghidaj'), findsOneWidget);
+    expect(inSheet('CUM ÎL RECUNOȘTI'), findsOneWidget);
+    expect(inSheet(ro.equipmentRecognizeChestPress), findsOneWidget);
+    // Alăturate, ca în design.
+    expect(tester.getCenter(find.text('Nu e acesta')).dy, tester.getCenter(find.text('Am acest aparat')).dy);
+    expect(find.byKey(const Key('bottom-scroll-fade')), findsNothing, reason: 'la 390 textul încape întreg');
+    semantics.dispose();
+  });
+
+  flows();
 
   testWidgets('fără imagine (ramatul): iconița mare, fără descriere de imagine, cu același text', (tester) async {
     final semantics = tester.ensureSemantics();
