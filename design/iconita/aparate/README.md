@@ -33,6 +33,8 @@ fiecare id apar o singură dată și că iconița din aplicație desenează exac
 | `benzi_elastice.svg` | `resistanceBands` | `resistanceBands` | Benzi elastice |
 | `bicicleta.svg` | `exerciseBike` | `bike` | Bicicletă |
 | `banda_alergat.svg` | `treadmill` | `treadmill` | Bandă de alergat |
+| `banca_impins.svg` | `benchPressStation` | `benchPressStation` | Bancă cu suport pentru împins |
+| `banca_abdomene.svg` | `sitUpBench` | `sitUpBench` | Bancă pentru abdomene |
 
 Unde numele diferă:
 

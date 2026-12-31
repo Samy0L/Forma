@@ -117,14 +117,20 @@ void flows() {
       expect(await result, EquipmentType.shoulderPressMachine);
     });
 
-    testWidgets('banda de alergat se găsește la căutare și se alege', (tester) async {
-      final result = await _picker(tester);
-      await tester.enterText(find.byType(EditableText), 'alergat');
-      await tester.pumpAndSettle();
-      expect(find.byType(EquipmentListRow), findsOneWidget);
-      await _tap(tester, 'Bandă de alergat');
-      expect(await result, EquipmentType.treadmill);
-    });
+    for (final (type, query, name) in [
+      (EquipmentType.treadmill, 'alergat', 'Bandă de alergat'),
+      (EquipmentType.benchPressStation, 'suport pentru', 'Bancă cu suport pentru împins'),
+      (EquipmentType.sitUpBench, 'abdomene', 'Bancă pentru abdomene'),
+    ]) {
+      testWidgets('tipurile noi se găsesc la căutare și se aleg: $name', (tester) async {
+        final result = await _picker(tester);
+        await tester.enterText(find.byType(EditableText), query);
+        await tester.pumpAndSettle();
+        expect(find.byType(EquipmentListRow), findsOneWidget);
+        await _tap(tester, name);
+        expect(await result, type);
+      });
+    }
 
     testWidgets('miniatura e un buton separat pentru cititorul de ecran; rândul își păstrează numele', (tester) async {
       final semantics = tester.ensureSemantics();

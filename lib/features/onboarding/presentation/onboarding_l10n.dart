@@ -123,6 +123,8 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.resistanceBands => l.equipmentBands,
     EquipmentType.exerciseBike => l.equipmentBike,
     EquipmentType.treadmill => l.equipmentTreadmill,
+    EquipmentType.benchPressStation => l.equipmentBenchPressStation,
+    EquipmentType.sitUpBench => l.equipmentSitUpBench,
   };
 
   String detail(AppLocalizations l) => switch (this) {
@@ -148,6 +150,8 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.resistanceBands => l.equipmentBandsDetail,
     EquipmentType.exerciseBike => l.equipmentBikeDetail,
     EquipmentType.treadmill => l.equipmentTreadmillDetail,
+    EquipmentType.benchPressStation => l.equipmentBenchPressStationDetail,
+    EquipmentType.sitUpBench => l.equipmentSitUpBenchDetail,
   };
 
   /// Numele variantei, când utilizatorul alege între ele („Bară dreaptă” / „Bară EZ”).
@@ -187,6 +191,8 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.resistanceBands => l.equipmentRecognizeBands,
     EquipmentType.exerciseBike => l.equipmentRecognizeBike,
     EquipmentType.treadmill => l.equipmentRecognizeTreadmill,
+    EquipmentType.benchPressStation => l.equipmentRecognizeBenchPressStation,
+    EquipmentType.sitUpBench => l.equipmentRecognizeSitUpBench,
   };
 
   /// Ce se vede în imagine, pentru cititorul de ecran; `null` cât timp aparatul nu are imagine.
@@ -213,6 +219,8 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.resistanceBands => l.equipmentImageBands,
     EquipmentType.exerciseBike => l.equipmentImageBike,
     EquipmentType.treadmill => l.equipmentImageTreadmill,
+    EquipmentType.benchPressStation => l.equipmentImageBenchPressStation,
+    EquipmentType.sitUpBench => l.equipmentImageSitUpBench,
   };
 
   /// „La sală · aparat cu greutăți pe ghidaj”: unde se găsește de obicei și detaliul din listă.
@@ -236,14 +244,15 @@ extension EquipmentTypeL10n on EquipmentType {
 
   /// Aparatele cu care poate fi confundat (aceeași familie), inclusiv el însuși. Familiile erau
   /// tipurile care împărțeau o iconiță până la iconițele pe tip (Etapa 13); echipamentul de la
-  /// pasul 14E e fiecare familia lui: un rack nu se confundă cu o bară.
+  /// pasul 14E e fiecare familia lui: un rack nu se confundă cu o bară. Banca cu suport pentru
+  /// împins e o bancă plată cu suporturi, deci stă la bănci.
   List<EquipmentType> get similar => _families.firstWhere((f) => f.contains(this), orElse: () => [this]);
 
   static const List<List<EquipmentType>> _families = [
     [EquipmentType.chestPressMachine, EquipmentType.shoulderPressMachine],
     [EquipmentType.latPulldownMachine, EquipmentType.seatedRowMachine, EquipmentType.cableStation],
     [EquipmentType.legPressMachine, EquipmentType.legExtensionMachine, EquipmentType.legCurlMachine],
-    [EquipmentType.adjustableBench, EquipmentType.flatBench],
+    [EquipmentType.adjustableBench, EquipmentType.flatBench, EquipmentType.benchPressStation],
     [EquipmentType.dumbbells, EquipmentType.adjustableDumbbells],
     [EquipmentType.barbell, EquipmentType.ezBar],
   ];
@@ -276,6 +285,8 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.resistanceBands => AppIcons.resistanceBands,
     EquipmentType.exerciseBike => AppIcons.bike,
     EquipmentType.treadmill => AppIcons.treadmill,
+    EquipmentType.benchPressStation => AppIcons.benchPressStation,
+    EquipmentType.sitUpBench => AppIcons.sitUpBench,
   };
 
 }

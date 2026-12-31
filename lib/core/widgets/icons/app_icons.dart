@@ -69,6 +69,17 @@ class IconRotated extends IconShape {
   }
 }
 
+/// `stroke-width` pus pe o singură formă, altul decât al iconiței (perna băncii pentru abdomene).
+class IconStroke extends IconShape {
+  const IconStroke(this.width, this.shape);
+
+  final double width;
+  final IconShape shape;
+
+  @override
+  void addTo(Path path) => shape.addTo(path);
+}
+
 /// Iconiță vectorială copiată din SVG-urile din design (stil Lucide: contur, capete rotunjite).
 @immutable
 class AppIconData {
@@ -95,6 +106,31 @@ class AppIconData {
     for (final s in shapes) {
       s.addTo(p);
     }
+    return p;
+  }
+
+  static final Expando<List<(Path, double)>> _strokesCache = Expando('AppIconData.strokes');
+
+  /// Contururile de desenat, cu grosimea fiecăruia: formele obișnuite împreună, apoi cele cu
+  /// grosimea lor ([IconStroke]).
+  List<(Path, double)> get strokes => _strokesCache[this] ??= _buildStrokes();
+
+  List<(Path, double)> _buildStrokes() {
+    final own = shapes.whereType<IconStroke>().toList();
+    if (own.isEmpty) return [(path, strokeWidth)];
+    final common = Path();
+    for (final s in shapes) {
+      if (s is! IconStroke) s.addTo(common);
+    }
+    return [
+      (common, strokeWidth),
+      for (final s in own) (_pathOf(s), s.width),
+    ];
+  }
+
+  static Path _pathOf(IconShape shape) {
+    final p = Path();
+    shape.addTo(p);
     return p;
   }
 }
@@ -425,5 +461,22 @@ abstract final class AppIcons {
     IconPath('M3 24.5h19.5l3 2.5'),
     IconPath('M22 24.5L19.5 7M16.5 7h6.5M20.2 12.5H14'),
     IconCircle(5.5, 24.5, 1.4),
+  ], viewBox: 32, strokeWidth: 1.8);
+  /// Bancă cu suport pentru împins (`banca_impins.svg`).
+  static const benchPressStation = AppIconData([
+    IconPath('M4 28h24'),
+    IconPath('M6.5 28V9M25.5 28V9M3 9.5h26'),
+    IconRect(1.5, 6.5, 2.5, 6, 1),
+    IconRect(28, 6.5, 2.5, 6, 1),
+    IconRect(9, 18, 14, 3.5, 1.75),
+    IconPath('M12 21.5V28M20 21.5V28'),
+  ], viewBox: 32, strokeWidth: 1.8);
+  /// Bancă pentru abdomene (`banca_abdomene.svg`).
+  static const sitUpBench = AppIconData([
+    IconPath('M4 28h24'),
+    IconStroke(3.6, IconPath('M5.5 25L22 14')),
+    IconPath('M8 23.5V28M20 15.5V28'),
+    IconCircle(25.5, 11, 2.2),
+    IconCircle(23, 18.5, 2.2),
   ], viewBox: 32, strokeWidth: 1.8);
 }

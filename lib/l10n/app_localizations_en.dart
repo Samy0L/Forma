@@ -1192,6 +1192,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipmentTreadmillDetail => 'For the warm-up';
 
   @override
+  String get equipmentBenchPressStation => 'Bench press station';
+
+  @override
+  String get equipmentBenchPressStationDetail => 'With fixed bar supports';
+
+  @override
+  String get equipmentSitUpBench => 'Decline sit-up bench';
+
+  @override
+  String get equipmentSitUpBenchDetail => 'Sloped, with leg rollers';
+
+  @override
   String get equipmentRecognizeTitle => 'How to recognize it';
 
   @override
@@ -1398,6 +1410,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get equipmentImageTreadmill =>
       'wide belt on a low frame, with handrails and a screen in front';
+
+  @override
+  String get equipmentRecognizeBenchPressStation =>
+      'It is a flat bench joined to two uprights with supports that hold the bar. Unlike a rack, it has no safety arms and no pull-up bar. Add the bar and plates separately, as “Straight bar”.';
+
+  @override
+  String get equipmentImageBenchPressStation =>
+      'flat bench with two uprights at one end, holding a loaded barbell';
+
+  @override
+  String get equipmentRecognizeSitUpBench =>
+      'It is a sloped bench with foam rollers at the high end that hold your legs in place. You lie on it with your head at the low end. On a roman chair, the pads are at your hips and your upper body is free.';
+
+  @override
+  String get equipmentImageSitUpBench =>
+      'sloped bench with two pairs of foam rollers at the high end';
 
   @override
   String get equipmentPowerRack => 'Rack with pull-up bar';

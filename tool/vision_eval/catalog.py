@@ -1,4 +1,4 @@
-"""Cele 22 de tipuri de echipament, exact ca `EquipmentType` din aplicație.
+"""Cele 24 de tipuri de echipament, exact ca `EquipmentType` din aplicație.
 
 Vin din fișierul comun (vezi `spec.py`). Fiecare tip are numele din aplicație (pentru raport) și o descriere în engleză pentru prompt, ca
 modelul să deosebească aparatele care seamănă (bară dreaptă / EZ, bancă plată / reglabilă,

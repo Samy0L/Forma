@@ -2081,6 +2081,30 @@ abstract class AppLocalizations {
   /// **'Pentru încălzire'**
   String get equipmentTreadmillDetail;
 
+  /// No description provided for @equipmentBenchPressStation.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bancă cu suport pentru împins'**
+  String get equipmentBenchPressStation;
+
+  /// No description provided for @equipmentBenchPressStationDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cu suporturi fixe pentru bară'**
+  String get equipmentBenchPressStationDetail;
+
+  /// No description provided for @equipmentSitUpBench.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bancă pentru abdomene'**
+  String get equipmentSitUpBench;
+
+  /// No description provided for @equipmentSitUpBenchDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înclinată, cu role pentru picioare'**
+  String get equipmentSitUpBenchDetail;
+
   /// No description provided for @equipmentRecognizeTitle.
   ///
   /// In ro, this message translates to:
@@ -2398,6 +2422,30 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'bandă lată pe un cadru jos, cu bare de sprijin și un ecran în față'**
   String get equipmentImageTreadmill;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o bancă plată lipită de doi stâlpi, cu suporturi pe care stă bara. Spre deosebire de un rack, nu are brațe de siguranță și nici bară de tracțiuni. Bara și discurile se adaugă separat, ca „Bară dreaptă”.'**
+  String get equipmentRecognizeBenchPressStation;
+
+  /// No description provided for @equipmentImageBenchPressStation.
+  ///
+  /// In ro, this message translates to:
+  /// **'bancă plată cu doi stâlpi la un capăt, pe care stă o bară cu discuri'**
+  String get equipmentImageBenchPressStation;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o bancă înclinată, cu role din burete la capătul înalt, sub care îți fixezi picioarele. Te întinzi pe ea cu capul în jos. La banca romană, pernele sunt la șolduri, iar trunchiul rămâne liber.'**
+  String get equipmentRecognizeSitUpBench;
+
+  /// No description provided for @equipmentImageSitUpBench.
+  ///
+  /// In ro, this message translates to:
+  /// **'bancă înclinată, cu două perechi de role din burete la capătul înalt'**
+  String get equipmentImageSitUpBench;
 
   /// No description provided for @equipmentPowerRack.
   ///

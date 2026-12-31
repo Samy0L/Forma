@@ -26,7 +26,7 @@ import '../../support/touch_targets.dart';
 
 const _user = AccountUser(id: 'u1', email: 'ana@example.com', emailConfirmed: true);
 
-/// Alegerea manuală: lista celor 22 de aparate, cu miniaturile lor.
+/// Alegerea manuală: lista celor 24 de aparate, cu miniaturile lor.
 void main() {
   setUpAll(loadAppFonts);
   late FakeAccountRepository account;
@@ -68,7 +68,7 @@ void main() {
   }
 
   group('miniaturile pe tip', () {
-    testWidgets('fiecare din cele 22 de rânduri are miniatura tipului lui, fără repetări', (tester) async {
+    testWidgets('fiecare din cele 24 de rânduri are miniatura tipului lui, fără repetări', (tester) async {
       final ro = lookupAppLocalizations(const Locale('ro'));
       await openPicker(tester);
       final types = tester.widgetList<EquipmentImageThumb>(find.byType(EquipmentImageThumb)).map((w) => w.type);

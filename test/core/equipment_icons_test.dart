@@ -31,6 +31,8 @@ List<IconShape> _shapes(String svg) {
       expect(r, isNotNull, reason: 'transform necunoscut: $t');
       s = IconRotated(_n(r![1]!), _n(r[2]!), _n(r[3]!), s);
     }
+    final width = a['stroke-width'];
+    if (width != null) s = IconStroke(_n(width), s);
     shapes.add(s);
   }
   return shapes;
@@ -49,10 +51,10 @@ void main() {
 
   test('README-ul leagă fiecare SVG de un singur id din catalog, și invers', () {
     final files = dir.listSync().map((f) => f.uri.pathSegments.last).where((f) => f.endsWith('.svg')).toSet();
-    expect(files, hasLength(22));
+    expect(files, hasLength(24));
     expect(rows.keys.toSet(), files);
     expect(rows.values.toSet(), {for (final t in EquipmentType.values) EnumName(t).name});
-    expect(table, hasLength(22), reason: 'un fișier apare de două ori în tabel');
+    expect(table, hasLength(24), reason: 'un fișier apare de două ori în tabel');
     expect(rows.values.toSet(), hasLength(rows.length), reason: 'un id apare la două fișiere');
   });
 
@@ -77,6 +79,9 @@ void main() {
       for (final s in _shapes(svg)) {
         s.addTo(expected);
       }
+      // Grosimile puse pe o singură formă (perna băncii pentru abdomene).
+      List<double> widths(List<IconShape> shapes) => [for (final s in shapes) s is IconStroke ? s.width : 1.8];
+      expect(widths(icon.shapes), widths(_shapes(svg)));
       final got = _fingerprint(icon.path), want = _fingerprint(expected);
       expect(got, hasLength(want.length));
       for (var i = 0; i < want.length; i++) {
@@ -86,6 +91,11 @@ void main() {
       expect(b.left >= 0 && b.top >= 0 && b.right <= 32 && b.bottom <= 32, isTrue, reason: '$b');
     });
   }
+
+  test('o formă cu grosimea ei se desenează separat, restul împreună', () {
+    expect([for (final (_, w) in AppIcons.sitUpBench.strokes) w], [1.8, 3.6]);
+    expect(AppIcons.treadmill.strokes.single.$2, 1.8);
+  });
 
   test('fiecare tip are iconița lui (niciuna nu se repetă)', () {
     final icons = [for (final t in EquipmentType.values) t.icon];
@@ -106,7 +116,11 @@ void main() {
       EquipmentType.legExtensionMachine,
       EquipmentType.legCurlMachine,
     ]);
-    expect(EquipmentType.flatBench.similar, [EquipmentType.adjustableBench, EquipmentType.flatBench]);
+    expect(EquipmentType.flatBench.similar, [
+      EquipmentType.adjustableBench,
+      EquipmentType.flatBench,
+      EquipmentType.benchPressStation,
+    ]);
     expect(EquipmentType.dumbbells.similar, [EquipmentType.dumbbells, EquipmentType.adjustableDumbbells]);
     expect(EquipmentType.ezBar.similar, [EquipmentType.barbell, EquipmentType.ezBar]);
     for (final t in [
@@ -118,6 +132,7 @@ void main() {
       EquipmentType.resistanceBands,
       EquipmentType.exerciseBike,
       EquipmentType.treadmill,
+      EquipmentType.sitUpBench,
     ]) {
       expect(t.similar, [t]);
     }

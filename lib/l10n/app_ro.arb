@@ -722,6 +722,10 @@
   "equipmentBikeDetail": "Pentru încălzire",
   "equipmentTreadmill": "Bandă de alergat",
   "equipmentTreadmillDetail": "Pentru încălzire",
+  "equipmentBenchPressStation": "Bancă cu suport pentru împins",
+  "equipmentBenchPressStationDetail": "Cu suporturi fixe pentru bară",
+  "equipmentSitUpBench": "Bancă pentru abdomene",
+  "equipmentSitUpBenchDetail": "Înclinată, cu role pentru picioare",
   "equipmentRecognizeTitle": "Cum îl recunoști",
   "equipmentNotThis": "Nu e acesta",
   "equipmentHaveThis": "Am acest aparat",
@@ -869,6 +873,16 @@
     "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
   },
   "equipmentImageTreadmill": "bandă lată pe un cadru jos, cu bare de sprijin și un ecran în față",
+  "equipmentRecognizeBenchPressStation": "E o bancă plată lipită de doi stâlpi, cu suporturi pe care stă bara. Spre deosebire de un rack, nu are brațe de siguranță și nici bară de tracțiuni. Bara și discurile se adaugă separat, ca „Bară dreaptă”.",
+  "@equipmentRecognizeBenchPressStation": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageBenchPressStation": "bancă plată cu doi stâlpi la un capăt, pe care stă o bară cu discuri",
+  "equipmentRecognizeSitUpBench": "E o bancă înclinată, cu role din burete la capătul înalt, sub care îți fixezi picioarele. Te întinzi pe ea cu capul în jos. La banca romană, pernele sunt la șolduri, iar trunchiul rămâne liber.",
+  "@equipmentRecognizeSitUpBench": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageSitUpBench": "bancă înclinată, cu două perechi de role din burete la capătul înalt",
   "equipmentPowerRack": "Rack cu bară de tracțiuni",
   "equipmentPowerRackDetail": "Cu suporturi și brațe de siguranță",
   "equipmentWallCable": "Scripete de perete",

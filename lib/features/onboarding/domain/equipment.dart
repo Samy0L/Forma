@@ -37,6 +37,12 @@ enum EquipmentType {
 
   /// Folosită doar la încălzire (mers alert), nu în exerciții.
   treadmill,
+
+  /// Bancă plată cu suporturi fixe pentru bară, fără brațe de siguranță.
+  benchPressStation,
+
+  /// Bancă declinată cu role pentru picioare (abdomene, ridicări de genunchi).
+  sitUpBench,
 }
 
 /// Profilul de echipament activ. „+ Profil nou” e amânat; rămân doar Sală și Acasă.

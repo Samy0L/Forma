@@ -51,14 +51,18 @@ class _AppIconPainter extends CustomPainter {
       ..isAntiAlias = true;
     if (icon.filled) {
       paint.style = PaintingStyle.fill;
+      canvas.drawPath(icon.path, paint);
     } else {
       paint
         ..style = PaintingStyle.stroke
-        ..strokeWidth = strokeWidth
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round;
+      // O grosime cerută din afară le schimbă pe toate în aceeași proporție.
+      final ratio = strokeWidth / icon.strokeWidth;
+      for (final (path, width) in icon.strokes) {
+        canvas.drawPath(path, paint..strokeWidth = width * ratio);
+      }
     }
-    canvas.drawPath(icon.path, paint);
     canvas.restore();
   }
 

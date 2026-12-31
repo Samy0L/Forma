@@ -33,6 +33,8 @@ extension EquipmentTypeImage on EquipmentType {
     EquipmentType.resistanceBands => 'assets/equipment/benzi_elastice.webp',
     EquipmentType.exerciseBike => 'assets/equipment/bicicleta.webp',
     EquipmentType.treadmill => 'assets/equipment/banda_alergat.webp',
+    EquipmentType.benchPressStation => 'assets/equipment/banca_impins.webp',
+    EquipmentType.sitUpBench => 'assets/equipment/banca_abdomene.webp',
   };
 }
 

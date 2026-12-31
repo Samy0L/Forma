@@ -1199,6 +1199,19 @@ class AppLocalizationsRo extends AppLocalizations {
   String get equipmentTreadmillDetail => 'Pentru încălzire';
 
   @override
+  String get equipmentBenchPressStation => 'Bancă cu suport pentru împins';
+
+  @override
+  String get equipmentBenchPressStationDetail =>
+      'Cu suporturi fixe pentru bară';
+
+  @override
+  String get equipmentSitUpBench => 'Bancă pentru abdomene';
+
+  @override
+  String get equipmentSitUpBenchDetail => 'Înclinată, cu role pentru picioare';
+
+  @override
   String get equipmentRecognizeTitle => 'Cum îl recunoști';
 
   @override
@@ -1406,6 +1419,22 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get equipmentImageTreadmill =>
       'bandă lată pe un cadru jos, cu bare de sprijin și un ecran în față';
+
+  @override
+  String get equipmentRecognizeBenchPressStation =>
+      'E o bancă plată lipită de doi stâlpi, cu suporturi pe care stă bara. Spre deosebire de un rack, nu are brațe de siguranță și nici bară de tracțiuni. Bara și discurile se adaugă separat, ca „Bară dreaptă”.';
+
+  @override
+  String get equipmentImageBenchPressStation =>
+      'bancă plată cu doi stâlpi la un capăt, pe care stă o bară cu discuri';
+
+  @override
+  String get equipmentRecognizeSitUpBench =>
+      'E o bancă înclinată, cu role din burete la capătul înalt, sub care îți fixezi picioarele. Te întinzi pe ea cu capul în jos. La banca romană, pernele sunt la șolduri, iar trunchiul rămâne liber.';
+
+  @override
+  String get equipmentImageSitUpBench =>
+      'bancă înclinată, cu două perechi de role din burete la capătul înalt';
 
   @override
   String get equipmentPowerRack => 'Rack cu bară de tracțiuni';

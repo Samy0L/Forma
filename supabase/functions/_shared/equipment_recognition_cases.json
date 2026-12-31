@@ -1,6 +1,6 @@
 {
   "$comment": "Cazuri comune pentru validarea răspunsului modelului: le trec atât answer.parse_answer (Python, tool/vision_eval), cât și parseModelAnswer (TypeScript, funcția recognize-equipment). „answer” e rezultatul așteptat după validare. „system_prompt_sha256” e amprenta promptului compus (UTF-8): ambele limbaje trebuie să-l compună identic; se actualizează când se schimbă promptul.",
-  "system_prompt_sha256": "4c5e16513549be527b797c349a8c92b5bd85a00d68d731d68176e09e827e9f53",
+  "system_prompt_sha256": "188732f6feeb019560dfbed2ec19c707489664bb4577ee3a8757b6271eb58e21",
   "valid": [
     {
       "name": "sigur",

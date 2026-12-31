@@ -111,6 +111,16 @@
       "id": "treadmill",
       "name_ro": "Bandă de alergat",
       "prompt": "treadmill (flat walking/running belt on a low deck, with side handrails and a console)"
+    },
+    {
+      "id": "benchPressStation",
+      "name_ro": "Bancă cu suport pentru împins",
+      "prompt": "bench press station (flat bench fixed to two uprights with bar supports; no safety arms, no pull-up bar)"
+    },
+    {
+      "id": "sitUpBench",
+      "name_ro": "Bancă pentru abdomene",
+      "prompt": "decline sit-up bench (sloped flat pad with foam leg rollers at the high end)"
     }
   ],
   "type_line": "- {id}: {prompt}",
