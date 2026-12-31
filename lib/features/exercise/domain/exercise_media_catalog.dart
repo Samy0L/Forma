@@ -108,5 +108,8 @@ abstract final class ExerciseMediaCatalog {
     _simple(ExerciseId.ezBarSkullCrusher, ExercisePosition.lying, CueText.elbowsStill, CueText.controlDown),
     _simple(ExerciseId.cableKneelingCrunch, ExercisePosition.onKnees, CueText.coreTight, CueText.slowAndSmooth),
     _simple(ExerciseId.abWheelRolloutKneeling, ExercisePosition.onKnees, CueText.coreTight, CueText.lowerBackDown),
+    // Banca pentru abdomene (31.12.2026).
+    _simple(ExerciseId.declineBenchCrunch, ExercisePosition.lying, CueText.coreTight, CueText.controlDown),
+    _simple(ExerciseId.declineBenchKneeRaise, ExercisePosition.lying, CueText.coreTight, CueText.lowerBackDown),
   ];
 }

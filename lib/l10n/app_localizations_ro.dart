@@ -1775,6 +1775,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String get exerciseAbWheelRolloutKneelingShort => 'Roata pentru abdomen';
 
   @override
+  String get exerciseDeclineBenchCrunchShort => 'Abdomene pe bancă';
+
+  @override
+  String get exerciseDeclineBenchKneeRaiseShort => 'Ridicări de genunchi';
+
+  @override
   String get exerciseInclineDumbbellPress => 'Împins înclinat cu gantere';
 
   @override
@@ -1923,6 +1929,13 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get exerciseAbWheelRolloutKneeling =>
       'Roata pentru abdomen, din genunchi';
+
+  @override
+  String get exerciseDeclineBenchCrunch => 'Abdomene pe banca declinată';
+
+  @override
+  String get exerciseDeclineBenchKneeRaise =>
+      'Ridicări de genunchi pe banca declinată';
 
   @override
   String captureTimerShort(int seconds) {
@@ -3025,7 +3038,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get guideBarbellBenchPressStep3 =>
-      'Împinge bara în sus, expirând, până la brațe întinse.';
+      'Împinge bara în sus, expirând, până la brațe întinse. La greutăți mari, lucrează cu cineva lângă tine.';
 
   @override
   String get guideBarbellBenchPressMistake =>
@@ -3219,6 +3232,38 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get guideAbWheelRolloutKneelingMistake =>
       'ți se lasă spatele jos spre sol. Mergi mai puțin în față.';
+
+  @override
+  String get guideDeclineBenchCrunchStep1 =>
+      'Alege un unghi mic al băncii, fixează-ți picioarele sub role și întinde-te pe spate, cu mâinile pe piept.';
+
+  @override
+  String get guideDeclineBenchCrunchStep2 =>
+      'Ridică umerii și partea de sus a spatelui, expirând, ca și cum ai aduna coastele spre bazin.';
+
+  @override
+  String get guideDeclineBenchCrunchStep3 =>
+      'Coboară lent, până când omoplații ating banca; după ultima repetare, ridică-te încet.';
+
+  @override
+  String get guideDeclineBenchCrunchMistake =>
+      'te tragi cu mâinile de ceafă sau te ridici cu avânt. Ține mâinile pe piept și mișcă-te lent.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseStep1 =>
+      'Alege un unghi mic al băncii, întinde-te pe spate cu capul spre capătul înalt și ține-te de role.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseStep2 =>
+      'Adu genunchii spre piept, expirând, până când bazinul se desprinde puțin de bancă.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseStep3 =>
+      'Coboară picioarele lent, doar cât poți ține zona lombară lipită de bancă.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseMistake =>
+      'lași picioarele să cadă și arcuiești spatele. Coboară-le mai puțin și mai lent.';
 
   @override
   String get workoutClose => 'Închide antrenamentul';

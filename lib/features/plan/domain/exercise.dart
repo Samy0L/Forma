@@ -61,6 +61,8 @@ enum ExerciseId {
   sidePlank,
   cableKneelingCrunch,
   abWheelRolloutKneeling,
+  declineBenchCrunch,
+  declineBenchKneeRaise,
   // Mobilitate
   catCow,
   hipFlexorStretch,

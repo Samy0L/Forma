@@ -1765,6 +1765,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseAbWheelRolloutKneelingShort => 'Ab wheel rollout';
 
   @override
+  String get exerciseDeclineBenchCrunchShort => 'Decline crunch';
+
+  @override
+  String get exerciseDeclineBenchKneeRaiseShort => 'Knee raise';
+
+  @override
   String get exerciseInclineDumbbellPress => 'Incline dumbbell press';
 
   @override
@@ -1910,6 +1916,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exerciseAbWheelRolloutKneeling => 'Kneeling ab wheel rollout';
+
+  @override
+  String get exerciseDeclineBenchCrunch => 'Decline bench crunch';
+
+  @override
+  String get exerciseDeclineBenchKneeRaise => 'Decline bench knee raise';
 
   @override
   String captureTimerShort(int seconds) {
@@ -3013,7 +3025,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideBarbellBenchPressStep3 =>
-      'Press the bar up as you breathe out, to straight arms.';
+      'Press the bar up as you breathe out, to straight arms. With heavy weights, train with someone next to you.';
 
   @override
   String get guideBarbellBenchPressMistake =>
@@ -3207,6 +3219,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideAbWheelRolloutKneelingMistake =>
       'your lower back sags toward the floor. Roll out less far.';
+
+  @override
+  String get guideDeclineBenchCrunchStep1 =>
+      'Set the bench to a small angle, hook your legs under the rollers and lie back with your hands on your chest.';
+
+  @override
+  String get guideDeclineBenchCrunchStep2 =>
+      'Lift your shoulders and upper back as you breathe out, as if bringing your ribs toward your pelvis.';
+
+  @override
+  String get guideDeclineBenchCrunchStep3 =>
+      'Lower slowly until your shoulder blades touch the bench; after the last rep, get up slowly.';
+
+  @override
+  String get guideDeclineBenchCrunchMistake =>
+      'you pull on your neck or swing yourself up. Keep your hands on your chest and move slowly.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseStep1 =>
+      'Set the bench to a small angle, lie on your back with your head at the high end and hold on to the rollers.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseStep2 =>
+      'Bring your knees toward your chest as you breathe out, until your hips lift slightly off the bench.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseStep3 =>
+      'Lower your legs slowly, only as far as you can keep your lower back on the bench.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseMistake =>
+      'you let your legs drop and arch your back. Lower them less and more slowly.';
 
   @override
   String get workoutClose => 'Close the workout';

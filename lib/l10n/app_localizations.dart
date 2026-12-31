@@ -3041,6 +3041,18 @@ abstract class AppLocalizations {
   /// **'Roata pentru abdomen'**
   String get exerciseAbWheelRolloutKneelingShort;
 
+  /// No description provided for @exerciseDeclineBenchCrunchShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Abdomene pe bancă'**
+  String get exerciseDeclineBenchCrunchShort;
+
+  /// No description provided for @exerciseDeclineBenchKneeRaiseShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări de genunchi'**
+  String get exerciseDeclineBenchKneeRaiseShort;
+
   /// No description provided for @exerciseInclineDumbbellPress.
   ///
   /// In ro, this message translates to:
@@ -3334,6 +3346,18 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Roata pentru abdomen, din genunchi'**
   String get exerciseAbWheelRolloutKneeling;
+
+  /// No description provided for @exerciseDeclineBenchCrunch.
+  ///
+  /// In ro, this message translates to:
+  /// **'Abdomene pe banca declinată'**
+  String get exerciseDeclineBenchCrunch;
+
+  /// No description provided for @exerciseDeclineBenchKneeRaise.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări de genunchi pe banca declinată'**
+  String get exerciseDeclineBenchKneeRaise;
 
   /// No description provided for @captureTimerShort.
   ///
@@ -5129,10 +5153,10 @@ abstract class AppLocalizations {
   /// **'Coboară bara controlat până atinge ușor pieptul, cu coatele puțin spre corp.'**
   String get guideBarbellBenchPressStep2;
 
-  /// No description provided for @guideBarbellBenchPressStep3.
+  /// Recomandarea cu cineva alături e nouă (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'Împinge bara în sus, expirând, până la brațe întinse.'**
+  /// **'Împinge bara în sus, expirând, până la brațe întinse. La greutăți mari, lucrează cu cineva lângă tine.'**
   String get guideBarbellBenchPressStep3;
 
   /// No description provided for @guideBarbellBenchPressMistake.
@@ -5428,6 +5452,54 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'ți se lasă spatele jos spre sol. Mergi mai puțin în față.'**
   String get guideAbWheelRolloutKneelingMistake;
+
+  /// Ghid nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege un unghi mic al băncii, fixează-ți picioarele sub role și întinde-te pe spate, cu mâinile pe piept.'**
+  String get guideDeclineBenchCrunchStep1;
+
+  /// No description provided for @guideDeclineBenchCrunchStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică umerii și partea de sus a spatelui, expirând, ca și cum ai aduna coastele spre bazin.'**
+  String get guideDeclineBenchCrunchStep2;
+
+  /// No description provided for @guideDeclineBenchCrunchStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară lent, până când omoplații ating banca; după ultima repetare, ridică-te încet.'**
+  String get guideDeclineBenchCrunchStep3;
+
+  /// No description provided for @guideDeclineBenchCrunchMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te tragi cu mâinile de ceafă sau te ridici cu avânt. Ține mâinile pe piept și mișcă-te lent.'**
+  String get guideDeclineBenchCrunchMistake;
+
+  /// Ghid nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege un unghi mic al băncii, întinde-te pe spate cu capul spre capătul înalt și ține-te de role.'**
+  String get guideDeclineBenchKneeRaiseStep1;
+
+  /// No description provided for @guideDeclineBenchKneeRaiseStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adu genunchii spre piept, expirând, până când bazinul se desprinde puțin de bancă.'**
+  String get guideDeclineBenchKneeRaiseStep2;
+
+  /// No description provided for @guideDeclineBenchKneeRaiseStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară picioarele lent, doar cât poți ține zona lombară lipită de bancă.'**
+  String get guideDeclineBenchKneeRaiseStep3;
+
+  /// No description provided for @guideDeclineBenchKneeRaiseMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'lași picioarele să cadă și arcuiești spatele. Coboară-le mai puțin și mai lent.'**
+  String get guideDeclineBenchKneeRaiseMistake;
 
   /// No description provided for @workoutClose.
   ///

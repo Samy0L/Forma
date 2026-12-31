@@ -252,6 +252,14 @@ extension ExerciseGuideL10n on ExerciseId {
       ],
       mistake: l.guideAbWheelRolloutKneelingMistake,
     ),
+    ExerciseId.declineBenchCrunch => ExerciseGuide(
+      steps: [l.guideDeclineBenchCrunchStep1, l.guideDeclineBenchCrunchStep2, l.guideDeclineBenchCrunchStep3],
+      mistake: l.guideDeclineBenchCrunchMistake,
+    ),
+    ExerciseId.declineBenchKneeRaise => ExerciseGuide(
+      steps: [l.guideDeclineBenchKneeRaiseStep1, l.guideDeclineBenchKneeRaiseStep2, l.guideDeclineBenchKneeRaiseStep3],
+      mistake: l.guideDeclineBenchKneeRaiseMistake,
+    ),
   };
 }
 

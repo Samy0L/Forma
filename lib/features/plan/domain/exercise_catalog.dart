@@ -109,8 +109,9 @@ abstract final class ExerciseCatalog {
 
     Exercise(
       id: ExerciseId.barbellBenchPress,
-      // Pe bancă, în rack, cu brațele de siguranță puțin sub piept.
-      requires: [EquipmentGroups.straightBar, EquipmentGroups.anyBench, EquipmentGroups.rack],
+      // Pe bancă, în rack, cu brațele de siguranță puțin sub piept, sau pe banca cu suport (fără brațe:
+      // ghidul recomandă pe cineva alături la greutăți mari).
+      requires: [EquipmentGroups.straightBar, EquipmentGroups.pressBench, EquipmentGroups.pressSupport],
       gear: EquipmentType.barbell,
       load: LoadKind.barbell,
       prescription: Prescription(3, RepsDose(8)),
@@ -587,6 +588,27 @@ abstract final class ExerciseCatalog {
       primaryMuscles: {Muscle.abs},
       secondaryMuscles: {Muscle.upperBack, Muscle.shoulders},
       stresses: {BodyArea.lowerBack, BodyArea.shoulder},
+    ),
+    Exercise(
+      id: ExerciseId.declineBenchCrunch,
+      requires: [EquipmentGroups.sitUpBench],
+      gear: EquipmentType.sitUpBench,
+      load: LoadKind.bodyweight,
+      prescription: Prescription(3, RepsDose(10)),
+      primaryMuscles: {Muscle.abs},
+      secondaryMuscles: {Muscle.hips},
+      stresses: {BodyArea.lowerBack, BodyArea.hip},
+    ),
+    Exercise(
+      id: ExerciseId.declineBenchKneeRaise,
+      // Cu capul la capătul înalt, cu mâinile pe role.
+      requires: [EquipmentGroups.sitUpBench],
+      gear: EquipmentType.sitUpBench,
+      load: LoadKind.bodyweight,
+      prescription: Prescription(3, RepsDose(10)),
+      primaryMuscles: {Muscle.abs},
+      secondaryMuscles: {Muscle.hips},
+      stresses: {BodyArea.lowerBack, BodyArea.hip},
     ),
 
     // ── Mobilitate ──────────────────────────────────────────────────────

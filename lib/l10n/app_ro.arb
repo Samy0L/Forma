@@ -1050,6 +1050,8 @@
   "exerciseEzBarSkullCrusherShort": "Triceps cu bara EZ",
   "exerciseCableKneelingCrunchShort": "Abdomene la scripete",
   "exerciseAbWheelRolloutKneelingShort": "Roata pentru abdomen",
+  "exerciseDeclineBenchCrunchShort": "Abdomene pe bancă",
+  "exerciseDeclineBenchKneeRaiseShort": "Ridicări de genunchi",
   "exerciseInclineDumbbellPress": "Împins înclinat cu gantere",
   "exerciseCableChestPress": "Împins la scripete, din picioare",
   "exerciseDumbbellFloorPress": "Împins cu gantere de pe podea",
@@ -1099,6 +1101,8 @@
   "exerciseEzBarSkullCrusher": "Extensii triceps culcat cu bara EZ",
   "exerciseCableKneelingCrunch": "Abdomene la scripete, din genunchi",
   "exerciseAbWheelRolloutKneeling": "Roata pentru abdomen, din genunchi",
+  "exerciseDeclineBenchCrunch": "Abdomene pe banca declinată",
+  "exerciseDeclineBenchKneeRaise": "Ridicări de genunchi pe banca declinată",
   "captureTimerShort": "{seconds} s",
   "@captureTimerShort": {
     "placeholders": {
@@ -1547,7 +1551,10 @@
     "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
   },
   "guideBarbellBenchPressStep2": "Coboară bara controlat până atinge ușor pieptul, cu coatele puțin spre corp.",
-  "guideBarbellBenchPressStep3": "Împinge bara în sus, expirând, până la brațe întinse.",
+  "guideBarbellBenchPressStep3": "Împinge bara în sus, expirând, până la brațe întinse. La greutăți mari, lucrează cu cineva lângă tine.",
+  "@guideBarbellBenchPressStep3": {
+    "description": "Recomandarea cu cineva alături e nouă (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "guideBarbellBenchPressMistake": "lași coatele să plece lateral, în linie cu umerii. Ține-le puțin spre corp.",
   "guideBarbellOverheadPressStep1": "Ține bara pe umeri, cu mâinile puțin mai larg decât umerii și picioarele la lățimea șoldurilor.",
   "@guideBarbellOverheadPressStep1": {
@@ -1633,6 +1640,20 @@
   "guideAbWheelRolloutKneelingStep2": "Rulează roata în față doar cât poți ține spatele drept și abdomenul strâns.",
   "guideAbWheelRolloutKneelingStep3": "Trage roata înapoi spre genunchi, din abdomen.",
   "guideAbWheelRolloutKneelingMistake": "ți se lasă spatele jos spre sol. Mergi mai puțin în față.",
+  "guideDeclineBenchCrunchStep1": "Alege un unghi mic al băncii, fixează-ți picioarele sub role și întinde-te pe spate, cu mâinile pe piept.",
+  "@guideDeclineBenchCrunchStep1": {
+    "description": "Ghid nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "guideDeclineBenchCrunchStep2": "Ridică umerii și partea de sus a spatelui, expirând, ca și cum ai aduna coastele spre bazin.",
+  "guideDeclineBenchCrunchStep3": "Coboară lent, până când omoplații ating banca; după ultima repetare, ridică-te încet.",
+  "guideDeclineBenchCrunchMistake": "te tragi cu mâinile de ceafă sau te ridici cu avânt. Ține mâinile pe piept și mișcă-te lent.",
+  "guideDeclineBenchKneeRaiseStep1": "Alege un unghi mic al băncii, întinde-te pe spate cu capul spre capătul înalt și ține-te de role.",
+  "@guideDeclineBenchKneeRaiseStep1": {
+    "description": "Ghid nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "guideDeclineBenchKneeRaiseStep2": "Adu genunchii spre piept, expirând, până când bazinul se desprinde puțin de bancă.",
+  "guideDeclineBenchKneeRaiseStep3": "Coboară picioarele lent, doar cât poți ține zona lombară lipită de bancă.",
+  "guideDeclineBenchKneeRaiseMistake": "lași picioarele să cadă și arcuiești spatele. Coboară-le mai puțin și mai lent.",
   "workoutClose": "Închide antrenamentul",
   "workoutProgress": "{session} · exercițiul {index} din {total}",
   "@workoutProgress": {
