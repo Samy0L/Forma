@@ -69,13 +69,15 @@ class ListRow extends StatelessWidget {
   final String? subtitle;
   final Widget? leading;
   final Widget? trailing;
+
+  /// Înălțimea din design; rândul crește doar dacă textul mărit nu încape.
   final double height;
   final ListRowTone tone;
 
   /// 13 (Echipament) sau 12 (Plan, Recorduri).
   final double subtitleSize;
 
-  /// 2 pe rândul evidențiat din Echipament („Nu sunt sigur: bară dreaptă sau EZ?”).
+  /// Mai multe pe rândul evidențiat din Echipament („Nu sunt sigur: bară dreaptă sau EZ?”).
   final int subtitleMaxLines;
 
   /// Marginea din stânga și spațiul dintre [leading] și titlu (6 și 10 la miniaturile de aparate).
@@ -107,9 +109,9 @@ class ListRow extends StatelessWidget {
             ListRowTone.highlight => p.isDark ? p.track : AppColors.voltTint,
           };
     return Container(
-      height: height,
+      constraints: BoxConstraints(minHeight: height),
       color: bg,
-      padding: EdgeInsets.only(left: leadingInset, right: AppSpacing.s14),
+      padding: EdgeInsets.fromLTRB(leadingInset, AppSpacing.s4, AppSpacing.s14, AppSpacing.s4),
       child: Row(
         children: [
           if (leading != null) ...[leading!, SizedBox(width: leadingGap)],

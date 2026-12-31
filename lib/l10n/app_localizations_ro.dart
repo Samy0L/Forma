@@ -1199,6 +1199,211 @@ class AppLocalizationsRo extends AppLocalizations {
   String get equipmentTreadmillDetail => 'Pentru încălzire';
 
   @override
+  String get equipmentRecognizeTitle => 'Cum îl recunoști';
+
+  @override
+  String get equipmentNotThis => 'Nu e acesta';
+
+  @override
+  String get equipmentHaveThis => 'Am acest aparat';
+
+  @override
+  String get equipmentPlaceGym => 'La sală';
+
+  @override
+  String get equipmentPlaceHome => 'Acasă';
+
+  @override
+  String get equipmentPlaceBoth => 'La sală sau acasă';
+
+  @override
+  String equipmentPlaceDetail(String place, String detail) {
+    return '$place · $detail';
+  }
+
+  @override
+  String equipmentImageOpen(String name) {
+    return 'Cum arată: $name';
+  }
+
+  @override
+  String equipmentImageAlt(String name, String description) {
+    return '$name: $description';
+  }
+
+  @override
+  String get equipmentRecognizeChestPress =>
+      'Stai pe scaun, cu spatele pe spătar. Mânerele sunt în fața pieptului și le împingi înainte. Greutățile sunt într-o coloană, în spate, cu un știft pentru alegere.';
+
+  @override
+  String get equipmentImageChestPress =>
+      'aparat cu scaun și spătar, cu mânere în fața pieptului și o coloană de greutăți în spate';
+
+  @override
+  String get equipmentRecognizeShoulderPress =>
+      'Stai pe scaun, cu spatele pe spătar. Mânerele sunt la înălțimea umerilor sau mai sus și le împingi în sus, deasupra capului. Greutățile sunt într-o coloană, în spate, cu un știft pentru alegere.';
+
+  @override
+  String get equipmentImageShoulderPress =>
+      'aparat cu scaun și spătar, cu mânere deasupra umerilor și o coloană de greutăți în spate';
+
+  @override
+  String get equipmentRecognizeLatPulldown =>
+      'Are o bară lată, prinsă de un cablu deasupra capului, pe care o tragi în jos. Stai pe scaun, cu coapsele sub două role care te țin pe loc. Greutățile sunt într-o coloană, cu un știft pentru alegere.';
+
+  @override
+  String get equipmentImageLatPulldown =>
+      'aparat cu scaun, două role pentru coapse și o bară lată prinsă sus de un cablu';
+
+  @override
+  String get equipmentRecognizeSeatedRow =>
+      'Stai pe scaun, cu pieptul sprijinit de o pernă. Mânerele sunt în față și le tragi spre tine. La presa de piept e invers: ai spatele pe spătar și împingi.';
+
+  @override
+  String get equipmentRecognizeCable =>
+      'Are doi stâlpi, fiecare cu un cablu și un mâner. Scripetele urcă și coboară pe stâlp, deci poți trage de sus, din mijloc sau de jos. Fiecare parte are coloana ei de greutăți.';
+
+  @override
+  String get equipmentImageCable =>
+      'doi stâlpi uniți sus, fiecare cu un scripete reglabil, un mâner și o coloană de greutăți';
+
+  @override
+  String get equipmentRecognizeLegPress =>
+      'Stai pe un scaun lăsat pe spate, cu tălpile pe o placă mare. Împingi placa în sus, pe două șine înclinate. Discurile de greutate se pun pe părțile ei laterale.';
+
+  @override
+  String get equipmentImageLegPress =>
+      'aparat cu scaun lăsat pe spate și o placă pentru tălpi pe șine înclinate, cu discuri pe laterale';
+
+  @override
+  String get equipmentRecognizeLegExtension =>
+      'Stai pe scaun, cu spatele pe spătar. O rolă moale stă în fața gambelor, deasupra gleznelor, și o ridici îndreptând genunchii.';
+
+  @override
+  String get equipmentImageLegExtension =>
+      'aparat cu scaun și spătar, cu o rolă jos, în fața gambelor, și o coloană de greutăți';
+
+  @override
+  String get equipmentRecognizeLegCurl =>
+      'Te întinzi cu fața în jos pe o banchetă. O rolă moale stă în spatele gleznelor și o tragi spre fesieri, îndoind genunchii. Există și varianta în care stai pe scaun, tot cu rola în spatele gleznelor.';
+
+  @override
+  String get equipmentImageLegCurl =>
+      'aparat cu o banchetă pe care te întinzi, role pentru picioare la un capăt și o coloană de greutăți';
+
+  @override
+  String get equipmentRecognizeBench =>
+      'E o banchetă cu spătar care se ridică și se coboară în mai multe trepte. Sub spătar vezi un reglaj cu găuri sau cu trepte. Dacă spătarul nu se mișcă, e o bancă plată.';
+
+  @override
+  String get equipmentImageBench =>
+      'bancă cu șezut și spătar ridicat, cu un reglaj cu găuri sub spătar';
+
+  @override
+  String get equipmentRecognizeFlatBench =>
+      'E o banchetă dreaptă, dintr-o singură bucată. Nu are spătar care se ridică și nicio piesă de reglaj.';
+
+  @override
+  String get equipmentImageFlatBench =>
+      'bancă dreaptă, dintr-o singură bucată, pe două picioare metalice';
+
+  @override
+  String get equipmentRecognizeDumbbells =>
+      'Sunt greutăți pentru câte o mână, cu capete care nu se schimbă. Au de obicei numărul de kilograme scris pe ele și stau perechi, pe un suport.';
+
+  @override
+  String get equipmentImageDumbbells =>
+      'două gantere cu capete hexagonale fixe';
+
+  @override
+  String get equipmentRecognizeAdjustableDumbbells =>
+      'Sunt gantere la care schimbi greutatea. Unele au discuri prinse cu câte o piuliță la capete, altele stau într-un suport și au un selector.';
+
+  @override
+  String get equipmentImageAdjustableDumbbells =>
+      'două gantere cu discuri prinse cu piulițe la capete';
+
+  @override
+  String get equipmentRecognizeStraightBar =>
+      'E o bară lungă, cu loc pentru discuri la ambele capete. Partea de care o ții e dreaptă pe toată lungimea.';
+
+  @override
+  String get equipmentImageStraightBar =>
+      'bară lungă și dreaptă, cu câte un disc la fiecare capăt';
+
+  @override
+  String get equipmentRecognizeEzBar =>
+      'E o bară mai scurtă, cu partea de care o ții îndoită în zigzag. Discurile se pun la capete, ca la bara dreaptă.';
+
+  @override
+  String get equipmentImageEzBar =>
+      'bară îndoită în zigzag la mijloc, cu câte un disc la fiecare capăt';
+
+  @override
+  String get equipmentRecognizePowerRack =>
+      'E un cadru metalic înalt, cu găuri în stâlpi. Are suporturi pentru bară, două brațe de siguranță și o bară de tracțiuni sus.';
+
+  @override
+  String get equipmentImagePowerRack =>
+      'cadru metalic înalt, cu bară de tracțiuni sus, suporturi pentru bară și două brațe de siguranță';
+
+  @override
+  String get equipmentRecognizeWallCable =>
+      'E un singur stâlp, prins de perete, cu un cablu sus și unul jos. Greutatea o pui tu: discuri așezate pe o tijă, nu o coloană cu știft.';
+
+  @override
+  String get equipmentImageWallCable =>
+      'stâlp prins de perete, cu un mâner sus, unul jos și discuri pe o tijă';
+
+  @override
+  String get equipmentRecognizeRomanChair =>
+      'E o bancă înclinată, cu perne pentru șolduri și role care îți țin gleznele. Stai cu tălpile pe o placă, iar corpul rămâne liber de la șolduri în sus.';
+
+  @override
+  String get equipmentImageRomanChair =>
+      'cadru înclinat, cu două perne pentru șolduri sus și două role pentru glezne jos';
+
+  @override
+  String get equipmentRecognizeLegAttachment =>
+      'E o piesă prinsă la capătul unei bănci, cu role moi pentru picioare. Discurile se pun pe o tijă scurtă. Dacă are o coloană de greutăți, e un aparat de sală, nu un atașament.';
+
+  @override
+  String get equipmentImageLegAttachment =>
+      'bancă având la un capăt un braț cu role pentru picioare și un disc pe o tijă';
+
+  @override
+  String get equipmentRecognizeAbWheel =>
+      'E o roată mică, cu câte un mâner în fiecare parte. Nu are cadru sau greutăți: o rulezi pe podea, ținând de mânere.';
+
+  @override
+  String get equipmentImageAbWheel =>
+      'roată mică, cu câte un mâner în fiecare parte';
+
+  @override
+  String get equipmentRecognizeBands =>
+      'Sunt benzi din cauciuc, închise ca o buclă. Au lățimi diferite: cu cât banda e mai lată, cu atât se întinde mai greu.';
+
+  @override
+  String get equipmentImageBands =>
+      'patru benzi elastice în formă de buclă, de lățimi diferite';
+
+  @override
+  String get equipmentRecognizeBike =>
+      'Are șa, pedale și ghidon, ca o bicicletă, dar stă pe loc. Unele au o roată grea în față, altele un scaun cu spătar.';
+
+  @override
+  String get equipmentImageBike =>
+      'bicicletă staționară cu șa, pedale, ghidon și o roată mare în față';
+
+  @override
+  String get equipmentRecognizeTreadmill =>
+      'Are o bandă lată care se mișcă sub tine, bare de care te poți ține și un ecran în față. De obicei are și un buton de oprire și o cheie de siguranță cu șnur.';
+
+  @override
+  String get equipmentImageTreadmill =>
+      'bandă lată pe un cadru jos, cu bare de sprijin și un ecran în față';
+
+  @override
   String get equipmentPowerRack => 'Rack cu bară de tracțiuni';
 
   @override

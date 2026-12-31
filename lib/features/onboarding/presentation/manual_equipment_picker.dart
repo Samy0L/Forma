@@ -6,6 +6,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/equipment.dart';
 import '../domain/equipment_search.dart';
+import 'equipment_detail_sheet.dart';
 import 'equipment_image.dart';
 import 'onboarding_l10n.dart';
 
@@ -255,7 +256,15 @@ class _ManualEquipmentPickerState extends State<ManualEquipmentPicker> {
             )
           : AppIcon(AppIcons.plus, size: 18, color: context.palette.text),
       onTap: () => Navigator.of(context).pop(type),
+      onImageTap: () => _openImage(type),
     );
+  }
+
+  /// Imaginea mare: „Am acest aparat” îl alege, ca atingerea rândului; altfel rămâne lista.
+  Future<void> _openImage(EquipmentType type) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final mine = await showEquipmentDetailSheet(context, type);
+    if (mine == true && mounted) Navigator.of(context).pop(type);
   }
 }
 

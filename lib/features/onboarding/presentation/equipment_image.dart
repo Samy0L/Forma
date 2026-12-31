@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../../l10n/app_localizations.dart';
 import '../domain/equipment.dart';
 import 'onboarding_l10n.dart';
 
@@ -38,9 +39,10 @@ extension EquipmentTypeImage on EquipmentType {
 
 /// Miniatura din liste: imaginea de 56 × 56, rază 10. Fără imagine (sau dacă nu se poate citi),
 /// iconița cu linii pe pătratul ei de 40, centrată în același loc, ca numele să rămână aliniate.
-/// Decorativă: numele aparatului e chiar lângă ea.
+/// Imaginea e decorativă: numele aparatului e chiar lângă ea. Cu [onTap], toată miniatura e un buton
+/// (deschide foaia cu imaginea mare), separat de rând.
 class EquipmentImageThumb extends StatelessWidget {
-  const EquipmentImageThumb(this.type, {super.key, this.highlighted = false});
+  const EquipmentImageThumb(this.type, {super.key, this.highlighted = false, this.onTap});
 
   static const double size = 56;
 
@@ -48,12 +50,13 @@ class EquipmentImageThumb extends StatelessWidget {
 
   /// Rândul evidențiat („nesigur”): iconița de rezervă are fundal volt.
   final bool highlighted;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final fallback = Center(child: ListRowIcon(type.icon, highlighted: highlighted));
     final asset = type.imageAsset;
-    return SizedBox.square(
+    final thumb = SizedBox.square(
       dimension: size,
       child: asset == null
           ? fallback
@@ -69,11 +72,20 @@ class EquipmentImageThumb extends StatelessWidget {
               ),
             ),
     );
+    if (onTap == null) return thumb;
+    final l10n = AppLocalizations.of(context);
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: l10n.equipmentImageOpen(type.variantName(l10n)),
+      excludeChildSemantics: true,
+      child: thumb,
+    );
   }
 }
 
 /// Un aparat într-o listă (alegerea manuală, Echipament, „Adaugă manual”): 68 înălțime, cu
-/// miniatura la 6 de margine și 10 până la nume (AlegereManuala320).
+/// miniatura la 6 de margine și 10 până la nume (AlegereManuala320). Atingerea miniaturii cheamă
+/// [onImageTap], restul rândului [onTap].
 class EquipmentListRow extends StatelessWidget {
   const EquipmentListRow({
     super.key,
@@ -82,6 +94,7 @@ class EquipmentListRow extends StatelessWidget {
     required this.subtitle,
     required this.trailing,
     required this.onTap,
+    required this.onImageTap,
     this.subtitleMaxLines = 1,
     this.highlighted = false,
   });
@@ -92,6 +105,7 @@ class EquipmentListRow extends StatelessWidget {
   final int subtitleMaxLines;
   final Widget trailing;
   final VoidCallback onTap;
+  final VoidCallback onImageTap;
   final bool highlighted;
 
   @override
@@ -100,7 +114,7 @@ class EquipmentListRow extends StatelessWidget {
     leadingInset: AppSpacing.s6,
     leadingGap: AppSpacing.s10,
     tone: highlighted ? ListRowTone.highlight : ListRowTone.normal,
-    leading: EquipmentImageThumb(type, highlighted: highlighted),
+    leading: EquipmentImageThumb(type, highlighted: highlighted, onTap: onImageTap),
     title: title,
     subtitle: subtitle,
     subtitleMaxLines: subtitleMaxLines,
