@@ -2484,6 +2484,14 @@ După `design/DESIGN-imagini-aparate-2.md`, pe aceeași ramură. **Sub-pași:** 
 - **Sacul de box** nu era în „Idei pentru versiuni viitoare”, deși designul spune că e; l-am trecut acolo.
 - **Serverul:** nicio migrare. Catalogul de pe server ține doar corecturi, iar exercițiile noi n-au niciuna.
 
+Verificările completării (31.12.2026):
+
+- `flutter analyze` fără probleme; `flutter test`: 1829 trec (151 de fișiere), rulate pe rând, în 6 grupe, cu `--concurrency=2`;
+- `flutter build apk --debug` reușit; cele 24 de imagini sunt în APK;
+- `tool/vision_eval`: 45 de teste; funcțiile (Deno): 37, plus lint. Toate fără apeluri spre Google;
+- randări comparate cu designul la 390 (ro), 320 (ro) și 320 cu text 1,3× (en);
+- fluxurile pe emulator NU au fost rulate din nou după completare (memorie puțină); ultima rulare e cea de la pasul 5. De rulat înainte de unire.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.
