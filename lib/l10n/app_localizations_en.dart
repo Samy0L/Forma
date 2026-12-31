@@ -1135,10 +1135,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipmentLatPulldownDetail => 'Wide bar, from above';
 
   @override
-  String get equipmentSeatedRow => 'Seated row machine';
+  String get equipmentSeatedRow => 'Chest-supported row';
 
   @override
-  String get equipmentSeatedRowDetail => 'Seated, chest supported';
+  String get equipmentSeatedRowDetail => 'With a chest pad';
 
   @override
   String get equipmentCableDetail => 'Adjustable high–low, 2 handles';
@@ -1250,7 +1250,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get equipmentRecognizeSeatedRow =>
-      'You sit with your chest against a pad. The handles are in front of you and you pull them toward you. On a chest press it is the other way around: your back is on the pad and you push.';
+      'It has a sloped pad that supports your chest and two handles that you pull toward you. On a chest press it is the other way around: your back is on the pad and you push.';
+
+  @override
+  String get equipmentImageSeatedRow =>
+      'sloped frame with chest pads at the top, two handles and weight plates on a low arm';
 
   @override
   String get equipmentRecognizeCable =>

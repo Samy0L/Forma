@@ -64,7 +64,7 @@ abstract final class ExerciseMediaCatalog {
     ),
     _simple(ExerciseId.dumbbellLateralRaise, ExercisePosition.standing, CueText.shouldersDown, CueText.controlDown),
     _simple(ExerciseId.seatedCableRow, ExercisePosition.seated, CueText.pullElbows, CueText.backStraight),
-    _simple(ExerciseId.machineRow, ExercisePosition.seated, CueText.pullElbows, CueText.shouldersDown),
+    _simple(ExerciseId.machineRow, ExercisePosition.standing, CueText.pullElbows, CueText.shouldersDown),
     _simple(ExerciseId.oneArmDumbbellRow, ExercisePosition.handSupported, CueText.pullElbows, CueText.backStraight),
     _simple(ExerciseId.barbellRow, ExercisePosition.bentOver, CueText.pullElbows, CueText.backStraight),
     _simple(ExerciseId.proneYRaise, ExercisePosition.faceDown, CueText.shoulderBladesBack, CueText.controlDown),

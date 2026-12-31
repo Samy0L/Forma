@@ -20,6 +20,7 @@ import 'package:forma/features/onboarding/presentation/scan_screen.dart';
 import 'package:forma/l10n/app_localizations.dart';
 
 import '../../support/app_harness.dart';
+import '../../support/broken_images.dart';
 import '../../support/touch_targets.dart';
 
 const _box = NormalizedRect(0, 0, 1, 1);
@@ -179,7 +180,7 @@ void main() {
   final ro = lookupAppLocalizations(AppLocales.ro);
   final en = lookupAppLocalizations(AppLocales.en);
 
-  test('fiecare tip are „Cum îl recunoști” (2–3 propoziții, ro/en) și descrierea imaginii, dacă are imagine', () {
+  test('fiecare tip are „Cum îl recunoști” (2–3 propoziții, ro/en), imagine și descrierea ei', () {
     for (final l in [ro, en]) {
       final texts = {for (final t in EquipmentType.values) t.recognize(l)};
       expect(texts, hasLength(EquipmentType.values.length), reason: 'fiecare text e al lui');
@@ -187,10 +188,12 @@ void main() {
         expect('.'.allMatches(text).length, inInclusiveRange(2, 3), reason: text);
       }
       for (final t in EquipmentType.values) {
-        expect(t.imageDescription(l) != null, t.imageAsset != null, reason: '$t');
+        expect(t.imageAsset, isNotNull, reason: '$t');
+        expect(t.imageDescription(l), isNotEmpty, reason: '$t');
       }
     }
     expect(EquipmentType.chestPressMachine.placeDetail(ro), 'La sală · aparat cu greutăți pe ghidaj');
+    expect(EquipmentType.seatedRowMachine.placeDetail(ro), 'La sală · cu sprijin la piept', reason: 'fără „șezând”');
     expect(EquipmentType.wallCable.placeDetail(ro), 'Acasă · cablu sus și jos, discuri pe tijă');
     expect(EquipmentType.treadmill.placeDetail(ro), 'La sală sau acasă · pentru încălzire');
   });
@@ -219,12 +222,23 @@ void main() {
 
   flows();
 
-  testWidgets('fără imagine (ramatul): iconița mare, fără descriere de imagine, cu același text', (tester) async {
+  testWidgets('o imagine care nu se poate citi: iconița mare, fără descriere de imagine, cu același text', (tester) async {
     final semantics = tester.ensureSemantics();
     await _picker(tester);
-    await _tapThumb(tester, EquipmentType.seatedRowMachine);
+    unawaited(
+      showAppBottomSheet<bool>(
+        context: tester.element(find.byType(ManualEquipmentPicker)),
+        builder: (context) => DefaultAssetBundle(
+          bundle: BrokenImagesBundle(),
+          child: const EquipmentDetailSheet(EquipmentType.seatedRowMachine),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
     final sheet = find.byType(EquipmentDetailSheet);
-    expect(find.descendant(of: sheet, matching: find.byType(Image)), findsNothing);
     final icon = find.descendant(of: sheet, matching: find.byWidgetPredicate((w) => w is AppIcon && w.size == 96));
     expect(tester.widget<AppIcon>(icon).icon, same(AppIcons.seatedRow));
     expect(find.descendant(of: sheet, matching: find.bySemanticsLabel(RegExp('^Aparat ramat:'))), findsNothing);

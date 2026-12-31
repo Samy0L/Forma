@@ -194,7 +194,7 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.chestPressMachine => l.equipmentImageChestPress,
     EquipmentType.shoulderPressMachine => l.equipmentImageShoulderPress,
     EquipmentType.latPulldownMachine => l.equipmentImageLatPulldown,
-    EquipmentType.seatedRowMachine => null,
+    EquipmentType.seatedRowMachine => l.equipmentImageSeatedRow,
     EquipmentType.cableStation => l.equipmentImageCable,
     EquipmentType.legPressMachine => l.equipmentImageLegPress,
     EquipmentType.legExtensionMachine => l.equipmentImageLegExtension,

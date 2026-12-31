@@ -1145,7 +1145,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get equipmentSeatedRow => 'Aparat ramat';
 
   @override
-  String get equipmentSeatedRowDetail => 'Șezând, cu sprijin la piept';
+  String get equipmentSeatedRowDetail => 'Cu sprijin la piept';
 
   @override
   String get equipmentCableDetail => 'Reglabil sus–jos, 2 mânere';
@@ -1257,7 +1257,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get equipmentRecognizeSeatedRow =>
-      'Stai pe scaun, cu pieptul sprijinit de o pernă. Mânerele sunt în față și le tragi spre tine. La presa de piept e invers: ai spatele pe spătar și împingi.';
+      'Are o pernă înclinată, pe care îți sprijini pieptul, și două mânere pe care le tragi spre tine. La presa de piept e invers: ai spatele pe spătar și împingi.';
+
+  @override
+  String get equipmentImageSeatedRow =>
+      'cadru înclinat, cu perne pentru piept sus, două mânere și discuri pe un braț jos';
 
   @override
   String get equipmentRecognizeCable =>

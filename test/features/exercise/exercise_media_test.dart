@@ -28,6 +28,10 @@ void main() {
       expect(media.angles.single.degrees, 90);
     });
 
+    test('ramatul la aparat e în picioare, cu pieptul pe pernă, ca aparatul din imagine', () {
+      expect(ExerciseMediaCatalog.of(ExerciseId.machineRow).position, ExercisePosition.standing);
+    });
+
     test('celelalte exerciții: silueta, cu o indicație la urcare și una la coborâre', () {
       for (final id in ExerciseId.values.where((id) => id != ExerciseId.dumbbellShoulderPress)) {
         final media = ExerciseMediaCatalog.of(id);

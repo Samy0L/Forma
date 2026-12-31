@@ -704,7 +704,7 @@
   "equipmentLatPulldown": "Aparat tras la piept",
   "equipmentLatPulldownDetail": "Bară lată, de sus",
   "equipmentSeatedRow": "Aparat ramat",
-  "equipmentSeatedRowDetail": "Șezând, cu sprijin la piept",
+  "equipmentSeatedRowDetail": "Cu sprijin la piept",
   "equipmentCableDetail": "Reglabil sus–jos, 2 mânere",
   "equipmentLegPress": "Presă picioare",
   "equipmentLegPressDetail": "Înclinată la 45°",
@@ -774,10 +774,11 @@
     "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
   },
   "equipmentImageLatPulldown": "aparat cu scaun, două role pentru coapse și o bară lată prinsă sus de un cablu",
-  "equipmentRecognizeSeatedRow": "Stai pe scaun, cu pieptul sprijinit de o pernă. Mânerele sunt în față și le tragi spre tine. La presa de piept e invers: ai spatele pe spătar și împingi.",
+  "equipmentRecognizeSeatedRow": "Are o pernă înclinată, pe care îți sprijini pieptul, și două mânere pe care le tragi spre tine. La presa de piept e invers: ai spatele pe spătar și împingi.",
   "@equipmentRecognizeSeatedRow": {
     "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
   },
+  "equipmentImageSeatedRow": "cadru înclinat, cu perne pentru piept sus, două mânere și discuri pe un braț jos",
   "equipmentRecognizeCable": "Are doi stâlpi, fiecare cu un cablu și un mâner. Scripetele urcă și coboară pe stâlp, deci poți trage de sus, din mijloc sau de jos. Fiecare parte are coloana ei de greutăți.",
   "@equipmentRecognizeCable": {
     "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."

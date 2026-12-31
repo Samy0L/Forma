@@ -14,8 +14,7 @@ extension EquipmentTypeImage on EquipmentType {
     EquipmentType.chestPressMachine => 'assets/equipment/presa_piept.webp',
     EquipmentType.shoulderPressMachine => 'assets/equipment/presa_umeri.webp',
     EquipmentType.latPulldownMachine => 'assets/equipment/aparat_tras_piept.webp',
-    // Imaginea semăna prea mult cu presa de piept și se reface.
-    EquipmentType.seatedRowMachine => null,
+    EquipmentType.seatedRowMachine => 'assets/equipment/aparat_ramat.webp',
     EquipmentType.cableStation => 'assets/equipment/scripete_cablu.webp',
     EquipmentType.legPressMachine => 'assets/equipment/presa_picioare.webp',
     EquipmentType.legExtensionMachine => 'assets/equipment/aparat_extensii_picioare.webp',

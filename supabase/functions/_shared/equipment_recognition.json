@@ -20,7 +20,7 @@
     {
       "id": "seatedRowMachine",
       "name_ro": "Aparat ramat",
-      "prompt": "seated row machine (seat with chest pad, handles pulled towards the torso)"
+      "prompt": "chest-supported row machine (sloped or upright chest pad, handles pulled towards the torso; plate-loaded or weight stack, with or without a seat)"
     },
     {
       "id": "cableStation",

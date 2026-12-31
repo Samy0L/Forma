@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/router.dart';
@@ -11,13 +10,7 @@ import 'package:forma/features/onboarding/presentation/onboarding_controller.dar
 import 'package:forma/features/onboarding/presentation/onboarding_l10n.dart';
 
 import '../../support/app_harness.dart';
-
-/// Un bundle din care nicio imagine nu se poate citi.
-class _BrokenBundle extends CachingAssetBundle {
-  @override
-  Future<ByteData> load(String key) async =>
-      key.endsWith('.webp') ? throw FlutterError('lipsă: $key') : rootBundle.load(key);
-}
+import '../../support/broken_images.dart';
 
 Finder _row(String title) => find.ancestor(of: find.text(title), matching: find.byType(EquipmentListRow));
 
@@ -45,10 +38,10 @@ void main() {
         );
       }
     }
-    expect([for (final t in EquipmentType.values) if (t.imageAsset == null) t], [EquipmentType.seatedRowMachine]);
+    expect([for (final t in EquipmentType.values) if (t.imageAsset == null) t], isEmpty, reason: 'toate au imagine');
   });
 
-  testWidgets('Echipament: miniatura de 56 (rază 10) în rândul de 68; fără imagine, iconița pe 40', (tester) async {
+  testWidgets('Echipament: miniatura de 56 (rază 10) în rândul de 68, cu imaginea; ramatul are și el imaginea lui', (tester) async {
     await pumpForma(
       tester,
       route: AppRoutes.equipment,
@@ -65,33 +58,37 @@ void main() {
         const Size(56, 56),
       );
     }
-    final image = find.descendant(of: _row('Presă piept'), matching: find.byType(Image));
-    expect(image, findsOneWidget);
-    expect(tester.widget<Image>(image).excludeFromSemantics, isTrue, reason: 'numele e chiar lângă');
-    expect(find.descendant(of: _row('Presă piept'), matching: find.byType(ListRowIcon)), findsNothing);
-
-    expect(find.descendant(of: _row('Aparat ramat'), matching: find.byType(Image)), findsNothing);
-    final icon = find.descendant(of: _row('Aparat ramat'), matching: find.byType(ListRowIcon));
-    expect(tester.widget<ListRowIcon>(icon).icon, same(EquipmentType.seatedRowMachine.icon));
-    expect(tester.getSize(icon), const Size(40, 40));
-    // Numele rămân aliniate, cu sau fără imagine.
+    for (final title in ['Presă piept', 'Aparat ramat']) {
+      final image = find.descendant(of: _row(title), matching: find.byType(Image));
+      expect(image, findsOneWidget);
+      expect(tester.widget<Image>(image).excludeFromSemantics, isTrue, reason: 'numele e chiar lângă');
+      expect(find.descendant(of: _row(title), matching: find.byType(ListRowIcon)), findsNothing);
+    }
     expect(tester.getTopLeft(find.text('Aparat ramat')).dx, tester.getTopLeft(find.text('Presă piept')).dx);
   });
 
-  testWidgets('o imagine care nu se poate citi: iconița cu linii, fără eroare', (tester) async {
+  testWidgets('rezerva, la orice tip: o imagine care nu se poate citi dă iconița pe 40, în același loc de 56', (tester) async {
     await tester.pumpWidget(
       Directionality(
         textDirection: TextDirection.ltr,
         child: DefaultAssetBundle(
-          bundle: _BrokenBundle(),
-          child: const Center(child: EquipmentImageThumb(EquipmentType.treadmill)),
+          bundle: BrokenImagesBundle(),
+          child: SingleChildScrollView(
+            child: Column(children: [for (final t in EquipmentType.values) EquipmentImageThumb(t)]),
+          ),
         ),
       ),
     );
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(tester.widget<ListRowIcon>(find.byType(ListRowIcon)).icon, same(AppIcons.treadmill));
-    expect(tester.getSize(find.byType(EquipmentImageThumb)), const Size(56, 56));
+    final icons = find.byType(ListRowIcon);
+    expect(tester.widgetList<ListRowIcon>(icons).map((i) => i.icon), [for (final t in EquipmentType.values) t.icon]);
+    for (final e in icons.evaluate()) {
+      expect(e.size, const Size(40, 40));
+    }
+    for (final e in find.byType(EquipmentImageThumb).evaluate()) {
+      expect(e.size, const Size(56, 56));
+    }
   });
 }

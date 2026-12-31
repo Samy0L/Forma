@@ -1976,7 +1976,7 @@ abstract class AppLocalizations {
   /// No description provided for @equipmentSeatedRowDetail.
   ///
   /// In ro, this message translates to:
-  /// **'Șezând, cu sprijin la piept'**
+  /// **'Cu sprijin la piept'**
   String get equipmentSeatedRowDetail;
 
   /// No description provided for @equipmentCableDetail.
@@ -2174,8 +2174,14 @@ abstract class AppLocalizations {
   /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'Stai pe scaun, cu pieptul sprijinit de o pernă. Mânerele sunt în față și le tragi spre tine. La presa de piept e invers: ai spatele pe spătar și împingi.'**
+  /// **'Are o pernă înclinată, pe care îți sprijini pieptul, și două mânere pe care le tragi spre tine. La presa de piept e invers: ai spatele pe spătar și împingi.'**
   String get equipmentRecognizeSeatedRow;
+
+  /// No description provided for @equipmentImageSeatedRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'cadru înclinat, cu perne pentru piept sus, două mânere și discuri pe un braț jos'**
+  String get equipmentImageSeatedRow;
 
   /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
