@@ -150,6 +150,16 @@ final nutritionJournalProvider = NotifierProvider<NutritionJournalController, Nu
   NutritionJournalController.new,
 );
 
+/// Datele scrise în NutritieDate, până la „Salvează ținta”; doar în memorie.
+class NutritionDraft extends Notifier<NutritionBody?> {
+  @override
+  NutritionBody? build() => null;
+
+  void set(NutritionBody? body) => state = body;
+}
+
+final nutritionDraftProvider = NotifierProvider<NutritionDraft, NutritionBody?>(NutritionDraft.new);
+
 /// Scrierile pe disc merg pe rând: două atingeri repezi nu lasă pe disc varianta mai veche.
 class _Writes {
   Future<void> _last = Future.value();
@@ -200,6 +210,7 @@ final nutritionTargetProvider = Provider<NutritionTarget?>((ref) {
 /// Șterge de pe telefon datele și jurnalul de nutriție (ieșirea din cont cu ștergere, contul șters).
 final clearNutritionProvider = Provider<Future<void> Function()>(
   (ref) => () async {
+    ref.read(nutritionDraftProvider.notifier).set(null);
     ref.read(nutritionSettingsProvider.notifier)._forget();
     ref.read(nutritionJournalProvider.notifier)._forget();
     // După scrierile deja pornite, ca una întârziată să nu readucă datele. O eroare ajunge la cel

@@ -16,6 +16,8 @@ import '../../account/domain/account_models.dart';
 import '../../account/presentation/account_providers.dart';
 import '../../account/presentation/consent_renewal_banner.dart';
 import '../../account/presentation/pending_confirmation.dart';
+import '../../nutrition/presentation/nutrition_controller.dart';
+import '../../nutrition/presentation/nutrition_today_card.dart';
 import '../../plan/domain/exercise_catalog.dart';
 import '../../plan/domain/saved_plan.dart';
 import '../../plan/domain/weekday.dart';
@@ -240,6 +242,11 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
           ),
         ],
         if (card != null) ...[const SizedBox(height: AppSpacing.s16), card],
+        // Opțional, din Profil › Nutriție.
+        if (ref.watch(nutritionEnabledProvider)) ...[
+          const SizedBox(height: AppSpacing.s12),
+          const NutritionTodayCard(key: Key('today-nutrition')),
+        ],
         const SizedBox(height: AppSpacing.s12),
         _StatCards(summary: summary, onTap: _openProgress),
         if (summary.photoReminder != null) ...[

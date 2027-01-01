@@ -7,12 +7,17 @@ import 'package:forma/core/theme/theme.dart';
 import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/community/domain/community_settings.dart';
+import 'package:forma/features/nutrition/domain/nutrition_profile.dart';
+import 'package:forma/features/nutrition/domain/nutrition_settings.dart';
+import 'package:forma/features/nutrition/presentation/nutrition_controller.dart';
+import 'package:forma/features/onboarding/domain/onboarding_answers.dart' show Sex;
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/workout/domain/workout_log.dart';
 import 'package:forma/l10n/app_localizations.dart';
 
 import '../support/app_harness.dart';
 import '../support/fake_account_repository.dart';
+import '../support/nutrition_fixtures.dart';
 import '../support/plan_fixtures.dart';
 import '../support/touch_targets.dart';
 import '../support/workout_fixtures.dart';
@@ -45,6 +50,27 @@ void main() {
     await tester.tap(find.text(text));
     await tester.pump(const Duration(milliseconds: 400));
   }
+
+  /// Un ecran de nutriție, cu ziua din design. [draft]: datele scrise pe NutritieDate (pentru NutritieScop).
+  Future<void> nutrition(
+    WidgetTester t,
+    String route,
+    Size size,
+    Locale locale,
+    double scale, {
+    NutritionSettings? settings,
+    NutritionSettings? draft,
+  }) => pumpForma(
+    t,
+    route: route,
+    size: size,
+    locale: locale,
+    textScale: scale,
+    savedPlan: designSavedPlan(),
+    nutrition: settings ?? designNutrition(),
+    nutritionJournal: designJournal(),
+    setup: draft == null ? null : (c) => c.read(nutritionDraftProvider.notifier).set(draft.body),
+  );
 
   /// Ecranele și stările auditate; fiecare pornește aplicația cu [size], [locale] și [textScale].
   final screens = <String, Future<void> Function(WidgetTester, Size, Locale, double)>{
@@ -181,6 +207,47 @@ void main() {
       savedPlan: designSavedPlan(),
       accountRepository: account(outdated: {ConsentKind.healthData}),
     ),
+    'Nutriție, datele': (t, size, locale, scale) =>
+        nutrition(t, AppRoutes.nutritionData, size, locale, scale),
+    'Nutriție, datele fără sex în profil și cu erori': (t, size, locale, scale) async {
+      await nutrition(
+        t,
+        AppRoutes.nutritionData,
+        size,
+        locale,
+        scale,
+        settings: designNutrition(sex: Sex.unspecified),
+      );
+      await enterVisible(t, find.byType(EditableText).first, '20');
+      await tapVisible(t, find.text(lookupAppLocalizations(locale).actionContinue));
+      await t.scrollUntilVisible(
+        find.text(lookupAppLocalizations(locale).nutritionWeightError),
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
+    },
+    'Nutriție, scopul': (t, size, locale, scale) => nutrition(
+      t,
+      AppRoutes.nutritionGoal,
+      size,
+      locale,
+      scale,
+      settings: designNutrition(goal: NutritionGoal.lose),
+      draft: designNutrition(),
+    ),
+    'Nutriție, scopul sub 18 ani': (t, size, locale, scale) => nutrition(
+      t,
+      AppRoutes.nutritionGoal,
+      size,
+      locale,
+      scale,
+      settings: designNutrition(goal: NutritionGoal.lose),
+      draft: designNutrition(age: 17),
+    ),
+    'Azi, cu nutriția': (t, size, locale, scale) => nutrition(t, AppRoutes.today, size, locale, scale),
+    'Jurnalul zilei': (t, size, locale, scale) =>
+        nutrition(t, AppRoutes.nutritionJournal, size, locale, scale),
+    'Adaugă aliment': (t, size, locale, scale) => nutrition(t, AppRoutes.nutritionAdd, size, locale, scale),
   };
 
   /// Foile deschise de pe ecranele principale.
@@ -207,6 +274,22 @@ void main() {
       await screens['Acordurile tale, cu text nou']!(t, size, locale, 1);
       await t.tap(find.text(lookupAppLocalizations(locale).consentsRenewalRead).first);
       await t.pump(const Duration(milliseconds: 400));
+    },
+    'Nutriție, Cum am calculat': (t, size, locale) async {
+      await screens['Nutriție, scopul']!(t, size, locale, 1);
+      await tapVisible(t, find.text(lookupAppLocalizations(locale).nutritionHow));
+    },
+    'Aliment nou': (t, size, locale) async {
+      await screens['Adaugă aliment']!(t, size, locale, 1);
+      await tapVisible(t, find.byKey(const ValueKey('food-egg-boiled')));
+    },
+    'Aliment din jurnal': (t, size, locale) async {
+      await screens['Jurnalul zilei']!(t, size, locale, 1);
+      await tapVisible(t, find.byKey(const ValueKey('journal-egg-boiled-breakfast')));
+    },
+    'Profil, Nutriție': (t, size, locale) async {
+      await nutrition(t, AppRoutes.profile, size, locale, 1);
+      await tapVisible(t, find.byKey(const Key('profile-nutrition')));
     },
     'Comunitate, Detalii grup': (t, size, locale) async {
       await pumpForma(

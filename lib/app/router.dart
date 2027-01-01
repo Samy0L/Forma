@@ -20,6 +20,12 @@ import '../features/community/presentation/group_request_view.dart';
 import '../features/community/presentation/moderation_screen.dart';
 import '../features/exercise/presentation/exercise_screen.dart';
 import '../features/gallery/presentation/component_gallery_screen.dart';
+import '../features/nutrition/domain/nutrition_journal.dart' show Meal;
+import '../features/nutrition/presentation/add_food_screen.dart';
+import '../features/nutrition/presentation/nutrition_controller.dart';
+import '../features/nutrition/presentation/nutrition_data_screen.dart';
+import '../features/nutrition/presentation/nutrition_goal_screen.dart';
+import '../features/nutrition/presentation/nutrition_journal_screen.dart';
 import '../features/onboarding/domain/onboarding_answers.dart';
 import '../features/onboarding/presentation/body_photo_capture_screen.dart';
 import '../features/onboarding/presentation/days_screen.dart';
@@ -121,6 +127,21 @@ abstract final class AppRoutes {
   static String _isoDate(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
+  // ── Nutriția (din Profil și Azi, fără bara de taburi) ─────────────────
+  /// NutritieDate și NutritieScop (cere datele completate înainte).
+  static const String nutritionData = '/nutrition/data';
+  static const String nutritionGoal = '/nutrition/goal';
+
+  /// JurnalZi, cu `?day=` pentru altă zi, și AdaugaAliment, cu `?day=`, `?meal=` și `?from=journal`.
+  /// Amândouă doar cu nutriția pornită.
+  static const String nutritionJournal = '/nutrition/journal';
+  static const String nutritionAdd = '/nutrition/add';
+
+  static String nutritionJournalOf(DateTime day) => '$nutritionJournal?day=${_isoDate(day)}';
+
+  static String nutritionAddTo({required DateTime day, Meal? meal, bool fromJournal = false}) =>
+      '$nutritionAdd?day=${_isoDate(day)}${meal == null ? '' : '&meal=${meal.name}'}${fromJournal ? '&from=journal' : ''}';
+
   /// [start]: exercițiul de la care pornește (index în sesiune), din „Începe seria”.
   static String startWorkout(Weekday day, {int? start}) =>
       '$workout?day=${day.name}${start == null ? '' : '&start=$start'}';
@@ -142,6 +163,7 @@ abstract final class AppRoutes {
       path == extraWorkout ||
       path == profileCalendar ||
       path == calendarAccess ||
+      path.startsWith('/nutrition/') ||
       path.startsWith('$exercise/') ||
       path.startsWith('$workoutSummary/');
 
@@ -289,6 +311,27 @@ final routerProvider = Provider<GoRouter>((ref) {
         // Fără zi validă (link vechi): Azi. Ecranul însuși revine la Azi dacă ziua nu se mai poate muta.
         redirect: (context, state) => _dateParam(state) == null ? AppRoutes.today : null,
         builder: (context, state) => MoveDayScreen(plannedOn: _dateParam(state)!),
+      ),
+      GoRoute(path: AppRoutes.nutritionData, builder: (context, state) => const NutritionDataScreen()),
+      GoRoute(
+        path: AppRoutes.nutritionGoal,
+        redirect: (context, state) => ref.read(nutritionDraftProvider) == null ? AppRoutes.nutritionData : null,
+        builder: (context, state) => const NutritionGoalScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.nutritionJournal,
+        // Nutriția oprită nu se vede nicăieri, nici printr-un link vechi.
+        redirect: (context, state) => ref.read(nutritionEnabledProvider) ? null : AppRoutes.today,
+        builder: (context, state) => NutritionJournalScreen(day: _dateParam(state)),
+      ),
+      GoRoute(
+        path: AppRoutes.nutritionAdd,
+        redirect: (context, state) => ref.read(nutritionEnabledProvider) ? null : AppRoutes.today,
+        builder: (context, state) => AddFoodScreen(
+          day: _dateParam(state),
+          meal: Meal.values.asNameMap()[state.uri.queryParameters['meal']],
+          fromJournal: state.uri.queryParameters['from'] == 'journal',
+        ),
       ),
       GoRoute(path: AppRoutes.extraWorkout, builder: (context, state) => const ExtraWorkoutScreen()),
       GoRoute(path: AppRoutes.profileCalendar, builder: (context, state) => const CalendarSettingsScreen()),

@@ -117,6 +117,9 @@ abstract final class AppTypography {
   /// Titlul foii compacte (alegerea manuală sub 700 px, AlegereManuala320): 26.
   static final TextStyle displaySheetCompact = _display(size: 26, width: 68, height: 1);
 
+  /// Numele alimentului din foaia lui (AdaugaAliment): 28, wdth 68, lh 1.
+  static final TextStyle displayFood = _display(size: 28, width: 68, height: 1);
+
   /// Titlul cardului închis din CerereGrup („Încă nu există un grup în Florești”): 28, wdth 70, lh 1.
   static final TextStyle displayCard = _display(size: 28, width: 70, height: 1);
 
@@ -159,6 +162,11 @@ abstract final class AppTypography {
 
   /// Cronometru pauză: 30, 850, wdth 72.
   static final TextStyle numberTimer = archivo(size: 30, weight: 850, width: 72, tabular: true);
+
+  /// Cifrele din nutriție: 850, wdth 72 (64 ținta, 40 caloriile zilei, 32 cantitatea, 26 / 22
+  /// macronutrienții, 24 câmpurile cu unitate).
+  static TextStyle numberNutrition(double size) =>
+      archivo(size: size, weight: 850, width: 72, height: 1, tabular: true);
 
   /// StatBlock mic, recorduri: 20, 800, wdth 80.
   static final TextStyle numberM = archivo(size: 20, weight: 800, width: 80, tabular: true);

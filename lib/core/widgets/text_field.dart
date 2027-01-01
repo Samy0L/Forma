@@ -39,6 +39,8 @@ class AppTextField extends StatefulWidget {
     this.labelVisible = true,
     this.compact = false,
     this.lines = 1,
+    this.unit,
+    this.prominent = false,
   }) : assert(!obscure || (showPasswordLabel != null && hidePasswordLabel != null));
 
   final String label;
@@ -86,6 +88,12 @@ class AppTextField extends StatefulWidget {
   /// Peste 1: un text mai lung (anunțurile din panou), cu atâtea rânduri vizibile; câmpul crește
   /// cu încă 4 rânduri, apoi derulează. Enter trece pe rândul următor.
   final int lines;
+
+  /// Câmpul unei măsuri (NutritieDate): 52 înălțime, cifra Archivo 24 și unitatea 14/500 în dreapta.
+  final String? unit;
+
+  /// Căutarea din AdaugaAliment: 52 înălțime, rază 14, contur de 2 în culoarea textului, text 16.
+  final bool prominent;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -137,37 +145,64 @@ class _AppTextFieldState extends State<AppTextField> implements TextSelectionGes
 
   void _changed() => setState(() {});
 
+  static final TextStyle _unitStyle = AppTypography.inter(size: 14, weight: 500);
+
+  /// Cât ocupă unitatea, la mărimea de text aleasă pe telefon.
+  double _unitWidth(BuildContext context) {
+    final painter = TextPainter(
+      text: TextSpan(text: widget.unit, style: _unitStyle),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
     final textStyle = widget.compact
         ? AppTypography.inter(size: 14, lineHeight: 20)
-        : AppTypography.inter(size: 15, lineHeight: 20);
+        : widget.unit != null
+        ? AppTypography.numberNutrition(24)
+        : AppTypography.inter(size: widget.prominent ? 16 : 15, lineHeight: 20);
+    final tall = widget.unit != null || widget.prominent;
     final error = widget.error;
     final below = error ?? widget.hint;
-    final borderColor = error != null ? AppColors.danger : (_focus.hasFocus ? p.text : p.lineStrong);
+    final borderColor = error != null ? AppColors.danger : (_focus.hasFocus || widget.prominent ? p.text : p.lineStrong);
     final empty = widget.controller.text.isEmpty;
     final placeholder = widget.placeholder;
     final multiline = widget.lines > 1;
     final textAlignment = multiline ? AlignmentDirectional.topStart : AlignmentDirectional.centerStart;
 
     final field = Semantics(
-      label: widget.label,
+      label: widget.unit == null ? widget.label : '${widget.label}, ${widget.unit}',
       textField: true,
       child: _gestures.buildGestureDetector(
         behavior: HitTestBehavior.translucent,
         child: Container(
-          height: multiline ? null : (widget.compact ? AppSizes.minTouchTarget : 48),
+          height: multiline ? null : (widget.compact ? AppSizes.minTouchTarget : (tall ? 52 : 48)),
           padding: EdgeInsetsDirectional.only(
             start: widget.leadingIcon != null ? 42 : AppSpacing.s14,
-            end: widget.obscure ? 52 : AppSpacing.s14,
+            end: widget.obscure
+                ? 52
+                : widget.unit != null
+                ? _unitWidth(context) + AppSpacing.s14 + AppSpacing.s6
+                : AppSpacing.s14,
             top: multiline ? AppSpacing.s14 : 0,
             bottom: multiline ? AppSpacing.s14 : 0,
           ),
           decoration: BoxDecoration(
             color: widget.compact ? p.surfaceSubtle : p.surface,
-            border: Border.all(color: borderColor),
-            borderRadius: AppRadii.circular(widget.compact ? AppRadii.innerLarge : AppRadii.control),
+            border: Border.all(color: borderColor, width: widget.prominent ? 2 : 1),
+            borderRadius: AppRadii.circular(
+              widget.compact
+                  ? AppRadii.innerLarge
+                  : widget.prominent
+                  ? AppRadii.button
+                  : AppRadii.control,
+            ),
           ),
           alignment: textAlignment,
           child: Stack(
@@ -228,8 +263,19 @@ class _AppTextFieldState extends State<AppTextField> implements TextSelectionGes
         if (widget.leadingIcon case final icon?)
           PositionedDirectional(
             start: AppSpacing.s14,
-            top: 15,
+            top: tall ? 17 : 15,
             child: ExcludeSemantics(child: AppIcon(icon, size: 18, color: p.text2)),
+          ),
+        if (widget.unit case final unit?)
+          PositionedDirectional(
+            end: AppSpacing.s14,
+            top: 0,
+            height: 52,
+            child: ExcludeSemantics(
+              child: IgnorePointer(
+                child: Center(child: Text(unit, style: _unitStyle.withColor(p.text2))),
+              ),
+            ),
           ),
         if (widget.obscure)
           PositionedDirectional(

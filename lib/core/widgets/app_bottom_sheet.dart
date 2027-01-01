@@ -21,6 +21,8 @@ class AppBottomSheet extends StatelessWidget {
     this.footer,
     this.leading,
     this.compact = false,
+    this.header,
+    this.color,
   });
 
   final String title;
@@ -42,6 +44,13 @@ class AppBottomSheet extends StatelessWidget {
   /// Varianta pentru ecrane joase: margini 16, titlu 26, subtitlu 13/17.
   final bool compact;
 
+  /// În locul rândului cu titlu și „Închide” (AdaugaAliment: numele alimentului și sursa); [title]
+  /// rămâne numele foii pentru cititorul de ecran.
+  final Widget? header;
+
+  /// Fundalul foii; implicit `bg`.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -57,7 +66,7 @@ class AppBottomSheet extends StatelessWidget {
             label: title,
             child: Container(
               decoration: BoxDecoration(
-                color: p.background,
+                color: color ?? p.background,
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadii.sheet)),
               ),
               padding: compact
@@ -81,7 +90,7 @@ class AppBottomSheet extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: compact ? AppSpacing.s10 : AppSpacing.s14),
-                    Row(
+                    header ?? Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (leading != null) ...[leading!, const SizedBox(width: AppSpacing.s12)],

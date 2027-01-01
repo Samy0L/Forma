@@ -184,9 +184,7 @@ void main() {
     final young = ProviderContainer(
       overrides: [
         initialNutritionSettingsProvider.overrideWithValue(designNutrition(goal: NutritionGoal.lose)),
-        initialCommunitySettingsProvider.overrideWithValue(
-          const CommunitySettings(age: AgeAnswer.from16to17),
-        ),
+        initialCommunitySettingsProvider.overrideWithValue(const CommunitySettings(age: AgeAnswer.from16to17)),
         clockProvider.overrideWithValue(() => now),
       ],
     );

@@ -158,6 +158,14 @@ void main() {
     expect(find.text('andrei@exemplu.ro'), findsOneWidget);
     expect(find.text('2 din 5 active'), findsOneWidget);
     expect(find.text('Oprit'), findsOneWidget, reason: 'calendarul');
+    expect(find.text('Oprită'), findsOneWidget, reason: 'nutriția');
+    checkScreenTargets<ProfileScreen>(tester);
+    // Cu rândul „Nutriție”, butoanele de jos sunt sub marginea ecranului.
+    await tester.scrollUntilVisible(
+      find.text('Deconectează-te'),
+      200,
+      scrollable: find.descendant(of: find.byType(ProfileScreen), matching: find.byType(Scrollable)).first,
+    );
     expect(find.text('Deconectează-te'), findsOneWidget);
     expect(find.text('Șterge contul'), findsOneWidget);
     checkScreenTargets<ProfileScreen>(tester);

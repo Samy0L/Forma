@@ -25,6 +25,9 @@ import '../../account/presentation/locality_change.dart';
 import '../../calendar/presentation/calendar_controller.dart';
 import '../../community/presentation/community_providers.dart';
 import '../../community/presentation/community_sheets.dart';
+import '../../nutrition/presentation/nutrition_controller.dart';
+import '../../nutrition/presentation/nutrition_l10n.dart' show grouped;
+import '../../nutrition/presentation/nutrition_settings_sheet.dart';
 import '../../onboarding/domain/equipment.dart';
 import '../../photos/domain/photo_schedule.dart';
 import '../../photos/presentation/photo_reminder_sync.dart';
@@ -112,6 +115,7 @@ class ProfileScreen extends ConsumerWidget {
     final plan = ref.watch(savedPlanProvider);
     final calendar = ref.watch(calendarProvider.select((s) => s.settings));
     final photoDay = plan == null ? null : PhotoSchedule.dayOf(chosen: plan.photoDay, startedOn: plan.startedOn);
+    final nutrition = ref.watch(nutritionTargetProvider);
     final healthSync = ref.watch(healthSyncProvider.select((s) => s.state));
     final twoPlans = ref.watch(healthSyncProvider.select((s) => s.conflict != null));
     final trainingRows = <Widget>[
@@ -145,6 +149,15 @@ class ProfileScreen extends ConsumerWidget {
                 },
           trailing: chevron,
           onTap: () => context.push(twoPlans ? AppRoutes.profileTwoPlans : AppRoutes.profileConsents),
+        ),
+      // Ținta ține de antrenamentele din plan.
+      if (plan != null)
+        _ProfileRow(
+          key: const Key('profile-nutrition'),
+          label: l10n.profileNutrition,
+          value: nutrition == null ? l10n.profileNutritionOff : l10n.profileNutritionTarget(grouped(nutrition.kcal)),
+          trailing: chevron,
+          onTap: () => openNutritionFromProfile(context, ref),
         ),
       _ProfileRow(
         label: l10n.profileCalendar,
