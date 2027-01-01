@@ -100,6 +100,7 @@ flutter:
   # Făcut de tool/siruta/add_coordinates.py: SIRUTA (INS, CC BY 4.0) și Wikidata (CC0).
   assets:
     - assets/data/localities.tsv
+    - assets/data/foods.json
     # Imaginile aparatelor (512 px, WebP), copiate din design/iconita/aparate-imagini/.
     - assets/equipment/
 

@@ -2535,10 +2535,16 @@ Pornită din `main` (v0.15.0), după `design/DESIGN-nutritie.md`. Fără unire �
 
 ### Alimentele
 
-- **Două surse USDA:** SR Legacy pentru alimentele simple, FNDDS pentru mâncărurile gătite. Lista aleasă are 282 de alimente, în `tool/foods/foods.txt`.
-- **Lista e scrisă înaintea fișierelor:** descrierile USDA și gramele unităților sunt din memorie, deci unele nu se vor potrivi. Scriptul le refuză și arată descrierile apropiate; valorile nutritive vin numai din fișiere.
-- **Verificarea caloriilor:** între 4P + 9G + 4 × (carbohidrați − fibre) și 4P + 9G + 4 × carbohidrați, cu 12% toleranță (cel puțin 12 kcal). USDA socotește fibrele mai puțin de 4 kcal, deci formula simplă ar respinge legumele și tărâțele.
-- **Unitățile:** gramele trebuie să fie în USDA; estimările noastre sunt marcate cu „~”.
+- **Două surse USDA:** SR Legacy pentru alimentele simple, FNDDS pentru mâncărurile gătite. Lista aleasă are 281 de alimente, în `tool/foods/foods.txt`.
+- **Setul e construit** (`assets/data/foods.json`, 48 KB). La prima rulare pe fișierele USDA, scriptul a refuzat 59 de intrări, corectate numai după ele:
+  - 41 erau doar gramaje sau semnul „~”, puse acum exact ca în USDA (ex. porumbul 103 g, măslina neagră 4,4 g, crenvurștul 49 g);
+  - 17 aveau altă descriere în USDA. Unde descrierea nu e același lucru, s-a schimbat și numele din aplicație: supele nu mai sunt „de casă”, salata de cartofi e „cu ou și maioneză”, wrap-ul e cel „cu pui la grătar; fast-food”;
+  - **Carbonara** nu există în USDA; în loc e „Paste cu sos de smântână”, sub numele ei adevărat;
+  - **Musli** nu există în aceste fișiere, deci a ieșit din listă;
+  - **Cacaua** era refuzată pe nedrept: USDA dă 228 kcal, cu factori de calorii proprii ei. Scriptul citește acum factorii din fișier și acceptă valoarea doar dacă se potrivește cu ei.
+- **Schimbate și din cele acceptate**, unde USDA are ceva mai potrivit: mămăliga „fără grăsime” (58 kcal), ardeii umpluți „cu carne și orez”, plus bucata la sarma, clătită, cheeseburger și ciocănel de pui.
+- **Verificarea caloriilor** (în afară de factorii proprii de mai sus)**:** între 4P + 9G + 4 × (carbohidrați − fibre) și 4P + 9G + 4 × carbohidrați, cu 12% toleranță (cel puțin 12 kcal). USDA socotește fibrele mai puțin de 4 kcal, deci formula simplă ar respinge legumele și tărâțele.
+- **Unitățile:** gramele trebuie să fie în USDA; cele socotite de noi sunt marcate cu „~” (ex. lingura de iaurt grecesc).
 - **Fără băuturi alcoolice:** aplicația e folosită și sub 18 ani.
 - **Fără înlocuiri:** telemeaua, cașul sau urda nu apar sub numele altei brânze. USDA nu le are, iar o valoare apropiată ar părea exactă.
 

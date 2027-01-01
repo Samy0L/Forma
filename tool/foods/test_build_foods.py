@@ -63,6 +63,15 @@ class Checks(unittest.TestCase):
         # Alcoolul are 7 kcal/g.
         self.assertEqual(problems(kcal=83, protein=0.1, fat=0, carbs=2.6, alcohol=10.4), '')
 
+    def test_energy_with_usda_factors(self):
+        # Pudra de cacao: în afara intervalului obișnuit, dar exact după factorii dați de USDA pentru ea.
+        cocoa = food(kcal=228, protein=19.6, fat=13.7, carbs=57.9, fibre=37)
+        self.assertIn('kcal', ' '.join(b.check_food(entry(), cocoa)))
+        cocoa['factors'] = (1.83, 8.37, 1.33)
+        self.assertEqual(b.check_food(entry(), cocoa), [])
+        cocoa['per100g']['kcal'] = 180
+        self.assertIn('kcal', ' '.join(b.check_food(entry(), cocoa)))
+
     def test_missing_and_impossible(self):
         broken = food()
         del broken['per100g']['fat']
@@ -169,6 +178,11 @@ class Archives(unittest.TestCase):
                     ('id', 'fdc_id', 'seq_num', 'amount', 'measure_unit_id', 'portion_description', 'modifier', 'gram_weight'),
                     ('1', '1', '1', '2', '9999', '', 'medium', '364'),
                 ),
+                'FoodData/food_nutrient_conversion_factor.csv': table(('id', 'fdc_id'), ('7', '1'), ('8', '1'), ('9', '2')),
+                'FoodData/food_calorie_conversion_factor.csv': table(
+                    ('food_nutrient_conversion_factor_id', 'protein_value', 'fat_value', 'carbohydrate_value'),
+                    ('7', '3.36', '8.37', '3.6'), ('9', '4', '9', '4'),
+                ),
             },
         )
         foods = b.read_sr_legacy(path)
@@ -176,6 +190,7 @@ class Archives(unittest.TestCase):
         apple = foods['apples, raw, with skin']
         self.assertEqual(apple['per100g'], {'kcal': 52, 'protein': 0.26, 'fat': 0.17, 'carbs': 13.81, 'fibre': 2.4})
         self.assertEqual(apple['portions'], [('medium', 182)])
+        self.assertEqual(apple['factors'], (3.36, 8.37, 3.6))
 
     def test_survey(self):
         data = {

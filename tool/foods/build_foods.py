@@ -79,6 +79,13 @@ def read_sr_legacy(path):
                 amount = float(row['amount'] or 1) or 1
                 text = ' '.join(filter(None, (row.get('portion_description'), row.get('modifier'))))
                 foods[row['fdc_id']]['portions'].append((text, float(row['gram_weight']) / amount))
+        # Factorii de calorii ai fiecărui aliment (proteine, grăsimi, carbohidrați), unde USDA îi dă.
+        owner = {row['id']: row['fdc_id'] for row in csv_rows(archive, 'food_nutrient_conversion_factor.csv')}
+        for row in csv_rows(archive, 'food_calorie_conversion_factor.csv'):
+            fdc_id = owner.get(row['food_nutrient_conversion_factor_id'])
+            values = [row['protein_value'], row['fat_value'], row['carbohydrate_value']]
+            if fdc_id in foods and all(values):
+                foods[fdc_id]['factors'] = tuple(map(float, values))
     return by_description(foods.values())
 
 
@@ -190,6 +197,18 @@ def energy_range(n):
     return low - max(12, 0.12 * low), high + max(12, 0.12 * high)
 
 
+def matches_usda_factors(food):
+    """Caloriile, recalculate cu factorii pe care USDA îi dă chiar pentru alimentul acesta.
+
+    La cacao, de exemplu, carbohidrații (mai mult fibre) au 1,33 kcal/g, deci intervalul obișnuit nu e bun.
+    """
+    if 'factors' not in food:
+        return False
+    n = food['per100g']
+    expected = sum(factor * n[k] for factor, k in zip(food['factors'], ('protein', 'fat', 'carbs')))
+    return abs(expected - n['kcal']) <= max(3, 0.02 * expected)
+
+
 def check_food(entry, food):
     """Problemele unui aliment (listă goală = bun)."""
     problems = []
@@ -203,7 +222,7 @@ def check_food(entry, food):
     if total > 101:
         problems.append(f'macronutrienții dau {total:.1f} g la 100 g')
     low, high = energy_range(n)
-    if not low <= n['kcal'] <= high:
+    if not low <= n['kcal'] <= high and not matches_usda_factors(food):
         problems.append(f'{n["kcal"]:.0f} kcal, în afara {low:.0f}–{high:.0f} (4P + 4C + 9G)')
     if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', entry['id']) or len(entry['id']) > 64:
         problems.append('id-ul: doar litere mici, cifre și cratime')

@@ -29,10 +29,6 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 
 ## Nutriția (01.01.2027, ramura `nutritie`)
 
-- [ ] **Tu: fișierele USDA**, ca să construiesc setul de alimente. Le descarci ca .zip, în Downloads, fără să le dezarhivezi:
-  - https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip (6,7 MB)
-  - https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip (3,7 MB)
-- [ ] **Eu, după ele:** rulez `tool/foods/build_foods.py`, corectez în `foods.txt` descrierile și gramele care nu se potrivesc, pun `assets/data/foods.json` în `pubspec.yaml`. Până atunci, la adăugarea unui aliment aplicația spune că lista nu s-a putut încărca. **Ramura nu se unește în `main` înainte.**
 - [ ] **Împreună, pe forma-dev:** întâi o versiune nouă a documentului `health_data` (textul numește acum și nutriția), apoi migrarea `20270101100000_nutrition.sql`, după dry-run și aprobarea ta. Până atunci, aplicația sincronizează restul și ține nutriția doar pe telefon.
 - [ ] **Faza 2: poza farfuriei** (`FarfurieConfirmare.dc.html` și secțiunea ei din `design/DESIGN-nutritie.md`), abia după măsurătoarea recunoașterii aparatelor. Cere: propria măsurătoare pe poze cu farfurii, acord separat, limită zilnică separată; caloriile se calculează tot din setul nostru de alimente.
 - [ ] **Tu: câteva hotărâri de design:**
@@ -41,7 +37,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - foaia de la Profil › Nutriție (comutatorul, „Datele și ținta”, „Jurnalul zilei”) e compusă de mine din componentele existente.
 - [ ] **Tu: ștergerea doar a datelor de nutriție.** Acum, „Oprită” le ascunde, dar le păstrează; se șterg odată cu datele de pe telefon sau cu contul. Vrei și un „Șterge datele de nutriție” în foaia din Profil?
 - [ ] **Copia iCloud de pe iPhone:** pe Android, fișierele de nutriție nu intră în copia din cloud. Pe iPhone, la fel ca planul și istoricul, intră în copia telefonului. De hotărât pentru toate odată (cere cod nativ și un Mac pentru probă).
-- [ ] **Pe un telefon (după setul de alimente):** tastatura la datele de configurare (kg cu virgulă, „Gata” pe iPhone), căutarea, TalkBack și VoiceOver pe jurnal și pe butoanele − / +.
+- [ ] **Pe un telefon:** tastatura la datele de configurare (kg cu virgulă, „Gata” pe iPhone), căutarea, TalkBack și VoiceOver pe jurnal și pe butoanele − / +.
 
 ## Amânate
 

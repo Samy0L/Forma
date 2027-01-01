@@ -5,7 +5,7 @@
 # - id: nu se schimbă niciodată (jurnalele de pe telefoane îl țin minte); un aliment scos lasă id-ul nefolosit.
 # - sursa: sr = SR Legacy (alimente simple), fndds = Survey Foods (mâncăruri gătite).
 # - unități: piece, slice, tablespoon, teaspoon, cup, cu gramele lor; în paranteză, nota (ro / en).
-#   Gramele sunt cele din USDA; „~” = estimarea noastră, unde USDA nu are unitatea.
+#   Gramele sunt cele din USDA; „~” = socotit de noi, unde USDA nu are unitatea.
 # - semne, cu „;” între ele: common (apare fără căutare), per=tablespoon (valorile din listă, la o lingură),
 #   alias=a,b (alte nume la căutare; doar pentru același aliment, nu pentru unul asemănător).
 
@@ -46,27 +46,27 @@ cheese-goat | sr | Cheese, goat, soft type | Brânză de capră; moale | Goat ch
 cheese-blue | sr | Cheese, blue | Brânză cu mucegai albastru | Blue cheese | slice=28 |
 cheese-camembert | sr | Cheese, camembert | Camembert | Camembert | slice=28 |
 cheese-brie | sr | Cheese, brie | Brie | Brie | slice=28 |
-ice-cream-vanilla | sr | Ice creams, vanilla | Înghețată; de vanilie | Ice cream; vanilla | cup=132 |
+ice-cream-vanilla | sr | Ice creams, vanilla | Înghețată; de vanilie | Ice cream; vanilla | cup=~132 |
 ice-cream-chocolate | sr | Ice creams, chocolate | Înghețată; de ciocolată | Ice cream; chocolate | cup=132 |
 soy-milk | sr | Soymilk, original and vanilla, unfortified | Băutură de soia; simplă | Soy milk; unfortified | cup=243 | alias=lapte de soia
 
 # Grăsimi și sosuri
-butter | sr | Butter, without salt | Unt; nesărat | Butter; unsalted | tablespoon=14.2; teaspoon=~5 | common
+butter | sr | Butter, without salt | Unt; nesărat | Butter; unsalted | tablespoon=14.2; teaspoon=5 | common
 margarine | sr | Margarine, regular, 80% fat, composite, stick, with salt | Margarină; 80% grăsime | Margarine; 80% fat | tablespoon=14 |
 lard | sr | Lard | Untură; de porc | Lard; pork | tablespoon=12.8 |
 oil-olive | sr | Oil, olive, salad or cooking | Ulei de măsline | Olive oil | tablespoon=13.5; teaspoon=4.5 | common; per=tablespoon
 oil-sunflower | sr | Oil, sunflower, linoleic, (approx. 65%) | Ulei de floarea-soarelui | Sunflower oil | tablespoon=13.6; teaspoon=4.5 | common; per=tablespoon
 oil-canola | sr | Oil, canola | Ulei de rapiță | Canola oil | tablespoon=14; teaspoon=4.5 | per=tablespoon; alias=rapeseed oil
 oil-coconut | sr | Oil, coconut | Ulei de cocos | Coconut oil | tablespoon=13.6; teaspoon=4.5 | per=tablespoon
-oil-avocado | sr | Oil, avocado | Ulei de avocado | Avocado oil | tablespoon=14; teaspoon=~4.6 | per=tablespoon
+oil-avocado | sr | Oil, avocado | Ulei de avocado | Avocado oil | tablespoon=14; teaspoon=4.5 | per=tablespoon
 mayonnaise | sr | Salad dressing, mayonnaise, regular | Maioneză | Mayonnaise | tablespoon=13.8 |
 ketchup | sr | Catsup | Ketchup | Ketchup | tablespoon=17 |
 mustard | sr | Mustard, prepared, yellow | Muștar | Mustard | teaspoon=5 |
 tomato-paste | sr | Tomato products, canned, paste, without salt added | Pastă de tomate; fără sare | Tomato paste; no salt added | tablespoon=16 | alias=bulion
 tomato-sauce | sr | Tomato products, canned, sauce | Sos de tomate; conservă | Tomato sauce; canned | tablespoon=~15; cup=245 |
-pesto | fndds | Pesto sauce | Sos pesto | Pesto sauce | tablespoon=~16 |
+pesto | fndds | Pesto sauce | Sos pesto | Pesto sauce | tablespoon=16 |
 hummus | sr | Hummus, commercial | Humus | Hummus | tablespoon=15 | alias=hummus
-guacamole | fndds | Guacamole, NFS | Guacamole | Guacamole | tablespoon=~15 | alias=avocado
+guacamole | fndds | Guacamole, NFS | Guacamole | Guacamole | tablespoon=15 | alias=avocado
 soy-sauce | sr | Soy sauce made from soy and wheat (shoyu) | Sos de soia | Soy sauce | tablespoon=16; teaspoon=5.3 |
 tahini | sr | Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type) | Tahini; pastă de susan | Tahini; sesame paste | tablespoon=15 |
 
@@ -77,7 +77,7 @@ chicken-breast-roasted | sr | Chicken, broilers or fryers, breast, meat only, co
 chicken-breast-raw | sr | Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw | Piept de pui; crud | Chicken breast; raw |  |
 chicken-thigh-roasted | sr | Chicken, broilers or fryers, thigh, meat only, cooked, roasted | Pulpă superioară de pui; la cuptor, fără piele | Chicken thigh; roasted, no skin |  |
 chicken-thigh-skin-roasted | sr | Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted | Pulpă superioară de pui; la cuptor, cu piele | Chicken thigh; roasted, with skin |  |
-chicken-drumstick-roasted | sr | Chicken, broilers or fryers, drumstick, meat only, cooked, roasted | Ciocănel de pui; la cuptor, fără piele | Chicken drumstick; roasted, no skin |  |
+chicken-drumstick-roasted | sr | Chicken, broilers or fryers, dark meat, drumstick, meat only, cooked, roasted | Ciocănel de pui; la cuptor, fără piele | Chicken drumstick; roasted, no skin | piece=96 (fără piele și os / without skin and bone) |
 chicken-wing-roasted | sr | Chicken, broilers or fryers, wing, meat and skin, cooked, roasted | Aripioare de pui; la cuptor, cu piele | Chicken wings; roasted, with skin |  |
 chicken-ground | sr | Chicken, ground, crumbles, cooked, pan-browned | Carne tocată de pui; la tigaie | Ground chicken; pan-browned |  |
 chicken-liver | sr | Chicken, liver, all classes, cooked, simmered | Ficăței de pui; fierți | Chicken liver; simmered |  | alias=ficat de pui
@@ -98,15 +98,15 @@ pork-chop | sr | Pork, fresh, loin, center loin (chops), bone-in, separable lean
 pork-shoulder | sr | Pork, fresh, shoulder, blade, boston (roasts), separable lean and fat, cooked, roasted | Ceafă de porc; la cuptor | Pork shoulder; roasted |  | alias=pork neck
 pork-ribs | sr | Pork, fresh, spareribs, separable lean and fat, cooked, braised | Coaste de porc; înăbușite | Pork ribs; braised |  |
 pork-ground | sr | Pork, fresh, ground, cooked | Carne tocată de porc; gătită | Ground pork; cooked |  |
-bacon | sr | Pork, cured, bacon, cooked, broiled, pan-fried or roasted | Bacon; prăjit | Bacon; fried | slice=8 |
+bacon | sr | Pork, cured, bacon, pre-sliced, cooked, pan-fried | Bacon; prăjit | Bacon; fried | slice=11.5 |
 ham | sr | Ham, sliced, regular (approximately 11% fat) | Șuncă; felii, 11% grăsime | Ham; sliced, 11% fat | slice=28 | common
-salami | sr | Salami, cooked, beef and pork | Salam; fiert, din vită și porc | Salami; cooked, beef and pork | slice=~12 |
+salami | sr | Salami, cooked, beef and pork | Salam; fiert, din vită și porc | Salami; cooked, beef and pork | slice=12.3 |
 salami-dry | sr | Salami, dry or hard, pork | Salam; uscat, de porc | Salami; dry, pork | slice=10 |
 sausage-pork | sr | Pork sausage, link/patty, cooked, pan-fried | Cârnați de porc; la tigaie | Pork sausage; pan-fried |  |
-frankfurter | sr | Frankfurter, beef, unheated | Crenvurști; de vită | Frankfurter; beef | piece=45 | alias=crenvurst,hot dog
+frankfurter | sr | Frankfurter, beef, unheated | Crenvurști; de vită | Frankfurter; beef | piece=49 | alias=crenvurst,hot dog
 bologna | sr | Bologna, beef and pork | Parizer; din vită și porc | Bologna; beef and pork | slice=28 |
 pate-liver | sr | Pate, liver, not specified, canned | Pateu de ficat; conservă | Liver pate; canned | tablespoon=13 |
-lamb-leg | sr | Lamb, domestic, leg, whole (shank and sirloin), separable lean only, trimmed to 1/4" fat, choice, cooked, roasted | Pulpă de miel; la cuptor, slabă | Leg of lamb; lean, roasted |  |
+lamb-leg | sr | Lamb, leg, whole (shank and sirloin), separable lean only, trimmed to 1/4" fat, choice, cooked, roasted | Pulpă de miel; la cuptor, slabă | Leg of lamb; lean, roasted |  |
 rabbit | sr | Game meat, rabbit, domesticated, composite of cuts, cooked, roasted | Carne de iepure; la cuptor | Rabbit; roasted |  |
 
 # Pește
@@ -131,42 +131,41 @@ squid-fried | sr | Mollusks, squid, mixed species, cooked, fried | Calamari; pr�
 bread-white | sr | Bread, white, commercially prepared (includes soft bread crumbs) | Pâine albă | White bread | slice=29 | common
 bread-whole-wheat | sr | Bread, whole-wheat, commercially prepared | Pâine integrală | Whole wheat bread | slice=32 | common
 bread-rye | sr | Bread, rye | Pâine de secară | Rye bread | slice=32 |
-bread-multigrain | sr | Bread, multi-grain (includes whole-grain) | Pâine multicereale | Multigrain bread | slice=~35 |
+bread-multigrain | sr | Bread, multi-grain (includes whole-grain) | Pâine multicereale | Multigrain bread | slice=26 |
 bread-french | sr | Bread, french or vienna (includes sourdough) | Baghetă | Baguette | slice=~30 |
 bread-pita | sr | Bread, pita, white, enriched | Lipie pita | Pita bread | piece=60 |
-bread-toasted | sr | Bread, white, commercially prepared, toasted | Pâine prăjită; albă | Toast; white bread | slice=~22 |
-tortilla-wheat | sr | Tortillas, ready-to-bake or -fry, flour, refrigerated | Tortilla; din făină de grâu | Tortilla; flour | piece=~49 | alias=wrap
+bread-toasted | sr | Bread, white, commercially prepared, toasted | Pâine prăjită; albă | Toast; white bread | slice=22 |
+tortilla-wheat | sr | Tortillas, ready-to-bake or -fry, flour, refrigerated | Tortilla; din făină de grâu | Tortilla; flour | piece=49 | alias=wrap
 roll-hamburger | sr | Rolls, hamburger or hotdog, plain | Chiflă pentru burger | Burger bun | piece=44 |
-bagel | sr | Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame) | Bagel; simplu | Bagel; plain | piece=~105 |
+bagel | sr | Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame) | Bagel; simplu | Bagel; plain | piece=105 |
 croissant | sr | Croissants, butter | Croissant; cu unt | Croissant; butter | piece=57 | alias=corn
-pretzel-soft | sr | Pretzels, soft | Covrig moale | Soft pretzel | piece=~90 | alias=covrigi
+pretzel-soft | sr | Pretzels, soft | Covrig moale | Soft pretzel | piece=115 | alias=covrigi
 pretzels-hard | sr | Snacks, pretzels, hard, plain, salted | Covrigei; sărați | Pretzels; hard, salted |  |
 crackers | sr | Crackers, saltines (includes oyster, soda, soup) | Biscuiți sărați; tip cracker | Crackers; saltines | piece=3 | alias=crackers
-rice-cakes | sr | Snacks, rice cakes, brown rice, plain | Rondele de orez; integral | Rice cakes; brown rice | piece=9 |
+rice-cakes | sr | Snacks, rice cakes, brown rice, plain, unsalted | Rondele de orez; din orez integral, fără sare | Rice cakes; brown rice, unsalted | piece=9 |
 rice-white-boiled | sr | Rice, white, long-grain, regular, enriched, cooked | Orez alb; fiert | White rice; boiled | cup=158; tablespoon=~12 | common
 rice-white-raw | sr | Rice, white, long-grain, regular, raw, enriched | Orez alb; crud | White rice; uncooked | cup=185 |
-rice-brown-boiled | sr | Rice, brown, long-grain, cooked | Orez brun; fiert | Brown rice; boiled | cup=~200 | alias=orez integral
-pasta-boiled | sr | Pasta, cooked, enriched, without added salt | Paste; fierte | Pasta; boiled | cup=~130 | common; alias=spaghete,macaroane,spaghetti
+rice-brown-boiled | sr | Rice, brown, long-grain, cooked | Orez brun; fiert | Brown rice; boiled | cup=202 | alias=orez integral
+pasta-boiled | sr | Pasta, cooked, enriched, without added salt | Paste; fierte | Pasta; boiled | cup=132 | common; alias=spaghete,macaroane,spaghetti
 pasta-dry | sr | Pasta, dry, enriched | Paste; crude | Pasta; dry |  | alias=spaghete,macaroane,spaghetti
 pasta-whole-wheat | sr | Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program) | Paste integrale; fierte | Whole wheat pasta; boiled |  |
-egg-noodles | sr | Noodles, egg, cooked, enriched | Tăiței cu ou; fierți | Egg noodles; boiled | cup=160 |
+egg-noodles | sr | Noodles, egg, enriched, cooked | Tăiței cu ou; fierți | Egg noodles; boiled | cup=160 |
 couscous | sr | Couscous, cooked | Cușcuș; fiert | Couscous; cooked | cup=157 |
 bulgur | sr | Bulgur, cooked | Bulgur; fiert | Bulgur; cooked | cup=182 |
 quinoa | sr | Quinoa, cooked | Quinoa; fiartă | Quinoa; cooked | cup=185 |
 buckwheat | sr | Buckwheat groats, roasted, cooked | Hrișcă; fiartă | Buckwheat; cooked | cup=168 |
 millet | sr | Millet, cooked | Mei; fiert | Millet; cooked | cup=174 |
 barley | sr | Barley, pearled, cooked | Arpacaș; fiert | Pearl barley; cooked | cup=157 | alias=orz
-cornmeal-mush | fndds | Cornmeal mush, NS as to fat | Mămăligă; fiartă | Cornmeal mush; boiled |  | common; alias=polenta
-cornmeal | sr | Cornmeal, degermed, enriched, yellow | Mălai; crud | Cornmeal; uncooked | cup=~157 |
+cornmeal-mush | fndds | Cornmeal mush, no added fat | Mămăligă; fiartă, fără grăsime | Cornmeal mush; boiled, no fat | cup=240 | common; alias=polenta
+cornmeal | sr | Cornmeal, degermed, enriched, yellow | Mălai; crud | Cornmeal; uncooked | cup=157 |
 semolina | sr | Semolina, enriched | Griș; crud | Semolina; uncooked | cup=167 |
 flour-white | sr | Wheat flour, white, all-purpose, enriched, bleached | Făină albă; de grâu | White flour; wheat | cup=125 |
 flour-whole-wheat | sr | Wheat flour, whole-grain | Făină integrală de grâu | Whole wheat flour | cup=120 |
 oats-dry | sr | Cereals, oats, regular and quick, not fortified, dry | Fulgi de ovăz; cruzi | Oats; dry | cup=81; tablespoon=~5 | common; alias=ovăz
 oatmeal-water | sr | Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt | Terci de ovăz; cu apă | Oatmeal; cooked with water | cup=234 | alias=porridge
 wheat-bran | sr | Wheat bran, crude | Tărâțe de grâu | Wheat bran | cup=58; tablespoon=~4 |
-muesli | sr | Cereals ready-to-eat, muesli, dried fruit and nuts | Musli; cu fructe uscate și nuci | Muesli; dried fruit and nuts | cup=85 |
-granola | sr | Cereals ready-to-eat, granola, homemade | Granola; de casă | Granola; homemade | cup=~122 |
-corn-flakes | sr | Cereals ready-to-eat, KELLOGG, KELLOGG'S Corn Flakes | Fulgi de porumb | Corn flakes | cup=~28 | alias=cereale
+granola | sr | Cereals ready-to-eat, granola, homemade | Granola; de casă | Granola; homemade | cup=122 |
+corn-flakes | fndds | Cereal, corn flakes, plain | Fulgi de porumb | Corn flakes | cup=30 | alias=cereale
 popcorn | sr | Snacks, popcorn, air-popped | Floricele de porumb; fără ulei | Popcorn; air-popped | cup=8 | alias=popcorn
 
 # Cartofi și leguminoase
@@ -185,8 +184,8 @@ lentils | sr | Lentils, mature seeds, cooked, boiled, without salt | Linte; fiar
 peas-green | sr | Peas, green, cooked, boiled, drained, without salt | Mazăre; fiartă | Green peas; boiled | cup=160 |
 soybeans | sr | Soybeans, mature cooked, boiled, without salt | Boabe de soia; fierte | Soybeans; boiled | cup=172 |
 tofu | sr | Tofu, raw, firm, prepared with calcium sulfate | Tofu; ferm | Tofu; firm |  | alias=brânză de soia
-corn-boiled | sr | Corn, sweet, yellow, cooked, boiled, drained, without salt | Porumb dulce; fiert | Sweet corn; boiled | piece=~100 (boabele / kernels only) |
-corn-canned | sr | Corn, sweet, yellow, canned, whole kernel, drained solids | Porumb dulce; conservă, scurs | Sweet corn; canned, drained | cup=~164; tablespoon=~10 |
+corn-boiled | sr | Corn, sweet, yellow, cooked, boiled, drained, without salt | Porumb dulce; fiert | Sweet corn; boiled | piece=103 (boabele / kernels only) |
+corn-canned | sr | Corn, sweet, yellow, canned, whole kernel, drained solids | Porumb dulce; conservă, scurs | Sweet corn; canned, drained | cup=164; tablespoon=~10 |
 
 # Legume
 tomato | sr | Tomatoes, red, ripe, raw, year round average | Roșii; crude | Tomatoes; raw | piece=123; slice=20 | common; alias=roșii cherry,cherry tomatoes
@@ -198,18 +197,18 @@ onion | sr | Onions, raw | Ceapă; crudă | Onion; raw | piece=110 |
 onion-green | sr | Onions, spring or scallions (includes tops and bulb), raw | Ceapă verde; crudă | Spring onion; raw | piece=15 |
 garlic | sr | Garlic, raw | Usturoi; crud | Garlic; raw | piece=3 (un cățel / one clove) |
 carrot-raw | sr | Carrots, raw | Morcovi; cruzi | Carrots; raw | piece=61 |
-carrot-boiled | sr | Carrots, cooked, boiled, drained, without salt | Morcovi; fierți | Carrots; boiled | cup=~156 |
-cabbage-raw | sr | Cabbage, raw | Varză albă; crudă | Cabbage; raw | cup=~89 | common
-cabbage-red | sr | Cabbage, red, raw | Varză roșie; crudă | Red cabbage; raw | cup=~89 |
-sauerkraut | sr | Sauerkraut, canned, solids and liquids | Varză murată | Sauerkraut | cup=~142 |
+carrot-boiled | sr | Carrots, cooked, boiled, drained, without salt | Morcovi; fierți | Carrots; boiled | cup=156 |
+cabbage-raw | sr | Cabbage, raw | Varză albă; crudă | Cabbage; raw | cup=89 | common
+cabbage-red | sr | Cabbage, red, raw | Varză roșie; crudă | Red cabbage; raw | cup=89 |
+sauerkraut | sr | Sauerkraut, canned, solids and liquids | Varză murată | Sauerkraut | cup=142 |
 lettuce | sr | Lettuce, green leaf, raw | Salată verde; frunze | Lettuce; green leaf | cup=36 |
-lettuce-iceberg | sr | Lettuce, iceberg (includes crisphead types), raw | Salată iceberg | Iceberg lettuce | cup=~72 |
-arugula | sr | Arugula, raw | Rucola | Arugula | cup=~20 | alias=rocket
+lettuce-iceberg | sr | Lettuce, iceberg (includes crisphead types), raw | Salată iceberg | Iceberg lettuce | cup=72 |
+arugula | sr | Arugula, raw | Rucola | Arugula | cup=20 | alias=rocket
 spinach-raw | sr | Spinach, raw | Spanac; crud | Spinach; raw | cup=30 |
 spinach-boiled | sr | Spinach, cooked, boiled, drained, without salt | Spanac; fiert | Spinach; boiled | cup=180 |
 broccoli-raw | sr | Broccoli, raw | Broccoli; crud | Broccoli; raw | cup=91 |
-broccoli-boiled | sr | Broccoli, cooked, boiled, drained, without salt | Broccoli; fiert | Broccoli; boiled | cup=~156 | common
-cauliflower | sr | Cauliflower, cooked, boiled, drained, without salt | Conopidă; fiartă | Cauliflower; boiled | cup=~124 |
+broccoli-boiled | sr | Broccoli, cooked, boiled, drained, without salt | Broccoli; fiert | Broccoli; boiled | cup=156 | common
+cauliflower | sr | Cauliflower, cooked, boiled, drained, without salt | Conopidă; fiartă | Cauliflower; boiled | cup=124 |
 zucchini | sr | Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt | Dovlecei; fierți | Zucchini; boiled | cup=180 | alias=zucchini,courgette
 eggplant | sr | Eggplant, cooked, boiled, drained, without salt | Vinete; fierte | Eggplant; boiled | cup=99 | alias=aubergine
 mushrooms-raw | sr | Mushrooms, white, raw | Ciuperci; crude | Mushrooms; raw | piece=18 | alias=champignon
@@ -221,8 +220,8 @@ pumpkin | sr | Pumpkin, cooked, boiled, drained, without salt | Dovleac; fiert |
 asparagus | sr | Asparagus, cooked, boiled, drained | Sparanghel; fiert | Asparagus; boiled | piece=15 |
 leek | sr | Leeks, (bulb and lower leaf-portion), raw | Praz; crud | Leek; raw | piece=89 |
 parsley | sr | Parsley, fresh | Pătrunjel; verde | Parsley; fresh | tablespoon=3.8 |
-olives | sr | Olives, ripe, canned (small-extra large) | Măsline negre; conservă, fără sâmburi | Black olives; canned, pitted | piece=~4 |
-olives-green | sr | Olives, pickled, canned or bottled, green | Măsline verzi; murate | Green olives; pickled | piece=~3 |
+olives | sr | Olives, ripe, canned (small-extra large) | Măsline negre; conservă, fără sâmburi | Black olives; canned, pitted | piece=4.4 |
+olives-green | sr | Olives, pickled, canned or bottled, green | Măsline verzi; murate | Green olives; pickled | piece=2.7 |
 
 # Fructe
 avocado | sr | Avocados, raw, all commercial varieties | Avocado; crud | Avocado; raw | piece=201 (fără coajă și sâmbure / without skin and pit) | common
@@ -231,23 +230,23 @@ pear | sr | Pears, raw | Pere; cu coajă | Pears; with skin | piece=178 |
 banana | sr | Bananas, raw | Banane | Bananas | piece=118 (fără coajă / without the peel) | common
 orange | sr | Oranges, raw, all commercial varieties | Portocale | Oranges | piece=131 (fără coajă / without the peel) | common
 tangerine | sr | Tangerines, (mandarin oranges), raw | Mandarine | Tangerines | piece=88 (fără coajă / without the peel) | alias=clementine
-grapefruit | sr | Grapefruit, raw, pink and red, all areas | Grepfrut; roșu | Grapefruit; pink and red | piece=~246 (fără coajă / without the peel) | alias=grapefruit
+grapefruit | sr | Grapefruit, raw, pink and red, all areas | Grepfrut; roșu | Grapefruit; pink and red | piece=246 (fără coajă / without the peel) | alias=grapefruit
 lemon | sr | Lemons, raw, without peel | Lămâi; fără coajă | Lemons; without peel | piece=58 |
-grapes | sr | Grapes, red or green (European type, such as Thompson seedless), raw | Struguri | Grapes | piece=5 (o boabă / one grape); cup=151 | common
-strawberries | sr | Strawberries, raw | Căpșuni | Strawberries | piece=12; cup=~152 |
+grapes | sr | Grapes, red or green (European type, such as Thompson seedless), raw | Struguri | Grapes | piece=4.9 (o boabă / one grape); cup=151 | common
+strawberries | sr | Strawberries, raw | Căpșuni | Strawberries | piece=12; cup=152 |
 raspberries | sr | Raspberries, raw | Zmeură | Raspberries | cup=123 |
 blueberries | sr | Blueberries, raw | Afine | Blueberries | cup=148 |
 blackberries | sr | Blackberries, raw | Mure | Blackberries | cup=144 |
-cherries-sweet | sr | Cherries, sweet, raw | Cireșe | Sweet cherries | piece=8.2 (fără sâmbure / without the pit); cup=~138 |
-cherries-sour | sr | Cherries, sour, red, raw | Vișine | Sour cherries | cup=~155 |
+cherries-sweet | sr | Cherries, sweet, raw | Cireșe | Sweet cherries | piece=8.2 (fără sâmbure / without the pit); cup=138 |
+cherries-sour | sr | Cherries, sour, red, raw | Vișine | Sour cherries | cup=155 |
 plum | sr | Plums, raw | Prune | Plums | piece=66 (fără sâmbure / without the pit) |
 peach | sr | Peaches, yellow, raw | Piersici | Peaches | piece=150 (fără sâmbure / without the pit) |
 apricot | sr | Apricots, raw | Caise | Apricots | piece=35 (fără sâmbure / without the pit) |
 nectarine | sr | Nectarines, raw | Nectarine | Nectarines | piece=142 (fără sâmbure / without the pit) |
-watermelon | sr | Watermelon, raw | Pepene verde | Watermelon | slice=286; cup=~152 |
+watermelon | sr | Watermelon, raw | Pepene verde | Watermelon | slice=286; cup=152 |
 melon | sr | Melons, cantaloupe, raw | Pepene galben | Cantaloupe melon | slice=69 | alias=cantalup
 kiwi | sr | Kiwifruit, green, raw | Kiwi | Kiwi | piece=69 (fără coajă / without the skin) |
-pineapple | sr | Pineapple, raw, all varieties | Ananas; crud | Pineapple; raw | slice=84; cup=~165 |
+pineapple | sr | Pineapple, raw, all varieties | Ananas; crud | Pineapple; raw | slice=84; cup=165 |
 mango | sr | Mangos, raw | Mango | Mango | piece=336 (fără coajă și sâmbure / without skin and pit) |
 pomegranate | sr | Pomegranates, raw | Rodie; boabele | Pomegranate; seeds | piece=282 |
 persimmon | sr | Persimmons, japanese, raw | Kaki | Persimmon | piece=168 |
@@ -258,7 +257,7 @@ prunes | sr | Plums, dried (prunes), uncooked | Prune uscate | Prunes | piece=9.
 apricots-dried | sr | Apricots, dried, sulfured, uncooked | Caise uscate | Dried apricots | piece=3.5 (o jumătate / one half) |
 
 # Nuci și semințe
-walnuts | sr | Nuts, walnuts, english | Nuci; miez | Walnuts; shelled | piece=4 (un miez / one kernel) | common; alias=miez de nucă
+walnuts | sr | Nuts, walnuts, english | Nuci; miez | Walnuts; shelled | piece=~4 (un miez / one kernel) | common; alias=miez de nucă
 almonds | sr | Nuts, almonds | Migdale; crude | Almonds; raw | piece=1.2 |
 hazelnuts | sr | Nuts, hazelnuts or filberts | Alune de pădure | Hazelnuts | piece=1.4 |
 cashews | sr | Nuts, cashew nuts, raw | Caju; crud | Cashews; raw |  | alias=nuci caju
@@ -278,41 +277,41 @@ jam | sr | Jams and preserves | Gem; dulceață | Jam; preserves | tablespoon=20
 chocolate-milk | sr | Candies, milk chocolate | Ciocolată cu lapte | Milk chocolate |  |
 chocolate-dark | sr | Chocolate, dark, 70-85% cacao solids | Ciocolată neagră; 70–85% cacao | Dark chocolate; 70–85% cocoa |  |
 cocoa-powder | sr | Cocoa, dry powder, unsweetened | Cacao; pudră, fără zahăr | Cocoa powder; unsweetened | tablespoon=5.4 |
-hazelnut-spread | sr | Chocolate-flavored hazelnut spread | Cremă de alune cu cacao | Chocolate hazelnut spread | tablespoon=18.5 |
+hazelnut-spread | sr | Chocolate-flavored hazelnut spread | Cremă de alune cu cacao | Chocolate hazelnut spread | tablespoon=~18.5 |
 biscuits | sr | Cookies, butter, commercially prepared, enriched | Biscuiți cu unt | Butter cookies | piece=5 |
 cookies-chocolate-chip | sr | Cookies, chocolate chip, commercially prepared, regular, higher fat, enriched | Fursecuri cu ciocolată | Chocolate chip cookies |  | alias=cookies
-doughnut | sr | Doughnuts, yeast-leavened, glazed, enriched (includes honey buns) | Gogoașă; glazurată | Doughnut; glazed | piece=~64 |
+doughnut | sr | Doughnuts, yeast-leavened, glazed, enriched (includes honey buns) | Gogoașă; glazurată | Doughnut; glazed | piece=64 |
 pancakes | sr | Pancakes, plain, prepared from recipe | Clătite americane; simple | Pancakes; plain | piece=38 |
-crepe | fndds | Crepe, NFS | Clătită | Crepe |  |
-cheesecake | sr | Cake, cheesecake, commercially prepared | Cheesecake | Cheesecake | slice=~80 |
+crepe | fndds | Crepe, plain | Clătită; simplă | Crepe; plain | piece=65 |
+cheesecake | sr | Cake, cheesecake, commercially prepared | Cheesecake | Cheesecake | slice=80 |
 sponge-cake | sr | Cake, sponge, prepared from recipe | Pandișpan | Sponge cake | slice=63 |
-apple-pie | sr | Pie, apple, commercially prepared, enriched flour | Plăcintă cu mere | Apple pie | slice=~117 |
+apple-pie | sr | Pie, apple, commercially prepared, enriched flour | Plăcintă cu mere | Apple pie | slice=117 |
 
 # Băuturi
 coffee | sr | Beverages, coffee, brewed, prepared with tap water | Cafea; simplă, fără zahăr | Coffee; black, no sugar | cup=237 |
-tea | sr | Beverages, tea, black, brewed, prepared with tap water | Ceai negru; fără zahăr | Black tea; no sugar | cup=~237 |
+tea | sr | Beverages, tea, black, brewed, prepared with tap water | Ceai negru; fără zahăr | Black tea; no sugar | cup=237 |
 orange-juice | sr | Orange juice, raw | Suc de portocale; proaspăt | Orange juice; fresh | cup=248 | alias=fresh
 apple-juice | sr | Apple juice, canned or bottled, unsweetened, without added ascorbic acid | Suc de mere; fără zahăr adăugat | Apple juice; unsweetened | cup=248 |
 cola | sr | Beverages, carbonated, cola, regular | Cola; cu zahăr | Cola; regular |  | alias=suc carbogazos
 
 # Mâncăruri gătite
-pizza-cheese | sr | Fast foods, pizza chain, 14" pizza, cheese topping, regular crust | Pizza; cu brânză | Pizza; cheese | slice=107 |
-pizza-pepperoni | sr | Fast foods, pizza chain, 14" pizza, pepperoni topping, regular crust | Pizza; cu salam pepperoni | Pizza; pepperoni | slice=111 |
+pizza-cheese | sr | Fast Food, pizza chain, 14" pizza, cheese topping, regular crust | Pizza; cu brânză | Pizza; cheese | slice=107 |
+pizza-pepperoni | sr | Fast Food, pizza chain, 14" pizza, pepperoni topping, regular crust | Pizza; cu salam pepperoni | Pizza; pepperoni | slice=111 |
 hamburger | sr | Fast foods, hamburger; single, regular patty; plain | Hamburger; simplu | Hamburger; plain |  |
-cheeseburger | fndds | Cheeseburger, NFS | Cheeseburger | Cheeseburger |  |
-stuffed-cabbage | fndds | Stuffed cabbage rolls with beef and rice | Varză umplută; cu vită și orez | Stuffed cabbage; beef and rice |  | alias=sarmale
-stuffed-pepper | fndds | Stuffed pepper, with meat | Ardei umpluți; cu carne | Stuffed peppers; with meat |  |
-chicken-noodle-soup | fndds | Chicken or turkey noodle soup, home recipe | Supă de pui cu tăiței; de casă | Chicken noodle soup; homemade | cup=~240 |
-vegetable-soup | fndds | Vegetable soup, home recipe | Supă de legume; de casă | Vegetable soup; homemade | cup=~240 |
-bean-soup | fndds | Bean soup, home recipe | Supă de fasole; de casă | Bean soup; homemade | cup=~250 |
-lentil-soup | fndds | Lentil soup, home recipe | Supă de linte; de casă | Lentil soup; homemade | cup=~250 |
-beef-stew | fndds | Beef stew with potatoes and vegetables including carrots, broccoli, and/or dark-green leafy; gravy | Tocană de vită; cu cartofi și legume | Beef stew; potatoes and vegetables | cup=~250 |
-pasta-bolognese | fndds | Spaghetti with meat sauce | Spaghete cu sos de carne | Spaghetti with meat sauce | cup=~250 | alias=bolognese,paste bolognese
-pasta-carbonara | fndds | Pasta with carbonara sauce | Paste carbonara | Pasta carbonara | cup=~200 |
-pasta-tomato | fndds | Pasta with tomato-based sauce, home recipe | Paste cu sos de roșii | Pasta with tomato sauce | cup=~240 |
-mac-and-cheese | fndds | Macaroni or noodles with cheese | Macaroane cu brânză | Macaroni and cheese | cup=~230 |
+cheeseburger | fndds | Cheeseburger, NFS | Cheeseburger | Cheeseburger | piece=165 |
+stuffed-cabbage | fndds | Stuffed cabbage rolls with beef and rice | Varză umplută; cu vită și orez | Stuffed cabbage; beef and rice | piece=103 | alias=sarmale
+stuffed-pepper | fndds | Stuffed pepper, with rice and meat | Ardei umpluți; cu carne și orez | Stuffed peppers; with meat and rice | piece=149 (o jumătate, cu umplutură / one half, with filling) |
+chicken-noodle-soup | fndds | Soup, chicken noodle | Supă de pui cu tăiței | Chicken noodle soup | cup=245 |
+vegetable-soup | fndds | Soup, vegetable | Supă de legume | Vegetable soup | cup=245 |
+bean-soup | fndds | Soup, bean | Supă de fasole | Bean soup | cup=255 |
+lentil-soup | fndds | Soup, lentil | Supă de linte | Lentil soup | cup=255 |
+beef-stew | fndds | Stew, beef | Tocană de vită | Beef stew | cup=255 |
+pasta-meat-sauce | fndds | Pasta with tomato-based sauce and meat, home recipe | Paste; cu sos de roșii și carne | Pasta; with tomato and meat sauce | cup=250 | alias=bolognese,spaghete cu carne,spaghetti with meat sauce
+pasta-cream-sauce | fndds | Pasta with cream sauce, home recipe | Paste; cu sos de smântână | Pasta; with cream sauce | cup=250 |
+pasta-tomato | fndds | Pasta with tomato-based sauce, home recipe | Paste; cu sos de roșii | Pasta; with tomato sauce | cup=250 |
+mac-and-cheese | fndds | Macaroni or noodles with cheese | Macaroane cu brânză | Macaroni and cheese | cup=230 |
 lasagna | fndds | Lasagna with meat | Lasagna; cu carne | Lasagna; with meat |  |
-rice-with-butter | fndds | Rice, white, cooked, made with butter | Orez cu unt | Rice with butter | cup=~160 |
-potato-salad | fndds | Potato salad with egg | Salată de cartofi; cu ou | Potato salad; with egg | cup=~250 |
-greek-salad | fndds | Greek salad, no dressing | Salată grecească; fără sos | Greek salad; no dressing | cup=~100 |
-chicken-wrap | fndds | Wrap sandwich, filled with chicken, and vegetables | Wrap cu pui și legume | Chicken and vegetable wrap |  |
+rice-with-butter | fndds | Rice, white, cooked, made with butter | Orez cu unt | Rice with butter | cup=163 |
+potato-salad | fndds | Potato salad with egg, made with mayonnaise | Salată de cartofi; cu ou și maioneză | Potato salad; with egg and mayonnaise | cup=275 |
+greek-salad | fndds | Greek salad, no dressing | Salată grecească; fără sos | Greek salad; no dressing | cup=105 |
+chicken-wrap | fndds | Chicken fillet wrap sandwich, grilled, from fast food | Wrap cu pui la grătar; fast-food | Grilled chicken wrap; fast food | piece=161 |
