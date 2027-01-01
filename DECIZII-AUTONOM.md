@@ -2490,7 +2490,8 @@ Verificările completării (31.12.2026):
 - `flutter build apk --debug` reușit; cele 24 de imagini sunt în APK;
 - `tool/vision_eval`: 45 de teste; funcțiile (Deno): 37, plus lint. Toate fără apeluri spre Google;
 - randări comparate cu designul la 390 (ro), 320 (ro) și 320 cu text 1,3× (en);
-- fluxurile pe emulator NU au fost rulate din nou după completare (memorie puțină); ultima rulare e cea de la pasul 5. De rulat înainte de unire.
+- fluxurile pe emulator, rulate pe 01.01.2027, înainte de unire (`flows_test`, build profile, API 37): 109 trec, 1 sărit. Acoperă decodarea celor 24 de imagini din APK (și ramatul) și alegerea celor două bănci. Testele exercițiilor de pe bănci (`bench_station_exercises_test.dart`, 10) nu erau în fluxuri; le-am adăugat.
+- avertismentul Kotlin de la `cryptography_flutter`: în TODO, cu ce spune documentația Flutter.
 
 ## Întrebări
 

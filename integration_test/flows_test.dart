@@ -4,6 +4,7 @@ import 'package:integration_test/integration_test.dart';
 import '../test/app/system_back_test.dart' as system_back;
 import '../test/features/onboarding/equipment_detail_test.dart' as equipment_detail;
 import '../test/features/onboarding/onboarding_flow_test.dart' as onboarding;
+import '../test/features/plan/bench_station_exercises_test.dart' as bench_exercises;
 import '../test/features/stage4_flow_test.dart' as stage4;
 import '../test/features/stage5_flow_test.dart' as stage5;
 import '../test/features/sync/two_plans_test.dart' as two_plans;
@@ -22,6 +23,7 @@ void main() {
   tearDown(binding.testTextInput.unregister);
   group('chestionarul', onboarding.main);
   group('imaginea aparatului', equipment_detail.flows);
+  group('exercițiile băncilor noi', bench_exercises.main);
   group('Etapa 4', stage4.main);
   group('Etapa 5', stage5.main);
   group('Înapoi între file', system_back.main);
