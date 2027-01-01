@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/core/storage/json_document_store.dart';
 import 'package:forma/features/sync/data/health_sync_owner_repository.dart';
 import 'package:forma/features/sync/domain/health_sync.dart';
+import 'package:forma/features/sync/domain/nutrition_sync.dart';
 
 void main() {
   late Directory directory;
@@ -56,6 +57,25 @@ void main() {
       await repository().saveBase(const SyncBase(plan: 'p1'));
       expect(await repository().loadBase(), SyncBase.none);
       expect(await repository().load(), isNull);
+    });
+
+    test('nutriția: dacă s-a sincronizat și ultima ștergere, lângă amprente, doar pentru contul ei', () async {
+      final base = NutritionSyncBase(synced: true, deletedAt: DateTime.utc(2026, 12, 18, 9, 30, 0, 123, 456));
+      await repository().saveNutritionBase(base);
+      expect(await repository().loadNutritionBase(), NutritionSyncBase.none, reason: 'fără cont nu se scrie');
+
+      await repository().save('u1');
+      await repository().saveBase(const SyncBase(plan: 'p1'));
+      await repository().saveNutritionBase(const NutritionSyncBase(synced: true));
+      expect(await repository().loadNutritionBase(), const NutritionSyncBase(synced: true));
+      await repository().saveNutritionBase(base);
+      expect(await repository().loadNutritionBase(), base);
+      expect(await repository().loadBase(), const SyncBase(plan: 'p1'));
+      await repository().saveBase(const SyncBase(plan: 'p2'));
+      expect(await repository().loadNutritionBase(), base, reason: 'amprentele planului n-o șterg');
+      expect(await repository().load(), 'u1');
+      await repository().save('u2');
+      expect(await repository().loadNutritionBase(), NutritionSyncBase.none);
     });
 
     test('în memorie: la fel', () async {

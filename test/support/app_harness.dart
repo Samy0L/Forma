@@ -56,6 +56,8 @@ import 'package:forma/features/profile/domain/support_contact.dart';
 import 'package:forma/features/profile/presentation/profile_screen.dart' show supportContactProvider;
 import 'package:forma/features/sync/data/health_sync_owner_repository.dart';
 import 'package:forma/features/sync/data/health_sync_repository.dart';
+import 'package:forma/features/sync/domain/health_sync.dart';
+import 'package:forma/features/sync/domain/nutrition_sync.dart';
 import 'package:forma/features/telemetry/data/telemetry_clients.dart';
 import 'package:forma/features/telemetry/domain/telemetry_setup.dart';
 import 'package:forma/features/telemetry/presentation/telemetry_providers.dart';
@@ -428,6 +430,7 @@ Future<ProviderContainer> pumpForma(
 
   /// Contul de care sunt legate datele de pe telefon (`null`: de niciunul).
   String? healthSyncOwner,
+  NutritionSyncBase nutritionSyncBase = NutritionSyncBase.none,
 
   /// `null`: „Salvează ca” în memorie (niciodată dialogul adevărat).
   FileSaver? fileSaver,
@@ -532,7 +535,7 @@ Future<ProviderContainer> pumpForma(
       supportContactProvider.overrideWithValue(support),
       if (calendarGateway != null) calendarGatewayProvider.overrideWithValue(calendarGateway),
       healthSyncRepositoryProvider.overrideWithValue(healthSyncRepository),
-      healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner)),
+      healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner, SyncBase.none, nutritionSyncBase)),
       fileSaverProvider.overrideWithValue(fileSaver ?? FakeFileSaver()),
       initialNutritionSettingsProvider.overrideWithValue(nutrition),
       initialNutritionJournalProvider.overrideWithValue(nutritionJournal),

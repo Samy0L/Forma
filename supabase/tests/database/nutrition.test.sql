@@ -2,7 +2,7 @@
 -- tale; în export; șterse la retragere și odată cu contul.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(25);
+select plan(38);
 
 insert into public.legal_documents (kind, version, url, published_at) values
   ('terms', 't1', 'https://forma.invalid/t', now() - interval '1 millisecond'),
@@ -34,6 +34,8 @@ $$;
 select pg_temp.signup('77777777-7777-7777-7777-777777777777', true);
 select pg_temp.signup('88888888-8888-8888-8888-888888888888', false);
 select pg_temp.signup('99999999-9999-9999-9999-999999999999', true);
+-- D = aaaa… (cu acord): își șterge datele de nutriție
+select pg_temp.signup('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', true);
 
 set local role authenticated;
 
@@ -67,9 +69,16 @@ select is((select public.export_my_data() #>> '{nutrition,settings,data,enabled}
 
 select pg_temp.act_as('99999999-9999-9999-9999-999999999999');
 select is((select count(*)::int from public.nutrition_days), 0, 'C nu vede zilele lui A');
-select is((select public.export_my_data() -> 'nutrition'), '{"settings": null, "days": []}'::jsonb,
+select is((select public.export_my_data() -> 'nutrition'), '{"settings": null, "days": [], "deleted_at": null}'::jsonb,
   'și nici în exportul lui nu apar');
 select lives_ok($$select pg_temp.add_day('99999999-9999-9999-9999-999999999999', '2026-12-18')$$, 'C își scrie ziua lui');
+
+select pg_temp.act_as('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+select lives_ok($$select pg_temp.add_day('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '2026-12-18')$$, 'D are o zi în jurnal');
+select lives_ok($$
+  insert into public.health_documents (user_id, kind, schema_version, payload)
+  values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'nutrition', 1, '{}'), ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'plan', 1, '{}')
+$$, 'datele de nutriție și un plan');
 
 -- Fără acord ------------------------------------------------------------------------------------
 select pg_temp.act_as('88888888-8888-8888-8888-888888888888');
@@ -103,10 +112,32 @@ select is(
 select is((select count(*)::int from public.nutrition_days where user_id = '99999999-9999-9999-9999-999999999999'), 1,
   'ale altora rămân');
 
+-- „Șterge datele de nutriție” ----------------------------------------------------------------------
+set local role authenticated;
+select pg_temp.act_as('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
+select ok(not public.health_sync_allowed(), 'D a acceptat textul vechi: fără acord în vigoare');
+select ok((select public.delete_my_nutrition()) is not null, 'ștergerea merge și așa și spune când a avut loc');
+reset role;
+select is((select count(*)::int from public.nutrition_days where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), 0, 'jurnalul a plecat din cont');
+select is((select array_agg(kind) from public.health_documents where user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'), array['plan'],
+  'datele și ținta la fel; planul rămâne');
+select is((select count(*)::int from public.nutrition_days where user_id = '99999999-9999-9999-9999-999999999999'), 1, 'jurnalul altcuiva rămâne');
+set local role authenticated;
+select is((select (public.export_my_data() #>> '{nutrition,deleted_at}')::timestamptz),
+  (select deleted_at from public.nutrition_deletions), 'momentul se citește de telefon și e în export');
+select lives_ok($$select public.delete_my_nutrition()$$, 'a doua oară merge la fel');
+select is((select count(*)::int from public.nutrition_deletions), 1, 'cu un singur moment ținut minte');
+select throws_ok($$insert into public.nutrition_deletions (user_id) values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')$$,
+  '42501', null, 'momentul nu se scrie direct');
+select pg_temp.act_as('99999999-9999-9999-9999-999999999999');
+select is((select count(*)::int from public.nutrition_deletions), 0, 'C nu vede ștergerea lui D');
+reset role;
+
 -- Fără cont și ștergerea contului ------------------------------------------------------------------
 set local role anon;
 select set_config('request.jwt.claims', '', true);
 select throws_ok($$select count(*) from public.nutrition_days$$, '42501', null, 'fără cont, tabela nu se citește');
+select throws_ok($$select public.delete_my_nutrition()$$, '42501', null, 'și nici ștergerea nu se poate cere');
 set local role authenticated;
 select pg_temp.act_as('99999999-9999-9999-9999-999999999999');
 select lives_ok($$select public.delete_my_account()$$, 'C își șterge contul');

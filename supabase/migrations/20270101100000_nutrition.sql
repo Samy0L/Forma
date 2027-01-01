@@ -5,7 +5,8 @@
 -- versiunea în vigoare a textului (`health_sync_allowed`).
 -- - datele, scopul și comutatorul din Profil: documentul `nutrition` din `health_documents`;
 -- - jurnalul: câte un rând pe zi în `nutrition_days`, ca să se trimită doar zilele schimbate;
--- - un „nu” la acord șterge copia din cont, la fel ștergerea contului; totul intră în export.
+-- - un „nu” la acord șterge copia din cont, la fel ștergerea contului; totul intră în export;
+-- - „Șterge datele de nutriție” din Profil le șterge doar pe acestea (`delete_my_nutrition`).
 
 -- Datele și scopul --------------------------------------------------------------------------------------------
 
@@ -49,6 +50,53 @@ create policy "owner updates with consent" on public.nutrition_days for update t
   with check ((select auth.uid()) = user_id and (select public.health_sync_allowed()));
 create policy "owner deletes" on public.nutrition_days for delete to authenticated
   using ((select auth.uid()) = user_id);
+
+-- „Șterge datele de nutriție” ------------------------------------------------------------------------------------
+--
+-- Rămâne doar momentul ștergerii, fără date de sănătate: altfel, un alt telefon al aceluiași cont și-ar
+-- trimite copia înapoi la următoarea sincronizare.
+
+create table public.nutrition_deletions (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  deleted_at timestamptz not null default now()
+);
+
+comment on table public.nutrition_deletions is
+  'Când și-a șters ultima oară utilizatorul datele de nutriție. Telefoanele lui șterg ce aveau dinainte.';
+
+alter table public.nutrition_deletions enable row level security;
+revoke all on public.nutrition_deletions from anon, authenticated;
+grant select on public.nutrition_deletions to authenticated;
+create policy "owner reads" on public.nutrition_deletions for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+-- Merge și fără acordul în vigoare (text schimbat): a șterge nu cere acord. Cu drepturile funcției, pentru
+-- că fără acord rândurile nu se văd, deci un DELETE obișnuit n-ar șterge nimic și n-ar da nicio eroare.
+create function public.delete_my_nutrition()
+returns timestamptz
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  me uuid := (select auth.uid());
+  result timestamptz;
+begin
+  if me is null then
+    raise exception 'not_authenticated' using errcode = '42501';
+  end if;
+  delete from public.nutrition_days where user_id = me;
+  delete from public.health_documents where user_id = me and kind = 'nutrition';
+  insert into public.nutrition_deletions (user_id, deleted_at)
+  values (me, clock_timestamp())
+  on conflict (user_id) do update set deleted_at = excluded.deleted_at
+  returning deleted_at into result;
+  return result;
+end;
+$$;
+
+revoke all on function public.delete_my_nutrition() from public, anon;
+grant execute on function public.delete_my_nutrition() to authenticated;
 
 -- Retragerea acordului șterge și jurnalul ---------------------------------------------------------------------
 
@@ -159,7 +207,8 @@ begin
         )
         from public.nutrition_days n
         where n.user_id = me
-      ), '[]'::jsonb)
+      ), '[]'::jsonb),
+      'deleted_at', (select x.deleted_at from public.nutrition_deletions x where x.user_id = me)
     ),
     -- Etapa 7: câte scanări a trimis spre recunoașterea în cloud (azi și ieri; pozele nu se păstrează).
     'equipment_recognition', coalesce((

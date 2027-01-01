@@ -36,6 +36,10 @@ abstract interface class HealthSyncRepository {
   /// Ziua (`2026-12-18`) → conținutul ei.
   Future<Map<String, RemoteDocument>> fetchNutritionDays(List<String> days);
   Future<void> putNutritionDays(int schemaVersion, List<NutritionDayUpload> days);
+
+  /// Șterge din cont jurnalul, datele și ținta; întoarce momentul ștergerii. Merge și fără acordul în
+  /// vigoare. `null` dacă serverul nu știe încă de nutriție: atunci nu e nimic de șters.
+  Future<DateTime?> deleteNutrition();
 }
 
 /// Documentele din `health_documents`.
@@ -162,7 +166,10 @@ class SupabaseHealthSyncRepository implements HealthSyncRepository {
         .select('schema_version, payload')
         .eq('kind', HealthDocumentKind.nutrition)
         .maybeSingle();
+    // Ultima citită: o ștergere făcută între timp de pe alt telefon se vede.
+    final deletion = await _client.from('nutrition_deletions').select('deleted_at').maybeSingle();
     return RemoteNutrition(
+      deletedAt: deletion == null ? null : DateTime.parse(deletion['deleted_at'] as String),
       settings: document == null
           ? null
           : RemoteDocument(
@@ -204,6 +211,17 @@ class SupabaseHealthSyncRepository implements HealthSyncRepository {
             'payload_hash': d.hash,
           },
       ], onConflict: 'user_id,day');
+    }
+  }
+
+  @override
+  Future<DateTime?> deleteNutrition() async {
+    try {
+      return DateTime.parse(await _client.rpc<String>('delete_my_nutrition'));
+    } on PostgrestException catch (error) {
+      // Funcția lipsește: un server rămas la o versiune mai veche.
+      if (error.code == 'PGRST202' || error.code == '42883') return null;
+      rethrow;
     }
   }
 }

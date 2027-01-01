@@ -64,6 +64,28 @@ enum PlanChoice {
   phone,
 }
 
+/// Unde sunt datele de nutriție, pentru textul din „Ștergi datele de nutriție?”.
+enum NutritionCopy {
+  /// Doar pe telefon.
+  phoneOnly,
+
+  /// Și în contul în care s-a intrat.
+  account,
+
+  /// Au fost sincronizate cu un cont în care nu s-a intrat acum: copia de acolo nu se poate șterge.
+  otherAccount,
+}
+
+enum NutritionDeletion {
+  done,
+
+  /// Contul n-a răspuns: nu s-a șters nimic.
+  accountFailed,
+
+  /// Ștergerea din fișierele telefonului a dat eroare.
+  phoneFailed,
+}
+
 /// Sincronizează planul, programul, antrenamentele terminate (vezi [HealthSyncPlanner]) și datele de
 /// nutriție ([NutritionSyncPlanner]) cu contul, doar cu consimțământul pentru sănătate. Sincronizările rulează pe rând.
 class HealthSyncController extends Notifier<HealthSyncStatus> {
@@ -214,14 +236,64 @@ class HealthSyncController extends Notifier<HealthSyncStatus> {
     }
   }
 
+  Future<NutritionCopy> nutritionCopy() async {
+    final base = await ref.read(healthSyncOwnerRepositoryProvider).loadNutritionBase();
+    if (!base.synced) return NutritionCopy.phoneOnly;
+    return await _accountForNutrition() == null ? NutritionCopy.otherAccount : NutritionCopy.account;
+  }
+
+  /// „Șterge datele de nutriție”: întâi din cont, apoi de pe telefon. Dacă telefonul le-a sincronizat și
+  /// contul nu răspunde, nu se șterge nimic: altfel copia din cont le-ar aduce înapoi. Planul,
+  /// antrenamentele și pozele nu se ating. Așteaptă sincronizarea în curs.
+  Future<NutritionDeletion> deleteNutrition() => _enqueue(() async {
+    final owners = ref.read(healthSyncOwnerRepositoryProvider);
+    DateTime? deletedAt;
+    try {
+      deletedAt = await (await _accountForNutrition())?.deleteNutrition();
+    } on Object catch (error) {
+      debugPrint('Forma: nutriția nu s-a șters din cont ($error)');
+      if ((await owners.loadNutritionBase()).synced) return NutritionDeletion.accountFailed;
+    }
+    try {
+      await ref.read(clearNutritionProvider)();
+      // Abia la final: dacă ceva se oprește înainte, următoarea sincronizare termină ștergerea.
+      if (deletedAt != null) {
+        await owners.saveNutritionBase(NutritionSyncBase(synced: true, deletedAt: deletedAt));
+      }
+      return NutritionDeletion.done;
+    } on Object catch (error) {
+      debugPrint('Forma: nutriția nu s-a șters de pe telefon ($error)');
+      return NutritionDeletion.phoneFailed;
+    }
+  });
+
+  /// Serverul, dacă datele de pe telefon sunt ale contului în care s-a intrat.
+  Future<HealthSyncRepository?> _accountForNutrition() async {
+    final repository = ref.read(healthSyncRepositoryProvider);
+    final user = ref.read(accountRepositoryProvider)?.current;
+    if (repository == null || user == null || !user.emailConfirmed) return null;
+    final binding = await ref.read(accountBindingProvider.notifier).check();
+    return binding == AccountBinding.ok ? repository : null;
+  }
+
   /// `false` dacă serverul n-a răspuns; ce s-a unit deja pe telefon rămâne. [sameAccount]: între timp nu
   /// s-a ieșit din cont; nici datele de pe telefon nu s-au șters. Altfel ar reveni pe un telefon golit.
   Future<bool> _syncNutrition(HealthSyncRepository repository, bool Function() sameAccount) async {
     bool empty() => ref.read(nutritionSettingsProvider) == null && ref.read(nutritionJournalProvider).isEmpty;
-    final emptyBefore = empty();
+    var emptyBefore = empty();
     try {
       final remote = await repository.fetchNutrition();
       if (remote == null) return true;
+      if (!sameAccount() || (!emptyBefore && empty())) return true;
+      final owners = ref.read(healthSyncOwnerRepositoryProvider);
+      final base = await owners.loadNutritionBase();
+      if (NutritionSyncPlanner.deletionToApply(base, remote.deletedAt) case final moment?) {
+        await ref.read(clearNutritionBeforeProvider)(moment);
+        emptyBefore = empty();
+      }
+      // Înainte de orice trimitere: de acum, ce e pe telefon poate fi și în cont.
+      final next = NutritionSyncBase(synced: true, deletedAt: remote.deletedAt);
+      if (next != base) await owners.saveNutritionBase(next);
       final fetched = await _missingNutritionDays(repository, remote);
       if (!sameAccount() || (!emptyBefore && empty())) return true;
       // De aici până la trimitere se lucrează cu starea de acum a telefonului, nu cu cea dinaintea

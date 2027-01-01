@@ -48,6 +48,36 @@ void main() {
     });
   });
 
+  test('gramele scrise de mână: un număr întreg între 1 și 2 000', () {
+    expect(['1', '247', ' 30 ', '2000'].map(Food.parseGrams), [1, 247, 30, 2000]);
+    expect(['', '0', '2001', '1,5', '-5', 'abc'].map(Food.parseGrams), everyElement(isNull));
+  });
+
+  test('după o ștergere rămân doar alimentele și ținta scrise după ea', () {
+    final before = DateTime(2026, 12, 18, 9);
+    final moment = DateTime(2026, 12, 18, 10);
+    final later = DateTime(2026, 12, 18, 11);
+    DayTarget target(DateTime at) => DayTarget(kcal: 2460, protein: 125, fat: 74, carbs: 324, savedAt: at);
+    final journal = NutritionJournal.empty
+        .withDay(NutritionDay(date: DateTime(2026, 12, 17), entries: designJournal().days.values.single.entries))
+        .withDay(
+          NutritionDay(
+            date: day,
+            entries: [
+              foodEntry('banana', Meal.snacks, FoodUnit.piece, 1, id: 'veche', at: before),
+              foodEntry('banana', Meal.snacks, FoodUnit.piece, 2, id: 'noua', at: later),
+            ],
+            target: target(before),
+          ),
+        );
+    final kept = journal.after(moment);
+    expect(kept.days.keys, [day]);
+    expect(kept.dayOf(day).entries.map((e) => e.id), ['noua']);
+    expect(kept.dayOf(day).target, isNull);
+    expect(journal.withDay(journal.dayOf(day).withTarget(target(later))).after(moment).dayOf(day).target, isNotNull);
+    expect(designJournal().after(later).isEmpty, isTrue);
+  });
+
   group('ziua', () {
     test('totalul e suma rândurilor, iar fiecare masă are suma ei', () {
       final today = designJournal().dayOf(day);

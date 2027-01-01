@@ -9,6 +9,7 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import 'nutrition_controller.dart';
+import 'nutrition_delete_sheet.dart';
 import 'nutrition_l10n.dart';
 
 /// Profil › Nutriție: prima dată, configurarea; apoi foaia cu comutatorul.
@@ -20,7 +21,8 @@ void openNutritionFromProfile(BuildContext context, WidgetRef ref) {
   }
 }
 
-/// Comutatorul care oprește și ascunde tot, apoi datele și jurnalul (doar cu nutriția pornită).
+/// Comutatorul care oprește și ascunde tot, apoi datele și jurnalul (doar cu nutriția pornită) și
+/// ștergerea lor (și cu nutriția oprită: datele sunt tot acolo).
 class NutritionSettingsSheet extends ConsumerWidget {
   const NutritionSettingsSheet({super.key});
 
@@ -36,6 +38,11 @@ class NutritionSettingsSheet extends ConsumerWidget {
     void open(String route) {
       Navigator.of(context).pop();
       unawaited(router.push(route));
+    }
+
+    Future<void> delete() async {
+      final navigator = Navigator.of(context);
+      if (await showNutritionDelete(context) && context.mounted) navigator.pop();
     }
 
     return AppBottomSheet(
@@ -73,6 +80,8 @@ class NutritionSettingsSheet extends ConsumerWidget {
                   ],
                 ),
               ],
+              const SizedBox(height: AppSpacing.s8),
+              GhostLink(label: l10n.nutritionDelete, destructive: true, onPressed: () => unawaited(delete())),
             ],
           ),
         ),

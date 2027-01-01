@@ -7,12 +7,34 @@ import 'health_sync.dart';
 /// Ce e în cont din datele de nutriție: documentul cu datele și scopul, apoi amprentele zilelor din
 /// jurnal (fără conținutul lor).
 class RemoteNutrition {
-  const RemoteNutrition({this.settings, this.dayHashes = const {}});
+  const RemoteNutrition({this.settings, this.dayHashes = const {}, this.deletedAt});
 
   final RemoteDocument? settings;
 
   /// Ziua (`2026-12-18`) → amprentă.
   final Map<String, String> dayHashes;
+
+  /// Când s-au șters ultima oară datele de nutriție din cont („Șterge datele de nutriție”, de pe orice
+  /// telefon); `null` dacă niciodată.
+  final DateTime? deletedAt;
+}
+
+/// Ce ține minte telefonul despre nutriția din cont: dacă a mai sincronizat-o cu acest cont și ultima
+/// ștergere de care știe.
+class NutritionSyncBase {
+  const NutritionSyncBase({this.synced = false, this.deletedAt});
+
+  static const NutritionSyncBase none = NutritionSyncBase();
+
+  final bool synced;
+  final DateTime? deletedAt;
+
+  @override
+  bool operator ==(Object other) =>
+      other is NutritionSyncBase && other.synced == synced && other.deletedAt == deletedAt;
+
+  @override
+  int get hashCode => Object.hash(synced, deletedAt);
 }
 
 /// O zi din jurnal de trimis în cont.
@@ -31,8 +53,18 @@ class NutritionDayUpload {
 /// - **datele și scopul** (cu comutatorul din Profil): câștigă varianta salvată ultima;
 /// - **jurnalul**: se unește pe zile și, în fiecare zi, după id-ul alimentelor ([NutritionDay.merge]):
 ///   ce s-a scris pe două telefoane rămâne, ce s-a șters pe unul rămâne șters;
-/// - ce a scris o versiune mai nouă a aplicației nu se citește și nu se suprascrie.
+/// - ce a scris o versiune mai nouă a aplicației nu se citește și nu se suprascrie;
+/// - **datele șterse din cont** („Șterge datele de nutriție”) se șterg și de pe celelalte telefoane care
+///   le aveau ([deletionToApply]); altfel s-ar întoarce în cont.
 abstract final class NutritionSyncPlanner {
+  /// Ștergerea din cont de făcut și pe telefon; `null` dacă telefonul o știe deja. Un telefon care n-a mai
+  /// sincronizat nutriția cu contul are date numai ale lui: acelea rămân.
+  static DateTime? deletionToApply(NutritionSyncBase base, DateTime? remote) {
+    if (remote == null || !base.synced) return null;
+    final known = base.deletedAt;
+    return known == null || remote.isAfter(known) ? remote : null;
+  }
+
   /// Datele din cont de adus pe telefon; `null` dacă rămân cele de pe telefon.
   static NutritionSettings? settingsToRestore(NutritionSettings? local, RemoteDocument? remote) {
     final decoded = remote == null ? null : decodeSettings(remote);

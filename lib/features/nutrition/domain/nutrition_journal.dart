@@ -210,5 +210,20 @@ class NutritionJournal {
     return days[day] ?? NutritionDay(date: day);
   }
 
+  /// Doar ce s-a scris după [moment] (datele dinainte au fost șterse).
+  NutritionJournal after(DateTime moment) => NutritionJournal({
+    for (final day in days.values)
+      if (day.entries.any((e) => e.updatedAt.isAfter(moment)))
+        day.date: NutritionDay(
+          date: day.date,
+          entries: [
+            for (final e in day.entries)
+              if (e.updatedAt.isAfter(moment)) e,
+          ],
+          deleted: day.deleted,
+          target: day.target?.savedAt.isAfter(moment) ?? false ? day.target : null,
+        ),
+  });
+
   NutritionJournal withDay(NutritionDay day) => NutritionJournal({...days, day.date: day});
 }

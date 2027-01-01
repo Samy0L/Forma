@@ -299,6 +299,11 @@ void main() {
       await nutrition(t, AppRoutes.profile, size, locale, 1);
       await tapVisible(t, find.byKey(const Key('profile-nutrition')));
     },
+    'Profil, Șterge datele de nutriție': (t, size, locale) async {
+      await nutrition(t, AppRoutes.profile, size, locale, 1);
+      await tapVisible(t, find.byKey(const Key('profile-nutrition')));
+      await tapVisible(t, find.text(lookupAppLocalizations(locale).nutritionDelete));
+    },
     'Comunitate, Detalii grup': (t, size, locale) async {
       await pumpForma(
         t,
@@ -332,10 +337,11 @@ void main() {
               fail('$name: nu s-a deschis: $e');
             }
             final sheet = find.byType(AppBottomSheet);
-            final within = sheet.evaluate().isEmpty ? null : sheet;
+            // Cea de deasupra, când o foaie deschide altă foaie.
+            final within = sheet.evaluate().isEmpty ? null : sheet.last;
             final scrollables = within == null
                 ? find.byType(Scrollable)
-                : find.descendant(of: sheet, matching: find.byType(Scrollable));
+                : find.descendant(of: within, matching: find.byType(Scrollable));
             // Lista verticală cea mai mare (Comunitatea are și rândul orizontal al grupurilor); o foaie
             // fără listă se verifică întreagă.
             final vertical =

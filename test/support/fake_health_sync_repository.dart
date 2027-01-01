@@ -13,6 +13,12 @@ class FakeHealthSyncRepository implements HealthSyncRepository {
   /// `false`: un server fără tabela de nutriție.
   bool hasNutrition = true;
 
+  /// Când s-au șters datele de nutriție din cont.
+  DateTime? nutritionDeletedAt;
+
+  /// Ora serverului la ștergere.
+  DateTime Function() serverNow = DateTime.now;
+
   /// Următoarea cerere pentru nutriție eșuează.
   bool failNutrition = false;
 
@@ -74,7 +80,11 @@ class FakeHealthSyncRepository implements HealthSyncRepository {
       throw StateError('server indisponibil');
     }
     if (!hasNutrition) return null;
-    return RemoteNutrition(settings: documents[HealthDocumentKind.nutrition], dayHashes: Map.of(nutritionHashes));
+    return RemoteNutrition(
+      settings: documents[HealthDocumentKind.nutrition],
+      dayHashes: Map.of(nutritionHashes),
+      deletedAt: nutritionDeletedAt,
+    );
   }
 
   @override
@@ -92,5 +102,19 @@ class FakeHealthSyncRepository implements HealthSyncRepository {
       nutritionDays[d.day] = RemoteDocument(schemaVersion: schemaVersion, payload: d.payload);
       nutritionHashes[d.day] = d.hash;
     }
+  }
+
+  @override
+  Future<DateTime?> deleteNutrition() async {
+    calls.add('deleteNutrition');
+    if (failNutrition) {
+      failNutrition = false;
+      throw StateError('server indisponibil');
+    }
+    if (!hasNutrition) return null;
+    documents.remove(HealthDocumentKind.nutrition);
+    nutritionDays.clear();
+    nutritionHashes.clear();
+    return nutritionDeletedAt = serverNow();
   }
 }

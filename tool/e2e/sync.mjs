@@ -43,6 +43,23 @@ r = await req('GET', '/rest/v1/nutrition_days?select=day&order=day&limit=1000&of
 check('pagina de după ultima zi: goală, nu o eroare', r.status === 200 && r.body.length === 0, r);
 r = await req('GET', '/rest/v1/nutrition_days?select=day');
 check('fără cont: nicio zi', r.status !== 200 || r.body.length === 0, r);
+// „Șterge datele de nutriție”: doar ele; planul și antrenamentul rămân.
+r = await req('GET', '/rest/v1/nutrition_deletions?select=deleted_at', undefined, token);
+check('nicio ștergere încă', r.status === 200 && r.body.length === 0, r);
+r = await req('POST', '/rest/v1/rpc/delete_my_nutrition', {});
+check('fără cont: ștergerea e refuzată', r.status === 401 || r.status === 403, r);
+r = await req('POST', '/rest/v1/rpc/delete_my_nutrition', {}, token);
+const deletedAt = r.body;
+check('ștergerea întoarce momentul', r.status === 200 && !Number.isNaN(Date.parse(deletedAt)), r);
+r = await req('GET', '/rest/v1/nutrition_deletions?select=deleted_at', undefined, token);
+check('și telefoanele citesc același moment', r.status === 200 && Date.parse(r.body[0]?.deleted_at) === Date.parse(deletedAt), r);
+check('jurnalul și datele de nutriție au plecat; planul și antrenamentul rămân',
+  psql(`select (select count(*) from public.nutrition_days where user_id = '${id}') || ','
+    || (select string_agg(kind, ' ') from public.health_documents where user_id = '${id}') || ','
+    || (select count(*) from public.workouts where user_id = '${id}')`) === '0,plan,1');
+check('după ștergere, o zi nouă se scrie', [200, 201].includes((await putDay('n3')).status));
+r = await req('POST', '/rest/v1/rpc/nu_exista', {}, token);
+check('o funcție care lipsește: PGRST202 (aplicația șterge doar de pe telefon)', r.status === 404 && r.body?.code === 'PGRST202', r);
 r = await req('GET', '/rest/v1/nu_exista?select=day', undefined, token);
 check('o tabelă care lipsește: PGRST205 (aplicația sare peste ea)', r.status === 404 && r.body?.code === 'PGRST205', r);
 r = await req('GET', '/rest/v1/workouts?select=id');

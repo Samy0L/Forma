@@ -12,7 +12,11 @@
 
 ## Datele de sănătate {#sanatate}
 
-Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție (înălțimea, greutatea, vârsta, scopul și jurnalul alimentar) ajung în cont doar cu acordul separat pentru datele de sănătate. Fără acord, rămân doar pe telefon. Acordul se poate retrage oricând din Profil.
+Versiunea `test-2` a acordului (01.01.2027): cuprinde și datele de nutriție. Cine a acceptat `test-1` e întrebat din nou.
+
+Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție (înălțimea, greutatea, vârsta, sexul, cât te miști, scopul și jurnalul alimentar) ajung în cont doar cu acordul separat pentru datele de sănătate. Fără acord, rămân doar pe telefon. Acordul se poate retrage oricând din Profil; atunci copia din cont se șterge.
+
+Datele de nutriție se pot șterge și separat, din Profil › Nutriție › „Șterge datele de nutriție”: de pe telefon și din cont. În cont rămâne doar momentul ștergerii, ca să dispară și de pe celelalte telefoane ale tale.
 
 ## Statistici anonime {#statistici}
 

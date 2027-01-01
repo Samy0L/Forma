@@ -133,6 +133,9 @@ class NutritionJournalController extends Notifier<NutritionJournal> {
     await _set(journal);
   }
 
+  /// Păstrează doar ce s-a scris după [moment].
+  Future<void> keepAfter(DateTime moment) => _set(state.after(moment));
+
   /// Ținta de ținut minte în ziua [date]: cea de acum pentru azi; o zi trecută și-o păstrează pe a ei.
   DayTarget? _targetFor(DateTime date) {
     final today = dateOnly(ref.read(clockProvider)());
@@ -215,7 +218,18 @@ final nutritionTargetProvider = Provider<NutritionTarget?>((ref) {
   );
 });
 
-/// Șterge de pe telefon datele și jurnalul de nutriție (ieșirea din cont cu ștergere, contul șters).
+/// Datele de nutriție au fost șterse din cont de pe alt telefon, la momentul dat: aici se șterge ce era
+/// dinainte. Rămâne doar ce s-a scris după, și numai dacă nutriția a fost configurată din nou după.
+final clearNutritionBeforeProvider = Provider<Future<void> Function(DateTime)>(
+  (ref) => (moment) async {
+    final settings = ref.read(nutritionSettingsProvider);
+    if (settings == null || !settings.updatedAt.isAfter(moment)) return ref.read(clearNutritionProvider)();
+    await ref.read(nutritionJournalProvider.notifier).keepAfter(moment);
+  },
+);
+
+/// Șterge de pe telefon datele și jurnalul de nutriție („Șterge datele de nutriție”, ieșirea din cont cu
+/// ștergere, contul șters).
 final clearNutritionProvider = Provider<Future<void> Function()>(
   (ref) => () async {
     ref.read(nutritionDraftProvider.notifier).set(null);

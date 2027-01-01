@@ -1,17 +1,23 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/app/locale_provider.dart';
 import 'package:forma/app/router.dart';
+import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/nutrition/data/nutrition_codecs.dart';
 import 'package:forma/features/nutrition/domain/food.dart';
 import 'package:forma/features/nutrition/domain/nutrition_journal.dart';
 import 'package:forma/features/nutrition/domain/nutrition_settings.dart';
 import 'package:forma/features/nutrition/presentation/nutrition_controller.dart';
+import 'package:forma/features/nutrition/presentation/nutrition_delete_sheet.dart';
+import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
 import 'package:forma/features/sync/data/health_sync_repository.dart';
 import 'package:forma/features/sync/domain/health_sync.dart';
 import 'package:forma/features/sync/domain/nutrition_sync.dart';
 import 'package:forma/features/sync/presentation/account_binding.dart';
 import 'package:forma/features/sync/presentation/health_sync_controller.dart';
+import 'package:forma/l10n/app_localizations.dart';
 
 import '../../support/app_harness.dart';
 import '../../support/fake_account_repository.dart';
@@ -72,6 +78,24 @@ void main() {
     });
   });
 
+  group('NutritionSyncPlanner: datele șterse din cont', () {
+    final first = DateTime.utc(2026, 12, 18, 10);
+    final second = DateTime.utc(2026, 12, 18, 11);
+
+    test('se aplică o singură dată pe un telefon care le avea', () {
+      const synced = NutritionSyncBase(synced: true);
+      expect(NutritionSyncPlanner.deletionToApply(synced, null), isNull);
+      expect(NutritionSyncPlanner.deletionToApply(synced, first), first);
+      final knows = NutritionSyncBase(synced: true, deletedAt: first);
+      expect(NutritionSyncPlanner.deletionToApply(knows, first), isNull);
+      expect(NutritionSyncPlanner.deletionToApply(knows, second), second);
+    });
+
+    test('un telefon care n-a mai sincronizat nutriția cu contul își păstrează datele', () {
+      expect(NutritionSyncPlanner.deletionToApply(NutritionSyncBase.none, first), isNull);
+    });
+  });
+
   group('NutritionSyncPlanner: jurnalul', () {
     test('se citesc doar zilele care lipsesc de pe telefon sau diferă', () {
       final hash = dayUpload(friday).hash;
@@ -117,6 +141,7 @@ void main() {
       bool outdated = false,
       NutritionSettings? nutrition,
       NutritionJournal? journal,
+      NutritionSyncBase base = NutritionSyncBase.none,
     }) async {
       account
         ..consents = consentsWith(health: health, outdated: outdated)
@@ -129,6 +154,8 @@ void main() {
         nutritionJournal: journal,
         accountRepository: account,
         healthSyncRepository: remote,
+        healthSyncOwner: base.synced ? 'u1' : null,
+        nutritionSyncBase: base,
       );
       await tester.pump(healthSyncDebounce);
       await tester.pumpAndSettle();
@@ -248,6 +275,206 @@ void main() {
       await container.read(healthSyncProvider.notifier).syncNow();
       expect(container.read(healthSyncProvider).state, HealthSyncState.synced);
       expect(remote.nutritionDays.keys, [fridayKey]);
+    });
+
+    group('„Șterge datele de nutriție”', () {
+      final moment = DateTime.utc(2026, 12, 18, 12);
+      final ro = lookupAppLocalizations(AppLocales.ro);
+      setUp(() => remote.serverNow = () => moment);
+
+      void expectNothingLeft(ProviderContainer c) {
+        expect(c.read(nutritionSettingsProvider), isNull);
+        expect(c.read(nutritionJournalProvider).isEmpty, isTrue);
+        expect(c.read(nutritionEnabledProvider), isFalse);
+      }
+
+      Future<void> openSheet(WidgetTester tester) async {
+        await tapVisible(tester, find.byKey(const Key('profile-nutrition')));
+        await tapVisible(tester, find.text(ro.nutritionDelete));
+      }
+
+      testWidgets('cu confirmare: din cont și de pe telefon; planul rămâne; nimic nu revine', (tester) async {
+        final c = await pumpSignedIn(tester, nutrition: designNutrition(), journal: designJournal());
+        await openSheet(tester);
+        expect(find.text(ro.nutritionDeleteAccountNote), findsOneWidget);
+        expect(c.read(nutritionJournalProvider).isEmpty, isFalse, reason: 'încă nimic fără confirmare');
+        await tester.tap(find.text(ro.nutritionDeleteCancel));
+        await tester.pumpAndSettle();
+        expect(remote.calls, isNot(contains('deleteNutrition')));
+        expect(c.read(nutritionJournalProvider).isEmpty, isFalse);
+
+        await tapVisible(tester, find.text(ro.nutritionDelete));
+        await tester.tap(find.text(ro.nutritionDeleteConfirm));
+        await tester.pumpAndSettle();
+        expect(find.byType(AppBottomSheet), findsNothing);
+        expectNothingLeft(c);
+        expect(remote.nutritionDays, isEmpty);
+        expect(remote.documents.keys, unorderedEquals([HealthDocumentKind.plan, HealthDocumentKind.schedule]));
+        expect(c.read(savedPlanProvider), isNotNull);
+
+        await tester.pump(healthSyncDebounce);
+        await tester.pumpAndSettle();
+        await c.read(healthSyncProvider.notifier).syncNow();
+        expectNothingLeft(c);
+        expect(remote.nutritionDays, isEmpty);
+
+        // Pornită din nou: datele noi se sincronizează ca de obicei, chiar cu ceasul telefonului în urmă.
+        await c.read(nutritionSettingsProvider.notifier).restore(older);
+        await c.read(healthSyncProvider.notifier).syncNow();
+        expect(c.read(nutritionSettingsProvider), isNotNull);
+        expect(remote.documents[HealthDocumentKind.nutrition], isNotNull);
+        await tester.pump(healthSyncDebounce);
+        await tester.pumpAndSettle();
+      });
+
+      testWidgets('contul nu răspunde: nu se șterge nimic și foaia spune de ce; apoi merge', (tester) async {
+        final c = await pumpSignedIn(tester, nutrition: designNutrition(), journal: designJournal());
+        await openSheet(tester);
+        remote.failNutrition = true;
+        await tester.tap(find.text(ro.nutritionDeleteConfirm));
+        await tester.pumpAndSettle();
+        expect(find.text(ro.nutritionDeleteAccountFailed), findsOneWidget);
+        expect(c.read(nutritionSettingsProvider), isNotNull);
+        expect(c.read(nutritionJournalProvider).dayOf(friday.date).entries, hasLength(6));
+        expect(remote.nutritionDays.keys, [fridayKey]);
+        await tester.tap(find.text(ro.nutritionDeleteConfirm));
+        await tester.pumpAndSettle();
+        expectNothingLeft(c);
+        expect(remote.nutritionDays, isEmpty);
+        await tester.pump(healthSyncDebounce);
+        await tester.pumpAndSettle();
+      });
+
+      for (final size in [designScreen, smallScreen]) {
+        testWidgets('text mărit, pe ${size.width.round()}: foaia și eroarea încap', (tester) async {
+          account
+            ..consents = consentsWith(health: true)
+            ..emitUser(signedIn);
+          await pumpForma(
+            tester,
+            savedPlan: designSavedPlan(),
+            route: AppRoutes.profile,
+            size: size,
+            textScale: 1.3,
+            nutrition: designNutrition(),
+            nutritionJournal: designJournal(),
+            accountRepository: account,
+            healthSyncRepository: remote,
+          );
+          await tester.pump(healthSyncDebounce);
+          await tester.pumpAndSettle();
+          await openSheet(tester);
+          remote.failNutrition = true;
+          await tester.tap(find.text(ro.nutritionDeleteConfirm));
+          await tester.pumpAndSettle();
+          // O depășire ar pica testul; butoanele și eroarea rămân pe ecran.
+          for (final text in [ro.nutritionDeleteAccountFailed, ro.nutritionDeleteConfirm, ro.nutritionDeleteCancel]) {
+            final rect = tester.getRect(find.text(text));
+            expect(rect.top >= 0 && rect.bottom <= size.height, isTrue, reason: text);
+          }
+          await tester.scrollUntilVisible(
+            find.text(ro.nutritionDeleteKeptNote),
+            40,
+            scrollable: find.descendant(of: find.byType(NutritionDeleteSheet), matching: find.byType(Scrollable)),
+          );
+        });
+      }
+
+      testWidgets('fără acord și nesincronizate niciodată: se șterg de pe telefon și fără internet', (tester) async {
+        final c = await pumpSignedIn(tester, health: false, nutrition: designNutrition(), journal: designJournal());
+        remote.failNutrition = true;
+        await openSheet(tester);
+        expect(find.text(ro.nutritionDeleteAccountNote), findsNothing);
+        expect(find.text(ro.nutritionDeletePhoneOnlyNote), findsNothing);
+        await tester.tap(find.text(ro.nutritionDeleteConfirm));
+        await tester.pumpAndSettle();
+        expectNothingLeft(c);
+        await tester.pump(healthSyncDebounce);
+        await tester.pumpAndSettle();
+      });
+
+      testWidgets('ieșit din contul cu care s-au sincronizat: doar de pe telefon, și foaia o spune', (tester) async {
+        await remote.putNutritionDays(NutritionJournalCodec.schemaVersion, [dayUpload(friday)]);
+        final c = await pumpForma(
+          tester,
+          savedPlan: designSavedPlan(),
+          route: AppRoutes.profile,
+          nutrition: designNutrition(enabled: false),
+          nutritionJournal: designJournal(),
+          accountRepository: account,
+          healthSyncRepository: remote,
+          healthSyncOwner: 'u1',
+          nutritionSyncBase: const NutritionSyncBase(synced: true),
+        );
+        await openSheet(tester);
+        expect(find.text(ro.nutritionDeletePhoneOnlyNote), findsOneWidget);
+        await tester.tap(find.text(ro.nutritionDeleteConfirm));
+        await tester.pumpAndSettle();
+        expectNothingLeft(c);
+        expect(remote.calls, isNot(contains('deleteNutrition')));
+        expect(remote.nutritionDays.keys, [fridayKey]);
+      });
+
+      testWidgets('datele de pe telefon sunt ale altui cont: contul de acum nu se atinge', (tester) async {
+        await remote.putNutritionDays(NutritionJournalCodec.schemaVersion, [dayUpload(friday)]);
+        account
+          ..consents = consentsWith(health: true)
+          ..emitUser(signedIn);
+        final c = await pumpForma(
+          tester,
+          savedPlan: designSavedPlan(),
+          route: AppRoutes.profile,
+          nutrition: designNutrition(),
+          nutritionJournal: designJournal(),
+          accountRepository: account,
+          healthSyncRepository: remote,
+          healthSyncOwner: 'alt-cont',
+          nutritionSyncBase: const NutritionSyncBase(synced: true),
+        );
+        expect(await c.read(healthSyncProvider.notifier).nutritionCopy(), NutritionCopy.otherAccount);
+        expect(await c.read(healthSyncProvider.notifier).deleteNutrition(), NutritionDeletion.done);
+        expectNothingLeft(c);
+        expect(remote.nutritionDays.keys, [fridayKey]);
+        await tester.pump(healthSyncDebounce);
+        await tester.pumpAndSettle();
+      });
+
+      testWidgets('șterse de pe alt telefon: pleacă și de aici și nu se întorc în cont', (tester) async {
+        remote.nutritionDeletedAt = moment;
+        final c = await pumpSignedIn(
+          tester,
+          nutrition: designNutrition(),
+          journal: designJournal(),
+          base: const NutritionSyncBase(synced: true),
+        );
+        expectNothingLeft(c);
+        expect(remote.nutritionDays, isEmpty);
+        expect(remote.documents.keys, isNot(contains(HealthDocumentKind.nutrition)));
+        expect(c.read(savedPlanProvider), isNotNull);
+      });
+
+      testWidgets('șterse de pe alt telefon, dar configurate din nou aici după: rămâne ce e nou', (tester) async {
+        remote.nutritionDeletedAt = moment;
+        final after = moment.add(const Duration(hours: 1)).toLocal();
+        final c = await pumpSignedIn(
+          tester,
+          nutrition: designNutrition(updatedAt: after),
+          journal: NutritionJournal.empty.withDay(
+            friday.withEntry(foodEntry('banana', Meal.dinner, FoodUnit.piece, 1, id: 'noua', at: after)),
+          ),
+          base: const NutritionSyncBase(synced: true),
+        );
+        expect(c.read(nutritionSettingsProvider), isNotNull);
+        expect(c.read(nutritionJournalProvider).dayOf(friday.date).entries.map((e) => e.id), ['noua']);
+        expect(remote.nutritionDays.keys, [fridayKey]);
+      });
+
+      testWidgets('primul telefon legat de cont după o ștergere: datele lui rămân și se trimit', (tester) async {
+        remote.nutritionDeletedAt = moment;
+        final c = await pumpSignedIn(tester, nutrition: designNutrition(), journal: designJournal());
+        expect(c.read(nutritionJournalProvider).dayOf(friday.date).entries, hasLength(6));
+        expect(remote.nutritionDays.keys, [fridayKey]);
+      });
     });
   });
 }
