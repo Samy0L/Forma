@@ -2497,7 +2497,7 @@ Verificările completării (31.12.2026):
 
 Pornită din `main` (v0.15.0), după `design/DESIGN-nutritie.md`. Fără unire în `main`, nimic pe forma-dev.
 
-**Sub-pași:** 1 calculul; 2 modelul alimentelor, jurnalul și salvarea pe telefon; 3 ecranele; 4 contul, exportul și ștergerea; 5 scriptul alimentelor, sursele și documentele.
+**Sub-pași** (6–9, după răspunsurile tale: setul de alimente, gramele, ștergerea, textul acordului): 1 calculul; 2 modelul alimentelor, jurnalul și salvarea pe telefon; 3 ecranele; 4 contul, exportul și ștergerea; 5 scriptul alimentelor, sursele și documentele.
 
 ### Calculul și limitele
 
@@ -2543,12 +2543,25 @@ Pornită din `main` (v0.15.0), după `design/DESIGN-nutritie.md`. Fără unire �
   - **Musli** nu există în aceste fișiere, deci a ieșit din listă;
   - **Cacaua** era refuzată pe nedrept: USDA dă 228 kcal, cu factori de calorii proprii ei. Scriptul citește acum factorii din fișier și acceptă valoarea doar dacă se potrivește cu ei.
 - **Schimbate și din cele acceptate**, unde USDA are ceva mai potrivit: mămăliga „fără grăsime” (58 kcal), ardeii umpluți „cu carne și orez”, plus bucata la sarma, clătită, cheeseburger și ciocănel de pui.
-- **Verificarea caloriilor** (în afară de factorii proprii de mai sus)**:** între 4P + 9G + 4 × (carbohidrați − fibre) și 4P + 9G + 4 × carbohidrați, cu 12% toleranță (cel puțin 12 kcal). USDA socotește fibrele mai puțin de 4 kcal, deci formula simplă ar respinge legumele și tărâțele.
+- **Verificarea caloriilor,** în afară de factorii proprii de mai sus: între 4P + 9G + 4 × (carbohidrați − fibre) și 4P + 9G + 4 × carbohidrați, cu 12% toleranță (cel puțin 12 kcal). USDA socotește fibrele mai puțin de 4 kcal, deci formula simplă ar respinge legumele și tărâțele.
 - **Unitățile:** gramele trebuie să fie în USDA; cele socotite de noi sunt marcate cu „~” (ex. lingura de iaurt grecesc).
 - **Fără băuturi alcoolice:** aplicația e folosită și sub 18 ani.
 - **Fără înlocuiri:** telemeaua, cașul sau urda nu apar sub numele altei brânze. USDA nu le are, iar o valoare apropiată ar părea exactă.
 
-Verificările (01.01.2027, fără emulator):
+### Hotărârile tale (01.01.2027) și ce am ales eu unde nu spuneau
+
+- **Formula are dreptate** față de cifrele din design. Codul rămâne cum e.
+- **Gramele se scriu direct:** la „grame”, între − și + e mereu câmpul (nu apare abia la atingere), ca să se vadă că se poate scrie. Numere întregi, 1–2000; în afara lor, eroarea stă sub câmp și nu se adaugă nimic. − / + merg tot din 10 în 10, pe zeci întregi: 247 → 250 sau 240. Bucățile, feliile și lingurile rămân doar cu − / +.
+- **„Șterge datele de nutriție”** e în foaia de la Profil › Nutriție, și cu nutriția oprită.
+  - **Întâi contul, apoi telefonul.** Dacă datele au fost sincronizate și serverul nu răspunde, nu se șterge nimic și foaia spune de ce. Altfel, copia din cont le-ar aduce înapoi.
+  - **Se șterg și de pe celelalte telefoane ale contului,** la următoarea sincronizare; altfel un alt telefon le-ar trimite înapoi. Pentru asta serverul ține minte doar momentul ștergerii. Foaia o spune înainte de confirmare.
+  - **Merge și fără acordul în vigoare:** a șterge nu cere acord.
+  - **Ieșit din cont:** se șterg de pe telefon, iar foaia spune că în cont rămâne copia până intri în el.
+  - **Un telefon care n-a mai sincronizat nutriția cu acel cont** își păstrează datele lui.
+  - **Rămâne un caz rar:** dacă alt telefon trimite date chiar în secunda ștergerii, ele pot rămâne în cont; a doua ștergere le ia.
+- **Textul acordului, versiunea `test-2`:** `tool/legal/forma_dev_health_data_test2.sql`, cu adresa fixată pe commit-ul pasului 8. Rulat de probă pe serverul local. Nimic pe forma-dev.
+
+Verificările de dinaintea setului de alimente (01.01.2027, fără emulator):
 
 - `flutter analyze` fără probleme; `flutter test`: 1941 trec, 1 sărit (fișierul `assets/data/foods.json`, care nu e construit încă), rulate în două procese;
 - pe serverul local: 776 de teste pgTAP și cele 9 scripturi cap-coadă;

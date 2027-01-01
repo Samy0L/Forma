@@ -7794,7 +7794,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutritionUnitG => 'g';
 
   @override
-  String get nutritionGramsError => 'Between 1 and 2000 g.';
+  String get nutritionGramsError => 'Between 1 and 2000 g.';
 
   @override
   String get nutritionProteinLower => 'protein';

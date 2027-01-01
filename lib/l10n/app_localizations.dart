@@ -12858,7 +12858,7 @@ abstract class AppLocalizations {
   /// No description provided for @nutritionGramsError.
   ///
   /// In ro, this message translates to:
-  /// **'Între 1 și 2000 g.'**
+  /// **'Între 1 și 2000 g.'**
   String get nutritionGramsError;
 
   /// No description provided for @nutritionProteinLower.

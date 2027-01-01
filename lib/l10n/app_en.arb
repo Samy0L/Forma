@@ -2553,7 +2553,7 @@
   "nutritionWeighed": "weighed",
   "nutritionAmountField": "Amount",
   "nutritionUnitG": "g",
-  "nutritionGramsError": "Between 1 and 2000 g.",
+  "nutritionGramsError": "Between 1 and 2000 g.",
   "nutritionProteinLower": "protein",
   "nutritionFatLower": "fat",
   "nutritionCarbsLower": "carbs",

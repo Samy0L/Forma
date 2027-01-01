@@ -29,13 +29,16 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 
 ## Nutriția (01.01.2027, ramura `nutritie`)
 
-- [ ] **Împreună, pe forma-dev:** întâi o versiune nouă a documentului `health_data` (textul numește acum și nutriția), apoi migrarea `20270101100000_nutrition.sql`, după dry-run și aprobarea ta. Până atunci, aplicația sincronizează restul și ține nutriția doar pe telefon.
+- [ ] **Pe forma-dev, în ordinea asta:**
+  1. **Tu:** instalezi pe telefoanele de probă APK-ul de pe ramura `nutritie`. Aplicația v0.15.0 ar cere acordul nou cu textul vechi, care nu numește nutriția;
+  2. **Tu:** rulezi `tool/legal/forma_dev_health_data_test2.sql` în SQL Editor. Cine a spus „da” la datele de sănătate e întrebat din nou;
+  3. **Împreună:** migrarea `20270101100000_nutrition.sql`, după dry-run și aprobarea ta. Până atunci, aplicația sincronizează restul și ține nutriția doar pe telefon.
 - [ ] **Faza 2: poza farfuriei** (`FarfurieConfirmare.dc.html` și secțiunea ei din `design/DESIGN-nutritie.md`), abia după măsurătoarea recunoașterii aparatelor. Cere: propria măsurătoare pe poze cu farfurii, acord separat, limită zilnică separată; caloriile se calculează tot din setul nostru de alimente.
-- [ ] **Tu: câteva hotărâri de design:**
-  - gramele merg din 10 în 10: pentru 250 g sunt 15 atingeri. Câmp de scris sau pași mai mari la apăsare lungă?
+- [ ] **Tu: verificarea de design** pentru ce nu are ecran în `design/`:
+  - câmpul de grame dintre − și + (cel de la „Datele tale”, cu „g” în dreapta), în locul cifrei de 32 din mijloc;
+  - foaia „Ștergi datele de nutriție?” și linkul ei din Profil › Nutriție;
   - foaia unui aliment nu are buton de închidere în design (se închide trăgând-o în jos sau atingând în afara ei);
   - foaia de la Profil › Nutriție (comutatorul, „Datele și ținta”, „Jurnalul zilei”) e compusă de mine din componentele existente.
-- [ ] **Tu: ștergerea doar a datelor de nutriție.** Acum, „Oprită” le ascunde, dar le păstrează; se șterg odată cu datele de pe telefon sau cu contul. Vrei și un „Șterge datele de nutriție” în foaia din Profil?
 - [ ] **Copia iCloud de pe iPhone:** pe Android, fișierele de nutriție nu intră în copia din cloud. Pe iPhone, la fel ca planul și istoricul, intră în copia telefonului. De hotărât pentru toate odată (cere cod nativ și un Mac pentru probă).
 - [ ] **Pe un telefon:** tastatura la datele de configurare (kg cu virgulă, „Gata” pe iPhone), căutarea, TalkBack și VoiceOver pe jurnal și pe butoanele − / +.
 

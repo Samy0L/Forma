@@ -8,8 +8,6 @@ import 'package:forma/features/nutrition/domain/food.dart';
 /// valorile față de USDA; aici se verifică fișierul pe care îl citește aplicația.
 void main() {
   final file = File(foodCatalogAsset);
-  // Setul se construiește din fișierele USDA, care se descarcă de mână (README › „Alimentele”).
-  final skip = file.existsSync() ? null : '$foodCatalogAsset nu e construit încă';
 
   test('setul de alimente: citit de aplicație, cu id-uri, nume și unități bune', () {
     final foods = FoodCatalogFormat.parse(file.readAsStringSync()).foods;
@@ -30,5 +28,5 @@ void main() {
         expect(p.grams * p.unit.step, inExclusiveRange(0, Food.maxGrams), reason: f.id);
       }
     }
-  }, skip: skip);
+  });
 }

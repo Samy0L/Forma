@@ -146,6 +146,7 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
       - pentru PostHog și Sentry: temeiul (consimțământul, bifa „Statistici anonime”), lista datelor din README („Statistici și rapoarte de erori”) și cum se retrage acordul.
     - **Datele de sănătate.** Planul, istoricul, accidentările și sexul ajung pe server doar cu acordul separat pentru datele de sănătate; fără el rămân pe telefon. La retragere, copia din cont se șterge.
     - **Nutriția** (01.01.2027): înălțimea, greutatea, vârsta, scopul și jurnalul alimentar sunt tot date de sănătate. Același acord, aceeași versiune, aceeași retragere. Textul acordului din aplicație le numește acum, deci **la publicare e nevoie de o versiune nouă a documentului `health_data`**: cine a acceptat textul vechi nu a acceptat și nutriția.
+      - „Șterge datele de nutriție” din Profil le șterge de pe telefon și din cont. Pe server rămâne doar momentul ștergerii (`nutrition_deletions`), până la ștergerea contului; apare și în export. De trecut în Politică.
       - Ordinea: întâi versiunea nouă a documentului, apoi migrarea `20270101100000_nutrition`. Invers, un „da” dat pentru textul vechi ar ajunge și pentru nutriție.
     - **Comunitatea:**
       - pe server ajunge doar codul localității alese, niciodată coordonatele (localitatea cea mai apropiată se calculează pe telefon);
