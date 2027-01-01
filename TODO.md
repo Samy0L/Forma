@@ -29,10 +29,8 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 
 ## Nutriția (01.01.2027, ramura `nutritie`)
 
-- [ ] **Pe forma-dev, în ordinea asta:**
-  1. **Tu:** instalezi pe telefoanele de probă APK-ul de pe ramura `nutritie`. Aplicația v0.15.0 ar cere acordul nou cu textul vechi, care nu numește nutriția;
-  2. **Tu:** rulezi `tool/legal/forma_dev_health_data_test2.sql` în SQL Editor. Cine a spus „da” la datele de sănătate e întrebat din nou;
-  3. **Împreună:** migrarea `20270101100000_nutrition.sql`, după dry-run și aprobarea ta. Până atunci, aplicația sincronizează restul și ține nutriția doar pe telefon.
+- [x] **Pe forma-dev:** textul `test-2` al acordului (rulat de tine) și migrarea `20270101100000_nutrition.sql` (02.01.2027, după dry-run: doar ea, și cu aprobarea ta). Regulile de acces au fost verificate prin citire.
+- [ ] **Tu: proba pe telefon cu forma-dev:** jurnalul ajunge în cont și pe al doilea telefon; „Șterge datele de nutriție” îl șterge de peste tot, iar antrenamentele rămân.
 - [ ] **Faza 2: poza farfuriei** (`FarfurieConfirmare.dc.html` și secțiunea ei din `design/DESIGN-nutritie.md`), abia după măsurătoarea recunoașterii aparatelor. Cere: propria măsurătoare pe poze cu farfurii, acord separat, limită zilnică separată; caloriile se calculează tot din setul nostru de alimente.
 - [ ] **Tu: verificarea de design** pentru ce nu are ecran în `design/`:
   - câmpul de grame dintre − și + (cel de la „Datele tale”, cu „g” în dreapta), în locul cifrei de 32 din mijloc;

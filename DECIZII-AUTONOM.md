@@ -2559,14 +2559,17 @@ Pornită din `main` (v0.15.0), după `design/DESIGN-nutritie.md`. Fără unire �
   - **Ieșit din cont:** se șterg de pe telefon, iar foaia spune că în cont rămâne copia până intri în el.
   - **Un telefon care n-a mai sincronizat nutriția cu acel cont** își păstrează datele lui.
   - **Rămâne un caz rar:** dacă alt telefon trimite date chiar în secunda ștergerii, ele pot rămâne în cont; a doua ștergere le ia.
-- **Textul acordului, versiunea `test-2`:** `tool/legal/forma_dev_health_data_test2.sql`, cu adresa fixată pe commit-ul pasului 8. Rulat de probă pe serverul local. Nimic pe forma-dev.
+- **Textul acordului, versiunea `test-2`:** `tool/legal/forma_dev_health_data_test2.sql`, cu adresa fixată pe commit-ul pasului 8. Rulat de probă pe serverul local, apoi de tine pe forma-dev.
+- **Migrarea `20270101100000_nutrition` pe forma-dev (02.01.2027):** dry-run-ul a arătat doar migrarea asta, fără seed și fără roluri; aplicată cu aprobarea ta, doar pentru ea. Verificat prin citire, înainte și după:
+  - `nutrition_days` și `nutrition_deletions` au RLS activ, cu politicile din migrare; fără cont nu există niciun drept pe ele;
+  - codul celor trei funcții e identic cu cel din migrare; în afară de ce e în ea, nicio politică, funcție, constrângere sau tabel nu s-a schimbat.
 
 Verificările finale ale pașilor 6–9 (01–02.01.2027):
 
 - `flutter analyze` fără probleme; `flutter test`: 1964 trec, niciunul sărit, în două procese, fără emulator;
 - scriptul alimentelor 16 teste, funcțiile Supabase 37, măsurătoarea 45; pgTAP 789 și cap-coadă 9 din 9, pe serverul local;
 - apoi fluxurile pe emulator, cu setul de alimente și nutriția: trec toate; unul e sărit pe telefon intenționat (cere cadre cu aplicația în fundal), dar rulează în `flutter test`;
-- neverificat: pe un telefon real și pe forma-dev.
+- neverificat: folosirea pe un telefon real, cu sincronizare pe forma-dev.
 
 Verificările de dinaintea setului de alimente (01.01.2027, fără emulator):
 
