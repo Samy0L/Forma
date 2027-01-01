@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 </style>
 </helmet>
-<div style="width:390px;height:1000px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div style="width:390px;height:1060px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden">
   <div style="flex:1;min-height:0;padding:56px 20px 0;display:flex;flex-direction:column">
     <div style="display:flex;align-items:center;gap:14px">
       <a href="Avatar.dc.html" aria-label="Schimbă avatarul" style="position:relative;flex:none">
@@ -53,7 +53,7 @@ button{font-family:inherit;cursor:pointer}
   <dc-import name="TabBar" active="profil" hint-size="390px,84px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1060}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -66,6 +66,7 @@ class Component extends DCLogic {
         { title: 'Antrenament', rows: [
           { label: 'Refă planul', value: 'Sală · din 18 dec.', href: 'RefaPlanul.dc.html' },
           { label: 'Datele de antrenament', value: 'Sincronizate', href: 'AduPlanul.dc.html' },
+          { label: 'Nutriție', value: 'Ținta: 2 450 kcal', href: 'NutritieDate.dc.html' },
           { label: 'Calendar', value: 'Google · 18:00', href: 'SetariCalendar.dc.html' },
           { label: 'Pozele de progres', value: 'Duminica, la 4 săpt.', href: 'Comparator.dc.html' }
         ] },

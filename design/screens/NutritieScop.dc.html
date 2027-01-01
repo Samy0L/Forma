@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Nutriție · scopul</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E6DF}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+input::placeholder{color:#6B6E75}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F3F1EC;color:#141518;font-family:'Inter Tight',system-ui,sans-serif;display:flex;flex-direction:column;padding:56px 20px 34px;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:14px"><a href="NutritieDate.dc.html" aria-label="Înapoi la datele tale" style="width:44px;height:44px;border-radius:12px;border:1px solid #DCD8CF;background:#FFFFFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a><div style="flex:1;display:flex;gap:4px"><span style="flex:1;height:4px;border-radius:2px;background:#141518;display:block"></span><span style="flex:1;height:4px;border-radius:2px;background:#141518;display:block"></span></div><span style="font-family:Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:14px;color:#5F6269">2/2</span></div>
+  <h1 style="margin:18px 0 0;font-family:Archivo,sans-serif;font-stretch:68%;font-weight:850;line-height:1;text-transform:uppercase;font-size:34px">Ce vrei să obții?</h1>
+
+  <div role="radiogroup" aria-label="Scopul" style="margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#E6E2DA">
+    <sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
+      <button role="radio" aria-checked="{{g.checked}}" aria-disabled="{{g.disabled}}" onClick="{{g.pick}}" style="min-height:48px;border-radius:12px;border:0;background:{{g.bg}};color:{{g.color}};font-size:14px;font-weight:600;line-height:17px;padding:4px;box-shadow:{{g.shadow}}">{{g.label}}</button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{restricted}}" hint-placeholder-val="{{false}}">
+    <div role="note" style="margin-top:10px;border-radius:14px;background:#E6E2DA;padding:10px 14px;font-size:13px;line-height:18px">{{restrictionText}}</div>
+  </sc-if>
+
+  <div style="margin-top:18px;border-radius:22px;background:#141518;color:#F3F1EC;padding:18px 20px">
+    <div style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#4A4D54;color:#A3A6AD">Ținta ta pe zi</div>
+    <div style="margin-top:6px;display:flex;align-items:baseline;gap:8px"><span style="font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;line-height:1;font-size:64px">{{kcal}}</span><span style="font-size:16px;font-weight:600;color:#C9CBD0">kcal</span></div>
+    <div style="margin-top:6px;font-size:14px;line-height:20px;color:#C9CBD0">{{line}}</div>
+    <div aria-hidden="true" style="margin-top:14px;height:10px;border-radius:5px;overflow:hidden;display:flex;gap:2px">
+      <span style="width:{{pW}};background:#D6F84A;display:block"></span><span style="width:{{fW}};background:#FFA08C;display:block"></span><span style="flex:1;background:#7FD6FF;display:block"></span>
+    </div>
+    <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      <sc-for list="{{macros}}" as="m" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <span style="display:flex;align-items:center;gap:6px;font-size:12px;color:#C9CBD0"><span style="width:8px;height:8px;border-radius:2px;background:{{m.color}};display:block"></span>{{m.name}}</span>
+          <span style="font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;line-height:1;font-size:26px">{{m.g}}<span style="font-size:15px;color:#C9CBD0"> g</span></span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <a href="#" style="margin-top:8px;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600">Cum am calculat<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+
+  <div role="note" style="border-radius:14px;background:#E6E2DA;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:18px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+    <span>Sunt estimări, nu sfat medical. Dacă ești însărcinată, ai diabet sau altă afecțiune, vorbește întâi cu un medic sau cu un nutriționist.</span>
+  </div>
+
+  <a href="AziNutritie.dc.html" style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 20px;background:#141518;color:#F3F1EC;border-radius:14px;font-weight:600;font-size:16px">Salvează ținta<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6F84A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"restrictie":{"editor":"enum","options":["niciuna","sub18","imc"],"default":"niciuna"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { goal: 1 };
+  }
+  renderVals() {
+    const r = this.props.restrictie ?? 'niciuna';
+    const data = [
+      { label: 'Menținere', kcal: '2 450', line: 'Păstrezi greutatea de acum.', p: 125, f: 74, c: 322 },
+      { label: 'Slăbire', kcal: '2 090', line: 'Menținere: 2 450 kcal · ritm estimat: −0,3–0,4 kg pe săptămână', p: 125, f: 63, c: 256 },
+      { label: 'Masă musculară', kcal: '2 700', line: 'Menținere: 2 450 kcal · ritm estimat: +0,2 kg pe săptămână', p: 125, f: 81, c: 368 }
+    ];
+    const allowed = (i) => i === 0 || (r === 'niciuna') || (r === 'imc' && i === 2);
+    let goal = this.state.goal;
+    if (!allowed(goal)) goal = 0;
+    const goals = data.map((d, i) => {
+      const ok = allowed(i);
+      return {
+        label: d.label,
+        checked: goal === i ? 'true' : 'false',
+        disabled: ok ? 'false' : 'true',
+        bg: goal === i ? '#FFFFFF' : 'transparent',
+        color: ok ? '#141518' : '#6B6E75',
+        shadow: goal === i ? '0 1px 2px rgba(20,21,24,0.12)' : 'none',
+        pick: () => { if (ok) this.setState({ goal: i }); }
+      };
+    });
+    const d = data[goal];
+    const total = d.p * 4 + d.f * 9 + d.c * 4;
+    return {
+      goals,
+      restricted: r !== 'niciuna',
+      restrictionText: r === 'sub18'
+        ? 'Sub 18 ani calculăm doar menținerea: corpul încă crește și are nevoie de toată energia.'
+        : 'Pentru greutatea ta nu propunem slăbire. Dacă vrei să slăbești, vorbește întâi cu un medic.',
+      kcal: d.kcal, line: d.line,
+      pW: Math.round(d.p * 4 / total * 100) + '%',
+      fW: Math.round(d.f * 9 / total * 100) + '%',
+      macros: [
+        { name: 'Proteine', g: String(d.p), color: '#D6F84A' },
+        { name: 'Grăsimi', g: String(d.f), color: '#FFA08C' },
+        { name: 'Carbohidrați', g: String(d.c), color: '#7FD6FF' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
