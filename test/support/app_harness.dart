@@ -43,6 +43,11 @@ import 'package:forma/features/onboarding/data/scan_camera.dart';
 import 'package:forma/features/onboarding/data/simulated_scan_camera.dart';
 import 'package:forma/features/onboarding/domain/equipment_recognizer.dart';
 import 'package:forma/features/onboarding/presentation/onboarding_services.dart';
+import 'package:forma/features/nutrition/data/food_catalog_source.dart';
+import 'package:forma/features/nutrition/data/nutrition_repository.dart';
+import 'package:forma/features/nutrition/domain/nutrition_journal.dart';
+import 'package:forma/features/nutrition/domain/nutrition_settings.dart';
+import 'package:forma/features/nutrition/presentation/nutrition_controller.dart';
 import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
@@ -73,6 +78,7 @@ import 'package:forma/features/exercise/presentation/clip_providers.dart';
 
 import 'fake_file_saver.dart';
 import 'fake_locality_atlas.dart';
+import 'nutrition_fixtures.dart';
 
 /// Ecranul din design (iPhone 14/15) și unul mic (iPhone SE de prima generație).
 const Size designScreen = Size(390, 844);
@@ -455,6 +461,11 @@ Future<ProviderContainer> pumpForma(
 
   /// Adresa și pagina de suport („Ajutor și contact” din Profil); implicit niciuna.
   SupportContact support = SupportContact.none,
+
+  /// `null`: nutriția n-a fost pornită niciodată.
+  NutritionSettings? nutrition,
+  NutritionJournal? nutritionJournal,
+  NutritionRepository? nutritionRepository,
 }) async {
   final s = services ?? TestServices();
   if (catalog != CatalogCorrections.none) {
@@ -523,6 +534,13 @@ Future<ProviderContainer> pumpForma(
       healthSyncRepositoryProvider.overrideWithValue(healthSyncRepository),
       healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner)),
       fileSaverProvider.overrideWithValue(fileSaver ?? FakeFileSaver()),
+      initialNutritionSettingsProvider.overrideWithValue(nutrition),
+      initialNutritionJournalProvider.overrideWithValue(nutritionJournal),
+      nutritionRepositoryProvider.overrideWithValue(
+        nutritionRepository ?? InMemoryNutritionRepository(settings: nutrition, journal: nutritionJournal),
+      ),
+      // Câteva alimente, fără fișierul întreg (citirea lui nu se termină în timpul fals al testelor).
+      foodCatalogProvider.overrideWith((ref) async => designFoods),
       localityAtlasProvider.overrideWithValue(localityAtlas ?? FakeLocalityAtlas()),
       if (communityDirectory != null) communityDirectoryProvider.overrideWithValue(communityDirectory),
       if (chatRepository != null) chatRepositoryProvider.overrideWithValue(chatRepository),

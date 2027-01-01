@@ -187,12 +187,7 @@ abstract final class NutritionCalculator {
     bool communityUnder18 = false,
   }) {
     final age = body.ageOn(today);
-    final resting = restingMetabolism(
-      weightKg: body.weightKg,
-      heightCm: body.heightCm,
-      age: age,
-      sex: body.sex,
-    );
+    final resting = restingMetabolism(weightKg: body.weightKg, heightCm: body.heightCm, age: age, sex: body.sex);
     final factor = activityFactor(body.activity, workoutsPerWeek);
     final maintenance = resting * factor;
     final restriction = restrictionOf(age: age, bmi: body.bmi, communityUnder18: communityUnder18);

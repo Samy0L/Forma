@@ -38,8 +38,7 @@ void main() {
   );
 
   group('metabolismul de repaus (Mifflin-St Jeor)', () {
-    double resting(Sex sex) =>
-        NutritionCalculator.restingMetabolism(weightKg: 78, heightCm: 180, age: 24, sex: sex);
+    double resting(Sex sex) => NutritionCalculator.restingMetabolism(weightKg: 78, heightCm: 180, age: 24, sex: sex);
 
     test('bărbat: + 5', () => expect(resting(Sex.male), 780 + 1125 - 120 + 5));
     test('femeie: − 161', () => expect(resting(Sex.female), 780 + 1125 - 120 - 161));
@@ -127,12 +126,7 @@ void main() {
             for (var kg = 30.0; kg <= 300; kg += 22.5) {
               for (var cm = 120; cm <= 230; cm += 11) {
                 final b = body(weightKg: kg, heightCm: cm, age: age, sex: sex, activity: activity);
-                final resting = NutritionCalculator.restingMetabolism(
-                  weightKg: kg,
-                  heightCm: cm,
-                  age: age,
-                  sex: sex,
-                );
+                final resting = NutritionCalculator.restingMetabolism(weightKg: kg, heightCm: cm, age: age, sex: sex);
                 for (final goal in NutritionGoal.values) {
                   final t = target(b, goal: goal, workouts: workouts);
                   final reason = '$kg kg, $cm cm, $age ani, $sex, $activity, $workouts, $goal';

@@ -16,6 +16,9 @@ import '../features/community/data/community_settings_repository.dart';
 import '../features/community/domain/community_settings.dart';
 import '../features/community/presentation/community_providers.dart';
 import '../features/exercise/presentation/clip_providers.dart';
+import '../features/nutrition/data/nutrition_codecs.dart';
+import '../features/nutrition/data/nutrition_repository.dart';
+import '../features/nutrition/presentation/nutrition_controller.dart';
 import '../features/photos/data/photo_key_store.dart';
 import '../features/photos/data/photo_repository.dart';
 import '../features/photos/presentation/photo_providers.dart';
@@ -129,6 +132,21 @@ class AppStorage {
     onIssue: (issue) => debugPrint('Forma: $issue'),
   );
 
+  /// Datele și jurnalul de nutriție. Stricate, nu sunt anunțate ca „date pierdute” (mesajul vorbește
+  /// de plan și antrenamente): nutriția apare oprită, iar jurnalul gol. Copiile stricate rămân.
+  late final JsonDocumentStore nutrition = JsonDocumentStore(
+    directory: directory,
+    name: 'nutrition',
+    schemaVersion: NutritionSettingsCodec.schemaVersion,
+    onIssue: (issue) => debugPrint('Forma: $issue'),
+  );
+  late final JsonDocumentStore nutritionJournal = JsonDocumentStore(
+    directory: directory,
+    name: 'nutrition_journal',
+    schemaVersion: NutritionJournalCodec.schemaVersion,
+    onIssue: (issue) => debugPrint('Forma: $issue'),
+  );
+
   /// Ultimul catalog primit de la server. Un `catalog.json` stricat nu e anunțat ca „date
   /// pierdute”: aplicația pornește cu catalogul din cod, iar serverul îl trimite din nou.
   late final JsonDocumentStore catalog = JsonDocumentStore(
@@ -158,6 +176,9 @@ class AppStorage {
     final savedHistory = await historyRepository.load();
     final scheduleRepository = JsonScheduleChangesRepository(schedule);
     final savedSchedule = await scheduleRepository.load();
+    final nutritionRepository = JsonNutritionRepository(settingsStore: nutrition, journalStore: nutritionJournal);
+    final savedNutrition = await nutritionRepository.loadSettings();
+    final savedJournal = await nutritionRepository.loadJournal();
     final calendarRepository = JsonCalendarStoreRepository(calendar);
     final savedCalendar = await calendarRepository.load();
     final pendingRepository = JsonPendingConfirmationRepository(account);
@@ -183,6 +204,9 @@ class AppStorage {
       initialWorkoutHistoryProvider.overrideWithValue(savedHistory ?? WorkoutHistory.empty),
       scheduleChangesRepositoryProvider.overrideWithValue(scheduleRepository),
       initialScheduleChangesProvider.overrideWithValue(savedSchedule),
+      nutritionRepositoryProvider.overrideWithValue(nutritionRepository),
+      initialNutritionSettingsProvider.overrideWithValue(savedNutrition),
+      initialNutritionJournalProvider.overrideWithValue(savedJournal),
       calendarStoreRepositoryProvider.overrideWithValue(calendarRepository),
       initialCalendarStoreProvider.overrideWithValue(savedCalendar),
       photoRepositoryProvider.overrideWithValue(photos),
