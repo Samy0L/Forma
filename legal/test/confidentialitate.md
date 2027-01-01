@@ -12,7 +12,7 @@
 
 ## Datele de sănătate {#sanatate}
 
-Accidentările, greutățile și istoricul antrenamentelor ajung în cont doar cu acordul separat pentru datele de sănătate. Fără acord, rămân doar pe telefon. Acordul se poate retrage oricând din Profil.
+Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție (înălțimea, greutatea, vârsta, scopul și jurnalul alimentar) ajung în cont doar cu acordul separat pentru datele de sănătate. Fără acord, rămân doar pe telefon. Acordul se poate retrage oricând din Profil.
 
 ## Statistici anonime {#statistici}
 

@@ -4681,7 +4681,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profileDataSources => 'Surse de date';
 
   @override
-  String get profileDataSourcesValue => 'SIRUTA, Wikidata';
+  String get profileDataSourcesValue => 'SIRUTA, Wikidata, USDA';
 
   @override
   String get profileGroupHelp => 'Ajutor și contact';
@@ -4732,6 +4732,16 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get dataSourcesCoordinatesUse =>
       'Folosite doar pe telefon, la „Folosește locația aproximativă”.';
+
+  @override
+  String get dataSourcesFoodLabel => 'Alimentele';
+
+  @override
+  String get dataSourcesUsda => 'USDA FoodData Central';
+
+  @override
+  String get dataSourcesFoodUse =>
+      'Caloriile și macronutrienții din jurnalul alimentar. Numele în română sunt ale noastre.';
 
   @override
   String get localityKindMunicipality => 'Municipiu';

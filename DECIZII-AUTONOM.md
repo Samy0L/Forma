@@ -2493,6 +2493,62 @@ Verificările completării (31.12.2026):
 - fluxurile pe emulator, rulate pe 01.01.2027, înainte de unire (`flows_test`, build profile, API 37): 109 trec, 1 sărit. Acoperă decodarea celor 24 de imagini din APK (și ramatul) și alegerea celor două bănci. Testele exercițiilor de pe bănci (`bench_station_exercises_test.dart`, 10) nu erau în fluxuri; le-am adăugat.
 - avertismentul Kotlin de la `cryptography_flutter`: în TODO, cu ce spune documentația Flutter.
 
+## Nutriția, faza 1 (01.01.2027, ramura `nutritie`)
+
+Pornită din `main` (v0.15.0), după `design/DESIGN-nutritie.md`. Fără unire în `main`, nimic pe forma-dev.
+
+**Sub-pași:** 1 calculul; 2 modelul alimentelor, jurnalul și salvarea pe telefon; 3 ecranele; 4 contul, exportul și ștergerea; 5 scriptul alimentelor, sursele și documentele.
+
+### Calculul și limitele
+
+- **Cifrele din ecrane nu ies exact din formulă:** menținerea e 2 460 (în ecran 2 450), creșterea 2 710 (în ecran 2 700). Am urmat formula din fișier.
+- **Rotunjirea la 10 kcal** nu trece niciodată sub metabolismul de repaus sau sub menținere − 500; acolo rotunjește în sus.
+- **Ritmul** apare ca interval („+0,2–0,3 kg”), nu ca o singură cifră.
+- **Vârsta** nu se completează din profil: Forma ține doar categoria. Se salvează vârsta scrisă și data ei, apoi crește singură cu anii întregi trecuți.
+- **Sub 18 ani:** ajunge ca una dintre surse să spună asta, vârsta scrisă aici sau categoria de la Comunitate. Atunci rămâne doar Menținere. Dacă și indicele e sub 18,5, apare nota despre vârstă.
+- **Un scop care nu mai e permis** (greutatea a scăzut, de exemplu) trece pe Menținere, cu o notă pe Scop, pe Azi și în jurnal.
+
+### Ecranele
+
+- **Activitatea zilnică nu e aleasă dinainte** prima dată (în design pare aleasă una): altfel mulți ar lăsa-o greșită.
+- **„Nu specific”** apare doar dacă planul are sexul nespecificat; atunci, sau cu text mărit, sexul trece pe rândul lui.
+- **Scopurile indisponibile** au textul `text3`, nu griul din design (#6B6E75), care avea contrast de 3,95:1.
+- **Profil › Nutriție:** prima atingere deschide configurarea; după aceea, o foaie cu comutatorul, „Datele și ținta” și „Jurnalul zilei”. Rândul apare doar cu un plan, fiindcă ținta folosește antrenamentele din plan.
+- **Oprită:** dispar cardul de pe Azi, jurnalul și adresele lor; datele rămân. Cu acordul dat, și comutatorul se sincronizează, deci se oprește pe ambele telefoane.
+- **Masa propusă** la „Adaugă masa” vine din ora telefonului (4–11 mic dejun, 11–16 prânz, 18–23 cină, altfel gustări) și se poate schimba în foaie. De la „+” al unei mese, masa e deja aleasă.
+- **Ordinea meselor** e cea din fișier: Mic dejun, Prânz, Cină, Gustări.
+- **Peste țintă:** text neutru, fără roșu și fără avertisment.
+- **Ziua trecută își păstrează ținta;** ziua de azi o folosește pe cea de acum. Fiecare aliment ține minte caloriile de când a fost adăugat, deci un set nou nu schimbă trecutul.
+- **Cel mult 2 000 g** la o singură adăugare. Un aliment care nu mai e în set se poate muta sau șterge, nu recalcula.
+- **Fișierele stricate** de nutriție pornesc de la zero, fără mesajul „Nu am putut citi…” de pe Azi, care vorbește despre plan și istoric.
+
+### Datele
+
+- **Pe telefon:** două fișiere, în afara copiei din cloud a telefonului Android.
+- **În cont:** datele și scopul sunt documentul `nutrition` din `health_documents`; jurnalul, câte un rând pe zi în `nutrition_days`. Aceeași regulă ca la plan: `health_sync_allowed()`, pentru versiunea în vigoare a textului. Un „nu” șterge copia, un „da” vechi o lasă, dar o închide.
+- **Două telefoane:** la date și scop câștigă ultima salvare; jurnalul se unește aliment cu aliment, iar ce s-a șters pe unul nu revine de pe celălalt. Nutriția nu așteaptă alegerea din „Ai două planuri”.
+- **Textul acordului s-a schimbat:** numește acum și datele de nutriție. Fără asta, acordul n-ar fi acoperit jurnalul alimentar. Versiunea nouă a documentului e în LANSARE.md §3 și în TODO; eu n-am publicat nimic.
+- **Un server fără migrare** (forma-dev, azi) nu strică sincronizarea: planul și antrenamentele merg, nutriția rămâne pe telefon.
+- **Ștergerea de pe telefon** (deconectare cu ștergere, alt cont, contul șters) ia și nutriția, chiar dacă o sincronizare e în curs.
+- **Statisticile** nu primesc niciun eveniment despre nutriție.
+- **Foaia „Ștergi datele de antrenament…”:** textul mai lung nu mai încăpea la 320 px cu text 1,3×, așa că derulează odată cu restul foii.
+
+### Alimentele
+
+- **Două surse USDA:** SR Legacy pentru alimentele simple, FNDDS pentru mâncărurile gătite. Lista aleasă are 282 de alimente, în `tool/foods/foods.txt`.
+- **Lista e scrisă înaintea fișierelor:** descrierile USDA și gramele unităților sunt din memorie, deci unele nu se vor potrivi. Scriptul le refuză și arată descrierile apropiate; valorile nutritive vin numai din fișiere.
+- **Verificarea caloriilor:** între 4P + 9G + 4 × (carbohidrați − fibre) și 4P + 9G + 4 × carbohidrați, cu 12% toleranță (cel puțin 12 kcal). USDA socotește fibrele mai puțin de 4 kcal, deci formula simplă ar respinge legumele și tărâțele.
+- **Unitățile:** gramele trebuie să fie în USDA; estimările noastre sunt marcate cu „~”.
+- **Fără băuturi alcoolice:** aplicația e folosită și sub 18 ani.
+- **Fără înlocuiri:** telemeaua, cașul sau urda nu apar sub numele altei brânze. USDA nu le are, iar o valoare apropiată ar părea exactă.
+
+Verificările (01.01.2027, fără emulator):
+
+- `flutter analyze` fără probleme; `flutter test`: 1941 trec, 1 sărit (fișierul `assets/data/foods.json`, care nu e construit încă), rulate în două procese;
+- pe serverul local: 776 de teste pgTAP și cele 9 scripturi cap-coadă;
+- scriptul alimentelor: 15 teste, cu arhive mici făcute în test, nu cu fișierele USDA; `tool/vision_eval` și cele 37 de teste ale funcțiilor;
+- nerulate: build-ul APK, fluxurile pe emulator, proba pe telefon.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

@@ -109,6 +109,21 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
   - **Trei pași schimbați** (28.12.2026): `guideOneArmDumbbellRowStep1`, `guideDumbbellKickbackStep1` (sprijin pe bancă, scaun sau genunchi) și `guideBarbellCurlStep1` (bara dreaptă sau EZ).
   - **Clipurile generate cu AI**, împreună cu ghidurile.
 
+- [ ] **Tu (cu un nutriționist sau dietetician autorizat):** **verificarea nutriției**, înainte ca funcția să ajungă la utilizatori. Totul e în `lib/features/nutrition/domain/nutrition_calculator.dart`; corecturile le fac eu.
+  - **Formulele și factorii:**
+    - metabolismul de repaus: Mifflin–St Jeor; la „Nu specific”, media celor două formule;
+    - factorul de activitate, din activitatea zilnică și antrenamentele pe săptămână din plan;
+    - scopurile: Slăbire, Menținere, Creștere musculară, cu ritmul estimat arătat ca interval;
+    - proteinele, grăsimile și carbohidrații; mai ales proteinele pe kilogram la greutăți foarte mari.
+  - **Limitele de siguranță:**
+    - sub 18 ani: doar Menținere (și dacă doar Comunitatea spune că e sub 18). De hotărât și dacă Mifflin–St Jeor e potrivit sub 18 ani sau dacă ținta trebuie ascunsă;
+    - indicele de masă corporală sub 18,5: fără Slăbire;
+    - ținta nu coboară niciodată sub metabolismul de repaus;
+    - deficitul e de cel mult 500 kcal pe zi.
+  - **Cazurile pe care aplicația nu le întreabă:** sarcina, alăptarea, diabetul, tulburările alimentare, bolile de rinichi. Ajunge nota din aplicație („Sunt estimări, nu sfat medical. Dacă ești însărcinată, ai diabet sau altă afecțiune, vorbește întâi cu un medic sau cu un nutriționist.”) sau e nevoie de o întrebare la configurare?
+  - **Textele** (cheile `nutrition…` din `lib/l10n/app_ro.arb` și `app_en.arb`), mai ales notele de siguranță și „Cum am calculat”.
+  - **Alimentele** (`tool/foods/foods.txt`): numele în română și unitățile marcate cu „~”, care sunt estimările noastre. Valorile vin din USDA.
+
 ## 3. Textele legale
 
 - [ ] **Tu:** **Termenii și Politica de confidențialitate, verificate de un avocat GDPR.**
@@ -130,6 +145,8 @@ Apple cere filtrare, raportare, blocarea utilizatorilor abuzivi și un contact p
       - PostHog (statistici) și Sentry (rapoarte de erori), ca împuterniciți, în regiunea UE;
       - pentru PostHog și Sentry: temeiul (consimțământul, bifa „Statistici anonime”), lista datelor din README („Statistici și rapoarte de erori”) și cum se retrage acordul.
     - **Datele de sănătate.** Planul, istoricul, accidentările și sexul ajung pe server doar cu acordul separat pentru datele de sănătate; fără el rămân pe telefon. La retragere, copia din cont se șterge.
+    - **Nutriția** (01.01.2027): înălțimea, greutatea, vârsta, scopul și jurnalul alimentar sunt tot date de sănătate. Același acord, aceeași versiune, aceeași retragere. Textul acordului din aplicație le numește acum, deci **la publicare e nevoie de o versiune nouă a documentului `health_data`**: cine a acceptat textul vechi nu a acceptat și nutriția.
+      - Ordinea: întâi versiunea nouă a documentului, apoi migrarea `20270101100000_nutrition`. Invers, un „da” dat pentru textul vechi ar ajunge și pentru nutriție.
     - **Comunitatea:**
       - pe server ajunge doar codul localității alese, niciodată coordonatele (localitatea cea mai apropiată se calculează pe telefon);
       - pentru vârstă, doar categoria (sub 16 / 16–17 / 18+), nu anul nașterii.
@@ -446,8 +463,8 @@ Scrise din ce face codul acum. **Tu** le verifici, și cu avocatul, odată cu Po
 | Personal info › Address | localitatea aleasă (codul SIRUTA) | doar pentru cont | grupul Comunității din zonă |
 | Personal info › Other info | categoria de vârstă (sub 16 / 16–17 / 18+); sexul, doar în planul sincronizat | opțional | accesul la Comunitate; greutățile de start |
 | Location › Approximate location | doar la „Localitatea din apropiere”: telefonul calculează localitatea, serverul primește doar codul ei | opțional | sugestia localității |
-| Health and fitness › Health info | accidentările și zonele cu dureri din plan | opțional, doar cu acordul pentru datele de sănătate | sincronizarea planului |
-| Health and fitness › Fitness info | planul, programul, antrenamentele | opțional, doar cu acordul pentru datele de sănătate | sincronizarea între telefoane |
+| Health and fitness › Health info | accidentările și zonele cu dureri din plan; înălțimea, greutatea, vârsta și scopul de la Nutriție | opțional, doar cu acordul pentru datele de sănătate | sincronizarea planului |
+| Health and fitness › Fitness info | planul, programul, antrenamentele, jurnalul alimentar | opțional, doar cu acordul pentru datele de sănătate | sincronizarea între telefoane |
 | Messages › Other in-app messages | mesajele din grupurile Comunității | opțional | Comunitatea, moderarea |
 | App activity › App interactions | evenimentele din README, fără date personale | opțional, doar cu „Statistici anonime” | statistici |
 | App info and performance › Crash logs, Diagnostics | rapoartele de erori, fără date personale | opțional, doar cu „Statistici anonime” | stabilitatea aplicației |
@@ -467,7 +484,7 @@ Scrise din ce face codul acum. **Tu** le verifici, și cu avocatul, odată cu Po
 - **Data Linked to You**, cu scopul App Functionality:
   - Contact Info: Name, Email Address, Phone Number;
   - Location: Coarse Location (doar codul localității, la „Localitatea din apropiere”);
-  - Health & Fitness: Health, Fitness (doar cu acordul pentru datele de sănătate);
+  - Health & Fitness: Health, Fitness (și datele de nutriție; doar cu acordul pentru datele de sănătate);
   - User Content: Other User Content (mesajele din Comunitate);
   - User Content: Photos or Videos, doar dacă Google păstrează pozele mai mult decât durează cererea (Apple nu socotește colectare o poză procesată doar pe loc). De hotărât după secțiunea 4b.
   - Identifiers: User ID (id-ul contului).

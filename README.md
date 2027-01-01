@@ -152,6 +152,22 @@ Pe serverul local, autentificarea în doi pași (TOTP) e pornită din `supabase/
 (`auth.mfa.totp`). Pe un proiect Supabase din cloud, verifică în Authentication → Multi-Factor
 că TOTP e activ.
 
+## Alimentele (`tool/foods/`)
+
+Setul de bază pentru jurnalul alimentar (`assets/data/foods.json`) se construiește din USDA FoodData Central (CC0).
+Descarci două arhive și le lași ca .zip, în afara proiectului:
+
+- https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip
+- https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip
+
+```
+python -I tool/foods/build_foods.py <sr_legacy.zip> <survey.zip> assets/data/foods.json
+python -I tool/foods/build_foods.py <sr_legacy.zip> <survey.zip> --search "rice, white"   # caută în USDA
+```
+
+Ce alimente intră, cu numele și unitățile lor, scrie în `tool/foods/foods.txt`. Scriptul verifică fiecare
+aliment (calorii față de macronutrienți, gramele unităților, nume, id-uri) și nu scrie nimic dacă găsește o problemă.
+
 ## Catalogul exercițiilor și clipurile
 
 Catalogul e în aplicație (`ExerciseCatalog`). Serverul poate doar **corecta** exercițiile pe care
@@ -248,4 +264,5 @@ flutter test
 npm run test:db
 npm run test:functions
 python -m unittest discover -s tool/vision_eval/tests
+python tool/foods/test_build_foods.py
 ```

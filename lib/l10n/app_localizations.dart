@@ -7700,7 +7700,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileDataSourcesValue.
   ///
   /// In ro, this message translates to:
-  /// **'SIRUTA, Wikidata'**
+  /// **'SIRUTA, Wikidata, USDA'**
   String get profileDataSourcesValue;
 
   /// No description provided for @profileGroupHelp.
@@ -7792,6 +7792,24 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Folosite doar pe telefon, la „Folosește locația aproximativă”.'**
   String get dataSourcesCoordinatesUse;
+
+  /// No description provided for @dataSourcesFoodLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alimentele'**
+  String get dataSourcesFoodLabel;
+
+  /// No description provided for @dataSourcesUsda.
+  ///
+  /// In ro, this message translates to:
+  /// **'USDA FoodData Central'**
+  String get dataSourcesUsda;
+
+  /// No description provided for @dataSourcesFoodUse.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caloriile și macronutrienții din jurnalul alimentar. Numele în română sunt ale noastre.'**
+  String get dataSourcesFoodUse;
 
   /// No description provided for @localityKindMunicipality.
   ///

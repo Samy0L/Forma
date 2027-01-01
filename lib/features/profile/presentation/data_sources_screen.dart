@@ -11,13 +11,14 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// „Surse de date” (Profil › Confidențialitate): de unde vin lista localităților (SIRUTA, CC BY 4.0,
-/// care cere atribuirea) și coordonatele lor (Wikidata, CC0). Fiecare sursă, cu licența și linkul.
+/// care cere atribuirea), coordonatele lor (Wikidata, CC0) și alimentele (USDA, CC0). Fiecare sursă, cu licența și linkul.
 class DataSourcesScreen extends ConsumerWidget {
   const DataSourcesScreen({super.key});
 
   static final Uri sirutaUrl = Uri.parse('https://data.gov.ro/dataset/siruta-2025');
   static final Uri ccByUrl = Uri.parse('https://creativecommons.org/licenses/by/4.0/');
   static final Uri wikidataUrl = Uri.parse('https://www.wikidata.org/');
+  static final Uri usdaUrl = Uri.parse('https://fdc.nal.usda.gov/');
   static final Uri cc0Url = Uri.parse('https://creativecommons.org/publicdomain/zero/1.0/');
 
   @override
@@ -63,6 +64,17 @@ class DataSourcesScreen extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.s12),
         InlineNote(icon: AppIcons.lock, text: l10n.dataSourcesCoordinatesUse),
+        const SizedBox(height: AppSpacing.s24),
+        SectionLabel(l10n.dataSourcesFoodLabel),
+        const SizedBox(height: AppSpacing.s12),
+        ListCard(
+          children: [
+            link(l10n.dataSourcesUsda, 'fdc.nal.usda.gov', usdaUrl),
+            link(l10n.dataSourcesCc0, 'creativecommons.org', cc0Url),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.s12),
+        InlineNote(icon: AppIcons.info, text: l10n.dataSourcesFoodUse),
       ],
     );
   }
