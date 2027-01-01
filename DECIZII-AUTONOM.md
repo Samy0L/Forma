@@ -2561,6 +2561,13 @@ Pornită din `main` (v0.15.0), după `design/DESIGN-nutritie.md`. Fără unire �
   - **Rămâne un caz rar:** dacă alt telefon trimite date chiar în secunda ștergerii, ele pot rămâne în cont; a doua ștergere le ia.
 - **Textul acordului, versiunea `test-2`:** `tool/legal/forma_dev_health_data_test2.sql`, cu adresa fixată pe commit-ul pasului 8. Rulat de probă pe serverul local. Nimic pe forma-dev.
 
+Verificările finale ale pașilor 6–9 (01–02.01.2027):
+
+- `flutter analyze` fără probleme; `flutter test`: 1964 trec, niciunul sărit, în două procese, fără emulator;
+- scriptul alimentelor 16 teste, funcțiile Supabase 37, măsurătoarea 45; pgTAP 789 și cap-coadă 9 din 9, pe serverul local;
+- apoi fluxurile pe emulator, cu setul de alimente și nutriția: trec toate; unul e sărit pe telefon intenționat (cere cadre cu aplicația în fundal), dar rulează în `flutter test`;
+- neverificat: pe un telefon real și pe forma-dev.
+
 Verificările de dinaintea setului de alimente (01.01.2027, fără emulator):
 
 - `flutter analyze` fără probleme; `flutter test`: 1941 trec, 1 sărit (fișierul `assets/data/foods.json`, care nu e construit încă), rulate în două procese;
