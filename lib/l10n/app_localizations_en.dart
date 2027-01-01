@@ -7788,6 +7788,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nutritionWeighed => 'weighed';
 
   @override
+  String get nutritionAmountField => 'Amount';
+
+  @override
+  String get nutritionUnitG => 'g';
+
+  @override
+  String get nutritionGramsError => 'Between 1 and 2000 g.';
+
+  @override
   String get nutritionProteinLower => 'protein';
 
   @override
@@ -7825,4 +7834,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nutritionSettingsData => 'Details and target';
+
+  @override
+  String get nutritionDelete => 'Delete nutrition data';
+
+  @override
+  String get nutritionDeleteTitle => 'Delete nutrition data?';
+
+  @override
+  String get nutritionDeleteBody =>
+      'This deletes your food journal, your target and the details it is calculated from: weight, height, age, sex and how active you are. They can\'t be recovered.';
+
+  @override
+  String get nutritionDeleteAccountNote =>
+      'They are deleted from your phone and your account. They also disappear from your other phones with the same account, at the next sync.';
+
+  @override
+  String get nutritionDeletePhoneOnlyNote =>
+      'For now they are deleted only from this phone. The copy in the account they were synced with stays: sign in to that account to delete it too.';
+
+  @override
+  String get nutritionDeleteKeptNote => 'Your plan, workouts and photos stay.';
+
+  @override
+  String get nutritionDeleteConfirm => 'Delete';
+
+  @override
+  String get nutritionDeleteBusy => 'Deleting…';
+
+  @override
+  String get nutritionDeleteCancel => 'Keep my data';
+
+  @override
+  String get nutritionDeleteAccountFailed =>
+      'We couldn\'t delete the data from your account, so nothing was deleted. Check your internet connection and try again.';
+
+  @override
+  String get nutritionDeletePhoneFailed =>
+      'Not all the data was deleted from your phone. Try again.';
 }

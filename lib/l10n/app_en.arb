@@ -2551,6 +2551,9 @@
   "nutritionApprox": "≈ {grams} g",
   "nutritionApproxNote": "≈ {grams} g, {note}",
   "nutritionWeighed": "weighed",
+  "nutritionAmountField": "Amount",
+  "nutritionUnitG": "g",
+  "nutritionGramsError": "Between 1 and 2000 g.",
   "nutritionProteinLower": "protein",
   "nutritionFatLower": "fat",
   "nutritionCarbsLower": "carbs",
@@ -2562,5 +2565,16 @@
   "profileNutritionTarget": "Target: {kcal} kcal",
   "nutritionSwitchTitle": "Nutrition on",
   "nutritionSwitchSubtitle": "When off, the Today card and the journal disappear. Your data stays for when you turn it back on.",
-  "nutritionSettingsData": "Details and target"
+  "nutritionSettingsData": "Details and target",
+  "nutritionDelete": "Delete nutrition data",
+  "nutritionDeleteTitle": "Delete nutrition data?",
+  "nutritionDeleteBody": "This deletes your food journal, your target and the details it is calculated from: weight, height, age, sex and how active you are. They can't be recovered.",
+  "nutritionDeleteAccountNote": "They are deleted from your phone and your account. They also disappear from your other phones with the same account, at the next sync.",
+  "nutritionDeletePhoneOnlyNote": "For now they are deleted only from this phone. The copy in the account they were synced with stays: sign in to that account to delete it too.",
+  "nutritionDeleteKeptNote": "Your plan, workouts and photos stay.",
+  "nutritionDeleteConfirm": "Delete",
+  "nutritionDeleteBusy": "Deleting…",
+  "nutritionDeleteCancel": "Keep my data",
+  "nutritionDeleteAccountFailed": "We couldn't delete the data from your account, so nothing was deleted. Check your internet connection and try again.",
+  "nutritionDeletePhoneFailed": "Not all the data was deleted from your phone. Try again."
 }

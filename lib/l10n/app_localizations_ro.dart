@@ -7839,6 +7839,15 @@ class AppLocalizationsRo extends AppLocalizations {
   String get nutritionWeighed => 'cântărit';
 
   @override
+  String get nutritionAmountField => 'Cantitatea';
+
+  @override
+  String get nutritionUnitG => 'g';
+
+  @override
+  String get nutritionGramsError => 'Între 1 și 2000 g.';
+
+  @override
   String get nutritionProteinLower => 'proteine';
 
   @override
@@ -7876,4 +7885,43 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get nutritionSettingsData => 'Datele și ținta';
+
+  @override
+  String get nutritionDelete => 'Șterge datele de nutriție';
+
+  @override
+  String get nutritionDeleteTitle => 'Ștergi datele de nutriție?';
+
+  @override
+  String get nutritionDeleteBody =>
+      'Se șterg jurnalul alimentar, ținta și datele din care e calculată: greutatea, înălțimea, vârsta, sexul și cât te miști. Nu se mai pot recupera.';
+
+  @override
+  String get nutritionDeleteAccountNote =>
+      'Se șterg de pe telefon și din cont. Dispar și de pe celelalte telefoane cu același cont, la următoarea sincronizare.';
+
+  @override
+  String get nutritionDeletePhoneOnlyNote =>
+      'Acum se șterg doar de pe acest telefon. Copia din contul cu care au fost sincronizate rămâne: intră în acel cont ca s-o ștergi și pe ea.';
+
+  @override
+  String get nutritionDeleteKeptNote =>
+      'Planul, antrenamentele și pozele rămân.';
+
+  @override
+  String get nutritionDeleteConfirm => 'Șterge';
+
+  @override
+  String get nutritionDeleteBusy => 'Se șterg…';
+
+  @override
+  String get nutritionDeleteCancel => 'Păstrează datele';
+
+  @override
+  String get nutritionDeleteAccountFailed =>
+      'Nu am putut șterge datele din cont, așa că nu am șters nimic. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get nutritionDeletePhoneFailed =>
+      'Datele nu s-au șters toate de pe telefon. Încearcă din nou.';
 }

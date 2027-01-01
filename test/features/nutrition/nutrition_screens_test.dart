@@ -361,7 +361,7 @@ void main() {
       await tester.tap(find.text(ro.nutritionUnitGram));
       await tester.pumpAndSettle();
       // O cană are 158 g: gramele pornesc de la 160.
-      expect(plain('160 g'), findsOneWidget);
+      expect(tester.widget<EditableText>(find.byType(EditableText).last).controller.text, '160');
       await tester.tap(
         find.descendant(of: find.byType(PrimaryButton), matching: find.text(ro.nutritionAddTo(ro.nutritionMealDinner))),
       );
@@ -414,6 +414,100 @@ void main() {
       final moved = c.read(nutritionJournalProvider).dayOf(today).entries.single;
       expect((moved.meal, moved.kcal), (Meal.lunch, egg.kcal));
     });
+  });
+
+  group('gramele scrise de mână', () {
+    Finder gramsField() => find.descendant(of: find.byType(AppBottomSheet), matching: find.byType(EditableText));
+    String shown(WidgetTester tester) => tester.widget<EditableText>(gramsField()).controller.text;
+
+    Future<ProviderContainer> openGrams(WidgetTester tester, {Size size = designScreen, double textScale = 1}) async {
+      final c = await pumpForma(
+        tester,
+        route: AppRoutes.nutritionAdd,
+        size: size,
+        textScale: textScale,
+        savedPlan: designSavedPlan(),
+        nutrition: designNutrition(),
+      );
+      await tapVisible(tester, find.byKey(const ValueKey('food-egg-boiled')));
+      expect(gramsField(), findsNothing, reason: 'la bucăți rămân doar − și +');
+      await tapVisible(tester, find.text(ro.nutritionUnitGram));
+      return c;
+    }
+
+    testWidgets('tastatură numerică; caloriile urmează cifra; se adaugă exact cât s-a scris', (tester) async {
+      final c = await openGrams(tester);
+      final field = tester.widget<EditableText>(gramsField());
+      expect(field.keyboardType, TextInputType.number);
+      await tester.enterText(gramsField(), '247');
+      await tester.pumpAndSettle();
+      expect(plain('383'), findsOneWidget);
+      await tester.tap(find.text(ro.nutritionAddTo(ro.nutritionMealBreakfast)).last);
+      await tester.pumpAndSettle();
+      final entry = c.read(nutritionJournalProvider).dayOf(today).entries.single;
+      expect((entry.unit, entry.amount, entry.grams, entry.kcal), (FoodUnit.gram, 247, 247, 383));
+    });
+
+    testWidgets('− și + rămân pentru pași mici și scriu în câmp', (tester) async {
+      await openGrams(tester);
+      await tester.enterText(gramsField(), '247');
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel(ro.nutritionMore));
+      await tester.pumpAndSettle();
+      expect(shown(tester), '250');
+      await tester.tap(find.bySemanticsLabel(ro.nutritionLess));
+      await tester.pumpAndSettle();
+      expect(shown(tester), '240');
+    });
+
+    testWidgets('gol, 0 sau peste 2000: eroarea lângă câmp și nimic adăugat', (tester) async {
+      final c = await openGrams(tester);
+      final add = find.text(ro.nutritionAddTo(ro.nutritionMealBreakfast)).last;
+      await tester.enterText(gramsField(), '');
+      await tester.pumpAndSettle();
+      expect(find.text(ro.nutritionGramsError), findsNothing, reason: 'încă scrie');
+      await tester.tap(add);
+      await tester.pumpAndSettle();
+      expect(find.text(ro.nutritionGramsError), findsOneWidget);
+      for (final bad in ['0', '2001']) {
+        await tester.enterText(gramsField(), bad);
+        await tester.pumpAndSettle();
+        expect(find.text(ro.nutritionGramsError), findsOneWidget, reason: bad);
+        await tester.tap(add);
+        await tester.pumpAndSettle();
+      }
+      expect(c.read(nutritionJournalProvider).isEmpty, isTrue);
+      await tester.enterText(gramsField(), '12a');
+      await tester.pumpAndSettle();
+      expect(shown(tester), '12', reason: 'doar cifre');
+      expect(find.text(ro.nutritionGramsError), findsNothing);
+    });
+
+    testWidgets('un aliment din jurnal: câmpul pornește de la gramele lui', (tester) async {
+      final c = await open(tester, AppRoutes.nutritionJournal, settings: designNutrition(), journal: designJournal());
+      await tapVisible(tester, find.byKey(const ValueKey('journal-avocado-breakfast')));
+      expect(shown(tester), '70');
+      await tester.enterText(gramsField(), '85');
+      await tapVisible(tester, find.text(ro.nutritionSaveEntry));
+      final entry = c.read(nutritionJournalProvider).dayOf(today).entries.firstWhere((e) => e.foodId == 'avocado');
+      expect((entry.grams, entry.kcal), (85, 136));
+    });
+
+    for (final (name, size, scale) in [('390', designScreen, 1.3), ('320', smallScreen, 1.3)]) {
+      testWidgets('cu tastatura deschisă, pe $name și text mărit: câmpul și butonul se văd', (tester) async {
+        await openGrams(tester, size: size, textScale: scale);
+        const keyboard = 260.0;
+        tester.view.viewInsets = FakeViewPadding(bottom: keyboard * tester.view.devicePixelRatio);
+        addTearDown(tester.view.resetViewInsets);
+        await tester.tap(gramsField());
+        await tester.pumpAndSettle();
+        final free = size.height - keyboard;
+        expect(tester.getRect(find.byType(PrimaryButton).last).bottom, lessThanOrEqualTo(free));
+        final field = tester.getRect(gramsField());
+        expect(field.bottom, lessThanOrEqualTo(tester.getRect(find.byType(PrimaryButton).last).top));
+        expect(field.top, greaterThan(0));
+      });
+    }
   });
 
   testWidgets('căutarea fără rezultat o spune', (tester) async {

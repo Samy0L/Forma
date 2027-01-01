@@ -2537,8 +2537,8 @@ Pornită din `main` (v0.15.0), după `design/DESIGN-nutritie.md`. Fără unire �
 
 - **Două surse USDA:** SR Legacy pentru alimentele simple, FNDDS pentru mâncărurile gătite. Lista aleasă are 281 de alimente, în `tool/foods/foods.txt`.
 - **Setul e construit** (`assets/data/foods.json`, 48 KB). La prima rulare pe fișierele USDA, scriptul a refuzat 59 de intrări, corectate numai după ele:
-  - 41 erau doar gramaje sau semnul „~”, puse acum exact ca în USDA (ex. porumbul 103 g, măslina neagră 4,4 g, crenvurștul 49 g);
-  - 17 aveau altă descriere în USDA. Unde descrierea nu e același lucru, s-a schimbat și numele din aplicație: supele nu mai sunt „de casă”, salata de cartofi e „cu ou și maioneză”, wrap-ul e cel „cu pui la grătar; fast-food”;
+  - 40 erau doar gramaje sau semnul „~”, puse acum exact ca în USDA (ex. porumbul 103 g, măslina neagră 4,4 g, crenvurștul 49 g);
+  - 18 aveau altă descriere în USDA. Unde descrierea nu e același lucru, s-a schimbat și numele din aplicație: supele nu mai sunt „de casă”, salata de cartofi e „cu ou și maioneză”, wrap-ul e cel „cu pui la grătar; fast-food”;
   - **Carbonara** nu există în USDA; în loc e „Paste cu sos de smântână”, sub numele ei adevărat;
   - **Musli** nu există în aceste fișiere, deci a ieșit din listă;
   - **Cacaua** era refuzată pe nedrept: USDA dă 228 kcal, cu factori de calorii proprii ei. Scriptul citește acum factorii din fișier și acceptă valoarea doar dacă se potrivește cu ei.

@@ -4900,6 +4900,9 @@
     }
   },
   "nutritionWeighed": "cântărit",
+  "nutritionAmountField": "Cantitatea",
+  "nutritionUnitG": "g",
+  "nutritionGramsError": "Între 1 și 2000 g.",
   "nutritionProteinLower": "proteine",
   "nutritionFatLower": "grăsimi",
   "nutritionCarbsLower": "carbohidrați",
@@ -4918,5 +4921,16 @@
   },
   "nutritionSwitchTitle": "Nutriția pornită",
   "nutritionSwitchSubtitle": "Oprită, cardul de pe Azi și jurnalul dispar. Datele rămân pentru când o repornești.",
-  "nutritionSettingsData": "Datele și ținta"
+  "nutritionSettingsData": "Datele și ținta",
+  "nutritionDelete": "Șterge datele de nutriție",
+  "nutritionDeleteTitle": "Ștergi datele de nutriție?",
+  "nutritionDeleteBody": "Se șterg jurnalul alimentar, ținta și datele din care e calculată: greutatea, înălțimea, vârsta, sexul și cât te miști. Nu se mai pot recupera.",
+  "nutritionDeleteAccountNote": "Se șterg de pe telefon și din cont. Dispar și de pe celelalte telefoane cu același cont, la următoarea sincronizare.",
+  "nutritionDeletePhoneOnlyNote": "Acum se șterg doar de pe acest telefon. Copia din contul cu care au fost sincronizate rămâne: intră în acel cont ca s-o ștergi și pe ea.",
+  "nutritionDeleteKeptNote": "Planul, antrenamentele și pozele rămân.",
+  "nutritionDeleteConfirm": "Șterge",
+  "nutritionDeleteBusy": "Se șterg…",
+  "nutritionDeleteCancel": "Păstrează datele",
+  "nutritionDeleteAccountFailed": "Nu am putut șterge datele din cont, așa că nu am șters nimic. Verifică internetul și încearcă din nou.",
+  "nutritionDeletePhoneFailed": "Datele nu s-au șters toate de pe telefon. Încearcă din nou."
 }

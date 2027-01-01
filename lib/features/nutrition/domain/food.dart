@@ -89,6 +89,12 @@ class Food {
   /// Cea mai mare cantitate dintr-o singură intrare.
   static const double maxGrams = 2000;
 
+  /// Gramele scrise de mână: un număr întreg între 1 și [maxGrams]; `null` dacă nu e.
+  static double? parseGrams(String text) {
+    final grams = int.tryParse(text.trim());
+    return grams == null || grams < 1 || grams > maxGrams ? null : grams.toDouble();
+  }
+
   /// Nu se schimbă niciodată: jurnalul ține minte alimentul după id.
   final String id;
   final FoodText name;
@@ -120,7 +126,12 @@ class Food {
   double initialAmount(FoodUnit unit) => unit == FoodUnit.gram ? 100 : 1;
 
   /// Cantitatea următoare la + (sau −, cu [up] fals); `null` la margine: un pas sau [maxGrams].
+  /// Gramele scrise de mână trec pe zecea următoare: 247 → 250 sau 240.
   double? stepFrom(FoodUnit unit, double amount, {required bool up}) {
+    if (unit == FoodUnit.gram) {
+      final next = (up ? (amount / unit.step).floor() + 1 : (amount / unit.step).ceil() - 1) * unit.step;
+      return next < unit.step || next > maxGrams ? null : next;
+    }
     final next = up ? amount + unit.step : amount - unit.step;
     if (next < unit.step - 1e-9 || gramsOf(unit, next) > maxGrams) return null;
     return next;

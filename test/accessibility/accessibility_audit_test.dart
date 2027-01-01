@@ -283,6 +283,14 @@ void main() {
       await screens['Adaugă aliment']!(t, size, locale, 1);
       await tapVisible(t, find.byKey(const ValueKey('food-egg-boiled')));
     },
+    'Aliment nou, gramele cu eroare': (t, size, locale) async {
+      await screens['Adaugă aliment']!(t, size, locale, 1);
+      await tapVisible(t, find.byKey(const ValueKey('food-egg-boiled')));
+      await tapVisible(t, find.text(lookupAppLocalizations(locale).nutritionUnitGram));
+      await t.enterText(find.byType(EditableText).last, '0');
+      await t.pumpAndSettle();
+      expect(find.text(lookupAppLocalizations(locale).nutritionGramsError), findsOneWidget);
+    },
     'Aliment din jurnal': (t, size, locale) async {
       await screens['Jurnalul zilei']!(t, size, locale, 1);
       await tapVisible(t, find.byKey(const ValueKey('journal-egg-boiled-breakfast')));

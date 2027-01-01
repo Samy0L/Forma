@@ -12843,6 +12843,24 @@ abstract class AppLocalizations {
   /// **'cântărit'**
   String get nutritionWeighed;
 
+  /// No description provided for @nutritionAmountField.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cantitatea'**
+  String get nutritionAmountField;
+
+  /// No description provided for @nutritionUnitG.
+  ///
+  /// In ro, this message translates to:
+  /// **'g'**
+  String get nutritionUnitG;
+
+  /// No description provided for @nutritionGramsError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Între 1 și 2000 g.'**
+  String get nutritionGramsError;
+
   /// No description provided for @nutritionProteinLower.
   ///
   /// In ro, this message translates to:
@@ -12914,6 +12932,72 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Datele și ținta'**
   String get nutritionSettingsData;
+
+  /// No description provided for @nutritionDelete.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge datele de nutriție'**
+  String get nutritionDelete;
+
+  /// No description provided for @nutritionDeleteTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ștergi datele de nutriție?'**
+  String get nutritionDeleteTitle;
+
+  /// No description provided for @nutritionDeleteBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se șterg jurnalul alimentar, ținta și datele din care e calculată: greutatea, înălțimea, vârsta, sexul și cât te miști. Nu se mai pot recupera.'**
+  String get nutritionDeleteBody;
+
+  /// No description provided for @nutritionDeleteAccountNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se șterg de pe telefon și din cont. Dispar și de pe celelalte telefoane cu același cont, la următoarea sincronizare.'**
+  String get nutritionDeleteAccountNote;
+
+  /// No description provided for @nutritionDeletePhoneOnlyNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acum se șterg doar de pe acest telefon. Copia din contul cu care au fost sincronizate rămâne: intră în acel cont ca s-o ștergi și pe ea.'**
+  String get nutritionDeletePhoneOnlyNote;
+
+  /// No description provided for @nutritionDeleteKeptNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, antrenamentele și pozele rămân.'**
+  String get nutritionDeleteKeptNote;
+
+  /// No description provided for @nutritionDeleteConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge'**
+  String get nutritionDeleteConfirm;
+
+  /// No description provided for @nutritionDeleteBusy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se șterg…'**
+  String get nutritionDeleteBusy;
+
+  /// No description provided for @nutritionDeleteCancel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrează datele'**
+  String get nutritionDeleteCancel;
+
+  /// No description provided for @nutritionDeleteAccountFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut șterge datele din cont, așa că nu am șters nimic. Verifică internetul și încearcă din nou.'**
+  String get nutritionDeleteAccountFailed;
+
+  /// No description provided for @nutritionDeletePhoneFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele nu s-au șters toate de pe telefon. Încearcă din nou.'**
+  String get nutritionDeletePhoneFailed;
 }
 
 class _AppLocalizationsDelegate

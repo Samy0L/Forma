@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -65,7 +66,13 @@ class FoodSheet extends ConsumerStatefulWidget {
 class _FoodSheetState extends ConsumerState<FoodSheet> {
   late Meal _meal = widget.meal;
   late FoodUnit _unit;
+
+  /// 0 cât timp în câmpul de grame nu e un număr bun.
   late double _amount;
+
+  final TextEditingController _grams = TextEditingController();
+  final FocusNode _gramsFocus = FocusNode();
+  bool _gramsError = false;
 
   @override
   void initState() {
@@ -81,6 +88,34 @@ class _FoodSheetState extends ConsumerState<FoodSheet> {
       _unit = food!.units.first;
       _amount = food.initialAmount(_unit);
     }
+    _showGrams();
+  }
+
+  @override
+  void dispose() {
+    _grams.dispose();
+    _gramsFocus.dispose();
+    super.dispose();
+  }
+
+  /// Scrie în câmp gramele alese altfel decât de mână.
+  void _showGrams() {
+    _gramsError = false;
+    if (_unit != FoodUnit.gram) return;
+    final text = '${_amount.round()}';
+    _grams.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+  }
+
+  /// Caloriile se schimbă la fiecare cifră. Câmpul golit nu e încă o greșeală; abia la „Adaugă”.
+  void _typeGrams(String text) {
+    final grams = Food.parseGrams(text);
+    setState(() {
+      _amount = grams ?? 0;
+      _gramsError = grams == null && text.isNotEmpty;
+    });
   }
 
   /// Altă unitate pornește de la o bucată / o lingură; gramele, de la cât era ales, la 10 g.
@@ -94,15 +129,25 @@ class _FoodSheetState extends ConsumerState<FoodSheet> {
                 .toDouble()
           : food.initialAmount(unit);
       _unit = unit;
+      _showGrams();
     });
   }
 
   void _step(Food food, {required bool up}) {
     final next = food.stepFrom(_unit, _amount, up: up);
-    if (next != null) setState(() => _amount = next);
+    if (next == null) return;
+    setState(() {
+      _amount = next;
+      _showGrams();
+    });
   }
 
   void _save() {
+    if (_amount <= 0) {
+      setState(() => _gramsError = true);
+      _gramsFocus.requestFocus();
+      return;
+    }
     final journal = ref.read(nutritionJournalProvider.notifier);
     final entry = widget.entry;
     final food = widget.food;
@@ -128,7 +173,7 @@ class _FoodSheetState extends ConsumerState<FoodSheet> {
     final title = food?.title(l10n) ?? l10n.nutritionUnknownFood;
     final detail = food?.detail?.of(l10n.localeName);
 
-    return AppBottomSheet(
+    final sheet = AppBottomSheet(
       title: title,
       color: p.surface,
       header: Wrap(
@@ -184,8 +229,23 @@ class _FoodSheetState extends ConsumerState<FoodSheet> {
                 ),
                 const SizedBox(height: AppSpacing.s12),
                 _AmountRow(
-                  amount: amountLabel(l10n, _unit, _amount),
-                  detail: _gramsLine(l10n, food),
+                  amount: _unit == FoodUnit.gram
+                      ? AppTextField(
+                          label: l10n.nutritionAmountField,
+                          labelVisible: false,
+                          unit: l10n.nutritionUnitG,
+                          controller: _grams,
+                          focusNode: _gramsFocus,
+                          keyboardType: TextInputType.number,
+                          textInputAction: TextInputAction.done,
+                          maxLength: 4,
+                          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                          hint: l10n.nutritionWeighed,
+                          error: _gramsError ? l10n.nutritionGramsError : null,
+                          onChanged: _typeGrams,
+                        )
+                      : _AmountText(amount: amountLabel(l10n, _unit, _amount), detail: _gramsLine(l10n, food)),
+                  top: _unit == FoodUnit.gram,
                   onLess: food.stepFrom(_unit, _amount, up: false) == null ? null : () => _step(food, up: false),
                   onMore: food.stepFrom(_unit, _amount, up: true) == null ? null : () => _step(food, up: true),
                 ),
@@ -217,11 +277,15 @@ class _FoodSheetState extends ConsumerState<FoodSheet> {
         ),
       ),
     );
+    // Deasupra tastaturii, cu butonul de adăugare la vedere.
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: sheet,
+    );
   }
 
-  /// „≈ 100 g, fără coajă și sâmbure” sau „cântărit”.
+  /// „≈ 100 g, fără coajă și sâmbure”.
   String _gramsLine(AppLocalizations l10n, Food food) {
-    if (_unit == FoodUnit.gram) return l10n.nutritionWeighed;
     final grams = grouped(food.gramsOf(_unit, _amount).round());
     final note = food.portion(_unit)?.note?.of(l10n.localeName);
     return note == null ? l10n.nutritionApprox(grams) : l10n.nutritionApproxNote(grams, note);
@@ -261,12 +325,42 @@ class _UnitPill extends StatelessWidget {
   }
 }
 
-/// „− ½ bucată +”: butoane de 52, cantitatea la 32 și gramele dedesubt.
-class _AmountRow extends StatelessWidget {
-  const _AmountRow({required this.amount, required this.detail, required this.onLess, required this.onMore});
+/// „½ bucată”, la 32, și gramele dedesubt.
+class _AmountText extends StatelessWidget {
+  const _AmountText({required this.amount, required this.detail});
 
   final String amount;
   final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Column(
+        children: [
+          Text(amount, textAlign: TextAlign.center, style: AppTypography.numberNutrition(32).withColor(p.text)),
+          const SizedBox(height: AppSpacing.s2),
+          Text(
+            detail,
+            textAlign: TextAlign.center,
+            style: AppTypography.interNormal(size: 13).withColor(p.text2),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// „− ½ bucată +”: butoane de 52 și cantitatea între ele ([_AmountText] sau câmpul de grame).
+class _AmountRow extends StatelessWidget {
+  const _AmountRow({required this.amount, required this.top, required this.onLess, required this.onMore});
+
+  final Widget amount;
+
+  /// Butoanele în dreptul câmpului (tot 52), nu la mijloc: sub el e nota sau eroarea.
+  final bool top;
   final VoidCallback? onLess;
   final VoidCallback? onMore;
 
@@ -298,26 +392,11 @@ class _AmountRow extends StatelessWidget {
       ),
     );
     return Row(
+      crossAxisAlignment: top ? CrossAxisAlignment.start : CrossAxisAlignment.center,
       children: [
         button(null, l10n.nutritionLess, onLess),
         const SizedBox(width: AppSpacing.s12),
-        Expanded(
-          child: Semantics(
-            container: true,
-            liveRegion: true,
-            child: Column(
-              children: [
-                Text(amount, textAlign: TextAlign.center, style: AppTypography.numberNutrition(32).withColor(p.text)),
-                const SizedBox(height: AppSpacing.s2),
-                Text(
-                  detail,
-                  textAlign: TextAlign.center,
-                  style: AppTypography.interNormal(size: 13).withColor(p.text2),
-                ),
-              ],
-            ),
-          ),
-        ),
+        Expanded(child: amount),
         const SizedBox(width: AppSpacing.s12),
         button(AppIcons.plus, l10n.nutritionMore, onMore),
       ],

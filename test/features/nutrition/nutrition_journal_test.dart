@@ -20,6 +20,12 @@ void main() {
       expect(avocado.stepFrom(FoodUnit.piece, 1, up: false), 0.5);
       expect(avocado.stepFrom(FoodUnit.piece, 0.5, up: false), isNull);
       expect(avocado.stepFrom(FoodUnit.gram, 100, up: true), 110);
+      // Gramele scrise de mână trec pe zecea vecină.
+      expect(avocado.stepFrom(FoodUnit.gram, 247, up: true), 250);
+      expect(avocado.stepFrom(FoodUnit.gram, 247, up: false), 240);
+      expect(avocado.stepFrom(FoodUnit.gram, 15, up: false), 10);
+      expect(avocado.stepFrom(FoodUnit.gram, 5, up: false), isNull);
+      expect(avocado.stepFrom(FoodUnit.gram, 1995, up: true), 2000);
       expect(avocado.stepFrom(FoodUnit.gram, 20, up: false), 10);
       expect(avocado.stepFrom(FoodUnit.gram, 10, up: false), isNull);
     });
