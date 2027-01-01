@@ -122,8 +122,16 @@ class NutritionJournalController extends Notifier<NutritionJournal> {
     await _set(state.withDay(today.withTarget(_targetFor(today.date))));
   }
 
-  /// Zilele unite cu cele din cont.
-  Future<void> restore(NutritionJournal journal) => _set(journal);
+  /// Unește zilele aduse din cont cu cele de pe telefon ([NutritionDay.merge]).
+  Future<void> mergeDays(List<NutritionDay> days) async {
+    if (days.isEmpty) return;
+    var journal = state;
+    for (final day in days) {
+      final here = journal.days[day.date];
+      journal = journal.withDay(here == null ? day : NutritionDay.merge(here, day));
+    }
+    await _set(journal);
+  }
 
   /// Ținta de ținut minte în ziua [date]: cea de acum pentru azi; o zi trecută și-o păstrează pe a ei.
   DayTarget? _targetFor(DateTime date) {

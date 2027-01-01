@@ -12,6 +12,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../account/data/account_repository.dart';
 import '../../account/presentation/account_widgets.dart';
+import '../../nutrition/presentation/nutrition_controller.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../plan/presentation/schedule_controller.dart';
 import '../../sync/data/health_sync_repository.dart';
@@ -62,6 +63,8 @@ class _ExportDataScreenState extends ConsumerState<ExportDataScreen> {
         plan: ref.read(savedPlanProvider),
         schedule: ref.read(scheduleChangesProvider),
         workouts: ref.read(workoutHistoryProvider).workouts,
+        nutrition: ref.read(nutritionSettingsProvider),
+        nutritionJournal: ref.read(nutritionJournalProvider),
         codecs: const AppHealthCodecs(),
       ),
     );

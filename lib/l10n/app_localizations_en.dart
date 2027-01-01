@@ -4761,7 +4761,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentsHealthBody =>
-      'Injuries, weights and workout history, so we can sync your plan. Without consent, they stay only on this phone and the app works the same.';
+      'Injuries, weights, workout history and nutrition data, so we can sync your plan. Without consent, they stay only on this phone and the app works the same.';
 
   @override
   String get consentsHealthPhotos => 'Progress photos never reach the server.';
@@ -4849,7 +4849,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentsHealthShort =>
-      'Injuries, weights and workout history, so we can sync your plan. Progress photos never reach the server.';
+      'Injuries, weights, workout history and nutrition data, so we can sync your plan. Progress photos never reach the server.';
 
   @override
   String get analyticsRenewalLead =>
@@ -5866,14 +5866,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localDataSignOutBody =>
-      'Your plan, schedule, workouts and progress photos. If you keep them, they\'ll be here when you sign in again.';
+      'Your plan, schedule, workouts, nutrition data and progress photos. If you keep them, they\'ll be here when you sign in again.';
 
   @override
   String get localDataSwitchTitle => 'Delete the data on this phone?';
 
   @override
   String get localDataSwitchBody =>
-      'The old account\'s plan, schedule, workouts and progress photos are deleted from this phone. Then we bring in the new account\'s data.';
+      'The old account\'s plan, schedule, workouts, nutrition data and progress photos are deleted from this phone. Then we bring in the new account\'s data.';
 
   @override
   String get localDataWorkouts => 'Workouts';
@@ -6022,7 +6022,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountDeletedHealth =>
-      'The plan, schedule and workout history in your account';
+      'The plan, schedule, workout history and nutrition data in your account';
 
   @override
   String get deleteAccountDeletedMessages => 'Your Community messages';
@@ -6046,7 +6046,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountWipeBody =>
-      'The plan, schedule, workouts and progress photos.';
+      'The plan, schedule, workouts, nutrition data and progress photos.';
 
   @override
   String get deleteAccountKeepNote =>
@@ -6128,13 +6128,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportAccountHealth =>
-      'The synced plan, schedule and workouts, if you allowed health data';
+      'The synced plan, schedule, workouts and nutrition data, if you allowed health data';
 
   @override
   String get exportPhoneLabel => 'From this phone';
 
   @override
-  String get exportPhoneData => 'The plan, schedule and workout history';
+  String get exportPhoneData =>
+      'The plan, schedule, workout history and nutrition data';
 
   @override
   String get exportPhotosNote =>

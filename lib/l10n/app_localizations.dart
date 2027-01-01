@@ -7892,7 +7892,7 @@ abstract class AppLocalizations {
   /// No description provided for @consentsHealthBody.
   ///
   /// In ro, this message translates to:
-  /// **'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.'**
+  /// **'Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.'**
   String get consentsHealthBody;
 
   /// No description provided for @consentsHealthPhotos.
@@ -8042,7 +8042,7 @@ abstract class AppLocalizations {
   /// No description provided for @consentsHealthShort.
   ///
   /// In ro, this message translates to:
-  /// **'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.'**
+  /// **'Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.'**
   String get consentsHealthShort;
 
   /// No description provided for @analyticsRenewalLead.
@@ -9710,7 +9710,7 @@ abstract class AppLocalizations {
   /// No description provided for @localDataSignOutBody.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.'**
+  /// **'Planul, programul, antrenamentele, datele de nutriție și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.'**
   String get localDataSignOutBody;
 
   /// No description provided for @localDataSwitchTitle.
@@ -9722,7 +9722,7 @@ abstract class AppLocalizations {
   /// No description provided for @localDataSwitchBody.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.'**
+  /// **'Planul, programul, antrenamentele, datele de nutriție și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.'**
   String get localDataSwitchBody;
 
   /// No description provided for @localDataWorkouts.
@@ -9974,7 +9974,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountDeletedHealth.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul și istoricul antrenamentelor din cont'**
+  /// **'Planul, programul, istoricul antrenamentelor și datele de nutriție din cont'**
   String get deleteAccountDeletedHealth;
 
   /// No description provided for @deleteAccountDeletedMessages.
@@ -10016,7 +10016,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountWipeBody.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul, antrenamentele și pozele de progres.'**
+  /// **'Planul, programul, antrenamentele, datele de nutriție și pozele de progres.'**
   String get deleteAccountWipeBody;
 
   /// No description provided for @deleteAccountKeepNote.
@@ -10160,7 +10160,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportAccountHealth.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate'**
+  /// **'Planul, programul, antrenamentele și datele de nutriție sincronizate, dacă ai dat acordul pentru datele de sănătate'**
   String get exportAccountHealth;
 
   /// No description provided for @exportPhoneLabel.
@@ -10172,7 +10172,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportPhoneData.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul și istoricul antrenamentelor'**
+  /// **'Planul, programul, istoricul antrenamentelor și datele de nutriție'**
   String get exportPhoneData;
 
   /// No description provided for @exportPhotosNote.

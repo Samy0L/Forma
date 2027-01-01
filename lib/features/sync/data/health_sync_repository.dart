@@ -10,6 +10,7 @@ import '../../plan/domain/week_schedule.dart';
 import '../../workout/data/workout_history_codec.dart';
 import '../../workout/domain/workout_log.dart';
 import '../domain/health_sync.dart';
+import '../domain/nutrition_sync.dart';
 
 /// Un antrenament din cont, cu conținutul lui.
 class RemoteWorkout {
@@ -20,19 +21,30 @@ class RemoteWorkout {
   final JsonObject payload;
 }
 
-/// Copia din cont a datelor de antrenament (tabelele `health_documents` și `workouts`).
+/// Copia din cont a datelor de antrenament și de nutriție (tabelele `health_documents`, `workouts` și
+/// `nutrition_days`).
 /// Serverul primește și dă date doar cât consimțământul pentru sănătate e în vigoare.
 abstract interface class HealthSyncRepository {
   Future<RemoteSnapshot> fetch();
   Future<List<RemoteWorkout>> fetchWorkouts(List<String> ids);
   Future<void> putDocument(String kind, int schemaVersion, JsonObject payload);
   Future<void> putWorkouts(int schemaVersion, List<WorkoutUpload> workouts);
+
+  /// `null` dacă serverul nu știe încă de nutriție (migrarea nu e aplicată): restul merge mai departe.
+  Future<RemoteNutrition?> fetchNutrition();
+
+  /// Ziua (`2026-12-18`) → conținutul ei.
+  Future<Map<String, RemoteDocument>> fetchNutritionDays(List<String> days);
+  Future<void> putNutritionDays(int schemaVersion, List<NutritionDayUpload> days);
 }
 
 /// Documentele din `health_documents`.
 abstract final class HealthDocumentKind {
   static const String plan = 'plan';
   static const String schedule = 'schedule';
+
+  /// Datele, scopul și comutatorul nutriției; jurnalul e în `nutrition_days`.
+  static const String nutrition = 'nutrition';
 }
 
 class SupabaseHealthSyncRepository implements HealthSyncRepository {
@@ -118,6 +130,80 @@ class SupabaseHealthSyncRepository implements HealthSyncRepository {
             'started_at': w.log.startedAt.toUtc().toIso8601String(),
           },
       ], onConflict: 'user_id,id');
+    }
+  }
+
+  /// Câte rânduri se cer odată din jurnal (o zi = un rând).
+  static const int _page = 1000;
+
+  @override
+  Future<RemoteNutrition?> fetchNutrition() async {
+    final hashes = <String, String>{};
+    try {
+      while (true) {
+        final rows = await _client
+            .from('nutrition_days')
+            .select('day, payload_hash')
+            .order('day')
+            .range(hashes.length, hashes.length + _page - 1);
+        // Serverul poate da mai puține rânduri decât s-au cerut (limita lui): gata e doar la o pagină goală.
+        if (rows.isEmpty) break;
+        for (final row in rows) {
+          hashes[row['day'] as String] = row['payload_hash'] as String;
+        }
+      }
+    } on PostgrestException catch (error) {
+      // Tabela lipsește: un server rămas la o versiune mai veche.
+      if (error.code == 'PGRST205' || error.code == '42P01') return null;
+      rethrow;
+    }
+    final document = await _client
+        .from('health_documents')
+        .select('schema_version, payload')
+        .eq('kind', HealthDocumentKind.nutrition)
+        .maybeSingle();
+    return RemoteNutrition(
+      settings: document == null
+          ? null
+          : RemoteDocument(
+              schemaVersion: document['schema_version'] as int,
+              payload: Map<String, Object?>.from(document['payload'] as Map),
+            ),
+      dayHashes: hashes,
+    );
+  }
+
+  @override
+  Future<Map<String, RemoteDocument>> fetchNutritionDays(List<String> days) async {
+    final result = <String, RemoteDocument>{};
+    for (var i = 0; i < days.length; i += _batch) {
+      final chunk = days.sublist(i, i + _batch > days.length ? days.length : i + _batch);
+      final rows = await _client.from('nutrition_days').select('day, schema_version, payload').inFilter('day', chunk);
+      for (final row in rows) {
+        result[row['day'] as String] = RemoteDocument(
+          schemaVersion: row['schema_version'] as int,
+          payload: Map<String, Object?>.from(row['payload'] as Map),
+        );
+      }
+    }
+    return result;
+  }
+
+  @override
+  Future<void> putNutritionDays(int schemaVersion, List<NutritionDayUpload> days) async {
+    final userId = _userId;
+    for (var i = 0; i < days.length; i += _batch) {
+      final chunk = days.sublist(i, i + _batch > days.length ? days.length : i + _batch);
+      await _client.from('nutrition_days').upsert([
+        for (final d in chunk)
+          {
+            'user_id': userId,
+            'day': d.day,
+            'schema_version': schemaVersion,
+            'payload': d.payload,
+            'payload_hash': d.hash,
+          },
+      ], onConflict: 'user_id,day');
     }
   }
 }

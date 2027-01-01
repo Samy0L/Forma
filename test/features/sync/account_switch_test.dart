@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:forma/app/router.dart';
 import 'package:forma/core/widgets/widgets.dart';
 import 'package:forma/features/account/domain/account_models.dart';
+import 'package:forma/features/nutrition/data/nutrition_repository.dart';
+import 'package:forma/features/nutrition/presentation/nutrition_controller.dart';
 import 'package:forma/features/onboarding/domain/onboarding_answers.dart' show PhotoAngle;
 import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/photos/presentation/photo_providers.dart';
@@ -24,6 +26,7 @@ import 'package:forma/features/workout/presentation/workout_history_controller.d
 import '../../support/app_harness.dart';
 import '../../support/fake_account_repository.dart';
 import '../../support/fake_health_sync_repository.dart';
+import '../../support/nutrition_fixtures.dart';
 import '../../support/plan_fixtures.dart';
 import '../../support/touch_targets.dart';
 import '../../support/workout_fixtures.dart';
@@ -82,6 +85,8 @@ void main() {
       tester,
       savedPlan: withData ? designSavedPlan() : null,
       history: withData ? history : null,
+      nutrition: withData ? designNutrition() : null,
+      nutritionJournal: withData ? designJournal() : null,
       photoRepository: photos,
       route: route,
       accountRepository: account,
@@ -181,6 +186,10 @@ void main() {
       expect(await container.read(healthSyncOwnerRepositoryProvider).load(), newUser.id);
       expect(container.read(accountBindingProvider), AccountBinding.ok);
       expect(remote.workouts.keys, ['n1'], reason: 'antrenamentele vechi nu ajung în contul nou');
+      expect(container.read(nutritionSettingsProvider), isNull);
+      expect(container.read(nutritionJournalProvider).isEmpty, isTrue);
+      expect(remote.nutritionDays, isEmpty, reason: 'nici nutriția');
+      expect(remote.documents.keys, isNot(contains(HealthDocumentKind.nutrition)));
       expect(currentPath(container), AppRoutes.today);
     });
 
@@ -256,6 +265,11 @@ void main() {
       await tapVisible(tester, find.text('Șterge de pe telefon'));
 
       expect(remote.workouts.keys, unorderedEquals(['w1', 'w2']));
+      expect(remote.nutritionDays, hasLength(1));
+      expect(container.read(nutritionSettingsProvider), isNull);
+      expect(container.read(nutritionJournalProvider).isEmpty, isTrue);
+      expect(await container.read(nutritionRepositoryProvider).loadSettings(), isNull);
+      expect(await container.read(nutritionRepositoryProvider).loadJournal(), isNull);
       expect(account.calls, contains('signOut'));
       expect(container.read(savedPlanProvider), isNull);
       expect(container.read(workoutHistoryProvider).workouts, isEmpty);
@@ -304,5 +318,6 @@ void main() {
     expect(const LocalDataSummary(hasPlan: false, workouts: 1, photos: 0).isEmpty, isFalse);
     expect(const LocalDataSummary(hasPlan: false, workouts: 0, photos: 3).isEmpty, isFalse);
     expect(const LocalDataSummary(hasPlan: false, workouts: 0, photos: null).isEmpty, isFalse);
+    expect(const LocalDataSummary(hasPlan: false, workouts: 0, photos: 0, hasNutrition: true).isEmpty, isFalse);
   });
 }

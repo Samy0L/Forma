@@ -92,7 +92,7 @@ void main() {
   test('comutatorul oprește ținta, dar păstrează datele și jurnalul', () async {
     final c = await start();
     await c.read(nutritionSettingsProvider.notifier).save(body: settings.body, goal: NutritionGoal.maintain);
-    await c.read(nutritionJournalProvider.notifier).restore(designJournal());
+    await c.read(nutritionJournalProvider.notifier).mergeDays(designJournal().days.values.toList());
     await c.read(nutritionSettingsProvider.notifier).setEnabled(false);
     expect(c.read(nutritionEnabledProvider), isFalse);
     expect(c.read(nutritionTargetProvider), isNull);
@@ -122,7 +122,7 @@ void main() {
   test('ștergerea scoate datele din memorie și de pe disc, și cu o scriere încă pornită', () async {
     final c = await start();
     await c.read(nutritionSettingsProvider.notifier).save(body: settings.body, goal: NutritionGoal.maintain);
-    final write = c.read(nutritionJournalProvider.notifier).restore(designJournal());
+    final write = c.read(nutritionJournalProvider.notifier).mergeDays(designJournal().days.values.toList());
     await c.read(clearNutritionProvider)();
     await write;
     expect(c.read(nutritionSettingsProvider), isNull);
@@ -158,7 +158,7 @@ void main() {
   test('editarea: altă cantitate recalculează caloriile, altă masă le păstrează', () async {
     final c = await start();
     final journal = c.read(nutritionJournalProvider.notifier);
-    await journal.restore(designJournal());
+    await journal.mergeDays(designJournal().days.values.toList());
     JournalEntry egg() => c.read(nutritionJournalProvider).dayOf(today).entries.first;
 
     now = DateTime(2026, 12, 18, 20);

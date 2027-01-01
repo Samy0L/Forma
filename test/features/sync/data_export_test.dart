@@ -1,11 +1,14 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forma/features/nutrition/data/nutrition_codecs.dart';
+import 'package:forma/features/nutrition/domain/nutrition_journal.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/plan/domain/week_schedule.dart';
 import 'package:forma/features/sync/data/health_sync_repository.dart';
 import 'package:forma/features/sync/domain/data_export.dart';
 
+import '../../support/nutrition_fixtures.dart';
 import '../../support/plan_fixtures.dart';
 import '../../support/workout_fixtures.dart';
 
@@ -37,6 +40,8 @@ void main() {
       plan: plan,
       schedule: ScheduleChanges.none,
       workouts: workouts,
+      nutrition: designNutrition(),
+      nutritionJournal: designJournal(),
       codecs: codecs,
     );
 
@@ -53,6 +58,16 @@ void main() {
     final exported = phone['workouts']! as List<Object?>;
     expect(exported.map((w) => (w! as Map)['id']), ['w1', 'w2']);
     expect((exported.first! as Map)['data'], codecs.encodeWorkout(workouts.first));
+    expect(phone['nutrition'], {
+      'settings': {
+        'schema_version': NutritionSettingsCodec.schemaVersion,
+        'data': NutritionSettingsCodec.encode(designNutrition()),
+      },
+      'journal': {
+        'schema_version': NutritionJournalCodec.schemaVersion,
+        'data': NutritionJournalCodec.encode(designJournal()),
+      },
+    });
     expect(phone['progress_photos_included'], isFalse);
 
     // Fără plan pe telefon: `null`, nu o secțiune lipsă.
@@ -62,10 +77,13 @@ void main() {
       plan: null,
       schedule: ScheduleChanges.none,
       workouts: const [],
+      nutrition: null,
+      nutritionJournal: NutritionJournal.empty,
       codecs: codecs,
     );
     expect((empty['phone']! as Map).containsKey('plan'), isTrue);
     expect((empty['phone']! as Map)['plan'], isNull);
+    expect(((empty['phone']! as Map)['nutrition']! as Map)['settings'], isNull);
   });
 
   test('fișierul: JSON indentat, UTF-8, cu diacriticele ca litere', () {

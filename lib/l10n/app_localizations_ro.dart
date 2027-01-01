@@ -4795,7 +4795,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get consentsHealthBody =>
-      'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.';
+      'Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.';
 
   @override
   String get consentsHealthPhotos =>
@@ -4885,7 +4885,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get consentsHealthShort =>
-      'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.';
+      'Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.';
 
   @override
   String get analyticsRenewalLead =>
@@ -5908,14 +5908,14 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get localDataSignOutBody =>
-      'Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.';
+      'Planul, programul, antrenamentele, datele de nutriție și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.';
 
   @override
   String get localDataSwitchTitle => 'Ștergi datele de pe acest telefon?';
 
   @override
   String get localDataSwitchBody =>
-      'Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.';
+      'Planul, programul, antrenamentele, datele de nutriție și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.';
 
   @override
   String get localDataWorkouts => 'Antrenamente';
@@ -6065,7 +6065,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get deleteAccountDeletedHealth =>
-      'Planul, programul și istoricul antrenamentelor din cont';
+      'Planul, programul, istoricul antrenamentelor și datele de nutriție din cont';
 
   @override
   String get deleteAccountDeletedMessages => 'Mesajele tale din Comunitate';
@@ -6089,7 +6089,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get deleteAccountWipeBody =>
-      'Planul, programul, antrenamentele și pozele de progres.';
+      'Planul, programul, antrenamentele, datele de nutriție și pozele de progres.';
 
   @override
   String get deleteAccountKeepNote =>
@@ -6171,14 +6171,14 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get exportAccountHealth =>
-      'Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate';
+      'Planul, programul, antrenamentele și datele de nutriție sincronizate, dacă ai dat acordul pentru datele de sănătate';
 
   @override
   String get exportPhoneLabel => 'De pe acest telefon';
 
   @override
   String get exportPhoneData =>
-      'Planul, programul și istoricul antrenamentelor';
+      'Planul, programul, istoricul antrenamentelor și datele de nutriție';
 
   @override
   String get exportPhotosNote =>
