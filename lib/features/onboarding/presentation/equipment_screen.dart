@@ -7,6 +7,8 @@ import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/equipment.dart';
+import 'equipment_detail_sheet.dart';
+import 'equipment_image.dart';
 import 'onboarding_controller.dart';
 import 'onboarding_l10n.dart';
 
@@ -98,25 +100,38 @@ class _EquipmentRow extends ConsumerWidget {
 
   final EquipmentItem item;
 
+  /// Imaginea mare. „Am acest aparat” confirmă un aparat nesigur (la unul confirmat nu schimbă
+  /// nimic). „Nu e acesta” nu șterge nimic singur: deschide „Ce aparat e?”, cu variantele și
+  /// „Nu am acest aparat”.
+  Future<void> _openImage(BuildContext context, WidgetRef ref) async {
+    final mine = await showEquipmentDetailSheet(context, item.type);
+    if (mine == null || !context.mounted) return;
+    if (!mine) {
+      await showEquipmentSheet(context, item);
+    } else if (!item.isConfirmed) {
+      ref.read(onboardingProvider.notifier).confirmEquipment(item, item.type);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     void open() => showEquipmentSheet(context, item);
     if (!item.isConfirmed) {
-      return ListRow(
-        height: 68,
-        tone: ListRowTone.highlight,
-        leading: ListRowIcon(item.type.icon, highlighted: true),
+      return EquipmentListRow(
+        type: item.type,
+        highlighted: true,
         title: item.type.name(l10n),
         subtitle: unsureDetail(l10n, item.alternatives),
-        subtitleMaxLines: 2,
+        // La 320 px cere 3 rânduri, cu text mărit și mai multe; rândul crește, nu se taie varianta.
+        subtitleMaxLines: 5,
         trailing: CompactButton(label: l10n.actionConfirm, onPressed: open),
         onTap: open,
+        onImageTap: () => _openImage(context, ref),
       );
     }
-    return ListRow(
-      height: 60,
-      leading: ListRowIcon(item.type.icon),
+    return EquipmentListRow(
+      type: item.type,
       title: item.type.name(l10n),
       subtitle: item.type.detail(l10n),
       trailing: Semantics(
@@ -124,6 +139,7 @@ class _EquipmentRow extends ConsumerWidget {
         child: AppIcon(AppIcons.check, size: 20, strokeWidth: 2.4, color: context.palette.text),
       ),
       onTap: open,
+      onImageTap: () => _openImage(context, ref),
     );
   }
 }
@@ -199,6 +215,11 @@ class _EquipmentSheet extends ConsumerWidget {
 class _AddEquipmentSheet extends ConsumerWidget {
   const _AddEquipmentSheet();
 
+  void _add(BuildContext context, WidgetRef ref, EquipmentType type) {
+    ref.read(onboardingProvider.notifier).addEquipment(type);
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -222,15 +243,15 @@ class _AddEquipmentSheet extends ConsumerWidget {
                   child: ListCard(
                     children: [
                       for (final type in available)
-                        ListRow(
-                          height: 60,
-                          leading: ListRowIcon(type.icon),
+                        EquipmentListRow(
+                          type: type,
                           title: type.variantName(l10n),
                           subtitle: type.variantDetail(l10n),
                           trailing: AppIcon(AppIcons.plus, size: 18, color: context.palette.text),
-                          onTap: () {
-                            ref.read(onboardingProvider.notifier).addEquipment(type);
-                            Navigator.of(context).pop();
+                          onTap: () => _add(context, ref, type),
+                          onImageTap: () async {
+                            final mine = await showEquipmentDetailSheet(context, type);
+                            if (mine == true && context.mounted) _add(context, ref, type);
                           },
                         ),
                     ],

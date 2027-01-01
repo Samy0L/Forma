@@ -773,6 +773,12 @@ abstract class AppLocalizations {
   /// **'· bicicletă + mobilitate'**
   String get planWarmupDetail;
 
+  /// No description provided for @planWarmupTreadmillDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'· mers pe bandă + mobilitate'**
+  String get planWarmupTreadmillDetail;
+
   /// No description provided for @planCooldown.
   ///
   /// In ro, this message translates to:
@@ -1970,7 +1976,7 @@ abstract class AppLocalizations {
   /// No description provided for @equipmentSeatedRowDetail.
   ///
   /// In ro, this message translates to:
-  /// **'Șezând, cu sprijin la piept'**
+  /// **'Cu sprijin la piept'**
   String get equipmentSeatedRowDetail;
 
   /// No description provided for @equipmentCableDetail.
@@ -2062,6 +2068,384 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Pentru încălzire'**
   String get equipmentBikeDetail;
+
+  /// No description provided for @equipmentTreadmill.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bandă de alergat'**
+  String get equipmentTreadmill;
+
+  /// No description provided for @equipmentTreadmillDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru încălzire'**
+  String get equipmentTreadmillDetail;
+
+  /// No description provided for @equipmentBenchPressStation.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bancă cu suport pentru împins'**
+  String get equipmentBenchPressStation;
+
+  /// No description provided for @equipmentBenchPressStationDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cu suporturi fixe pentru bară'**
+  String get equipmentBenchPressStationDetail;
+
+  /// No description provided for @equipmentSitUpBench.
+  ///
+  /// In ro, this message translates to:
+  /// **'Bancă pentru abdomene'**
+  String get equipmentSitUpBench;
+
+  /// No description provided for @equipmentSitUpBenchDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înclinată, cu role pentru picioare'**
+  String get equipmentSitUpBenchDetail;
+
+  /// No description provided for @equipmentRecognizeTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cum îl recunoști'**
+  String get equipmentRecognizeTitle;
+
+  /// No description provided for @equipmentNotThis.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu e acesta'**
+  String get equipmentNotThis;
+
+  /// No description provided for @equipmentHaveThis.
+  ///
+  /// In ro, this message translates to:
+  /// **'Am acest aparat'**
+  String get equipmentHaveThis;
+
+  /// No description provided for @equipmentPlaceGym.
+  ///
+  /// In ro, this message translates to:
+  /// **'La sală'**
+  String get equipmentPlaceGym;
+
+  /// No description provided for @equipmentPlaceHome.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acasă'**
+  String get equipmentPlaceHome;
+
+  /// No description provided for @equipmentPlaceBoth.
+  ///
+  /// In ro, this message translates to:
+  /// **'La sală sau acasă'**
+  String get equipmentPlaceBoth;
+
+  /// No description provided for @equipmentPlaceDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'{place} · {detail}'**
+  String equipmentPlaceDetail(String place, String detail);
+
+  /// Citit de TalkBack / VoiceOver pe miniatura care deschide foaia cu imaginea mare.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cum arată: {name}'**
+  String equipmentImageOpen(String name);
+
+  /// No description provided for @equipmentImageAlt.
+  ///
+  /// In ro, this message translates to:
+  /// **'{name}: {description}'**
+  String equipmentImageAlt(String name, String description);
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Stai pe scaun, cu spatele pe spătar. Mânerele sunt în fața pieptului și le împingi înainte. Greutățile sunt într-o coloană, în spate, cu un știft pentru alegere.'**
+  String get equipmentRecognizeChestPress;
+
+  /// No description provided for @equipmentImageChestPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'aparat cu scaun și spătar, cu mânere în fața pieptului și o coloană de greutăți în spate'**
+  String get equipmentImageChestPress;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Stai pe scaun, cu spatele pe spătar. Mânerele sunt la înălțimea umerilor sau mai sus și le împingi în sus, deasupra capului. Greutățile sunt într-o coloană, în spate, cu un știft pentru alegere.'**
+  String get equipmentRecognizeShoulderPress;
+
+  /// No description provided for @equipmentImageShoulderPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'aparat cu scaun și spătar, cu mânere deasupra umerilor și o coloană de greutăți în spate'**
+  String get equipmentImageShoulderPress;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Are o bară lată, prinsă de un cablu deasupra capului, pe care o tragi în jos. Stai pe scaun, cu coapsele sub două role care te țin pe loc. Greutățile sunt într-o coloană, cu un știft pentru alegere.'**
+  String get equipmentRecognizeLatPulldown;
+
+  /// No description provided for @equipmentImageLatPulldown.
+  ///
+  /// In ro, this message translates to:
+  /// **'aparat cu scaun, două role pentru coapse și o bară lată prinsă sus de un cablu'**
+  String get equipmentImageLatPulldown;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Are o pernă înclinată, pe care îți sprijini pieptul, și două mânere pe care le tragi spre tine. La presa de piept e invers: ai spatele pe spătar și împingi.'**
+  String get equipmentRecognizeSeatedRow;
+
+  /// No description provided for @equipmentImageSeatedRow.
+  ///
+  /// In ro, this message translates to:
+  /// **'cadru înclinat, cu perne pentru piept sus, două mânere și discuri pe un braț jos'**
+  String get equipmentImageSeatedRow;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Are doi stâlpi, fiecare cu un cablu și un mâner. Scripetele urcă și coboară pe stâlp, deci poți trage de sus, din mijloc sau de jos. Fiecare parte are coloana ei de greutăți.'**
+  String get equipmentRecognizeCable;
+
+  /// No description provided for @equipmentImageCable.
+  ///
+  /// In ro, this message translates to:
+  /// **'doi stâlpi uniți sus, fiecare cu un scripete reglabil, un mâner și o coloană de greutăți'**
+  String get equipmentImageCable;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Stai pe un scaun lăsat pe spate, cu tălpile pe o placă mare. Împingi placa în sus, pe două șine înclinate. Discurile de greutate se pun pe părțile ei laterale.'**
+  String get equipmentRecognizeLegPress;
+
+  /// No description provided for @equipmentImageLegPress.
+  ///
+  /// In ro, this message translates to:
+  /// **'aparat cu scaun lăsat pe spate și o placă pentru tălpi pe șine înclinate, cu discuri pe laterale'**
+  String get equipmentImageLegPress;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Stai pe scaun, cu spatele pe spătar. O rolă moale stă în fața gambelor, deasupra gleznelor, și o ridici îndreptând genunchii.'**
+  String get equipmentRecognizeLegExtension;
+
+  /// No description provided for @equipmentImageLegExtension.
+  ///
+  /// In ro, this message translates to:
+  /// **'aparat cu scaun și spătar, cu o rolă jos, în fața gambelor, și o coloană de greutăți'**
+  String get equipmentImageLegExtension;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Te întinzi cu fața în jos pe o banchetă. O rolă moale stă în spatele gleznelor și o tragi spre fesieri, îndoind genunchii. Există și varianta în care stai pe scaun, tot cu rola în spatele gleznelor.'**
+  String get equipmentRecognizeLegCurl;
+
+  /// No description provided for @equipmentImageLegCurl.
+  ///
+  /// In ro, this message translates to:
+  /// **'aparat cu o banchetă pe care te întinzi, role pentru picioare la un capăt și o coloană de greutăți'**
+  String get equipmentImageLegCurl;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o banchetă cu spătar care se ridică și se coboară în mai multe trepte. Sub spătar vezi un reglaj cu găuri sau cu trepte. Dacă spătarul nu se mișcă, e o bancă plată.'**
+  String get equipmentRecognizeBench;
+
+  /// No description provided for @equipmentImageBench.
+  ///
+  /// In ro, this message translates to:
+  /// **'bancă cu șezut și spătar ridicat, cu un reglaj cu găuri sub spătar'**
+  String get equipmentImageBench;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o banchetă dreaptă, dintr-o singură bucată. Nu are spătar care se ridică și nicio piesă de reglaj.'**
+  String get equipmentRecognizeFlatBench;
+
+  /// No description provided for @equipmentImageFlatBench.
+  ///
+  /// In ro, this message translates to:
+  /// **'bancă dreaptă, dintr-o singură bucată, pe două picioare metalice'**
+  String get equipmentImageFlatBench;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Sunt greutăți pentru câte o mână, cu capete care nu se schimbă. Au de obicei numărul de kilograme scris pe ele și stau perechi, pe un suport.'**
+  String get equipmentRecognizeDumbbells;
+
+  /// No description provided for @equipmentImageDumbbells.
+  ///
+  /// In ro, this message translates to:
+  /// **'două gantere cu capete hexagonale fixe'**
+  String get equipmentImageDumbbells;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Sunt gantere la care schimbi greutatea. Unele au discuri prinse cu câte o piuliță la capete, altele stau într-un suport și au un selector.'**
+  String get equipmentRecognizeAdjustableDumbbells;
+
+  /// No description provided for @equipmentImageAdjustableDumbbells.
+  ///
+  /// In ro, this message translates to:
+  /// **'două gantere cu discuri prinse cu piulițe la capete'**
+  String get equipmentImageAdjustableDumbbells;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o bară lungă, cu loc pentru discuri la ambele capete. Partea de care o ții e dreaptă pe toată lungimea.'**
+  String get equipmentRecognizeStraightBar;
+
+  /// No description provided for @equipmentImageStraightBar.
+  ///
+  /// In ro, this message translates to:
+  /// **'bară lungă și dreaptă, cu câte un disc la fiecare capăt'**
+  String get equipmentImageStraightBar;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o bară mai scurtă, cu partea de care o ții îndoită în zigzag. Discurile se pun la capete, ca la bara dreaptă.'**
+  String get equipmentRecognizeEzBar;
+
+  /// No description provided for @equipmentImageEzBar.
+  ///
+  /// In ro, this message translates to:
+  /// **'bară îndoită în zigzag la mijloc, cu câte un disc la fiecare capăt'**
+  String get equipmentImageEzBar;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E un cadru metalic înalt, cu găuri în stâlpi. Are suporturi pentru bară, două brațe de siguranță și o bară de tracțiuni sus.'**
+  String get equipmentRecognizePowerRack;
+
+  /// No description provided for @equipmentImagePowerRack.
+  ///
+  /// In ro, this message translates to:
+  /// **'cadru metalic înalt, cu bară de tracțiuni sus, suporturi pentru bară și două brațe de siguranță'**
+  String get equipmentImagePowerRack;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E un singur stâlp, prins de perete, cu un cablu sus și unul jos. Greutatea o pui tu: discuri așezate pe o tijă, nu o coloană cu știft.'**
+  String get equipmentRecognizeWallCable;
+
+  /// No description provided for @equipmentImageWallCable.
+  ///
+  /// In ro, this message translates to:
+  /// **'stâlp prins de perete, cu un mâner sus, unul jos și discuri pe o tijă'**
+  String get equipmentImageWallCable;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o bancă înclinată, cu perne pentru șolduri și role care îți țin gleznele. Stai cu tălpile pe o placă, iar corpul rămâne liber de la șolduri în sus.'**
+  String get equipmentRecognizeRomanChair;
+
+  /// No description provided for @equipmentImageRomanChair.
+  ///
+  /// In ro, this message translates to:
+  /// **'cadru înclinat, cu două perne pentru șolduri sus și două role pentru glezne jos'**
+  String get equipmentImageRomanChair;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o piesă prinsă la capătul unei bănci, cu role moi pentru picioare. Discurile se pun pe o tijă scurtă. Dacă are o coloană de greutăți, e un aparat de sală, nu un atașament.'**
+  String get equipmentRecognizeLegAttachment;
+
+  /// No description provided for @equipmentImageLegAttachment.
+  ///
+  /// In ro, this message translates to:
+  /// **'bancă având la un capăt un braț cu role pentru picioare și un disc pe o tijă'**
+  String get equipmentImageLegAttachment;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o roată mică, cu câte un mâner în fiecare parte. Nu are cadru sau greutăți: o rulezi pe podea, ținând de mânere.'**
+  String get equipmentRecognizeAbWheel;
+
+  /// No description provided for @equipmentImageAbWheel.
+  ///
+  /// In ro, this message translates to:
+  /// **'roată mică, cu câte un mâner în fiecare parte'**
+  String get equipmentImageAbWheel;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Sunt benzi din cauciuc, închise ca o buclă. Au lățimi diferite: cu cât banda e mai lată, cu atât se întinde mai greu.'**
+  String get equipmentRecognizeBands;
+
+  /// No description provided for @equipmentImageBands.
+  ///
+  /// In ro, this message translates to:
+  /// **'patru benzi elastice în formă de buclă, de lățimi diferite'**
+  String get equipmentImageBands;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Are șa, pedale și ghidon, ca o bicicletă, dar stă pe loc. Unele au o roată grea în față, altele un scaun cu spătar.'**
+  String get equipmentRecognizeBike;
+
+  /// No description provided for @equipmentImageBike.
+  ///
+  /// In ro, this message translates to:
+  /// **'bicicletă staționară cu șa, pedale, ghidon și o roată mare în față'**
+  String get equipmentImageBike;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Are o bandă lată care se mișcă sub tine, bare de care te poți ține și un ecran în față. De obicei are și un buton de oprire și o cheie de siguranță cu șnur.'**
+  String get equipmentRecognizeTreadmill;
+
+  /// No description provided for @equipmentImageTreadmill.
+  ///
+  /// In ro, this message translates to:
+  /// **'bandă lată pe un cadru jos, cu bare de sprijin și un ecran în față'**
+  String get equipmentImageTreadmill;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o bancă plată lipită de doi stâlpi, cu suporturi pe care stă bara. Spre deosebire de un rack, nu are brațe de siguranță și nici bară de tracțiuni. Bara și discurile se adaugă separat, ca „Bară dreaptă”.'**
+  String get equipmentRecognizeBenchPressStation;
+
+  /// No description provided for @equipmentImageBenchPressStation.
+  ///
+  /// In ro, this message translates to:
+  /// **'bancă plată cu doi stâlpi la un capăt, pe care stă o bară cu discuri'**
+  String get equipmentImageBenchPressStation;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'E o bancă înclinată, cu role din burete la capătul înalt, sub care îți fixezi picioarele. Te întinzi pe ea cu capul în jos. La banca romană, pernele sunt la șolduri, iar trunchiul rămâne liber.'**
+  String get equipmentRecognizeSitUpBench;
+
+  /// No description provided for @equipmentImageSitUpBench.
+  ///
+  /// In ro, this message translates to:
+  /// **'bancă înclinată, cu două perechi de role din burete la capătul înalt'**
+  String get equipmentImageSitUpBench;
 
   /// No description provided for @equipmentPowerRack.
   ///
@@ -2657,6 +3041,18 @@ abstract class AppLocalizations {
   /// **'Roata pentru abdomen'**
   String get exerciseAbWheelRolloutKneelingShort;
 
+  /// No description provided for @exerciseDeclineBenchCrunchShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Abdomene pe bancă'**
+  String get exerciseDeclineBenchCrunchShort;
+
+  /// No description provided for @exerciseDeclineBenchKneeRaiseShort.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări de genunchi'**
+  String get exerciseDeclineBenchKneeRaiseShort;
+
   /// No description provided for @exerciseInclineDumbbellPress.
   ///
   /// In ro, this message translates to:
@@ -2950,6 +3346,18 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Roata pentru abdomen, din genunchi'**
   String get exerciseAbWheelRolloutKneeling;
+
+  /// No description provided for @exerciseDeclineBenchCrunch.
+  ///
+  /// In ro, this message translates to:
+  /// **'Abdomene pe banca declinată'**
+  String get exerciseDeclineBenchCrunch;
+
+  /// No description provided for @exerciseDeclineBenchKneeRaise.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridicări de genunchi pe banca declinată'**
+  String get exerciseDeclineBenchKneeRaise;
 
   /// No description provided for @captureTimerShort.
   ///
@@ -4745,10 +5153,10 @@ abstract class AppLocalizations {
   /// **'Coboară bara controlat până atinge ușor pieptul, cu coatele puțin spre corp.'**
   String get guideBarbellBenchPressStep2;
 
-  /// No description provided for @guideBarbellBenchPressStep3.
+  /// Recomandarea cu cineva alături e nouă (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
-  /// **'Împinge bara în sus, expirând, până la brațe întinse.'**
+  /// **'Împinge bara în sus, expirând, până la brațe întinse. La greutăți mari, lucrează cu cineva lângă tine.'**
   String get guideBarbellBenchPressStep3;
 
   /// No description provided for @guideBarbellBenchPressMistake.
@@ -5045,6 +5453,54 @@ abstract class AppLocalizations {
   /// **'ți se lasă spatele jos spre sol. Mergi mai puțin în față.'**
   String get guideAbWheelRolloutKneelingMistake;
 
+  /// Ghid nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege un unghi mic al băncii, fixează-ți picioarele sub role și întinde-te pe spate, cu mâinile pe piept.'**
+  String get guideDeclineBenchCrunchStep1;
+
+  /// No description provided for @guideDeclineBenchCrunchStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ridică umerii și partea de sus a spatelui, expirând, ca și cum ai aduna coastele spre bazin.'**
+  String get guideDeclineBenchCrunchStep2;
+
+  /// No description provided for @guideDeclineBenchCrunchStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară lent, până când omoplații ating banca; după ultima repetare, ridică-te încet.'**
+  String get guideDeclineBenchCrunchStep3;
+
+  /// No description provided for @guideDeclineBenchCrunchMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te tragi cu mâinile de ceafă sau te ridici cu avânt. Ține mâinile pe piept și mișcă-te lent.'**
+  String get guideDeclineBenchCrunchMistake;
+
+  /// Ghid nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege un unghi mic al băncii, întinde-te pe spate cu capul spre capătul înalt și ține-te de role.'**
+  String get guideDeclineBenchKneeRaiseStep1;
+
+  /// No description provided for @guideDeclineBenchKneeRaiseStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adu genunchii spre piept, expirând, până când bazinul se desprinde puțin de bancă.'**
+  String get guideDeclineBenchKneeRaiseStep2;
+
+  /// No description provided for @guideDeclineBenchKneeRaiseStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'Coboară picioarele lent, doar cât poți ține zona lombară lipită de bancă.'**
+  String get guideDeclineBenchKneeRaiseStep3;
+
+  /// No description provided for @guideDeclineBenchKneeRaiseMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'lași picioarele să cadă și arcuiești spatele. Coboară-le mai puțin și mai lent.'**
+  String get guideDeclineBenchKneeRaiseMistake;
+
   /// No description provided for @workoutClose.
   ///
   /// In ro, this message translates to:
@@ -5231,6 +5687,12 @@ abstract class AppLocalizations {
   /// **'3 minute pe bicicletă, într-un ritm ușor.'**
   String get warmupBike;
 
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'3 minute de mers alert pe bandă, fără să alergi.'**
+  String get warmupTreadmill;
+
   /// Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
   ///
   /// In ro, this message translates to:
@@ -5290,6 +5752,36 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'pornești cu rezistență mare. Începe ușor, ca să te încălzești treptat.'**
   String get warmupBikeMistake;
+
+  /// No description provided for @warmupTreadmillName.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mers alert pe bandă'**
+  String get warmupTreadmillName;
+
+  /// Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md).
+  ///
+  /// In ro, this message translates to:
+  /// **'Prinde cheia de siguranță de haine și pornește banda la viteza cea mai mică, cu panta la 0.'**
+  String get warmupTreadmillStep1;
+
+  /// No description provided for @warmupTreadmillStep2.
+  ///
+  /// In ro, this message translates to:
+  /// **'Crește viteza treptat, până la un mers alert la care poți vorbi.'**
+  String get warmupTreadmillStep2;
+
+  /// No description provided for @warmupTreadmillStep3.
+  ///
+  /// In ro, this message translates to:
+  /// **'La final, redu viteza treptat și coboară doar când banda s-a oprit.'**
+  String get warmupTreadmillStep3;
+
+  /// No description provided for @warmupTreadmillMistake.
+  ///
+  /// In ro, this message translates to:
+  /// **'te ții tot timpul de bare. Dacă ai nevoie de ele, redu viteza.'**
+  String get warmupTreadmillMistake;
 
   /// No description provided for @warmupHighKneesName.
   ///

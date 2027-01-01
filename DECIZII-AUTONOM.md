@@ -2422,6 +2422,77 @@ Regula ta: o serie de 8 repetări la ~50% din greutatea de lucru, care se poate 
 
 **Capturile „Planul tău”** (`ro_3`, `en_3`), refăcute după unire: 1080 × 2400, de pe emulator, build profile, cu sala din design (5 aparate, fără bicicletă). Sunt și în `capturi-plan.zip`, ignorată de git; `capturi-magazine.zip` le are încă pe cele vechi. Testul de capturi a fost temporar.
 
+## Imaginile aparatelor și banda de alergat (31.12.2026, ramura `imagini-aparate`)
+
+Pornită din `main`, după `design/DESIGN-imagini-aparate.md`. Fără unire în `main`, nimic pe forma-dev.
+
+**Sub-pași:** 1 tipul nou în catalog, prompt și alegerea manuală; 2 încălzirea pe bandă; 3 imaginile și miniaturile; 4 foaia cu imaginea mare; 5 documentele și verificările.
+
+**Ecranele de design:** în `design/screens/` erau versiunile vechi, iar `AparatDetaliu` lipsea. Cele trei din folderul dezarhivat `forma-imagini-aparate (1)/` le-am copiat acolo. Arhiva, folderul ei și `design/forma-doua-comunitati/` nu sunt în git; nu le-am șters.
+
+### Imaginile și miniaturile
+
+- **Fișierele** sunt în `assets/equipment/` (21, în total ~200 KB), copii identice ale celor din design; un test le compară. Rămâne valabil și fără internet.
+- **Rezerva:** `aparat_ramat` nu are imagine, deci apare iconița pe pătratul de 40, centrată în locul de 56, ca numele să rămână aliniate. La fel dacă o imagine nu se poate citi.
+- **„Refă planul”** n-are listă proprie: trece prin Scanare și Echipament, care au miniaturile. Le are și „Adaugă manual” din Echipament.
+- **Banda de jos din Scanare** (pătrate de 48 pe fundal închis) păstrează iconițele: designul nu o pomenește, iar imaginile au fundal crem.
+- **Tot rândul adaugă aparatul**, ca până acum (13C), în afară de miniatură. În design doar „+” e buton.
+- **La 320 × 568** se văd 4 rânduri întregi și jumătate din al cincilea (erau 5): rândurile au 68, nu 60.
+- **Rândurile cresc cu textul:** aparatul nesigur din Echipament depășea rândul cu 12 px la text 1,3×. Acum `ListRow` are înălțime minimă, nu fixă, iar întrebarea („bară dreaptă sau EZ?”) se vede întreagă, pe câte rânduri cere.
+
+### Foaia cu imaginea mare
+
+- **„Am acest aparat”**: în alegerea manuală și în „Adaugă manual” alege aparatul, ca atingerea rândului. În Echipament confirmă un aparat nesigur; la unul deja confirmat doar închide foaia.
+- **„Nu e acesta”**: în liste te întoarce la listă. În Echipament nu șterge nimic singur, ci deschide „Ce aparat e?”, cu variantele și „Nu am acest aparat”.
+- **Butoanele** stau unul sub altul când textele nu încap alăturate (la 320 sau cu text mărit), cu „Am acest aparat” primul.
+- **Ecranele joase:** imaginea și titlul se micșorează, ca „Cum îl recunoști” să se vadă fără derulare (la text 1×).
+- **Butonul Închide** stă deasupra imaginii. În design imaginea urcă 8 px sub el și i-ar acoperi marginea.
+- **Locul** („La sală · …”) l-am împărțit eu: cele 8 aparate mari „La sală”; scripetele de perete și atașamentul de bancă „Acasă”; restul „La sală sau acasă”.
+- **Textele:** doar cel de la presa de piept vine din design. Celelalte 21, plus toate cele în engleză, sunt scrise de mine după imagini și marcate pentru antrenor în `app_ro.arb`. Descrierile imaginilor, pentru cititorul de ecran, sunt tot ale mele.
+
+### Banda de alergat
+
+- **Id-ul** e `treadmill`, ultimul din catalog. În „Nu sunt sigur” e singură în familia ei.
+- **Promptul s-a schimbat** (o linie nouă), deci și amprenta lui din `equipment_recognition_cases.json`. O măsurătoare făcută înainte nu mai e pe același prompt. Funcția rămâne nepublicată. În teste, „tip necunoscut” e acum `rowingMachine`.
+- **Încălzirea:** „3 minute de mers alert pe bandă, fără să alergi”, doar dacă banda e în profil. Cu bicicletă și bandă, bicicleta rămâne prima, iar banda e în „Altă variantă”.
+- **Durerile:** nu e propusă la dureri de șold, genunchi sau gleznă. Bicicleta nu are nicio restricție, dar mersul alert e pe picioare; varianta mai sigură, de verificat de antrenor.
+- **Ghidul** cere cheia de siguranță prinsă de haine, viteza cea mai mică la pornire și coborârea doar cu banda oprită.
+- **Cardio-ul ușor de recuperare** rămâne „Mers alert, afară sau pe loc” și cu bandă în profil: designul cere banda doar la încălzire.
+
+### Verificările (31.12.2026)
+
+- `flutter analyze` fără probleme; `flutter test`: 1813 trec (150 de fișiere);
+- fluxurile pe emulator (`flows_test`, build profile): 97 trec, 1 sărit. Au intrat și testele foii cu imaginea mare, plus decodarea celor 21 de imagini din APK;
+- `tool/vision_eval`: 45 de teste; funcțiile (Deno): 37, plus lint. Toate fără apeluri spre Google;
+- pgTAP și e2e nu le-am rulat: nu s-a schimbat nicio migrare;
+- comparat cu designul pe randări: 390 (ro), 320 (ro) și 320 cu text 1,3× (en).
+
+### Completarea: ramatul, banca de împins și banca pentru abdomene (31.12.2026)
+
+După `design/DESIGN-imagini-aparate-2.md`, pe aceeași ramură. **Sub-pași:** 6 ramatul; 7 cele două tipuri noi; 8 exercițiile; 9 documentele și verificările.
+
+- **Imaginea băncii de împins** era salvată peste `presa_piept.webp` (presa de piept arăta o bancă cu bară), iar `banca_impins.webp` lipsea. Am mutat-o la numele ei și am readus presa de piept din git.
+- **Rezerva cu iconiță** rămâne pentru orice imagine care nu se poate citi, deși acum toate cele 24 de tipuri au imagine. Testele o verifică la fiecare tip.
+- **Ramatul:** „Cu sprijin la piept”, fără „șezând”; în engleză numele e „Chest-supported row” (era „Seated row machine”). Poziția din player e „în picioare”. Promptul de recunoaștere acceptă și modelele cu scaun, fiindcă în săli există amândouă.
+- **Id-urile:** `benchPressStation` și `sitUpBench`, ultimele din catalog. Banca cu suport intră în familia băncilor la „Nu sunt sigur” și „Ce aparat e?”; banca pentru abdomene e singură în familia ei.
+- **Iconița băncii pentru abdomene** are perna cu linia mai groasă (3,6). `AppIconData` nu știa două grosimi în aceeași iconiță; acum știe (`IconStroke`).
+- **Împinsul la piept cu bara** cere bară dreaptă și ori banca cu suport, ori o bancă și un rack. Fără bară în profil nu apare.
+- **Banca cu suport nu deblochează altceva:** nu ține loc de rack la genuflexiuni (n-are brațe de siguranță) și nici de bancă plată la gantere, ridicări de bazin sau extensii (stâlpii sunt la capăt). Varianta mai sigură; cine are și o bancă obișnuită o adaugă separat.
+- **Recomandarea cu cineva alături** e în pasul 3 al ghidului și apare la toți, și la cei cu rack: ghidul e unul singur, iar sfatul nu strică.
+- **Exercițiile pentru abdomen:** 3 × 10, fără greutate, evitate la dureri de zonă lombară sau de șold. Stau ultimele în locul abdomenului, ca exercițiile de la pasul 14E: primul plan rămâne cu plank și dead bug, iar ele apar la „Generează alt plan”, la înlocuiri și la „Altă variantă”.
+- **Numele lungi** se taie la 320 px („Bancă cu suport pentr…”), ca în design (un rând, cu „…”); foaia cu imaginea și cititorul de ecran le dau întregi. Pe două rânduri s-ar vedea tot numele, dar rândul ar crește la 70. L-am lăsat ca în design; de hotărât în TODO.
+- **Sacul de box** nu era în „Idei pentru versiuni viitoare”, deși designul spune că e; l-am trecut acolo.
+- **Serverul:** nicio migrare. Catalogul de pe server ține doar corecturi, iar exercițiile noi n-au niciuna.
+
+Verificările completării (31.12.2026):
+
+- `flutter analyze` fără probleme; `flutter test`: 1829 trec (151 de fișiere), rulate pe rând, în 6 grupe, cu `--concurrency=2`;
+- `flutter build apk --debug` reușit; cele 24 de imagini sunt în APK;
+- `tool/vision_eval`: 45 de teste; funcțiile (Deno): 37, plus lint. Toate fără apeluri spre Google;
+- randări comparate cu designul la 390 (ro), 320 (ro) și 320 cu text 1,3× (en);
+- fluxurile pe emulator, rulate pe 01.01.2027, înainte de unire (`flows_test`, build profile, API 37): 109 trec, 1 sărit. Acoperă decodarea celor 24 de imagini din APK (și ramatul) și alegerea celor două bănci. Testele exercițiilor de pe bănci (`bench_station_exercises_test.dart`, 10) nu erau în fluxuri; le-am adăugat.
+- avertismentul Kotlin de la `cryptography_flutter`: în TODO, cu ce spune documentația Flutter.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

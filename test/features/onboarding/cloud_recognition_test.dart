@@ -60,7 +60,7 @@ void main() {
         'nu e obiect': [1],
         'câmp în plus': {...answer('none'), 'x': 1},
         'câmp lipsă': {'status': 'none', 'type': null, 'alternatives': <String>[]},
-        'tip necunoscut': answer('confident', type: 'treadmill'),
+        'tip necunoscut': answer('confident', type: 'rowingMachine'),
         'sigur fără tip': answer('confident'),
         'sigur cu variante': answer('confident', type: 'barbell', alternatives: ['barbell', 'ezBar']),
         'nesigur cu o variantă': answer('unsure', alternatives: ['barbell']),

@@ -9,6 +9,10 @@ import '../../onboarding/domain/onboarding_answers.dart';
 enum WarmupCardio {
   exerciseBike(gear: EquipmentType.exerciseBike),
 
+  /// Mers alert pe banda de alergat, fără alergare. Mai solicitant decât mersul pe loc, deci nu e
+  /// propus la dureri de șold, genunchi sau gleznă.
+  treadmillWalk(gear: EquipmentType.treadmill, stresses: {BodyArea.hip, BodyArea.knee, BodyArea.ankle}),
+
   /// Mers pe loc cu genunchii sus.
   highKneesMarch(stresses: {BodyArea.knee, BodyArea.hip}),
 

@@ -64,6 +64,9 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - „Sari peste” (butonul cu contur din încălzire), deasupra butonului „Am terminat seria”.
 - [x] **Capturile pentru magazine cu „Planul tău”** (ro_3, en_3): refăcute pe 28.12.2026, după v0.14.2, cu o sală fără bicicletă; și în `capturi-plan.zip`.
 - [ ] **„+ Profil nou”** pentru profilurile de echipament (acum doar Sală și Acasă).
+- [ ] **Tu: poze cu cele trei tipuri noi pentru măsurătoare** (31.12.2026): câte 5–10 cu banda de alergat (`treadmill`), banca cu suport pentru împins (`benchPressStation`) și banca pentru abdomene (`sitUpBench`), în `sala\<id>\` și `acasa\<id>\`, înainte de `tool/vision_eval`. Promptul s-a schimbat (trei linii noi și cea a ramatului), deci măsurătoarea se rulează pe versiunea asta.
+- [ ] **Tu: numele lungi de aparate la 320 px** (31.12.2026): „Bancă cu suport pentr…” și „Bancă pentru abdome…” se taie, ca în design. Pe două rânduri s-ar vedea întregi, cu rândul de 70 în loc de 68.
+- [ ] **Clipurile pentru cele două exerciții de pe banca pentru abdomene** (31.12.2026): `decline_bench_crunch.mp4` și `decline_bench_knee_raise.mp4` nu au încă prompturi în `design/animatii/`. Până atunci apare silueta.
 - [ ] **Tu: verificarea iconițelor noi** (pasul 7F): rackul, scripetele de perete, banca romană 45°, atașamentul pentru picioare, roata pentru abdomen și benzile elastice sunt desenate în `AppIcons`, pe grila aparatelor (viewBox 32, linie 1,8). Toate, lângă cele 7 existente, la 64 și 24 px, pe fond deschis și închis: `design/png/iconite-noi.png`.
 - [ ] **Notificarea pauzei pe telefon (Android și iPhone)**: ieși din aplicație în timpul pauzei → „Pauza s-a terminat · Urmează seria 2 din 3: …” apare la final (pe Android poate întârzia puțin, mai ales cu ecranul stins); revenind în aplicație, notificarea dispare; cu aplicația deschisă, vibrația se simte (pe Android depinde de setarea „Vibrații la atingere”). În Setări → Aplicații → Forma → Notificări canalul se numește „Pauza dintre serii”.
 - [ ] **Etapa 5: criteriile insignei „Mentor”** (acum vine din datele de test).
@@ -100,6 +103,11 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [x] **`go_router` 18.2.1** (Etapa 11, ramura `etapa-11`, neunită): analiza, toate testele și testele de flux pe emulator (profile, API 37) trec; Înapoi între file are teste noi (`test/app/system_back_test.dart`, rulate și pe emulator).
 - [ ] **Înapoi încercat de mână pe un telefon Android, între file** (după unirea Etapei 12): pe Plan alegi Miercuri, deschizi un exercițiu, Înapoi → Plan, tot pe Miercuri; încă un Înapoi → Azi; din nou pe Plan, tot Miercuri. Pe Profil › Calendar, Înapoi → Profil, apoi → Azi. De pe Azi, Înapoi → aplicația trece în fundal. Cu foaia „Refă planul” deschisă, Înapoi închide doar foaia.
 - [x] **Înapoi pe o filă alta decât Azi** (hotărârea ta, Etapa 12I): duce pe Azi; de pe Azi aplicația iese, ca în ghidul Android.
+- [ ] **`cryptography_flutter` și Kotlin-ul inclus în AGP** (01.01.2027). La fiecare build Android apare „Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): cryptography_flutter”. E singurul nostru pachet rămas pe modul vechi; 2.3.4 (21.11.2025) e ultima versiune publicată.
+  - **De când blochează:** documentația Flutter spune doar „într-o versiune viitoare”, fără număr. Planul echipei era Flutter 3.50 ([flutter#189235](https://github.com/flutter/flutter/issues/189235), încă deschis), dar cu 3.50.4, versiunea noastră, build-ul trece și apare doar avertismentul. Limita sigură e **AGP 10**, unde modul vechi nu mai poate fi păstrat (noi avem AGP 9.3.1, cu `android.builtInKotlin=false`).
+  - **Înainte de orice actualizare de Flutter sau AGP:** verifică dacă a apărut o versiune nouă a pachetului (cereri deschise la autor: [#225](https://github.com/dint-dev/cryptography/pull/225) și [#232](https://github.com/dint-dev/cryptography/pull/232)). După ea, `android.builtInKotlin=true` în `android/gradle.properties`.
+  - **Dacă nu apare:** scoatem `cryptography_flutter` și rămânem pe `cryptography`. Codul nostru îl importă doar pe acesta, deci ar trebui să meargă la fel, dar criptarea pozelor ar fi în Dart, mai lentă; de măsurat pe telefon și de verificat că pozele vechi se deschid.
+  - Ghidul Flutter: [Migrating Flutter Android projects to built-in Kotlin](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin).
 - [ ] **`geolocator` 14.2** așteaptă un `geolocator_linux` nou (conflict pe `dbus`, doar pentru Linux).
 
 ## Așteaptă designul tău (hotărârea din 24.12.2026; nu se încep înainte)
@@ -132,6 +140,7 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
 - [ ] **Editor de catalog în panou**: acum corecturile intră doar prin migrări (se văd în git). Un editor ar cere funcții noi de admin cu jurnal, cu aceleași validări.
 - [ ] **Indicațiile vocale în Ghidat** (butonul din design e ascuns; ar cere un pachet text-to-speech, de ex. `flutter_tts`).
 - [ ] **Favoritele** („Salvează la favorite” pe ecranul Exercițiu e ascuns până există un loc unde se văd favoritele).
+- [ ] **Sacul de box** (31.12.2026, din `design/DESIGN-imagini-aparate-2.md`): nu e tip de aparat, pentru că nu avem exerciții pentru el. De reluat dacă apar.
 
 ## Făcute
 

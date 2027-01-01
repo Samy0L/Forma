@@ -8,7 +8,7 @@ Scriptul compară, pe aceleași poze reale și cu același prompt, trei modele p
 Aplicația nu se schimbă la pasul ăsta.
 
 Pentru fiecare poză, fiecare model răspunde cu un JSON:
-- **`confident`:** un tip, din cele 21 ale aplicației;
+- **`confident`:** un tip, din cele 24 ale aplicației;
 - **`unsure`:** 2–3 variante, ca „Confirmă” din aplicație;
 - **`none`:** niciun aparat din listă.
 
@@ -17,7 +17,7 @@ Scriptul verifică fiecare răspuns. Raportul arată:
 - precizia fiecărui tip spus „sigur” și confuziile cele mai dese;
 - costul mediu pe poză și timpul de răspuns (medie, mediană, p90).
 
-**Promptul și regulile** (cele 21 de tipuri, textul de sistem, textul de lângă poză, 2–3 variante) sunt în `supabase/functions/_shared/equipment_recognition.json`, același fișier pe care îl citește funcția `recognize-equipment`. Măsurătoarea și aplicația trimit deci exact aceleași cuvinte. O schimbare de prompt se face doar acolo, iar testele de aici și ale funcției trec aceleași cazuri (`equipment_recognition_cases.json`).
+**Promptul și regulile** (cele 24 de tipuri, textul de sistem, textul de lângă poză, 2–3 variante) sunt în `supabase/functions/_shared/equipment_recognition.json`, același fișier pe care îl citește funcția `recognize-equipment`. Măsurătoarea și aplicația trimit deci exact aceleași cuvinte. O schimbare de prompt se face doar acolo, iar testele de aici și ale funcției trec aceleași cazuri (`equipment_recognition_cases.json`).
 
 **Ce pleacă spre Google:** doar poza, micșorată la 1024 px pe latura lungă, ca JPEG fără EXIF (fără GPS, dată sau modelul telefonului). Lângă ea pleacă și textul „sală” sau „acasă”, din folder sau din CSV. Numele fișierelor rămân la tine.
 
@@ -104,7 +104,7 @@ Scriptul verifică fiecare răspuns. Raportul arată:
    - **`tip`:** un id din tabel sau `nimic`.
    - **`profil`** (opțional): `sala`, `acasa` sau gol.
 
-   Cele 21 de id-uri, cu numele din aplicație:
+   Cele 24 de id-uri, cu numele din aplicație:
 
    | id | În aplicație |
    |---|---|
@@ -129,6 +129,9 @@ Scriptul verifică fiecare răspuns. Raportul arată:
    | `abWheel` | Roată pentru abdomen |
    | `resistanceBands` | Benzi elastice |
    | `exerciseBike` | Bicicletă |
+   | `treadmill` | Bandă de alergat |
+   | `benchPressStation` | Bancă cu suport pentru împins |
+   | `sitUpBench` | Bancă pentru abdomene |
 
 5. Câte poze și ce fel:
    - 100–200 de poze, cel puțin 5–10 pentru fiecare tip;

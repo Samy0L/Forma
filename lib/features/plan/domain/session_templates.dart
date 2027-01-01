@@ -108,6 +108,8 @@ abstract final class SessionTemplates {
     ExerciseId.sidePlank,
     ExerciseId.cableKneelingCrunch,
     ExerciseId.abWheelRolloutKneeling,
+    ExerciseId.declineBenchCrunch,
+    ExerciseId.declineBenchKneeRaise,
   ];
   static const Slot coreDeadBugFirst = [
     ExerciseId.deadBug,
@@ -115,6 +117,8 @@ abstract final class SessionTemplates {
     ExerciseId.sidePlank,
     ExerciseId.abWheelRolloutKneeling,
     ExerciseId.cableKneelingCrunch,
+    ExerciseId.declineBenchKneeRaise,
+    ExerciseId.declineBenchCrunch,
   ];
 
   // ── Sesiuni ───────────────────────────────────────────────────────────

@@ -144,6 +144,7 @@ void main() {
       expect(options, isNotEmpty);
       expect(options.every((o) => o.isAvailableWith(equipment)), isTrue, reason: '$equipment');
       expect(options.contains(WarmupCardio.exerciseBike), equipment.contains(EquipmentType.exerciseBike));
+      expect(options.contains(WarmupCardio.treadmillWalk), equipment.contains(EquipmentType.treadmill));
     }
   });
 
@@ -153,7 +154,9 @@ void main() {
       for (final e in ExerciseCatalog.all) {
         final guide = e.id.guide(l);
         final text = guide.steps.join(' ').toLowerCase();
-        final needsBench = e.requires.any((g) => g.contains(EquipmentType.adjustableBench));
+        final needsBench = e.requires.any(
+          (g) => g.contains(EquipmentType.adjustableBench) || g.contains(EquipmentType.sitUpBench),
+        );
         if (text.contains(bench) && !needsBench) expect(text, contains(chair), reason: '$code ${e.id.name}');
       }
       expect(ExerciseId.barbellCurl.guide(l).steps.first, contains(';'), reason: 'și cu bara dreaptă');

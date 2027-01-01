@@ -320,7 +320,11 @@ class _SessionList extends StatelessWidget {
         ListSummaryRow(
           icon: AppIcons.flame,
           title: l10n.planWarmup(PlannedSession.warmupMinutes),
-          detail: session.warmup == WarmupCardio.exerciseBike ? l10n.planWarmupDetail : l10n.planWarmupMobilityDetail,
+          detail: switch (session.warmup) {
+            WarmupCardio.exerciseBike => l10n.planWarmupDetail,
+            WarmupCardio.treadmillWalk => l10n.planWarmupTreadmillDetail,
+            _ => l10n.planWarmupMobilityDetail,
+          },
           trailingLabel: l10n.planAuto,
         ),
         for (var i = 0; i < exercises.length; i++)

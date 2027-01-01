@@ -27,6 +27,7 @@ String hintText(AppLocalizations l, WorkoutHint hint, {required bool hold}) => s
 List<String> warmupSteps(AppLocalizations l, WarmupCardio cardio) => [
   switch (cardio) {
     WarmupCardio.exerciseBike => l.warmupBike,
+    WarmupCardio.treadmillWalk => l.warmupTreadmill,
     WarmupCardio.highKneesMarch => l.warmupHighKnees,
     WarmupCardio.sideSteps => l.warmupSideSteps,
     WarmupCardio.easyMarch => l.warmupEasyMarch,
@@ -39,6 +40,7 @@ List<String> warmupSteps(AppLocalizations l, WarmupCardio cardio) => [
 /// Numele din „Altă variantă”.
 String warmupName(AppLocalizations l, WarmupCardio cardio) => switch (cardio) {
   WarmupCardio.exerciseBike => l.warmupBikeName,
+  WarmupCardio.treadmillWalk => l.warmupTreadmillName,
   WarmupCardio.highKneesMarch => l.warmupHighKneesName,
   WarmupCardio.sideSteps => l.warmupSideStepsName,
   WarmupCardio.easyMarch => l.warmupEasyMarchName,
@@ -49,6 +51,10 @@ ExerciseGuide warmupGuide(AppLocalizations l, WarmupCardio cardio) => switch (ca
   WarmupCardio.exerciseBike => ExerciseGuide(
     steps: [l.warmupBikeStep1, l.warmupBikeStep2, l.warmupBikeStep3],
     mistake: l.warmupBikeMistake,
+  ),
+  WarmupCardio.treadmillWalk => ExerciseGuide(
+    steps: [l.warmupTreadmillStep1, l.warmupTreadmillStep2, l.warmupTreadmillStep3],
+    mistake: l.warmupTreadmillMistake,
   ),
   WarmupCardio.highKneesMarch => ExerciseGuide(
     steps: [l.warmupHighKneesStep1, l.warmupHighKneesStep2, l.warmupHighKneesStep3],

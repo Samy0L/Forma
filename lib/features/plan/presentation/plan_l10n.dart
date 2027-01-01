@@ -141,6 +141,8 @@ extension ExerciseIdL10n on ExerciseId {
     ExerciseId.ezBarSkullCrusher => l.exerciseEzBarSkullCrusher,
     ExerciseId.cableKneelingCrunch => l.exerciseCableKneelingCrunch,
     ExerciseId.abWheelRolloutKneeling => l.exerciseAbWheelRolloutKneeling,
+    ExerciseId.declineBenchCrunch => l.exerciseDeclineBenchCrunch,
+    ExerciseId.declineBenchKneeRaise => l.exerciseDeclineBenchKneeRaise,
   };
 
   /// Numele scurt (Forță, butonul din Înlocuire, recordurile): doar pentru numele de peste 21 de
@@ -181,6 +183,8 @@ extension ExerciseIdL10n on ExerciseId {
     ExerciseId.ezBarSkullCrusher => l.exerciseEzBarSkullCrusherShort,
     ExerciseId.cableKneelingCrunch => l.exerciseCableKneelingCrunchShort,
     ExerciseId.abWheelRolloutKneeling => l.exerciseAbWheelRolloutKneelingShort,
+    ExerciseId.declineBenchCrunch => l.exerciseDeclineBenchCrunchShort,
+    ExerciseId.declineBenchKneeRaise => l.exerciseDeclineBenchKneeRaiseShort,
     _ => name(l),
   };
 }

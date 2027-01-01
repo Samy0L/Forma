@@ -6,10 +6,12 @@ import '../../../core/widgets/widgets.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/equipment.dart';
 import '../domain/equipment_search.dart';
+import 'equipment_detail_sheet.dart';
+import 'equipment_image.dart';
 import 'onboarding_l10n.dart';
 
-/// Alegerea manuală ajutată de poză: poza deasupra, căutarea și lista celor 21 de tipuri, cu
-/// iconițe. Merge complet fără internet; poza stă doar în memorie, cât e deschisă foaia.
+/// Alegerea manuală ajutată de poză: poza deasupra, căutarea și lista celor 24 de tipuri, cu
+/// miniaturi. Merge complet fără internet; poza stă doar în memorie, cât e deschisă foaia.
 ///
 /// [lead]: de ce se alege manual (fără internet, limita zilnică…), subtitlul aranjării mari.
 /// [reason]: același motiv, scurt, pentru aranjarea compactă („Fără internet. Alege-l din listă.”);
@@ -242,10 +244,9 @@ class _ManualEquipmentPickerState extends State<ManualEquipmentPicker> {
 
   Widget _row(BuildContext context, AppLocalizations l10n, EquipmentType type, {bool highlighted = false}) {
     final owned = widget.owned.contains(type);
-    return ListRow(
-      height: 60,
-      tone: highlighted ? ListRowTone.highlight : ListRowTone.normal,
-      leading: ListRowIcon(type.icon, highlighted: highlighted),
+    return EquipmentListRow(
+      type: type,
+      highlighted: highlighted,
       title: type.variantName(l10n),
       subtitle: type.variantDetail(l10n),
       trailing: owned
@@ -255,7 +256,15 @@ class _ManualEquipmentPickerState extends State<ManualEquipmentPicker> {
             )
           : AppIcon(AppIcons.plus, size: 18, color: context.palette.text),
       onTap: () => Navigator.of(context).pop(type),
+      onImageTap: () => _openImage(type),
     );
+  }
+
+  /// Imaginea mare: „Am acest aparat” îl alege, ca atingerea rândului; altfel rămâne lista.
+  Future<void> _openImage(EquipmentType type) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final mine = await showEquipmentDetailSheet(context, type);
+    if (mine == true && mounted) Navigator.of(context).pop(type);
   }
 }
 

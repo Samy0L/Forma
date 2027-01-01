@@ -215,6 +215,7 @@
     }
   },
   "planWarmupDetail": "· bicicletă + mobilitate",
+  "planWarmupTreadmillDetail": "· mers pe bandă + mobilitate",
   "planCooldown": "Revenire · {minutes} min",
   "@planCooldown": {
     "placeholders": {
@@ -703,7 +704,7 @@
   "equipmentLatPulldown": "Aparat tras la piept",
   "equipmentLatPulldownDetail": "Bară lată, de sus",
   "equipmentSeatedRow": "Aparat ramat",
-  "equipmentSeatedRowDetail": "Șezând, cu sprijin la piept",
+  "equipmentSeatedRowDetail": "Cu sprijin la piept",
   "equipmentCableDetail": "Reglabil sus–jos, 2 mânere",
   "equipmentLegPress": "Presă picioare",
   "equipmentLegPressDetail": "Înclinată la 45°",
@@ -719,6 +720,169 @@
   "equipmentEzBar": "Bară EZ",
   "equipmentBike": "Bicicletă",
   "equipmentBikeDetail": "Pentru încălzire",
+  "equipmentTreadmill": "Bandă de alergat",
+  "equipmentTreadmillDetail": "Pentru încălzire",
+  "equipmentBenchPressStation": "Bancă cu suport pentru împins",
+  "equipmentBenchPressStationDetail": "Cu suporturi fixe pentru bară",
+  "equipmentSitUpBench": "Bancă pentru abdomene",
+  "equipmentSitUpBenchDetail": "Înclinată, cu role pentru picioare",
+  "equipmentRecognizeTitle": "Cum îl recunoști",
+  "equipmentNotThis": "Nu e acesta",
+  "equipmentHaveThis": "Am acest aparat",
+  "equipmentPlaceGym": "La sală",
+  "equipmentPlaceHome": "Acasă",
+  "equipmentPlaceBoth": "La sală sau acasă",
+  "equipmentPlaceDetail": "{place} · {detail}",
+  "@equipmentPlaceDetail": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "equipmentImageOpen": "Cum arată: {name}",
+  "@equipmentImageOpen": {
+    "description": "Citit de TalkBack / VoiceOver pe miniatura care deschide foaia cu imaginea mare.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "equipmentImageAlt": "{name}: {description}",
+  "@equipmentImageAlt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "equipmentRecognizeChestPress": "Stai pe scaun, cu spatele pe spătar. Mânerele sunt în fața pieptului și le împingi înainte. Greutățile sunt într-o coloană, în spate, cu un știft pentru alegere.",
+  "@equipmentRecognizeChestPress": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageChestPress": "aparat cu scaun și spătar, cu mânere în fața pieptului și o coloană de greutăți în spate",
+  "equipmentRecognizeShoulderPress": "Stai pe scaun, cu spatele pe spătar. Mânerele sunt la înălțimea umerilor sau mai sus și le împingi în sus, deasupra capului. Greutățile sunt într-o coloană, în spate, cu un știft pentru alegere.",
+  "@equipmentRecognizeShoulderPress": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageShoulderPress": "aparat cu scaun și spătar, cu mânere deasupra umerilor și o coloană de greutăți în spate",
+  "equipmentRecognizeLatPulldown": "Are o bară lată, prinsă de un cablu deasupra capului, pe care o tragi în jos. Stai pe scaun, cu coapsele sub două role care te țin pe loc. Greutățile sunt într-o coloană, cu un știft pentru alegere.",
+  "@equipmentRecognizeLatPulldown": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageLatPulldown": "aparat cu scaun, două role pentru coapse și o bară lată prinsă sus de un cablu",
+  "equipmentRecognizeSeatedRow": "Are o pernă înclinată, pe care îți sprijini pieptul, și două mânere pe care le tragi spre tine. La presa de piept e invers: ai spatele pe spătar și împingi.",
+  "@equipmentRecognizeSeatedRow": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageSeatedRow": "cadru înclinat, cu perne pentru piept sus, două mânere și discuri pe un braț jos",
+  "equipmentRecognizeCable": "Are doi stâlpi, fiecare cu un cablu și un mâner. Scripetele urcă și coboară pe stâlp, deci poți trage de sus, din mijloc sau de jos. Fiecare parte are coloana ei de greutăți.",
+  "@equipmentRecognizeCable": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageCable": "doi stâlpi uniți sus, fiecare cu un scripete reglabil, un mâner și o coloană de greutăți",
+  "equipmentRecognizeLegPress": "Stai pe un scaun lăsat pe spate, cu tălpile pe o placă mare. Împingi placa în sus, pe două șine înclinate. Discurile de greutate se pun pe părțile ei laterale.",
+  "@equipmentRecognizeLegPress": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageLegPress": "aparat cu scaun lăsat pe spate și o placă pentru tălpi pe șine înclinate, cu discuri pe laterale",
+  "equipmentRecognizeLegExtension": "Stai pe scaun, cu spatele pe spătar. O rolă moale stă în fața gambelor, deasupra gleznelor, și o ridici îndreptând genunchii.",
+  "@equipmentRecognizeLegExtension": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageLegExtension": "aparat cu scaun și spătar, cu o rolă jos, în fața gambelor, și o coloană de greutăți",
+  "equipmentRecognizeLegCurl": "Te întinzi cu fața în jos pe o banchetă. O rolă moale stă în spatele gleznelor și o tragi spre fesieri, îndoind genunchii. Există și varianta în care stai pe scaun, tot cu rola în spatele gleznelor.",
+  "@equipmentRecognizeLegCurl": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageLegCurl": "aparat cu o banchetă pe care te întinzi, role pentru picioare la un capăt și o coloană de greutăți",
+  "equipmentRecognizeBench": "E o banchetă cu spătar care se ridică și se coboară în mai multe trepte. Sub spătar vezi un reglaj cu găuri sau cu trepte. Dacă spătarul nu se mișcă, e o bancă plată.",
+  "@equipmentRecognizeBench": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageBench": "bancă cu șezut și spătar ridicat, cu un reglaj cu găuri sub spătar",
+  "equipmentRecognizeFlatBench": "E o banchetă dreaptă, dintr-o singură bucată. Nu are spătar care se ridică și nicio piesă de reglaj.",
+  "@equipmentRecognizeFlatBench": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageFlatBench": "bancă dreaptă, dintr-o singură bucată, pe două picioare metalice",
+  "equipmentRecognizeDumbbells": "Sunt greutăți pentru câte o mână, cu capete care nu se schimbă. Au de obicei numărul de kilograme scris pe ele și stau perechi, pe un suport.",
+  "@equipmentRecognizeDumbbells": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageDumbbells": "două gantere cu capete hexagonale fixe",
+  "equipmentRecognizeAdjustableDumbbells": "Sunt gantere la care schimbi greutatea. Unele au discuri prinse cu câte o piuliță la capete, altele stau într-un suport și au un selector.",
+  "@equipmentRecognizeAdjustableDumbbells": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageAdjustableDumbbells": "două gantere cu discuri prinse cu piulițe la capete",
+  "equipmentRecognizeStraightBar": "E o bară lungă, cu loc pentru discuri la ambele capete. Partea de care o ții e dreaptă pe toată lungimea.",
+  "@equipmentRecognizeStraightBar": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageStraightBar": "bară lungă și dreaptă, cu câte un disc la fiecare capăt",
+  "equipmentRecognizeEzBar": "E o bară mai scurtă, cu partea de care o ții îndoită în zigzag. Discurile se pun la capete, ca la bara dreaptă.",
+  "@equipmentRecognizeEzBar": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageEzBar": "bară îndoită în zigzag la mijloc, cu câte un disc la fiecare capăt",
+  "equipmentRecognizePowerRack": "E un cadru metalic înalt, cu găuri în stâlpi. Are suporturi pentru bară, două brațe de siguranță și o bară de tracțiuni sus.",
+  "@equipmentRecognizePowerRack": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImagePowerRack": "cadru metalic înalt, cu bară de tracțiuni sus, suporturi pentru bară și două brațe de siguranță",
+  "equipmentRecognizeWallCable": "E un singur stâlp, prins de perete, cu un cablu sus și unul jos. Greutatea o pui tu: discuri așezate pe o tijă, nu o coloană cu știft.",
+  "@equipmentRecognizeWallCable": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageWallCable": "stâlp prins de perete, cu un mâner sus, unul jos și discuri pe o tijă",
+  "equipmentRecognizeRomanChair": "E o bancă înclinată, cu perne pentru șolduri și role care îți țin gleznele. Stai cu tălpile pe o placă, iar corpul rămâne liber de la șolduri în sus.",
+  "@equipmentRecognizeRomanChair": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageRomanChair": "cadru înclinat, cu două perne pentru șolduri sus și două role pentru glezne jos",
+  "equipmentRecognizeLegAttachment": "E o piesă prinsă la capătul unei bănci, cu role moi pentru picioare. Discurile se pun pe o tijă scurtă. Dacă are o coloană de greutăți, e un aparat de sală, nu un atașament.",
+  "@equipmentRecognizeLegAttachment": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageLegAttachment": "bancă având la un capăt un braț cu role pentru picioare și un disc pe o tijă",
+  "equipmentRecognizeAbWheel": "E o roată mică, cu câte un mâner în fiecare parte. Nu are cadru sau greutăți: o rulezi pe podea, ținând de mânere.",
+  "@equipmentRecognizeAbWheel": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageAbWheel": "roată mică, cu câte un mâner în fiecare parte",
+  "equipmentRecognizeBands": "Sunt benzi din cauciuc, închise ca o buclă. Au lățimi diferite: cu cât banda e mai lată, cu atât se întinde mai greu.",
+  "@equipmentRecognizeBands": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageBands": "patru benzi elastice în formă de buclă, de lățimi diferite",
+  "equipmentRecognizeBike": "Are șa, pedale și ghidon, ca o bicicletă, dar stă pe loc. Unele au o roată grea în față, altele un scaun cu spătar.",
+  "@equipmentRecognizeBike": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageBike": "bicicletă staționară cu șa, pedale, ghidon și o roată mare în față",
+  "equipmentRecognizeTreadmill": "Are o bandă lată care se mișcă sub tine, bare de care te poți ține și un ecran în față. De obicei are și un buton de oprire și o cheie de siguranță cu șnur.",
+  "@equipmentRecognizeTreadmill": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageTreadmill": "bandă lată pe un cadru jos, cu bare de sprijin și un ecran în față",
+  "equipmentRecognizeBenchPressStation": "E o bancă plată lipită de doi stâlpi, cu suporturi pe care stă bara. Spre deosebire de un rack, nu are brațe de siguranță și nici bară de tracțiuni. Bara și discurile se adaugă separat, ca „Bară dreaptă”.",
+  "@equipmentRecognizeBenchPressStation": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageBenchPressStation": "bancă plată cu doi stâlpi la un capăt, pe care stă o bară cu discuri",
+  "equipmentRecognizeSitUpBench": "E o bancă înclinată, cu role din burete la capătul înalt, sub care îți fixezi picioarele. Te întinzi pe ea cu capul în jos. La banca romană, pernele sunt la șolduri, iar trunchiul rămâne liber.",
+  "@equipmentRecognizeSitUpBench": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "equipmentImageSitUpBench": "bancă înclinată, cu două perechi de role din burete la capătul înalt",
   "equipmentPowerRack": "Rack cu bară de tracțiuni",
   "equipmentPowerRackDetail": "Cu suporturi și brațe de siguranță",
   "equipmentWallCable": "Scripete de perete",
@@ -886,6 +1050,8 @@
   "exerciseEzBarSkullCrusherShort": "Triceps cu bara EZ",
   "exerciseCableKneelingCrunchShort": "Abdomene la scripete",
   "exerciseAbWheelRolloutKneelingShort": "Roata pentru abdomen",
+  "exerciseDeclineBenchCrunchShort": "Abdomene pe bancă",
+  "exerciseDeclineBenchKneeRaiseShort": "Ridicări de genunchi",
   "exerciseInclineDumbbellPress": "Împins înclinat cu gantere",
   "exerciseCableChestPress": "Împins la scripete, din picioare",
   "exerciseDumbbellFloorPress": "Împins cu gantere de pe podea",
@@ -935,6 +1101,8 @@
   "exerciseEzBarSkullCrusher": "Extensii triceps culcat cu bara EZ",
   "exerciseCableKneelingCrunch": "Abdomene la scripete, din genunchi",
   "exerciseAbWheelRolloutKneeling": "Roata pentru abdomen, din genunchi",
+  "exerciseDeclineBenchCrunch": "Abdomene pe banca declinată",
+  "exerciseDeclineBenchKneeRaise": "Ridicări de genunchi pe banca declinată",
   "captureTimerShort": "{seconds} s",
   "@captureTimerShort": {
     "placeholders": {
@@ -1383,7 +1551,10 @@
     "description": "Pasul 14E: ghid nou, de verificat de un antrenor înainte de lansare (TODO)."
   },
   "guideBarbellBenchPressStep2": "Coboară bara controlat până atinge ușor pieptul, cu coatele puțin spre corp.",
-  "guideBarbellBenchPressStep3": "Împinge bara în sus, expirând, până la brațe întinse.",
+  "guideBarbellBenchPressStep3": "Împinge bara în sus, expirând, până la brațe întinse. La greutăți mari, lucrează cu cineva lângă tine.",
+  "@guideBarbellBenchPressStep3": {
+    "description": "Recomandarea cu cineva alături e nouă (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "guideBarbellBenchPressMistake": "lași coatele să plece lateral, în linie cu umerii. Ține-le puțin spre corp.",
   "guideBarbellOverheadPressStep1": "Ține bara pe umeri, cu mâinile puțin mai larg decât umerii și picioarele la lățimea șoldurilor.",
   "@guideBarbellOverheadPressStep1": {
@@ -1469,6 +1640,20 @@
   "guideAbWheelRolloutKneelingStep2": "Rulează roata în față doar cât poți ține spatele drept și abdomenul strâns.",
   "guideAbWheelRolloutKneelingStep3": "Trage roata înapoi spre genunchi, din abdomen.",
   "guideAbWheelRolloutKneelingMistake": "ți se lasă spatele jos spre sol. Mergi mai puțin în față.",
+  "guideDeclineBenchCrunchStep1": "Alege un unghi mic al băncii, fixează-ți picioarele sub role și întinde-te pe spate, cu mâinile pe piept.",
+  "@guideDeclineBenchCrunchStep1": {
+    "description": "Ghid nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "guideDeclineBenchCrunchStep2": "Ridică umerii și partea de sus a spatelui, expirând, ca și cum ai aduna coastele spre bazin.",
+  "guideDeclineBenchCrunchStep3": "Coboară lent, până când omoplații ating banca; după ultima repetare, ridică-te încet.",
+  "guideDeclineBenchCrunchMistake": "te tragi cu mâinile de ceafă sau te ridici cu avânt. Ține mâinile pe piept și mișcă-te lent.",
+  "guideDeclineBenchKneeRaiseStep1": "Alege un unghi mic al băncii, întinde-te pe spate cu capul spre capătul înalt și ține-te de role.",
+  "@guideDeclineBenchKneeRaiseStep1": {
+    "description": "Ghid nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "guideDeclineBenchKneeRaiseStep2": "Adu genunchii spre piept, expirând, până când bazinul se desprinde puțin de bancă.",
+  "guideDeclineBenchKneeRaiseStep3": "Coboară picioarele lent, doar cât poți ține zona lombară lipită de bancă.",
+  "guideDeclineBenchKneeRaiseMistake": "lași picioarele să cadă și arcuiești spatele. Coboară-le mai puțin și mai lent.",
   "workoutClose": "Închide antrenamentul",
   "workoutProgress": "{session} · exercițiul {index} din {total}",
   "@workoutProgress": {
@@ -1630,6 +1815,10 @@
   "@warmupBike": {
     "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
   },
+  "warmupTreadmill": "3 minute de mers alert pe bandă, fără să alergi.",
+  "@warmupTreadmill": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
   "warmupHighKnees": "3 minute de mers pe loc cu genunchii sus, într-un ritm ușor.",
   "@warmupHighKnees": {
     "description": "Text nou (28.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
@@ -1659,6 +1848,14 @@
   "warmupBikeStep2": "Pedalează lin, cu rezistență mică.",
   "warmupBikeStep3": "Păstrează un ritm la care poți vorbi.",
   "warmupBikeMistake": "pornești cu rezistență mare. Începe ușor, ca să te încălzești treptat.",
+  "warmupTreadmillName": "Mers alert pe bandă",
+  "warmupTreadmillStep1": "Prinde cheia de siguranță de haine și pornește banda la viteza cea mai mică, cu panta la 0.",
+  "@warmupTreadmillStep1": {
+    "description": "Text nou (31.12.2026), de verificat de un antrenor înainte de lansare (LANSARE.md)."
+  },
+  "warmupTreadmillStep2": "Crește viteza treptat, până la un mers alert la care poți vorbi.",
+  "warmupTreadmillStep3": "La final, redu viteza treptat și coboară doar când banda s-a oprit.",
+  "warmupTreadmillMistake": "te ții tot timpul de bare. Dacă ai nevoie de ele, redu viteza.",
   "warmupHighKneesName": "Mers pe loc cu genunchii sus",
   "warmupHighKneesStep1": "Stai drept, cu tălpile la lățimea șoldurilor.",
   "@warmupHighKneesStep1": {

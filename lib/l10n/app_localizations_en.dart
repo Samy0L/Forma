@@ -387,6 +387,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planWarmupDetail => '· bike + mobility';
 
   @override
+  String get planWarmupTreadmillDetail => '· treadmill walk + mobility';
+
+  @override
   String planCooldown(int minutes) {
     return 'Cool-down · $minutes min';
   }
@@ -1132,10 +1135,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get equipmentLatPulldownDetail => 'Wide bar, from above';
 
   @override
-  String get equipmentSeatedRow => 'Seated row machine';
+  String get equipmentSeatedRow => 'Chest-supported row';
 
   @override
-  String get equipmentSeatedRowDetail => 'Seated, chest supported';
+  String get equipmentSeatedRowDetail => 'With a chest pad';
 
   @override
   String get equipmentCableDetail => 'Adjustable high–low, 2 handles';
@@ -1181,6 +1184,248 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get equipmentBikeDetail => 'For the warm-up';
+
+  @override
+  String get equipmentTreadmill => 'Treadmill';
+
+  @override
+  String get equipmentTreadmillDetail => 'For the warm-up';
+
+  @override
+  String get equipmentBenchPressStation => 'Bench press station';
+
+  @override
+  String get equipmentBenchPressStationDetail => 'With fixed bar supports';
+
+  @override
+  String get equipmentSitUpBench => 'Decline sit-up bench';
+
+  @override
+  String get equipmentSitUpBenchDetail => 'Sloped, with leg rollers';
+
+  @override
+  String get equipmentRecognizeTitle => 'How to recognize it';
+
+  @override
+  String get equipmentNotThis => 'Not this one';
+
+  @override
+  String get equipmentHaveThis => 'I have this';
+
+  @override
+  String get equipmentPlaceGym => 'At the gym';
+
+  @override
+  String get equipmentPlaceHome => 'At home';
+
+  @override
+  String get equipmentPlaceBoth => 'At the gym or at home';
+
+  @override
+  String equipmentPlaceDetail(String place, String detail) {
+    return '$place · $detail';
+  }
+
+  @override
+  String equipmentImageOpen(String name) {
+    return 'What it looks like: $name';
+  }
+
+  @override
+  String equipmentImageAlt(String name, String description) {
+    return '$name: $description';
+  }
+
+  @override
+  String get equipmentRecognizeChestPress =>
+      'You sit with your back against the pad. The handles are in front of your chest and you push them forward. The weights are in a stack behind you, with a pin to choose from.';
+
+  @override
+  String get equipmentImageChestPress =>
+      'machine with a seat and back pad, handles in front of the chest and a weight stack behind';
+
+  @override
+  String get equipmentRecognizeShoulderPress =>
+      'You sit with your back against the pad. The handles are at shoulder height or above and you push them up, overhead. The weights are in a stack behind you, with a pin to choose from.';
+
+  @override
+  String get equipmentImageShoulderPress =>
+      'machine with a seat and back pad, handles above the shoulders and a weight stack behind';
+
+  @override
+  String get equipmentRecognizeLatPulldown =>
+      'It has a wide bar on a cable above your head, which you pull down. You sit with your thighs under two rollers that hold you in place. The weights are in a stack, with a pin to choose from.';
+
+  @override
+  String get equipmentImageLatPulldown =>
+      'machine with a seat, two thigh rollers and a wide bar hanging from a cable above';
+
+  @override
+  String get equipmentRecognizeSeatedRow =>
+      'It has a sloped pad that supports your chest and two handles that you pull toward you. On a chest press it is the other way around: your back is on the pad and you push.';
+
+  @override
+  String get equipmentImageSeatedRow =>
+      'sloped frame with chest pads at the top, two handles and weight plates on a low arm';
+
+  @override
+  String get equipmentRecognizeCable =>
+      'It has two columns, each with a cable and a handle. The pulley slides up and down the column, so you can pull from high, middle or low. Each side has its own weight stack.';
+
+  @override
+  String get equipmentImageCable =>
+      'two columns joined at the top, each with an adjustable pulley, a handle and a weight stack';
+
+  @override
+  String get equipmentRecognizeLegPress =>
+      'You sit in a reclined seat with your feet on a large plate. You push the plate up along two angled rails. Weight plates go on its sides.';
+
+  @override
+  String get equipmentImageLegPress =>
+      'machine with a reclined seat and a foot plate on angled rails, with weight plates on the sides';
+
+  @override
+  String get equipmentRecognizeLegExtension =>
+      'You sit with your back against the pad. A padded roller rests in front of your shins, above the ankles, and you lift it by straightening your knees.';
+
+  @override
+  String get equipmentImageLegExtension =>
+      'machine with a seat and back pad, a low roller in front of the shins and a weight stack';
+
+  @override
+  String get equipmentRecognizeLegCurl =>
+      'You lie face down on a bench. A padded roller rests behind your ankles and you pull it toward your glutes by bending your knees. There is also a seated version, with the roller behind the ankles too.';
+
+  @override
+  String get equipmentImageLegCurl =>
+      'machine with a bench to lie on, leg rollers at one end and a weight stack';
+
+  @override
+  String get equipmentRecognizeBench =>
+      'It is a bench with a backrest that moves up and down in several steps. Under the backrest you can see an adjuster with holes or notches. If the backrest does not move, it is a flat bench.';
+
+  @override
+  String get equipmentImageBench =>
+      'bench with a seat and a raised backrest, with a perforated adjuster underneath';
+
+  @override
+  String get equipmentRecognizeFlatBench =>
+      'It is a straight, one-piece bench. It has no backrest to raise and no adjuster.';
+
+  @override
+  String get equipmentImageFlatBench =>
+      'straight one-piece bench on two metal legs';
+
+  @override
+  String get equipmentRecognizeDumbbells =>
+      'They are weights for one hand each, with heads that do not change. The weight is usually written on them and they come in pairs, on a rack.';
+
+  @override
+  String get equipmentImageDumbbells =>
+      'two dumbbells with fixed hexagonal heads';
+
+  @override
+  String get equipmentRecognizeAdjustableDumbbells =>
+      'They are dumbbells whose weight you can change. Some have plates held by a nut at each end, others sit in a cradle and have a selector.';
+
+  @override
+  String get equipmentImageAdjustableDumbbells =>
+      'two dumbbells with plates held by nuts at the ends';
+
+  @override
+  String get equipmentRecognizeStraightBar =>
+      'It is a long bar with room for plates at both ends. The part you hold is straight all the way.';
+
+  @override
+  String get equipmentImageStraightBar =>
+      'long straight bar with a plate at each end';
+
+  @override
+  String get equipmentRecognizeEzBar =>
+      'It is a shorter bar and the part you hold is bent in a zigzag. Plates go on the ends, as on a straight bar.';
+
+  @override
+  String get equipmentImageEzBar =>
+      'bar bent in a zigzag in the middle, with a plate at each end';
+
+  @override
+  String get equipmentRecognizePowerRack =>
+      'It is a tall metal frame with holes in the uprights. It has hooks for the bar, two safety arms and a pull-up bar on top.';
+
+  @override
+  String get equipmentImagePowerRack =>
+      'tall metal frame with a pull-up bar on top, bar hooks and two safety arms';
+
+  @override
+  String get equipmentRecognizeWallCable =>
+      'It is a single column fixed to the wall, with one cable up high and one down low. You load the weight yourself: plates on a rod, not a stack with a pin.';
+
+  @override
+  String get equipmentImageWallCable =>
+      'column fixed to a wall, with a high handle, a low handle and plates on a rod';
+
+  @override
+  String get equipmentRecognizeRomanChair =>
+      'It is an angled bench with hip pads and rollers that hold your ankles. Your feet rest on a plate and your body is free from the hips up.';
+
+  @override
+  String get equipmentImageRomanChair =>
+      'angled frame with two hip pads at the top and two ankle rollers at the bottom';
+
+  @override
+  String get equipmentRecognizeLegAttachment =>
+      'It is a part fixed to the end of a bench, with padded leg rollers. Plates go on a short rod. If it has a weight stack, it is a gym machine, not an attachment.';
+
+  @override
+  String get equipmentImageLegAttachment =>
+      'bench with an arm at one end that holds leg rollers and a plate on a rod';
+
+  @override
+  String get equipmentRecognizeAbWheel =>
+      'It is a small wheel with a handle on each side. It has no frame or weights: you roll it on the floor, holding the handles.';
+
+  @override
+  String get equipmentImageAbWheel => 'small wheel with a handle on each side';
+
+  @override
+  String get equipmentRecognizeBands =>
+      'They are rubber bands closed in a loop. They come in different widths: the wider the band, the harder it is to stretch.';
+
+  @override
+  String get equipmentImageBands =>
+      'four loop-shaped resistance bands of different widths';
+
+  @override
+  String get equipmentRecognizeBike =>
+      'It has a saddle, pedals and handlebars, like a bicycle, but it stays in place. Some have a heavy wheel at the front, others a seat with a backrest.';
+
+  @override
+  String get equipmentImageBike =>
+      'stationary bike with a saddle, pedals, handlebars and a large wheel at the front';
+
+  @override
+  String get equipmentRecognizeTreadmill =>
+      'It has a wide belt that moves under you, rails you can hold and a screen in front. It usually also has a stop button and a safety key on a cord.';
+
+  @override
+  String get equipmentImageTreadmill =>
+      'wide belt on a low frame, with handrails and a screen in front';
+
+  @override
+  String get equipmentRecognizeBenchPressStation =>
+      'It is a flat bench joined to two uprights with supports that hold the bar. Unlike a rack, it has no safety arms and no pull-up bar. Add the bar and plates separately, as “Straight bar”.';
+
+  @override
+  String get equipmentImageBenchPressStation =>
+      'flat bench with two uprights at one end, holding a loaded barbell';
+
+  @override
+  String get equipmentRecognizeSitUpBench =>
+      'It is a sloped bench with foam rollers at the high end that hold your legs in place. You lie on it with your head at the low end. On a roman chair, the pads are at your hips and your upper body is free.';
+
+  @override
+  String get equipmentImageSitUpBench =>
+      'sloped bench with two pairs of foam rollers at the high end';
 
   @override
   String get equipmentPowerRack => 'Rack with pull-up bar';
@@ -1520,6 +1765,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseAbWheelRolloutKneelingShort => 'Ab wheel rollout';
 
   @override
+  String get exerciseDeclineBenchCrunchShort => 'Decline crunch';
+
+  @override
+  String get exerciseDeclineBenchKneeRaiseShort => 'Knee raise';
+
+  @override
   String get exerciseInclineDumbbellPress => 'Incline dumbbell press';
 
   @override
@@ -1665,6 +1916,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exerciseAbWheelRolloutKneeling => 'Kneeling ab wheel rollout';
+
+  @override
+  String get exerciseDeclineBenchCrunch => 'Decline bench crunch';
+
+  @override
+  String get exerciseDeclineBenchKneeRaise => 'Decline bench knee raise';
 
   @override
   String captureTimerShort(int seconds) {
@@ -2768,7 +3025,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideBarbellBenchPressStep3 =>
-      'Press the bar up as you breathe out, to straight arms.';
+      'Press the bar up as you breathe out, to straight arms. With heavy weights, train with someone next to you.';
 
   @override
   String get guideBarbellBenchPressMistake =>
@@ -2964,6 +3221,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'your lower back sags toward the floor. Roll out less far.';
 
   @override
+  String get guideDeclineBenchCrunchStep1 =>
+      'Set the bench to a small angle, hook your legs under the rollers and lie back with your hands on your chest.';
+
+  @override
+  String get guideDeclineBenchCrunchStep2 =>
+      'Lift your shoulders and upper back as you breathe out, as if bringing your ribs toward your pelvis.';
+
+  @override
+  String get guideDeclineBenchCrunchStep3 =>
+      'Lower slowly until your shoulder blades touch the bench; after the last rep, get up slowly.';
+
+  @override
+  String get guideDeclineBenchCrunchMistake =>
+      'you pull on your neck or swing yourself up. Keep your hands on your chest and move slowly.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseStep1 =>
+      'Set the bench to a small angle, lie on your back with your head at the high end and hold on to the rollers.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseStep2 =>
+      'Bring your knees toward your chest as you breathe out, until your hips lift slightly off the bench.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseStep3 =>
+      'Lower your legs slowly, only as far as you can keep your lower back on the bench.';
+
+  @override
+  String get guideDeclineBenchKneeRaiseMistake =>
+      'you let your legs drop and arch your back. Lower them less and more slowly.';
+
+  @override
   String get workoutClose => 'Close the workout';
 
   @override
@@ -3091,6 +3380,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get warmupBike => '3 minutes on the bike, at an easy pace.';
 
   @override
+  String get warmupTreadmill =>
+      '3 minutes of brisk walking on the treadmill, no running.';
+
+  @override
   String get warmupHighKnees =>
       '3 minutes of marching in place with high knees, at an easy pace.';
 
@@ -3126,6 +3419,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get warmupBikeMistake =>
       'you start with high resistance. Begin easy, so you warm up gradually.';
+
+  @override
+  String get warmupTreadmillName => 'Brisk treadmill walk';
+
+  @override
+  String get warmupTreadmillStep1 =>
+      'Clip the safety key to your clothes and start the belt at its lowest speed, with no incline.';
+
+  @override
+  String get warmupTreadmillStep2 =>
+      'Raise the speed gradually to a brisk walk at which you can still talk.';
+
+  @override
+  String get warmupTreadmillStep3 =>
+      'At the end, lower the speed gradually and step off only once the belt has stopped.';
+
+  @override
+  String get warmupTreadmillMistake =>
+      'you hold on to the handrails the whole time. If you need them, slow down.';
 
   @override
   String get warmupHighKneesName => 'March in place, high knees';

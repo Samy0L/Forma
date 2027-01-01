@@ -122,6 +122,9 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.abWheel => l.equipmentAbWheel,
     EquipmentType.resistanceBands => l.equipmentBands,
     EquipmentType.exerciseBike => l.equipmentBike,
+    EquipmentType.treadmill => l.equipmentTreadmill,
+    EquipmentType.benchPressStation => l.equipmentBenchPressStation,
+    EquipmentType.sitUpBench => l.equipmentSitUpBench,
   };
 
   String detail(AppLocalizations l) => switch (this) {
@@ -146,6 +149,9 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.abWheel => l.equipmentAbWheelDetail,
     EquipmentType.resistanceBands => l.equipmentBandsDetail,
     EquipmentType.exerciseBike => l.equipmentBikeDetail,
+    EquipmentType.treadmill => l.equipmentTreadmillDetail,
+    EquipmentType.benchPressStation => l.equipmentBenchPressStationDetail,
+    EquipmentType.sitUpBench => l.equipmentSitUpBenchDetail,
   };
 
   /// Numele variantei, când utilizatorul alege între ele („Bară dreaptă” / „Bară EZ”).
@@ -161,16 +167,92 @@ extension EquipmentTypeL10n on EquipmentType {
     _ => detail(l),
   };
 
+  /// „Cum îl recunoști” (AparatDetaliu), ro/en, de verificat de un antrenor (LANSARE.md).
+  String recognize(AppLocalizations l) => switch (this) {
+    EquipmentType.chestPressMachine => l.equipmentRecognizeChestPress,
+    EquipmentType.shoulderPressMachine => l.equipmentRecognizeShoulderPress,
+    EquipmentType.latPulldownMachine => l.equipmentRecognizeLatPulldown,
+    EquipmentType.seatedRowMachine => l.equipmentRecognizeSeatedRow,
+    EquipmentType.cableStation => l.equipmentRecognizeCable,
+    EquipmentType.legPressMachine => l.equipmentRecognizeLegPress,
+    EquipmentType.legExtensionMachine => l.equipmentRecognizeLegExtension,
+    EquipmentType.legCurlMachine => l.equipmentRecognizeLegCurl,
+    EquipmentType.adjustableBench => l.equipmentRecognizeBench,
+    EquipmentType.flatBench => l.equipmentRecognizeFlatBench,
+    EquipmentType.dumbbells => l.equipmentRecognizeDumbbells,
+    EquipmentType.adjustableDumbbells => l.equipmentRecognizeAdjustableDumbbells,
+    EquipmentType.barbell => l.equipmentRecognizeStraightBar,
+    EquipmentType.ezBar => l.equipmentRecognizeEzBar,
+    EquipmentType.powerRack => l.equipmentRecognizePowerRack,
+    EquipmentType.wallCable => l.equipmentRecognizeWallCable,
+    EquipmentType.romanChair => l.equipmentRecognizeRomanChair,
+    EquipmentType.benchLegAttachment => l.equipmentRecognizeLegAttachment,
+    EquipmentType.abWheel => l.equipmentRecognizeAbWheel,
+    EquipmentType.resistanceBands => l.equipmentRecognizeBands,
+    EquipmentType.exerciseBike => l.equipmentRecognizeBike,
+    EquipmentType.treadmill => l.equipmentRecognizeTreadmill,
+    EquipmentType.benchPressStation => l.equipmentRecognizeBenchPressStation,
+    EquipmentType.sitUpBench => l.equipmentRecognizeSitUpBench,
+  };
+
+  /// Ce se vede în imagine, pentru cititorul de ecran; `null` cât timp aparatul nu are imagine.
+  String? imageDescription(AppLocalizations l) => switch (this) {
+    EquipmentType.chestPressMachine => l.equipmentImageChestPress,
+    EquipmentType.shoulderPressMachine => l.equipmentImageShoulderPress,
+    EquipmentType.latPulldownMachine => l.equipmentImageLatPulldown,
+    EquipmentType.seatedRowMachine => l.equipmentImageSeatedRow,
+    EquipmentType.cableStation => l.equipmentImageCable,
+    EquipmentType.legPressMachine => l.equipmentImageLegPress,
+    EquipmentType.legExtensionMachine => l.equipmentImageLegExtension,
+    EquipmentType.legCurlMachine => l.equipmentImageLegCurl,
+    EquipmentType.adjustableBench => l.equipmentImageBench,
+    EquipmentType.flatBench => l.equipmentImageFlatBench,
+    EquipmentType.dumbbells => l.equipmentImageDumbbells,
+    EquipmentType.adjustableDumbbells => l.equipmentImageAdjustableDumbbells,
+    EquipmentType.barbell => l.equipmentImageStraightBar,
+    EquipmentType.ezBar => l.equipmentImageEzBar,
+    EquipmentType.powerRack => l.equipmentImagePowerRack,
+    EquipmentType.wallCable => l.equipmentImageWallCable,
+    EquipmentType.romanChair => l.equipmentImageRomanChair,
+    EquipmentType.benchLegAttachment => l.equipmentImageLegAttachment,
+    EquipmentType.abWheel => l.equipmentImageAbWheel,
+    EquipmentType.resistanceBands => l.equipmentImageBands,
+    EquipmentType.exerciseBike => l.equipmentImageBike,
+    EquipmentType.treadmill => l.equipmentImageTreadmill,
+    EquipmentType.benchPressStation => l.equipmentImageBenchPressStation,
+    EquipmentType.sitUpBench => l.equipmentImageSitUpBench,
+  };
+
+  /// „La sală · aparat cu greutăți pe ghidaj”: unde se găsește de obicei și detaliul din listă.
+  String placeDetail(AppLocalizations l) {
+    final place = switch (this) {
+      EquipmentType.chestPressMachine ||
+      EquipmentType.shoulderPressMachine ||
+      EquipmentType.latPulldownMachine ||
+      EquipmentType.seatedRowMachine ||
+      EquipmentType.cableStation ||
+      EquipmentType.legPressMachine ||
+      EquipmentType.legExtensionMachine ||
+      EquipmentType.legCurlMachine => l.equipmentPlaceGym,
+      EquipmentType.wallCable ||
+      EquipmentType.benchLegAttachment => l.equipmentPlaceHome,
+      _ => l.equipmentPlaceBoth,
+    };
+    final detail = variantDetail(l);
+    return l.equipmentPlaceDetail(place, detail.substring(0, 1).toLowerCase() + detail.substring(1));
+  }
+
   /// Aparatele cu care poate fi confundat (aceeași familie), inclusiv el însuși. Familiile erau
   /// tipurile care împărțeau o iconiță până la iconițele pe tip (Etapa 13); echipamentul de la
-  /// pasul 14E e fiecare familia lui: un rack nu se confundă cu o bară.
+  /// pasul 14E e fiecare familia lui: un rack nu se confundă cu o bară. Banca cu suport pentru
+  /// împins e o bancă plată cu suporturi, deci stă la bănci.
   List<EquipmentType> get similar => _families.firstWhere((f) => f.contains(this), orElse: () => [this]);
 
   static const List<List<EquipmentType>> _families = [
     [EquipmentType.chestPressMachine, EquipmentType.shoulderPressMachine],
     [EquipmentType.latPulldownMachine, EquipmentType.seatedRowMachine, EquipmentType.cableStation],
     [EquipmentType.legPressMachine, EquipmentType.legExtensionMachine, EquipmentType.legCurlMachine],
-    [EquipmentType.adjustableBench, EquipmentType.flatBench],
+    [EquipmentType.adjustableBench, EquipmentType.flatBench, EquipmentType.benchPressStation],
     [EquipmentType.dumbbells, EquipmentType.adjustableDumbbells],
     [EquipmentType.barbell, EquipmentType.ezBar],
   ];
@@ -202,6 +284,9 @@ extension EquipmentTypeL10n on EquipmentType {
     EquipmentType.abWheel => AppIcons.abWheel,
     EquipmentType.resistanceBands => AppIcons.resistanceBands,
     EquipmentType.exerciseBike => AppIcons.bike,
+    EquipmentType.treadmill => AppIcons.treadmill,
+    EquipmentType.benchPressStation => AppIcons.benchPressStation,
+    EquipmentType.sitUpBench => AppIcons.sitUpBench,
   };
 
 }

@@ -64,7 +64,7 @@ abstract final class ExerciseMediaCatalog {
     ),
     _simple(ExerciseId.dumbbellLateralRaise, ExercisePosition.standing, CueText.shouldersDown, CueText.controlDown),
     _simple(ExerciseId.seatedCableRow, ExercisePosition.seated, CueText.pullElbows, CueText.backStraight),
-    _simple(ExerciseId.machineRow, ExercisePosition.seated, CueText.pullElbows, CueText.shouldersDown),
+    _simple(ExerciseId.machineRow, ExercisePosition.standing, CueText.pullElbows, CueText.shouldersDown),
     _simple(ExerciseId.oneArmDumbbellRow, ExercisePosition.handSupported, CueText.pullElbows, CueText.backStraight),
     _simple(ExerciseId.barbellRow, ExercisePosition.bentOver, CueText.pullElbows, CueText.backStraight),
     _simple(ExerciseId.proneYRaise, ExercisePosition.faceDown, CueText.shoulderBladesBack, CueText.controlDown),
@@ -108,5 +108,8 @@ abstract final class ExerciseMediaCatalog {
     _simple(ExerciseId.ezBarSkullCrusher, ExercisePosition.lying, CueText.elbowsStill, CueText.controlDown),
     _simple(ExerciseId.cableKneelingCrunch, ExercisePosition.onKnees, CueText.coreTight, CueText.slowAndSmooth),
     _simple(ExerciseId.abWheelRolloutKneeling, ExercisePosition.onKnees, CueText.coreTight, CueText.lowerBackDown),
+    // Banca pentru abdomene (31.12.2026).
+    _simple(ExerciseId.declineBenchCrunch, ExercisePosition.lying, CueText.coreTight, CueText.controlDown),
+    _simple(ExerciseId.declineBenchKneeRaise, ExercisePosition.lying, CueText.coreTight, CueText.lowerBackDown),
   ];
 }

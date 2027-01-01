@@ -70,13 +70,20 @@ void main() {
       ),
     );
     expect(find.text('3 minute pe bicicletă, într-un ritm ușor.'), findsOneWidget);
-    expect(_titles(tester), hasLength(WarmupCardio.values.length));
-    expect(_titles(tester).first, 'Bicicletă');
+    expect(_titles(tester), ['Bicicletă', 'Mers pe loc cu genunchii sus', 'Pași laterali cu brațele sus', 'Mers pe loc']);
     expect(find.text('Bicicletă · 3 min'), findsOneWidget);
     // Aparatul e ocupat: trece pe o variantă fără aparat.
     await _tap(tester, 'Mers pe loc');
     await _tap(tester, 'Alege varianta');
     expect(find.text('3 minute de mers pe loc, într-un ritm ușor.'), findsOneWidget);
+  });
+
+  testWidgets('cu bandă de alergat în profil: mers alert pe bandă, cu ghidul lui', (tester) async {
+    await _open(tester, designInput(equipment: {...designGym, EquipmentType.treadmill}));
+    expect(find.text('3 minute de mers alert pe bandă, fără să alergi.'), findsOneWidget);
+    expect(_titles(tester).first, 'Mers alert pe bandă');
+    expect(find.text('Bandă de alergat · 3 min'), findsOneWidget);
+    expect(find.textContaining('coboară doar când banda s-a oprit'), findsOneWidget);
   });
 
   testWidgets('închisă fără alegere: rămâne varianta de dinainte', (tester) async {
@@ -97,7 +104,7 @@ void main() {
       testWidgets('încape, cu text 1,3× și ținte de atingere · ${locale.languageCode} ${size.width}', (tester) async {
         await _open(
           tester,
-          designInput(equipment: {...designGym, EquipmentType.exerciseBike}),
+          designInput(equipment: {...designGym, EquipmentType.exerciseBike, EquipmentType.treadmill}),
           locale: locale,
           size: size,
           textScale: 1.3,

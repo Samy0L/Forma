@@ -99,7 +99,7 @@ class CatalogTest(unittest.TestCase):
         body = re.sub(r'///.*', '', body)
         dart = [name.strip() for name in body.split(',') if name.strip()]
         self.assertEqual(list(catalog.TYPES), dart)
-        self.assertEqual(len(catalog.TYPES), 21)
+        self.assertEqual(len(catalog.TYPES), 24)
 
     def test_schema_foloseste_aceleasi_tipuri(self):
         props = answer.SCHEMA['properties']
@@ -138,7 +138,7 @@ class AnswerTest(unittest.TestCase):
             'nu e JSON': 'banca romana',
             'listă': '[]',
             'câmp în plus': json.dumps({'status': 'none', 'type': None, 'alternatives': [], 'confidence': 1, 'x': 1}),
-            'tip necunoscut': reply_json('confident', 'treadmill'),
+            'tip necunoscut': reply_json('confident', 'rowingMachine'),
             'sigur fără tip': reply_json('confident', None),
             'sigur cu variante': reply_json('confident', 'barbell', ['barbell', 'ezBar']),
             'nesigur cu o variantă': reply_json('unsure', 'barbell', ['barbell'], 0.3),
@@ -297,7 +297,7 @@ class FolderLabelsTest(TempFolder):
         for part in ('folder necunoscut „birou”', 'folder necunoscut „sala/banca_romana”',
                      'folder neașteptat „sala/abWheel/mai_adanc”', '„e.jpg” stă direct în folder',
                      '„acasa/f.jpg” stă direct în folderul profilului', '„sala/abWheel/g.heic” nu e JPEG',
-                     'Tipurile valide: nimic, chestPressMachine,', 'exerciseBike.'):
+                     'Tipurile valide: nimic, chestPressMachine,', 'sitUpBench.'):
             self.assertIn(part, message)
         self.assertFalse((self.dir / dataset.LABELS_FILE).exists())
 

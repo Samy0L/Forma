@@ -12,6 +12,7 @@ import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/onboarding/data/cloud_equipment_recognizer.dart';
 import 'package:forma/features/onboarding/domain/equipment.dart';
 import 'package:forma/features/onboarding/domain/equipment_recognizer.dart';
+import 'package:forma/features/onboarding/presentation/equipment_image.dart';
 import 'package:forma/features/onboarding/presentation/onboarding_controller.dart';
 import 'package:forma/features/onboarding/presentation/manual_equipment_picker.dart';
 import 'package:forma/features/onboarding/presentation/onboarding_l10n.dart';
@@ -25,7 +26,7 @@ import '../../support/touch_targets.dart';
 
 const _user = AccountUser(id: 'u1', email: 'ana@example.com', emailConfirmed: true);
 
-/// Alegerea manuală: lista celor 21 de aparate, cu iconițele pe tip (Etapa 13).
+/// Alegerea manuală: lista celor 24 de aparate, cu miniaturile lor.
 void main() {
   setUpAll(loadAppFonts);
   late FakeAccountRepository account;
@@ -66,21 +67,21 @@ void main() {
     return container;
   }
 
-  group('iconițele pe tip', () {
-    testWidgets('fiecare din cele 21 de rânduri are iconița tipului lui, fără repetări', (tester) async {
+  group('miniaturile pe tip', () {
+    testWidgets('fiecare din cele 24 de rânduri are miniatura tipului lui, fără repetări', (tester) async {
       final ro = lookupAppLocalizations(const Locale('ro'));
       await openPicker(tester);
-      final icons = tester.widgetList<ListRowIcon>(find.byType(ListRowIcon)).map((w) => w.icon).toList();
-      expect(icons, hasLength(EquipmentType.values.length));
-      expect(icons.toSet(), {for (final t in EquipmentType.values) t.icon});
+      final types = tester.widgetList<EquipmentImageThumb>(find.byType(EquipmentImageThumb)).map((w) => w.type);
+      expect(types, EquipmentType.values);
       for (final t in EquipmentType.values) {
         final row = find.ancestor(of: find.text(t.variantName(ro)), matching: find.byType(ListRow));
-        final icon = tester.widget<ListRowIcon>(find.descendant(of: row.first, matching: find.byType(ListRowIcon)));
-        expect(icon.icon, same(t.icon), reason: EnumName(t).name);
+        final thumb = find.descendant(of: row.first, matching: find.byType(EquipmentImageThumb));
+        expect(tester.widget<EquipmentImageThumb>(thumb).type, t, reason: EnumName(t).name);
+        expect(tester.getSize(row.first).height, 68);
       }
     });
 
-    testWidgets('aparatul ales apare pe Scanare și în Echipament cu aceeași iconiță', (tester) async {
+    testWidgets('aparatul ales apare pe Scanare și în Echipament cu miniatura lui', (tester) async {
       final container = await openPicker(tester);
       await tester.enterText(find.byType(EditableText), 'reglabile');
       await tester.pumpAndSettle();
@@ -93,8 +94,8 @@ void main() {
       await tester.pumpAndSettle();
       final row = find.ancestor(of: find.text('Gantere reglabile'), matching: find.byType(ListRow));
       expect(
-        tester.widget<ListRowIcon>(find.descendant(of: row.first, matching: find.byType(ListRowIcon))).icon,
-        same(AppIcons.adjustableDumbbells),
+        tester.widget<EquipmentImageThumb>(find.descendant(of: row.first, matching: find.byType(EquipmentImageThumb))).type,
+        EquipmentType.adjustableDumbbells,
       );
     });
   });
@@ -117,7 +118,7 @@ void main() {
           .length;
     }
 
-    testWidgets('la 320 × 568: miniatura de 56 lângă titlu, motivul scurt și ~5 rânduri', (tester) async {
+    testWidgets('la 320 × 568: miniatura de 56 lângă titlu, motivul scurt și 4 rânduri întregi', (tester) async {
       final semantics = tester.ensureSemantics();
       await openPicker(tester, size: smallScreen);
       final thumb = tester.getRect(photo());
@@ -131,9 +132,10 @@ void main() {
       final short = inSheet(find.text(compactLead));
       expect(tester.widget<Text>(short).semanticsLabel, isNull);
       expect(tester.getSemantics(short).label, compactLead);
-      // Motivul pe două rânduri (antetul crește, cum cere designerul); lista păstrează 5 rânduri.
+      // Motivul pe două rânduri (antetul crește, cum cere designerul). Cu rândurile de 68 se văd
+      // 4 întregi și jumătate din al cincilea.
       expect(tester.getSize(short).height, moreOrLessEquals(34, epsilon: 1));
-      expect(visibleRows(tester), greaterThanOrEqualTo(5));
+      expect(visibleRows(tester), greaterThanOrEqualTo(4));
       // Foaia nu urcă mai sus de 12 px sub marginea de sus.
       expect(tester.getRect(find.byType(AppBottomSheet)).top, greaterThanOrEqualTo(12 - 0.5));
       semantics.dispose();
@@ -247,7 +249,7 @@ void main() {
         expect(inSheet(find.text(full)), findsNothing);
         final height = tester.getSize(inSheet(find.text(compact))).height;
         expect(height, lessThanOrEqualTo(34 + 0.5), reason: 'cel mult 2 rânduri');
-        expect(visibleRows(tester), greaterThanOrEqualTo(5));
+        expect(visibleRows(tester), greaterThanOrEqualTo(4));
         await tester.pumpWidget(const SizedBox.shrink());
         await open(tester, designScreen);
         expect(inSheet(find.text(full)), findsOneWidget, reason: 'în aranjarea mare motivul se vede deja');

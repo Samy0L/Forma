@@ -6,7 +6,7 @@
        <folder>/acasa/nimic/camera_goala.jpg
        <folder>/sala/latPulldownMachine/sala_04.jpg
 
-   Primul nivel e profilul (`acasa` sau `sala`), al doilea tipul (unul din cele 21 de id-uri sau
+   Primul nivel e profilul (`acasa` sau `sala`), al doilea tipul (unul din cele 24 de id-uri sau
    `nimic`). Orice alt folder, sau o poză în afara unui folder de tip, oprește rularea.
 
 2. **Scris de mână**, `etichete.csv` (UTF-8, cu antet), când nu există foldere `acasa` / `sala`:
@@ -17,7 +17,7 @@
        camera_goala.jpg,nimic,
 
    - `fisier`: numele pozei din același folder (sau dintr-un subfolder al lui);
-   - `tip`: unul din cele 21 de tipuri (ca în aplicație) sau `nimic`;
+   - `tip`: unul din cele 24 de tipuri (ca în aplicație) sau `nimic`;
    - `profil` (opțional): `sala`, `acasa` sau gol.
 """
 from __future__ import annotations

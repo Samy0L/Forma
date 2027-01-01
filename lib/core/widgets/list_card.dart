@@ -59,6 +59,8 @@ class ListRow extends StatelessWidget {
     this.tone = ListRowTone.normal,
     this.subtitleSize = 13,
     this.subtitleMaxLines = 1,
+    this.leadingInset = AppSpacing.s14,
+    this.leadingGap = AppSpacing.s12,
     this.onTap,
     this.selected,
   });
@@ -67,14 +69,20 @@ class ListRow extends StatelessWidget {
   final String? subtitle;
   final Widget? leading;
   final Widget? trailing;
+
+  /// Înălțimea din design; rândul crește doar dacă textul mărit nu încape.
   final double height;
   final ListRowTone tone;
 
   /// 13 (Echipament) sau 12 (Plan, Recorduri).
   final double subtitleSize;
 
-  /// 2 pe rândul evidențiat din Echipament („Nu sunt sigur: bară dreaptă sau EZ?”).
+  /// Mai multe pe rândul evidențiat din Echipament („Nu sunt sigur: bară dreaptă sau EZ?”).
   final int subtitleMaxLines;
+
+  /// Marginea din stânga și spațiul dintre [leading] și titlu (6 și 10 la miniaturile de aparate).
+  final double leadingInset;
+  final double leadingGap;
   final VoidCallback? onTap;
 
   /// Opțiune dintr-o listă cu o singură alegere (ex. lunile din Comparator): citită ca selectată.
@@ -101,12 +109,12 @@ class ListRow extends StatelessWidget {
             ListRowTone.highlight => p.isDark ? p.track : AppColors.voltTint,
           };
     return Container(
-      height: height,
+      constraints: BoxConstraints(minHeight: height),
       color: bg,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14),
+      padding: EdgeInsets.fromLTRB(leadingInset, AppSpacing.s4, AppSpacing.s14, AppSpacing.s4),
       child: Row(
         children: [
-          if (leading != null) ...[leading!, const SizedBox(width: AppSpacing.s12)],
+          if (leading != null) ...[leading!, SizedBox(width: leadingGap)],
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,

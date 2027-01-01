@@ -32,6 +32,9 @@ fiecare id apar o singură dată și că iconița din aplicație desenează exac
 | `roata_abdomen.svg` | `abWheel` | `abWheel` | Roată pentru abdomen |
 | `benzi_elastice.svg` | `resistanceBands` | `resistanceBands` | Benzi elastice |
 | `bicicleta.svg` | `exerciseBike` | `bike` | Bicicletă |
+| `banda_alergat.svg` | `treadmill` | `treadmill` | Bandă de alergat |
+| `banca_impins.svg` | `benchPressStation` | `benchPressStation` | Bancă cu suport pentru împins |
+| `banca_abdomene.svg` | `sitUpBench` | `sitUpBench` | Bancă pentru abdomene |
 
 Unde numele diferă:
 
@@ -43,3 +46,11 @@ Unde numele diferă:
 
 Ca să adaugi un tip: SVG-ul aici, un rând în tabel, valoarea în `EquipmentType`, iconița în `AppIcons`
 și ramura în `EquipmentType.icon`. Testul pică până când se potrivesc toate.
+
+## Imaginile realiste
+
+În `design/iconita/aparate-imagini/`, WebP de 512 × 512, cu același nume ca SVG-ul. Sunt copiate în `assets/equipment/`,
+iar `EquipmentType.imageAsset` (`lib/features/onboarding/presentation/equipment_image.dart`) alege imaginea după tip.
+Toate tipurile au imagine; iconița cu linii rămâne rezerva pentru una care lipsește sau nu se poate citi. O imagine nouă se
+pune în ambele foldere, cu ramura ei din `imageAsset`; testul `test/features/onboarding/equipment_images_test.dart` pică
+până se potrivesc.
