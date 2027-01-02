@@ -43,6 +43,11 @@ import 'package:forma/features/onboarding/data/scan_camera.dart';
 import 'package:forma/features/onboarding/data/simulated_scan_camera.dart';
 import 'package:forma/features/onboarding/domain/equipment_recognizer.dart';
 import 'package:forma/features/onboarding/presentation/onboarding_services.dart';
+import 'package:forma/features/nutrition/data/food_catalog_source.dart';
+import 'package:forma/features/nutrition/data/nutrition_repository.dart';
+import 'package:forma/features/nutrition/domain/nutrition_journal.dart';
+import 'package:forma/features/nutrition/domain/nutrition_settings.dart';
+import 'package:forma/features/nutrition/presentation/nutrition_controller.dart';
 import 'package:forma/features/photos/data/photo_authenticator.dart';
 import 'package:forma/features/photos/data/photo_processing.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
@@ -51,6 +56,8 @@ import 'package:forma/features/profile/domain/support_contact.dart';
 import 'package:forma/features/profile/presentation/profile_screen.dart' show supportContactProvider;
 import 'package:forma/features/sync/data/health_sync_owner_repository.dart';
 import 'package:forma/features/sync/data/health_sync_repository.dart';
+import 'package:forma/features/sync/domain/health_sync.dart';
+import 'package:forma/features/sync/domain/nutrition_sync.dart';
 import 'package:forma/features/telemetry/data/telemetry_clients.dart';
 import 'package:forma/features/telemetry/domain/telemetry_setup.dart';
 import 'package:forma/features/telemetry/presentation/telemetry_providers.dart';
@@ -73,6 +80,7 @@ import 'package:forma/features/exercise/presentation/clip_providers.dart';
 
 import 'fake_file_saver.dart';
 import 'fake_locality_atlas.dart';
+import 'nutrition_fixtures.dart';
 
 /// Ecranul din design (iPhone 14/15) și unul mic (iPhone SE de prima generație).
 const Size designScreen = Size(390, 844);
@@ -422,6 +430,7 @@ Future<ProviderContainer> pumpForma(
 
   /// Contul de care sunt legate datele de pe telefon (`null`: de niciunul).
   String? healthSyncOwner,
+  NutritionSyncBase nutritionSyncBase = NutritionSyncBase.none,
 
   /// `null`: „Salvează ca” în memorie (niciodată dialogul adevărat).
   FileSaver? fileSaver,
@@ -455,6 +464,11 @@ Future<ProviderContainer> pumpForma(
 
   /// Adresa și pagina de suport („Ajutor și contact” din Profil); implicit niciuna.
   SupportContact support = SupportContact.none,
+
+  /// `null`: nutriția n-a fost pornită niciodată.
+  NutritionSettings? nutrition,
+  NutritionJournal? nutritionJournal,
+  NutritionRepository? nutritionRepository,
 }) async {
   final s = services ?? TestServices();
   if (catalog != CatalogCorrections.none) {
@@ -521,8 +535,15 @@ Future<ProviderContainer> pumpForma(
       supportContactProvider.overrideWithValue(support),
       if (calendarGateway != null) calendarGatewayProvider.overrideWithValue(calendarGateway),
       healthSyncRepositoryProvider.overrideWithValue(healthSyncRepository),
-      healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner)),
+      healthSyncOwnerRepositoryProvider.overrideWithValue(InMemoryHealthSyncOwnerRepository(healthSyncOwner, SyncBase.none, nutritionSyncBase)),
       fileSaverProvider.overrideWithValue(fileSaver ?? FakeFileSaver()),
+      initialNutritionSettingsProvider.overrideWithValue(nutrition),
+      initialNutritionJournalProvider.overrideWithValue(nutritionJournal),
+      nutritionRepositoryProvider.overrideWithValue(
+        nutritionRepository ?? InMemoryNutritionRepository(settings: nutrition, journal: nutritionJournal),
+      ),
+      // Câteva alimente, fără fișierul întreg (citirea lui nu se termină în timpul fals al testelor).
+      foodCatalogProvider.overrideWith((ref) async => designFoods),
       localityAtlasProvider.overrideWithValue(localityAtlas ?? FakeLocalityAtlas()),
       if (communityDirectory != null) communityDirectoryProvider.overrideWithValue(communityDirectory),
       if (chatRepository != null) chatRepositoryProvider.overrideWithValue(chatRepository),

@@ -7700,7 +7700,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileDataSourcesValue.
   ///
   /// In ro, this message translates to:
-  /// **'SIRUTA, Wikidata'**
+  /// **'SIRUTA, Wikidata, USDA'**
   String get profileDataSourcesValue;
 
   /// No description provided for @profileGroupHelp.
@@ -7792,6 +7792,24 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Folosite doar pe telefon, la „Folosește locația aproximativă”.'**
   String get dataSourcesCoordinatesUse;
+
+  /// No description provided for @dataSourcesFoodLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alimentele'**
+  String get dataSourcesFoodLabel;
+
+  /// No description provided for @dataSourcesUsda.
+  ///
+  /// In ro, this message translates to:
+  /// **'USDA FoodData Central'**
+  String get dataSourcesUsda;
+
+  /// No description provided for @dataSourcesFoodUse.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caloriile și macronutrienții din jurnalul alimentar. Numele în română sunt ale noastre.'**
+  String get dataSourcesFoodUse;
 
   /// No description provided for @localityKindMunicipality.
   ///
@@ -7892,7 +7910,7 @@ abstract class AppLocalizations {
   /// No description provided for @consentsHealthBody.
   ///
   /// In ro, this message translates to:
-  /// **'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.'**
+  /// **'Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.'**
   String get consentsHealthBody;
 
   /// No description provided for @consentsHealthPhotos.
@@ -8042,7 +8060,7 @@ abstract class AppLocalizations {
   /// No description provided for @consentsHealthShort.
   ///
   /// In ro, this message translates to:
-  /// **'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.'**
+  /// **'Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.'**
   String get consentsHealthShort;
 
   /// No description provided for @analyticsRenewalLead.
@@ -9710,7 +9728,7 @@ abstract class AppLocalizations {
   /// No description provided for @localDataSignOutBody.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.'**
+  /// **'Planul, programul, antrenamentele, datele de nutriție și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.'**
   String get localDataSignOutBody;
 
   /// No description provided for @localDataSwitchTitle.
@@ -9722,7 +9740,7 @@ abstract class AppLocalizations {
   /// No description provided for @localDataSwitchBody.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.'**
+  /// **'Planul, programul, antrenamentele, datele de nutriție și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.'**
   String get localDataSwitchBody;
 
   /// No description provided for @localDataWorkouts.
@@ -9974,7 +9992,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountDeletedHealth.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul și istoricul antrenamentelor din cont'**
+  /// **'Planul, programul, istoricul antrenamentelor și datele de nutriție din cont'**
   String get deleteAccountDeletedHealth;
 
   /// No description provided for @deleteAccountDeletedMessages.
@@ -10016,7 +10034,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountWipeBody.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul, antrenamentele și pozele de progres.'**
+  /// **'Planul, programul, antrenamentele, datele de nutriție și pozele de progres.'**
   String get deleteAccountWipeBody;
 
   /// No description provided for @deleteAccountKeepNote.
@@ -10160,7 +10178,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportAccountHealth.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate'**
+  /// **'Planul, programul, antrenamentele și datele de nutriție sincronizate, dacă ai dat acordul pentru datele de sănătate'**
   String get exportAccountHealth;
 
   /// No description provided for @exportPhoneLabel.
@@ -10172,7 +10190,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportPhoneData.
   ///
   /// In ro, this message translates to:
-  /// **'Planul, programul și istoricul antrenamentelor'**
+  /// **'Planul, programul, istoricul antrenamentelor și datele de nutriție'**
   String get exportPhoneData;
 
   /// No description provided for @exportPhotosNote.
@@ -12106,6 +12124,880 @@ abstract class AppLocalizations {
   /// In ro, this message translates to:
   /// **'Înapoi la A doua comunitate'**
   String get secondRequestBack;
+
+  /// No description provided for @nutritionDataTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele tale'**
+  String get nutritionDataTitle;
+
+  /// No description provided for @nutritionDataLead.
+  ///
+  /// In ro, this message translates to:
+  /// **'Din ele calculăm câte calorii îți trebuie pe zi. Le poți schimba oricând.'**
+  String get nutritionDataLead;
+
+  /// No description provided for @nutritionWeight.
+  ///
+  /// In ro, this message translates to:
+  /// **'Greutate'**
+  String get nutritionWeight;
+
+  /// No description provided for @nutritionHeight.
+  ///
+  /// In ro, this message translates to:
+  /// **'Înălțime'**
+  String get nutritionHeight;
+
+  /// No description provided for @nutritionAge.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vârsta'**
+  String get nutritionAge;
+
+  /// No description provided for @nutritionUnitKg.
+  ///
+  /// In ro, this message translates to:
+  /// **'kg'**
+  String get nutritionUnitKg;
+
+  /// No description provided for @nutritionUnitCm.
+  ///
+  /// In ro, this message translates to:
+  /// **'cm'**
+  String get nutritionUnitCm;
+
+  /// No description provided for @nutritionUnitYears.
+  ///
+  /// In ro, this message translates to:
+  /// **'ani'**
+  String get nutritionUnitYears;
+
+  /// No description provided for @nutritionWeightError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Între 30 și 300 kg.'**
+  String get nutritionWeightError;
+
+  /// No description provided for @nutritionHeightError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Între 120 și 230 cm.'**
+  String get nutritionHeightError;
+
+  /// No description provided for @nutritionAgeError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Între 16 și 100 de ani.'**
+  String get nutritionAgeError;
+
+  /// No description provided for @nutritionSexLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sexul, pentru formulă'**
+  String get nutritionSexLabel;
+
+  /// No description provided for @nutritionSexUnspecified.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu specific'**
+  String get nutritionSexUnspecified;
+
+  /// No description provided for @nutritionSexUnspecifiedNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Folosim media celor două formule: rezultatul e mai puțin exact.'**
+  String get nutritionSexUnspecifiedNote;
+
+  /// No description provided for @nutritionActivityLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cât te miști în afara sălii'**
+  String get nutritionActivityLabel;
+
+  /// No description provided for @nutritionActivitySitting.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai mult stau jos'**
+  String get nutritionActivitySitting;
+
+  /// No description provided for @nutritionActivitySittingHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Birou, cursuri, acasă'**
+  String get nutritionActivitySittingHint;
+
+  /// No description provided for @nutritionActivityStanding.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pe picioare o parte din zi'**
+  String get nutritionActivityStanding;
+
+  /// No description provided for @nutritionActivityStandingHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Vânzări, predare, mers mult'**
+  String get nutritionActivityStandingHint;
+
+  /// No description provided for @nutritionActivityPhysical.
+  ///
+  /// In ro, this message translates to:
+  /// **'Muncă fizică'**
+  String get nutritionActivityPhysical;
+
+  /// No description provided for @nutritionActivityPhysicalHint.
+  ///
+  /// In ro, this message translates to:
+  /// **'Construcții, livrări, depozit'**
+  String get nutritionActivityPhysicalHint;
+
+  /// No description provided for @nutritionActivityError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alege varianta care ți se potrivește.'**
+  String get nutritionActivityError;
+
+  /// No description provided for @nutritionWorkoutsFromPlan.
+  ///
+  /// In ro, this message translates to:
+  /// **'Antrenamentele le luăm din planul tău: {count} pe săptămână.'**
+  String nutritionWorkoutsFromPlan(int count);
+
+  /// No description provided for @nutritionLocalNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Rămân pe telefon. În cont ajung doar cu acordul pentru datele de sănătate.'**
+  String get nutritionLocalNote;
+
+  /// No description provided for @nutritionGoalTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ce vrei să obții?'**
+  String get nutritionGoalTitle;
+
+  /// No description provided for @nutritionGoalGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scopul'**
+  String get nutritionGoalGroup;
+
+  /// No description provided for @nutritionGoalMaintain.
+  ///
+  /// In ro, this message translates to:
+  /// **'Menținere'**
+  String get nutritionGoalMaintain;
+
+  /// No description provided for @nutritionGoalLose.
+  ///
+  /// In ro, this message translates to:
+  /// **'Slăbire'**
+  String get nutritionGoalLose;
+
+  /// No description provided for @nutritionGoalGain.
+  ///
+  /// In ro, this message translates to:
+  /// **'Masă musculară'**
+  String get nutritionGoalGain;
+
+  /// No description provided for @nutritionRestrictionUnder18.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sub 18 ani calculăm doar menținerea: corpul încă crește și are nevoie de toată energia.'**
+  String get nutritionRestrictionUnder18;
+
+  /// No description provided for @nutritionRestrictionAgeCategory.
+  ///
+  /// In ro, this message translates to:
+  /// **'La Comunitate ai spus că ai sub 18 ani, așa că aici calculăm doar menținerea.'**
+  String get nutritionRestrictionAgeCategory;
+
+  /// No description provided for @nutritionRestrictionLowBmi.
+  ///
+  /// In ro, this message translates to:
+  /// **'Pentru greutatea ta nu propunem slăbire. Dacă vrei să slăbești, vorbește întâi cu un medic.'**
+  String get nutritionRestrictionLowBmi;
+
+  /// No description provided for @nutritionMovedToMaintenance.
+  ///
+  /// In ro, this message translates to:
+  /// **'Scopul ales nu mai e disponibil pentru datele tale, așa că ținta e acum pe Menținere.'**
+  String get nutritionMovedToMaintenance;
+
+  /// No description provided for @nutritionTargetLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ținta ta pe zi'**
+  String get nutritionTargetLabel;
+
+  /// No description provided for @nutritionKcal.
+  ///
+  /// In ro, this message translates to:
+  /// **'kcal'**
+  String get nutritionKcal;
+
+  /// No description provided for @nutritionMaintainLine.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrezi greutatea de acum.'**
+  String get nutritionMaintainLine;
+
+  /// No description provided for @nutritionPaceLine.
+  ///
+  /// In ro, this message translates to:
+  /// **'Menținere: {maintenance} kcal · ritm estimat: {pace} kg pe săptămână'**
+  String nutritionPaceLine(String maintenance, String pace);
+
+  /// No description provided for @nutritionMaintenanceLine.
+  ///
+  /// In ro, this message translates to:
+  /// **'Menținere: {maintenance} kcal'**
+  String nutritionMaintenanceLine(String maintenance);
+
+  /// No description provided for @nutritionProtein.
+  ///
+  /// In ro, this message translates to:
+  /// **'Proteine'**
+  String get nutritionProtein;
+
+  /// No description provided for @nutritionFat.
+  ///
+  /// In ro, this message translates to:
+  /// **'Grăsimi'**
+  String get nutritionFat;
+
+  /// No description provided for @nutritionCarbs.
+  ///
+  /// In ro, this message translates to:
+  /// **'Carbohidrați'**
+  String get nutritionCarbs;
+
+  /// No description provided for @nutritionGrams.
+  ///
+  /// In ro, this message translates to:
+  /// **'{grams} g'**
+  String nutritionGrams(String grams);
+
+  /// No description provided for @nutritionHow.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cum am calculat'**
+  String get nutritionHow;
+
+  /// No description provided for @nutritionEstimateNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sunt estimări, nu sfat medical. Dacă ești însărcinată, ai diabet sau altă afecțiune, vorbește întâi cu un medic sau cu un nutriționist.'**
+  String get nutritionEstimateNote;
+
+  /// No description provided for @nutritionSaveTarget.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează ținta'**
+  String get nutritionSaveTarget;
+
+  /// No description provided for @nutritionHowResting.
+  ///
+  /// In ro, this message translates to:
+  /// **'Metabolismul de repaus'**
+  String get nutritionHowResting;
+
+  /// No description provided for @nutritionHowRestingMale.
+  ///
+  /// In ro, this message translates to:
+  /// **'Formula Mifflin-St Jeor: 10 × {kg} kg + 6,25 × {cm} cm − 5 × {years} ani + 5.'**
+  String nutritionHowRestingMale(String kg, int cm, int years);
+
+  /// No description provided for @nutritionHowRestingFemale.
+  ///
+  /// In ro, this message translates to:
+  /// **'Formula Mifflin-St Jeor: 10 × {kg} kg + 6,25 × {cm} cm − 5 × {years} ani − 161.'**
+  String nutritionHowRestingFemale(String kg, int cm, int years);
+
+  /// No description provided for @nutritionHowRestingAverage.
+  ///
+  /// In ro, this message translates to:
+  /// **'Formula Mifflin-St Jeor: 10 × {kg} kg + 6,25 × {cm} cm − 5 × {years} ani − 78, media dintre femei și bărbați. Rezultatul e mai puțin exact.'**
+  String nutritionHowRestingAverage(String kg, int cm, int years);
+
+  /// No description provided for @nutritionHowMaintenance.
+  ///
+  /// In ro, this message translates to:
+  /// **'Menținerea'**
+  String get nutritionHowMaintenance;
+
+  /// No description provided for @nutritionHowMaintenanceDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Metabolismul de repaus × {factor}, factorul pentru „{activity}” și {count} antrenamente pe săptămână.'**
+  String nutritionHowMaintenanceDetail(
+    String factor,
+    String activity,
+    int count,
+  );
+
+  /// No description provided for @nutritionHowGoal.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ținta: {goal}'**
+  String nutritionHowGoal(String goal);
+
+  /// No description provided for @nutritionHowMaintainDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cât menținerea.'**
+  String get nutritionHowMaintainDetail;
+
+  /// No description provided for @nutritionHowLoseDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Menținerea − 15%, cel mult − 500 kcal și niciodată sub metabolismul de repaus.'**
+  String get nutritionHowLoseDetail;
+
+  /// No description provided for @nutritionHowGainDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Menținerea + 250 kcal.'**
+  String get nutritionHowGainDetail;
+
+  /// No description provided for @nutritionHowMacros.
+  ///
+  /// In ro, this message translates to:
+  /// **'Macronutrienți'**
+  String get nutritionHowMacros;
+
+  /// No description provided for @nutritionHowMacrosDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Proteine: 1,6 g pe kg. Grăsimi: 27% din calorii, cel puțin 0,6 g pe kg. Carbohidrați: restul caloriilor.'**
+  String get nutritionHowMacrosDetail;
+
+  /// No description provided for @nutritionHowPace.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ritmul estimat'**
+  String get nutritionHowPace;
+
+  /// No description provided for @nutritionHowPaceDetail.
+  ///
+  /// In ro, this message translates to:
+  /// **'Diferența zilnică față de menținere × 7 zile, împărțită la 7 700 kcal pe kg.'**
+  String get nutritionHowPaceDetail;
+
+  /// No description provided for @nutritionHowRounding.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caloriile sunt rotunjite la 10 kcal, iar macronutrienții la 1 g.'**
+  String get nutritionHowRounding;
+
+  /// No description provided for @nutritionKcalValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'{kcal} kcal'**
+  String nutritionKcalValue(String kcal);
+
+  /// No description provided for @nutritionPaceValue.
+  ///
+  /// In ro, this message translates to:
+  /// **'{pace} kg/săpt.'**
+  String nutritionPaceValue(String pace);
+
+  /// No description provided for @nutritionToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nutriție azi'**
+  String get nutritionToday;
+
+  /// No description provided for @nutritionAddMeal.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adaugă masa'**
+  String get nutritionAddMeal;
+
+  /// No description provided for @nutritionJournalLink.
+  ///
+  /// In ro, this message translates to:
+  /// **'Jurnal'**
+  String get nutritionJournalLink;
+
+  /// No description provided for @nutritionOfTarget.
+  ///
+  /// In ro, this message translates to:
+  /// **'din {kcal} kcal'**
+  String nutritionOfTarget(String kcal);
+
+  /// No description provided for @nutritionCaloriesToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Calorii azi'**
+  String get nutritionCaloriesToday;
+
+  /// No description provided for @nutritionCaloriesDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caloriile zilei'**
+  String get nutritionCaloriesDay;
+
+  /// No description provided for @nutritionMacroOf.
+  ///
+  /// In ro, this message translates to:
+  /// **'{eaten} / {target} g'**
+  String nutritionMacroOf(String eaten, String target);
+
+  /// No description provided for @nutritionMacroSemantics.
+  ///
+  /// In ro, this message translates to:
+  /// **'{name}: {eaten} din {target} g'**
+  String nutritionMacroSemantics(String name, String eaten, String target);
+
+  /// No description provided for @nutritionJournalTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Jurnalul zilei'**
+  String get nutritionJournalTitle;
+
+  /// No description provided for @nutritionDayToday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Azi, {date}'**
+  String nutritionDayToday(String date);
+
+  /// No description provided for @nutritionDayYesterday.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ieri, {date}'**
+  String nutritionDayYesterday(String date);
+
+  /// No description provided for @nutritionPreviousDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ziua dinainte'**
+  String get nutritionPreviousDay;
+
+  /// No description provided for @nutritionNextDay.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ziua următoare'**
+  String get nutritionNextDay;
+
+  /// No description provided for @nutritionLeft.
+  ///
+  /// In ro, this message translates to:
+  /// **'mai ai {kcal}'**
+  String nutritionLeft(String kcal);
+
+  /// No description provided for @nutritionOver.
+  ///
+  /// In ro, this message translates to:
+  /// **'ai trecut de țintă cu {kcal} kcal'**
+  String nutritionOver(String kcal);
+
+  /// No description provided for @nutritionSummaryProtein.
+  ///
+  /// In ro, this message translates to:
+  /// **'/ {target} g proteine'**
+  String nutritionSummaryProtein(String target);
+
+  /// No description provided for @nutritionSummaryFat.
+  ///
+  /// In ro, this message translates to:
+  /// **'/ {target} g grăsimi'**
+  String nutritionSummaryFat(String target);
+
+  /// No description provided for @nutritionSummaryCarbs.
+  ///
+  /// In ro, this message translates to:
+  /// **'/ {target} g carb.'**
+  String nutritionSummaryCarbs(String target);
+
+  /// No description provided for @nutritionMealBreakfast.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mic dejun'**
+  String get nutritionMealBreakfast;
+
+  /// No description provided for @nutritionMealLunch.
+  ///
+  /// In ro, this message translates to:
+  /// **'Prânz'**
+  String get nutritionMealLunch;
+
+  /// No description provided for @nutritionMealDinner.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cină'**
+  String get nutritionMealDinner;
+
+  /// No description provided for @nutritionMealSnacks.
+  ///
+  /// In ro, this message translates to:
+  /// **'Gustări'**
+  String get nutritionMealSnacks;
+
+  /// No description provided for @nutritionAddTo.
+  ///
+  /// In ro, this message translates to:
+  /// **'Adaugă la {meal}'**
+  String nutritionAddTo(String meal);
+
+  /// No description provided for @nutritionMealEmpty.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nimic încă. Adaugă ce ai mâncat.'**
+  String get nutritionMealEmpty;
+
+  /// No description provided for @nutritionSearchFood.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută aliment'**
+  String get nutritionSearchFood;
+
+  /// No description provided for @nutritionSearchLabel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Caută un aliment'**
+  String get nutritionSearchLabel;
+
+  /// No description provided for @nutritionSearchPlaceholder.
+  ///
+  /// In ro, this message translates to:
+  /// **'ex. ou fiert, orez, banană'**
+  String get nutritionSearchPlaceholder;
+
+  /// No description provided for @nutritionNoResults.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am găsit „{query}”. Încearcă un nume mai scurt sau un aliment asemănător.'**
+  String nutritionNoResults(String query);
+
+  /// No description provided for @nutritionFoodsFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Lista de alimente nu s-a putut încărca.'**
+  String get nutritionFoodsFailed;
+
+  /// No description provided for @nutritionRetry.
+  ///
+  /// In ro, this message translates to:
+  /// **'Încearcă din nou'**
+  String get nutritionRetry;
+
+  /// No description provided for @nutritionUnknownFood.
+  ///
+  /// In ro, this message translates to:
+  /// **'Aliment necunoscut'**
+  String get nutritionUnknownFood;
+
+  /// No description provided for @nutritionUnknownFoodNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Alimentul nu e în lista acestei versiuni a aplicației. Îl poți muta la altă masă sau șterge.'**
+  String get nutritionUnknownFoodNote;
+
+  /// No description provided for @nutritionPer100g.
+  ///
+  /// In ro, this message translates to:
+  /// **'{kcal} kcal la 100 g'**
+  String nutritionPer100g(String kcal);
+
+  /// No description provided for @nutritionPerPiece.
+  ///
+  /// In ro, this message translates to:
+  /// **'{kcal} kcal bucata'**
+  String nutritionPerPiece(String kcal);
+
+  /// No description provided for @nutritionPerSlice.
+  ///
+  /// In ro, this message translates to:
+  /// **'{kcal} kcal felia'**
+  String nutritionPerSlice(String kcal);
+
+  /// No description provided for @nutritionPerTablespoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'{kcal} kcal la o lingură'**
+  String nutritionPerTablespoon(String kcal);
+
+  /// No description provided for @nutritionPerTeaspoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'{kcal} kcal la o linguriță'**
+  String nutritionPerTeaspoon(String kcal);
+
+  /// No description provided for @nutritionPerCup.
+  ///
+  /// In ro, this message translates to:
+  /// **'{kcal} kcal la o cană'**
+  String nutritionPerCup(String kcal);
+
+  /// No description provided for @nutritionFoodLine.
+  ///
+  /// In ro, this message translates to:
+  /// **'{detail} · {energy}'**
+  String nutritionFoodLine(String detail, String energy);
+
+  /// No description provided for @nutritionSource.
+  ///
+  /// In ro, this message translates to:
+  /// **'Sursa: USDA FoodData Central'**
+  String get nutritionSource;
+
+  /// No description provided for @nutritionUnitGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'Unitatea'**
+  String get nutritionUnitGroup;
+
+  /// No description provided for @nutritionUnitPiece.
+  ///
+  /// In ro, this message translates to:
+  /// **'bucată'**
+  String get nutritionUnitPiece;
+
+  /// No description provided for @nutritionAmountPiece.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{{amount} bucată} few{{amount} bucăți} other{{amount} de bucăți}}'**
+  String nutritionAmountPiece(int count, String amount);
+
+  /// No description provided for @nutritionUnitSlice.
+  ///
+  /// In ro, this message translates to:
+  /// **'felie'**
+  String get nutritionUnitSlice;
+
+  /// No description provided for @nutritionAmountSlice.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{{amount} felie} few{{amount} felii} other{{amount} de felii}}'**
+  String nutritionAmountSlice(int count, String amount);
+
+  /// No description provided for @nutritionUnitTablespoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'lingură'**
+  String get nutritionUnitTablespoon;
+
+  /// No description provided for @nutritionAmountTablespoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{{amount} lingură} few{{amount} linguri} other{{amount} de linguri}}'**
+  String nutritionAmountTablespoon(int count, String amount);
+
+  /// No description provided for @nutritionUnitTeaspoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'linguriță'**
+  String get nutritionUnitTeaspoon;
+
+  /// No description provided for @nutritionAmountTeaspoon.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{{amount} linguriță} few{{amount} lingurițe} other{{amount} de lingurițe}}'**
+  String nutritionAmountTeaspoon(int count, String amount);
+
+  /// No description provided for @nutritionUnitCup.
+  ///
+  /// In ro, this message translates to:
+  /// **'cană'**
+  String get nutritionUnitCup;
+
+  /// No description provided for @nutritionAmountCup.
+  ///
+  /// In ro, this message translates to:
+  /// **'{count, plural, one{{amount} cană} few{{amount} căni} other{{amount} de căni}}'**
+  String nutritionAmountCup(int count, String amount);
+
+  /// No description provided for @nutritionUnitGram.
+  ///
+  /// In ro, this message translates to:
+  /// **'grame'**
+  String get nutritionUnitGram;
+
+  /// No description provided for @nutritionLess.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai puțin'**
+  String get nutritionLess;
+
+  /// No description provided for @nutritionMore.
+  ///
+  /// In ro, this message translates to:
+  /// **'Mai mult'**
+  String get nutritionMore;
+
+  /// No description provided for @nutritionApprox.
+  ///
+  /// In ro, this message translates to:
+  /// **'≈ {grams} g'**
+  String nutritionApprox(String grams);
+
+  /// No description provided for @nutritionApproxNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'≈ {grams} g, {note}'**
+  String nutritionApproxNote(String grams, String note);
+
+  /// No description provided for @nutritionWeighed.
+  ///
+  /// In ro, this message translates to:
+  /// **'cântărit'**
+  String get nutritionWeighed;
+
+  /// No description provided for @nutritionAmountField.
+  ///
+  /// In ro, this message translates to:
+  /// **'Cantitatea'**
+  String get nutritionAmountField;
+
+  /// No description provided for @nutritionUnitG.
+  ///
+  /// In ro, this message translates to:
+  /// **'g'**
+  String get nutritionUnitG;
+
+  /// No description provided for @nutritionGramsError.
+  ///
+  /// In ro, this message translates to:
+  /// **'Între 1 și 2000 g.'**
+  String get nutritionGramsError;
+
+  /// No description provided for @nutritionProteinLower.
+  ///
+  /// In ro, this message translates to:
+  /// **'proteine'**
+  String get nutritionProteinLower;
+
+  /// No description provided for @nutritionFatLower.
+  ///
+  /// In ro, this message translates to:
+  /// **'grăsimi'**
+  String get nutritionFatLower;
+
+  /// No description provided for @nutritionCarbsLower.
+  ///
+  /// In ro, this message translates to:
+  /// **'carbohidrați'**
+  String get nutritionCarbsLower;
+
+  /// No description provided for @nutritionMealGroup.
+  ///
+  /// In ro, this message translates to:
+  /// **'Masa'**
+  String get nutritionMealGroup;
+
+  /// No description provided for @nutritionSaveEntry.
+  ///
+  /// In ro, this message translates to:
+  /// **'Salvează'**
+  String get nutritionSaveEntry;
+
+  /// No description provided for @nutritionDeleteEntry.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge din jurnal'**
+  String get nutritionDeleteEntry;
+
+  /// No description provided for @profileNutrition.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nutriție'**
+  String get profileNutrition;
+
+  /// No description provided for @profileNutritionOff.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprită'**
+  String get profileNutritionOff;
+
+  /// No description provided for @profileNutritionTarget.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ținta: {kcal} kcal'**
+  String profileNutritionTarget(String kcal);
+
+  /// No description provided for @nutritionSwitchTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nutriția pornită'**
+  String get nutritionSwitchTitle;
+
+  /// No description provided for @nutritionSwitchSubtitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Oprită, cardul de pe Azi și jurnalul dispar. Datele rămân pentru când o repornești.'**
+  String get nutritionSwitchSubtitle;
+
+  /// No description provided for @nutritionSettingsData.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele și ținta'**
+  String get nutritionSettingsData;
+
+  /// No description provided for @nutritionDelete.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge datele de nutriție'**
+  String get nutritionDelete;
+
+  /// No description provided for @nutritionDeleteTitle.
+  ///
+  /// In ro, this message translates to:
+  /// **'Ștergi datele de nutriție?'**
+  String get nutritionDeleteTitle;
+
+  /// No description provided for @nutritionDeleteBody.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se șterg jurnalul alimentar, ținta și datele din care e calculată: greutatea, înălțimea, vârsta, sexul și cât te miști. Nu se mai pot recupera.'**
+  String get nutritionDeleteBody;
+
+  /// No description provided for @nutritionDeleteAccountNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se șterg de pe telefon și din cont. Dispar și de pe celelalte telefoane cu același cont, la următoarea sincronizare.'**
+  String get nutritionDeleteAccountNote;
+
+  /// No description provided for @nutritionDeletePhoneOnlyNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Acum se șterg doar de pe acest telefon. Copia din contul cu care au fost sincronizate rămâne: intră în acel cont ca s-o ștergi și pe ea.'**
+  String get nutritionDeletePhoneOnlyNote;
+
+  /// No description provided for @nutritionDeleteKeptNote.
+  ///
+  /// In ro, this message translates to:
+  /// **'Planul, antrenamentele și pozele rămân.'**
+  String get nutritionDeleteKeptNote;
+
+  /// No description provided for @nutritionDeleteConfirm.
+  ///
+  /// In ro, this message translates to:
+  /// **'Șterge'**
+  String get nutritionDeleteConfirm;
+
+  /// No description provided for @nutritionDeleteBusy.
+  ///
+  /// In ro, this message translates to:
+  /// **'Se șterg…'**
+  String get nutritionDeleteBusy;
+
+  /// No description provided for @nutritionDeleteCancel.
+  ///
+  /// In ro, this message translates to:
+  /// **'Păstrează datele'**
+  String get nutritionDeleteCancel;
+
+  /// No description provided for @nutritionDeleteAccountFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Nu am putut șterge datele din cont, așa că nu am șters nimic. Verifică internetul și încearcă din nou.'**
+  String get nutritionDeleteAccountFailed;
+
+  /// No description provided for @nutritionDeletePhoneFailed.
+  ///
+  /// In ro, this message translates to:
+  /// **'Datele nu s-au șters toate de pe telefon. Încearcă din nou.'**
+  String get nutritionDeletePhoneFailed;
 }
 
 class _AppLocalizationsDelegate

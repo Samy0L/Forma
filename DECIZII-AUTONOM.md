@@ -2493,6 +2493,93 @@ Verificările completării (31.12.2026):
 - fluxurile pe emulator, rulate pe 01.01.2027, înainte de unire (`flows_test`, build profile, API 37): 109 trec, 1 sărit. Acoperă decodarea celor 24 de imagini din APK (și ramatul) și alegerea celor două bănci. Testele exercițiilor de pe bănci (`bench_station_exercises_test.dart`, 10) nu erau în fluxuri; le-am adăugat.
 - avertismentul Kotlin de la `cryptography_flutter`: în TODO, cu ce spune documentația Flutter.
 
+## Nutriția, faza 1 (01.01.2027, ramura `nutritie`)
+
+Pornită din `main` (v0.15.0), după `design/DESIGN-nutritie.md`. Unită în `main` ca v0.16.0 pe 02.01.2027, cu aprobarea ta.
+
+**Sub-pași** (6–9, după răspunsurile tale: setul de alimente, gramele, ștergerea, textul acordului): 1 calculul; 2 modelul alimentelor, jurnalul și salvarea pe telefon; 3 ecranele; 4 contul, exportul și ștergerea; 5 scriptul alimentelor, sursele și documentele.
+
+### Calculul și limitele
+
+- **Cifrele din ecrane nu ies exact din formulă:** menținerea e 2 460 (în ecran 2 450), creșterea 2 710 (în ecran 2 700). Am urmat formula din fișier.
+- **Rotunjirea la 10 kcal** nu trece niciodată sub metabolismul de repaus sau sub menținere − 500; acolo rotunjește în sus.
+- **Ritmul** apare ca interval („+0,2–0,3 kg”), nu ca o singură cifră.
+- **Vârsta** nu se completează din profil: Forma ține doar categoria. Se salvează vârsta scrisă și data ei, apoi crește singură cu anii întregi trecuți.
+- **Sub 18 ani:** ajunge ca una dintre surse să spună asta, vârsta scrisă aici sau categoria de la Comunitate. Atunci rămâne doar Menținere. Dacă și indicele e sub 18,5, apare nota despre vârstă.
+- **Un scop care nu mai e permis** (greutatea a scăzut, de exemplu) trece pe Menținere, cu o notă pe Scop, pe Azi și în jurnal.
+
+### Ecranele
+
+- **Activitatea zilnică nu e aleasă dinainte** prima dată (în design pare aleasă una): altfel mulți ar lăsa-o greșită.
+- **„Nu specific”** apare doar dacă planul are sexul nespecificat; atunci, sau cu text mărit, sexul trece pe rândul lui.
+- **Scopurile indisponibile** au textul `text3`, nu griul din design (#6B6E75), care avea contrast de 3,95:1.
+- **Profil › Nutriție:** prima atingere deschide configurarea; după aceea, o foaie cu comutatorul, „Datele și ținta” și „Jurnalul zilei”. Rândul apare doar cu un plan, fiindcă ținta folosește antrenamentele din plan.
+- **Oprită:** dispar cardul de pe Azi, jurnalul și adresele lor; datele rămân. Cu acordul dat, și comutatorul se sincronizează, deci se oprește pe ambele telefoane.
+- **Masa propusă** la „Adaugă masa” vine din ora telefonului (4–11 mic dejun, 11–16 prânz, 18–23 cină, altfel gustări) și se poate schimba în foaie. De la „+” al unei mese, masa e deja aleasă.
+- **Ordinea meselor** e cea din fișier: Mic dejun, Prânz, Cină, Gustări.
+- **Peste țintă:** text neutru, fără roșu și fără avertisment.
+- **Ziua trecută își păstrează ținta;** ziua de azi o folosește pe cea de acum. Fiecare aliment ține minte caloriile de când a fost adăugat, deci un set nou nu schimbă trecutul.
+- **Cel mult 2 000 g** la o singură adăugare. Un aliment care nu mai e în set se poate muta sau șterge, nu recalcula.
+- **Fișierele stricate** de nutriție pornesc de la zero, fără mesajul „Nu am putut citi…” de pe Azi, care vorbește despre plan și istoric.
+
+### Datele
+
+- **Pe telefon:** două fișiere, în afara copiei din cloud a telefonului Android.
+- **În cont:** datele și scopul sunt documentul `nutrition` din `health_documents`; jurnalul, câte un rând pe zi în `nutrition_days`. Aceeași regulă ca la plan: `health_sync_allowed()`, pentru versiunea în vigoare a textului. Un „nu” șterge copia, un „da” vechi o lasă, dar o închide.
+- **Două telefoane:** la date și scop câștigă ultima salvare; jurnalul se unește aliment cu aliment, iar ce s-a șters pe unul nu revine de pe celălalt. Nutriția nu așteaptă alegerea din „Ai două planuri”.
+- **Textul acordului s-a schimbat:** numește acum și datele de nutriție. Fără asta, acordul n-ar fi acoperit jurnalul alimentar. Versiunea nouă a documentului e în LANSARE.md §3 și în TODO; eu n-am publicat nimic.
+- **Un server fără migrare** (forma-dev, azi) nu strică sincronizarea: planul și antrenamentele merg, nutriția rămâne pe telefon.
+- **Ștergerea de pe telefon** (deconectare cu ștergere, alt cont, contul șters) ia și nutriția, chiar dacă o sincronizare e în curs.
+- **Statisticile** nu primesc niciun eveniment despre nutriție.
+- **Foaia „Ștergi datele de antrenament…”:** textul mai lung nu mai încăpea la 320 px cu text 1,3×, așa că derulează odată cu restul foii.
+
+### Alimentele
+
+- **Două surse USDA:** SR Legacy pentru alimentele simple, FNDDS pentru mâncărurile gătite. Lista aleasă are 281 de alimente, în `tool/foods/foods.txt`.
+- **Setul e construit** (`assets/data/foods.json`, 48 KB). La prima rulare pe fișierele USDA, scriptul a refuzat 59 de intrări, corectate numai după ele:
+  - 40 erau doar gramaje sau semnul „~”, puse acum exact ca în USDA (ex. porumbul 103 g, măslina neagră 4,4 g, crenvurștul 49 g);
+  - 18 aveau altă descriere în USDA. Unde descrierea nu e același lucru, s-a schimbat și numele din aplicație: supele nu mai sunt „de casă”, salata de cartofi e „cu ou și maioneză”, wrap-ul e cel „cu pui la grătar; fast-food”;
+  - **Carbonara** nu există în USDA; în loc e „Paste cu sos de smântână”, sub numele ei adevărat;
+  - **Musli** nu există în aceste fișiere, deci a ieșit din listă;
+  - **Cacaua** era refuzată pe nedrept: USDA dă 228 kcal, cu factori de calorii proprii ei. Scriptul citește acum factorii din fișier și acceptă valoarea doar dacă se potrivește cu ei.
+- **Schimbate și din cele acceptate**, unde USDA are ceva mai potrivit: mămăliga „fără grăsime” (58 kcal), ardeii umpluți „cu carne și orez”, plus bucata la sarma, clătită, cheeseburger și ciocănel de pui.
+- **Verificarea caloriilor,** în afară de factorii proprii de mai sus: între 4P + 9G + 4 × (carbohidrați − fibre) și 4P + 9G + 4 × carbohidrați, cu 12% toleranță (cel puțin 12 kcal). USDA socotește fibrele mai puțin de 4 kcal, deci formula simplă ar respinge legumele și tărâțele.
+- **Unitățile:** gramele trebuie să fie în USDA; cele socotite de noi sunt marcate cu „~” (ex. lingura de iaurt grecesc).
+- **Fără băuturi alcoolice:** aplicația e folosită și sub 18 ani.
+- **Fără înlocuiri:** telemeaua, cașul sau urda nu apar sub numele altei brânze. USDA nu le are, iar o valoare apropiată ar părea exactă.
+
+### Hotărârile tale (01.01.2027) și ce am ales eu unde nu spuneau
+
+- **Formula are dreptate** față de cifrele din design. Codul rămâne cum e.
+- **Gramele se scriu direct:** la „grame”, între − și + e mereu câmpul (nu apare abia la atingere), ca să se vadă că se poate scrie. Numere întregi, 1–2000; în afara lor, eroarea stă sub câmp și nu se adaugă nimic. − / + merg tot din 10 în 10, pe zeci întregi: 247 → 250 sau 240. Bucățile, feliile și lingurile rămân doar cu − / +.
+- **„Șterge datele de nutriție”** e în foaia de la Profil › Nutriție, și cu nutriția oprită.
+  - **Întâi contul, apoi telefonul.** Dacă datele au fost sincronizate și serverul nu răspunde, nu se șterge nimic și foaia spune de ce. Altfel, copia din cont le-ar aduce înapoi.
+  - **Se șterg și de pe celelalte telefoane ale contului,** la următoarea sincronizare; altfel un alt telefon le-ar trimite înapoi. Pentru asta serverul ține minte doar momentul ștergerii. Foaia o spune înainte de confirmare.
+  - **Merge și fără acordul în vigoare:** a șterge nu cere acord.
+  - **Ieșit din cont:** se șterg de pe telefon, iar foaia spune că în cont rămâne copia până intri în el.
+  - **Un telefon care n-a mai sincronizat nutriția cu acel cont** își păstrează datele lui.
+  - **Rămâne un caz rar:** dacă alt telefon trimite date chiar în secunda ștergerii, ele pot rămâne în cont; a doua ștergere le ia.
+- **Textul acordului, versiunea `test-2`:** `tool/legal/forma_dev_health_data_test2.sql`, cu adresa fixată pe commit-ul pasului 8. Rulat de probă pe serverul local, apoi de tine pe forma-dev.
+- **Migrarea `20270101100000_nutrition` pe forma-dev (02.01.2027):** dry-run-ul a arătat doar migrarea asta, fără seed și fără roluri; aplicată cu aprobarea ta, doar pentru ea. Verificat prin citire, înainte și după:
+  - `nutrition_days` și `nutrition_deletions` au RLS activ, cu politicile din migrare; fără cont nu există niciun drept pe ele;
+  - codul celor trei funcții e identic cu cel din migrare; în afară de ce e în ea, nicio politică, funcție, constrângere sau tabel nu s-a schimbat.
+
+Verificările finale ale pașilor 6–9 (01–02.01.2027):
+
+- `flutter analyze` fără probleme; `flutter test`: 1964 trec, niciunul sărit, în două procese, fără emulator;
+- scriptul alimentelor 16 teste, funcțiile Supabase 37, măsurătoarea 45; pgTAP 789 și cap-coadă 9 din 9, pe serverul local;
+- apoi fluxurile pe emulator, cu setul de alimente și nutriția: trec toate; unul e sărit pe telefon intenționat (cere cadre cu aplicația în fundal), dar rulează în `flutter test`;
+- proba pe telefon, cu sincronizare pe forma-dev: trecută (02.01.2027, făcută de utilizator).
+
+**Versiunea (02.01.2027):** `pubspec.yaml` trece de la `1.0.0+1` (neschimbat până acum) la `0.16.0+2`, ca etichetele din git. Numele scade, dar Android se uită la numărul de build, care crește, deci actualizarea merge peste versiunea instalată. De la acum, numărul de build crește la fiecare versiune instalată.
+
+Verificările de dinaintea setului de alimente (01.01.2027, fără emulator):
+
+- `flutter analyze` fără probleme; `flutter test`: 1941 trec, 1 sărit (fișierul `assets/data/foods.json`, care nu e construit încă), rulate în două procese;
+- pe serverul local: 776 de teste pgTAP și cele 9 scripturi cap-coadă;
+- scriptul alimentelor: 15 teste, cu arhive mici făcute în test, nu cu fișierele USDA; `tool/vision_eval` și cele 37 de teste ale funcțiilor;
+- nerulate: build-ul APK, fluxurile pe emulator, proba pe telefon.
+
 ## Întrebări
 
 - ~~**Pasul 11: legătura spre grupul cel mai apropiat** din `CerereGrup` și `CerereTrimisa`~~. Ai răspuns pe 23.12.2026: fără legătură. Fiecare vede doar grupurile zonei lui, fără excepții. Linkul din design e depășit; notat în `design/DESIGN-etapa5.md`.

@@ -4681,7 +4681,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profileDataSources => 'Surse de date';
 
   @override
-  String get profileDataSourcesValue => 'SIRUTA, Wikidata';
+  String get profileDataSourcesValue => 'SIRUTA, Wikidata, USDA';
 
   @override
   String get profileGroupHelp => 'Ajutor și contact';
@@ -4732,6 +4732,16 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get dataSourcesCoordinatesUse =>
       'Folosite doar pe telefon, la „Folosește locația aproximativă”.';
+
+  @override
+  String get dataSourcesFoodLabel => 'Alimentele';
+
+  @override
+  String get dataSourcesUsda => 'USDA FoodData Central';
+
+  @override
+  String get dataSourcesFoodUse =>
+      'Caloriile și macronutrienții din jurnalul alimentar. Numele în română sunt ale noastre.';
 
   @override
   String get localityKindMunicipality => 'Municipiu';
@@ -4795,7 +4805,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get consentsHealthBody =>
-      'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.';
+      'Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.';
 
   @override
   String get consentsHealthPhotos =>
@@ -4885,7 +4895,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get consentsHealthShort =>
-      'Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.';
+      'Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.';
 
   @override
   String get analyticsRenewalLead =>
@@ -5908,14 +5918,14 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get localDataSignOutBody =>
-      'Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.';
+      'Planul, programul, antrenamentele, datele de nutriție și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.';
 
   @override
   String get localDataSwitchTitle => 'Ștergi datele de pe acest telefon?';
 
   @override
   String get localDataSwitchBody =>
-      'Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.';
+      'Planul, programul, antrenamentele, datele de nutriție și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.';
 
   @override
   String get localDataWorkouts => 'Antrenamente';
@@ -6065,7 +6075,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get deleteAccountDeletedHealth =>
-      'Planul, programul și istoricul antrenamentelor din cont';
+      'Planul, programul, istoricul antrenamentelor și datele de nutriție din cont';
 
   @override
   String get deleteAccountDeletedMessages => 'Mesajele tale din Comunitate';
@@ -6089,7 +6099,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get deleteAccountWipeBody =>
-      'Planul, programul, antrenamentele și pozele de progres.';
+      'Planul, programul, antrenamentele, datele de nutriție și pozele de progres.';
 
   @override
   String get deleteAccountKeepNote =>
@@ -6171,14 +6181,14 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get exportAccountHealth =>
-      'Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate';
+      'Planul, programul, antrenamentele și datele de nutriție sincronizate, dacă ai dat acordul pentru datele de sănătate';
 
   @override
   String get exportPhoneLabel => 'De pe acest telefon';
 
   @override
   String get exportPhoneData =>
-      'Planul, programul și istoricul antrenamentelor';
+      'Planul, programul, istoricul antrenamentelor și datele de nutriție';
 
   @override
   String get exportPhotosNote =>
@@ -7344,4 +7354,574 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get secondRequestBack => 'Înapoi la A doua comunitate';
+
+  @override
+  String get nutritionDataTitle => 'Datele tale';
+
+  @override
+  String get nutritionDataLead =>
+      'Din ele calculăm câte calorii îți trebuie pe zi. Le poți schimba oricând.';
+
+  @override
+  String get nutritionWeight => 'Greutate';
+
+  @override
+  String get nutritionHeight => 'Înălțime';
+
+  @override
+  String get nutritionAge => 'Vârsta';
+
+  @override
+  String get nutritionUnitKg => 'kg';
+
+  @override
+  String get nutritionUnitCm => 'cm';
+
+  @override
+  String get nutritionUnitYears => 'ani';
+
+  @override
+  String get nutritionWeightError => 'Între 30 și 300 kg.';
+
+  @override
+  String get nutritionHeightError => 'Între 120 și 230 cm.';
+
+  @override
+  String get nutritionAgeError => 'Între 16 și 100 de ani.';
+
+  @override
+  String get nutritionSexLabel => 'Sexul, pentru formulă';
+
+  @override
+  String get nutritionSexUnspecified => 'Nu specific';
+
+  @override
+  String get nutritionSexUnspecifiedNote =>
+      'Folosim media celor două formule: rezultatul e mai puțin exact.';
+
+  @override
+  String get nutritionActivityLabel => 'Cât te miști în afara sălii';
+
+  @override
+  String get nutritionActivitySitting => 'Mai mult stau jos';
+
+  @override
+  String get nutritionActivitySittingHint => 'Birou, cursuri, acasă';
+
+  @override
+  String get nutritionActivityStanding => 'Pe picioare o parte din zi';
+
+  @override
+  String get nutritionActivityStandingHint => 'Vânzări, predare, mers mult';
+
+  @override
+  String get nutritionActivityPhysical => 'Muncă fizică';
+
+  @override
+  String get nutritionActivityPhysicalHint => 'Construcții, livrări, depozit';
+
+  @override
+  String get nutritionActivityError => 'Alege varianta care ți se potrivește.';
+
+  @override
+  String nutritionWorkoutsFromPlan(int count) {
+    return 'Antrenamentele le luăm din planul tău: $count pe săptămână.';
+  }
+
+  @override
+  String get nutritionLocalNote =>
+      'Rămân pe telefon. În cont ajung doar cu acordul pentru datele de sănătate.';
+
+  @override
+  String get nutritionGoalTitle => 'Ce vrei să obții?';
+
+  @override
+  String get nutritionGoalGroup => 'Scopul';
+
+  @override
+  String get nutritionGoalMaintain => 'Menținere';
+
+  @override
+  String get nutritionGoalLose => 'Slăbire';
+
+  @override
+  String get nutritionGoalGain => 'Masă musculară';
+
+  @override
+  String get nutritionRestrictionUnder18 =>
+      'Sub 18 ani calculăm doar menținerea: corpul încă crește și are nevoie de toată energia.';
+
+  @override
+  String get nutritionRestrictionAgeCategory =>
+      'La Comunitate ai spus că ai sub 18 ani, așa că aici calculăm doar menținerea.';
+
+  @override
+  String get nutritionRestrictionLowBmi =>
+      'Pentru greutatea ta nu propunem slăbire. Dacă vrei să slăbești, vorbește întâi cu un medic.';
+
+  @override
+  String get nutritionMovedToMaintenance =>
+      'Scopul ales nu mai e disponibil pentru datele tale, așa că ținta e acum pe Menținere.';
+
+  @override
+  String get nutritionTargetLabel => 'Ținta ta pe zi';
+
+  @override
+  String get nutritionKcal => 'kcal';
+
+  @override
+  String get nutritionMaintainLine => 'Păstrezi greutatea de acum.';
+
+  @override
+  String nutritionPaceLine(String maintenance, String pace) {
+    return 'Menținere: $maintenance kcal · ritm estimat: $pace kg pe săptămână';
+  }
+
+  @override
+  String nutritionMaintenanceLine(String maintenance) {
+    return 'Menținere: $maintenance kcal';
+  }
+
+  @override
+  String get nutritionProtein => 'Proteine';
+
+  @override
+  String get nutritionFat => 'Grăsimi';
+
+  @override
+  String get nutritionCarbs => 'Carbohidrați';
+
+  @override
+  String nutritionGrams(String grams) {
+    return '$grams g';
+  }
+
+  @override
+  String get nutritionHow => 'Cum am calculat';
+
+  @override
+  String get nutritionEstimateNote =>
+      'Sunt estimări, nu sfat medical. Dacă ești însărcinată, ai diabet sau altă afecțiune, vorbește întâi cu un medic sau cu un nutriționist.';
+
+  @override
+  String get nutritionSaveTarget => 'Salvează ținta';
+
+  @override
+  String get nutritionHowResting => 'Metabolismul de repaus';
+
+  @override
+  String nutritionHowRestingMale(String kg, int cm, int years) {
+    return 'Formula Mifflin-St Jeor: 10 × $kg kg + 6,25 × $cm cm − 5 × $years ani + 5.';
+  }
+
+  @override
+  String nutritionHowRestingFemale(String kg, int cm, int years) {
+    return 'Formula Mifflin-St Jeor: 10 × $kg kg + 6,25 × $cm cm − 5 × $years ani − 161.';
+  }
+
+  @override
+  String nutritionHowRestingAverage(String kg, int cm, int years) {
+    return 'Formula Mifflin-St Jeor: 10 × $kg kg + 6,25 × $cm cm − 5 × $years ani − 78, media dintre femei și bărbați. Rezultatul e mai puțin exact.';
+  }
+
+  @override
+  String get nutritionHowMaintenance => 'Menținerea';
+
+  @override
+  String nutritionHowMaintenanceDetail(
+    String factor,
+    String activity,
+    int count,
+  ) {
+    return 'Metabolismul de repaus × $factor, factorul pentru „$activity” și $count antrenamente pe săptămână.';
+  }
+
+  @override
+  String nutritionHowGoal(String goal) {
+    return 'Ținta: $goal';
+  }
+
+  @override
+  String get nutritionHowMaintainDetail => 'Cât menținerea.';
+
+  @override
+  String get nutritionHowLoseDetail =>
+      'Menținerea − 15%, cel mult − 500 kcal și niciodată sub metabolismul de repaus.';
+
+  @override
+  String get nutritionHowGainDetail => 'Menținerea + 250 kcal.';
+
+  @override
+  String get nutritionHowMacros => 'Macronutrienți';
+
+  @override
+  String get nutritionHowMacrosDetail =>
+      'Proteine: 1,6 g pe kg. Grăsimi: 27% din calorii, cel puțin 0,6 g pe kg. Carbohidrați: restul caloriilor.';
+
+  @override
+  String get nutritionHowPace => 'Ritmul estimat';
+
+  @override
+  String get nutritionHowPaceDetail =>
+      'Diferența zilnică față de menținere × 7 zile, împărțită la 7 700 kcal pe kg.';
+
+  @override
+  String get nutritionHowRounding =>
+      'Caloriile sunt rotunjite la 10 kcal, iar macronutrienții la 1 g.';
+
+  @override
+  String nutritionKcalValue(String kcal) {
+    return '$kcal kcal';
+  }
+
+  @override
+  String nutritionPaceValue(String pace) {
+    return '$pace kg/săpt.';
+  }
+
+  @override
+  String get nutritionToday => 'Nutriție azi';
+
+  @override
+  String get nutritionAddMeal => 'Adaugă masa';
+
+  @override
+  String get nutritionJournalLink => 'Jurnal';
+
+  @override
+  String nutritionOfTarget(String kcal) {
+    return 'din $kcal kcal';
+  }
+
+  @override
+  String get nutritionCaloriesToday => 'Calorii azi';
+
+  @override
+  String get nutritionCaloriesDay => 'Caloriile zilei';
+
+  @override
+  String nutritionMacroOf(String eaten, String target) {
+    return '$eaten / $target g';
+  }
+
+  @override
+  String nutritionMacroSemantics(String name, String eaten, String target) {
+    return '$name: $eaten din $target g';
+  }
+
+  @override
+  String get nutritionJournalTitle => 'Jurnalul zilei';
+
+  @override
+  String nutritionDayToday(String date) {
+    return 'Azi, $date';
+  }
+
+  @override
+  String nutritionDayYesterday(String date) {
+    return 'Ieri, $date';
+  }
+
+  @override
+  String get nutritionPreviousDay => 'Ziua dinainte';
+
+  @override
+  String get nutritionNextDay => 'Ziua următoare';
+
+  @override
+  String nutritionLeft(String kcal) {
+    return 'mai ai $kcal';
+  }
+
+  @override
+  String nutritionOver(String kcal) {
+    return 'ai trecut de țintă cu $kcal kcal';
+  }
+
+  @override
+  String nutritionSummaryProtein(String target) {
+    return '/ $target g proteine';
+  }
+
+  @override
+  String nutritionSummaryFat(String target) {
+    return '/ $target g grăsimi';
+  }
+
+  @override
+  String nutritionSummaryCarbs(String target) {
+    return '/ $target g carb.';
+  }
+
+  @override
+  String get nutritionMealBreakfast => 'Mic dejun';
+
+  @override
+  String get nutritionMealLunch => 'Prânz';
+
+  @override
+  String get nutritionMealDinner => 'Cină';
+
+  @override
+  String get nutritionMealSnacks => 'Gustări';
+
+  @override
+  String nutritionAddTo(String meal) {
+    return 'Adaugă la $meal';
+  }
+
+  @override
+  String get nutritionMealEmpty => 'Nimic încă. Adaugă ce ai mâncat.';
+
+  @override
+  String get nutritionSearchFood => 'Caută aliment';
+
+  @override
+  String get nutritionSearchLabel => 'Caută un aliment';
+
+  @override
+  String get nutritionSearchPlaceholder => 'ex. ou fiert, orez, banană';
+
+  @override
+  String nutritionNoResults(String query) {
+    return 'Nu am găsit „$query”. Încearcă un nume mai scurt sau un aliment asemănător.';
+  }
+
+  @override
+  String get nutritionFoodsFailed => 'Lista de alimente nu s-a putut încărca.';
+
+  @override
+  String get nutritionRetry => 'Încearcă din nou';
+
+  @override
+  String get nutritionUnknownFood => 'Aliment necunoscut';
+
+  @override
+  String get nutritionUnknownFoodNote =>
+      'Alimentul nu e în lista acestei versiuni a aplicației. Îl poți muta la altă masă sau șterge.';
+
+  @override
+  String nutritionPer100g(String kcal) {
+    return '$kcal kcal la 100 g';
+  }
+
+  @override
+  String nutritionPerPiece(String kcal) {
+    return '$kcal kcal bucata';
+  }
+
+  @override
+  String nutritionPerSlice(String kcal) {
+    return '$kcal kcal felia';
+  }
+
+  @override
+  String nutritionPerTablespoon(String kcal) {
+    return '$kcal kcal la o lingură';
+  }
+
+  @override
+  String nutritionPerTeaspoon(String kcal) {
+    return '$kcal kcal la o linguriță';
+  }
+
+  @override
+  String nutritionPerCup(String kcal) {
+    return '$kcal kcal la o cană';
+  }
+
+  @override
+  String nutritionFoodLine(String detail, String energy) {
+    return '$detail · $energy';
+  }
+
+  @override
+  String get nutritionSource => 'Sursa: USDA FoodData Central';
+
+  @override
+  String get nutritionUnitGroup => 'Unitatea';
+
+  @override
+  String get nutritionUnitPiece => 'bucată';
+
+  @override
+  String nutritionAmountPiece(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount de bucăți',
+      few: '$amount bucăți',
+      one: '$amount bucată',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nutritionUnitSlice => 'felie';
+
+  @override
+  String nutritionAmountSlice(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount de felii',
+      few: '$amount felii',
+      one: '$amount felie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nutritionUnitTablespoon => 'lingură';
+
+  @override
+  String nutritionAmountTablespoon(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount de linguri',
+      few: '$amount linguri',
+      one: '$amount lingură',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nutritionUnitTeaspoon => 'linguriță';
+
+  @override
+  String nutritionAmountTeaspoon(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount de lingurițe',
+      few: '$amount lingurițe',
+      one: '$amount linguriță',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nutritionUnitCup => 'cană';
+
+  @override
+  String nutritionAmountCup(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount de căni',
+      few: '$amount căni',
+      one: '$amount cană',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nutritionUnitGram => 'grame';
+
+  @override
+  String get nutritionLess => 'Mai puțin';
+
+  @override
+  String get nutritionMore => 'Mai mult';
+
+  @override
+  String nutritionApprox(String grams) {
+    return '≈ $grams g';
+  }
+
+  @override
+  String nutritionApproxNote(String grams, String note) {
+    return '≈ $grams g, $note';
+  }
+
+  @override
+  String get nutritionWeighed => 'cântărit';
+
+  @override
+  String get nutritionAmountField => 'Cantitatea';
+
+  @override
+  String get nutritionUnitG => 'g';
+
+  @override
+  String get nutritionGramsError => 'Între 1 și 2000 g.';
+
+  @override
+  String get nutritionProteinLower => 'proteine';
+
+  @override
+  String get nutritionFatLower => 'grăsimi';
+
+  @override
+  String get nutritionCarbsLower => 'carbohidrați';
+
+  @override
+  String get nutritionMealGroup => 'Masa';
+
+  @override
+  String get nutritionSaveEntry => 'Salvează';
+
+  @override
+  String get nutritionDeleteEntry => 'Șterge din jurnal';
+
+  @override
+  String get profileNutrition => 'Nutriție';
+
+  @override
+  String get profileNutritionOff => 'Oprită';
+
+  @override
+  String profileNutritionTarget(String kcal) {
+    return 'Ținta: $kcal kcal';
+  }
+
+  @override
+  String get nutritionSwitchTitle => 'Nutriția pornită';
+
+  @override
+  String get nutritionSwitchSubtitle =>
+      'Oprită, cardul de pe Azi și jurnalul dispar. Datele rămân pentru când o repornești.';
+
+  @override
+  String get nutritionSettingsData => 'Datele și ținta';
+
+  @override
+  String get nutritionDelete => 'Șterge datele de nutriție';
+
+  @override
+  String get nutritionDeleteTitle => 'Ștergi datele de nutriție?';
+
+  @override
+  String get nutritionDeleteBody =>
+      'Se șterg jurnalul alimentar, ținta și datele din care e calculată: greutatea, înălțimea, vârsta, sexul și cât te miști. Nu se mai pot recupera.';
+
+  @override
+  String get nutritionDeleteAccountNote =>
+      'Se șterg de pe telefon și din cont. Dispar și de pe celelalte telefoane cu același cont, la următoarea sincronizare.';
+
+  @override
+  String get nutritionDeletePhoneOnlyNote =>
+      'Acum se șterg doar de pe acest telefon. Copia din contul cu care au fost sincronizate rămâne: intră în acel cont ca s-o ștergi și pe ea.';
+
+  @override
+  String get nutritionDeleteKeptNote =>
+      'Planul, antrenamentele și pozele rămân.';
+
+  @override
+  String get nutritionDeleteConfirm => 'Șterge';
+
+  @override
+  String get nutritionDeleteBusy => 'Se șterg…';
+
+  @override
+  String get nutritionDeleteCancel => 'Păstrează datele';
+
+  @override
+  String get nutritionDeleteAccountFailed =>
+      'Nu am putut șterge datele din cont, așa că nu am șters nimic. Verifică internetul și încearcă din nou.';
+
+  @override
+  String get nutritionDeletePhoneFailed =>
+      'Datele nu s-au șters toate de pe telefon. Încearcă din nou.';
 }

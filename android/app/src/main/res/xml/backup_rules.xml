@@ -13,4 +13,8 @@
          locale. Pe alt telefon ar putea indica evenimente străine, pe care sincronizarea le-ar muta
          sau șterge. După restaurare, sincronizarea calendarului pornește din nou de la zero. -->
     <exclude domain="file" path="data/calendar.json" />
+    <!-- Datele de nutriție „rămân pe telefon”, cum scrie pe ecran: nu ajung în copia din cloud-ul
+         sistemului. Cu cont și acordul pentru datele de sănătate, revin din cont. -->
+    <exclude domain="file" path="data/nutrition.json" />
+    <exclude domain="file" path="data/nutrition_journal.json" />
 </full-backup-content>

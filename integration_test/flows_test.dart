@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 import '../test/app/system_back_test.dart' as system_back;
+import '../test/features/nutrition/food_catalog_bundle_test.dart' as food_catalog;
+import '../test/features/nutrition/nutrition_screens_test.dart' as nutrition;
 import '../test/features/onboarding/equipment_detail_test.dart' as equipment_detail;
 import '../test/features/onboarding/onboarding_flow_test.dart' as onboarding;
 import '../test/features/plan/bench_station_exercises_test.dart' as bench_exercises;
@@ -29,4 +31,6 @@ void main() {
   group('Înapoi între file', system_back.main);
   group('Anulează după Sari peste', skip_undo.main);
   group('Ai două planuri', two_plans.main);
+  group('Setul de alimente', food_catalog.main);
+  group('Nutriția', nutrition.main);
 }

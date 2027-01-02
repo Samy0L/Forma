@@ -34,7 +34,6 @@ class LocalDataSheet extends StatelessWidget {
     final photos = data.photos;
     return AppBottomSheet(
       title: signOut ? l10n.localDataSignOutTitle : l10n.localDataSwitchTitle,
-      subtitle: signOut ? l10n.localDataSignOutBody : l10n.localDataSwitchBody,
       footer: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -63,10 +62,16 @@ class LocalDataSheet extends StatelessWidget {
       ),
       child: Flexible(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.only(top: AppSpacing.s16),
+          padding: const EdgeInsets.only(top: AppSpacing.s6),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Derulează odată cu restul: pe un ecran mic, cu text mărit, n-ar mai încăpea sus.
+              Text(
+                signOut ? l10n.localDataSignOutBody : l10n.localDataSwitchBody,
+                style: AppTypography.small.withColor(context.palette.text2),
+              ),
+              const SizedBox(height: AppSpacing.s16),
               LocalDataCard(data: data),
               const SizedBox(height: AppSpacing.s12),
               if (photos != 0) ...[

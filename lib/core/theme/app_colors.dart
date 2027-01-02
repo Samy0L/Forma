@@ -24,6 +24,15 @@ abstract final class AppColors {
   static const Color muscle = Color(0xFFFF5B3A);
   static const Color muscleSoft = Color(0xFFFFA08C);
 
+  // ── Nutriție: macronutrienții (AziNutritie.dc.html, barele pe alb; pe cardul închis din
+  // NutritieScop: [volt], [muscleSoft], [holoBlue]) ─────────────────────────────
+  static const Color macroProtein = Color(0xFFC2E534);
+  static const Color macroFat = Color(0xFFFF8A70);
+  static const Color macroCarbs = Color(0xFF5BC2F0);
+
+  /// Alimentul ales din listă, cu foaia lui deschisă (AdaugaAliment).
+  static const Color rowChosen = Color(0xFFFAFAF7);
+
   // ── Valori din .dc.html care nu sunt în tabelul DESIGN.md ──────────────────
   /// Segmente neparcurse în OnboardingProgress, contur „RO · EN”.
   static const Color progressTrack = Color(0xFFD8D4CB);

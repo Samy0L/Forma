@@ -2632,7 +2632,7 @@
   "localityLocationServiceOff": "Localizarea telefonului e oprită. Pornește-o din setările telefonului sau caută după nume.",
   "localityLocationFailed": "Nu am putut afla locația. Încearcă din nou sau caută după nume.",
   "profileDataSources": "Surse de date",
-  "profileDataSourcesValue": "SIRUTA, Wikidata",
+  "profileDataSourcesValue": "SIRUTA, Wikidata, USDA",
   "profileGroupHelp": "Ajutor și contact",
   "profileSupportEmail": "Scrie-ne",
   "profileSupportPage": "Pagina de suport",
@@ -2655,6 +2655,9 @@
   "dataSourcesWikidata": "Wikidata",
   "dataSourcesCc0": "Licența CC0 1.0 (domeniu public)",
   "dataSourcesCoordinatesUse": "Folosite doar pe telefon, la „Folosește locația aproximativă”.",
+  "dataSourcesFoodLabel": "Alimentele",
+  "dataSourcesUsda": "USDA FoodData Central",
+  "dataSourcesFoodUse": "Caloriile și macronutrienții din jurnalul alimentar. Numele în română sunt ale noastre.",
   "localityKindMunicipality": "Municipiu",
   "localityKindTown": "Oraș",
   "localityKindCommune": "Comună",
@@ -2712,7 +2715,7 @@
   "consentsPrivacyLink": "Politica de confidențialitate",
   "consentsTermsSemantic": "Accept Termenii și Politica de confidențialitate",
   "consentsHealthTitle": "Datele de sănătate în cont",
-  "consentsHealthBody": "Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.",
+  "consentsHealthBody": "Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție, ca să-ți sincronizăm planul. Fără acord, rămân doar pe acest telefon și aplicația merge la fel.",
   "consentsHealthPhotos": "Pozele de progres nu ajung niciodată pe server.",
   "consentsHealthSemantic": "Sunt de acord ca datele de sănătate să fie salvate în cont",
   "consentsOptional": "Opționale",
@@ -2748,7 +2751,7 @@
   "consentsRenewalRead": "Citește textul nou",
   "consentsTermsRowText": "Obligatoriu. Acceptat la crearea contului; îl retragi doar ștergând contul.",
   "consentsTermsAcceptedIcon": "Acceptat",
-  "consentsHealthShort": "Accidentările, greutățile și istoricul antrenamentelor, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.",
+  "consentsHealthShort": "Accidentările, greutățile, istoricul antrenamentelor și datele de nutriție, ca să-ți sincronizăm planul. Pozele de progres nu ajung niciodată pe server.",
   "analyticsRenewalLead": "Am schimbat textul acestui acord. Până alegi din nou, statisticile sunt oprite.",
   "consentRenewalDetails": "Detalii în Politica de confidențialitate",
   "consentRenewalBannerTitle": "{count, plural, one{Am schimbat textul unui acord} few{Am schimbat textul a {count} acorduri} other{Am schimbat textul a {count} de acorduri}}",
@@ -3550,9 +3553,9 @@
   "consentsHealthWithdrawNote": "Când salvezi, copia din cont a datelor de sănătate se șterge. Pe telefon rămân toate.",
   "profileHealthOtherAccount": "Legate de alt cont",
   "localDataSignOutTitle": "Ștergi datele de antrenament de pe acest telefon?",
-  "localDataSignOutBody": "Planul, programul, antrenamentele și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.",
+  "localDataSignOutBody": "Planul, programul, antrenamentele, datele de nutriție și pozele de progres. Dacă le păstrezi, le găsești aici când intri din nou.",
   "localDataSwitchTitle": "Ștergi datele de pe acest telefon?",
-  "localDataSwitchBody": "Planul, programul, antrenamentele și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.",
+  "localDataSwitchBody": "Planul, programul, antrenamentele, datele de nutriție și pozele de progres ale contului vechi se șterg de pe acest telefon. Apoi aducem datele contului nou.",
   "localDataWorkouts": "Antrenamente",
   "localDataPhotos": "Poze de progres",
   "localDataUnknownCount": "—",
@@ -3622,14 +3625,14 @@
   "deleteAccountDeletedLabel": "Se șterge",
   "deleteAccountDeletedAccount": "Contul: emailul, parola și acordurile date",
   "deleteAccountDeletedProfile": "Profilul: numele, telefonul, localitatea și avatarul",
-  "deleteAccountDeletedHealth": "Planul, programul și istoricul antrenamentelor din cont",
+  "deleteAccountDeletedHealth": "Planul, programul, istoricul antrenamentelor și datele de nutriție din cont",
   "deleteAccountDeletedMessages": "Mesajele tale din Comunitate",
   "deleteAccountKeptLabel": "Ce rămâne",
   "deleteAccountKeptReported": "Mesajele raportate, aflate în moderare: le păstrăm cel mult 90 de zile, doar pentru moderare, apoi se șterg automat.",
   "deleteAccountKeptLog": "În jurnalul de administrare rămâne doar faptul că un cont a fost șters și când, fără date despre tine.",
   "deleteAccountPhoneLabel": "Pe acest telefon",
   "deleteAccountWipe": "Șterge și datele de pe acest telefon",
-  "deleteAccountWipeBody": "Planul, programul, antrenamentele și pozele de progres.",
+  "deleteAccountWipeBody": "Planul, programul, antrenamentele, datele de nutriție și pozele de progres.",
   "deleteAccountKeepNote": "Dacă nu bifezi, datele rămân pe telefon: le poți folosi fără cont sau într-un cont nou.",
   "deleteAccountCalendarOn": "Sincronizarea cu calendarul e pornită: ștergem și evenimentele Forma din calendar.",
   "deleteAccountConfirmLabel": "Confirmare",
@@ -3653,9 +3656,9 @@
   "exportAccountLabel": "Din cont",
   "exportAccountProfile": "Profilul: numele, emailul, telefonul, localitatea, avatarul și data înscrierii",
   "exportAccountConsents": "Jurnalul acordurilor: ce ai acceptat sau retras, cu versiunea documentului și data",
-  "exportAccountHealth": "Planul, programul și antrenamentele sincronizate, dacă ai dat acordul pentru datele de sănătate",
+  "exportAccountHealth": "Planul, programul, antrenamentele și datele de nutriție sincronizate, dacă ai dat acordul pentru datele de sănătate",
   "exportPhoneLabel": "De pe acest telefon",
-  "exportPhoneData": "Planul, programul și istoricul antrenamentelor",
+  "exportPhoneData": "Planul, programul, istoricul antrenamentelor și datele de nutriție",
   "exportPhotosNote": "Pozele de progres nu sunt în cont, deci nu intră în fișier.",
   "exportPersonalNote": "Fișierul conține date personale: păstrează-l într-un loc sigur și trimite-l doar cui ai încredere.",
   "exportDownload": "Descarcă fișierul",
@@ -4461,5 +4464,473 @@
       }
     }
   },
-  "secondRequestBack": "Înapoi la A doua comunitate"
+  "secondRequestBack": "Înapoi la A doua comunitate",
+  "nutritionDataTitle": "Datele tale",
+  "nutritionDataLead": "Din ele calculăm câte calorii îți trebuie pe zi. Le poți schimba oricând.",
+  "nutritionWeight": "Greutate",
+  "nutritionHeight": "Înălțime",
+  "nutritionAge": "Vârsta",
+  "nutritionUnitKg": "kg",
+  "nutritionUnitCm": "cm",
+  "nutritionUnitYears": "ani",
+  "nutritionWeightError": "Între 30 și 300 kg.",
+  "nutritionHeightError": "Între 120 și 230 cm.",
+  "nutritionAgeError": "Între 16 și 100 de ani.",
+  "nutritionSexLabel": "Sexul, pentru formulă",
+  "nutritionSexUnspecified": "Nu specific",
+  "nutritionSexUnspecifiedNote": "Folosim media celor două formule: rezultatul e mai puțin exact.",
+  "nutritionActivityLabel": "Cât te miști în afara sălii",
+  "nutritionActivitySitting": "Mai mult stau jos",
+  "nutritionActivitySittingHint": "Birou, cursuri, acasă",
+  "nutritionActivityStanding": "Pe picioare o parte din zi",
+  "nutritionActivityStandingHint": "Vânzări, predare, mers mult",
+  "nutritionActivityPhysical": "Muncă fizică",
+  "nutritionActivityPhysicalHint": "Construcții, livrări, depozit",
+  "nutritionActivityError": "Alege varianta care ți se potrivește.",
+  "nutritionWorkoutsFromPlan": "Antrenamentele le luăm din planul tău: {count} pe săptămână.",
+  "@nutritionWorkoutsFromPlan": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nutritionLocalNote": "Rămân pe telefon. În cont ajung doar cu acordul pentru datele de sănătate.",
+  "nutritionGoalTitle": "Ce vrei să obții?",
+  "nutritionGoalGroup": "Scopul",
+  "nutritionGoalMaintain": "Menținere",
+  "nutritionGoalLose": "Slăbire",
+  "nutritionGoalGain": "Masă musculară",
+  "nutritionRestrictionUnder18": "Sub 18 ani calculăm doar menținerea: corpul încă crește și are nevoie de toată energia.",
+  "nutritionRestrictionAgeCategory": "La Comunitate ai spus că ai sub 18 ani, așa că aici calculăm doar menținerea.",
+  "nutritionRestrictionLowBmi": "Pentru greutatea ta nu propunem slăbire. Dacă vrei să slăbești, vorbește întâi cu un medic.",
+  "nutritionMovedToMaintenance": "Scopul ales nu mai e disponibil pentru datele tale, așa că ținta e acum pe Menținere.",
+  "nutritionTargetLabel": "Ținta ta pe zi",
+  "nutritionKcal": "kcal",
+  "nutritionMaintainLine": "Păstrezi greutatea de acum.",
+  "nutritionPaceLine": "Menținere: {maintenance} kcal · ritm estimat: {pace} kg pe săptămână",
+  "@nutritionPaceLine": {
+    "placeholders": {
+      "maintenance": {
+        "type": "String"
+      },
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionMaintenanceLine": "Menținere: {maintenance} kcal",
+  "@nutritionMaintenanceLine": {
+    "placeholders": {
+      "maintenance": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionProtein": "Proteine",
+  "nutritionFat": "Grăsimi",
+  "nutritionCarbs": "Carbohidrați",
+  "nutritionGrams": "{grams} g",
+  "@nutritionGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionHow": "Cum am calculat",
+  "nutritionEstimateNote": "Sunt estimări, nu sfat medical. Dacă ești însărcinată, ai diabet sau altă afecțiune, vorbește întâi cu un medic sau cu un nutriționist.",
+  "nutritionSaveTarget": "Salvează ținta",
+  "nutritionHowResting": "Metabolismul de repaus",
+  "nutritionHowRestingMale": "Formula Mifflin-St Jeor: 10 × {kg} kg + 6,25 × {cm} cm − 5 × {years} ani + 5.",
+  "@nutritionHowRestingMale": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "cm": {
+        "type": "int"
+      },
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "nutritionHowRestingFemale": "Formula Mifflin-St Jeor: 10 × {kg} kg + 6,25 × {cm} cm − 5 × {years} ani − 161.",
+  "@nutritionHowRestingFemale": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "cm": {
+        "type": "int"
+      },
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "nutritionHowRestingAverage": "Formula Mifflin-St Jeor: 10 × {kg} kg + 6,25 × {cm} cm − 5 × {years} ani − 78, media dintre femei și bărbați. Rezultatul e mai puțin exact.",
+  "@nutritionHowRestingAverage": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "cm": {
+        "type": "int"
+      },
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "nutritionHowMaintenance": "Menținerea",
+  "nutritionHowMaintenanceDetail": "Metabolismul de repaus × {factor}, factorul pentru „{activity}” și {count} antrenamente pe săptămână.",
+  "@nutritionHowMaintenanceDetail": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      },
+      "activity": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nutritionHowGoal": "Ținta: {goal}",
+  "@nutritionHowGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionHowMaintainDetail": "Cât menținerea.",
+  "nutritionHowLoseDetail": "Menținerea − 15%, cel mult − 500 kcal și niciodată sub metabolismul de repaus.",
+  "nutritionHowGainDetail": "Menținerea + 250 kcal.",
+  "nutritionHowMacros": "Macronutrienți",
+  "nutritionHowMacrosDetail": "Proteine: 1,6 g pe kg. Grăsimi: 27% din calorii, cel puțin 0,6 g pe kg. Carbohidrați: restul caloriilor.",
+  "nutritionHowPace": "Ritmul estimat",
+  "nutritionHowPaceDetail": "Diferența zilnică față de menținere × 7 zile, împărțită la 7 700 kcal pe kg.",
+  "nutritionHowRounding": "Caloriile sunt rotunjite la 10 kcal, iar macronutrienții la 1 g.",
+  "nutritionKcalValue": "{kcal} kcal",
+  "@nutritionKcalValue": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionPaceValue": "{pace} kg/săpt.",
+  "@nutritionPaceValue": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionToday": "Nutriție azi",
+  "nutritionAddMeal": "Adaugă masa",
+  "nutritionJournalLink": "Jurnal",
+  "nutritionOfTarget": "din {kcal} kcal",
+  "@nutritionOfTarget": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionCaloriesToday": "Calorii azi",
+  "nutritionCaloriesDay": "Caloriile zilei",
+  "nutritionMacroOf": "{eaten} / {target} g",
+  "@nutritionMacroOf": {
+    "placeholders": {
+      "eaten": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionMacroSemantics": "{name}: {eaten} din {target} g",
+  "@nutritionMacroSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "eaten": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionJournalTitle": "Jurnalul zilei",
+  "nutritionDayToday": "Azi, {date}",
+  "@nutritionDayToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionDayYesterday": "Ieri, {date}",
+  "@nutritionDayYesterday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionPreviousDay": "Ziua dinainte",
+  "nutritionNextDay": "Ziua următoare",
+  "nutritionLeft": "mai ai {kcal}",
+  "@nutritionLeft": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionOver": "ai trecut de țintă cu {kcal} kcal",
+  "@nutritionOver": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionSummaryProtein": "/ {target} g proteine",
+  "@nutritionSummaryProtein": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionSummaryFat": "/ {target} g grăsimi",
+  "@nutritionSummaryFat": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionSummaryCarbs": "/ {target} g carb.",
+  "@nutritionSummaryCarbs": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionMealBreakfast": "Mic dejun",
+  "nutritionMealLunch": "Prânz",
+  "nutritionMealDinner": "Cină",
+  "nutritionMealSnacks": "Gustări",
+  "nutritionAddTo": "Adaugă la {meal}",
+  "@nutritionAddTo": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionMealEmpty": "Nimic încă. Adaugă ce ai mâncat.",
+  "nutritionSearchFood": "Caută aliment",
+  "nutritionSearchLabel": "Caută un aliment",
+  "nutritionSearchPlaceholder": "ex. ou fiert, orez, banană",
+  "nutritionNoResults": "Nu am găsit „{query}”. Încearcă un nume mai scurt sau un aliment asemănător.",
+  "@nutritionNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionFoodsFailed": "Lista de alimente nu s-a putut încărca.",
+  "nutritionRetry": "Încearcă din nou",
+  "nutritionUnknownFood": "Aliment necunoscut",
+  "nutritionUnknownFoodNote": "Alimentul nu e în lista acestei versiuni a aplicației. Îl poți muta la altă masă sau șterge.",
+  "nutritionPer100g": "{kcal} kcal la 100 g",
+  "@nutritionPer100g": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionPerPiece": "{kcal} kcal bucata",
+  "@nutritionPerPiece": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionPerSlice": "{kcal} kcal felia",
+  "@nutritionPerSlice": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionPerTablespoon": "{kcal} kcal la o lingură",
+  "@nutritionPerTablespoon": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionPerTeaspoon": "{kcal} kcal la o linguriță",
+  "@nutritionPerTeaspoon": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionPerCup": "{kcal} kcal la o cană",
+  "@nutritionPerCup": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionFoodLine": "{detail} · {energy}",
+  "@nutritionFoodLine": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      },
+      "energy": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionSource": "Sursa: USDA FoodData Central",
+  "nutritionUnitGroup": "Unitatea",
+  "nutritionUnitPiece": "bucată",
+  "nutritionAmountPiece": "{count, plural, one{{amount} bucată} few{{amount} bucăți} other{{amount} de bucăți}}",
+  "@nutritionAmountPiece": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionUnitSlice": "felie",
+  "nutritionAmountSlice": "{count, plural, one{{amount} felie} few{{amount} felii} other{{amount} de felii}}",
+  "@nutritionAmountSlice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionUnitTablespoon": "lingură",
+  "nutritionAmountTablespoon": "{count, plural, one{{amount} lingură} few{{amount} linguri} other{{amount} de linguri}}",
+  "@nutritionAmountTablespoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionUnitTeaspoon": "linguriță",
+  "nutritionAmountTeaspoon": "{count, plural, one{{amount} linguriță} few{{amount} lingurițe} other{{amount} de lingurițe}}",
+  "@nutritionAmountTeaspoon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionUnitCup": "cană",
+  "nutritionAmountCup": "{count, plural, one{{amount} cană} few{{amount} căni} other{{amount} de căni}}",
+  "@nutritionAmountCup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionUnitGram": "grame",
+  "nutritionLess": "Mai puțin",
+  "nutritionMore": "Mai mult",
+  "nutritionApprox": "≈ {grams} g",
+  "@nutritionApprox": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionApproxNote": "≈ {grams} g, {note}",
+  "@nutritionApproxNote": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionWeighed": "cântărit",
+  "nutritionAmountField": "Cantitatea",
+  "nutritionUnitG": "g",
+  "nutritionGramsError": "Între 1 și 2000 g.",
+  "nutritionProteinLower": "proteine",
+  "nutritionFatLower": "grăsimi",
+  "nutritionCarbsLower": "carbohidrați",
+  "nutritionMealGroup": "Masa",
+  "nutritionSaveEntry": "Salvează",
+  "nutritionDeleteEntry": "Șterge din jurnal",
+  "profileNutrition": "Nutriție",
+  "profileNutritionOff": "Oprită",
+  "profileNutritionTarget": "Ținta: {kcal} kcal",
+  "@profileNutritionTarget": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutritionSwitchTitle": "Nutriția pornită",
+  "nutritionSwitchSubtitle": "Oprită, cardul de pe Azi și jurnalul dispar. Datele rămân pentru când o repornești.",
+  "nutritionSettingsData": "Datele și ținta",
+  "nutritionDelete": "Șterge datele de nutriție",
+  "nutritionDeleteTitle": "Ștergi datele de nutriție?",
+  "nutritionDeleteBody": "Se șterg jurnalul alimentar, ținta și datele din care e calculată: greutatea, înălțimea, vârsta, sexul și cât te miști. Nu se mai pot recupera.",
+  "nutritionDeleteAccountNote": "Se șterg de pe telefon și din cont. Dispar și de pe celelalte telefoane cu același cont, la următoarea sincronizare.",
+  "nutritionDeletePhoneOnlyNote": "Acum se șterg doar de pe acest telefon. Copia din contul cu care au fost sincronizate rămâne: intră în acel cont ca s-o ștergi și pe ea.",
+  "nutritionDeleteKeptNote": "Planul, antrenamentele și pozele rămân.",
+  "nutritionDeleteConfirm": "Șterge",
+  "nutritionDeleteBusy": "Se șterg…",
+  "nutritionDeleteCancel": "Păstrează datele",
+  "nutritionDeleteAccountFailed": "Nu am putut șterge datele din cont, așa că nu am șters nimic. Verifică internetul și încearcă din nou.",
+  "nutritionDeletePhoneFailed": "Datele nu s-au șters toate de pe telefon. Încearcă din nou."
 }

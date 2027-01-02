@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Backup în cloud și transferul pe un telefon nou (Android 12+): aceleași reguli ca în
      backup_rules.xml. Pozele private și cheia lor rămân doar pe acest telefon, la fel id-urile
-     telemetriei și id-urile evenimentelor din calendar (vezi backup_rules.xml). -->
+     telemetriei și id-urile evenimentelor din calendar (vezi backup_rules.xml). Datele de nutriție nu
+     ajung în cloud, dar trec direct pe telefonul nou. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="photos/" />
@@ -9,6 +10,8 @@
         <exclude domain="file" path="INSTALLATION" />
         <exclude domain="file" path="telemetry_state.json" />
         <exclude domain="file" path="data/calendar.json" />
+        <exclude domain="file" path="data/nutrition.json" />
+        <exclude domain="file" path="data/nutrition_journal.json" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="photos/" />

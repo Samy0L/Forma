@@ -27,6 +27,19 @@ Până nu sunt cheile în `env/dev.json`, telemetria e oprită și aplicația me
   - deconectarea și ștergerea contului: la fel, nu mai pleacă nimic;
   - la final scoți `FORMA_TELEMETRY_IN_DEBUG` (sau îl lași gol).
 
+## Nutriția (01.01.2027, v0.16.0)
+
+- [x] **Pe forma-dev:** textul `test-2` al acordului (rulat de tine) și migrarea `20270101100000_nutrition.sql` (02.01.2027, după dry-run: doar ea, și cu aprobarea ta). Regulile de acces au fost verificate prin citire.
+- [x] **Proba pe telefon cu forma-dev:** a trecut (02.01.2027, făcută de tine).
+- [ ] **Faza 2: poza farfuriei** (`FarfurieConfirmare.dc.html` și secțiunea ei din `design/DESIGN-nutritie.md`), abia după măsurătoarea recunoașterii aparatelor. Cere: propria măsurătoare pe poze cu farfurii, acord separat, limită zilnică separată; caloriile se calculează tot din setul nostru de alimente.
+- [ ] **Tu: verificarea de design** pentru ce nu are ecran în `design/`:
+  - câmpul de grame dintre − și + (cel de la „Datele tale”, cu „g” în dreapta), în locul cifrei de 32 din mijloc;
+  - foaia „Ștergi datele de nutriție?” și linkul ei din Profil › Nutriție;
+  - foaia unui aliment nu are buton de închidere în design (se închide trăgând-o în jos sau atingând în afara ei);
+  - foaia de la Profil › Nutriție (comutatorul, „Datele și ținta”, „Jurnalul zilei”) e compusă de mine din componentele existente.
+- [ ] **Copia iCloud de pe iPhone:** pe Android, fișierele de nutriție nu intră în copia din cloud. Pe iPhone, la fel ca planul și istoricul, intră în copia telefonului. De hotărât pentru toate odată (cere cod nativ și un Mac pentru probă).
+- [ ] **Pe un telefon:** tastatura la datele de configurare (kg cu virgulă, „Gata” pe iPhone), căutarea, TalkBack și VoiceOver pe jurnal și pe butoanele − / +.
+
 ## Amânate
 
 - [ ] **Tu: Termenii `test-2` pe forma-dev.** Rulezi `tool/legal/forma_dev_terms_test2.sql` în SQL Editor (linkul e fixat pe commit-ul de la pasul 7.1, deja pe GitHub). Conturile existente nu trebuie să accepte din nou (LANSARE.md, secțiunea 3).

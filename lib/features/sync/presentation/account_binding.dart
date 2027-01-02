@@ -10,6 +10,7 @@ import '../../calendar/presentation/calendar_controller.dart';
 import '../../community/presentation/community_providers.dart';
 import '../../onboarding/presentation/onboarding_controller.dart';
 import '../../photos/presentation/photo_providers.dart';
+import '../../nutrition/presentation/nutrition_controller.dart';
 import '../../plan/presentation/saved_plan_controller.dart';
 import '../../plan/presentation/schedule_controller.dart';
 import '../../workout/presentation/workout_history_controller.dart';
@@ -29,7 +30,12 @@ enum AccountBinding {
 
 /// Ce e pe telefon (pentru avertismentul dinaintea ștergerii).
 class LocalDataSummary {
-  const LocalDataSummary({required this.hasPlan, required this.workouts, required this.photos});
+  const LocalDataSummary({
+    required this.hasPlan,
+    required this.workouts,
+    required this.photos,
+    this.hasNutrition = false,
+  });
 
   final bool hasPlan;
   final int workouts;
@@ -37,7 +43,10 @@ class LocalDataSummary {
   /// `null` dacă pozele nu s-au putut număra (atunci se presupune că există).
   final int? photos;
 
-  bool get isEmpty => !hasPlan && workouts == 0 && photos == 0;
+  /// Datele, scopul sau jurnalul de nutriție.
+  final bool hasNutrition;
+
+  bool get isEmpty => !hasPlan && workouts == 0 && photos == 0 && !hasNutrition;
 }
 
 /// Datele a două conturi nu se amestecă niciodată: telefonul ține minte contul de care sunt
@@ -80,17 +89,19 @@ class AccountBindingController extends Notifier<AccountBinding> {
       hasPlan: ref.read(savedPlanProvider) != null,
       workouts: ref.read(workoutHistoryProvider).workouts.length,
       photos: photos,
+      hasNutrition: ref.read(nutritionSettingsProvider) != null || !ref.read(nutritionJournalProvider).isEmpty,
     );
   }
 
   /// Șterge de pe telefon tot ce ține de un cont: evenimentele Forma din calendar, planul,
-  /// programul, istoricul, pozele (și cheia lor), setările Comunității, răspunsurile din
+  /// programul, istoricul, datele de nutriție, pozele (și cheia lor), setările Comunității, răspunsurile din
   /// onboarding și legătura cu contul. Copia din cont nu se atinge.
   Future<void> wipeLocalData() async {
     await ref.read(calendarProvider.notifier).reset();
     await ref.read(savedPlanProvider.notifier).clear();
     await ref.read(scheduleChangesProvider.notifier).clear();
     await ref.read(workoutHistoryProvider.notifier).clear();
+    await ref.read(clearNutritionProvider)();
     await ref.read(photoLibraryProvider.notifier).deleteAll();
     await ref.read(communitySettingsProvider.notifier).reset();
     await ref.read(healthSyncOwnerRepositoryProvider).clear();

@@ -10,6 +10,7 @@ import 'package:forma/features/account/domain/account_models.dart';
 import 'package:forma/features/calendar/data/calendar_gateway.dart';
 import 'package:forma/features/calendar/presentation/calendar_controller.dart';
 import 'package:forma/features/onboarding/domain/onboarding_answers.dart' show PhotoAngle;
+import 'package:forma/features/nutrition/presentation/nutrition_controller.dart';
 import 'package:forma/features/photos/data/photo_repository.dart';
 import 'package:forma/features/plan/domain/exercise.dart';
 import 'package:forma/features/plan/presentation/saved_plan_controller.dart';
@@ -20,6 +21,7 @@ import 'package:forma/features/workout/presentation/workout_history_controller.d
 
 import '../../support/app_harness.dart';
 import '../../support/fake_account_repository.dart';
+import '../../support/nutrition_fixtures.dart';
 import '../../support/plan_fixtures.dart';
 import '../../support/touch_targets.dart';
 import '../../support/workout_fixtures.dart';
@@ -34,7 +36,7 @@ const user = AccountUser(id: 'u1', email: 'andrei@exemplu.ro', emailConfirmed: t
 
 const wordField = 'Scrie ȘTERGE ca să confirmi';
 const deleteButton = 'Șterge contul definitiv';
-const wipeLabel = 'Șterge și datele de pe acest telefon. Planul, programul, antrenamentele și pozele de progres.';
+const wipeLabel = 'Șterge și datele de pe acest telefon. Planul, programul, antrenamentele, datele de nutriție și pozele de progres.';
 const photosNote = 'Pozele de progres nu sunt în cont: după ștergere nu mai pot fi recuperate.';
 const calendarFailed = 'Evenimentele Forma nu s-au putut șterge din calendar. Șterge-le din aplicația Calendar.';
 
@@ -73,6 +75,8 @@ void main() {
       tester,
       savedPlan: designSavedPlan(),
       history: history,
+      nutrition: designNutrition(),
+      nutritionJournal: designJournal(),
       photoRepository: photos,
       calendarGateway: calendar,
       accountRepository: account,
@@ -110,7 +114,7 @@ void main() {
     for (final text in [
       'Contul: emailul, parola și acordurile date',
       'Profilul: numele, telefonul, localitatea și avatarul',
-      'Planul, programul și istoricul antrenamentelor din cont',
+      'Planul, programul, istoricul antrenamentelor și datele de nutriție din cont',
       'Mesajele tale din Comunitate',
       'Mesajele raportate, aflate în moderare: le păstrăm cel mult 90 de zile, doar pentru moderare, apoi se șterg automat.',
       'Sincronizarea cu calendarul e pornită: ștergem și evenimentele Forma din calendar.',
@@ -141,6 +145,8 @@ void main() {
     expect(container.read(savedPlanProvider), isNull);
     expect(container.read(workoutHistoryProvider).workouts, isEmpty);
     expect(await photos.list(), isEmpty);
+    expect(container.read(nutritionSettingsProvider), isNull);
+    expect(container.read(nutritionJournalProvider).isEmpty, isTrue);
     expect(calendar.events, isEmpty);
     expect(container.read(calendarProvider).settings.enabled, isFalse);
     expect(await container.read(healthSyncOwnerRepositoryProvider).load(), isNull);

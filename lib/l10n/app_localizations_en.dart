@@ -4647,7 +4647,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileDataSources => 'Data sources';
 
   @override
-  String get profileDataSourcesValue => 'SIRUTA, Wikidata';
+  String get profileDataSourcesValue => 'SIRUTA, Wikidata, USDA';
 
   @override
   String get profileGroupHelp => 'Help and contact';
@@ -4698,6 +4698,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dataSourcesCoordinatesUse =>
       'Used only on your phone, for “Use approximate location”.';
+
+  @override
+  String get dataSourcesFoodLabel => 'Foods';
+
+  @override
+  String get dataSourcesUsda => 'USDA FoodData Central';
+
+  @override
+  String get dataSourcesFoodUse =>
+      'Calories and macronutrients in the food journal. The Romanian names are ours.';
 
   @override
   String get localityKindMunicipality => 'Municipality';
@@ -4761,7 +4771,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentsHealthBody =>
-      'Injuries, weights and workout history, so we can sync your plan. Without consent, they stay only on this phone and the app works the same.';
+      'Injuries, weights, workout history and nutrition data, so we can sync your plan. Without consent, they stay only on this phone and the app works the same.';
 
   @override
   String get consentsHealthPhotos => 'Progress photos never reach the server.';
@@ -4849,7 +4859,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentsHealthShort =>
-      'Injuries, weights and workout history, so we can sync your plan. Progress photos never reach the server.';
+      'Injuries, weights, workout history and nutrition data, so we can sync your plan. Progress photos never reach the server.';
 
   @override
   String get analyticsRenewalLead =>
@@ -5866,14 +5876,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localDataSignOutBody =>
-      'Your plan, schedule, workouts and progress photos. If you keep them, they\'ll be here when you sign in again.';
+      'Your plan, schedule, workouts, nutrition data and progress photos. If you keep them, they\'ll be here when you sign in again.';
 
   @override
   String get localDataSwitchTitle => 'Delete the data on this phone?';
 
   @override
   String get localDataSwitchBody =>
-      'The old account\'s plan, schedule, workouts and progress photos are deleted from this phone. Then we bring in the new account\'s data.';
+      'The old account\'s plan, schedule, workouts, nutrition data and progress photos are deleted from this phone. Then we bring in the new account\'s data.';
 
   @override
   String get localDataWorkouts => 'Workouts';
@@ -6022,7 +6032,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountDeletedHealth =>
-      'The plan, schedule and workout history in your account';
+      'The plan, schedule, workout history and nutrition data in your account';
 
   @override
   String get deleteAccountDeletedMessages => 'Your Community messages';
@@ -6046,7 +6056,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountWipeBody =>
-      'The plan, schedule, workouts and progress photos.';
+      'The plan, schedule, workouts, nutrition data and progress photos.';
 
   @override
   String get deleteAccountKeepNote =>
@@ -6128,13 +6138,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportAccountHealth =>
-      'The synced plan, schedule and workouts, if you allowed health data';
+      'The synced plan, schedule, workouts and nutrition data, if you allowed health data';
 
   @override
   String get exportPhoneLabel => 'From this phone';
 
   @override
-  String get exportPhoneData => 'The plan, schedule and workout history';
+  String get exportPhoneData =>
+      'The plan, schedule, workout history and nutrition data';
 
   @override
   String get exportPhotosNote =>
@@ -7295,4 +7306,570 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get secondRequestBack => 'Back to Second community';
+
+  @override
+  String get nutritionDataTitle => 'Your details';
+
+  @override
+  String get nutritionDataLead =>
+      'We use them to work out how many calories you need a day. You can change them anytime.';
+
+  @override
+  String get nutritionWeight => 'Weight';
+
+  @override
+  String get nutritionHeight => 'Height';
+
+  @override
+  String get nutritionAge => 'Age';
+
+  @override
+  String get nutritionUnitKg => 'kg';
+
+  @override
+  String get nutritionUnitCm => 'cm';
+
+  @override
+  String get nutritionUnitYears => 'yrs';
+
+  @override
+  String get nutritionWeightError => 'Between 30 and 300 kg.';
+
+  @override
+  String get nutritionHeightError => 'Between 120 and 230 cm.';
+
+  @override
+  String get nutritionAgeError => 'Between 16 and 100.';
+
+  @override
+  String get nutritionSexLabel => 'Sex, for the formula';
+
+  @override
+  String get nutritionSexUnspecified => 'Not specified';
+
+  @override
+  String get nutritionSexUnspecifiedNote =>
+      'We use the average of the two formulas: the result is less exact.';
+
+  @override
+  String get nutritionActivityLabel => 'How much you move outside the gym';
+
+  @override
+  String get nutritionActivitySitting => 'Mostly sitting';
+
+  @override
+  String get nutritionActivitySittingHint => 'Office, classes, at home';
+
+  @override
+  String get nutritionActivityStanding => 'On my feet part of the day';
+
+  @override
+  String get nutritionActivityStandingHint =>
+      'Sales, teaching, lots of walking';
+
+  @override
+  String get nutritionActivityPhysical => 'Physical work';
+
+  @override
+  String get nutritionActivityPhysicalHint =>
+      'Construction, deliveries, warehouse';
+
+  @override
+  String get nutritionActivityError => 'Choose the one that fits you.';
+
+  @override
+  String nutritionWorkoutsFromPlan(int count) {
+    return 'We take your workouts from your plan: $count a week.';
+  }
+
+  @override
+  String get nutritionLocalNote =>
+      'They stay on your phone. They reach your account only with your consent for health data.';
+
+  @override
+  String get nutritionGoalTitle => 'What do you want to achieve?';
+
+  @override
+  String get nutritionGoalGroup => 'Goal';
+
+  @override
+  String get nutritionGoalMaintain => 'Maintain';
+
+  @override
+  String get nutritionGoalLose => 'Lose weight';
+
+  @override
+  String get nutritionGoalGain => 'Build muscle';
+
+  @override
+  String get nutritionRestrictionUnder18 =>
+      'Under 18 we only calculate maintenance: your body is still growing and needs all its energy.';
+
+  @override
+  String get nutritionRestrictionAgeCategory =>
+      'In Community you said you are under 18, so here we only calculate maintenance.';
+
+  @override
+  String get nutritionRestrictionLowBmi =>
+      'For your weight we don\'t suggest losing weight. If you want to, talk to a doctor first.';
+
+  @override
+  String get nutritionMovedToMaintenance =>
+      'The goal you chose is no longer available for your details, so your target is now set to Maintain.';
+
+  @override
+  String get nutritionTargetLabel => 'Your daily target';
+
+  @override
+  String get nutritionKcal => 'kcal';
+
+  @override
+  String get nutritionMaintainLine => 'You keep your current weight.';
+
+  @override
+  String nutritionPaceLine(String maintenance, String pace) {
+    return 'Maintenance: $maintenance kcal · estimated pace: $pace kg a week';
+  }
+
+  @override
+  String nutritionMaintenanceLine(String maintenance) {
+    return 'Maintenance: $maintenance kcal';
+  }
+
+  @override
+  String get nutritionProtein => 'Protein';
+
+  @override
+  String get nutritionFat => 'Fat';
+
+  @override
+  String get nutritionCarbs => 'Carbs';
+
+  @override
+  String nutritionGrams(String grams) {
+    return '$grams g';
+  }
+
+  @override
+  String get nutritionHow => 'How we calculated it';
+
+  @override
+  String get nutritionEstimateNote =>
+      'These are estimates, not medical advice. If you are pregnant, have diabetes or another condition, talk to a doctor or a nutritionist first.';
+
+  @override
+  String get nutritionSaveTarget => 'Save target';
+
+  @override
+  String get nutritionHowResting => 'Resting metabolism';
+
+  @override
+  String nutritionHowRestingMale(String kg, int cm, int years) {
+    return 'Mifflin-St Jeor formula: 10 × $kg kg + 6.25 × $cm cm − 5 × $years years + 5.';
+  }
+
+  @override
+  String nutritionHowRestingFemale(String kg, int cm, int years) {
+    return 'Mifflin-St Jeor formula: 10 × $kg kg + 6.25 × $cm cm − 5 × $years years − 161.';
+  }
+
+  @override
+  String nutritionHowRestingAverage(String kg, int cm, int years) {
+    return 'Mifflin-St Jeor formula: 10 × $kg kg + 6.25 × $cm cm − 5 × $years years − 78, the average for women and men. The result is less exact.';
+  }
+
+  @override
+  String get nutritionHowMaintenance => 'Maintenance';
+
+  @override
+  String nutritionHowMaintenanceDetail(
+    String factor,
+    String activity,
+    int count,
+  ) {
+    return 'Resting metabolism × $factor, the factor for “$activity” and $count workouts a week.';
+  }
+
+  @override
+  String nutritionHowGoal(String goal) {
+    return 'Target: $goal';
+  }
+
+  @override
+  String get nutritionHowMaintainDetail => 'Same as maintenance.';
+
+  @override
+  String get nutritionHowLoseDetail =>
+      'Maintenance − 15%, at most − 500 kcal and never below your resting metabolism.';
+
+  @override
+  String get nutritionHowGainDetail => 'Maintenance + 250 kcal.';
+
+  @override
+  String get nutritionHowMacros => 'Macronutrients';
+
+  @override
+  String get nutritionHowMacrosDetail =>
+      'Protein: 1.6 g per kg. Fat: 27% of calories, at least 0.6 g per kg. Carbs: the rest of the calories.';
+
+  @override
+  String get nutritionHowPace => 'Estimated pace';
+
+  @override
+  String get nutritionHowPaceDetail =>
+      'The daily difference from maintenance × 7 days, divided by 7 700 kcal per kg.';
+
+  @override
+  String get nutritionHowRounding =>
+      'Calories are rounded to 10 kcal and macronutrients to 1 g.';
+
+  @override
+  String nutritionKcalValue(String kcal) {
+    return '$kcal kcal';
+  }
+
+  @override
+  String nutritionPaceValue(String pace) {
+    return '$pace kg/wk';
+  }
+
+  @override
+  String get nutritionToday => 'Nutrition today';
+
+  @override
+  String get nutritionAddMeal => 'Add meal';
+
+  @override
+  String get nutritionJournalLink => 'Journal';
+
+  @override
+  String nutritionOfTarget(String kcal) {
+    return 'of $kcal kcal';
+  }
+
+  @override
+  String get nutritionCaloriesToday => 'Calories today';
+
+  @override
+  String get nutritionCaloriesDay => 'Calories for the day';
+
+  @override
+  String nutritionMacroOf(String eaten, String target) {
+    return '$eaten / $target g';
+  }
+
+  @override
+  String nutritionMacroSemantics(String name, String eaten, String target) {
+    return '$name: $eaten of $target g';
+  }
+
+  @override
+  String get nutritionJournalTitle => 'Daily journal';
+
+  @override
+  String nutritionDayToday(String date) {
+    return 'Today, $date';
+  }
+
+  @override
+  String nutritionDayYesterday(String date) {
+    return 'Yesterday, $date';
+  }
+
+  @override
+  String get nutritionPreviousDay => 'Previous day';
+
+  @override
+  String get nutritionNextDay => 'Next day';
+
+  @override
+  String nutritionLeft(String kcal) {
+    return '$kcal left';
+  }
+
+  @override
+  String nutritionOver(String kcal) {
+    return '$kcal kcal over your target';
+  }
+
+  @override
+  String nutritionSummaryProtein(String target) {
+    return '/ $target g protein';
+  }
+
+  @override
+  String nutritionSummaryFat(String target) {
+    return '/ $target g fat';
+  }
+
+  @override
+  String nutritionSummaryCarbs(String target) {
+    return '/ $target g carbs';
+  }
+
+  @override
+  String get nutritionMealBreakfast => 'Breakfast';
+
+  @override
+  String get nutritionMealLunch => 'Lunch';
+
+  @override
+  String get nutritionMealDinner => 'Dinner';
+
+  @override
+  String get nutritionMealSnacks => 'Snacks';
+
+  @override
+  String nutritionAddTo(String meal) {
+    return 'Add to $meal';
+  }
+
+  @override
+  String get nutritionMealEmpty => 'Nothing yet. Add what you ate.';
+
+  @override
+  String get nutritionSearchFood => 'Search food';
+
+  @override
+  String get nutritionSearchLabel => 'Search for a food';
+
+  @override
+  String get nutritionSearchPlaceholder => 'e.g. boiled egg, rice, banana';
+
+  @override
+  String nutritionNoResults(String query) {
+    return 'We couldn\'t find “$query”. Try a shorter name or a similar food.';
+  }
+
+  @override
+  String get nutritionFoodsFailed => 'The food list couldn\'t be loaded.';
+
+  @override
+  String get nutritionRetry => 'Try again';
+
+  @override
+  String get nutritionUnknownFood => 'Unknown food';
+
+  @override
+  String get nutritionUnknownFoodNote =>
+      'This food isn\'t in the list of this app version. You can move it to another meal or delete it.';
+
+  @override
+  String nutritionPer100g(String kcal) {
+    return '$kcal kcal per 100 g';
+  }
+
+  @override
+  String nutritionPerPiece(String kcal) {
+    return '$kcal kcal each';
+  }
+
+  @override
+  String nutritionPerSlice(String kcal) {
+    return '$kcal kcal per slice';
+  }
+
+  @override
+  String nutritionPerTablespoon(String kcal) {
+    return '$kcal kcal per tablespoon';
+  }
+
+  @override
+  String nutritionPerTeaspoon(String kcal) {
+    return '$kcal kcal per teaspoon';
+  }
+
+  @override
+  String nutritionPerCup(String kcal) {
+    return '$kcal kcal per cup';
+  }
+
+  @override
+  String nutritionFoodLine(String detail, String energy) {
+    return '$detail · $energy';
+  }
+
+  @override
+  String get nutritionSource => 'Source: USDA FoodData Central';
+
+  @override
+  String get nutritionUnitGroup => 'Unit';
+
+  @override
+  String get nutritionUnitPiece => 'piece';
+
+  @override
+  String nutritionAmountPiece(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount pieces',
+      one: '$amount piece',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nutritionUnitSlice => 'slice';
+
+  @override
+  String nutritionAmountSlice(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount slices',
+      one: '$amount slice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nutritionUnitTablespoon => 'tablespoon';
+
+  @override
+  String nutritionAmountTablespoon(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount tablespoons',
+      one: '$amount tablespoon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nutritionUnitTeaspoon => 'teaspoon';
+
+  @override
+  String nutritionAmountTeaspoon(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount teaspoons',
+      one: '$amount teaspoon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nutritionUnitCup => 'cup';
+
+  @override
+  String nutritionAmountCup(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount cups',
+      one: '$amount cup',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nutritionUnitGram => 'grams';
+
+  @override
+  String get nutritionLess => 'Less';
+
+  @override
+  String get nutritionMore => 'More';
+
+  @override
+  String nutritionApprox(String grams) {
+    return '≈ $grams g';
+  }
+
+  @override
+  String nutritionApproxNote(String grams, String note) {
+    return '≈ $grams g, $note';
+  }
+
+  @override
+  String get nutritionWeighed => 'weighed';
+
+  @override
+  String get nutritionAmountField => 'Amount';
+
+  @override
+  String get nutritionUnitG => 'g';
+
+  @override
+  String get nutritionGramsError => 'Between 1 and 2000 g.';
+
+  @override
+  String get nutritionProteinLower => 'protein';
+
+  @override
+  String get nutritionFatLower => 'fat';
+
+  @override
+  String get nutritionCarbsLower => 'carbs';
+
+  @override
+  String get nutritionMealGroup => 'Meal';
+
+  @override
+  String get nutritionSaveEntry => 'Save';
+
+  @override
+  String get nutritionDeleteEntry => 'Delete from journal';
+
+  @override
+  String get profileNutrition => 'Nutrition';
+
+  @override
+  String get profileNutritionOff => 'Off';
+
+  @override
+  String profileNutritionTarget(String kcal) {
+    return 'Target: $kcal kcal';
+  }
+
+  @override
+  String get nutritionSwitchTitle => 'Nutrition on';
+
+  @override
+  String get nutritionSwitchSubtitle =>
+      'When off, the Today card and the journal disappear. Your data stays for when you turn it back on.';
+
+  @override
+  String get nutritionSettingsData => 'Details and target';
+
+  @override
+  String get nutritionDelete => 'Delete nutrition data';
+
+  @override
+  String get nutritionDeleteTitle => 'Delete nutrition data?';
+
+  @override
+  String get nutritionDeleteBody =>
+      'This deletes your food journal, your target and the details it is calculated from: weight, height, age, sex and how active you are. They can\'t be recovered.';
+
+  @override
+  String get nutritionDeleteAccountNote =>
+      'They are deleted from your phone and your account. They also disappear from your other phones with the same account, at the next sync.';
+
+  @override
+  String get nutritionDeletePhoneOnlyNote =>
+      'For now they are deleted only from this phone. The copy in the account they were synced with stays: sign in to that account to delete it too.';
+
+  @override
+  String get nutritionDeleteKeptNote => 'Your plan, workouts and photos stay.';
+
+  @override
+  String get nutritionDeleteConfirm => 'Delete';
+
+  @override
+  String get nutritionDeleteBusy => 'Deleting…';
+
+  @override
+  String get nutritionDeleteCancel => 'Keep my data';
+
+  @override
+  String get nutritionDeleteAccountFailed =>
+      'We couldn\'t delete the data from your account, so nothing was deleted. Check your internet connection and try again.';
+
+  @override
+  String get nutritionDeletePhoneFailed =>
+      'Not all the data was deleted from your phone. Try again.';
 }
