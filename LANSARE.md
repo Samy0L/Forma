@@ -496,7 +496,7 @@ Scrise din ce face codul acum. **Tu** le verifici, și cu avocatul, odată cu Po
 
 ## 11. În ziua lansării
 
-- [ ] **Eu:** versiunea în `pubspec.yaml` (acum `1.0.0+1`) și notele versiunii.
+- [ ] **Eu:** versiunea în `pubspec.yaml` (acum `0.16.0+2`; numărul de build doar crește) și notele versiunii.
 - [ ] **Eu:** `bash tool/secrets_scan.sh`: caută chei, tokenuri și fișiere secrete în tot istoricul git. Ultima rulare: 25.12.2026, curat (Etapa 10A).
 - [ ] **Tu:** build-urile de producție cu `env/prod.json` (`FORMA_ENVIRONMENT` = `prod`).
 - [ ] **Tu:** după publicare, **linkurile spre magazine** în `private.store_links` (comanda SQL e în README), ca „Actualizează aplicația” să arate „Deschide magazinul”. Codul e gata de la pasul 14.

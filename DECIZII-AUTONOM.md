@@ -2495,7 +2495,7 @@ Verificările completării (31.12.2026):
 
 ## Nutriția, faza 1 (01.01.2027, ramura `nutritie`)
 
-Pornită din `main` (v0.15.0), după `design/DESIGN-nutritie.md`. Fără unire în `main`, nimic pe forma-dev.
+Pornită din `main` (v0.15.0), după `design/DESIGN-nutritie.md`. Unită în `main` ca v0.16.0 pe 02.01.2027, cu aprobarea ta.
 
 **Sub-pași** (6–9, după răspunsurile tale: setul de alimente, gramele, ștergerea, textul acordului): 1 calculul; 2 modelul alimentelor, jurnalul și salvarea pe telefon; 3 ecranele; 4 contul, exportul și ștergerea; 5 scriptul alimentelor, sursele și documentele.
 
@@ -2569,7 +2569,9 @@ Verificările finale ale pașilor 6–9 (01–02.01.2027):
 - `flutter analyze` fără probleme; `flutter test`: 1964 trec, niciunul sărit, în două procese, fără emulator;
 - scriptul alimentelor 16 teste, funcțiile Supabase 37, măsurătoarea 45; pgTAP 789 și cap-coadă 9 din 9, pe serverul local;
 - apoi fluxurile pe emulator, cu setul de alimente și nutriția: trec toate; unul e sărit pe telefon intenționat (cere cadre cu aplicația în fundal), dar rulează în `flutter test`;
-- neverificat: folosirea pe un telefon real, cu sincronizare pe forma-dev.
+- proba pe telefon, cu sincronizare pe forma-dev: trecută (02.01.2027, făcută de utilizator).
+
+**Versiunea (02.01.2027):** `pubspec.yaml` trece de la `1.0.0+1` (neschimbat până acum) la `0.16.0+2`, ca etichetele din git. Numele scade, dar Android se uită la numărul de build, care crește, deci actualizarea merge peste versiunea instalată. De la acum, numărul de build crește la fiecare versiune instalată.
 
 Verificările de dinaintea setului de alimente (01.01.2027, fără emulator):
 
